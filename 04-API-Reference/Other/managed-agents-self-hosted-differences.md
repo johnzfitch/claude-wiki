@@ -2,7 +2,7 @@
 title: "Differences from the hosted service - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/differences"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:54Z"
+fetched_at: "2026-11-28T06:35:47Z"
 tags: ["api"]
 ---
 
@@ -20,7 +20,7 @@ See which features only self-hosted Claude Managed Agents has, which hosted feat
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
 
 A self-hosted Claude Managed Agents server has the same API as Anthropic’s hosted [Managed Agents](managed-agents-overview.md) service, apart from the differences on this page. The tables say what to do about each. Check them before you move an application to your server. Nothing is copied from the hosted service, session history included. Create your agents, skills, vault credentials, and memory stores again on your server.
 

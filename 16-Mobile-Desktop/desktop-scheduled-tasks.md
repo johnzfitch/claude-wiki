@@ -2,8 +2,8 @@
 title: "Schedule recurring tasks in Claude Code Desktop - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-scheduled-tasks"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-18T06:26:54Z"
-last_modified: "Wed, 18 Nov 2026 02:19:25 GMT"
+fetched_at: "2026-11-29T06:23:10Z"
+last_modified: "Sun, 29 Nov 2026 01:28:07 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -33,20 +33,20 @@ Set up scheduled tasks in Claude Code Desktop to run Claude automatically on a r
 
 Copy pageCopy page
 
-Scheduled tasks start a new session automatically at a time and frequency you choose. Use them for recurring work like daily code reviews, dependency update checks, or morning briefings that pull from your calendar and inbox. The Desktop app’s **Scheduled tasks** page lists both local scheduled tasks and [cloud scheduled tasks](../02-Claude-Code-CLI/web-scheduled-tasks.md), formerly routines:
+Scheduled tasks start a new session automatically at a time and frequency you choose. Use them for recurring work like daily code reviews, dependency update checks, or morning briefings that pull from your calendar and inbox. The Desktop app’s **Scheduled tasks** page lists both local scheduled tasks and [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), formerly routines:
 
 - **Local task**: runs on your machine with direct access to your files and tools, but only fires while the app is open and your computer is awake
 - **Cloud task**: runs even when your computer is off, and can also start on API calls or GitHub events
 
-This page covers local scheduled tasks; for cloud scheduled tasks and their trigger options, see [Automate work with scheduled tasks](../02-Claude-Code-CLI/web-scheduled-tasks.md).
+This page covers local scheduled tasks; for cloud scheduled tasks and their trigger options, see [Automate work with scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md).
 
-If your app shows the feature under its [earlier name](../02-Claude-Code-CLI/web-scheduled-tasks.md#where-the-name-routines-still-appears), click **Routines** wherever this page says **Scheduled** and **New routine** where it says **New task**.
+If your app shows the feature under its [earlier name](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#where-the-name-routines-still-appears), click **Routines** wherever this page says **Scheduled** and **New routine** where it says **New task**.
 
 ## [](#compare-scheduling-options)Compare scheduling options
 
 Claude Code offers three ways to schedule recurring or one-off work:
 
-|  | [Cloud](../02-Claude-Code-CLI/web-scheduled-tasks.md) | [Desktop](desktop-scheduled-tasks.md) | [`/loop`](../02-Claude-Code-CLI/scheduled-tasks.md) |
+|  | [Cloud](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) | [Desktop](desktop-scheduled-tasks.md) | [`/loop`](../02-Claude-Code-CLI/scheduled-tasks.md) |
 |:---|:---|:---|:---|
 | Runs on | Cloud, Anthropic-managed by default | Your machine | Your machine |
 | Requires machine on | No | Yes | Yes |
@@ -54,7 +54,7 @@ Claude Code offers three ways to schedule recurring or one-off work:
 | Persistent across restarts | Yes | Yes | Restored on `--resume`, with [exceptions](../02-Claude-Code-CLI/scheduled-tasks.md#limitations) |
 | Access to local files | No (fresh clone) | Yes | Yes |
 | MCP servers | Connectors configured per task | [Config files](../06-MCP-Tools/General/mcp.md) and connectors | Inherits from session |
-| Permission prompts | [Auto mode](../02-Claude-Code-CLI/web-scheduled-tasks.md#permission-prompts-during-a-run) by default | Configurable per task | Inherits from session |
+| Permission prompts | [Auto mode](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#permission-prompts-during-a-run) by default | Configurable per task | Inherits from session |
 | Customizable schedule | Yes | Yes | Yes |
 | Minimum interval | 1 hour | 1 minute when Claude sets it, [1 hour in the forms](desktop-scheduled-tasks.md#schedule-options) | 1 minute |
 
@@ -98,7 +98,7 @@ In the box below the name, enter what Claude should do when the task runs.
 
 Turn on Only on this computer
 
-Skip past the **Trigger** card for now and expand **Advanced settings** below it. On the **General** tab, turn on **Only on this computer**. With it on, the task runs on your machine in a local folder.If the switch is unavailable, clear the repository or the GitHub event or API trigger, because those make the task a [cloud scheduled task](../02-Claude-Code-CLI/web-scheduled-tasks.md).
+Skip past the **Trigger** card for now and expand **Advanced settings** below it. On the **General** tab, turn on **Only on this computer**. With it on, the task runs on your machine in a local folder.If the switch is unavailable, clear the repository or the GitHub event or API trigger, because those make the task a [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md).
 
 6
 
@@ -169,7 +169,9 @@ You can also ask Claude in any Desktop session to set the schedule. Claude isn�
 
 Local scheduled tasks run on your machine. Desktop checks the schedule every minute while the app is open and starts a fresh session when a task is due, independent of any manual sessions you have open. Each task gets a small delay of a few minutes after the scheduled time to stagger API traffic. The delay is deterministic: the same task always starts at the same offset. Tasks only run while the desktop app is running and your computer is awake. If your computer sleeps through a scheduled time, the run is skipped. To prevent idle-sleep, turn on **Keep computer awake** in **Settings \> Desktop app** or **Settings \> This computer \> System**. Closing the laptop lid still puts it to sleep.
 
-For tasks that need to run even when your computer is off, or that should trigger on an API call or GitHub event, create a [cloud scheduled task](../02-Claude-Code-CLI/web-scheduled-tasks.md) instead.
+For tasks that need to run even when your computer is off, or that should trigger on an API call or GitHub event, create a [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) instead.
+
+If a task’s model [requires usage credits](../02-Claude-Code-CLI/model-config.md#fable-and-usage-credits) on your plan, Desktop can skip its runs, including **Run now**. To run the task again, open its [detail page](#manage-scheduled-tasks), then switch the model or choose to continue with usage credits.
 
 ### [](#find-a-runs-session)Find a run’s session
 
@@ -178,7 +180,7 @@ To open the session a run started, go to the task’s [detail page](#manage-sche
 - **Current layout**: open the [**Group and sort** menu](desktop.md#organize-and-find-sessions), select **Show**, then select **Scheduled**. The group starts collapsed, so click its heading to expand it.
 - **Earlier layout**: the group is in the session list with nothing to turn on
 
-In a run’s session, whichever way you reached it, you can see what Claude did, review changes, and respond to permission prompts. Claude can edit files, run commands, create commits, and open pull requests, the same as in a session you start yourself.
+In a run’s session, you can see what Claude did, review changes, and respond to permission prompts.
 
 ## [](#missed-runs)Missed runs
 
@@ -193,7 +195,7 @@ Each task has its own [permission mode](desktop.md#choose-a-permission-mode), wh
 In the **Code** tab, click **Scheduled** in the sidebar, then click a task in the list to open its detail page. From here you can:
 
 - **Run now**: start the task immediately without waiting for the next scheduled time
-- **Status**: toggle between Active and Paused to pause or resume scheduled runs without deleting the task
+- **Status**: toggle between Active and Paused to pause or resume scheduled runs
 - **Edit**: change the instructions, schedule, folder, or other settings
 - **Review history**: see every past run, including skipped runs. Hover a skipped entry to see why: your computer was asleep, the previous run was still in progress, or other scheduled tasks were already running. Click **Show more** to load older entries.
 - **Review allowed permissions**: see and revoke saved tool approvals for this task from the **Always allowed** panel
@@ -209,7 +211,13 @@ If a local one-time task that has already run isn’t on the **Scheduled tasks**
 
 ## [](#related-resources)Related resources
 
-- [Cloud scheduled tasks](../02-Claude-Code-CLI/web-scheduled-tasks.md): run tasks in the cloud on a schedule, via API call, or in response to GitHub events, even when your computer is off
+- [Cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md): run tasks in the cloud on a schedule, via API call, or in response to GitHub events, even when your computer is off
 - [Run prompts on a schedule](../02-Claude-Code-CLI/scheduled-tasks.md): session-scoped scheduling with `/loop` in the CLI
 - [Claude Code GitHub Actions](../02-Claude-Code-CLI/github-actions.md): run Claude on a schedule in CI instead of on your machine
 - [Use Claude Code Desktop](desktop.md): the full Desktop app guide
+
+
+Windows (WSL)
+
+
+iOS simulator (beta)

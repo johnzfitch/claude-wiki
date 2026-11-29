@@ -1,11 +1,10 @@
 # Claude Code CLI
 
-143 pages. The full text of every page is in [llms.txt](llms.txt).
+158 pages. The full text of every page is in [llms.txt](llms.txt).
 
-- [All settings - Claude Code Docs](settings-reference.md) — Complete reference for every Claude Code settings.json key: where each one goes, its type and default, and a paste-ready example, with an index of every key.
+- [All settings - Claude Code Docs](settings-reference.md) — Reference for Claude Code settings.json keys: where each one goes, its type and default, and a paste-ready example, with an index of keys.
 - [Authentication - Claude Code Docs](authentication.md) — Log in to Claude Code and configure authentication for individuals, teams, and organizations.
 - [Automate work with scheduled tasks - Claude Code Docs](code-claude-com-web-scheduled-tasks.md) — Put Claude Code on autopilot. Create scheduled tasks, formerly routines, that run in the cloud on a schedule, on API calls, or on GitHub events.
-- [Automate work with scheduled tasks - Claude Code Docs](web-scheduled-tasks.md) — Put Claude Code on autopilot. Create scheduled tasks, formerly routines, that run in the cloud on a schedule, on API calls, or on GitHub events.
 - [Automated security reviews in Claude Code | Claude Help Center](automated-security-reviews-in-claude-code.md) — Claude Code now includes automated security review features to help you identify and fix vulnerabilities in your code. This guide explains how to use the…
 - [Automatic Context Compaction](claude-cookbooks-tool-use-automatic-context-compaction.md) — Long-running agentic tasks can often exceed context limits. Tool heavy
 - [Best practices for Claude Code - Claude Code Docs](best-practices.md) — Get more out of Claude Code: tell Claude what it can’t see, give it a check to run, and enforce the rules that can’t have exceptions.
@@ -14,13 +13,17 @@
 - [Checkpointing - Claude Code Docs](checkpointing.md) — Track, rewind, and summarize Claude’s edits and conversation to manage session state.
 - [Choose a permission mode - Claude Code Docs](permission-modes.md) — Permissions and sandboxing
 - [Choose a sandbox environment - Claude Code Docs](sandbox-environments.md) — Permissions and sandboxing
+- [Claude Approvals - Claude Code Docs](approvals.md) — Set how many people a path in your GitHub repository needs, and where Claude may approve, with a policy file and a pull request check
+- [Claude Approvals and your GitHub rules - Claude Code Docs](approvals-github-rules.md) — See how the Claude Approvals check works with required reviews, CODEOWNERS, and merge queues, what can merge with no person, and who can change a policy
+- [Claude Approvals classifiers - Claude Code Docs](approvals-classifiers.md) — Let a Claude Approvals rule depend on Code Review’s answer or on a question you define. Add a classifier, read its answer, and limit what a run costs.
+- [Claude Approvals policy file reference - Claude Code Docs](approvals-policy.md) — Reference for the Claude Approvals policy file, .claude/approvals.yml: its keys, how rules combine, how approvals count, and an example policy.
 - [Claude Code champion kit | Claude Help Center](claude-code-champion-kit.md) — A guide for internal champions driving adoption
 - [Claude Code changelog - Claude Code Docs](changelog.md) — Release notes for Claude Code, including new features, improvements, and bug fixes by version.
 - [Claude Code cheatsheet | Claude Help Center](claude-code-cheatsheet.md) — This page collects the vocabulary, commands, and keyboard shortcuts that are worth committing to muscle memory. Keep it open in a browser tab (or printed…
 - [Claude Code communications kit | Claude Help Center](claude-code-communications-kit.md) — Ready-to-send messages for Slack, Teams, and email — Enterprise admin enablement
 - [Claude Code FAQ | Claude Help Center](claude-code-faq.md) — This article is a compilation of commonly-asked questions about Claude Code related to authentication, integrations, configuration, and more. If you're…
 - [Claude Code GitHub Actions - Claude Code Docs](github-actions.md) — Run Claude in your own CI
-- [Claude Code GitLab CI/CD - Claude Code Docs](gitlab-ci-cd.md) — Learn about integrating Claude Code into your development workflow with GitLab CI/CD
+- [Claude Code GitLab CI/CD - Claude Code Docs](gitlab-ci-cd.md) — Run Claude in your own CI
 - [Claude Code on Amazon Bedrock - Claude Code Docs](amazon-bedrock.md) — Learn about configuring Claude Code through Amazon Bedrock, including setup, IAM configuration, and troubleshooting.
 - [Claude Code on Claude Platform on AWS - Claude Code Docs](claude-platform-on-aws.md) — Configure Claude Code to use the Anthropic-operated Claude API with AWS authentication, IAM access control, and AWS Marketplace billing.
 - [Claude Code on Google Cloud's Agent Platform - Claude Code Docs](google-vertex-ai.md) — Learn about configuring Claude Code through Google Cloud’s Agent Platform, formerly Vertex AI, including setup, IAM configuration, and troubleshooting.
@@ -32,11 +35,12 @@
 - [Claude Code with GitHub Enterprise Server - Claude Code Docs](github-enterprise-server.md) — Code review and pull requests
 - [Claude Code Wrap-Up Allowance | Claude Help Center](claude-code-wrap-up-allowance-claude-help-center.md) — If Claude Code reaches your plan’s five-hour usage limit partway through a response, it may keep working briefly so it can reach a reasonable stopping point…
 - [Claude Code: Common developer use cases | Claude Help Center](claude-code-common-developer-use-cases.md) — Claude Code is a coding agent that reads your repository, edits files, runs commands, and asks for confirmation before performing potentially destructive…
+- [Claude Ship - Claude Code Docs](claude-ship.md) — Code review and pull requests
 - [Claude Tag - Claude Code Docs](claude-tag.md) — Bring Claude into your team’s Slack channels with Claude Tag and find its setup and usage documentation on claude.com.
-- [CLI reference - Claude Code Docs](cli-reference.md) — Complete reference for Claude Code command-line interface, including commands and flags.
+- [CLI reference - Claude Code Docs](cli-reference.md) — Reference for the Claude Code command-line interface, including commands and flags.
 - [Code Review - Claude Code Docs](code-review.md) — Catch bugs in GitHub pull requests with Code Review: Claude reviews each change, verifies its findings, and comments inline. For Team and Enterprise plans
 - [Code Review costs and usage - Claude Code Docs](code-review-costs.md) — Estimate and cap what your organization spends on Claude Code Review: how reviews are billed through usage credits, what drives cost, and where to track usage.
-- [Commands - Claude Code Docs](commands.md) — Complete reference for commands available in Claude Code, including built-in commands and bundled skills.
+- [Commands - Claude Code Docs](commands.md) — Reference for commands available in Claude Code, including built-in commands and bundled skills.
 - [Common workflows - Claude Code Docs](common-workflows.md) — Step-by-step guides for exploring codebases, fixing bugs, refactoring, testing, and other everyday tasks with Claude Code.
 - [Configure auto mode - Claude Code Docs](auto-mode-config.md) — Tell the auto mode classifier which repos, buckets, and domains your organization trusts, set your own block and allow rules, and inspect your config.
 - [Configure cloud environments - Claude Code Docs](cloud-environments.md) — Configure cloud environments for Claude Code cloud sessions: network access levels, environment variables, setup scripts, and environment caching.
@@ -62,13 +66,14 @@
 - [Feature availability - Claude Code Docs](feature-availability.md) — Compare which Claude Code features work on each Anthropic subscription plan, the Anthropic Console, and cloud providers such as Amazon Bedrock and Google Cloud.
 - [Find bugs with ultrareview - Claude Code Docs](ultrareview.md) — Code review and pull requests
 - [Fullscreen rendering - Claude Code Docs](fullscreen.md) — Enable a smoother, flicker-free rendering mode with mouse support and stable memory usage in long conversations.
+- [Get a pull request ready with /ship and /steward - Claude Code Docs](ship-command.md) — Run /ship to open a GitHub pull request, get a review, and have Claude work on feedback and failing checks, or /steward to skip the review on an open one.
 - [Get started with Claude Code in the cloud - Claude Code Docs](web-quickstart.md) — Run Claude Code in the cloud from your browser or phone. Connect a GitHub repository, submit a task, and review the PR without local setup.
 - [Glossary - Claude Code Docs](glossary.md) — Definitions for Claude Code terminology. Learn what agentic loop, compaction, CLAUDE.md, hooks, subagents, MCP, and other core concepts mean.
 - [How Claude Code uses prompt caching - Claude Code Docs](prompt-caching.md) — See why a model switch triggers a slow uncached turn in Claude Code, what /compact costs, and how to check your prompt cache hit rate.
 - [How Claude Code works - Claude Code Docs](how-claude-code-works.md) — Understand the agentic loop, built-in tools, and how Claude Code interacts with your project.
 - [How Claude remembers your project - Claude Code Docs](memory.md) — Give Claude persistent instructions with CLAUDE.md or AGENTS.md files, and let Claude accumulate learnings automatically with auto memory.
 - [How to create custom skills | Claude Help Center](how-to-create-custom-skills.md) — Skills are available for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. This feature requires code execution to be enabled. Skills are also…
-- [Interactive mode - Claude Code Docs](interactive-mode.md) — Complete reference for keyboard shortcuts, input modes, and interactive features in Claude Code sessions.
+- [Interactive mode - Claude Code Docs](interactive-mode.md) — Reference for keyboard shortcuts, input modes, and interactive features in Claude Code sessions.
 - [Keep Claude working toward a goal - Claude Code Docs](goal.md) — Set a completion condition with /goal and Claude keeps working until it’s met, a model judges it impossible, or an error you have to fix clears the goal.
 - [Launch sessions from links - Claude Code Docs](deep-links.md) — Open a Claude Code terminal session from a URL. Embed claude-cli:// links in runbooks, alerts, and dashboards so a click opens Claude Code in the right repo…
 - [Let Claude coordinate ongoing work with Projects - Claude Code Docs](claude-projects.md) — Platforms and integrations
@@ -83,36 +88,43 @@
 - [Overview - Claude Code Docs](code-home.md) — Claude Code is an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools. Available in your…
 - [Plan in the cloud with ultraplan - Claude Code Docs](ultraplan.md) — Start a plan from your CLI, draft it on Claude Code on the web, then execute it remotely or back in your terminal
 - [Platforms and integrations - Claude Code Docs](platforms.md) — Platforms and integrations
+- [PR Steward - Claude Code Docs](pr-steward.md) — Let PR Steward push fixes to your GitHub pull requests for failing checks, merge conflicts, and review feedback
 - [Prompt library - Claude Code Docs](prompt-library.md) — Copy-paste prompts for Claude Code, tagged by task and role.
 - [Push events into a running session with channels - Claude Code Docs](channels.md) — Use channels to push messages, alerts, and webhooks into your Claude Code session from an MCP server. Forward CI results, chat messages, and monitoring events…
 - [Read and request reviews on a pull request - Claude Code Docs](code-review-pull-requests.md) — Read Code Review findings on your GitHub pull request, respond to or dismiss them, and request a review with @claude review.
-- [Review locally with /code-review - Claude Code Docs](code-review-local.md) — Code review and pull requests
+- [Review locally with /code-review - Claude Code Docs](code-review-local.md) — Run /code-review in a Claude Code session to find bugs in your branch’s changes, point the review at a pull request or path, and have Claude apply the fixes.
 - [Run Claude Code programmatically - Claude Code Docs](headless.md) — Use the Agent SDK to run Claude Code programmatically from the CLI, Python, or TypeScript.
 - [Run parallel sessions with worktrees - Claude Code Docs](worktrees.md) — Isolate parallel Claude Code sessions in separate git worktrees so changes don’t collide. Covers the --worktree flag, subagent isolation, .worktreeinclude…
 - [Run prompts on a schedule - Claude Code Docs](scheduled-tasks.md) — Use /loop and the cron scheduling tools to run prompts repeatedly, poll for status, or set one-time reminders within a Claude Code session.
 - [Run tool calls from code with Code Mode - Claude Code Docs](code-mode.md) — Try Code Mode, an experimental feature in which Claude writes JavaScript that makes several tool calls in one step.
 - [Scan your codebase for vulnerabilities - Claude Code Docs](claude-security.md) — Install the Claude Security plugin to scan your codebase for vulnerabilities in a Claude Code session and turn findings into patches you review and apply.
 - [Session Memory Compaction](claude-cookbooks-misc-session-memory-compaction.md) — Long-running conversations with Claude can exceed context limits,
+- [Set up Claude Approvals - Claude Code Docs](approvals-setup.md) — Turn on Claude Approvals in a GitHub repository: start in observe mode, enforce the policy, require the check, limit what it spends, and turn it off
 - [Set up Claude Code (local mode) for a HIPAA-ready organization - Claude Code Docs](hipaa-setup.md) — Prepare developers’ computers to run Claude Code (local mode) under the HIPAA configuration. Covers versions, network access, managed settings, and local data.
 - [Set up Claude Code in a monorepo or large codebase - Claude Code Docs](large-codebases.md) — Configure Claude Code for monorepos and large single-tree codebases with nested CLAUDE.md files, sparse worktrees, code intelligence, and per-package skills so…
 - [Set up Code Review - Claude Code Docs](code-review-setup.md) — Turn on Code Review for your Claude organization: connect GitHub, install the Claude GitHub App, choose repositories, and set when reviews run
 - [Set up Code Review for Claude Code | Claude Help Center](set-up-code-review-for-claude-code.md) — Code Review analyzes your GitHub pull requests and posts findings as inline comments on the lines of code where it found issues. A fleet of specialized agents…
+- [Set up PR Steward - Claude Code Docs](pr-steward-setup.md) — Turn on PR Steward for your Claude organization: require reviews, add a repository, set spend limits, and choose when it starts and for which authors
 - [Settings files and precedence - Claude Code Docs](settings.md) — Change Claude Code settings, pick the scope a key belongs in, verify the change, and learn which value Claude Code uses when a key is set in several places.
+- [Share a cloud or Remote Control session - Claude Code Docs](share-sessions.md) — Check what recipients of a shared Claude Code session can read, choose who can open the link, and stop sharing.
 - [Share session output as artifacts - Claude Code Docs](artifacts.md) — Artifacts turn Claude Code’s work into live, interactive pages on claude.ai that you can keep private, share with your organization, or publish to a public…
 - [Speed up responses with fast mode - Claude Code Docs](fast-mode.md) — Get faster Opus and Fable responses in Claude Code by toggling fast mode with /fast.
 - [Terminal guide for new users - Claude Code Docs](terminal-guide.md) — A step-by-step guide to installing Claude Code for first-time terminal users on macOS, Linux, and Windows.
-- [Tools reference - Claude Code Docs](tools-reference.md) — Complete reference for the tools Claude Code can use, including permission requirements and per-tool behavior.
+- [Tools reference - Claude Code Docs](tools-reference.md) — Reference for the tools Claude Code can use, including permission requirements and per-tool behavior.
+- [Troubleshoot /ship and /steward - Claude Code Docs](ship-command-troubleshooting.md) — Look up a message or a symptom from /ship or /steward: a missing command, nothing committed or pushed, a watch that didn’t start, or one that stopped.
+- [Troubleshoot Claude Approvals - Claude Code Docs](approvals-troubleshooting.md) — Fix a Claude Approvals check that didn’t appear or doesn’t pass, a policy file that Approvals refuses, and a classifier that gives no answer
 - [Troubleshoot Claude Code installation and authentication | Claude Help Center](troubleshoot-claude-code-installation-and-authentication.md) — These ten issues account for the large majority of installation and authentication support tickets related to Claude Code. Each entry includes the most…
 - [Troubleshoot Code Review - Claude Code Docs](code-review-troubleshooting.md) — Fix a Code Review that didn’t start, failed, or was skipped for budget, find missing findings, and resolve setup and REVIEW.md problems.
 - [Troubleshoot installation and login - Claude Code Docs](troubleshoot-install.md) — Fix command not found, PATH, permission, network, and authentication errors when installing or signing in to Claude Code.
+- [Troubleshoot PR Steward - Claude Code Docs](pr-steward-troubleshooting.md) — Fix a PR Steward that didn’t start, stopped, or paused on a GitHub pull request, and resolve the messages that an Owner sees while setting it up
 - [Troubleshooting - Claude Code Docs](troubleshooting.md) — Fix high CPU or memory usage, hangs, auto-compact thrashing, and search problems in Claude Code, and find the right page for other issues.
 - [Use Claude Code CLI with a screen reader | Claude Help Center](use-claude-code-cli-with-a-screen-reader.md) — The screen reader mode brings Claude Code back to the basic terminal experience: plain, sequential text with added labels and cues and no visual…
 - [Use Claude Code GitHub Actions with cloud providers - Claude Code Docs](github-actions-cloud-providers.md) — Run Claude in your own CI
 - [Use Claude Code in the cloud - Claude Code Docs](claude-code-on-the-web.md) — Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or terminal, move them with --cloud and --teleport, and auto-fix pull requests.
-- [Use Claude Code in the cloud | Claude Help Center](use-claude-code-in-the-cloud.md) — A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can…
+- [Use Claude Code in the cloud | Claude Help Center](12618689-claude-code-on-the-web.md) — A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can…
 - [Use Claude Code with a screen reader - Claude Code Docs](accessibility.md) — Set up Claude Code for screen readers such as VoiceOver and NVDA, plus settings for screen magnifiers, reduced motion, and colorblind-friendly themes.
-- [Use skills in Claude | Claude Help Center](use-skills-in-claude-claude-help-center.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
-- [Using Claude Code Remote Control · Claude Academy](resources-tutorials-using-claude-code-remote-control.md) — Learn more about using Claude Code remote control to access Claude Code sessions on the go.
+- [Use skills in Claude | Claude Help Center](use-skills-in-claude.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
+- [Using Claude Code Remote Control · Claude Academy](resources-tutorials-using-claude-code-remote-control.md) — Steer a Claude Code session from your phone, so you can leave your desk.
 - [Using MCP Tools in Commands and Agents](claude-code-plugins-plugin-dev-skills-mcp-integration-references-tool-usage.md) — Complete guide to using MCP tools effectively in Claude Code plugin commands and agents.
 - [Voice dictation - Claude Code Docs](voice-dictation.md) — Speak your prompts in the Claude Code CLI with hold-to-record or tap-to-record voice dictation.
 - [Week 13 · March 23–27, 2026 - Claude Code Docs](whats-new-2026-w13.md) — Auto mode for hands-off permissions, computer use built in, PR auto-fix in the cloud, transcript search, and a PowerShell tool for Windows.
@@ -140,8 +152,11 @@
 - [Week 36 · August 31 – September 4, 2026 - Claude Code Docs](whats-new-2026-w36.md) — Switch to Claude Fable 5.1, let computer use run in the background on Desktop, and watch Claude’s edits in a live /diff panel.
 - [Week 37 · September 7–11, 2026 - Claude Code Docs](whats-new-2026-w37.md) — Test your plugins with claude plugin eval and pop Claude Code Desktop panes out into their own windows.
 - [What are skills? | Claude Help Center](what-are-skills.md) — Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how…
+- [What PR Steward can access - Claude Code Docs](pr-steward-security.md) — Check which GitHub identity, permissions, and repositories PR Steward uses, where its sessions run, and what limits approvals and merges
 - [What's new](whats-new-index.md) — A weekly digest of notable Claude Code features, with code snippets, demos, and context on why they matter.
 - [What's new - Claude Code Docs](whats-new.md) — A weekly digest of notable Claude Code features, with code snippets, demos, and context on why they matter.
 - [Why was my card declined? | Claude Help Center](why-was-my-card-declined.md) — There are several reasons your card may have been declined when trying to process this transaction. While we don't receive detailed information from issuing…
+- [Work with Claude Approvals on a pull request - Claude Code Docs](approvals-pull-requests.md) — Find what a Claude Approvals check title means and what to do next, use the comment commands, and handle pull requests from Claude and from forks
+- [Work with PR Steward on a pull request - Claude Code Docs](pr-steward-pull-requests.md) — See what PR Steward adds to your GitHub pull request, give it instructions, start or stop it with a comment or a label, and limit what it does for you
 - [Your first day in Claude Code | Claude Help Center](your-first-day-in-claude-code.md) — Goal: In about 15 minutes, you’ll open Claude Code, sign in, and complete your first AI-assisted change. This guide covers only what you need on day one; links…
 - [Zero data retention - Claude Code Docs](zero-data-retention.md) — Learn about Zero Data Retention (ZDR) for Claude Code, available to qualified accounts on Claude for Enterprise, including scope, disabled features, and how to…

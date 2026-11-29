@@ -1,9 +1,9 @@
 ---
 title: "Claude Code by Anthropic | AI coding agent and assistant"
-source_url: "https://www.claude.com/product/claude-code"
+source_url: "https://www.anthropic.com/product/claude-code"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:29:33Z"
-last_modified: "Wed, 18 Nov 2026 06:23:32 GMT"
+fetched_at: "2026-11-29T06:24:34Z"
+last_modified: "Sun, 29 Nov 2026 06:21:54 GMT"
 tags: ["agents", "claude-ai", "claude-code", "slack"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["agents", "claude-ai", "claude-code", "slack"]
 
 Hand Claude a bug fix, test, or multi-day migration. You set its permissions. Steer and review from your desktop, terminal, IDE, Slack, or the web.
 
-[Download for macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect)[Read documentation](../01-Getting-Started/overview.md)
+[Download for macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect)[Read documentation](../02-Claude-Code-CLI/code-home.md)
 
 (opens in new tab)
 
@@ -250,13 +250,13 @@ Per seat / month if billed annually. For teams of 2 to 150.
 
 ### Enterprise
 
-Everything in Team, plus Claude Security, usage and ROI analytics, role-based access, spend limits, and custom data controls. [Learn more](product-claude-code-enterprise.md)
+Everything in Team, plus Claude Security, usage and ROI analytics, role-based access, spend limits, and custom data controls. [Learn more](https://www.anthropic.com/product/claude-code/enterprise)
 
 [Get Enterprise plan (opens in new tab)](https://claude.ai/create/enterprise)
 
 ### Available on Team and Enterprise
 
-[See all features and pricing](../17-Billing-Plans/pricing.md#team-&-enterprise)
+[See all features and pricing](https://www.anthropic.com/pricing#team-&-enterprise)
 
 - Code Review
 - Claude Code on web and mobile
@@ -296,7 +296,7 @@ Claude Code builds the plan, asks clarifying questions, and handles work that ru
 
 Get Claude Code
 
-- [Desktop](https://www.claude.com/download)
+- [Desktop](https://www.anthropic.com/download)
 - [VS Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
 - [JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)
 - [On the web](https://claude.ai/code)
@@ -304,9 +304,9 @@ Get Claude Code
 
 curl -fsSL https://claude.ai/install.sh \| bash
 
-Or read the [documentation](../01-Getting-Started/overview.md)
+Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
-[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../01-Getting-Started/overview.md)
+[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)
 
 Onboarding
 
@@ -399,9 +399,9 @@ Super powerful terminal integration. Works with all your CLI tools alongside pop
 
 curl -fsSL https://claude.ai/install.sh \| bash
 
-Or read the [documentation](../01-Getting-Started/overview.md)
+Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
-[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../01-Getting-Started/overview.md)
+[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)
 
 ### Integrate with your editor
 
@@ -413,11 +413,11 @@ Native extensions for VS Code (+ Cursor, Devin Desktop) and JetBrains IDEs.
 
 Quick access from browser, mobile app, or Claude on desktop. Great for parallel work or on-the-go coding.
 
-[Open in browser (opens in new tab)](https://claude.ai/code)[Download app](https://www.claude.com/download)
+[Open in browser (opens in new tab)](https://claude.ai/code)[Download app](https://www.anthropic.com/download)
 
 ## Kick off coding tasks in Slack
 
-[Add to Slack (opens in new tab)](https://slack.com/oauth/v2/authorize?client_id=1601185624273.8899143856786&scope=app_mentions:read,assistant:write,channels:history,channels:read,chat:write,files:read,files:write,groups:history,groups:read,im:history,im:read,im:write,mpim:history,reactions:write,users:read,users:read.email,commands,search:read.public&user_scope=bookmarks:read,channels:history,channels:read,chat:write,emoji:read,files:read,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,mpim:history,mpim:read,mpim:write,mpim:write.topic,pins:read,reactions:read,reactions:write,remote_files:read,team:read,users:read,users:read.email,search:read.public,search:read.private,search:read.im,search:read.mpim,search:read.files,search:read.users,canvases:read,canvases:write)[Learn more](product-tag.md)
+[Add to Slack (opens in new tab)](https://slack.com/oauth/v2/authorize?client_id=1601185624273.8899143856786&scope=app_mentions:read,assistant:write,channels:history,channels:read,chat:write,files:read,files:write,groups:history,groups:read,im:history,im:read,im:write,mpim:history,reactions:write,users:read,users:read.email,commands,search:read.public&user_scope=bookmarks:read,channels:history,channels:read,chat:write,emoji:read,files:read,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,mpim:history,mpim:read,mpim:write,mpim:write.topic,pins:read,reactions:read,reactions:write,remote_files:read,team:read,users:read,users:read.email,search:read.public,search:read.private,search:read.im,search:read.mpim,search:read.files,search:read.users,canvases:read,canvases:write)[Learn more](https://www.anthropic.com/claude-for-slack)
 
 ## What developers are saying
 
@@ -427,7 +427,7 @@ Quick access from browser, mobile app, or Claude on desktop. Great for parallel 
 
   Anton Biryukov, Staff Software Engineer
 
-  [Read story](../18-Industry-UseCases/ramp.md)
+  [Read story](https://www.anthropic.com/customers/ramp)
 
 - 
 
@@ -483,7 +483,7 @@ Your terminal is where real work happens. Claude Code connects with the tools th
 
 ### How do I get started with Claude?
 
-You can access Claude Code with a Claude Pro, Max, or Ultra plan, a Team or Enterprise plan, or a Claude Console account. [Download Claude Code](../01-Getting-Started/overview.md) and sign in with your respective Claude or Console credentials.
+You can access Claude Code with a Claude Pro, Max, or Ultra plan, a Team or Enterprise plan, or a Claude Console account. [Download Claude Code](../02-Claude-Code-CLI/code-home.md) and sign in with your respective Claude or Console credentials.
 
 ### What kind of tasks can Claude Code handle?
 
@@ -557,7 +557,7 @@ Use Claude Code where you work
 
 Get Claude Code
 
-- [Desktop](https://www.claude.com/download)
+- [Desktop](https://www.anthropic.com/download)
 - [VS Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
 - [JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)
 - [On the web](https://claude.ai/code)
@@ -565,6 +565,6 @@ Get Claude Code
 
 curl -fsSL https://claude.ai/install.sh \| bash
 
-Or read the [documentation](../01-Getting-Started/overview.md)
+Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
-[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../01-Getting-Started/overview.md)
+[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)

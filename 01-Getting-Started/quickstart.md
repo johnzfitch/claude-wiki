@@ -2,9 +2,9 @@
 title: "Quickstart - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/quickstart"
 category: "01-Getting-Started"
-fetched_at: "2026-11-13T06:32:48Z"
-last_modified: "Fri, 13 Nov 2026 06:15:49 GMT"
-tags: ["claude-code", "getting-started"]
+fetched_at: "2026-11-25T06:25:09Z"
+last_modified: "Wed, 25 Nov 2026 06:19:16 GMT"
+tags: ["claude-code", "getting-started", "git"]
 ---
 
 ## On this page
@@ -38,10 +38,7 @@ Copy pageCopy page
 
 This quickstart covers Claude Code in your terminal: installing the CLI, signing in from your first session, and using it for common development tasks in your own project.
 
-
-[​](#before-you-begin)
-
-Before you begin
+## [](#before-you-begin)Before you begin
 
 Make sure you have:
 
@@ -52,12 +49,9 @@ Make sure you have:
 These cases are covered on other pages:
 
 - **Never used a terminal before**: start with the [terminal guide](../02-Claude-Code-CLI/terminal-guide.md)
-- **Want Claude Code somewhere other than the terminal**: Claude Code is also available on the [web](https://claude.ai/code), as a [desktop app](../16-Mobile-Desktop/desktop.md), in [VS Code](../03-IDE-Integrations/vs-code.md) and [JetBrains IDEs](../03-IDE-Integrations/jetbrains.md), in [Slack](../14-Connectors/slack.md), and in CI/CD with [GitHub Actions](../02-Claude-Code-CLI/github-actions.md) and [GitLab](../02-Claude-Code-CLI/gitlab-ci-cd.md). See [all interfaces](overview.md#use-claude-code-everywhere).
+- **Want Claude Code somewhere other than the terminal**: Claude Code is also available on the [web](https://claude.ai/code), as a [desktop app](../16-Mobile-Desktop/desktop.md), in [VS Code](../03-IDE-Integrations/vs-code.md) and [JetBrains IDEs](../03-IDE-Integrations/jetbrains.md), and in CI/CD with [GitHub Actions](../02-Claude-Code-CLI/github-actions.md) and [GitLab](../02-Claude-Code-CLI/gitlab-ci-cd.md). See [all interfaces](../02-Claude-Code-CLI/code-home.md#use-claude-code-everywhere).
 
-
-[​](#step-1-install-claude-code)
-
-Step 1: Install Claude Code
+## [](#step-1-install-claude-code)Step 1: Install Claude Code
 
 To install Claude Code, open a terminal and run the command for your system. If you haven’t used a terminal before, the [terminal guide](../02-Claude-Code-CLI/terminal-guide.md) shows how to open one and paste the command.
 
@@ -111,10 +105,7 @@ claude --version
 
 The command prints a version number followed by `(Claude Code)`.
 
-
-[​](#step-2-start-your-first-session)
-
-Step 2: Start your first session
+## [](#step-2-start-your-first-session)Step 2: Start your first session
 
 Open your terminal in any project directory and start Claude Code:
 
@@ -126,16 +117,13 @@ claude
 Replace `/path/to/your/project` with the path to the project you want to work on. Claude Code prompts you to log in on first use. For Claude subscription or Console accounts, follow the prompts to complete authentication in your browser. If you’ve set the `ANTHROPIC_API_KEY` environment variable and you approve the key when Claude Code asks whether to use it, Claude Code skips the login prompt. You can log in using any of these account types:
 
 - [Claude Pro, Max, Ultra, Team, or Enterprise](../17-Billing-Plans/pricing.md) (recommended)
-- [Claude Console](../04-API-Reference/Other/playground.md) (API access with pre-paid credits). On first login, a “Claude Code” workspace is automatically created in the Console for centralized cost tracking.
+- [Claude Console](../04-API-Reference/Other/playground.md) (API access with pre-paid credits)
 - [Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry](../02-Claude-Code-CLI/third-party-integrations.md) (enterprise cloud providers)
 - A self-hosted [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), if your organization runs one: your admin pre-configures the gateway URL, and `/login` opens directly on the **Cloud gateway** screen for you to sign in with corporate SSO
 
-Once logged in, your credentials are stored and you won’t need to log in again. Learn more in [Credential Management](../02-Claude-Code-CLI/authentication.md#credential-management). The Claude Code prompt appears with the version, current model, and working directory shown above it. Type `/help` for available commands or `/resume` to continue a previous conversation. To switch accounts later or re-authenticate, type `/login` inside the running session.
+Claude Code stores your login. Learn more in [Credential Management](../02-Claude-Code-CLI/authentication.md#credential-management). The Claude Code prompt appears with the version, current model, and working directory shown above it. Type `/help` for available commands or `/resume` to continue a previous conversation. To switch accounts later or re-authenticate, type `/login` inside the running session.
 
-
-[​](#step-3-ask-your-first-question)
-
-Step 3: Ask your first question
+## [](#step-3-ask-your-first-question)Step 3: Ask your first question
 
 Try one of these commands:
 
@@ -173,10 +161,7 @@ can Claude Code work with Docker?
 
 Claude Code reads your project files as needed. You don’t have to manually add context.
 
-
-[​](#step-4-make-your-first-code-change)
-
-Step 4: Make your first code change
+## [](#step-4-make-your-first-code-change)Step 4: Make your first code change
 
 Try a small task:
 
@@ -186,10 +171,7 @@ add a hello world function to the main file
 
 Claude Code finds the appropriate file and shows you the change. If it asks before making the change, select **Yes** to approve. The session’s [permission mode](../02-Claude-Code-CLI/permission-modes.md) sets which actions Claude can take without asking you first. Press `Shift+Tab` at any time to switch the permission mode of the session you’re in.
 
-
-[​](#step-5-use-git-with-claude-code)
-
-Step 5: Use Git with Claude Code
+## [](#step-5-use-git-with-claude-code)Step 5: Use Git with Claude Code
 
 Claude Code makes Git operations conversational:
 
@@ -215,10 +197,7 @@ show me the last 5 commits
 help me resolve merge conflicts
 ```
 
-
-[​](#step-6-fix-a-bug-or-add-a-feature)
-
-Step 6: Fix a bug or add a feature
+## [](#step-6-fix-a-bug-or-add-a-feature)Step 6: Fix a bug or add a feature
 
 Describe what you want in natural language:
 
@@ -232,10 +211,7 @@ Or fix existing issues:
 there's a bug where users can submit empty forms - fix it
 ```
 
-
-[​](#step-7-test-out-other-common-workflows)
-
-Step 7: Test out other common workflows
+## [](#step-7-test-out-other-common-workflows)Step 7: Test out other common workflows
 
 Try a few more prompts. You can ask Claude to refactor code, write tests, update documentation, or review your changes:
 
@@ -257,17 +233,11 @@ review my changes and suggest improvements
 
 Talk to Claude like you would a helpful colleague. Describe what you want to achieve, and it will help you get there.
 
-
-[​](#essential-commands)
-
-Essential commands
+## [](#essential-commands)Essential commands
 
 Here are the most important commands for daily use, grouped by where you run them.
 
-
-[​](#shell-commands)
-
-Shell commands
+### [](#shell-commands)Shell commands
 
 Run these from your terminal to start or resume Claude Code.
 
@@ -281,10 +251,7 @@ Run these from your terminal to start or resume Claude Code.
 
 See the [CLI reference](../02-Claude-Code-CLI/cli-reference.md) for the complete list of shell commands.
 
-
-[​](#session-commands)
-
-Session commands
+### [](#session-commands)Session commands
 
 Run these inside Claude Code after it starts.
 
@@ -296,10 +263,7 @@ Run these inside Claude Code after it starts.
 
 See the [commands reference](../02-Claude-Code-CLI/commands.md) for the complete list of session commands.
 
-
-[​](#pro-tips-for-beginners)
-
-Pro tips for beginners
+## [](#pro-tips-for-beginners)Pro tips for beginners
 
 For more, see [best practices](../02-Claude-Code-CLI/best-practices.md) and [common workflows](../02-Claude-Code-CLI/common-workflows.md).
 
@@ -336,10 +300,7 @@ Save time with shortcuts
 - Press ↑ for command history
 - Press `Shift+Tab` to cycle permission modes
 
-
-[​](#what’s-next)
-
-What’s next?
+## [](#what’s-next)What’s next?
 
 Now that you’ve learned the basics, explore more advanced features:
 
@@ -350,12 +311,15 @@ Now that you’ve learned the basics, explore more advanced features:
 
 See [advanced setup](setup.md) for installation options, manual updates, or uninstallation instructions.
 
-
-[​](#getting-help)
-
-Getting help
+## [](#getting-help)Getting help
 
 - **In Claude Code**: type `/help` or ask a “how do I” question
 - **Documentation**: browse the other guides on this site
 - **Courses**: take [Claude Code 101](https://academy.claude.com/courses/claude-code-101) and other free self-paced courses on [Claude Academy](https://academy.claude.com/)
 - **Community**: join the [Discord server](https://www.anthropic.com/discord) for tips and support
+
+
+Overview
+
+
+Changelog

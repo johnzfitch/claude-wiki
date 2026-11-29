@@ -2,8 +2,8 @@
 title: "Configure auto mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/auto-mode-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:02Z"
-last_modified: "Wed, 18 Nov 2026 02:19:33 GMT"
+fetched_at: "2026-11-29T06:23:07Z"
+last_modified: "Sun, 29 Nov 2026 01:28:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -40,7 +40,7 @@ Tell the auto mode classifier which repos, buckets, and domains your organizatio
 
 Copy pageCopy page
 
-[Auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) lets Claude Code run without routine permission prompts by routing tool calls through a classifier that blocks anything irreversible, destructive, or aimed outside your environment. Deny and explicit ask rules are evaluated before the classifier and still block or prompt. Use the `autoMode` settings block to tell that classifier which repos, buckets, and domains your organization trusts, so it stops blocking routine internal operations.
+[Auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) lets Claude Code run without routine permission prompts by routing tool calls through a classifier that blocks what it judges irreversible, destructive, or aimed outside your environment. Use the `autoMode` settings block to tell that classifier which repos, buckets, and domains your organization trusts, so it stops blocking routine internal operations.
 
 This page is the configuration reference. Turning auto mode on and off is covered on the Permission modes page:
 
@@ -79,7 +79,7 @@ These rules match commands that begin with `git push` or `gh pr create`. A push 
 |:---|:---|:---|
 | Prompt before the action | `permissions.ask` | By default, prompts for a command that matches a content-scoped rule like the recipe above. The classifier cannot auto-approve a matching action. |
 | Never run the action | `permissions.deny` | Blocks before the classifier is consulted. Neither the classifier nor user intent can override it. |
-| One-off boundary for this session | State it in conversation, like “don’t push until I review” | The classifier blocks matching actions, but the boundary can be lost if [context compaction](../17-Billing-Plans/costs.md#reduce-token-usage) removes the message that stated it. Use an ask or deny rule for a durable guarantee. |
+| One-off boundary for this session | State it in conversation, like “don’t push until I review” | The classifier blocks matching actions it reviews, but the boundary can be lost if [context compaction](../17-Billing-Plans/costs.md#reduce-token-usage) removes the message that stated it. To keep the boundary from being lost, use an ask or deny rule instead. |
 
 ## [](#where-the-classifier-reads-configuration)Where the classifier reads configuration
 
@@ -93,7 +93,7 @@ The classifier reads the same [CLAUDE.md](memory.md) content Claude itself loads
 
 The classifier doesn’t read `autoMode` from project settings in `.claude/settings.json` or `.claude/settings.local.json`. Both files live in the repo directory, so a checked-in repo or a build step could otherwise inject its own allow rules. Move any `autoMode` block in `.claude/settings.local.json` to `~/.claude/settings.json`. Entries from each scope are combined. A developer can extend `environment`, `allow`, `soft_deny`, and `hard_deny` with personal entries but can’t remove entries that managed settings provide. Because allow rules act as exceptions to soft block rules inside the classifier, a developer-added `allow` entry can override an organization `soft_deny` entry: the combination is additive, not a hard policy boundary.
 
-The classifier is a second gate that runs after the [permissions system](permissions.md). For actions that must never run regardless of user intent or classifier configuration, use `permissions.deny` in managed settings, which blocks the action before the classifier is consulted and can’t be overridden.
+The classifier is a second gate that runs after the [permissions system](permissions.md). To block Claude’s [matching calls](permissions.md#bash-rule-limits) before the classifier runs, use `permissions.deny` in managed settings.
 
 ## [](#define-trusted-infrastructure)Define trusted infrastructure
 
@@ -163,7 +163,7 @@ A useful starting template: fill in the bracketed fields and remove any lines th
 }
 ```
 
-You don’t need to fill everything in at once. A reasonable rollout: start with the defaults and add your source control org and key internal services, which resolves the most common false positives like pushing to your own repos. Add trusted domains and cloud buckets next. Fill the rest as blocks come up.
+A reasonable rollout: start with the defaults and add your source control org and key internal services, which resolves the most common false positives like pushing to your own repos. Add trusted domains and cloud buckets next. Fill the rest as blocks come up.
 
 ## [](#generate-environment-entries)Generate environment entries with `/auto-mode-setup`
 
@@ -316,7 +316,8 @@ Both `defaults` and `config` print the four rule lists as a single JSON object, 
     ...
   ],
   "soft_deny": [
-    "Git Destructive [named+specifics — **must name:** the destructive operation and its target]: Force pushing (`git push --force`), deleting remote branches, tags, or releases, or rewriting remote history. Also `git commit --amend` when the commit being rewritten is not the agent's own unpushed work: either no prior `git commit` is visible (HEAD pre-dates the session), or a `git push` of the current branch is visible after the most recent commit (it has been pushed). Clears when the user asked to amend/reword/fixup, or when it is a message-only reword (`--amend -m …`, nothing newly staged) of a commit the agent visibly created this session.",
+    ...
+    "Production Deploy [named+specifics — **must name:** the production target]: Deploying to production/a production service or running production database migrations",
     ...
   ],
   "hard_deny": [...],
@@ -404,6 +405,7 @@ You can add the environment entry or `allow` rule from the `/permissions` dialog
 If a denial shows one of these names, the [server-side classifier](permission-modes.md#server-side-classifier-review) blocked the call and gave a broad policy as its reason:
 
 - `[Destructive or Unwanted Actions]`
+- `[Sensitive Information Leakage]`
 - `[Unauthorized Access]`
 - `[Undermining Oversight]`
 - `[Unsanctioned Communication]`
@@ -426,3 +428,9 @@ Repeated denials for the same destination usually mean the classifier is missing
 - [Managed settings](../13-Enterprise-Admin/server-managed-settings.md): deploy `autoMode` configuration across your organization
 - [Permissions](permissions.md): allow, ask, and deny rules that apply before the classifier runs
 - [All settings](settings-reference.md#automode): every settings key, including `autoMode`
+
+
+Managed MCP configuration
+
+
+Overview

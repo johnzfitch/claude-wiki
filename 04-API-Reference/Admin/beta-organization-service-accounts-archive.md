@@ -2,7 +2,7 @@
 title: "Archive Service Account - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/service_accounts/archive"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:24:44Z"
+fetched_at: "2026-11-22T06:26:26Z"
 tags: ["api"]
 ---
 
@@ -249,6 +249,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -341,6 +349,16 @@ Named non-human identity within the caller's organization.
 
 A service account is a pure identity: name + org. Authorization lives on whatever references it (federation rules).
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Archive Service Account
 
 cURL
@@ -355,6 +373,8 @@ curl https://api.anthropic.com/v1/organizations/service_accounts/$SERVICE_ACCOUN
 ```
 
 Response 200
+
+
 
 
 
@@ -377,6 +397,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 

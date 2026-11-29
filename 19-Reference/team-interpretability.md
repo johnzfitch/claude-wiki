@@ -2,11 +2,11 @@
 title: "Interpretability \\ Anthropic"
 source_url: "https://www.anthropic.com/research/team/interpretability"
 category: "19-Reference"
-fetched_at: "2026-10-23T06:29:27Z"
+fetched_at: "2026-11-25T06:25:48Z"
 tags: ["news-research"]
 ---
 
-# The Interpretability team studies how large language models work internally as a foundation for AI safety. They seek to understand what happens inside neural networks so that we can better trust the models we build.
+# The Interpretability team studies how large language models work internally as a foundation for AI safety. We seek to understand what happens inside neural networks so that we can better trust the models we build.
 
 Team blog  
 [Visit](https://transformer-circuits.pub/)
@@ -179,42 +179,42 @@ See more
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ### Engineering
 
-27 posts
+29 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-34 posts
+38 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
 
 ### Societal Impacts
 
-24 posts
+30 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
@@ -228,42 +228,42 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ### Engineering
 
-27 posts
+29 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-34 posts
+38 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
 
 ### Societal Impacts
 
-24 posts
+30 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
@@ -273,3 +273,5 @@ Explores how AI can increase the pace of scientific progress through both resear
 35 posts
 
 Studies how large language models work internally as a foundation for AI safety.
+
+01/07

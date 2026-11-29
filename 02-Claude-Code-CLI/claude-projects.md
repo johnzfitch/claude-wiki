@@ -2,8 +2,8 @@
 title: "Let Claude coordinate ongoing work with Projects - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-projects"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:26Z"
-last_modified: "Tue, 17 Nov 2026 03:13:43 GMT"
+fetched_at: "2026-11-29T06:23:07Z"
+last_modified: "Sun, 29 Nov 2026 01:28:07 GMT"
 tags: ["claude-code"]
 ---
 
@@ -34,6 +34,7 @@ Back to top
   - [Decide which repositories to add](#decide-which-repositories-to-add)
   - [Add files and folders](#add-files-and-folders)
   - [What threads pick up from your repositories](#what-threads-pick-up-from-your-repositories)
+  - [Threads that skip repository skills](#threads-that-skip-repository-skills)
   - [Choose an environment for threads](#choose-an-environment-for-threads)
   - [Get skills, plugins, connectors, and tools into threads](#get-skills-plugins-connectors-and-tools-into-threads)
 - [Project settings reference](#project-settings-reference)
@@ -46,7 +47,7 @@ Back to top
 - [Troubleshooting](#troubleshooting)
   - [A thread looks stuck](#a-thread-looks-stuck)
   - [Threads guessed or stalled instead of asking](#threads-guessed-or-stalled-instead-of-asking)
-  - [Claude hasn’t responded](#claude-hasnt-responded)
+  - [Claude’s replies aren’t getting through](#claude-hasnt-responded)
   - [Repository access errors](#repository-access-errors)
   - [A thread hit the usage limit](#usage-limit-reached)
   - [Additional usage credits are required](#additional-usage-credits-are-required)
@@ -81,9 +82,9 @@ A project is worth creating when the work has a goal that outlasts one session a
 - **One goal across many repositories**: “Bring every service up to the new lint config.” Claude can run a thread per repository, each with its own pull request, and the [Overview pane](#see-what-needs-you-in-overview) shows which ones are ready for review.
 - **An area you keep feeding**: the bugs, stack traces, and review requests for one service, pasted into the conversation as they reach you. A pitfall you tell Claude to remember after one fix is in [project memory](#give-a-project-standing-context) for the next.
 - **A build or migration bigger than a session**: “Build what `docs/spec.md` describes” or “Move the app off the deprecated ORM.” The work splits into threads that each take a part, decisions you ask Claude to remember early on reach the later cloud threads, and the spec changes and bugs you find during the build go into the same conversation.
-- **Work that isn’t code**: a folder of contracts or a support-ticket export you keep coming back to with new questions, such as “find the ten most common integration mistakes in these tickets.” Upload the documents instead of adding a repository, and threads deliver each write-up as a file in the project’s [**Library**](#see-what-needs-you-in-overview).
+- **Work that isn’t code**: a folder of contracts or a support-ticket export you keep coming back to with new questions, such as “find the ten most common integration mistakes in these tickets.” Upload the documents instead of adding a repository, and threads deliver each write-up as a file in the project’s [**Context** tab](#see-what-needs-you-in-overview).
 
-In any of them you can send a batch of tasks, tell Claude to start without asking you to confirm, and walk away. When you’re back, you can find the threads that need you under [**Waiting on you**](#see-what-needs-you-in-overview). You can also ask Claude to put part of the work on a schedule as a [cloud scheduled task](web-scheduled-tasks.md). If one of these is your situation, [create a project](#create-a-project).
+In any of them you can send a batch of tasks, tell Claude to start without asking you to confirm, and walk away. When you’re back, you can find the threads that need you under [**Waiting on you**](#see-what-needs-you-in-overview). You can also ask Claude to put part of the work on a schedule as a [cloud scheduled task](code-claude-com-web-scheduled-tasks.md). If one of these is your situation, [create a project](#create-a-project).
 
 ### [](#when-something-else-fits-better)When something else fits better
 
@@ -91,10 +92,10 @@ A project still fits when only some tasks need your machine. Cloud threads work 
 
 - **One task that fits in a session**: “Fix the flaky login test.” Start a [cloud session](claude-code-on-the-web.md) yourself.
 - **Work where every task needs your machine**: a local database, a device emulator, or an API behind your VPN. Use a local session, or [agent view](../09-Agents-Patterns/agent-view.md) to run several at once. If the work only needs local files, upload them to the project instead.
-- **One task that repeats on a schedule with no conversation around it**: “Post a dependency report every Monday.” Create a [cloud scheduled task](web-scheduled-tasks.md) on its own.
+- **One task that repeats on a schedule with no conversation around it**: “Post a dependency report every Monday.” Create a [cloud scheduled task](code-claude-com-web-scheduled-tasks.md) on its own.
 - **Several people giving Claude work and steering it together in a Slack channel**: see [Claude Tag](https://claude.com/docs/claude-tag/overview).
 
-A project draws on the same plan limits as your other Claude Code sessions and uses them faster. [Usage and cost](#usage-and-cost) covers what draws on your plan and how to keep it down.
+A project uses your plan faster than a single session does. [Usage and cost](#usage-and-cost) covers what draws on your plan and how to keep it down.
 
 ## [](#how-a-project-is-organized)How a project is organized
 
@@ -104,7 +105,7 @@ A project is one coordinating conversation with Claude plus the threads it start
 - **Threads**: the workers. Each is a separate session with its own context window that does one piece of work and reports back to the conversation when it finishes. A cloud thread works on its own branch and opens a pull request when the work calls for one.
 - **What every cloud thread starts with**:
   - The project’s repositories and files, plus its [instructions and memory](#give-a-project-standing-context)
-  - The `CLAUDE.md` in [each of the project’s repositories](#what-threads-pick-up-from-your-repositories), but not the repositories’ skills, `.claude/settings.json`, or `.mcp.json`
+  - The `CLAUDE.md` in [each of the project’s repositories](#what-threads-pick-up-from-your-repositories), but not the repositories’ `.mcp.json` servers or `.claude/settings.json` hooks, permission rules, and `env`
   - The [connectors](#get-skills-plugins-connectors-and-tools-into-threads) on your claude.ai account
   - A [cloud environment](#choose-an-environment-for-threads) that sets its network access, environment variables, network secrets, and installed tools
 - **The Overview pane**: where you [see all the threads at once](#see-what-needs-you-in-overview) and which of them need you.
@@ -124,19 +125,19 @@ Either way, [check the prerequisites](#check-the-prerequisites) first.
 
 Before you create a project, check your plan, your GitHub setup, and what the work needs to reach:
 
-- **Plan**: you’re on Pro, Max, or Ultra, and **Projects** shows in your sidebar, directly or under **More**. Select **Projects** and check that it offers **New project** or **Get started**.
+- **Plan**: you’re on Pro, Max, or Ultra, and **Projects** shows in your sidebar, directly or under **More**. Select **Projects** and check that it offers **New project**.
 - **GitHub, if the project will work on code**: your code is on github.com rather than GitHub Enterprise Server, GitLab, or Bitbucket, your connected GitHub account has push access to it, and the Claude GitHub App is installed on it. If you connected GitHub with [`/web-setup`](web-quickstart.md#connect-from-your-terminal), that token lets your other cloud sessions reach a repository but isn’t enough for a project’s cloud threads, which need the Claude GitHub App. [Set up GitHub access](#set-up-github-access) has the steps.
 - **Network access, secrets, and tools**: for cloud threads, these come from the project’s [cloud environment](#choose-an-environment-for-threads). The default environment already reaches [common package registries](cloud-environments.md#default-allowed-domains), so check this only if the work needs other domains, a secret, or a tool that isn’t preinstalled. If the work needs an MCP server, check that it shows as connected in your [claude.ai connectors](https://claude.ai/customize/connectors).
 
 ### [](#start-a-new-project-from-scratch)Start a new project from scratch
 
-Starting a project from scratch means opening the **New project** dialog, naming the stream of work, and optionally giving it a goal and the repositories and files it works on. Only the name is required, so you can create the project first and fill in the rest as the work takes shape.
+Starting a project from scratch means opening the **New project** dialog, naming the stream of work, and optionally giving it a goal and the repositories and files it works on.
 
 1
 
 Open Projects
 
-At [claude.ai/code](https://claude.ai/code) or in the Code tab of the desktop app, select **Projects** in the left sidebar, or under **More** there. In a browser you can also go straight to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse). Then select **New project**. If the button reads **Get started** instead, select it and first upgrade or archive the existing claude.ai projects it lists.
+At [claude.ai/code](https://claude.ai/code) or in the Code tab of the desktop app, select **Projects** in the left sidebar, or under **More** there. In a browser you can also go straight to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse). Then select **New project**.
 
 2
 
@@ -209,7 +210,7 @@ Before you send a new project a batch of work, set it up so the first threads co
 
 1.  [Write project instructions](#write-project-instructions): the brief every thread starts from, such as which branch to target, how a thread checks its work, and what needs your go-ahead.
 2.  Send one small piece of the real work, or start one of the threads Claude suggested if it offered any, and open the thread when it finishes to see how it reports back and what it did on its branch. If it assumed something wrong or couldn’t reach what it needed, [Threads guessed or stalled instead of asking](#threads-guessed-or-stalled-instead-of-asking) covers where to fix that.
-3.  Check **Thread model** and **Thread effort** in **Project settings \> General**. A new project runs every thread on Opus at high effort, which draws on your plan fastest; [Choose models and let Claude manage context](#choose-models-and-let-claude-manage-context) covers the alternatives.
+3.  Check **Threads** in **Project settings \> General**, which sets the model and effort for new threads. A new project runs every thread on Opus at medium effort; [Choose models and let Claude manage context](#choose-models-and-let-claude-manage-context) covers the alternatives.
 4.  Ask Claude to [propose threads before starting them and to run a few at a time](#tune-how-claude-runs-a-project), and drop those limits once a few threads come back the way you want.
 
 ### [](#send-work-and-read-results)Send work and read results
@@ -220,7 +221,7 @@ Claude decides where each message you send in the conversation goes:
 - New work goes to a new thread or to a thread already working in that area, and Claude tells you which. Each new thread shows up in the conversation, and you click it to open the thread.
 - Several unrelated tasks in one message become separate threads.
 
-If Claude routes something differently than you wanted, say so. [Tune how Claude runs a project](#tune-how-claude-runs-a-project) lists things you can tell it, such as reusing an existing thread for follow-ups or answering in place instead of starting a thread. A thread’s full results stay in the thread, so open the thread to read them. Files a thread produced are also in the project’s [**Library**](#see-what-needs-you-in-overview). Sometimes Claude proposes threads instead of starting them, in a **Suggested threads** list. Click the arrow on a suggestion to start that thread. When several are listed, a button under the list starts all of them.
+If Claude routes something differently than you wanted, say so. [Tune how Claude runs a project](#tune-how-claude-runs-a-project) lists things you can tell it, such as reusing an existing thread for follow-ups or answering in place instead of starting a thread. A thread’s full results stay in the thread, so open the thread to read them. Files a thread produced are also in the project’s [**Context** tab](#see-what-needs-you-in-overview). Sometimes Claude proposes threads instead of starting them, in a **Suggested threads** list. Click the arrow on a suggestion to start that thread. When several are listed, a button under the list starts all of them.
 
 ### [](#review-a-thread’s-pull-request)Review a thread’s pull request
 
@@ -234,7 +235,7 @@ To change when threads open pull requests, for example only when you ask, or whi
 
 ### [](#see-what-needs-you-in-overview)See what needs you in Overview
 
-The Overview pane beside the conversation tracks the project’s threads. It’s already open the first time you open a new project. To reopen it after you close it, click the **Threads** button in the project header. The button shows a dot when a thread is waiting on you. In the desktop app, a notification appears by default when Claude posts in the conversation, a thread hits an error, or a thread needs your input. None appears while you’re viewing the project. To also get one each time a thread finishes a turn, or to turn them off for a project, choose **Notifications** in the project’s sidebar menu. In a browser, check the dot on the **Threads** button. The pane’s **Threads** view groups threads by state:
+The Overview pane beside the conversation tracks the project’s threads. It’s already open the first time you open a new project. To reopen it after you close it, click the side panel button at the top right of the project. While the pane is closed, the button shows a dot when a thread is waiting on you. In the desktop app, a notification appears by default when Claude posts in the conversation, a thread hits an error, or a thread needs your input. None appears while you’re viewing the project. To also get one each time a thread finishes a turn, or to turn them off for a project, choose **Notifications** in the project’s sidebar menu. In a browser, check the dot on that side panel button. The pane’s **Threads** tab groups threads by state:
 
 | Group | What’s in it |
 |:---|:---|
@@ -245,26 +246,26 @@ The Overview pane beside the conversation tracks the project’s threads. It’s
 | **Idle** | Threads that finished and aren’t waiting on anything |
 | **Resolved** | Threads marked done: by you from the thread’s menu, by Claude once you’ve taken the last step, such as merging its pull request, or automatically after a week with no activity. You can reopen one from the same menu |
 
-Open the project’s files and scheduled tasks in the pane from the project header:
+Open the project’s files and scheduled tasks in the pane:
 
-- **Library**: the files and folders you added and the files that threads produced. Click the **Library** button beside **Threads**.
-- **Scheduled tasks**: the [cloud scheduled tasks](web-scheduled-tasks.md) Claude set up from this project. Select it in the header’s **⋯** menu.
+- **Context**: the files and folders you added and the files that threads produced. Click the **Context** tab beside **Threads**.
+- **Scheduled tasks**: the [cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) Claude set up from this project. Select it from the **+** after the tabs.
 
 ### [](#open-a-thread-when-you-need-control)Open a thread when you need control
 
-Click a thread in the conversation or its row in Overview to open the thread in the Overview pane. From there you can:
+Click a thread in the conversation or its row in the **Threads** tab to open the thread in the Overview pane. From there you can:
 
-- Read what Claude did, step by step.
+- Read Claude’s messages and see what the thread is working on now.
 - Steer the task by writing in the thread’s own message box. A message there goes straight to that thread, while a follow-up in the project conversation reaches it only when Claude matches the follow-up to that thread.
 - Answer a permission prompt the thread is waiting on.
-- Interrupt the thread with **Stop**, which replaces the send button while the thread is working, or by pressing Esc.
+- Interrupt the thread with **Stop**, which replaces the send button while the thread is working.
 
 ### [](#choose-models-and-let-claude-manage-context)Choose models and let Claude manage context
 
-Set models and effort in **Project settings \> General**. A new project runs Opus everywhere, with high [effort](model-config.md#adjust-effort-level) for threads and low effort for the conversation:
+Set models and thread effort in **Project settings \> General**. A new project runs Opus everywhere, with medium [effort](model-config.md#adjust-effort-level) for threads and low effort for the conversation:
 
-- **Thread model** and **Thread effort** apply to threads. To use a different model for one task, ask for it in the task; for a thread already running, use that thread’s model picker.
-- **Coordinator model** and **Coordinator effort** apply to Claude in the project conversation.
+- **Threads** sets the model and effort for new threads. To use a different model for one task, ask for it in the task; for a thread already running, use that thread’s model picker.
+- **Coordinator** sets the model for Claude in the project conversation.
 
 You don’t manage context windows in a project. Threads compact automatically, and the conversation works from recent messages, recent threads, and project memory rather than its full history, so it keeps going for as long as the project runs. Put anything that must never be dropped in [project memory](#give-a-project-standing-context). If one thread outgrows its context, it shows [Claude ran out of context on this turn](#context-limit).
 
@@ -301,7 +302,7 @@ Connect the folder
 
 On the computer that has the folder the task needs, make it available through Remote Control in one of two ways. Both need Claude Code v2.1.280 or later on that computer.
 
-- **In the Claude desktop app**: open **Settings \> Code** or **Settings \> Claude Code** and turn on **Use this computer from your phone and claude.ai**. Add the folder to the list under that switch. Threads can run on this computer while the app is open.
+- **In the Claude desktop app**: open **Settings \> Code** or **Settings \> Claude Code** and turn on **Let your phone and claude.ai start sessions here**. Add the folder to the list under that switch. Threads can run on this computer while the app is open.
 - **In a terminal**: run `claude remote-control` in the folder and leave it running. In a git repository, add `--spawn worktree` to give each thread there its own [worktree](worktrees.md) instead of the folder itself.
 
 2
@@ -312,11 +313,11 @@ In the project conversation, choose **Work locally** from the **+** menu, or **W
 
 3
 
-Allow it on the card
+Allow the folder if Claude asks
 
-Claude answers with an **Allow Claude to work in a folder on your computer** card. Pick the folder if you connected several. Two threads working in one folder at the same time can overwrite each other’s changes. If the folder is a git repository, you can turn on **Worktree** in the folder’s options to give this thread its own worktree instead. Then click **Allow once**.
+For a folder outside **Folders Claude can use without asking** in **Project settings \> Environment**, Claude answers with an **Allow Claude to work in a folder on your computer** card. If the card lists several folders, pick one.Two threads working in one folder at the same time can overwrite each other’s changes. If the folder is a git repository, you can turn on **Worktree** in the folder’s options to give this thread its own worktree instead. Then click **Allow once** on the card.
 
-The thread runs in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), so Claude runs commands and edits files in that folder without asking you each time. If auto mode is unavailable or turned off in that computer’s Claude Code, the thread runs without it, and any permission prompt it raises waits for your answer in the thread, as [Unblock a thread waiting on approval](#unblock-a-thread-waiting-on-approval) describes. To run the thread in another mode, start `claude remote-control` with [`--settings`](remote-control.md#start-a-remote-control-session). Then [`permissions.defaultMode`](permission-modes.md#start-in-a-different-mode), in that file or in that computer’s settings, can pick another mode. While the thread runs, a laptop icon in its header shows whether your computer is connected. Click it to see which folder the thread is using or to turn the connection off. The thread pauses while that computer is asleep, and stops if the desktop app or `claude remote-control` quits.
+The thread runs in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), so Claude runs commands and edits files in that folder without asking you each time. If auto mode is unavailable or turned off in that computer’s Claude Code, the thread runs without it, and any permission prompt it raises waits for your answer in the thread, as [Unblock a thread waiting on approval](#unblock-a-thread-waiting-on-approval) describes. To run the thread in another mode, start `claude remote-control` with [`--settings`](remote-control.md#start-a-remote-control-session) and a file that sets [`disableAutoMode`](settings-reference.md#disableautomode) to `"disable"`. Then [`permissions.defaultMode`](permission-modes.md#start-in-a-different-mode), in that file or in that computer’s settings, can pick another mode, such as `default`, `plan`, or `dontAsk`. While the thread runs, a laptop icon in its header shows whether your computer is connected. Click it to see which folder the thread is using or to turn the connection off. The thread pauses while that computer is asleep, and stops if the desktop app or `claude remote-control` quits.
 
 - **To get the thread going again**: see [Lost contact with your folder](#lost-contact-with-your-folder)
 - **To keep the computer from sleeping on its own**: in the desktop app, turn on **Keep this computer awake for Remote Control** in **Settings \> Code** or **Settings \> Claude Code**
@@ -329,13 +330,13 @@ Project memory, project instructions, and the project’s repositories, files, a
 |:---|:---|:---|
 | Project memory | Notes Claude keeps about the project, such as requirements, decisions, and pitfalls, stored as files. Every cloud thread reads the index file `MEMORY.md` when it starts and opens the other files when it needs them | Ask Claude in the project conversation or any cloud thread to remember a requirement, a decision, or a pitfall, or to forget one. Read, edit, and delete the files in **Project settings \> Memory** |
 | Project instructions | Text sent to each new thread and to Claude in the project conversation, up to 16,000 characters. [Write project instructions](#write-project-instructions) covers what to put in it | **Project settings \> Memory \> Project instructions**, or ask Claude to change the instructions |
-| Repositories, files, and environment | The repositories every cloud thread clones, the folders and files it can read under `/mnt/project-files`, and the cloud environment it runs in | Repositories and environment in **Project settings \> Environment**, or ask Claude in the conversation to add a repository to the project. [Files and folders](#add-files-and-folders) from **Add** in the project’s [**Library**](#see-what-needs-you-in-overview) |
+| Repositories, files, and environment | The repositories every cloud thread clones, the folders and files it can read under `/mnt/project-files`, and the cloud environment it runs in | Repositories and environment in **Project settings \> Environment**, or ask Claude in the conversation to add a repository to the project. [Files and folders](#add-files-and-folders) from **Add context** in the project’s [**Context** tab](#see-what-needs-you-in-overview) |
 
-**Project settings \> Memory** lists these files under **Auto memory**, because Claude writes them itself as it works in the project. They’re separate from the [auto memory](memory.md) Claude Code keeps on your machine, even though both use a `MEMORY.md` index. Project memory is also separate from the `CLAUDE.md` files in the project’s repositories. Each cloud thread still reads those `CLAUDE.md` files from its clone when it starts, so put instructions about a repository in its `CLAUDE.md` and notes about the project in project memory.
+**Project settings \> Memory** lists these files under **Auto memory**, because Claude writes them itself as it works in the project. They’re separate from the [auto memory](memory.md) Claude Code keeps on your machine, even though both use a `MEMORY.md` index. Project memory is also separate from the `CLAUDE.md` files in the project’s repositories. Each cloud thread still reads those `CLAUDE.md` files from its clone when it starts, so put instructions about a repository in its `CLAUDE.md` and notes about the project in project memory. If memory is off in your [claude.ai settings](https://claude.ai/settings/capabilities?highlight=memory), Claude can’t read or save project memory. Turn it on there, then [restart Claude](#claude-hasnt-responded) and start a new thread.
 
 ### [](#write-project-instructions)Write project instructions
 
-Project instructions are the brief every new thread starts from. Select **Settings** in the **⋯** menu in the project header to open **Project settings**, then go to **Memory \> Project instructions**. A useful brief covers:
+Project instructions are the brief every new thread starts from. Click the gear in the project header to open **Project settings**, then go to **Memory \> Project instructions**. A useful brief covers:
 
 - What the project is for
 - Where the work happens: which repositories, which branch to start from, how to name pull requests
@@ -358,16 +359,16 @@ Rules about one repository, such as its build commands, belong in that repositor
 
 ### [](#decide-which-repositories-to-add)Decide which repositories to add
 
-The repositories you add to a project come with their code and `CLAUDE.md` in every cloud thread, but [not their skills, `.claude/settings.json`, or `.mcp.json`](#what-threads-pick-up-from-your-repositories). Repositories you don’t add are still within reach: a cloud thread can add one to itself when its task needs it. Most projects use both:
+Every cloud thread starts with the code and `CLAUDE.md` of the repositories you add to the project, but [not their `.mcp.json` servers or `.claude/settings.json` hooks, permission rules, and `env`](#what-threads-pick-up-from-your-repositories). Repositories you don’t add are still within reach: a cloud thread can add one to itself when its task needs it. Most projects use both:
 
 - **Add it to the project**, in the **New project** dialog, in **Project settings \> Environment**, or by asking Claude in the conversation to add it to the project. Every cloud thread from then on clones it and starts with its `CLAUDE.md` loaded, whether or not the task touches it.
 - **Leave it off and let threads add it when needed.** A cloud thread whose task needs a repository the project doesn’t have can add it to itself, and a note in the thread says it was added to this thread only. The clone happens partway through the task, so that repository’s `CLAUDE.md` wasn’t there when the thread started. The next thread starts without it. A repository added this way needs the same [prerequisites](#check-the-prerequisites) as a project repository: the Claude GitHub App installed on it and push access from your GitHub account.
 
-A project doesn’t need a repository at all. Its cloud threads can still research, write documents, and write and run code in their own sandbox. They deliver files to the project’s **Library**. Any of its cloud threads can still add a repository to itself when a task calls for one. Once the project has repositories, Claude can only add repositories from a GitHub owner the project already uses, whether it adds one to the project or a thread adds one to itself. To bring in a repository from a different owner, add it to the project yourself in **Project settings \> Environment**. For a project that spans many repositories, such as one feature with server, web, mobile, and desktop code, add the one or two repositories nearly every task touches and name the others in [project instructions](#write-project-instructions) so Claude knows where the rest of the code lives. Cloud threads then start small and pull in the other repositories only for the tasks that need them.
+A project doesn’t need a repository at all. Its cloud threads can still research, write documents, and write and run code in their own sandbox. They deliver files to the project’s **Context** tab. Any of its cloud threads can still add a repository to itself when a task calls for one. Once the project has repositories, Claude can only add repositories from a GitHub owner the project already uses, whether it adds one to the project or a thread adds one to itself. To bring in a repository from a different owner, add it to the project yourself in **Project settings \> Environment**. For a project that spans many repositories, such as one feature with server, web, mobile, and desktop code, add the one or two repositories nearly every task touches and name the others in [project instructions](#write-project-instructions) so Claude knows where the rest of the code lives. Cloud threads then start small and pull in the other repositories only for the tasks that need them.
 
 ### [](#add-files-and-folders)Add files and folders
 
-Add the files and folders you want threads to read in the **New project** dialog’s **Context** field, or afterward with **Add** in the project’s [**Library**](#see-what-needs-you-in-overview). These limits apply to what you add:
+Add the files and folders you want threads to read in the **New project** dialog’s **Context** field, or afterward with **Add context** in the project’s [**Context** tab](#see-what-needs-you-in-overview). These limits apply to what you add:
 
 - **Files you upload at claude.ai/code or in the desktop app**: up to 1,000 files and 2 GB at a time, with a single file up to 480 MB.
 - **Folders you upload**: hidden files and `node_modules` aren’t added. A project holds up to 10 folders and Google Drive folders combined, and single files don’t count toward that limit.
@@ -375,18 +376,24 @@ Add the files and folders you want threads to read in the **New project** dialog
 
 ### [](#what-threads-pick-up-from-your-repositories)What threads pick up from your repositories
 
-Cloud threads load each repository’s `CLAUDE.md` instructions but not its skills, `.mcp.json` servers, or `.claude/settings.json`, whether the project has one repository or several.
+Cloud threads can load each repository’s skills, agents, and commands. A cloud thread starts with each repository’s `CLAUDE.md` instructions, but not the repositories’ `.mcp.json` servers or `.claude/settings.json` hooks, permission rules, and `env`.
 
 | In each repository | In a cloud thread |
 |:---|:---|
-| `CLAUDE.md`, `.claude/CLAUDE.md`, and `.claude/rules/` at the repository root | Loaded from every repository when the thread starts. `CLAUDE.md` files in subdirectories and [path-specific rules](memory.md#path-specific-rules) aren’t loaded |
-| Skills under `.claude/skills/` | Not loaded. Enable the skill for your claude.ai account instead, as [Get skills, plugins, connectors, and tools into threads](#get-skills-plugins-connectors-and-tools-into-threads) describes |
-| Agents and commands under `.claude/` | Not loaded. To use them, [run the thread on your own computer](#run-a-thread-on-your-own-computer) |
+| `CLAUDE.md`, `.claude/CLAUDE.md`, and `.claude/rules/` at the repository root | Loaded from every repository when the thread starts. [Path-specific rules](memory.md#path-specific-rules) don’t load at the start |
+| Skills, agents, and commands under `.claude/` | Loaded from every repository, except in [threads that skip them](#threads-that-skip-repository-skills) |
 | MCP servers in `.mcp.json` | Not loaded. Use the connectors on your claude.ai account instead, as [Get skills, plugins, connectors, and tools into threads](#get-skills-plugins-connectors-and-tools-into-threads) describes |
-| Plugins enabled in `.claude/settings.json` | Not loaded. Add the plugin in **Project settings \> Plugins** instead |
 | Permission rules in `.claude/settings.json` | Not applied. Approve tool calls inside the thread, as [Unblock a thread waiting on approval](#unblock-a-thread-waiting-on-approval) describes, or [run the thread on your own computer](#run-a-thread-on-your-own-computer) |
 | Hooks in `.claude/settings.json` | Not run. To use your hooks, [run the thread on your own computer](#run-a-thread-on-your-own-computer) |
 | `env` in `.claude/settings.json` | Not applied. Set environment variables in the [cloud environment](#choose-an-environment-for-threads) |
+
+#### [](#threads-that-skip-repository-skills)Threads that skip repository skills
+
+A cloud thread doesn’t load its repositories’ skills, agents, or commands in cases such as these:
+
+- **Older thread**: if the thread started before October 1, 2026, ask Claude to start a new one
+- **Repository name that starts with a dot**: if any of the thread’s repositories has one, such as `.github`, [run the thread as a Remote Control session](#run-a-thread-on-your-own-computer). For skills, you can also [enable them for your claude.ai account](#get-skills-plugins-connectors-and-tools-into-threads).
+- **Self-hosted environment**: [add your skills, agents, and commands to the runner image](../13-Enterprise-Admin/self-hosted-environments-configuration.md#how-each-session%E2%80%99s-config-is-assembled)
 
 ### [](#choose-an-environment-for-threads)Choose an environment for threads
 
@@ -396,8 +403,8 @@ Every new cloud thread starts in the project’s [cloud environment](cloud-envir
 
 Cloud threads don’t have the skills, MCP servers, plugins, and tools installed only on your machine. A thread that Claude runs on your machine through [Remote Control](remote-control.md) uses what’s installed there. To make each of these available to cloud threads:
 
-- Skills: enable them for your claude.ai account, and cloud threads load the [skills you enable there](../08-Plugins-Skills/skills.md#skills-in-cowork-and-cloud-sessions), apart from [some threads in a self-hosted environment](../13-Enterprise-Admin/self-hosted-environments-configuration.md#how-each-session%E2%80%99s-config-is-assembled). Skills committed to a repository’s `.claude/skills/` don’t load in cloud threads.
-- Plugins: add them in **Project settings \> Plugins**; they load into each new cloud thread. Plugins that a repository declares in its `.claude/settings.json` [don’t load in cloud threads](cloud-environments.md#what-carries-over-from-your-setup).
+- Skills: enable them for your claude.ai account, and cloud threads load the [skills you enable there](../08-Plugins-Skills/skills.md#skills-in-cowork-and-cloud-sessions), apart from [some threads in a self-hosted environment](../13-Enterprise-Admin/self-hosted-environments-configuration.md#how-each-session%E2%80%99s-config-is-assembled). For skills committed to a repository, see [What threads pick up from your repositories](#what-threads-pick-up-from-your-repositories).
+- Plugins: enable them for your claude.ai account at [claude.ai/customize/plugins](https://claude.ai/customize/plugins), and the cloud threads that Claude starts load them.
 - MCP servers: cloud threads get their MCP tools from the connectors on your claude.ai account, which are MCP servers you connect once at [claude.ai/customize/connectors](https://claude.ai/customize/connectors). Every cloud thread can use all of them with no per-project setup. The project conversation itself has no connectors, so send work that needs one as a task for a cloud thread. [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code) lists the rules for cloud sessions and the settings that turn connectors off.
 - Command-line tools and packages: install them in the environment’s [setup script](cloud-environments.md#setup-scripts).
 
@@ -405,26 +412,26 @@ To see which connectors a running cloud thread has at claude.ai/code, open the t
 
 ## [](#project-settings-reference)Project settings reference
 
-You change project settings at claude.ai/code or in the desktop app, not in `settings.json`. Open **Project settings** from **Settings** in the project’s sidebar menu or in the project header’s **⋯** menu. Settings save as you change them; a text field you’re editing, such as the goal or instructions, shows **Save changes** and **Discard** until you leave it. Changes to instructions, repositories, plugins, and environment in **Project settings** reach new threads, not threads already running.
+You change project settings at claude.ai/code or in the desktop app, not in `settings.json`. Open **Project settings** from **Settings** in the project’s sidebar menu or from the gear in the project header. Settings save as you change them; a text field you’re editing, such as the goal or instructions, shows **Save changes** and **Discard** until you leave it. Changes to instructions, repositories, and environment in **Project settings** reach new threads, not threads already running.
 
 | Setting | Section | What it controls |
 |:---|:---|:---|
 | Name, icon, and goal | General | The project’s name and icon in the sidebar, and its one-line goal |
-| Coordinator model and effort | General | The model and [effort level](model-config.md#adjust-effort-level) for Claude in the project conversation |
-| Thread model and effort | General | The model and effort level for threads |
+| Coordinator | General | The model for Claude in the project conversation |
+| Threads | General | The model and [effort level](model-config.md#adjust-effort-level) for new threads |
 | Project instructions | Memory | [Standing rules](#give-a-project-standing-context) every new thread receives |
 | Project repositories | Environment | The repositories new cloud threads clone |
 | Cloud environment | Environment | The [cloud environment](#choose-an-environment-for-threads) new cloud threads run in |
-| Plugins | Plugins | The plugins that load into each new cloud thread |
-| Usage | Usage | [Token use](#usage-and-cost) by thread and by model |
+| Usage | Usage | [Token use](#usage-and-cost) by thread |
 | Memory | Memory | The project’s [memory files](#give-a-project-standing-context) |
-| Auto-continue when usage limits reset | General | Whether a thread or the project conversation that [stops at a usage limit](#usage-limit-reached) continues on its own when the limit resets. On by default. |
-| Restart Claude | General | Restarts the project conversation when [Claude stops responding there](#claude-hasnt-responded) |
-| Pause, Archive, Delete | General | Stops, hides, or removes the project; see [Pause, archive, or delete a project](#pause-archive-or-delete-a-project) |
+| Continue threads automatically when usage limits reset | General | Whether a thread or the project conversation that [stops at a usage limit](#usage-limit-reached) continues on its own when the limit resets. On by default. |
+| Restart Claude | Advanced | Restarts the project conversation when [Claude stops responding there](#claude-hasnt-responded) |
+| Pause | Advanced | Pauses the project; see [Pause, archive, or delete a project](#pause-archive-or-delete-a-project) |
+| Archive, Delete | General | Hides or removes the project; see [Pause, archive, or delete a project](#pause-archive-or-delete-a-project) |
 
 ### [](#pause-archive-or-delete-a-project)Pause, archive, or delete a project
 
-All three controls are at the bottom of **Project settings \> General**:
+**Pause** is in **Project settings \> Advanced**. **Archive** and **Delete** are at the bottom of **General**:
 
 - **Pause**: stops everything at once. Every running thread and the conversation are interrupted, no new threads start, scheduled tasks don’t run, and the project doesn’t accept messages until you resume it. Click **Resume** in the same place or on the banner above the project’s message box; a paused thread continues when you send it a message after that.
 - **Archive**: hides the project from the sidebar and archives its threads, which stops any thread that was running or watching a pull request. Scheduled tasks in the project don’t run while it’s archived. To bring the project back, open it from the Projects page and click **Unarchive**. Its threads stay archived until you unarchive them individually from the session list.
@@ -432,7 +439,7 @@ All three controls are at the bottom of **Project settings \> General**:
 
 ## [](#usage-and-cost)Usage and cost
 
-Project usage counts against the same [plan limits](errors.md#youve-hit-your-session-limit) as your other Claude Code sessions, and a project can’t spend past those limits on its own. A thread that stops at your plan’s limit waits and by default continues on its own when the limit resets. Its work then counts against your next usage window. To keep threads from continuing, see [A thread hit the usage limit](#usage-limit-reached). Work goes past your plan’s limits only if you have turned on [usage credits](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription) for your account. A thread can’t turn them on for you.
+A thread that stops at your plan’s limit waits and by default continues on its own when the limit resets. Its work then counts against your next usage window. To keep threads from continuing, see [A thread hit the usage limit](#usage-limit-reached). Work goes past your plan’s limits only if you have turned on [usage credits](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription) for your account.
 
 ### [](#what-draws-on-your-plan)What draws on your plan
 
@@ -446,10 +453,10 @@ A project with no running threads, no watched pull requests, and no new messages
 
 ### [](#see-and-reduce-a-project’s-usage)See and reduce a project’s usage
 
-Open **Usage** in **Project settings** to see token use by thread and by model, and how much went to the project conversation. To bring it down:
+Open **Usage** in **Project settings** to see token use by thread and how much went to the project conversation. To bring it down:
 
 - On Pro, Max, and Ultra within your plan’s limits, the [cache lifetime](prompt-caching.md#cache-lifetime) is an hour. A thread that has been idle longer than that re-reads its whole conversation before doing anything when a follow-up reaches it. For new work, ask Claude to start a fresh thread, which can use less than reviving a large old one.
-- For work that doesn’t need the largest model, [choose a smaller model or a lower effort level](#choose-models-and-let-claude-manage-context) for threads, the conversation, or both.
+- For work that doesn’t need the largest model, [choose a smaller model](#choose-models-and-let-claude-manage-context), or a lower effort level for threads.
 - Ask Claude in the project conversation to run fewer threads at a time, or to answer small questions itself instead of starting a thread.
 
 ## [](#how-projects-relate-to-other-claude-code-features)How projects relate to other Claude Code features
@@ -458,7 +465,7 @@ Several Claude Code features let more than one session work at the same time, so
 
 - **Claude Tag**: [Claude Tag](https://claude.com/docs/claude-tag/overview) is Claude in your team’s Slack channels, on Team and Enterprise plans. Anyone in a channel can give it work, everyone in the channel sees and steers it, and it uses connections an admin set up for that channel. Projects are on Pro, Max, and Ultra. A project is yours alone: you’re the only one who sends it work or sees its threads, and it uses your own GitHub access and connectors. [How Claude Tag differs from Cowork and Claude Code](https://claude.com/docs/claude-tag/concepts/how-it-works#how-claude-tag-differs-from-cowork-and-claude-code) has the side-by-side.
 - **Cloud sessions**: every thread is a [cloud session](claude-code-on-the-web.md) unless you ask Claude to run it on your machine. Either way, Claude starts and tracks it instead of you. You can also bring the work of a cloud session you started yourself into a project: choose [**Continue in project**](#start-from-an-existing-cloud-session) in that session’s sidebar menu.
-- **Scheduled tasks**: when you ask for scheduled work in a project, Claude creates a [cloud scheduled task](web-scheduled-tasks.md) that runs as threads in that project and appears in its **Scheduled tasks** view. Scheduled tasks you create outside a project keep working on their own.
+- **Scheduled tasks**: when you ask for scheduled work in a project, Claude creates a [cloud scheduled task](code-claude-com-web-scheduled-tasks.md) that runs as threads in that project and appears in its **Scheduled tasks** view. Scheduled tasks you create outside a project keep working on their own.
 - **Remote Control**: [Remote Control](remote-control.md) connects claude.ai to a Claude Code session running on your machine. When you ask Claude in a project to run a thread on your computer, the project [uses Remote Control to do it](#run-a-thread-on-your-own-computer).
 - **Local sessions and agent view**: a session you start yourself in your terminal, IDE, or the desktop app’s local environment stays outside your projects, though you can [bring its work into one](#start-from-an-existing-cloud-session). [Agent view](../09-Agents-Patterns/agent-view.md) is a screen for tracking several local sessions side by side, and you still start each one and give it its task yourself.
 - **Worktrees**: a [worktree](worktrees.md) gives each local session its own working copy of a repository. Cloud threads don’t need them: each clones its repositories into its own cloud sandbox and works on its own branch.
@@ -474,7 +481,7 @@ Several Claude Code features let more than one session work at the same time, so
 - Project threads are [cloud sessions](claude-code-on-the-web.md), or sessions on your own machine through [Remote Control](remote-control.md), with Anthropic as the model provider in both cases. [Security](../13-Enterprise-Admin/security.md) and [Data usage](../13-Enterprise-Admin/data-usage.md) cover how cloud sessions are isolated and what’s retained, and [Connection and security](remote-control.md#connection-and-security) covers how a thread on your machine connects and what’s stored.
 - You can’t add a session you started yourself on your machine to a project, though you can [bring its work into one](#start-from-an-existing-cloud-session). A project reaches your machine by [running a thread there through Remote Control](#run-a-thread-on-your-own-computer), and that section lists what it needs.
 - A cloud thread’s sandbox pauses between turns and resumes when the thread continues. If the sandbox can’t be resumed, the thread continues from a fresh clone, so uncommitted changes can be lost. On long tasks, ask Claude to commit and push work in progress.
-- A project belongs to one user. You can’t share a project or its threads with another user, and thread transcripts don’t have the share option other cloud sessions have. There are no organization-level controls for projects during the beta.
+- A project belongs to one user. You can’t share a project with another user. There are no organization-level controls for projects during the beta.
 - A thread belongs to the one project that started it. You can’t move or copy a thread to another project, or move it out to stand alone. [**Continue in project**](#start-from-an-existing-cloud-session) goes the other way only: it brings a cloud session’s work into a project. You can’t merge two projects into one.
 
 ## [](#troubleshooting)Troubleshooting
@@ -483,19 +490,19 @@ For the GitHub setup prompts in the **New project** dialog, see [Set up GitHub a
 
 ### [](#a-thread-looks-stuck)A thread looks stuck
 
-Claude doesn’t post each step a thread takes, so a thread that shows as running with no new messages in the project conversation is usually still working. A new cloud thread also provisions its [cloud environment](cloud-environments.md) before Claude begins, so its first update takes a moment. Open the thread to read its transcript. If the thread is waiting on a permission prompt, answer it there.
+Claude doesn’t post each step a thread takes, so a thread that shows as running with no new messages in the project conversation is usually still working. A new cloud thread also provisions its [cloud environment](cloud-environments.md) before Claude begins, so its first update takes a moment. Open the thread to see what it’s working on. If the thread is waiting on a permission prompt, answer it there.
 
 ### [](#threads-guessed-or-stalled-instead-of-asking)Threads guessed or stalled instead of asking
 
 When several threads come back having assumed something wrong, worked around missing access, or stopped with “blocked”, the cause is usually the same gap in the project’s setup rather than a problem with each task. Sort out which threads are sound before you fix anything:
 
 1.  Ask Claude in the conversation: “For every open thread, list what you asked it to do, what it assumed or couldn’t reach, and what it’s waiting on.” Claude reads each thread and answers in the conversation.
-2.  For threads that started from a wrong assumption, open the thread from Overview and mark it resolved from its menu, or tell it what to do instead. Its branch and any pull request stay on GitHub until you delete them.
+2.  For threads that started from a wrong assumption, open the thread from the **Threads** tab and mark it resolved from its menu, or tell it what to do instead. Its branch and any pull request stay on GitHub until you delete them.
 3.  Fix the gap once, in [project instructions](#give-a-project-standing-context) or the [environment](#choose-an-environment-for-threads), then send one thread before sending the rest of the work again as new threads.
 
-### [](#claude-hasnt-responded)Claude hasn’t responded
+### [](#claude-hasnt-responded)Claude’s replies aren’t getting through
 
-The project conversation shows a “Claude hasn’t responded” banner when Claude is running but its replies aren’t reaching the project. Click **Restart Claude** on the banner, or go to **Project settings \> General** and click **Restart** in the **Restart Claude** row. Claude reconnects to the conversation; any reply it was in the middle of writing is lost, and threads aren’t affected.
+If the project conversation shows a “Claude’s replies aren’t getting through” banner, click **Restart Claude** on it. You can also go to **Project settings \> Advanced** and click **Restart** in the **Restart Claude** row. Claude reconnects to the conversation; any reply it was in the middle of writing is lost, and threads aren’t affected.
 
 ### [](#repository-access-errors)Repository access errors
 
@@ -509,7 +516,7 @@ To fix GitHub access for “Couldn’t start the session” or “Unable to acce
 
 ### [](#usage-limit-reached)A thread hit the usage limit
 
-When a thread or the project conversation stops at your plan’s five-hour or weekly limit, it waits and by default continues on its own when the limit resets. To keep a thread or conversation from continuing at the reset time its message shows, turn off **Auto-continue when usage limits reset** in [**Project settings \> General**](#project-settings-reference) before then. The setting is for the whole project, not only the thread you’re looking at. To continue with the setting off, send the thread or conversation a message after the reset. [Usage limit errors](errors.md#youve-hit-your-session-limit) explain the limits and when they reset.
+When a thread or the project conversation stops at your plan’s five-hour or weekly limit, it waits and by default continues on its own when the limit resets. To keep a thread or conversation from continuing, turn off **Continue threads automatically when usage limits reset** in [**Project settings \> General**](#project-settings-reference) before the reset. The setting is for the whole project. To continue with the setting off, send the thread or conversation a message after the reset. [Usage limit errors](errors.md#youve-hit-your-session-limit) explain the limits and when they reset.
 
 ### [](#additional-usage-credits-are-required)Additional usage credits are required
 
@@ -519,7 +526,7 @@ A thread or the project conversation made a request your plan covers only with u
 
 A thread running on your computer shows this when the Claude Code session there stopped responding, usually because the computer went to sleep or the desktop app or `claude remote-control` quit. Wake the computer. If the desktop app or `claude remote-control` is no longer running there, start it again:
 
-- **Desktop app**: reopen the app and confirm **Use this computer from your phone and claude.ai** is still on under **Settings \> Code** or **Settings \> Claude Code**
+- **Desktop app**: reopen the app and confirm **Let your phone and claude.ai start sessions here** is still on under **Settings \> Code** or **Settings \> Claude Code**
 - **Terminal**: run `claude remote-control` again in the same folder
 
 ### [](#context-limit)Other messages
@@ -542,6 +549,12 @@ These messages name their own cause. The table gives the next step for each.
 
 - [Use Claude Code in the cloud](claude-code-on-the-web.md): how the cloud sessions behind each cloud thread work, including GitHub access options and auto-fix on pull requests
 - [Configure cloud environments](cloud-environments.md): change what cloud threads can reach on the network, give them environment variables and network secrets, and install tools with a setup script
-- [Automate work with scheduled tasks](web-scheduled-tasks.md): schedules, triggers, and management for scheduled tasks, including the ones Claude creates from a project
+- [Automate work with scheduled tasks](code-claude-com-web-scheduled-tasks.md): schedules, triggers, and management for scheduled tasks, including the ones Claude creates from a project
 - [Manage multiple agents with agent view](../09-Agents-Patterns/agent-view.md): run and track several sessions on your own machine when the work needs tools or services only your machine can reach
 - [Projects redesigned: from folder to conversation](https://claude.com/blog/projects-redesigned): the launch announcement, with the thinking behind making a project a conversation with Claude
+
+
+Cloud scheduled tasks
+
+
+Get started

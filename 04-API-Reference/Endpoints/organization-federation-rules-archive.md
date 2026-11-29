@@ -2,7 +2,7 @@
 title: "Archive Federation Rule - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/federation/rules/archive"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:30Z"
+fetched_at: "2026-11-26T06:26:11Z"
 tags: ["api"]
 ---
 
@@ -67,6 +67,16 @@ Authorization rule binding an external OIDC identity to Anthropic.
 
 Evaluates the match conditions and mints an OAuth access token for the resolved target, scoped to a single workspace where the rule is enabled (chosen by the caller at exchange time when the rule is enabled for more than one). For rules enabled via `workspace_ids` or `applies_to_all_workspaces`, the target service account must be a member of that workspace (it is implicitly a member of the default workspace); rules carrying only the legacy `workspace_id` binding do not enforce this.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Archive Federation Rule
 
 cURL
@@ -81,6 +91,10 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -127,6 +141,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

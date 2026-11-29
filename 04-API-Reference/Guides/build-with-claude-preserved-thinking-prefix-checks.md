@@ -2,7 +2,7 @@
 title: "Prefix checks on thinking blocks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:27Z"
+fetched_at: "2026-11-28T06:36:33Z"
 tags: ["api", "prompting"]
 ---
 

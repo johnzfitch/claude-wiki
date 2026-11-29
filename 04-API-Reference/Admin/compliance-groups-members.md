@@ -2,7 +2,7 @@
 title: "Members - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/groups/members"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:36:12Z"
+fetched_at: "2026-11-28T06:36:42Z"
 tags: ["api"]
 ---
 

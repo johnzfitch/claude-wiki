@@ -2,7 +2,7 @@
 title: "Get started with Claude Whiteboards | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324319"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:11Z"
+fetched_at: "2026-11-29T06:23:39Z"
 tags: ["claude-ai"]
 ---
 
@@ -21,7 +21,7 @@ A whiteboard is an artifact that you, your team, and Claude work on together. Cl
 
 A board is useful before you know what the final version should be: planning a launch, laying out the options for a decision, or running a retro. When the structure is settled, Claude can turn the board into a doc or deck.
 
-Every whiteboard you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**.
+Every whiteboard you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
 
 ## Start a whiteboard
 

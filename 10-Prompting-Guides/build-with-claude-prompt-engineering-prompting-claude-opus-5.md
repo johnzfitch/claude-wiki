@@ -2,7 +2,7 @@
 title: "Prompting Claude Opus 5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-11-13T06:36:34Z"
+fetched_at: "2026-11-28T06:36:03Z"
 tags: ["agents", "prompting", "subagents"]
 ---
 
@@ -48,7 +48,7 @@ Keep responses focused, brief, and concise. Keep disclaimers and caveats short, 
 
 In a long system prompt, pair the instruction with a short reminder near the end of the prompt:
 
-``` block
+```
 <tone_preference>
 Keep outputs reasonably concise.
 </tone_preference>
@@ -60,7 +60,7 @@ Keep outputs reasonably concise.
 
 Claude Opus 5 narrates readily during agentic work: it tends to announce what it is about to do, and its per-message output in agentic sessions is often longer than prior models’. It benefits from explicit guidance on how to communicate with the user during a task. To tune narration down, describe the cadence and shape you want:
 
-``` block
+```
 Before your first tool call, say in one sentence what you're about to do. While working, give a brief update only when you find something important or change direction. When you finish, lead with the outcome: your first sentence should answer "what happened" or "what did you find," with supporting detail after it for readers who want it.
 ```
 
@@ -72,7 +72,7 @@ To tune narration up, or change its style, the same lever applies in the other d
 
 Separate from conversational verbosity, files that Claude Opus 5 writes to disk (reports, Markdown documents, summaries) are often longer than on prior models. If your product includes Claude-authored documents, add explicit length calibration:
 
-``` block
+```
 Match the length of written documents to what the task needs: cover the substance, but do not pad with filler sections, redundant summaries, or boilerplate.
 ```
 
@@ -84,7 +84,7 @@ Claude Opus 5 verifies its own work without being told to. If your prompt contai
 
 Claude Opus 5 can also expand the scope of a task, adding steps that weren’t requested or applying its own judgment about what the task should be. For narrow tasks, constrain scope explicitly:
 
-``` block
+```
 Deliver what was asked, at the scope intended. Make routine judgment calls yourself, and check in only when different readings of the request would lead to materially different work. If the request seems mistaken or a better approach exists, say so in a sentence and continue with the task as asked rather than quietly narrowing, widening, or transforming it. Finish the whole task, and stop short of actions that are clearly beyond what was asked.
 ```
 
@@ -108,7 +108,7 @@ Claude Opus 5 catches and fixes its own mistakes well without prompting. Avoid i
 
 The model also narrates corrections to its earlier statements more than prior models do, which can be undesirable in user-facing products. To limit correction narration to corrections that matter:
 
-``` block
+```
 Only correct an earlier statement when the error would change the user's code, conclusions, or decisions. State corrections plainly and briefly, then continue the task. For slips that change nothing for the user, make the fix and move on without noting it.
 ```
 
@@ -124,7 +124,7 @@ Claude Opus 5 runs with [thinking](../04-API-Reference/Guides/build-with-claude-
 
 For integrations that must keep thinking disabled, a single combined instruction mitigates both artifacts: it gives the model explicit permission to speak before a tool call, an alternative to forcing a call when no tool fits, and a general rule against internal tags:
 
-``` block
+```
 When you use a tool, you may say a brief sentence first. If no tool can express what the user asked for, say so instead of guessing. Do not include internal or system XML tags in your response.
 ```
 

@@ -1,6 +1,6 @@
 # Model Context Protocol (MCP)
 
-325 pages. The full text of every page is in [llms.txt](llms.txt).
+333 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## Community
 
@@ -11,6 +11,7 @@
 - [Communication - Model Context Protocol](Community/community-communication.md) — The MCP project’s communication channels, when a channel may be private, and where decisions are recorded.
 - [Contributing to MCP - Model Context Protocol](Community/community-contributing.md) — How to contribute to the Model Context Protocol specification, docs and SDKs.
 - [Contributor Ladder - Model Context Protocol](Community/community-contributor-ladder.md) — The contributor roles in the MCP project, what each requires and grants, and how people move between them.
+- [Core Primitives Charter - Model Context Protocol](Community/community-working-groups-core-primitives.md) — Charter for the MCP Core Primitives Working Group.
 - [Design Principles - Model Context Protocol](Community/community-design-principles.md) — The core design principles that guide the development of the Model Context Protocol.
 - [Enterprise Interest Group Charter - Model Context Protocol](Community/community-interest-groups-enterprise.md) — Charter for the MCP Enterprise Interest Group.
 - [Enterprise-Managed Authorization Charter - Model Context Protocol](Community/community-interest-groups-enterprise-managed-authorization.md) — Charter for the MCP Enterprise-Managed Authorization Interest Group.
@@ -29,6 +30,7 @@
 - [Progressive Disclosure Charter - Model Context Protocol](Community/community-working-groups-progressive-disclosure.md) — Charter for the MCP Progressive Disclosure Working Group.
 - [Project Policies - Model Context Protocol](Community/community-policies.md) — The standing policies that apply to everyone who takes part in the MCP project, and where each one is defined.
 - [Registry Charter - Model Context Protocol](Community/community-working-groups-registry.md) — Charter for the MCP Registry Working Group.
+- [Release Cycle - Model Context Protocol](Community/community-release-cycle.md) — Release milestones and deadlines for SEP authors and SDK maintainers.
 - [Scientific Computing Charter - Model Context Protocol](Community/community-interest-groups-scientific-computing.md) — Charter for the MCP Scientific Computing Interest Group.
 - [SDK Tiers - Model Context Protocol](Community/community-sdk-tiers.md) — What each SDK tier requires, how conformance is measured, how an SDK moves between tiers, and the issue labels SDK repositories must use.
 - [SDK Working Group Charter - Model Context Protocol](Community/community-working-groups-sdk.md) — Charter for the MCP SDK Working Group.
@@ -49,6 +51,7 @@
 - [Authorization Extensions - Model Context Protocol](Extensions/extensions-auth-overview.md) — Supplementary authorization mechanisms for the Model Context Protocol
 - [Build an MCP App - Model Context Protocol](Extensions/extensions-apps-build.md) — Getting started guide for building interactive UI applications with MCP Apps
 - [Enterprise-Managed Authorization - Model Context Protocol](Extensions/extensions-auth-enterprise-managed-authorization.md) — Centralized access control for MCP in enterprise environments via identity providers
+- [Events - Model Context Protocol](Extensions/extensions-events-overview.md) — Subscribe to events in upstream systems and react when they happen
 - [Extension Support Matrix - Model Context Protocol](Extensions/extensions-client-matrix.md) — Which MCP clients implement which official extensions
 - [Extensions](Extensions/extensions.md) — Optional extensions to the Model Context Protocol
 - [Extensions Overview - Model Context Protocol](Extensions/extensions-overview.md) — Optional extensions to the Model Context Protocol
@@ -64,7 +67,6 @@
 - [Architecture overview - Model Context Protocol](General/2025-06-18-learn-architecture.md) — This overview of the Model Context Protocol (MCP) discusses its scope and core concepts, and provides an example demonstrating each core concept. Because MCP…
 - [Architecture overview - Model Context Protocol](General/2025-11-25-learn-architecture.md) — This overview of the Model Context Protocol (MCP) discusses its scope and core concepts, and provides an example demonstrating each core concept. Because MCP…
 - [Architecture overview - Model Context Protocol](General/2026-07-28-learn-architecture.md) — This overview of the Model Context Protocol (MCP) discusses its scope and core concepts, and provides an example demonstrating each core concept. Because MCP…
-- [Authorization - Model Context Protocol](General/2026-07-28-tools-inspector-authorization.md) — How the MCP Inspector performs OAuth, re-authorizes mid-session, and shares tokens between its clients
 - [Authorization - Model Context Protocol](General/draft-tools-inspector-authorization.md) — How the MCP Inspector performs OAuth, re-authorizes mid-session, and shares tokens between its clients
 - [Build an MCP client - Model Context Protocol](General/2025-06-18-develop-build-client.md) — Get started building your own client that can integrate with all MCP servers.
 - [Build an MCP client - Model Context Protocol](General/2025-11-25-develop-build-client.md) — Get started building your own client that can integrate with all MCP servers.
@@ -94,6 +96,7 @@
 - [Example Servers - Model Context Protocol](General/examples.md) — A list of example servers and implementations
 - [Extended Thinking with Tool Use](General/claude-cookbooks-extended-thinking-extended-thinking-with-tool-use.md) — This notebook demonstrates how to use Claude 3.7 Sonnet\'s extended
 - [Giving Claude a Crop Tool for Better Image Analysis](General/claude-cookbooks-multimodal-crop-tool.md) — When Claude analyzes images, it sees the entire image at once. For
+- [Load testing - Model Context Protocol](General/draft-tools-inspector-load-testing.md) — Call a tool, or a weighted mix of tools, resources and prompts, repeatedly and concurrently from the web client, the CLI or mcpdo, and read the latency and…
 - [Local MCP Server Submission Guide | Claude Help Center](General/local-mcp-server-submission-guide.md) — The local MCP server submission guide has moved to the Claude developer docs.
 - [Local Server Security - Model Context Protocol](General/2026-07-28-tutorials-security-local-server-security.md) — Practical defaults for running MCP servers safely on your own machine.
 - [MCP Apps](General/extensions-apps.md) — Build interactive UI applications that render inside MCP hosts like Claude Desktop
@@ -137,6 +140,7 @@
 - [Web client - Model Context Protocol](General/draft-tools-inspector-web.md) — A tab-by-tab walkthrough of the graphical MCP Inspector
 - [What is the Model Context Protocol (MCP)? - Model Context Protocol](General/draft-getting-started-intro.md) — MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems. Using MCP, AI applications like Claude or ChatGPT…
 - [What is the Model Context Protocol (MCP)? - Model Context Protocol](General/getting-started-intro.md) — MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems. Using MCP, AI applications like Claude or ChatGPT…
+- [What is the Model Context Protocol (MCP)? - Model Context Protocol](General/modelcontextprotocol-io-draft-getting-started-intro.md) — MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems. Using MCP, AI applications like Claude or ChatGPT…
 
 ## Registry
 
@@ -208,6 +212,7 @@
 - [SEP-2663: Tasks Extension - Model Context Protocol](SEPs/seps-2663-tasks-extension.md) — This SEP has reached Final status and is preserved as a historical record of the design as accepted. Changes made to the protocol after finalization are not…
 - [SEP-3392: Extension Lifecycle - Model Context Protocol](SEPs/seps-3392-extension-lifecycle.md) — This SEP has reached Final status and is preserved as a historical record of the design as accepted. Changes made to the protocol after finalization are not…
 - [SEP-3398: Release Cycle Updates - Model Context Protocol](SEPs/seps-3398-release-cycle-updates.md) — This proposal establishes a predictable release cycle for the Model Context Protocol (MCP). Specification releases occur every six months, generally on the…
+- [SEP-3415: Events Extension - Model Context Protocol](SEPs/seps-3415-events-extension.md) — This SEP has reached Final status and is preserved as a historical record of the design as accepted. Changes made to the protocol after finalization are not…
 - [SEP-414: Document OpenTelemetry Trace Context Propagation Conventions - Model Context Protocol](SEPs/seps-414-request-meta.md) — Document OpenTelemetry Trace Context Propagation Conventions
 - [SEP-932: Model Context Protocol Governance](SEPs/community-seps-932-model-context-protocol-governance.md) — Model Context Protocol Governance
 - [SEP-932: Model Context Protocol Governance - Model Context Protocol](SEPs/seps-932-model-context-protocol-governance.md) — Model Context Protocol Governance
@@ -246,6 +251,7 @@
 - [Key Changes - Model Context Protocol](Spec/2026-07-28-changelog.md) — This document lists changes made to the Model Context Protocol (MCP) specification since the previous revision, 2025-11-25.
 - [Lifecycle - Model Context Protocol](Spec/draft-basic-lifecycle.md) — The Model Context Protocol (MCP) defines a rigorous lifecycle for client-server connections that ensures proper capability negotiation and state management.
 - [Logging - Model Context Protocol](Spec/2026-07-28-server-utilities-logging.md) — Deprecated: The Logging feature is deprecated as of protocol version 2026-07-28 (SEP-2577). Under the feature lifecycle policy, it remains in the specification…
+- [Logging - Model Context Protocol](Spec/draft-server-utilities-logging.md) — Deprecated: The Logging feature is deprecated as of protocol version 2026-07-28 (SEP-2577). Under the feature lifecycle policy, it remains in the specification…
 - [Multi Round-Trip Requests - Model Context Protocol](Spec/draft-basic-patterns-mrtr.md) — Multi Round-Trip Requests (MRTR) was introduced in this version of the MCP specification. This replaces the previous approach of sending server-initiated…
 - [Overview - Model Context Protocol](Spec/2026-07-28-basic-patterns.md) — This page defines the message patterns of the core protocol: the ways a client and server compose JSON-RPC requests, responses, and notifications into…
 - [Overview - Model Context Protocol](Spec/2026-07-28-basic.md) — The Model Context Protocol consists of several key components that work together:
@@ -258,7 +264,9 @@
 - [Prompts - Model Context Protocol](Spec/draft-server-prompts.md) — The Model Context Protocol (MCP) provides a standardized way for servers to expose prompt templates to clients. Prompts allow servers to provide structured…
 - [Resources - Model Context Protocol](Spec/2026-07-28-server-resources.md) — The Model Context Protocol (MCP) provides a standardized way for servers to expose resources to clients. Resources allow servers to share data that provides…
 - [Roots - Model Context Protocol](Spec/draft-client-roots.md) — Deprecated: The Roots feature is deprecated as of protocol version 2026-07-28 (SEP-2577). Under the feature lifecycle policy, it remains in the specification…
+- [Roots - Model Context Protocol](Spec/specification-draft-client-roots.md) — Deprecated: The Roots feature is deprecated as of protocol version 2026-07-28 (SEP-2577). Under the feature lifecycle policy, it remains in the specification…
 - [Sampling - Model Context Protocol](Spec/2026-07-28-client-sampling.md) — Deprecated: The Sampling feature is deprecated as of protocol version 2026-07-28 (SEP-2577). Under the feature lifecycle policy, it remains in the…
+- [Sampling - Model Context Protocol](Spec/draft-client-sampling.md) — Deprecated: The Sampling feature is deprecated as of protocol version 2026-07-28 (SEP-2577). Under the feature lifecycle policy, it remains in the…
 - [Schema Reference - Model Context Protocol](Spec/2026-07-28-schema.md) — interface JSONRPCErrorResponse {
 - [Schema Reference - Model Context Protocol](Spec/draft-schema.md) — interface JSONRPCErrorResponse {
 - [Specification - Model Context Protocol](Spec/draft.md) — MCP provides a standardized way for applications to:

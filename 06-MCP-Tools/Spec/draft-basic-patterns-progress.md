@@ -2,8 +2,8 @@
 title: "Progress - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/draft/basic/patterns/progress"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:28:01Z"
-last_modified: "Mon, 09 Nov 2026 23:00:56 GMT"
+fetched_at: "2026-11-25T06:25:27Z"
+last_modified: "Wed, 25 Nov 2026 06:23:45 GMT"
 tags: ["mcp", "mcp-spec"]
 ---
 
@@ -25,10 +25,9 @@ Copy pageCopy page
 
 The Model Context Protocol (MCP) supports optional progress tracking for long-running operations through notification messages. The server **MAY** send progress notifications to report the status of requests the client has issued.
 
+For brevity, the request example on this page shows only `progressToken` and omits the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#_meta).
 
-[​](#progress-flow)
-
-Progress Flow
+## [](#progress-flow)Progress Flow
 
 When a client wants to *receive* progress updates for a request, it includes a `progressToken` in the request metadata.
 
@@ -72,10 +71,7 @@ The server **MAY** then send progress notifications containing:
 - The `progress` and the `total` values **MAY** be floating point.
 - The `message` field **SHOULD** provide relevant human readable progress information.
 
-
-[​](#behavior-requirements)
-
-Behavior Requirements
+## [](#behavior-requirements)Behavior Requirements
 
 1.  Progress notifications **MUST** only reference tokens that:
     - Were provided in an active request
@@ -85,10 +81,7 @@ Behavior Requirements
     - Send notifications at whatever frequency they deem appropriate
     - Omit the total value if unknown
 
-
-[​](#implementation-notes)
-
-Implementation Notes
+## [](#implementation-notes)Implementation Notes
 
 - Clients and servers **SHOULD** track active progress tokens
 - Both parties **SHOULD** implement rate limiting to prevent flooding

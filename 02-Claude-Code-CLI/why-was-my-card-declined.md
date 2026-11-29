@@ -2,7 +2,7 @@
 title: "Why was my card declined? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9402418-why-was-my-card-declined"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:28:27Z"
+fetched_at: "2026-11-29T06:24:08Z"
 tags: ["billing", "claude-code", "cli"]
 ---
 

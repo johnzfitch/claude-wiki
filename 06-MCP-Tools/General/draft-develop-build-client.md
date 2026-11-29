@@ -2,9 +2,9 @@
 title: "Build an MCP client - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/draft/develop/build-client"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-07T06:23:43Z"
-last_modified: "Sat, 07 Nov 2026 06:21:34 GMT"
-tags: ["cli", "mcp"]
+fetched_at: "2026-11-29T06:23:31Z"
+last_modified: "Sun, 29 Nov 2026 06:22:34 GMT"
+tags: ["api", "cli", "mcp"]
 ---
 
 ## On this page
@@ -41,22 +41,16 @@ In this tutorial, you’ll learn how to build an LLM-powered chatbot client that
 
 [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/mcp-client-python)
 
-
-[​](#system-requirements)
-
-System Requirements
+## [](#system-requirements)System Requirements
 
 Before starting, ensure your system meets these requirements:
 
-- Mac or Windows computer
+- macOS, Windows, or Linux computer
 - Latest Python version installed
 - Latest version of `uv` installed
 - You must use the Python MCP SDK 2.0.0 or higher
 
-
-[​](#setting-up-your-environment)
-
-Setting Up Your Environment
+## [](#setting-up-your-environment)Setting Up Your Environment
 
 First, create a new Python project with `uv`:
 
@@ -106,10 +100,7 @@ del main.py
 new-item client.py
 ```
 
-
-[​](#setting-up-your-api-key)
-
-Setting Up Your API Key
+## [](#setting-up-your-api-key)Setting Up Your API Key
 
 You’ll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).Create a `.env` file to store it:
 
@@ -125,15 +116,9 @@ echo ".env" >> .gitignore
 
 Make sure you keep your `ANTHROPIC_API_KEY` secure!
 
+## [](#creating-the-client)Creating the Client
 
-[​](#creating-the-client)
-
-Creating the Client
-
-
-[​](#imports-and-setup)
-
-Imports and Setup
+### [](#imports-and-setup)Imports and Setup
 
 First, let’s set up our imports and the pieces the rest of the file shares:
 
@@ -150,7 +135,7 @@ from dotenv import load_dotenv
 
 load_dotenv()  # load environment variables from .env
 
-MODEL = "claude-opus-5"
+MODEL = "claude-haiku-5-5"
 # The model thinks adaptively unless told otherwise, and max_tokens caps thinking
 # plus the reply, so leave room for both.
 MAX_TOKENS = 10000
@@ -160,10 +145,7 @@ anthropic = Anthropic()
 
 `Client` is the single object your program talks to the server through. Listing the tools, calling one, reading a resource: each of those is a method on it.
 
-
-[​](#server-connection-management)
-
-Server Connection Management
+### [](#server-connection-management)Server Connection Management
 
 Next, we’ll work out which process to launch for a given server script:
 
@@ -186,10 +168,7 @@ def server_params(server_script_path: str) -> StdioServerParameters:
 
 `StdioServerParameters` is configuration, not a connection. `stdio_client()` turns it into a stdio transport, and `Client` opens that transport when you enter its `async with` block. We’ll do both in `main()`.
 
-
-[​](#query-processing-logic)
-
-Query Processing Logic
+### [](#query-processing-logic)Query Processing Logic
 
 Now let’s add the core functionality for processing queries and handling tool calls:
 
@@ -272,10 +251,7 @@ async def process_query(client: Client, query: str) -> str:
 
 `call_tool` returns a `CallToolResult`. Its `content` is a list of blocks, which is why we narrow to `TextContent` before reading `.text`. A tool that raises does not raise here: it answers with `is_error` set, and passing that flag on lets Claude read the message and try something else.Each turn replays the assistant message exactly as Claude returned it, thinking blocks included, and answers every `tool_use` block of that turn in one user message. The Messages API rejects a conversation where those two do not line up. `tools` goes on every call so Claude can keep calling tools, and the loop runs until Claude answers without one or `MAX_TOOL_TURNS` is reached, at which point the client reports that it stopped.
 
-
-[​](#interactive-chat-interface)
-
-Interactive Chat Interface
+### [](#interactive-chat-interface)Interactive Chat Interface
 
 Now we’ll add the chat loop:
 
@@ -303,17 +279,14 @@ async def chat_loop(client: Client) -> None:
 
 `input()` blocks, so it runs on a worker thread. That keeps the event loop free to service the connection while you type.
 
-
-[​](#main-entry-point)
-
-Main Entry Point
+### [](#main-entry-point)Main Entry Point
 
 Finally, we’ll add the main execution logic:
 
 ```python
 async def main() -> None:
     if len(sys.argv) < 2:
-        print("Usage: python client.py <path_to_server_script>")
+        print("Usage: uv run client.py <path_to_server_script>")
         sys.exit(1)
 
     async with Client(stdio_client(server_params(sys.argv[1]))) as client:
@@ -330,64 +303,43 @@ if __name__ == "__main__":
 
 That `async with` is the entire connection lifecycle. Entering it launches the server and agrees a protocol version with it; leaving it disconnects and shuts the subprocess down. There is nothing to close by hand.You can find the complete `client.py` file [here](https://github.com/modelcontextprotocol/quickstart-resources/blob/main/mcp-client-python/client.py).
 
+## [](#key-components-explained)Key Components Explained
 
-[​](#key-components-explained)
-
-Key Components Explained
-
-
-[​](#1-client-initialization)
-
-1. Client Initialization
+### [](#1-client-initialization)1. Client Initialization
 
 - A single `Client` carries the connection, and `async with` is its whole lifecycle
 - There is no connect/close pair to call and nothing to clean up afterwards
 - Configures the Anthropic client for Claude interactions
 
-
-[​](#2-server-connection)
-
-2. Server Connection
+### [](#2-server-connection)2. Server Connection
 
 - Supports both Python and Node.js servers
 - Validates server script type
 - Launches the server as a subprocess and speaks stdio to it
 - Lists the available tools once the connection is open
 
+### [](#3-query-processing)3. Query Processing
 
-[​](#3-query-processing)
-
-3. Query Processing
-
-- Maintains conversation context
+- Starts a new conversation for each query
 - Handles Claude’s responses and tool calls
 - Runs every tool call of a turn, then answers them all in one message
 - Keeps looping while Claude asks for tools, up to `MAX_TOOL_TURNS`
 - Combines results into a coherent response
 
-
-[​](#4-interactive-interface)
-
-4. Interactive Interface
+### [](#4-interactive-interface)4. Interactive Interface
 
 - Provides a simple command-line interface
 - Handles user input and displays responses
 - Includes basic error handling
 - Allows graceful exit
 
-
-[​](#5-resource-management)
-
-5. Resource Management
+### [](#5-resource-management)5. Resource Management
 
 - Leaving the `async with` block disconnects and shuts the server subprocess down
 - A failing query is reported without ending the session
 - Typing `quit`, or closing standard input, exits cleanly
 
-
-[​](#common-customization-points)
-
-Common Customization Points
+## [](#common-customization-points)Common Customization Points
 
 1.  **Tool Handling**
     - Modify `process_query()` to handle specific tool types
@@ -403,10 +355,7 @@ Common Customization Points
     - Implement rich console output
     - Add command history or auto-completion
 
-
-[​](#running-the-client)
-
-Running the Client
+## [](#running-the-client)Running the Client
 
 To run your client with any MCP server:
 
@@ -415,7 +364,7 @@ uv run client.py path/to/server.py # python server
 uv run client.py path/to/build/index.js # node server
 ```
 
-If you’re continuing [the weather tutorial from the server quickstart](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-python), your command might look something like this: `python client.py .../quickstart-resources/weather-server-python/weather.py`
+If you’re continuing [the weather tutorial from the server quickstart](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-python), your command might look something like this: `uv run client.py .../quickstart-resources/weather-server-python/weather.py`
 
 The client will:
 
@@ -428,10 +377,7 @@ The client will:
 
 Here’s an example of what it should look like if connected to the weather server from the server quickstart:
 
-
-[​](#how-it-works)
-
-How It Works
+## [](#how-it-works)How It Works
 
 When you submit a query:
 
@@ -443,10 +389,7 @@ When you submit a query:
 6.  Claude provides a natural language response
 7.  The response is displayed to you
 
-
-[​](#best-practices)
-
-Best practices
+## [](#best-practices)Best practices
 
 1.  **Error Handling**
     - Check `result.is_error` rather than expecting a failing tool to raise
@@ -465,15 +408,9 @@ Best practices
     - Tool names can be validated according to the format specified [here](../Spec/draft-server-tools.md#tool-names)
     - If a tool name conforms to the specified format, it should not fail validation by an MCP client
 
+## [](#troubleshooting)Troubleshooting
 
-[​](#troubleshooting)
-
-Troubleshooting
-
-
-[​](#server-path-issues)
-
-Server Path Issues
+### [](#server-path-issues)Server Path Issues
 
 - Double-check the path to your server script is correct
 - Use the absolute path if the relative path isn’t working
@@ -494,10 +431,7 @@ uv run client.py C:/projects/mcp-server/weather.py
 uv run client.py C:\\projects\\mcp-server\\weather.py
 ```
 
-
-[​](#response-timing)
-
-Response Timing
+### [](#response-timing)Response Timing
 
 - The first response might take up to 30 seconds to return
 - This is normal and happens while:
@@ -507,36 +441,27 @@ Response Timing
 - Subsequent responses are typically faster
 - Don’t interrupt the process during this initial waiting period
 
-
-[​](#common-error-messages)
-
-Common Error Messages
+### [](#common-error-messages)Common Error Messages
 
 If you see:
 
-- `FileNotFoundError`: Check your server path
-- `Connection refused`: Ensure the server is running and the path is correct
+- `FileNotFoundError`: Ensure the command (`python`, `node`) is available
+- `Connection closed`: Check your server path, and run the server command directly to see whether it starts
 - `Tool execution failed`: Verify the tool’s required environment variables are set
 - `Timeout error`: Consider raising `read_timeout_seconds` on the `Client`
 
 [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/mcp-client-typescript)
 
-
-[​](#system-requirements-2)
-
-System Requirements
+## [](#system-requirements-2)System Requirements
 
 Before starting, ensure your system meets these requirements:
 
-- Mac or Windows computer
+- macOS, Windows, or Linux computer
 - Node.js 20 or higher installed
 - Latest version of `npm` installed
 - Anthropic API key (Claude)
 
-
-[​](#setting-up-your-environment-2)
-
-Setting Up Your Environment
+## [](#setting-up-your-environment-2)Setting Up Your Environment
 
 First, let’s create and set up our project:
 
@@ -588,7 +513,7 @@ package.json
 {
   "type": "module",
   "scripts": {
-    "build": "tsc && chmod 755 build/index.js"
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\""
   }
 }
 ```
@@ -616,10 +541,7 @@ tsconfig.json
 }
 ```
 
-
-[​](#setting-up-your-api-key-2)
-
-Setting Up Your API Key
+## [](#setting-up-your-api-key-2)Setting Up Your API Key
 
 You’ll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).Create a `.env` file to store it:
 
@@ -635,15 +557,9 @@ echo ".env" >> .gitignore
 
 Make sure you keep your `ANTHROPIC_API_KEY` secure!
 
+## [](#creating-the-client-2)Creating the Client
 
-[​](#creating-the-client-2)
-
-Creating the Client
-
-
-[​](#basic-client-structure)
-
-Basic Client Structure
+### [](#basic-client-structure)Basic Client Structure
 
 First, let’s set up our imports and create the basic client class in `index.ts`:
 
@@ -668,7 +584,7 @@ if (!ANTHROPIC_API_KEY) {
   throw new Error("ANTHROPIC_API_KEY is not set");
 }
 
-const MODEL = "claude-opus-5";
+const MODEL = "claude-haiku-5-5";
 // The model thinks adaptively unless told otherwise, and max_tokens caps
 // thinking plus the reply, so leave room for both.
 const MAX_TOKENS = 10000;
@@ -695,10 +611,7 @@ class MCPClient {
 }
 ```
 
-
-[​](#server-connection-management-2)
-
-Server Connection Management
+### [](#server-connection-management-2)Server Connection Management
 
 Next, we’ll implement the method to connect to an MCP server:
 
@@ -741,10 +654,7 @@ async connectToServer(serverScriptPath: string) {
 }
 ```
 
-
-[​](#query-processing-logic-2)
-
-Query Processing Logic
+### [](#query-processing-logic-2)Query Processing Logic
 
 Now let’s add the core functionality for processing queries and handling tool calls:
 
@@ -837,10 +747,7 @@ async processQuery(query: string) {
 
 Each turn collects every `tool_use` block before calling the server, then sends the whole assistant turn back as returned (thinking blocks included) followed by one user message holding a `tool_result` block per call. `callTool` returns a `CallToolResult` whose `content` is a list of blocks, which is why the code narrows to `text` blocks before reading `.text`. A tool that fails does not throw here: it answers with `isError` set, and passing that flag on as `is_error` lets Claude read the message and try something else. Every request carries `tools`, so Claude can keep calling tools until it has an answer, up to `MAX_TOOL_TURNS` rounds.
 
-
-[​](#interactive-chat-interface-2)
-
-Interactive Chat Interface
+### [](#interactive-chat-interface-2)Interactive Chat Interface
 
 Now we’ll add the chat loop and cleanup functionality:
 
@@ -890,17 +797,14 @@ async cleanup() {
 
 Closing stdin (Ctrl-D) or pressing Ctrl-C aborts the pending `rl.question()` and breaks out of the loop, so the client reaches `cleanup()` and exits with status 0 instead of failing with `ERR_USE_AFTER_CLOSE`.
 
-
-[​](#main-entry-point-2)
-
-Main Entry Point
+### [](#main-entry-point-2)Main Entry Point
 
 Finally, we’ll add the main execution logic:
 
 ```python
 async function main() {
   if (process.argv.length < 3) {
-    console.log("Usage: node index.ts <path_to_server_script>");
+    console.log("Usage: node build/index.js <path_to_server_script>");
     return;
   }
   const mcpClient = new MCPClient();
@@ -920,10 +824,7 @@ async function main() {
 main();
 ```
 
-
-[​](#running-the-client-2)
-
-Running the Client
+## [](#running-the-client-2)Running the Client
 
 To run your client with any MCP server:
 
@@ -947,10 +848,7 @@ If you’re continuing [the weather tutorial from the server quickstart](https:/
     - See tool executions
     - Get responses from Claude
 
-
-[​](#how-it-works-2)
-
-How It Works
+## [](#how-it-works-2)How It Works
 
 When you submit a query:
 
@@ -962,10 +860,7 @@ When you submit a query:
 6.  Claude either requests more tools (the loop allows up to `MAX_TOOL_TURNS` rounds) or provides a natural language response
 7.  The response is displayed to you
 
-
-[​](#best-practices-2)
-
-Best practices
+## [](#best-practices-2)Best practices
 
 1.  **Error Handling**
     - Use TypeScript’s type system for better error detection
@@ -977,15 +872,9 @@ Best practices
     - Validate server responses
     - Be cautious with tool permissions
 
+## [](#troubleshooting-2)Troubleshooting
 
-[​](#troubleshooting-2)
-
-Troubleshooting
-
-
-[​](#server-path-issues-2)
-
-Server Path Issues
+### [](#server-path-issues-2)Server Path Issues
 
 - Double-check the path to your server script is correct
 - Use the absolute path if the relative path isn’t working
@@ -1006,10 +895,7 @@ node build/index.js C:/projects/mcp-server/build/index.js
 node build/index.js C:\\projects\\mcp-server\\build\\index.js
 ```
 
-
-[​](#response-timing-2)
-
-Response Timing
+### [](#response-timing-2)Response Timing
 
 - The first response might take up to 30 seconds to return
 - This is normal and happens while:
@@ -1019,15 +905,12 @@ Response Timing
 - Subsequent responses are typically faster
 - Don’t interrupt the process during this initial waiting period
 
-
-[​](#common-error-messages-2)
-
-Common Error Messages
+### [](#common-error-messages-2)Common Error Messages
 
 If you see:
 
 - `Error: Cannot find module`: Check your build folder and ensure TypeScript compilation succeeded
-- `Connection refused`: Ensure the server is running and the path is correct
+- `Connection closed`: Check your server path, and run the server command directly to see whether it starts
 - `Tool execution failed`: Verify the tool’s required environment variables are set
 - `ANTHROPIC_API_KEY is not set`: Check your .env file and environment variables
 - `TypeError`: Ensure you’re using the correct types for tool arguments
@@ -1039,29 +922,19 @@ This is a quickstart demo based on Spring AI MCP auto-configuration and boot sta
 
 This example demonstrates how to build an interactive chatbot that combines Spring AI’s Model Context Protocol (MCP) with the [Brave Search MCP Server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/brave-search). The application creates a conversational interface powered by Anthropic’s Claude AI model that can perform internet searches through Brave Search, enabling natural language interactions with real-time web data. [You can find the complete code for this tutorial here.](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/web-search/brave-chatbot)
 
-
-[​](#system-requirements-3)
-
-System Requirements
+## [](#system-requirements-3)System Requirements
 
 Before starting, ensure your system meets these requirements:
 
 - Java 17 or higher
 - Maven 3.6+
-- npx package manager
+- npm
 - Anthropic API key (Claude)
 - Brave Search API key
 
+## [](#setting-up-your-environment-3)Setting Up Your Environment
 
-[​](#setting-up-your-environment-3)
-
-Setting Up Your Environment
-
-1.  Install npx (Node Package eXecute): First, make sure to install [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) and then run:
-
-    ``` shiki
-    npm install -g npx
-    ```
+1.  Install [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm), which includes `npx`.
 2.  Clone the repository:
 
     ``` shiki
@@ -1087,17 +960,11 @@ Setting Up Your Environment
 
 Make sure you keep your `ANTHROPIC_API_KEY` and `BRAVE_API_KEY` keys secure!
 
-
-[​](#how-it-works-3)
-
-How it Works
+## [](#how-it-works-3)How it Works
 
 The application integrates Spring AI with the Brave Search MCP server through several components:
 
-
-[​](#mcp-client-configuration)
-
-MCP Client Configuration
+### [](#mcp-client-configuration)MCP Client Configuration
 
 1.  Required dependencies in pom.xml:
 
@@ -1141,7 +1008,7 @@ This activates the `spring-ai-starter-mcp-client` to create one or more `McpClie
   "mcpServers": {
     "brave-search": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "args": ["-y", "@modelcontextprotocol/server-brave-search@0.6.2"],
       "env": {
         "BRAVE_API_KEY": "<PUT YOUR BRAVE API KEY>"
       }
@@ -1150,10 +1017,7 @@ This activates the `spring-ai-starter-mcp-client` to create one or more `McpClie
 }
 ```
 
-
-[​](#chat-implementation)
-
-Chat Implementation
+### [](#chat-implementation)Chat Implementation
 
 The chatbot is implemented using Spring AI’s ChatClient with MCP tool integration:
 
@@ -1172,10 +1036,7 @@ Key features:
 - Maintains conversation memory using MessageWindowChatMemory
 - Runs as an interactive command-line application
 
-
-[​](#build-and-run)
-
-Build and run
+### [](#build-and-run)Build and run
 
 ```python
 ./mvnw clean install
@@ -1195,10 +1056,7 @@ The application will start an interactive chat session where you can ask questio
 - Remember context from previous messages in the conversation
 - Combine information from multiple sources to provide comprehensive answers
 
-
-[​](#advanced-configuration)
-
-Advanced Configuration
+### [](#advanced-configuration)Advanced Configuration
 
 The MCP client supports additional configuration options:
 
@@ -1228,20 +1086,14 @@ This client uses MCP protocol version 2025-11-25, as supported by the latest sta
 
 [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/kotlin-sdk/tree/main/samples/kotlin-mcp-client)
 
-
-[​](#system-requirements-4)
-
-System Requirements
+## [](#system-requirements-4)System Requirements
 
 Before starting, ensure your system meets these requirements:
 
-- JDK 11 or higher
+- JDK 17 or higher
 - Anthropic API key (Claude)
 
-
-[​](#setting-up-your-environment-4)
-
-Setting up your environment
+## [](#setting-up-your-environment-4)Setting up your environment
 
 First, let’s install `java` and `gradle` if you haven’t already. You can download `java` from [official Oracle JDK website](https://www.oracle.com/java/technologies/downloads/). Verify your `java` installation:
 
@@ -1289,6 +1141,8 @@ plugins {
     application
 }
 
+version = "0.1.0"
+
 repositories {
     mavenCentral()
 }
@@ -1311,10 +1165,7 @@ Verify that everything is set up correctly:
 ./gradlew build
 ```
 
-
-[​](#setting-up-your-api-key-3)
-
-Setting up your API key
+## [](#setting-up-your-api-key-3)Setting up your API key
 
 You’ll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).Set up your API key:
 
@@ -1324,20 +1175,14 @@ export ANTHROPIC_API_KEY='your-anthropic-api-key-here'
 
 Make sure you keep your `ANTHROPIC_API_KEY` secure!
 
+## [](#creating-the-client-3)Creating the Client
 
-[​](#creating-the-client-3)
-
-Creating the Client
-
-
-[​](#basic-client-structure-2)
-
-Basic Client Structure
+### [](#basic-client-structure-2)Basic Client Structure
 
 First, let’s create the basic client class:
 
 ```python
-private const val MODEL = "claude-opus-5"
+private const val MODEL = "claude-haiku-5-5"
 // The model thinks adaptively unless told otherwise, and max_tokens caps thinking
 // plus the reply, so leave room for both.
 private const val MAX_TOKENS = 10_000L
@@ -1366,10 +1211,7 @@ class MCPClient(apiKey: String) : AutoCloseable {
 }
 ```
 
-
-[​](#server-connection-management-3)
-
-Server connection management
+### [](#server-connection-management-3)Server connection management
 
 Next, we’ll implement the method to connect to an MCP server:
 
@@ -1427,10 +1269,7 @@ private fun JsonObject.toJsonValue(): JsonValue {
 }
 ```
 
-
-[​](#query-processing-logic-3)
-
-Query processing logic
+### [](#query-processing-logic-3)Query processing logic
 
 Now let’s add the core functionality for processing queries and handling tool calls. Claude can request several tools in one turn and can request more after reading their results, so the client runs a loop: it executes every requested tool, sends all of the results back in one message, and repeats until Claude answers without tool calls or `MAX_TOOL_TURNS` is reached:
 
@@ -1527,10 +1366,7 @@ suspend fun processQuery(query: String): String {
 
 `callTool` returns a `CallToolResult`. Its `content` is a list of blocks, which is why the code narrows to `TextContent` before reading `.text`. A tool that fails does not throw here: it answers with `isError` set, and passing that flag on through `ToolResultBlockParam` lets Claude read the message and try something else. Every tool result carries the `id` of the `tool_use` block it answers, and the assistant turn goes back exactly as returned, so the conversation stays valid for the next call.
 
-
-[​](#interactive-chat)
-
-Interactive chat
+### [](#interactive-chat)Interactive chat
 
 We’ll add the chat loop:
 
@@ -1554,10 +1390,7 @@ suspend fun chatLoop() {
 }
 ```
 
-
-[​](#main-entry-point-3)
-
-Main entry point
+### [](#main-entry-point-3)Main entry point
 
 Finally, we’ll add the main execution function:
 
@@ -1576,10 +1409,7 @@ fun main(args: Array<String>) = runBlocking {
 }
 ```
 
-
-[​](#running-the-client-3)
-
-Running the client
+## [](#running-the-client-3)Running the client
 
 To run your client with any MCP server:
 
@@ -1609,10 +1439,7 @@ If you’re continuing the weather tutorial from the server quickstart, your com
     - See tool executions
     - Get responses from Claude
 
-
-[​](#how-it-works-4)
-
-How it works
+## [](#how-it-works-4)How it works
 
 Here’s a high-level workflow schema:When you submit a query:
 
@@ -1624,10 +1451,7 @@ Here’s a high-level workflow schema:When you submit a query:
 6.  Steps 3 to 5 repeat until Claude answers without tool calls or `MAX_TOOL_TURNS` is reached
 7.  The response is displayed to you
 
-
-[​](#best-practices-3)
-
-Best practices
+## [](#best-practices-3)Best practices
 
 1.  **Error Handling**
     - Check `result.isError` on every tool result and forward it with `isError(true)`, since a failing tool answers with that flag instead of throwing
@@ -1644,15 +1468,9 @@ Best practices
     - Set `ANTHROPIC_API_KEY` through environment variables rather than hardcoding
     - Use `.env` files with appropriate `.gitignore` rules for local development
 
+## [](#troubleshooting-3)Troubleshooting
 
-[​](#troubleshooting-3)
-
-Troubleshooting
-
-
-[​](#server-path-issues-3)
-
-Server Path Issues
+### [](#server-path-issues-3)Server Path Issues
 
 - Double-check the path to your server script is correct
 - Use the absolute path if the relative path isn’t working
@@ -1664,28 +1482,22 @@ Example of correct path usage:
 
 ```python
 # Relative path
-java -jar build/libs/client.jar ./server/build/libs/server.jar
+java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar ./server/build/libs/server.jar
 
 # Absolute path
-java -jar build/libs/client.jar /Users/username/projects/mcp-server/build/libs/server.jar
+java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar /Users/username/projects/mcp-server/build/libs/server.jar
 
 # Windows path (either format works)
-java -jar build/libs/client.jar C:/projects/mcp-server/build/libs/server.jar
-java -jar build/libs/client.jar C:\\projects\\mcp-server\\build\\libs\\server.jar
+java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar C:/projects/mcp-server/build/libs/server.jar
+java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar C:\\projects\\mcp-server\\build\\libs\\server.jar
 ```
 
-
-[​](#build-issues)
-
-Build Issues
+### [](#build-issues)Build Issues
 
 - Use `./gradlew build` or `./gradlew shadowJar` (not `./gradlew jar`) to create the shadow JAR with all dependencies
-- If you get JDK version errors, ensure your installed JDK version matches or exceeds the `jvmToolchain` setting in `build.gradle.kts`
+- If you get JDK version errors, ensure your installed JDK is version 17 or higher
 
-
-[​](#response-timing-3)
-
-Response Timing
+### [](#response-timing-3)Response Timing
 
 - The first response might take up to 30 seconds to return
 - This is normal and happens while:
@@ -1695,35 +1507,26 @@ Response Timing
 - Subsequent responses are typically faster
 - Don’t interrupt the process during this initial waiting period
 
-
-[​](#common-error-messages-3)
-
-Common Error Messages
+### [](#common-error-messages-3)Common Error Messages
 
 If you see:
 
-- `Connection refused`: Ensure the server is running and the path is correct
+- `Connection closed`: Check your server path, and run the server command directly to see whether it starts
 - `Tool execution failed`: Verify the tool’s required environment variables are set
 - `[Stopped after 10 tool-use turns]`: Claude was still requesting tools when `MAX_TOOL_TURNS` ran out, so raise the cap or narrow the query
 - `ANTHROPIC_API_KEY is not set`: Check your environment variables
 
 [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/csharp-sdk/tree/main/samples/QuickstartClient)
 
-
-[​](#system-requirements-5)
-
-System Requirements
+## [](#system-requirements-5)System Requirements
 
 Before starting, ensure your system meets these requirements:
 
-- .NET 8.0 or higher
+- .NET 10.0 or higher
 - Anthropic API key (Claude)
 - Windows, Linux, or macOS
 
-
-[​](#setting-up-your-environment-5)
-
-Setting up your environment
+## [](#setting-up-your-environment-5)Setting up your environment
 
 First, create a new .NET project:
 
@@ -1735,16 +1538,13 @@ cd QuickstartClient
 Then, add the required dependencies to your project:
 
 ```python
-dotnet add package ModelContextProtocol --prerelease
-dotnet add package Anthropic.SDK
+dotnet add package ModelContextProtocol
+dotnet add package Anthropic
 dotnet add package Microsoft.Extensions.Hosting
 dotnet add package Microsoft.Extensions.AI
 ```
 
-
-[​](#setting-up-your-api-key-4)
-
-Setting up your API key
+## [](#setting-up-your-api-key-4)Setting up your API key
 
 You’ll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).
 
@@ -1753,20 +1553,14 @@ dotnet user-secrets init
 dotnet user-secrets set "ANTHROPIC_API_KEY" "<your key here>"
 ```
 
+## [](#creating-the-client-4)Creating the Client
 
-[​](#creating-the-client-4)
-
-Creating the Client
-
-
-[​](#basic-client-structure-3)
-
-Basic Client Structure
+### [](#basic-client-structure-3)Basic Client Structure
 
 First, let’s setup the basic client class in the file `Program.cs`:
 
 ```python
-using Anthropic.SDK;
+using Anthropic;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
@@ -1817,16 +1611,13 @@ static (string command, string[] arguments) GetCommandAndArguments(string[] args
 
 This creates an MCP client that will connect to a server that is provided as a command line argument. It then lists the available tools from the connected server.
 
-
-[​](#query-processing-logic-4)
-
-Query processing logic
+### [](#query-processing-logic-4)Query processing logic
 
 Now let’s add the core functionality for processing queries and handling tool calls:
 
 ```python
-using var anthropicClient = new AnthropicClient(new APIAuthentication(builder.Configuration["ANTHROPIC_API_KEY"]))
-    .Messages
+using var anthropicClient = new AnthropicClient(new() { ApiKey = builder.Configuration["ANTHROPIC_API_KEY"] })
+    .AsIChatClient("claude-haiku-5-5")
     .AsBuilder()
     .UseFunctionInvocation()
     .Build();
@@ -1834,7 +1625,6 @@ using var anthropicClient = new AnthropicClient(new APIAuthentication(builder.Co
 var options = new ChatOptions
 {
     MaxOutputTokens = 10000,
-    ModelId = "claude-opus-5",
     Tools = [.. tools]
 };
 
@@ -1869,43 +1659,28 @@ static void PromptForInput()
 }
 ```
 
+## [](#key-components-explained-2)Key Components Explained
 
-[​](#key-components-explained-2)
-
-Key Components Explained
-
-
-[​](#1-client-initialization-2)
-
-1. Client Initialization
+### [](#1-client-initialization-2)1. Client Initialization
 
 - The client is initialized using `McpClient.CreateAsync()`, which sets up the transport type and command to run the server.
 
-
-[​](#2-server-connection-2)
-
-2. Server Connection
+### [](#2-server-connection-2)2. Server Connection
 
 - Supports Python, Node.js, and .NET servers.
 - The server is started using the command specified in the arguments.
 - Configures to use stdio for communication with the server.
 - Initializes the session and available tools.
 
-
-[​](#3-query-processing-2)
-
-3. Query Processing
+### [](#3-query-processing-2)3. Query Processing
 
 - Leverages [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/ai-extensions) for the chat client.
 - Configures the `IChatClient` to use automatic tool (function) invocation.
-- The client reads user input and sends it to the server.
-- The server processes the query and returns a response.
-- The response is displayed to the user.
+- The client reads user input and sends it to Claude.
+- When Claude asks for a tool, the client calls it on the server and sends the result back to Claude.
+- The client displays Claude’s response to the user.
 
-
-[​](#running-the-client-4)
-
-Running the Client
+## [](#running-the-client-4)Running the Client
 
 To run your client with any MCP server:
 
@@ -1923,7 +1698,6 @@ The client will:
 2.  List available tools
 3.  Start an interactive chat session where you can:
     - Enter queries
-    - See tool executions
     - Get responses from Claude
 4.  Exit the session when done
 
@@ -1931,21 +1705,15 @@ Here’s an example of what it should look like if connected to the weather serv
 
 [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/mcp-client-ruby)
 
-
-[​](#system-requirements-6)
-
-System Requirements
+## [](#system-requirements-6)System Requirements
 
 Before starting, ensure your system meets these requirements:
 
-- Mac or Windows computer
+- macOS, Windows, or Linux computer
 - Ruby 3.2.0 or higher installed (required by the [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-ruby))
 - Anthropic API key (Claude)
 
-
-[​](#setting-up-your-environment-6)
-
-Setting Up Your Environment
+## [](#setting-up-your-environment-6)Setting Up Your Environment
 
 First, create a new Ruby project:
 
@@ -1983,10 +1751,7 @@ bundle add anthropic dotenv mcp
 new-item client.rb
 ```
 
-
-[​](#setting-up-your-api-key-5)
-
-Setting Up Your API Key
+## [](#setting-up-your-api-key-5)Setting Up Your API Key
 
 You’ll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).Create a `.env` file to store it:
 
@@ -2002,15 +1767,9 @@ echo ".env" >> .gitignore
 
 Make sure you keep your `ANTHROPIC_API_KEY` secure!
 
+## [](#creating-the-client-5)Creating the Client
 
-[​](#creating-the-client-5)
-
-Creating the Client
-
-
-[​](#basic-client-structure-4)
-
-Basic Client Structure
+### [](#basic-client-structure-4)Basic Client Structure
 
 First, let’s set up our requires and create the basic client class:
 
@@ -2021,7 +1780,7 @@ require "json"
 require "mcp"
 
 class MCPClient
-  ANTHROPIC_MODEL = "claude-opus-5"
+  ANTHROPIC_MODEL = "claude-haiku-5-5"
   # The model thinks adaptively unless told otherwise, and max_tokens caps thinking
   # plus the reply, so leave room for both.
   MAX_TOKENS = 10000
@@ -2037,10 +1796,7 @@ class MCPClient
 end
 ```
 
-
-[​](#server-connection-management-4)
-
-Server Connection Management
+### [](#server-connection-management-4)Server Connection Management
 
 Next, we’ll implement the method to connect to an MCP server:
 
@@ -2066,10 +1822,7 @@ def connect_to_server(server_script_path)
 end
 ```
 
-
-[​](#query-processing-logic-5)
-
-Query Processing Logic
+### [](#query-processing-logic-5)Query Processing Logic
 
 Now let’s add the core functionality for processing queries and handling tool calls. Each turn runs every tool Claude asks for, sends all of the results back in one message, and calls Claude again with the tools attached, until Claude answers without a tool call or `MAX_TOOL_TURNS` is reached:
 
@@ -2138,10 +1891,7 @@ def process_query(query)
 end
 ```
 
-
-[​](#interactive-chat-interface-3)
-
-Interactive Chat Interface
+### [](#interactive-chat-interface-3)Interactive Chat Interface
 
 Now we’ll add the chat loop and cleanup functionality, followed by the private helpers that `process_query` relies on:
 
@@ -2209,10 +1959,7 @@ def anthropic_client
 end
 ```
 
-
-[​](#main-entry-point-4)
-
-Main Entry Point
+### [](#main-entry-point-4)Main Entry Point
 
 Finally, we’ll add the main execution logic:
 
@@ -2247,34 +1994,22 @@ end
 
 You can find the complete `client.rb` file [here](https://github.com/modelcontextprotocol/quickstart-resources/blob/main/mcp-client-ruby/client.rb).
 
+## [](#key-components-explained-3)Key Components Explained
 
-[​](#key-components-explained-3)
-
-Key Components Explained
-
-
-[​](#1-client-initialization-3)
-
-1. Client Initialization
+### [](#1-client-initialization-3)1. Client Initialization
 
 - The `MCPClient` class initializes with nil references for lazy setup
 - The Anthropic client is lazily initialized via the `anthropic_client` method
 - Uses `dotenv` to load environment variables from `.env`
 
-
-[​](#2-server-connection-3)
-
-2. Server Connection
+### [](#2-server-connection-3)2. Server Connection
 
 - Supports Ruby, Python, and Node.js servers
 - Uses `File.extname` to determine the server script type
 - Uses `MCP::Client::Stdio` for stdio transport
 - Initializes the MCP client and lists available tools
 
-
-[​](#3-query-processing-3)
-
-3. Query Processing
+### [](#3-query-processing-3)3. Query Processing
 
 - Maps MCP tools to Anthropic tool format (`name`, `description`, `input_schema`)
 - Uses `Anthropic::Models::TextBlock` and `Anthropic::Models::ToolUseBlock` for pattern matching
@@ -2285,29 +2020,20 @@ Key Components Explained
 - Replays the assistant turn with `assistant_content`, which round-trips thinking blocks with their signatures intact
 - Uses the `chat` helper, which passes `tools` and `MAX_TOKENS` on every API call
 
-
-[​](#4-interactive-interface-2)
-
-4. Interactive Interface
+### [](#4-interactive-interface-2)4. Interactive Interface
 
 - Provides a simple command-line interface
 - Handles user input and displays responses
 - Skips empty queries
 - Includes basic error handling
 
-
-[​](#5-resource-management-2)
-
-5. Resource Management
+### [](#5-resource-management-2)5. Resource Management
 
 - Proper cleanup of the transport via `begin`…`ensure`
 - Top-level `rescue` for error handling
 - API key validation after server connection
 
-
-[​](#running-the-client-5)
-
-Running the Client
+## [](#running-the-client-5)Running the Client
 
 To run your client with any MCP server:
 
@@ -2328,10 +2054,7 @@ The client will:
     - See tool executions
     - Get responses from Claude
 
-
-[​](#how-it-works-5)
-
-How It Works
+## [](#how-it-works-5)How It Works
 
 When you submit a query:
 
@@ -2344,10 +2067,7 @@ When you submit a query:
 7.  Claude provides a natural language response
 8.  The response is displayed to you
 
-
-[​](#best-practices-4)
-
-Best practices
+## [](#best-practices-4)Best practices
 
 1.  **Error Handling**
     - Wrap tool calls in `begin`…`rescue` blocks
@@ -2367,15 +2087,9 @@ Best practices
     - Tool names can be validated according to the format specified [here](../Spec/draft-server-tools.md#tool-names)
     - If a tool name conforms to the specified format, it should not fail validation by an MCP client
 
+## [](#troubleshooting-4)Troubleshooting
 
-[​](#troubleshooting-4)
-
-Troubleshooting
-
-
-[​](#server-path-issues-4)
-
-Server Path Issues
+### [](#server-path-issues-4)Server Path Issues
 
 - Double-check the path to your server script is correct
 - Use the absolute path if the relative path isn’t working
@@ -2396,10 +2110,7 @@ bundle exec ruby client.rb C:/projects/mcp-server/weather.rb
 bundle exec ruby client.rb C:\\projects\\mcp-server\\weather.rb
 ```
 
-
-[​](#response-timing-4)
-
-Response Timing
+### [](#response-timing-4)Response Timing
 
 - The first response might take up to 30 seconds to return
 - This is normal and happens while:
@@ -2409,25 +2120,19 @@ Response Timing
 - Subsequent responses are typically faster
 - Don’t interrupt the process during this initial waiting period
 
-
-[​](#common-error-messages-4)
-
-Common Error Messages
+### [](#common-error-messages-4)Common Error Messages
 
 If you see:
 
-- `Errno::ENOENT`: Check your server path and ensure the command (`ruby`, `python3`, `node`) is available
-- `Connection refused`: Ensure the server is running and the path is correct
+- `Failed to spawn server process`: Ensure the command (`ruby`, `python3`, `node`) is available
+- `Server process has exited` or `Failed to write to server process`: Check your server path, and run the server command directly to see whether it starts
 - `Tool execution failed`: Verify the tool’s required environment variables are set
 - `Anthropic::Errors::AuthenticationError`: Check your `.env` file has a valid `ANTHROPIC_API_KEY`
 - `[Stopped after 10 tool-use turns]`: Claude kept asking for tools, so the client stopped at `MAX_TOOL_TURNS` and returned the text collected so far
 
 [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/mcp-client-rust)
 
-
-[​](#system-requirements-7)
-
-System Requirements
+## [](#system-requirements-7)System Requirements
 
 Before starting, ensure your system meets these requirements:
 
@@ -2435,10 +2140,7 @@ Before starting, ensure your system meets these requirements:
 - Anthropic API key (Claude)
 - A Python, Node.js, or executable MCP server to connect to
 
-
-[​](#setting-up-your-environment-7)
-
-Setting Up Your Environment
+## [](#setting-up-your-environment-7)Setting Up Your Environment
 
 First, create a new Rust project:
 
@@ -2477,10 +2179,7 @@ dotenvy = "0.15.7"
 
 The [`rmcp`](https://github.com/modelcontextprotocol/rust-sdk) crate provides the Rust MCP SDK and the child-process stdio transport. Only its client half is enabled. The client calls the [Messages API](https://docs.anthropic.com/en/api/messages) directly with [`reqwest`](https://docs.rs/reqwest). Calling the API directly keeps the content blocks of each reply verbatim, which matters when a reply contains a signed thinking block. The [`jsonschema`](https://docs.rs/jsonschema) crate validates structured tool results against the schema a tool declares.
 
-
-[​](#setting-up-your-api-key-6)
-
-Setting Up Your API Key
+## [](#setting-up-your-api-key-6)Setting Up Your API Key
 
 You’ll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).Create a `.env` file to store it:
 
@@ -2498,17 +2197,11 @@ The client loads `.env` when the file exists. Exporting `ANTHROPIC_API_KEY` in t
 
 Make sure you keep your `ANTHROPIC_API_KEY` secure!
 
-
-[​](#creating-the-client-6)
-
-Creating the Client
+## [](#creating-the-client-6)Creating the Client
 
 Open `src/main.rs` and replace its contents as you work through the following sections.
 
-
-[​](#imports-and-client-structure)
-
-Imports and Client Structure
+### [](#imports-and-client-structure)Imports and Client Structure
 
 First, add the imports and constants:
 
@@ -2528,7 +2221,7 @@ use std::time::Duration;
 use tokio::io::{self, AsyncBufReadExt, BufReader};
 use tokio::process::Command;
 
-const MODEL_ANTHROPIC: &str = "claude-opus-5";
+const MODEL_ANTHROPIC: &str = "claude-haiku-5-5";
 /// The model may think before answering, and max_tokens caps thinking
 /// plus the reply, so leave room for both.
 const MAX_TOKENS: u32 = 10000;
@@ -2613,10 +2306,7 @@ struct MCPClient {
 
 `Message` holds the content blocks of one turn as raw `serde_json::Value`s. An assistant turn goes back to the API unchanged on the next request, with any thinking block and its `signature` intact. `ToolDefinition` is a tool as the Messages API declares it. `MCPClient` keeps the HTTP client, the active MCP session, the tools in Messages API form, and one compiled validator per tool that declares an `outputSchema`.
 
-
-[​](#client-initialization)
-
-Client Initialization
+### [](#client-initialization)Client Initialization
 
 Next, open the `impl MCPClient` block with the constructor. The methods in the following sections go inside this block, which closes after `cleanup`:
 
@@ -2637,10 +2327,7 @@ impl MCPClient {
 
 `new` builds a `reqwest::Client` with the request timeout. The API key is read later, when a request is sent, so connecting to a server and listing its tools works without one.
 
-
-[​](#validating-structured-tool-output)
-
-Validating Structured Tool Output
+### [](#validating-structured-tool-output)Validating Structured Tool Output
 
 Add this method inside the `impl MCPClient` block:
 
@@ -2666,10 +2353,7 @@ Add this method inside the `impl MCPClient` block:
 
 A tool may declare an `outputSchema`, and the specification asks clients to validate `structuredContent` against it. rmcp does not do this, so the client keeps a compiled `jsonschema::Validator` per tool and checks each successful result. A result with `is_error` set carries a message, so it is exempt. A tool that declares a schema and returns no structured content is reported as an error.
 
-
-[​](#server-connection-management-5)
-
-Server Connection Management
+### [](#server-connection-management-5)Server Connection Management
 
 Add this method inside the `impl MCPClient` block:
 
@@ -2752,10 +2436,7 @@ This method:
 
 rmcp’s `serve` method alone performs only the legacy handshake. The `Auto` mode makes the features of the current revision reachable, including an `outputSchema` whose root is an array.
 
-
-[​](#query-processing-logic-6)
-
-Query Processing Logic
+### [](#query-processing-logic-6)Query Processing Logic
 
 Now add the core query-processing method inside `impl MCPClient`:
 
@@ -2894,10 +2575,7 @@ Now add the core query-processing method inside `impl MCPClient`:
 
 The method sends the user’s query to Claude with the server’s tools and then loops. Each pass collects the text blocks of the reply and gathers its `tool_use` blocks. When a reply contains no tool use, the collected text is returned. Otherwise the client calls each requested tool through the MCP session and builds one `tool_result` block per `tool_use`. A call the server rejects goes back with `is_error` set, so Claude can read the message and try something else. A successful result is checked against its output schema. Its text blocks are joined and forwarded to Claude, and when it has no text blocks the serialized `structured_content` is sent in their place. When `structured_content` is an array, the client prints the item count as an example of using structured data directly. The assistant’s blocks are appended to the history exactly as they arrived, followed by one user message holding all tool results, and the next request is sent. The loop stops after `MAX_TOOL_TURNS` rounds. At that point the last reply’s text is kept, and a note is added when Claude asked for more tools.
 
-
-[​](#sending-model-requests)
-
-Sending Model Requests
+### [](#sending-model-requests)Sending Model Requests
 
 Add this helper method inside `impl MCPClient`:
 
@@ -2945,10 +2623,7 @@ Add this helper method inside `impl MCPClient`:
 
 `request_model` reads `ANTHROPIC_API_KEY` on each call and posts the history to `/v1/messages` with the `x-api-key` and `anthropic-version` headers. `ANTHROPIC_BASE_URL` overrides the endpoint, which allows pointing the client at a local stand-in. Tools are sent on every request so Claude can keep calling them across turns. A non-success status becomes an error that includes the response body. The reply’s content blocks are returned untouched.
 
-
-[​](#interactive-chat-interface-4)
-
-Interactive Chat Interface
+### [](#interactive-chat-interface-4)Interactive Chat Interface
 
 Add the interactive terminal loop inside `impl MCPClient`:
 
@@ -2989,10 +2664,7 @@ Add the interactive terminal loop inside `impl MCPClient`:
 
 The loop accepts queries until the user types `quit` or closes standard input. Query errors are printed without terminating the client. The `{:#}` format prints the whole `anyhow` context chain on one line.
 
-
-[​](#cleanup)
-
-Cleanup
+### [](#cleanup)Cleanup
 
 Add this method inside `impl MCPClient` to stop the MCP session and child process. The closing brace ends the `impl MCPClient` block:
 
@@ -3006,10 +2678,7 @@ Add this method inside `impl MCPClient` to stop the MCP session and child proces
 }
 ```
 
-
-[​](#main-entry-point-5)
-
-Main Entry Point
+### [](#main-entry-point-5)Main Entry Point
 
 Next, add the asynchronous entry point outside the `impl MCPClient` block:
 
@@ -3062,10 +2731,7 @@ async fn main() -> Result<()> {
 
 The entry point loads `.env` when the file exists, treats all remaining command-line arguments as the server command, connects the client, and ensures cleanup runs before exiting. When `ANTHROPIC_API_KEY` is unset or empty, the client prints how to set the key and exits after listing the server’s tools. This exercises the MCP connection without credentials.
 
-
-[​](#describing-tools-to-the-model)
-
-Describing Tools to the Model
+### [](#describing-tools-to-the-model)Describing Tools to the Model
 
 Finally, add this function outside the `impl MCPClient` block:
 
@@ -3084,10 +2750,7 @@ fn convert_tools(tools: &[McpTool]) -> Vec<ToolDefinition> {
 
 MCP and the Messages API describe tools with the same information in different Rust types. `convert_tools` copies each MCP tool’s name, description, and input schema into a `ToolDefinition`, which serializes to the shape the `tools` parameter expects. The description is omitted when a tool has none.
 
-
-[​](#verify-the-complete-file)
-
-Verify the Complete File
+### [](#verify-the-complete-file)Verify the Complete File
 
 Before running the client, confirm the items in `src/main.rs` are placed at the correct scope:
 
@@ -3102,10 +2765,7 @@ cargo fmt --check
 cargo check
 ```
 
-
-[​](#running-the-client-6)
-
-Running the Client
+## [](#running-the-client-6)Running the Client
 
 Use `cargo run --` followed by the command you would normally use to start the MCP server:
 
@@ -3141,10 +2801,7 @@ Connected over protocol 2026-07-28 with tools: ["get_alerts", "get_forecast"]
 
 Without an `ANTHROPIC_API_KEY`, the client stops after this line and prints how to set the key.
 
-
-[​](#how-it-works-6)
-
-How It Works
+## [](#how-it-works-6)How It Works
 
 When the user submits a query:
 
@@ -3155,10 +2812,7 @@ When the user submits a query:
 5.  Steps 2 through 4 repeat until Claude answers without a tool call or `MAX_TOOL_TURNS` is reached
 6.  The collected text is displayed in the terminal
 
-
-[​](#best-practices-5)
-
-Best Practices
+## [](#best-practices-5)Best Practices
 
 1.  **Error Handling**
     - Add context to errors at process, MCP, and model API boundaries
@@ -3177,15 +2831,9 @@ Best Practices
     - Validate structured tool results against their declared output schemas
     - Connect only to trusted servers and executable commands
 
+## [](#troubleshooting-5)Troubleshooting
 
-[​](#troubleshooting-5)
-
-Troubleshooting
-
-
-[​](#server-command-issues)
-
-Server Command Issues
+### [](#server-command-issues)Server Command Issues
 
 The arguments after `cargo run --` must form a complete command. Interpreted server scripts need their runtime:
 
@@ -3200,10 +2848,7 @@ cargo run -- ./server/weather.py
 
 If a command cannot be found, use its absolute path or verify it is available in your `PATH`.
 
-
-[​](#environment-file-issues)
-
-Environment File Issues
+### [](#environment-file-issues)Environment File Issues
 
 The `.env` file is optional. When it is missing, the client reads `ANTHROPIC_API_KEY` from the environment. When the key is unset or empty, the client connects, prints the server’s tools, and exits with instructions for setting the key. Export the key, or create a `.env` in the directory where the client runs that contains:
 
@@ -3211,10 +2856,7 @@ The `.env` file is optional. When it is missing, the client reads `ANTHROPIC_API
 ANTHROPIC_API_KEY=your-api-key-goes-here
 ```
 
-
-[​](#tool-and-response-errors)
-
-Tool and Response Errors
+### [](#tool-and-response-errors)Tool and Response Errors
 
 - `Unable to list tools from server`: Verify the server starts successfully and communicates over stdio
 - `[... failed: ...]` in the output: The server rejected the tool call. The message also goes to Claude as a failed `tool_result`, so Claude may retry with different arguments
@@ -3222,10 +2864,7 @@ Tool and Response Errors
 - `Anthropic request failed with ...`: The response body follows the status and names the cause, such as an invalid key or insufficient credits
 - `[Stopped after 10 tool-use turns]`: The query reached `MAX_TOOL_TURNS`. Raise the constant for workflows that need more rounds
 
-
-[​](#next-steps)
-
-Next steps
+## [](#next-steps)Next steps
 
 ## Example servers
 

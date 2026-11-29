@@ -2,7 +2,7 @@
 title: "Delete a Telemetry Destination - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/delete"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:24:41Z"
+fetched_at: "2026-11-24T06:31:56Z"
 tags: ["api"]
 ---
 
@@ -251,6 +251,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -367,6 +379,8 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
 Response 200
 
+
+
 
 
 ```python
@@ -379,6 +393,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 

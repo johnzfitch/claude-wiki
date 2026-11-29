@@ -2,7 +2,7 @@
 title: "Claude Code Analytics API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/claude-code-analytics-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:03Z"
+fetched_at: "2026-11-28T06:37:19Z"
 tags: ["api", "claude-code"]
 ---
 
@@ -66,7 +66,7 @@ limit=20" \
 
 If you’re building an integration, set your User-Agent header to help Anthropic understand usage patterns:
 
-``` block
+```
 User-Agent: YourApp/1.0.0 (https://example.com)
 ```
 
@@ -300,7 +300,7 @@ This API only tracks Claude Code usage on the Claude API.
 
 ### What does it cost to use this API?
 
-The Claude Code Analytics API is free to use for all organizations with access to the Admin API.
+Calls to the Claude Code Analytics API are free.
 
 ### How do you calculate tool acceptance rates?
 

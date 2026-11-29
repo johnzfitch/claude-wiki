@@ -2,7 +2,7 @@
 title: "How Claude marks AI-generated content | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:31Z"
+fetched_at: "2026-11-29T06:23:54Z"
 tags: ["claude-ai"]
 ---
 
@@ -44,8 +44,6 @@ As AI-generated content becomes commonplace, greater transparency and signals ab
 ### Which Claude models support watermarking
 
 [TABLE]
-
-\* *Rollout on Amazon Bedrock may take a few additional days.*
 
 † *For Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5, and Haiku 4.5, outputs may not reliably carry the text watermark when `temperature`, `top_p`, or `top_k` is set to a non-default value.*
 

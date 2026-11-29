@@ -2,8 +2,8 @@
 title: "Overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:26:59Z"
-last_modified: "Wed, 18 Nov 2026 02:19:24 GMT"
+fetched_at: "2026-11-29T06:22:48Z"
+last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
 tags: ["claude-code"]
 ---
 
@@ -176,7 +176,7 @@ Schedule recurring tasks
 
 Run Claude on a schedule to automate work that repeats: morning PR reviews, overnight CI failure analysis, weekly dependency audits, or syncing docs after PRs merge.
 
-- [Cloud scheduled tasks](web-scheduled-tasks.md), formerly routines, run in the cloud, so they keep running even when your computer is off. They can also trigger on API calls or GitHub events. Create them from the web, the Desktop app, or by running `/schedule` in the CLI.
+- [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md), formerly routines, run in the cloud, so they keep running even when your computer is off. They can also trigger on API calls or GitHub events. Create them from the web, the Desktop app, or by running `/schedule` in the CLI.
 - [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) run on your machine, with direct access to your local files and tools
 - [`/loop`](scheduled-tasks.md) repeats a prompt within a CLI session for quick polling
 
@@ -188,7 +188,7 @@ Sessions aren’t tied to a single surface. Move work between them as your conte
 - Message [Dispatch](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch) a task from your phone and open the Desktop session it creates
 - Start a long-running task on the [web](claude-code-on-the-web.md) or the [Claude mobile app](../16-Mobile-Desktop/mobile.md), then pull it into your terminal with `claude --teleport`. Teleport requires a claude.ai subscription.
 - Run `/desktop` to continue your current terminal session in the [Desktop app](../16-Mobile-Desktop/desktop.md), where you can review diffs visually. The `/desktop` handoff requires a claude.ai subscription. Available on macOS and x64 Windows.
-- Route tasks from team chat: mention `@Claude` in [Slack](../14-Connectors/slack.md) with a bug report and get a pull request back
+- Route tasks from team chat on Team and Enterprise plans: mention `@Claude` in [Slack](https://claude.com/docs/claude-tag/overview) with a bug report and get a pull request back
 
 ## [](#use-claude-code-everywhere)Use Claude Code everywhere
 
@@ -199,10 +199,10 @@ Each [surface](glossary.md#surface) connects to the same underlying Claude Code 
 | Continue a local session from my phone or another device | [Remote Control](remote-control.md) |
 | Push events from Telegram, Discord, iMessage, or my own webhooks into a session | [Channels](channels.md) |
 | Start a task locally, continue on mobile | [`claude --cloud`](claude-code-on-the-web.md#from-terminal-to-cloud), then the [Claude mobile app](../16-Mobile-Desktop/mobile.md) |
-| Run Claude on a recurring schedule | [Cloud scheduled tasks](web-scheduled-tasks.md) or [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) |
+| Run Claude on a recurring schedule | [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) or [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) |
 | Automate PR reviews and issue triage | [GitHub Actions](github-actions.md) or [GitLab CI/CD](gitlab-ci-cd.md) |
 | Get automatic code review on every PR | [GitHub Code Review](code-review.md) |
-| Route bug reports from Slack to pull requests | [Slack](../14-Connectors/slack.md) |
+| Route bug reports from Slack to pull requests | [Claude Tag](https://claude.com/docs/claude-tag/overview), on Team and Enterprise plans |
 | Debug live web applications | [Chrome](../03-IDE-Integrations/chrome.md) |
 | Build custom agents for your own workflows | [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) |
 
@@ -218,3 +218,6 @@ Once you’ve installed Claude Code, these guides help you go deeper.
 - [Settings](settings.md): customize Claude Code for your workflow
 - [Troubleshooting](troubleshooting.md): solutions for common issues
 - [code.claude.com](../15-Claude-AI-Features/product-claude-code.md): demos, pricing, and product details
+
+
+Quickstart

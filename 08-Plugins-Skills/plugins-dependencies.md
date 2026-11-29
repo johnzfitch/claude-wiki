@@ -2,8 +2,8 @@
 title: "Plugin dependencies - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/dependencies"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-13T06:35:01Z"
-last_modified: "Fri, 13 Nov 2026 06:21:51 GMT"
+fetched_at: "2026-11-20T06:25:39Z"
+last_modified: "Fri, 20 Nov 2026 03:23:32 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -19,6 +19,7 @@ Back to top
 - [Release a plugin that others depend on](#tag-plugin-releases-for-version-resolution)
   - [Create a release tag](#create-a-release-tag)
   - [Constrain a dependency that has a non-git source](#constrain-a-dependency-that-has-a-non-git-source)
+  - [When a dependency installs automatically](#when-a-dependency-installs-automatically)
 - [How dependencies behave for your users](#how-dependencies-behave-for-your-users)
   - [How a constraint resolves against tags](#how-a-constraint-resolves-against-tags)
   - [Confirm the resolved version](#confirm-the-resolved-version)
@@ -46,17 +47,11 @@ These cases are covered on other pages:
 
 To add a constraint, start at [Declare a dependency with a version constraint](#declare-a-dependency-with-a-version-constraint). If you maintain a plugin that others depend on, [tag your releases](#tag-plugin-releases-for-version-resolution) so their constraints can resolve.
 
-
-[​](#declare-dependencies)
-
-Declare dependencies
+## [](#declare-dependencies)Declare dependencies
 
 Without a version constraint, a dependency moves to each new release its marketplace publishes the next time users update. If that release renames an MCP tool your plugin calls, your plugin breaks for everyone who updates. With a constraint such as `~2.1.0` on a dependency from a git-backed source, users who have your plugin installed keep receiving `2.1.x` patches of the dependency and never move to `2.2`. To upgrade on your own schedule, test against a newer release and then publish a new version of your plugin with a wider constraint.
 
-
-[​](#declare-a-dependency-with-a-version-constraint)
-
-Declare a dependency with a version constraint
+### [](#declare-a-dependency-with-a-version-constraint)Declare a dependency with a version constraint
 
 List dependencies in the `dependencies` array of your plugin’s `.claude-plugin/plugin.json`. The following manifest declares one unversioned dependency and one constrained dependency:
 
@@ -83,12 +78,9 @@ An entry can be a string: the plugin name alone, such as `"audit-logger"` in thi
 
 A range doesn’t match pre-release versions such as `2.0.0-beta.1` unless you opt in with a pre-release suffix such as `^2.0.0-0`.
 
+### [](#bundle-plugins-for-a-team)Bundle plugins for a team
 
-[​](#bundle-plugins-for-a-team)
-
-Bundle plugins for a team
-
-To let engineers install a curated set of plugins with one command, publish a plugin whose manifest contains a `name` and a `dependencies` array. A plugin manifest needs only `name`, so this is a valid plugin, and installing it installs every dependency. For example, a platform team can publish role-specific bundles in an internal marketplace so engineers run one `claude plugin install` instead of installing each plugin separately:
+To let users install a curated set of plugins with one command, publish a plugin whose manifest contains a `name` and a `dependencies` array. A plugin manifest needs only `name`, so this is a valid plugin. For example, a platform team can publish role-specific bundles in an internal marketplace so users run one `claude plugin install` instead of installing each plugin separately:
 
 .claude-plugin/plugin.json
 
@@ -106,17 +98,14 @@ To let engineers install a curated set of plugins with one command, publish a pl
 }
 ```
 
-To add a plugin to the standard set later, publish a new `backend-standard` version with the extra dependency. When the marketplace doesn’t [auto-update by default](plugins-loading.md#which-marketplaces-and-plugins-auto-update), engineers either turn on auto-update for the marketplace or update manually:
+To add a plugin to the standard set later, publish a new `backend-standard` version with the extra dependency. When the marketplace doesn’t [auto-update by default](plugins-loading.md#which-marketplaces-and-plugins-auto-update), users either turn on auto-update for the marketplace or update manually:
 
-- **Turn on auto-update for the marketplace**: the next auto-update moves the bundle to the new version and installs any dependencies it adds.
+- **Turn on auto-update for the marketplace**: the next auto-update moves the bundle to the new version and installs [the added dependency](#when-a-dependency-installs-automatically). That install requires Claude Code v2.1.319 or later.
 - **Update manually**: run `claude plugin update backend-standard` in a shell, then `/reload-plugins` in an open session to install the newly added dependencies.
 
-For the engineer-side steps, see [Keep plugins updated](discover-plugins.md#keep-plugins-updated). To deploy a bundle to everyone in an organization, an administrator adds it to `enabledPlugins` in managed settings. See [Pre-install and require plugins](plugins-org.md#pre-install-and-require-plugins).
+Your users follow the steps in [Keep plugins updated](discover-plugins.md#keep-plugins-updated). To deploy a bundle to everyone in an organization, an administrator adds it to `enabledPlugins` in managed settings. See [Pre-install and require plugins](plugins-org.md#pre-install-and-require-plugins).
 
-
-[​](#depend-on-a-plugin-from-another-marketplace)
-
-Depend on a plugin from another marketplace
+### [](#depend-on-a-plugin-from-another-marketplace)Depend on a plugin from another marketplace
 
 By default, Claude Code doesn’t install a dependency from a different marketplace than the declaring plugin’s own, unless the user already has that dependency installed and enabled at the same scope. This default prevents one marketplace from silently installing plugins from a source the user hasn’t reviewed. To allow the install, add the target marketplace’s name to `allowCrossMarketplaceDependenciesOn` in the root marketplace’s `marketplace.json`. The root marketplace is the one that hosts the plugin the user is installing. Only the root marketplace’s allowlist applies. The following `marketplace.json` allows `deploy-kit` to depend on a plugin from `your-shared-marketplace`:
 
@@ -141,10 +130,7 @@ By default, Claude Code doesn’t install a dependency from a different marketpl
 
 If `allowCrossMarketplaceDependenciesOn` is missing or doesn’t include the target marketplace, Claude Code doesn’t install the dependency. When the dependency is declared in the marketplace entry, the install itself is refused with a message that starts `Dependency "audit-logger@your-shared-marketplace" (required by deploy-kit@your-marketplace) is in marketplace "your-shared-marketplace", which is not in the allowlist` and names the field to set. When it’s declared in `plugin.json`, the install completes without the dependency and your plugin then fails to load. The allowlist check doesn’t apply to a dependency that is already enabled. If a user installs `audit-logger` from `your-shared-marketplace` themselves first, at the same scope, `deploy-kit` then installs without any change to the allowlist.
 
-
-[​](#test-a-plugin-and-its-dependency-locally)
-
-Test a plugin and its dependency locally
+### [](#test-a-plugin-and-its-dependency-locally)Test a plugin and its dependency locally
 
 If you’re developing a plugin and the plugin it depends on at the same time, start Claude Code from your shell and load both with [`--plugin-dir`](plugins-cli-reference.md#flags-that-load-a-plugin-for-one-session):
 
@@ -162,22 +148,16 @@ Until you install the dependency from its marketplace, your plugin stops loading
 - **You disabled the local copy**: your plugin is disabled at the next plugin load, with an error that ends `is disabled — enable it or remove the dependency`. When the error names the dependency as `<name>@inline`, that identifier refers to the `--plugin-dir` copy.
 - **You started a session without the dependency’s `--plugin-dir` flag**: the error reports the dependency as not installed. Pass the flag again, or install the dependency from its marketplace.
 
-When both plugins are in one parent folder, you can pass that folder to `--plugin-dir` once. If the folder isn’t itself a plugin, Claude Code loads each child folder that has a `.claude-plugin/plugin.json`. Requires Claude Code v2.1.265 or later.
+When both plugins are in one parent folder, you can pass that folder to `--plugin-dir` once. If the folder isn’t itself a plugin, Claude Code loads it as a [folder of plugins](plugins-create.md#load-a-folder-of-plugins). Requires Claude Code v2.1.265 or later.
 
-
-[​](#tag-plugin-releases-for-version-resolution)
-
-Release a plugin that others depend on
+## [](#tag-plugin-releases-for-version-resolution)Release a plugin that others depend on
 
 If you maintain a plugin that other plugins depend on with a version constraint, tag its releases so those constraints can resolve. A constraint resolves against git tags on the repository that hosts the plugin. Tag the repository that the plugin’s [plugin source](plugins-marketplace-reference.md#plugin-sources) in `marketplace.json` points at:
 
 - **`github`, `url`, or `git-subdir` source**: the plugin’s own repository, so the plugin’s author creates the tags
 - **Relative path such as `./plugins/secrets-vault`**: the marketplace repository, so the marketplace maintainer creates the tags
 
-
-[​](#create-a-release-tag)
-
-Create a release tag
+### [](#create-a-release-tag)Create a release tag
 
 Tag each release as `<plugin-name>--v<version>`, where `<version>` matches the `version` field in that commit’s `plugin.json`. The plugin-name prefix lets one marketplace repository host several plugins with independent version histories. Create the tag from the plugin directory, with an `origin` remote configured to receive the pushed tag, using [`claude plugin tag`](plugins-cli-reference.md#plugin-tag):
 
@@ -194,29 +174,25 @@ The command builds the tag name from the plugin’s manifest. Before creating th
 
 A successful run prints `Created tag secrets-vault--v2.1.0`. With `--push`, it also prints `Pushed to origin`. Without `--push`, it prints the `git push` command to run yourself. Pass `--dry-run` to see the plan without creating anything. The [`claude plugin tag` reference](plugins-cli-reference.md#plugin-tag) lists the remaining flags. You can also run `git tag secrets-vault--v2.1.0` directly, as long as you keep the `version` in `plugin.json` and in the marketplace entry in sync yourself.
 
+### [](#constrain-a-dependency-that-has-a-non-git-source)Constrain a dependency that has a non-git source
 
-[​](#constrain-a-dependency-that-has-a-non-git-source)
+Tag-based resolution applies only to git-backed sources. For a dependency with an `npm`, `archive`, or `command` [plugin source](plugins-marketplace-reference.md#plugin-sources), the constraint doesn’t control which version is fetched. It’s still checked when the plugin loads, and the dependent plugin is disabled if the installed version doesn’t satisfy it. For `npm`, `archive`, and `command` sources, the version checked is the `version` in the dependency’s `plugin.json`. Set one there before you constrain that dependency, because a `plugin.json` that sets no version satisfies no constraint. Claude Code never installs a dependency with a `command` source itself, so users [install it first](plugins-marketplace-reference.md#command-plugin-source). It also never runs a dependency’s [`headersHelper`](plugins-host-marketplace.md#authenticate-archive-downloads), so users also install a dependency whose marketplace entry sets one before they install your plugin.
 
-Constrain a dependency that has a non-git source
+### [](#when-a-dependency-installs-automatically)When a dependency installs automatically
 
-Tag-based resolution applies only to git-backed sources. For a dependency with an `npm`, `archive`, or `command` [plugin source](plugins-marketplace-reference.md#plugin-sources), the constraint doesn’t control which version is fetched. It’s still checked when the plugin loads, and the dependent plugin is disabled if the installed version doesn’t satisfy it. For `npm`, `archive`, and `command` sources, the version checked is the `version` in the dependency’s `plugin.json`. Set one there before you constrain that dependency, because a `plugin.json` that sets no version satisfies no constraint. Claude Code never installs a dependency with a `command` source itself, so users [install it first](plugins-marketplace-reference.md#command-plugin-source). It also never runs a dependency’s [`headersHelper`](plugins-host-marketplace.md#authenticate-archive-downloads), so users also install a dependency whose marketplace entry sets one before they install your plugin. Besides `claude plugin install`, these operations also install any missing declared dependency, and the `command` and `headersHelper` limits apply to them too:
+Besides `claude plugin install`, these operations also install a missing declared dependency, and the [`command` and `headersHelper` limits](#constrain-a-dependency-that-has-a-non-git-source) apply to them too:
 
 - `/reload-plugins`
 - Auto-update of the dependent plugin’s marketplace
 - Re-running `claude plugin install` on the dependent plugin
+- Updating the dependent plugin with `claude plugin update` or **Update now** in `/plugin`, unless [non-essential traffic is turned off](plugins-troubleshooting.md#dependency-errors). Requires Claude Code v2.1.319 or later
 - `claude plugin marketplace add`
 
-
-[​](#how-dependencies-behave-for-your-users)
-
-How dependencies behave for your users
+## [](#how-dependencies-behave-for-your-users)How dependencies behave for your users
 
 These sections describe how Claude Code resolves, checks, and combines the constraints you declare once your plugin is installed alongside others.
 
-
-[​](#how-a-constraint-resolves-against-tags)
-
-How a constraint resolves against tags
+### [](#how-a-constraint-resolves-against-tags)How a constraint resolves against tags
 
 When a user installs a plugin that declares `{ "name": "secrets-vault", "version": "~2.1.0" }`, the dependency installs from the highest `secrets-vault--v` tag that satisfies `~2.1.0` on the repository that hosts `secrets-vault`. When no tag satisfies the range, the install either fails or uses the marketplace’s current copy:
 
@@ -225,17 +201,11 @@ When a user installs a plugin that declares `{ "name": "secrets-vault", "version
 
 For a plugin the marketplace references by a relative path, a marketplace you added as a local folder path also resolves constraints against that folder’s git tags, when the folder is a git repository. A local folder that isn’t a git repository has no tags, so Claude Code installs the dependency from the folder’s current contents instead.
 
-
-[​](#confirm-the-resolved-version)
-
-Confirm the resolved version
+### [](#confirm-the-resolved-version)Confirm the resolved version
 
 To confirm which version a constraint resolved to, run `claude plugin list` in your shell. A tag-resolved dependency shows its version with a 12-character commit suffix, such as `2.1.0-8713c5b11005`. Constraint checks use the tag’s version rather than the `version` in `plugin.json`, even if `plugin.json` at that commit lags behind. If you force-move a tag to a different commit, the next install fetches that commit’s content instead of reusing a stale cached copy. See [Versions and updates](plugins-loading.md#versions-and-updates) for how a plugin’s version becomes its cache key.
 
-
-[​](#combine-constraints-from-several-plugins)
-
-Combine constraints from several plugins
+### [](#combine-constraints-from-several-plugins)Combine constraints from several plugins
 
 When several installed plugins constrain the same dependency, the dependency resolves to the highest version that satisfies all of their ranges. Common combinations resolve like this:
 
@@ -247,10 +217,7 @@ When several installed plugins constrain the same dependency, the dependency res
 
 Auto-update fetches a constrained dependency at the highest git tag that satisfies every installed plugin’s range, rather than at the marketplace’s latest version. If the installed plugins’ ranges don’t overlap, auto-update leaves that dependency at its current version, and the `/plugin` **Errors** tab shows an entry naming the constraining plugin. If they overlap but no tag falls in the range, auto-update fetches the marketplace’s current copy and skips the update when that copy’s `version` falls outside any installed plugin’s range. When a user uninstalls the last plugin that constrains a dependency, the dependency is no longer constrained to a version range and resumes tracking its marketplace entry on the next update.
 
-
-[​](#dependencies-when-your-plugin-loads-from-claude-ai)
-
-Dependencies when your plugin loads from claude.ai
+### [](#dependencies-when-your-plugin-loads-from-claude-ai)Dependencies when your plugin loads from claude.ai
 
 When a user turns your plugin on for their claude.ai account, Claude Code loads it as `<name>@synced`, [with no marketplace](plugins-loading.md#synced-plugins). For that copy of your plugin, Claude Code counts a dependency entry that names a marketplace as met when the user has either of these:
 
@@ -259,10 +226,7 @@ When a user turns your plugin on for their claude.ai account, Claude Code loads 
 
 If you tell users to turn your plugin on from claude.ai, tell them to turn the dependency on there too, or to install it from its marketplace. A claude.ai plugin meets the entry only when your plugin also loads from claude.ai.
 
-
-[​](#see-also)
-
-See also
+## [](#see-also)See also
 
 - [`claude plugin prune`](plugins-cli-reference.md#plugin-prune): remove auto-installed dependencies no plugin needs anymore
 - [Host a marketplace](plugins-host-marketplace.md): release channels and recommending other plugins

@@ -2,7 +2,7 @@
 title: "Download Plugin Version Archive - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/download"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:48Z"
+fetched_at: "2026-11-26T06:25:06Z"
 tags: ["api"]
 ---
 
@@ -28,13 +28,13 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
-Download one version's `.zip` archive, exactly as stored. Each download of a Plugin from a member's personal plugin marketplace is recorded on the Compliance API activity feed.
+Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed.
 
 The response body is the archive (`Content-Type: application/zip`), sent as an attachment whose filename is derived from the Plugin's name; name saved files from the IDs in the request path, since that filename is not unique.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
-Every read scope above (`read:plugins`, `read:org_audit`, and `read:compliance_org_data`) can download the files of plugins in members' personal marketplaces, including files that claude.ai's admin settings do not show, and a `read:org_audit` or `read:compliance_org_data` key created for all of your parent organization's linked organizations can do this in any organization under it that has access to this API, by passing `organization_id`. Each such download records a `claude_plugin_archive_accessed` event on the Compliance API activity feed, identifying the key, the plugin, the version, and the member. Downloads of organization-owned plugins are not recorded.
+Every read scope above (`read:plugins`, `read:org_audit`, and `read:compliance_org_data`) can download the files of plugins in members' personal marketplaces, including files that claude.ai's admin settings do not show, and a `read:org_audit` or `read:compliance_org_data` key created for all of your parent organization's linked organizations can do this in any organization under it that has access to this API, by passing `organization_id`. The Compliance API activity feed can record such a download as a `claude_plugin_archive_accessed` event, which identifies the key, the plugin, the version, and the member. It does so only while activity events are captured for the plugin's organization, and a record is not guaranteed even then. The files are served whether or not the download is recorded. Downloads of organization-owned plugins are not recorded.
 
 Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -260,6 +260,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -343,6 +351,24 @@ This value is no longer needed. Remove it from your requests.
 
 
 This value is no longer needed. Remove it from your requests.
+
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
+
+error code [cmek_key_network_blocked](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_network_blocked)HTTP status 400
+
+The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
 Download Plugin Version Archive
 

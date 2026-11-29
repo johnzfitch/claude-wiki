@@ -2,7 +2,7 @@
 title: "Using Chronograph for portfolio monitoring · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12662597-using-chronograph-for-portfolio-monitoring"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:48Z"
+fetched_at: "2026-11-24T06:26:18Z"
 tags: ["claude-ai"]
 ---
 
@@ -50,29 +50,23 @@ Claude applies Chronograph’s portfolio data to support your investment analysi
 
 ## Setting Up Chronograph Integration[](#setting-up-chronograph-integration)
 
-You will need to contact Chronograph to get access to the MCP server.
+You need a Chronograph account to use this connector.
 
 ### For Organization Owners[](#for-organization-owners)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
 
-2.  Scroll down and click “Add custom connector” at the bottom of the list.
-
-3.  Enter the integration details provided by Chronograph.
-
-4.  Name the integration (e.g., “Chronograph MCP”)
-
-5.  Click “Add”
+2.  Use the Add button to browse all available connectors, then find **Chronograph** and add it for your team.
 
 ### For Individual Users[](#for-individual-users)
 
-1.  Navigate to Settings \> Connectors.
+1.  Open [Chronograph in the connectors directory(opens in new tab)](https://claude.ai/directory/chronograph). If an owner added it earlier by URL, find it in [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead.
 
-2.  Find Chronograph in the list and click Connect.
+2.  Connect it to Claude.
 
-3.  In the new browser tab that appears, log in to your Chronograph account.
+3.  On the sign-in page that opens, log in to your Chronograph account.
 
-4.  A confirmation will appear to indicate successful authentication, at which point you can close the tab and begin interacting with your Chronograph data via Claude.
+4.  Once Chronograph shows as connected, you can begin interacting with your Chronograph data via Claude.
 
 ## Common Use Cases[](#common-use-cases)
 
@@ -156,7 +150,7 @@ Search Chronograph’s help center for articles about \[topic\] or How do I \[pe
 
 - Search the help center for platform-specific guidance before asking general questions
 
-**Note:** Claude currently cannot access documents, custom fields, or metrics that require a Primary Metric Type label.
+**Note:** Claude currently cannot access custom fields, or metrics that require a Primary Metric Type label.
 
 - [What This Integration Provides](#what-this-integration-provides)
 - [How Claude Uses Chronograph Data](#how-claude-uses-chronograph-data)

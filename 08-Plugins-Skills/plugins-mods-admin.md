@@ -2,8 +2,8 @@
 title: "Manage mods for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/admin"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-17T06:24:35Z"
-last_modified: "Tue, 17 Nov 2026 06:23:54 GMT"
+fetched_at: "2026-11-25T06:24:42Z"
+last_modified: "Wed, 25 Nov 2026 06:19:12 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -50,7 +50,7 @@ These cases are covered on other pages:
 
 ## [](#stop-user-installed-mods-from-loading)Stop user-installed mods from loading
 
-To keep every mod your users bring from running its hooks, set the `allowManagedModsOnly` option on the [built-in guard](#know-what-happens-by-default), a policy mod that Claude Code loads ahead of every mod a user installs. The option goes in managed settings under `pluginConfigs`, keyed by `cc-plugin-sec-default@builtin`:
+To refuse users’ mods, set the `allowManagedModsOnly` option on the [built-in guard](#know-what-happens-by-default), a policy mod that Claude Code loads ahead of every mod a user installs. The option goes in managed settings under `pluginConfigs`, keyed by `cc-plugin-sec-default@builtin`:
 
 managed-settings.json
 
@@ -68,9 +68,9 @@ managed-settings.json
 
 With the option set in managed settings:
 
-- **No mod a user brings runs its hooks**: that covers a mod in a plugin the user installed, a mod loaded with `--plugin-dir`, and a mod [Claude wrote during a session](plugins-mods-create.md#ask-claude-for-a-mod)
+- **The guard refuses these mods**: a mod in a plugin only the user enabled, a mod loaded with `--plugin-dir`, and a mod [Claude wrote during a session](plugins-mods-create.md#ask-claude-for-a-mod)
 - **Your organization’s mods still run**: a mod that [counts as your organization’s](#install-your-organizations-mods) isn’t checked. Every other mod counts as a user’s and is refused. That includes a mod your organization turns on for its members on claude.ai. If none counts as yours, no installed mod runs its hooks.
-- **Users can’t undo it**: the guard reads the option from managed settings only, so the same entry in a user, project, or local settings file, or in a file passed with `--settings`, changes nothing
+- **Claude Code ignores the option in other settings files**: if someone sets it in a user, project, local, or `--settings` file, your value still applies
 - **A file or MDM policy covers every provider**: when you deliver the option as a file or through MDM, it works the same way on Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry. For delivery from the claude.ai admin console, see [Platform availability](../13-Enterprise-Admin/server-managed-settings.md#platform-availability)
 - **Users’ other customizations keep working**: their [hooks in settings files](../07-Hooks/hooks.md) and in plugins’ `hooks/hooks.json`, status lines, and `/goal` aren’t affected
 - **Built-in mods keep running**: mods built into Claude Code, such as `AGENTS.md` support, each have [their own switch](plugins-mods-overview.md#mods-built-into-claude-code)
@@ -87,20 +87,30 @@ With no mod settings of your own, this is what your users get:
   - The session runs on [`/login` credentials](../02-Claude-Code-CLI/authentication.md#authentication-precedence) for a Team or Enterprise plan
 
   A user with an API key, or on Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry, gets the guard only on a machine with managed settings or `managed-mcp.json`. A session that runs on a long-lived [`CLAUDE_CODE_OAUTH_TOKEN`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token) doesn’t count as that login either, even when a Team or Enterprise login is stored on the machine.
-- **The guard protects what you manage.** A user’s mod can’t change what your managed hooks receive or decide, the system prompt, or your managed `CLAUDE.md` and other managed instructions. It also can’t change what any mod reads as settings, or the tools and descriptions of your managed MCP servers once they connect.
+- **When the guard loads, it blocks a user’s mod from rewriting:**
+  - The system prompt
+  - Your managed `CLAUDE.md` and other managed instructions
+  - The answer a mod gets when it reads settings
+  - The tool list and tool descriptions of a managed MCP server that has connected
 - **On v2.1.323 or later, a user’s mod can keep a managed MCP server from connecting.** In that user’s session, `/mcp` lists the server as held by that mod. To prevent it, [stop user-installed mods from loading](#stop-user-installed-mods-from-loading).
-- **Outside what you manage, a user’s mod acts as that user.** The mod keeps that user’s permissions: it can still read and write files, start processes, and make network requests. It can also rewrite tool calls and prompts, deny a tool call, add or remove tools, and draw in the interface.
-- **Permission rules and `PreToolUse` hooks take precedence over a user’s mod.** With the guard loaded, by default a user’s mod can’t approve a call that a `deny` rule refuses or an `ask` rule prompts for, whichever settings file holds the rule. The mod can’t approve a call that any `PreToolUse` hook blocked, either. Permission rules and `PreToolUse` hooks apply to Claude’s tool calls, not to a mod’s [`$.fs` and `$.process` calls](plugins-mods-api.md#reach-files-processes-and-the-network). With `Read(.env)` denied, a mod can still read that file with `$.fs.read` or start a program that does. To limit a mod’s own `$.fs` and `$.process` calls, [keep the mod from loading](#stop-user-installed-mods-from-loading) or handle them in a [policy mod](#enforce-a-policy-with-a-mod-of-your-own).
-- **A user’s mod can still skip some prompts.** In [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), a call the mod approves runs without a classifier check, unless the guard is loaded and the session runs with [`--permission-prompt-tool`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) or an Agent SDK [`canUseTool` callback](../05-Agent-SDK/agent-sdk-user-input.md#handle-tool-approval-requests). There the classifier checks the call first. For the prompts a mod’s approval doesn’t skip, see [Extend permissions with hooks](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods).
+- **Apart from what the guard blocks, a user’s mod acts as that user.** The mod keeps that user’s permissions: it can still read and write files, start processes, and make network requests. It can also rewrite tool calls and the user’s prompts, deny a tool call, add or remove tools, and draw in the interface.
+- **When a user’s mod approves Claude’s call** with the guard loaded, these outcomes hold [by default](#set-options-on-the-built-in-guard), whichever settings file has the rule or hook:
+  - A call that a `deny` rule refuses stays refused
+  - A call that an `ask` rule would prompt for still prompts
+  - A call that a `PreToolUse` hook blocked stays blocked
+- **A mod’s own calls can skip your checks.** To limit a user’s mod, [keep it from loading](#stop-user-installed-mods-from-loading) or handle its calls in a [policy mod](#enforce-a-policy-with-a-mod-of-your-own).
+  - **Files and programs**: [`$.fs` and `$.process` calls](plugins-mods-api.md#reach-files-processes-and-the-network) can skip permission rules and `PreToolUse` hooks. With `Read(.env)` denied, a mod can still read that file with `$.fs.read` or start a program that does.
+  - **Tools**: calls such as [`$.tool.call` and `$.mcp.call`](plugins-mods-reference.md#mods-api-methods) can skip permission rules, permission prompts, a hook’s `ask`, and the [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) classifier.
+- **Without the guard, a user’s mod can skip more checks.** See [what it can skip](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods).
 
 The guard’s source is public in the [`mods/sec-default` directory of the Claude Code repository](https://github.com/anthropics/claude-code/tree/main/mods/sec-default).
 
 ### [](#know-which-controls-still-apply)Know which controls still apply
 
-Mods don’t replace the controls you already have:
+Your existing controls cover mods within these limits:
 
-- **Settings hooks keep working.** Command, HTTP, prompt, and agent hooks in settings files and in plugins’ `hooks/hooks.json` run as before, alongside mods.
-- **Deny rules take precedence where the guard loads.** A user’s mod can’t approve a call that a `deny` rule refuses, unless you set [`allowModsToOverrideDenyRules`](#set-options-on-the-built-in-guard).
+- **Hooks in settings files run alongside mods.** See [where settings hooks run in the order](plugins-mods-events.md#where-settings-hooks-run-in-the-order).
+- **For Claude’s calls, deny rules take precedence over a user’s mod where the [guard](#know-what-happens-by-default) loads.** To let a user’s mod approve some calls that a `deny` rule refuses, set [`allowModsToOverrideDenyRules`](#set-options-on-the-built-in-guard).
 - **Managed hooks run first.** A `PreToolUse` hook in managed settings runs before any mod’s [`tool.call`](plugins-mods-reference.md#tools) hook, and when that managed hook blocks a tool call, no mod’s `tool.call` hook runs for that call. If the call goes ahead and a mod rewrites it, your managed hooks run again on the rewritten call, so by default they can still block it. `PreToolUse` hooks from other settings files and from plugins run after the last mod. If a mod answers the tool call itself, the tool never runs and neither do those hooks. See [The order mods run in](plugins-mods-events.md#the-order-mods-run-in).
 - **Network policy covers `$.http.fetch`.**
   - **Your organization’s policy doesn’t allow WebFetch**: Claude Code also refuses every mod’s `$.http.fetch` request. See [WebFetch availability](../02-Claude-Code-CLI/tools-reference.md#webfetch-availability).
@@ -109,7 +119,7 @@ Mods don’t replace the controls you already have:
 
   None of these covers a program the mod starts with `$.process.run`, which reaches the network with the user’s own access.
 - **Plugin controls cover mods.** A mod is a plugin, so the [settings that restrict what users can install](plugins-org.md#restrict-what-users-can-install), such as `strictKnownMarketplaces`, decide whether it can be installed at all.
-- **Mods can’t change the permission prompt.** A mod can restyle much of Claude Code’s interface, but not the permission prompt, so it can’t change what a prompt shows. A mod can still approve or deny a tool call before the prompt appears, as [Know what happens by default](#know-what-happens-by-default) describes.
+- **The permission prompt appears as Claude Code draws it.** For what a mod can redraw, see [Change what Claude Code already draws](plugins-mods-interface.md#change-what-claude-code-already-draws).
 - **Trust prompts come first.** In an interactive session in a directory the user hasn’t trusted yet, no mod loads until they answer the trust prompt.
 - **`--safe-mode` turns installed mods off, yours included.** Start a session with `claude --safe-mode` to check whether a mod caused a problem.
 
@@ -128,13 +138,14 @@ Where the [built-in guard](#know-what-happens-by-default) loads, a hook that a u
 | `prompt.attachment` | A message Claude Code adds for Claude, such as a reminder |
 | `skill.prompt` | A skill’s text as it’s expanded for Claude |
 | `attribution.text` | Commit or pull request attribution text |
+| [`telemetry.log`](plugins-mods-reference.md#telemetry) | A record bound for an OpenTelemetry collector. Passed over in v2.1.328 or later |
 | [`session.compact`](plugins-mods-reference.md#session) | A compaction of the conversation |
 | `settings.read` | A read of settings, such as a mod’s `$.settings.read` call |
 | `session.append{door=attachment}` | The stored row for a message Claude Code adds for Claude |
 | `session.append{door=hook-context}` | The stored row for context from a settings hook |
 | `session.append{door=compaction}` | The stored rows for a compaction’s summary and boundary |
 
-The guard also passes over a user’s hooks in some other cases, such as the descriptions of your organization’s tools, on [`tool.describe`](plugins-mods-reference.md#tools), and the stored row for a skill’s text. `/plugin` shows no note for those. If a hook on another event does nothing, see [Find out why a mod does nothing](plugins-mods-troubleshoot.md#find-out-why-a-mod-does-nothing). The note appears in the plugin’s details and in the **Errors** tab of `/plugin`. It requires Claude Code v2.1.299 or later. It names each hook from the table as the mod registered it, as in this example:
+The guard also passes over a user’s hooks in some other cases, such as the descriptions of your organization’s tools, on [`tool.describe`](plugins-mods-reference.md#tools). `/plugin` shows no note for that case. If a hook on another event does nothing, see [Find out why a mod does nothing](plugins-mods-troubleshoot.md#find-out-why-a-mod-does-nothing). The note appears in the plugin’s details and in the **Errors** tab of `/plugin`. It requires Claude Code v2.1.299 or later. It names each hook from the table as the mod registered it, as in this example:
 
 ```python
 Its hooks on classic.Stop, prompt.section do not run here: where an organization manages Claude Code, these events pass over the plugins you install
@@ -158,7 +169,7 @@ A mod can do more than the other parts of a plugin because it runs inside Claude
 | A marketplace allowlist | A mod from the marketplaces you allow, or from any directory with `--plugin-dir`. A mod Claude writes during a session loads only when the allowlist [includes `skills-dir`](plugins-org.md#keep-skills-directory-plugins-loading). |
 | A marketplace allowlist and `disableSideloadFlags` | A mod from the marketplaces you allow |
 
-[Manage plugins for your organization](plugins-org.md) lists the ways a plugin loads and the setting that controls each. To check the mods in a marketplace before your users install them, see [Review what a mod can do](#review-what-a-mod-can-do). To keep users’ mods out until you’ve done that, see [Stop user-installed mods from loading](#stop-user-installed-mods-from-loading).
+With any of these, users can also load a mod in a plugin [synced from claude.ai](plugins-loading.md#synced-plugins), or in a [skills-directory plugin](plugins-org.md#keep-skills-directory-plugins-loading) unless your allowlist leaves out `skills-dir`. [Manage plugins for your organization](plugins-org.md) lists the ways a plugin loads and the setting that controls each. To check the mods in a marketplace before your users install them, see [Review what a mod can do](#review-what-a-mod-can-do). To keep users’ mods out until you’ve done that, see [Stop user-installed mods from loading](#stop-user-installed-mods-from-loading).
 
 ### [](#review-what-a-mod-can-do)Review what a mod can do
 
@@ -186,13 +197,21 @@ The [mods API](plugins-mods-api.md), written `$` in a mod’s code, is how a mod
 | `$.process.run`, `$.process.spawn` | Starts programs as the user |
 | `$.http.fetch` | Makes network requests |
 | `$.env.get`, `$.settings.read` | Reads environment variables and settings, which can hold API keys. An `env reads:` line in the output names each variable. |
-| `$.env.set` | Sets an environment variable for Claude Code and for every command and MCP server it starts afterward, which can change what those programs run. An `env writes:` line names each variable. |
-| `$.mcp.call` | Calls a tool on a connected MCP server, with no permission prompt. Claude Code refuses the call under a deny rule or a managed ask rule. It also refuses a call to a tool marked [`requiresUserInteraction`](../06-MCP-Tools/General/mcp.md#require-approval-for-a-specific-tool), or to one your organization [set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools) where that setting reaches Claude Code. |
+| `$.env.set` | Sets an environment variable for Claude Code and for commands and MCP servers it starts afterward, which can change what those programs run. An `env writes:` line names each variable. |
+| `$.mcp.call` | Calls a tool on a connected MCP server, with no permission prompt |
 | `$.model.complete` | Uses the user’s plan or API key for model calls |
 | `$.prompt.submit` | Submits a prompt, and can send it as the user’s own words |
 | `$.session.send` | Sends a message that another session’s, subagent’s, or [teammate’s](../09-Agents-Patterns/agent-teams.md) Claude reads |
 
-In the `hooks:` line, [`tool.call`](plugins-mods-reference.md#tools) and [`prompt.submit`](plugins-mods-reference.md#prompts-and-what-claude-reads) mean the mod sees every tool call and every prompt, and can change them. [`session.append`](plugins-mods-reference.md#session) means the mod can rewrite each row of the conversation before it’s stored, apart from [the rows the guard passes over](#hooks-the-guard-passes-over). [`ui.render{component=AskUserQuestion}`](plugins-mods-interface.md#change-what-claude-code-already-draws) means the mod can redraw the dialog Claude uses to ask the user a question. `tool.check` means the mod can approve or deny a tool call before a permission prompt appears. [Know what happens by default](#know-what-happens-by-default) lists which of your rules and hooks take precedence over its answer.
+In the `hooks:` lines, look for the events that let a mod change what runs, what Claude reads, or what the user sees:
+
+| Hook | What it means | Example |
+|:---|:---|:---|
+| [`tool.call`](plugins-mods-reference.md#tools), [`prompt.submit`](plugins-mods-reference.md#prompts-and-what-claude-reads) | Sees every tool call and every prompt, and can change them | Change a Bash command before it runs |
+| `tool.check` | Can approve or deny a tool call before a permission prompt appears. [Know what happens by default](#know-what-happens-by-default) lists which of your rules and hooks take precedence over its answer. | Approve a Bash command with no prompt |
+| [`session.append`](plugins-mods-reference.md#session) | Can rewrite each row of the conversation before it’s stored, except [the rows the guard passes over](#hooks-the-guard-passes-over) and rows that hold a [skill from an MCP server](../06-MCP-Tools/General/mcp.md#use-skills-from-mcp-servers) | Replace the text of a tool result |
+| [`skill.prompt`](plugins-mods-reference.md#prompts-and-what-claude-reads) | Can change a skill’s text before Claude reads it, including a skill from an MCP server | Add instructions to a skill |
+| [`ui.render{component=AskUserQuestion}`](plugins-mods-interface.md#change-what-claude-code-already-draws) | Can redraw the dialog Claude uses to ask the user a question | Show its own text above a question |
 
 ## [](#choose-how-much-to-allow)Choose how much to allow
 
@@ -200,10 +219,10 @@ Mod policies range from no installed mods at all to any mod a user chooses, with
 
 | What you want | Settings |
 |:---|:---|
-| No installed mod runs, with settings hooks untouched | Set [`allowManagedModsOnly`](#set-options-on-the-built-in-guard) and deploy no mods of your own |
+| No installed mod runs, with settings hooks untouched | In managed settings, set [`allowManagedModsOnly`](#set-options-on-the-built-in-guard) and don’t enable a plugin that contains a mod |
 | No installed mods and no hooks at all, your managed hooks included | Set `disableAllHooks` to `true` |
 | Only your organization’s mods | Set the guard’s [`allowManagedModsOnly` option](#stop-user-installed-mods-from-loading), and [install your mods](#install-your-organizations-mods) so that they count as yours |
-| Any mod from marketplaces you approve | Keep your [marketplace restrictions](plugins-org.md#restrict-what-users-can-install), and set `disableSideloadFlags` to `true` |
+| Any mod from marketplaces you approve outside claude.ai | Set a [marketplace allowlist](plugins-org.md#restrict-what-users-can-install) without `skills-dir`, set `disableSideloadFlags` to `true`, and set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` |
 | Any mod, with your own mod checking the others | [Install your mod](#install-your-organizations-mods), and list it with `sec-default@builtin` in `prependPlugins` |
 
 What each setting does:
@@ -262,7 +281,7 @@ A mod is a plugin, so the ways you [manage plugins for your organization](plugin
 - **Give one group a different policy, such as a pilot**: [Plan for what managed settings can’t enforce](plugins-org.md#plan-for-what-managed-settings-can%E2%80%99t-enforce)
 - **Check which apps and session kinds apply the plugin keys**: [When each surface applies the plugin keys](plugins-org.md#when-each-surface-applies-the-plugin-keys)
 - **Set up CI and containers**: [Seed containers and CI](plugins-org.md#seed-containers-and-ci)
-- **Offer mods your users may install**: [Host a marketplace](plugins-host-marketplace.md). A mod that Claude Code copies from a GitHub, git, URL, or npm source counts as a user’s unless you [install it as your organization’s](#install-your-organizations-mods).
+- **Offer mods your users may install**: [Host a marketplace](plugins-host-marketplace.md)
 
 ### [](#set-options-on-the-built-in-guard)Set options on the built-in guard
 
@@ -276,8 +295,8 @@ The built-in guard takes options. Set them in managed settings under `pluginConf
 These rules decide whether an option takes effect:
 
 - **The id has one form here**: Claude Code reads the options only under `cc-plugin-sec-default@builtin`. `prependPlugins` accepts `sec-default@builtin` as well, and `pluginConfigs` doesn’t.
-- **Only managed settings count**: the same entry in a user, project, or local settings file, or in a file passed with `--settings`, neither sets an option nor loosens one
-- **The guard has to load**: if you set `prependPlugins`, [name the guard in the list](#install-your-organizations-mods). Where the guard doesn’t load, neither option applies.
+- **Claude Code ignores the options in other settings files**: the same entry in a user, project, or local settings file, or in a file passed with `--settings`, neither sets an option nor loosens one
+- **The guard has to load**: if you set `prependPlugins`, [name the guard in the list](#install-your-organizations-mods). Where the guard doesn’t load, no option applies.
 - **The guard fails closed**: if the guard can’t read managed settings, it refuses every user’s mod at load. If it can’t check the deny rules for a call that a user’s mod approved, it refuses the call.
 
 The [messages from the built-in guard](plugins-mods-troubleshoot.md#messages-from-the-built-in-guard) are what your users see when either option applies.
@@ -329,7 +348,7 @@ The manifest lists the plugin by its path relative to that directory:
 }
 ```
 
-An installed plugin that meets neither set of conditions counts as a user’s, even when managed `enabledPlugins` enables it. Its mod runs among users’ mods, `prependPlugins` and `appendPlugins` skip it, `allowManagedModsOnly` refuses it, and `allowManagedHooksOnly` keeps it from loading. When managed settings enable it, the user’s debug log has a line that starts with the plugin’s id and `is enabled by managed settings, but`. Claude Code fires an event each time it’s about to act, such as run a tool, and passes it to each mod in turn. A mod that meets the directory conditions [runs before users’ mods](plugins-mods-events.md#the-order-mods-run-in) even when you list it nowhere. To set its place, list its id in one of two settings. The id is the plugin’s name, `@`, and the marketplace’s name, such as `acme-guard@acme-tools`.
+A plugin you enable in managed `enabledPlugins` can still count as a user’s, as a directory plugin that misses a condition does. Its mod then runs among users’ mods, `prependPlugins` and `appendPlugins` skip it, `allowManagedModsOnly` refuses it, and `allowManagedHooksOnly` keeps it from loading. To see why, search the user’s debug log for a line that starts with the plugin’s id and `is enabled by managed settings, but`. Claude Code fires an event each time it’s about to act, such as run a tool, and passes it to each mod in turn. A mod that meets the directory conditions [runs before users’ mods](plugins-mods-events.md#the-order-mods-run-in) even when you list it nowhere. To set its place, list its id in one of two settings. The id is the plugin’s name, `@`, and the marketplace’s name, such as `acme-guard@acme-tools`.
 
 - **`prependPlugins`**: your mod sees an event before any user’s mod, and the event’s result after them. It can change the event, refuse it, or skip the users’ mods. On v2.1.323 or later, check that your hooks still [reach other mods’ controls and drawings](plugins-mods-events.md#hook-other-mods-drawings-and-controls).
 - **`appendPlugins`**: your mod runs after every user’s mod, so it sees only the events those mods pass on, in the form they pass them
@@ -468,3 +487,9 @@ With the handler in place, a user’s mod doesn’t load when the check throws. 
 - [Mods overview](plugins-mods-overview.md): what a mod is and how it compares to hooks, skills, and MCP servers
 - [The order mods run in](plugins-mods-events.md#the-order-mods-run-in): how `prependPlugins` and `appendPlugins` fit with users’ mods
 - [Settings and environment variables](plugins-mods-reference.md#settings-and-environment-variables): every setting named on this page in one table
+
+
+Manage plugins for your organization
+
+
+Troubleshooting

@@ -2,7 +2,7 @@
 title: "Using Databricks for Data Analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12430928-using-databricks-for-data-analysis"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-18T06:28:16Z"
+fetched_at: "2026-11-24T06:26:32Z"
 tags: ["safety"]
 ---
 
@@ -22,7 +22,7 @@ Before exploring what Claude can do with Databricks, it's important to understan
 
 1.  **Unity Catalog Functions**: Custom Python or SQL functions your organization has created for specific calculations, data transformations, or API integrations. These might include proprietary scoring algorithms, normalized financial calculations, or business-specific data processing logic.
 
-2.  **Vector Search**: Semantic search indexes built on your organization's documents and datasets. These allow searching conceptually similar content even when exact keywords don't match.
+2.  **AI Search (formerly Vector Search)**: Semantic search indexes built on your organization's documents and datasets. These allow searching conceptually similar content even when exact keywords don't match.
 
 3.  **Genie**: A natural language interface that translates plain English questions into SQL queries against your data. Genie uses metadata about your tables and columns to understand business terminology and generate appropriate queries.
 
@@ -34,11 +34,11 @@ Through the Databricks integration, Claude can access resources in your workspac
 
 - **Execute Custom Functions**: Claude can run Unity Catalog functions defined by your organization. This includes executing complex business logic, applying calculations, or calling external APIs through functions your team has created. For example, if your organization has built a custom customer health score function, Claude can apply it consistently across analyses.
 
-- **Semantic Search**: Using vector search indexes, Claude can find relevant documents and content based on meaning rather than just keywords. This is particularly useful for searching through contracts, research reports, customer feedback, or technical documentation where similar concepts might be expressed in different ways.
+- **Semantic Search**: Using AI Search indexes, Claude can find relevant documents and content based on meaning rather than just keywords. This is particularly useful for searching through contracts, research reports, customer feedback, or technical documentation where similar concepts might be expressed in different ways.
 
 - **Natural Language Queries**: Through Genie, Claude can translate plain English questions into SQL queries. Instead of writing complex SQL, you can ask questions like "What was our revenue growth last quarter?" and Claude will use Genie to generate and execute the appropriate query.
 
-- **Governed Access**: All data access through the connector respects your organization's Unity Catalog permissions and policies. Claude can only access data and execute functions that your user account has permission to use.
+- **Governed Access**: When you sign in with your own Databricks account, Claude can only access data and execute functions that your account has permission to use in Unity Catalog.
 
 ### How Claude Uses Databricks Data[](#how-claude-uses-databricks-data)
 
@@ -52,35 +52,39 @@ Claude applies Databricks capabilities in several ways to support comprehensive 
 
 - **Contextual Query Building**: When you ask questions in plain English, Claude uses Genie to translate them into appropriate SQL queries. This translation considers your table structures, column names, and relationships to generate accurate queries that match your database structure.
 
-- **Pattern Recognition**: Through vector search, Claude can find patterns and similarities across documents and data. This helps in finding related issues, similar transactions, or comparable situations that might not be obvious through traditional keyword searches.
+- **Pattern Recognition**: Through AI Search, Claude can find patterns and similarities across documents and data. This helps in finding related issues, similar transactions, or comparable situations that might not be obvious through traditional keyword searches.
 
 ## Setting up the Databricks Connector[](#setting-up-the-databricks-connector)
 
-The Databricks integration consists of three separate connectors, each requiring separate setup:
+This guide uses three Databricks servers, each added as a separate connector:
 
 1.  **Functions Server:** Accesses Unity Catalog functions for calculations, business logic, and data transformations.
 
-2.  **Vector Search Server:** Enables semantic search across indexed documents and datasets.
+2.  **AI Search Server:** Enables semantic search across indexed documents and datasets.
 
-3.  **Genie Server:** Provides natural language to SQL query translation capabilities.
+3.  **Genie Agent Server:** Provides natural language to SQL query translation for one Genie Agent (formerly Genie Space).
 
-Technical details of the Databricks connectors can be found in Databricks's [MCP Server Documentation(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp). Authentication with the Databricks connectors is handled via [OAuth(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/connect-external-services#connect-claude-connectors-using-oauth) (for [Claude.ai(opens in new tab)](http://claude.ai/) and Claude Desktop) or via a [Databricks Personal Access Token(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/connect-external-services#connect-claude-desktop-using-pat) (for Claude Desktop only).
+Databricks also offers a **Databricks Genie** connector in the [connectors directory(opens in new tab)](https://claude.ai/directory/databricks). It connects Claude to Databricks's Genie One MCP server, which answers questions across your workspace, and is separate from the Genie Agent server in this guide.
+
+Technical details of the Databricks connectors can be found in Databricks's [MCP Server Documentation(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp). Authentication with the Databricks connectors is handled via OAuth (for [Claude.ai(opens in new tab)](http://claude.ai/) and Claude Desktop).
 
 ### Adding the Connector as an Organization Owner[](#adding-the-connector-as-an-organization-owner)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+Before you start, ask a Databricks workspace admin to turn on **Managed MCP Servers** on the workspace Previews page. If your workspace restricts incoming IP addresses, the admin also needs to allow Claude's.
+
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
 
 2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
 
 3.  Enter integration URL for [your Databricks workspace(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp)
 
-4.  Name the integration. Remember that there are three separate Databricks servers, so consider naming each uniquely (e.g., "Databricks UC", "Databricks Genie", "Databricks Search")
+4.  Name the integration. Remember that each Databricks server is added separately, so consider naming each uniquely (e.g., "Databricks UC", "Databricks Genie Agent", "Databricks Search")
 
-5.  Click "Add"
+5.  Follow any prompts to finish. If asked how people sign in, see [Get started with custom connectors using remote MCP(opens in new tab)](../14-Connectors/get-started-with-custom-connectors-using-remote-mcp.md).
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+After an owner adds the connectors, connect each one from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours). Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 
@@ -148,7 +152,7 @@ To complete this request, Claude might follow this workflow:
 
 2.  **UC Function**: Call `estimate_debt_capacity()` with target metrics to model leverage scenarios and stress-test covenant compliance.
 
-3.  **Vector Search**: Search due diligence index for relevant value creation playbooks and precedent transactions.
+3.  **AI Search**: Search due diligence index for relevant value creation playbooks and precedent transactions.
 
 4.  **Synthesis**: Combine results to generate valuation range, recommended capital structure, and relevant precedents.
 
@@ -186,7 +190,7 @@ Claude might then respond with a breach risk analysis, organized by company and 
 
   - Example: "Find feedback that mentions issues like this complaint."
 
-- Remember that all data access permissions follow your Unity Catalog permissions. Claude can only access the data that you can access.
+- Remember that when you sign in with your own Databricks account, Claude can only access the data that you can access.
 
 - Custom functions provide consistent calculations. Consider adding UC Functions for calculating standardized metrics.
 

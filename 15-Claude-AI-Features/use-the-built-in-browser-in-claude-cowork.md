@@ -2,7 +2,7 @@
 title: "Use the built-in browser in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:15Z"
+fetched_at: "2026-11-29T06:23:29Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -15,7 +15,7 @@ Claude Cowork has a browser built into the Claude Desktop app. This article expl
 
 The built-in browser is available in Cowork in Claude Desktop for macOS, Windows, and Linux (beta) on Pro, Max, and Ultra plans, and on Team and Enterprise plans unless an owner has turned it off. When the desktop app is online, it's also available in Cowork on web or mobile.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
 
 ## How the built-in browser works
 
@@ -47,7 +47,7 @@ Cowork can use the web in two ways:
 
 - **Built-in browser.** Claude works in its own browser in the side panel. Nothing to install, and it doesn't touch your tabs or logins. Use it when you want to hand off the web part of a task and keep working.
 
-- **Claude in Chrome.** Claude works in your own Chrome browser through the Claude in Chrome extension, on the page you're already on, with the accounts you're already signed in to. Use it when the work is on a page in front of you. Learn more in **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
+- **Claude in Chrome.** Claude works in your own Chrome browser through the Claude in Chrome extension, on the page you're already on, with the accounts you're already signed in to. Use it when the work is on a page in front of you. Learn more in **[Get started with Claude in Chrome](get-started-with-claude-in-chrome-claude-help-center.md)**.
 
 If you already use Claude in Chrome, it stays your default for web tasks in Cowork. If you don't have the extension, or you're new to browser use in Cowork, Claude uses the built-in browser.
 
@@ -87,4 +87,4 @@ Learn more in **[Use Claude in Chrome safely](https://support.claude.com/en/arti
 
 ## On Team and Enterprise plans
 
-Your organization's owner controls whether the built-in browser and Claude in Chrome are available. If you don't see the built-in browser, or the **Preferred browser** setting is missing an option, contact your admin. For admin documentation, see **[Set up browser use in Claude Cowork for Team and Enterprise plans](https://support.claude.com/en/articles/16635803)**.
+Your organization's owner controls whether the built-in browser and Claude in Chrome are available. If you don't see the built-in browser, or the **Preferred browser** setting is missing an option, contact your admin. For admin documentation, see **[Set up browser use in Claude Cowork for Team and Enterprise plans](../17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans-claude-help-center.md)**.

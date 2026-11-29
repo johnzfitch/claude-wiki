@@ -2,7 +2,7 @@
 title: "Server tools - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:35:18Z"
+fetched_at: "2026-11-28T06:34:39Z"
 tags: ["api", "cli"]
 ---
 
@@ -39,7 +39,7 @@ The API runs the tool internally. You see the call and its result in the respons
 
 ## The server-side loop and pause_turn
 
-When using server tools such as web search, the API executes tool calls in a server-side agentic loop. On a long-running turn, the API might pause that loop and return a `pause_turn` stop reason.
+When you use server tools such as web search, the API executes tool calls in a server-side agentic loop. On a long-running turn, the API might pause that loop and return a `pause_turn` stop reason.
 
 Here’s how to handle the `pause_turn` stop reason:
 
@@ -207,7 +207,7 @@ A `server_tool_use` block and its result block pair up by `tool_use_id`, not by 
 
 The follow-up user message must contain nothing except `tool_result` blocks. A block added after the results, such as text, tells the API that the assistant turn is over. For a server tool Claude called directly, that leaves the turn with an unresolved server tool call, and the request fails with a 400 `invalid_request_error`:
 
-``` block
+```
 `web_fetch` tool use with id `srvtoolu_01HxbWnMRmbWyMfUtJKC45rA` was found without a corresponding `web_fetch_tool_result` block
 ```
 
@@ -215,7 +215,7 @@ The follow-up user message must contain nothing except `tool_result` blocks. A b
 
 A follow-up that puts content before the results, answers only some of the client `tool_use` IDs, or contains no `tool_result` blocks at all fails earlier, with the client tool error described in [Handle tool calls](agents-and-tools-tool-use-handle-tool-calls.md):
 
-``` block
+```
 `tool_use` ids were found without `tool_result` blocks immediately after: toolu_01PjgRJLbXrXEMZwDNYLnBqk. Each `tool_use` block must have a corresponding `tool_result` block in the next message.
 ```
 
@@ -330,7 +330,7 @@ To use a `_20260209` or later server tool with ZDR, disable dynamic filtering by
 
 This restricts the tool to direct calls only, bypassing the internal code execution step.
 
-`allowed_callers` controls how a tool can be called: directly by Claude (`"direct"`), from inside a code execution container (for example, `"code_execution_20260120"`), or both. The `_20260209` versions of the web tools default to the code execution caller only; earlier versions default to `["direct"]`. On models that don’t support programmatic tool calling, these versions require `allowed_callers: ["direct"]`; without it the API returns a validation error that says to set it.
+`allowed_callers` controls how a tool can be called: directly by Claude (`"direct"`), from inside a code execution container (for example, `"code_execution_20260120"`), or both. The `_20260209` versions of the web tools default to the code execution caller only; earlier versions default to `["direct"]`. On [models that don’t support programmatic tool calling](agents-and-tools-tool-use-programmatic-tool-calling.md#feature-availability), these versions require `allowed_callers: ["direct"]`; without it the API returns a validation error that says to set it.
 
 
 

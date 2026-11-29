@@ -2,8 +2,8 @@
 title: "Pagination - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/draft/server/utilities/pagination"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:28:03Z"
-last_modified: "Tue, 10 Nov 2026 04:52:30 GMT"
+fetched_at: "2026-11-19T06:23:15Z"
+last_modified: "Thu, 19 Nov 2026 06:22:15 GMT"
 tags: ["mcp", "mcp-spec"]
 ---
 
@@ -29,22 +29,16 @@ Copy pageCopy page
 
 The Model Context Protocol (MCP) supports paginating list operations that may return large result sets. Pagination allows servers to yield results in smaller chunks rather than all at once. Pagination is especially important when connecting to external services over the internet, but also useful for local integrations to avoid performance issues with large data sets.
 
-For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#meta).
+For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#_meta).
 
-
-[​](#pagination-model)
-
-Pagination Model
+## [](#pagination-model)Pagination Model
 
 Pagination in MCP uses an opaque cursor-based approach, instead of numbered pages.
 
 - The **cursor** is an opaque string token, representing a position in the result set
 - **Page size** is determined by the server, and clients **MUST NOT** assume a fixed page size
 
-
-[​](#response-format)
-
-Response Format
+## [](#response-format)Response Format
 
 Pagination starts when the server sends a **response** that includes:
 
@@ -65,10 +59,7 @@ Pagination starts when the server sends a **response** that includes:
 }
 ```
 
-
-[​](#request-format)
-
-Request Format
+## [](#request-format)Request Format
 
 After receiving a cursor, the client can *continue* paginating by issuing a request including that cursor:
 
@@ -78,20 +69,14 @@ After receiving a cursor, the client can *continue* paginating by issuing a requ
   "id": "124",
   "method": "resources/list",
   "params": {
-    "cursor": "eyJwYWdlIjogMn0="
+    "cursor": "eyJwYWdlIjogM30="
   }
 }
 ```
 
+## [](#pagination-flow)Pagination Flow
 
-[​](#pagination-flow)
-
-Pagination Flow
-
-
-[​](#operations-supporting-pagination)
-
-Operations Supporting Pagination
+## [](#operations-supporting-pagination)Operations Supporting Pagination
 
 The following MCP operations support pagination:
 
@@ -100,10 +85,7 @@ The following MCP operations support pagination:
 - `prompts/list` - List available prompts
 - `tools/list` - List available tools
 
-
-[​](#implementation-guidelines)
-
-Implementation Guidelines
+## [](#implementation-guidelines)Implementation Guidelines
 
 1.  Servers **SHOULD**:
     - Provide stable cursors
@@ -116,9 +98,6 @@ Implementation Guidelines
     - Don’t attempt to parse or modify cursors
     - Don’t make any determination based on cursor value other than whether a non-null value was provided (e.g. an empty string is a valid cursor and thus **MUST NOT** be treated as the end of results)
 
-
-[​](#error-handling)
-
-Error Handling
+## [](#error-handling)Error Handling
 
 Invalid cursors **SHOULD** result in an error with code -32602 (Invalid params).

@@ -2,7 +2,7 @@
 title: "Create User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:58Z"
+fetched_at: "2026-11-28T06:34:57Z"
 tags: ["api"]
 ---
 
@@ -24,7 +24,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles
 
-Create User Profile
+Register one of your end customers and get the ID to send on the requests you make for them.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md#create-a-profile-for-each-end-customer) for what to send.
 
 ##### Headers
 
@@ -233,6 +235,18 @@ string
 
 
 "experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
 
 
 
@@ -445,6 +459,10 @@ curl https://api.anthropic.com/v1/user_profiles \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -478,6 +496,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

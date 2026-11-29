@@ -2,7 +2,7 @@
 title: "Send Events - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions/events/send"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:50Z"
+fetched_at: "2026-11-28T06:34:47Z"
 tags: ["api"]
 ---
 
@@ -242,6 +242,18 @@ string
 
 
 "experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
 
 
 
@@ -522,6 +534,10 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -545,6 +561,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

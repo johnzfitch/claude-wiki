@@ -2,7 +2,7 @@
 title: "List chats - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/chats/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:34:34Z"
+fetched_at: "2026-11-28T06:36:07Z"
 tags: ["api"]
 ---
 
@@ -349,6 +349,10 @@ curl https://api.anthropic.com/v1/compliance/apps/chats \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -379,6 +383,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

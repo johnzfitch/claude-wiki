@@ -2,7 +2,7 @@
 title: "Configuration reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:13Z"
+fetched_at: "2026-11-28T06:36:55Z"
 tags: ["agents", "api", "git", "mcp", "skills"]
 ---
 
@@ -20,7 +20,7 @@ See where the settings of a self-hosted Claude Managed Agents server go, and loo
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
 
 This page shows where the settings of a self-hosted Claude Managed Agents server go, and lists them. To set up a feature, see [Single sign-on](managed-agents-self-hosted-configure.md), [Agent identity and credentials](managed-agents-self-hosted-agent-identity.md), and [Inference provider](managed-agents-self-hosted-inference-provider.md).
 

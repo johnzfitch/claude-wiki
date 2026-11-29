@@ -2,7 +2,7 @@
 title: "Send an end customer a link to the Verification Portal - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-14T06:25:36Z"
+fetched_at: "2026-11-22T06:26:45Z"
 tags: ["api"]
 ---
 
@@ -117,14 +117,14 @@ The portal doesn’t send the end customer back to your product, and Anthropic d
 
 Linking doesn’t approve anything by itself. It connects the profile to the end customer’s organization, so that programs the organization is approved for apply to requests that carry the profile’s ID, except Cyber Verification Program access levels, which the end customer turns on for each linked profile in the portal. The profile has no field that says it is linked.
 
-To see which programs apply to a profile, [retrieve the profile](../Endpoints/user-profiles-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and read `programs`. It has a key for each program, such as `cyber` and `efs`, and every profile has every key. Each key is one of the following:
+To see which programs apply to a profile, [retrieve the profile](../Endpoints/user-profiles-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and read `programs`. It has a key for each program, such as `cyber`, and every profile has every key. Each key is one of the following:
 
 - `null`: Anthropic has no status to report for that program. Every key is `null` if Anthropic hasn’t enabled programs for your organization.
 - An object: Its `status` is `active` when the program applies to the profile, otherwise `pending` or `rejected`.
 
 The end customer can see the linked profile under **Linked accounts** in the portal.
 
-If your inference runs on Claude Models on Google Cloud (Google managed) or Claude in Amazon Bedrock, you have to link your own accounts too. Programs apply to requests from an AWS account or Google Cloud project only after you link it to the Anthropic organization that creates your profiles. See [Attribute requests on Claude Models on Google Cloud (Google managed) and Amazon Bedrock](manage-claude-user-profiles.md#attribute-requests-on-amazon-bedrock-and-google-cloud).
+If your inference runs on Claude Models on Google Cloud (Google managed) or Amazon Bedrock, you have to link your own accounts too. Programs apply to requests from an AWS account or Google Cloud project only after you link it to the Anthropic organization that creates your profiles. On Amazon Bedrock, only some models accept a profile ID. See [Attribute requests on Claude Models on Google Cloud (Google managed) and Amazon Bedrock](manage-claude-user-profiles.md#attribute-requests-on-amazon-bedrock-and-google-cloud).
 
 ## Next steps
 

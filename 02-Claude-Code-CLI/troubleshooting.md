@@ -2,8 +2,8 @@
 title: "Troubleshooting - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:07Z"
-last_modified: "Wed, 18 Nov 2026 02:19:36 GMT"
+fetched_at: "2026-11-24T06:31:49Z"
+last_modified: "Tue, 24 Nov 2026 00:16:55 GMT"
 tags: ["claude-code"]
 ---
 
@@ -106,7 +106,7 @@ If Claude Code seems unresponsive:
 1.  Press Ctrl+C to attempt to cancel the current operation
 2.  If unresponsive, you may need to close the terminal and restart
 
-Restarting doesn’t lose your conversation. Run `claude --resume` in the same directory to pick the session back up.
+Run `claude --resume` in the same directory to pick the session back up.
 
 ### [](#garbled-or-corrupted-text-in-an-editor’s-integrated-terminal)Garbled or corrupted text in an editor’s integrated terminal
 
@@ -187,7 +187,7 @@ To confirm the switch took effect, run `claude doctor` in your terminal and chec
 
 ### [](#slow-or-incomplete-search-results-on-wsl)Slow or incomplete search results on WSL
 
-Disk read performance penalties when [working across file systems on WSL](https://learn.microsoft.com/en-us/windows/wsl/filesystems) may result in fewer-than-expected matches when using Claude Code on WSL. Search still functions, but returns fewer results than on a native filesystem.
+Disk read performance penalties when [working across file systems on WSL](https://learn.microsoft.com/en-us/windows/wsl/filesystems) may result in fewer-than-expected matches when using Claude Code on WSL.
 
 `claude doctor` shows Search as OK in this case.
 
@@ -207,3 +207,9 @@ If you’re experiencing issues not covered here:
 4.  Ask Claude directly about its capabilities and features. Claude has built-in access to its documentation.
 
 For account, billing, or subscription problems, contact Anthropic support instead: sign in at [claude.ai](https://claude.ai) (Console users: [platform.claude.com](../04-API-Reference/Other/playground.md)), click your initials in the lower left, and select **Get help**. See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the full flow, including who can reach a human agent on each plan.
+
+
+Troubleshoot installation and login
+
+
+Debug configuration

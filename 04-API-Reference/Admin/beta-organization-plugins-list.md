@@ -2,7 +2,7 @@
 title: "List Plugins - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:21Z"
+fetched_at: "2026-11-26T06:25:35Z"
 tags: ["api", "plugins"]
 ---
 
@@ -29,7 +29,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 List the Plugins created under the organization, newest first: those in the organization's own plugin marketplaces and those in members' personal plugin marketplaces.
 
-Plugins in members' personal marketplaces are listed with the same detail as the organization's own, and their files can be downloaded through the version archive endpoint, which records each such download on the Compliance API activity feed.
+Plugins in members' personal marketplaces are listed with the same detail as the organization's own, and their files can be downloaded through the version archive endpoint. Those downloads can be recorded on the Compliance API activity feed; the version archive endpoint says when.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
@@ -336,6 +336,14 @@ string
 
 
 "experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -818,6 +826,10 @@ curl https://api.anthropic.com/v1/organizations/plugins \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -868,6 +880,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

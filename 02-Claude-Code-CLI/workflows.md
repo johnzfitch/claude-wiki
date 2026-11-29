@@ -2,8 +2,8 @@
 title: "Orchestrate subagents at scale with dynamic workflows - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/workflows"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-14T06:25:07Z"
-last_modified: "Sat, 14 Nov 2026 04:59:14 GMT"
+fetched_at: "2026-11-25T06:25:17Z"
+last_modified: "Wed, 25 Nov 2026 06:19:14 GMT"
 tags: ["agents", "claude-code", "prompting", "subagents"]
 ---
 
@@ -165,7 +165,15 @@ Claude Code highlights the keyword in your input and Claude writes a workflow sc
 
 #### [](#dismiss-or-turn-off-the-keyword)Dismiss or turn off the keyword
 
-If you didn’t mean to start a workflow, press `Option+W` on macOS or `Alt+W` on Windows and Linux to dismiss the highlight for this prompt, or press backspace while the cursor is right after the highlighted keyword. To stop the keyword from triggering at all, turn off Ultracode keyword trigger in `/config`.
+To use the word `ultracode` without asking for a workflow, skip the keyword for one prompt or turn the keyword off for every prompt:
+
+- **One prompt, as you type**: put the word in backticks. For example, this prompt is a regular request to search your files:
+
+  ``` shiki
+  find every file that mentions `ultracode`
+  ```
+- **One prompt, already highlighted in your terminal**: press Backspace right after the word, or press `Alt+W`. On macOS, that key is `Option+W` with [Option as Meta](terminal-config.md#enable-option-key-shortcuts-on-macos).
+- **Every prompt**: turn off [**Ultracode keyword trigger**](settings-reference.md#workflowkeywordtriggerenabled) in `/config`.
 
 #### [](#where-the-keyword-works)Where the keyword works
 
@@ -210,7 +218,7 @@ In the CLI, the per-run prompt shows the planned phases and these options:
 | Bypass permissions | Claude Code doesn’t prompt you. The run starts immediately |
 | `claude -p`, Agent SDK | Claude Code doesn’t prompt you |
 
-In `claude -p` and the Agent SDK, Claude Code never shows this prompt. It runs the Workflow tool call through the same [permission evaluation](../05-Agent-SDK/agent-sdk-permissions.md#how-permissions-are-evaluated) as the rest of the session, so deny rules, ask rules, and `dontAsk` mode apply to the launch as they apply to every tool call. To let the workflow start in these runs, use one of these:
+In `claude -p` and the Agent SDK, the Workflow tool call goes through the same [permission evaluation](../05-Agent-SDK/agent-sdk-permissions.md#how-permissions-are-evaluated) as the rest of the session. Deny rules, ask rules, and `dontAsk` mode apply to the call. To let the workflow start in these runs, use one of these:
 
 - **Permission rule**: add `Workflow` to your allow rules to approve every workflow, or `Workflow(<name>)` to approve one saved workflow by name.
 - **Auto permission mode**: run in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), where the classifier reviews the call and can approve it.
@@ -236,7 +244,7 @@ In a monorepo with several `.claude/` directories, you can keep workflows alongs
 
 ### [](#distribute-a-workflow-in-a-plugin)Distribute a workflow in a plugin
 
-To share a workflow across teams or repositories, include it in a [plugin](../08-Plugins-Skills/plugins-overview.md). Place the script in a `workflows/` directory at the plugin root, or point to a different location with the [`workflows` manifest field](../08-Plugins-Skills/plugins-reference.md#fields). Plugin workflows are namespaced by the plugin name. A plugin called `acme-tools` containing a script whose `meta.name` is `release-audit` runs as `/acme-tools:release-audit`.
+To share a workflow across teams or repositories, include it in a [plugin](../08-Plugins-Skills/plugins.md). Place the script in a `workflows/` directory at the plugin root, or point to a different location with the [`workflows` manifest field](../08-Plugins-Skills/plugins-reference.md#fields). Plugin workflows are namespaced by the plugin name. A plugin called `acme-tools` containing a script whose `meta.name` is `release-audit` runs as `/acme-tools:release-audit`.
 
 ### [](#pass-input-to-a-saved-workflow)Pass input to a saved workflow
 
@@ -246,7 +254,7 @@ A saved workflow can accept input through the `args` parameter. The script reads
 Run /triage-issues on issues 1024, 1025, and 1030
 ```
 
-Claude passes the list as structured data, so the script can call array and object methods on `args` directly without parsing it first. If `args` is omitted, the global is `undefined` inside the script.
+Claude passes the list as structured data, so the script can call array and object methods on `args` directly. If `args` is omitted, the global is `undefined` inside the script.
 
 ## [](#example-workflow-prompts)Example workflow prompts
 
@@ -302,7 +310,7 @@ use a workflow to find flaky tests in this repo: run the suite repeatedly, recor
 
 ### [](#what-the-saved-script-looks-like)What the saved script looks like
 
-When you [save a workflow](#save-the-workflow-for-reuse), the file in `.claude/workflows/` holds a `meta` block followed by a script body that orchestrates subagents. You usually don’t need to edit it, but here is the shape of a small one so you can recognize what Claude generated:
+When you [save a workflow](#save-the-workflow-for-reuse), the file in `.claude/workflows/` holds a `meta` block followed by a script body that orchestrates subagents. Here is the shape of a small one so you can recognize what Claude generated:
 
 ```python
 export const meta = {
@@ -431,7 +439,7 @@ Claude Code picks each workflow agent’s model in the same [order it uses for s
 - Check `/model` before a large run if you usually switch to a smaller model for routine work
 - Ask Claude to use a smaller model for stages that don’t need the strongest one when you describe the task
 
-When your organization’s [`availableModels` allowlist](model-config.md#restrict-model-selection) blocks a model the script requests for an agent, that agent runs on a substituted model instead, following the same [substitution rules as subagents](../09-Agents-Patterns/sub-agents.md#when-an-allowlist-blocks-a-subagent-model).
+When an [`availableModels` allowlist](model-config.md#restrict-model-selection) blocks a model the script requests for an agent, that agent runs on a substituted model instead, following the same [substitution rules as subagents](../09-Agents-Patterns/sub-agents.md#when-an-allowlist-blocks-a-subagent-model).
 
 ### [](#set-a-size-guideline)Set a size guideline
 
@@ -456,7 +464,7 @@ Workflows are available in the CLI, the Desktop app, the IDE extensions, [non-in
 
 To turn workflows off for your whole organization, set `"disableWorkflows": true` in [managed settings](../13-Enterprise-Admin/server-managed-settings.md), or use the toggle on the [Claude Code admin settings](https://claude.ai/admin-settings/claude-code) page. When workflows are disabled:
 
-- `/workflows`, the workflow commands, and the `/workflow-authoring` skill are unavailable
+- The `/workflows` progress view, the workflow commands, and the `/workflow-authoring` skill are unavailable
 - The `ultracode` keyword no longer triggers a run, and the **Ultracode** toggle is removed from `/effort`
 
 A run that was already in progress keeps going. Turning workflows off also makes [ultracode](#let-claude-decide-with-ultracode) unavailable. No managed setting rules out ultracode alone: wherever it’s [available](model-config.md#when-ultracode-is-available), users can turn it on with `/effort ultracode`. An [effort cap](model-config.md#organization-effort-limits) lowers the effort level a session with ultracode on runs at, but doesn’t turn ultracode off.
@@ -466,3 +474,9 @@ A run that was already in progress keeps going. Turning workflows off also makes
 - [Run agents in parallel](../09-Agents-Patterns/agents.md): compare subagents, agent view, agent teams, and workflows
 - [Create custom subagents](../09-Agents-Patterns/sub-agents.md): the worker primitive workflows orchestrate
 - [Manage costs](../17-Billing-Plans/costs.md): how multi-agent runs count toward usage limits
+
+
+Cross-session messaging
+
+
+Isolate sessions with worktrees

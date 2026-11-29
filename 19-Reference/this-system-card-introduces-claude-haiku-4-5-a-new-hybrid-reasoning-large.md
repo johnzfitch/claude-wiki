@@ -2,7 +2,7 @@
 title: "This system card introduces Claude Haiku 4.5, a new hybrid reasoning large…"
 source_url: "https://www-cdn.anthropic.com/7aad69bf12627d42234e01ee7c36305dc2f6a970.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:28Z"
+fetched_at: "2026-11-29T06:24:17Z"
 tags: ["news-research"]
 ---
 

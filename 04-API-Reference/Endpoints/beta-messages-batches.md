@@ -2,7 +2,7 @@
 title: "Batches - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/messages/batches"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:11Z"
+fetched_at: "2026-11-28T06:34:31Z"
 tags: ["api"]
 ---
 
@@ -132,7 +132,7 @@ defaulterror
 
 
 
-error: [BetaError](platform-claude-com-http-beta.md#beta_error)
+error: [BetaErrorObject](platform-claude-com-http-beta.md#beta_error_object)
 
 
 

@@ -2,7 +2,7 @@
 title: "Customer-managed encryption keys - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:04Z"
+fetched_at: "2026-11-28T06:35:36Z"
 tags: ["api"]
 ---
 
@@ -32,7 +32,7 @@ With customer-managed encryption keys (CMEK), you create a key in your own AWS K
 
 ## Choose your setup page
 
-Choose the service that holds your key. Claude Platform on AWS, which also uses AWS KMS, has its own page.
+Choose the service that holds your key. [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) uses Google Cloud KMS keys. Claude Platform on AWS uses AWS KMS but has its own page.
 
 [AWS KMS](manage-claude-cmek-aws-kms.md)
 
@@ -40,7 +40,7 @@ For Claude Platform and Claude Enterprise.
 
 [Google Cloud KMS](manage-claude-cmek-google-cloud-kms.md)
 
-For Claude Platform and Claude Enterprise.
+For Claude Platform, Claude Enterprise, and Claude Models on Google Cloud (Anthropic managed).
 
 [Azure Key Vault](manage-claude-cmek-azure-key-vault.md)
 
@@ -50,7 +50,7 @@ For Claude Platform and Claude Enterprise.
 
 For organizations whose Claude Console sidebar shows **Account managed by AWS**.
 
-On Claude Platform, you can also add and attach your key [with the Admin API](manage-claude-cmek-admin-api.md).
+On Claude Platform, you can also [add and attach an encryption key with the Admin API](manage-claude-cmek-admin-api.md).
 
 ## Understand CMEK before you set it up
 
@@ -76,8 +76,9 @@ Look up a feature, and see what your users will notice.
 
 - Once you attach a key, you [can’t remove or replace it](manage-claude-cmek-key-lifecycle.md#what-each-action-does).
 - Your key protects only data written [after it takes effect](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect).
-- If your key is deleted, Anthropic can’t recover the data it protects. [While the key is disabled](manage-claude-cmek-key-lifecycle.md#restore-access), Claude can’t read that data.
+- If your key is deleted, Anthropic can’t recover the data it protects. Within about an hour of disabling your key, Anthropic can no longer decrypt that data. See [What each action does](manage-claude-cmek-key-lifecycle.md#what-each-action-does).
 - On Claude Platform, a workspace with a key [must retain data](manage-claude-cmek-data-retention.md#data-retention).
+- When Anthropic approves your whole organization for CMEK, it also enables [Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys) for that organization. On Claude Platform, if you got access through [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) or Enterprise Data Controls, attaching your first key turns on Access Transparency instead, unless it’s already on. Organizations with Access Transparency can’t call the Claude API directly from a browser.
 
 ## Who can use CMEK
 
@@ -85,6 +86,7 @@ CMEK is optional. To turn it on for an eligible organization, contact your Anthr
 
 - Claude Platform: Organization Admin
 - Claude Platform on AWS: Admin
+- Claude Models on Google Cloud (Anthropic managed): [Claude Admin](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#iam-roles) (`roles/claude.admin`)
 - Claude Enterprise: Owner or Primary Owner
 
 ## After setup

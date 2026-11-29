@@ -2,8 +2,8 @@
 title: "Claude apps gateway deployment and operations - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-deploy"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-17T06:24:26Z"
-last_modified: "Tue, 17 Nov 2026 03:28:14 GMT"
+fetched_at: "2026-11-29T06:23:06Z"
+last_modified: "Sun, 29 Nov 2026 01:28:11 GMT"
 tags: ["claude-code", "enterprise", "security"]
 ---
 
@@ -179,7 +179,7 @@ The gateway writes two streams to stderr, both JSON-friendly:
     - `xff_unparseable`: the event also carries the `X-Forwarded-For` entry that couldn’t be read
     - `client_ip_unknown`: the event carries no client IP, because the connection had no peer address while an `access_control` list was set
   - `access.public_client` carries the client IP of the first request per process to arrive from a public address while `access_control.allow_cidrs` is empty. The gateway serves the request as usual; the event signals that the gateway may be reachable from the public internet. See the [`access_control` reference](claude-apps-gateway-config.md#http-tuning) for what counts as public and for the recommended allow list.
-  - `inference` records which upstream served the request and the response status
+  - `inference` records which upstream served the request, the response status, and any `upstream_request_id` or `upstream_cloud_request_id` to quote to the upstream’s support. The gateway server needs Claude Code v2.1.295 or later for `upstream_request_id` and v2.1.311 or later for `upstream_cloud_request_id`.
   - `desktop_bootstrap.denied` records a rejected Claude Desktop bootstrap fetch with the reason (`not_configured`, `policy_not_opted_in`, or `no_policy_matched`) and the user’s identity
   - `guardrail.trace` records [which filter fired](claude-apps-gateway-config.md#log-which-guardrail-filter-fired), without the matched text
   - `admin.denied` records a rejected admin-API auth attempt with the client IP, method, path, and a reason, without the presented key material: `invalid_key` when an `x-api-key` was presented but matched no configured key, `bearer_rejected` when only an `Authorization` header was presented and it didn’t verify as a gateway session in `admin.admin_groups`, or `no_credentials` when neither header was presented
@@ -193,7 +193,7 @@ If your log collector reads each line’s level from a JSON field, set `CLAUDE_G
 {"severity":"INFO","time":"2026-11-04T17:03:21.512Z","message":"claude gateway listening on http://0.0.0.0:8080"}
 ```
 
-`severity` is the log level in capitals, with `warn` written as `WARNING`. A failed start is an `ERROR` line. Audit events, which also go to stderr, don’t change. They carry `ts` and `evt`, and no `severity`.
+`severity` is the log level in capitals, with `warn` written as `WARNING`. A failed start is an `ERROR` line. On every start, the gateway also writes one `WARNING` line reminding you to keep it off the public internet, whatever your network setup. To hide it, set `CLAUDE_GATEWAY_LOG_LEVEL=error` in the gateway’s environment; your collector then gets only the operational log’s `ERROR` lines. Audit events, which also go to stderr, don’t change. They carry `ts` and `evt`, and no `severity`.
 
 ### [](#health)Health
 
@@ -223,13 +223,13 @@ On top of that time, allow for any [wait for a free slot](#concurrent-upstream-r
 
 ### [](#retry-an-unanswered-request-sooner-with-the-first-byte-deadline)Retry an unanswered request sooner with the first-byte deadline
 
-To make Claude Code retry an unanswered streaming request sooner, give it a first-byte deadline by setting [`CLAUDE_STREAM_FIRST_BYTE_TIMEOUT_MS`](../02-Claude-Code-CLI/env-vars.md) on your developers’ machines. The deadline limits how long the first attempt waits for response headers. Without it, that attempt can wait 5 to 6 minutes. Requires Claude Code v2.1.307 or later on the developer’s machine. Set the variable to a positive whole number of milliseconds, in a [gateway policy’s `env` block](#deliver-the-value-in-a-policy) or a developer’s shell. Keep the value above your gateway’s longest [time to first byte](#keep-api_timeout_ms-above-the-gateways-time-to-first-byte), or Claude Code can abort and re-send healthy requests whose headers take longer. This example sets 60 seconds in a developer’s shell:
+To make Claude Code retry an unanswered streaming request sooner, give it a first-byte deadline by setting [`CLAUDE_STREAM_FIRST_BYTE_TIMEOUT_MS`](../02-Claude-Code-CLI/env-vars.md) on your developers’ machines. The deadline limits how long the first attempt waits for response headers. Without it, that attempt can wait 5 to 6 minutes by default. Requires Claude Code v2.1.307 or later on the developer’s machine. Set the variable to a positive whole number of milliseconds, in a [gateway policy’s `env` block](#deliver-the-value-in-a-policy) or a developer’s shell. Keep the value above your gateway’s longest [time to first byte](#keep-api_timeout_ms-above-the-gateways-time-to-first-byte), or Claude Code can abort and re-send healthy requests whose headers take longer. This example sets 60 seconds in a developer’s shell:
 
 ```python
 export CLAUDE_STREAM_FIRST_BYTE_TIMEOUT_MS=60000
 ```
 
-An unanswered re-send can wait 5 to 6 minutes, until the [body idle timeout](network-config.md#streaming-idle-watchdogs) ends it and Claude Code retries it within the [retry budget](../02-Claude-Code-CLI/errors.md#tune-retry-behavior). If you lowered `API_TIMEOUT_MS` only to retry sooner, remove that value, or one unanswered re-send can end the turn with [No response from API](../02-Claude-Code-CLI/errors.md#no-response-from-api). To confirm the deadline fired, have a developer start Claude Code with [debug logging](network-config.md#verify-your-configuration), then search the log for `[first-byte] no response headers`.
+By default, an unanswered re-send can wait until the [body idle timeout](network-config.md#streaming-idle-watchdogs) ends it and Claude Code retries it within the [retry budget](../02-Claude-Code-CLI/errors.md#tune-retry-behavior). Keep `API_TIMEOUT_MS` well above the body idle timeout, or one unanswered re-send can end the turn with [No response from API](../02-Claude-Code-CLI/errors.md#no-response-from-api). To confirm the deadline fired, have a developer start Claude Code with [debug logging](network-config.md#verify-your-configuration), then search the log for `[first-byte] no response headers`.
 
 ### [](#outage-behavior)Outage behavior
 
@@ -402,9 +402,10 @@ The gateway’s stderr includes the audit event stream, the audit log records de
 | Every Amazon Bedrock request returns 502; log shows `Could not load credentials from any providers` | On EC2, IMDSv2’s default hop limit of 1 blocks the instance-metadata request from inside the container. Boot and `/readyz` pass anyway because the AWS SDK resolves instance credentials on the first request, not at client construction | Raise the hop limit with `aws ec2 modify-instance-metadata-options --instance-id <id> --http-put-response-hop-limit 2`, or set it in the launch template. The change applies to every container on the instance. Prefer ECS task roles where available, which read credentials from the ECS container-credentials endpoint and avoid the change entirely, or apply the change on a dedicated gateway instance to limit the exposure. |
 | Log: a warning that contains `upstream <name>: Google issued an access token that expires in <N>s`, on an upstream whose Google credentials file has type `external_account` | Requests succeed until that access token expires, then fail unless the token `credential_source` points to was renewed first. | If a process writes that token to a file, have it write a new one more than five minutes before the old one expires |
 | At peak load, responses are slow to start or appear to hang, or fail with a 502 `all upstreams failed` while the upstream is healthy | A replica has more requests open than it sends upstream at once, so the extra requests wait inside the gateway. On a `provider: anthropic` upstream, a request that waits longer than `timeouts.upstream_ttfb_ms` gives up on that upstream, which produces the 502 when no later upstream serves it. The log shows a warning that contains `client requests are open`. | Add replicas, or raise the limit on each replica. See [Concurrent upstream requests](#concurrent-upstream-requests). |
-| On an upstream other than `provider: anthropic`, a turn with a long thinking pause fails. The proxy in front of the gateway logs one request that stays open for about 12.5 minutes, then a run of `504` errors | Claude Code ended a stream that had delivered its first response event and then carried only keepalive pings. It re-sent the request without streaming, and each reply takes longer than the proxy’s timeout. | Raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS` for your developers. See [Long thinking ends in proxy timeouts](#long-thinking-ends-in-proxy-timeouts). |
-| On `provider: anthropic`, a turn with a long thinking pause fails. The proxy logs one request open for about 20 minutes, then `502` or `504` errors | Claude Code ended a stream that had delivered its first response event and then carried only keepalive pings. It re-sent the request without streaming, and each reply takes longer than the gateway’s wait on the upstream, `timeouts.upstream_ttfb_ms`, or the proxy’s timeout. | Raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS` for your developers. See [Long thinking on an Anthropic API upstream](#long-thinking-on-an-anthropic-api-upstream). |
+| On an upstream other than `provider: anthropic`, a turn with a long thinking pause fails. The proxy in front of the gateway logs one or two requests, each open for about 12.5 minutes, then a run of `504` errors | Claude Code ended a stream that had delivered its first response event and then carried only keepalive pings. It re-sent the request without streaming, and each reply takes longer than the proxy’s timeout. | Raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS` for your developers. See [Long thinking ends in proxy timeouts](#long-thinking-ends-in-proxy-timeouts). |
+| On `provider: anthropic`, a turn with a long thinking pause fails. The proxy logs one or two requests, each open for about 20 minutes, then `502` or `504` errors | Claude Code ended a stream that had delivered its first response event and then carried only keepalive pings. It re-sent the request without streaming. Each reply takes longer than the gateway’s `timeouts.upstream_ttfb_ms` wait or the proxy’s timeout. | Raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS` for your developers. See [Long thinking on an Anthropic API upstream](#long-thinking-on-an-anthropic-api-upstream). |
 | A developer’s requests fail with `API Error: 400 you aren't in a group that can use this gateway. Ask your administrator to add you to one` | Every upstream has a [`groups` list](claude-apps-gateway-config.md#what-happens-when-a-developer-is-in-no-listed-group), and the developer’s session carries none of the listed groups. | Add the developer to a listed group in your IdP, or list an upstream with no `groups` last to serve everyone else. The gateway reads groups again at the developer’s next token refresh. If the IdP left groups out and its userinfo endpoint returns them, set [`oidc.userinfo_fallback: true`](claude-apps-gateway-config.md#oidc). |
+| A `400` that starts with a field path, such as `tools.0.model:`, and contains `is not in your role's availableModels allowlist`, `is blocked by your role's deniedModels denylist`, `is not in the operator's model allowlist`, or `refused by this gateway:` | The gateway refused that field’s model or value | To allow the model, edit the list the message names in the [`managed`](claude-apps-gateway-config.md#managed) policy that sets the developer’s list. For `deniedModels`, edit every policy that applies. For the operator’s allowlist, edit [`models`](claude-apps-gateway-config.md#models). For `refused by this gateway:`, have the developer fix the request field at that path. |
 | IdP error: unknown or unsupported scope | The IdP rejects scopes it doesn’t recognize | Set `oidc.scopes` to exactly the list your IdP accepts; it must include `openid`. The default is `openid profile email offline_access`. |
 | Sessions don’t silently renew after setting `oidc.scopes` | `offline_access` was dropped from the override | Add `offline_access` back if your IdP supports it. Without a refresh token, developers re-run the browser login every `session.ttl_hours`. |
 | Browser shows “This request came from another site and was blocked” | Cross-site form POST, blocked as CSRF protection. Expected for embedded or proxied pages | Open the verification link directly |
@@ -436,10 +437,10 @@ When you trim the groups claim, keep the groups you named in these settings, whi
 
 ### [](#long-thinking-ends-in-proxy-timeouts)Long thinking ends in proxy timeouts
 
-If your upstream is `provider: anthropic`, use [Long thinking on an Anthropic API upstream](#long-thinking-on-an-anthropic-api-upstream) instead: you raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS` there too, but the times and errors differ. If turns fail after long thinking and your proxy logs one request open for about 12.5 minutes, then a run of `504` errors, raise [`CLAUDE_STREAM_IDLE_TIMEOUT_MS`](../02-Claude-Code-CLI/env-vars.md) in a gateway policy. For example, with a 240-second idle timeout on the proxy, the run is 10 requests, each cut at 240 seconds.
+If your upstream is `provider: anthropic`, use [Long thinking on an Anthropic API upstream](#long-thinking-on-an-anthropic-api-upstream) instead: you raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS` there too, but the times and errors differ. If turns fail after long thinking and your proxy logs one or two roughly 12.5-minute requests followed by a run of `504` errors, raise [`CLAUDE_STREAM_IDLE_TIMEOUT_MS`](../02-Claude-Code-CLI/env-vars.md) in a gateway policy.
 
-- **The first request**: a stream that delivers its first response event, `message_start`, and then only pings while Claude thinks. With default settings, Claude Code ends that stream after about 12.5 minutes.
-- **The other 10**: the same request, sent [without streaming](../02-Claude-Code-CLI/errors.md#streaming-response-ended-before-any-complete-data-was-received) and then retried, 10 sends in all by default. They get no pings, so a slow reply hits the proxy’s timeout.
+- **Each long request**: a stream that delivers its first response event, `message_start`, and then only pings while Claude thinks. With default settings, Claude Code ends that stream after about 12.5 minutes.
+- **The `504` errors**: Claude Code re-sends the request [without streaming](../02-Claude-Code-CLI/errors.md#streaming-response-ended-before-any-complete-data-was-received), then retries. Those requests get no pings, so a slow reply hits the proxy’s timeout. For example, with a 240-second idle timeout on the proxy, each one ends at 240 seconds.
 
 You don’t need a longer proxy timeout for this fix. If you raise only the proxy’s timeout, requests without streaming still fail once a reply takes longer than Claude Code’s own wait, 300 seconds by default.
 
@@ -463,7 +464,7 @@ Pick a `CLAUDE_STREAM_IDLE_TIMEOUT_MS` value whose second column covers your lon
 | `900000`                        | About 22.5 minutes                   |
 | `1800000`                       | About 37.5 minutes                   |
 
-If an upstream hangs while the gateway keeps sending pings, your developers also wait that long before Claude Code gives up on the stream. A connection that goes fully silent still ends after 5 to 6 minutes, because the [body idle timeout](network-config.md#streaming-idle-watchdogs) doesn’t follow this variable.
+If an upstream hangs while the gateway keeps sending pings, plan for up to two streams of that length before Claude Code gives up on streaming.
 
 #### [](#deliver-the-value-in-a-policy)Deliver the value in a policy
 
@@ -482,9 +483,9 @@ With the `cli` key, you cover terminal, IDE extension, and Agent SDK sessions. F
 
 ### [](#long-thinking-on-an-anthropic-api-upstream)Long thinking on an Anthropic API upstream
 
-If `provider: anthropic` is the model’s only upstream and your proxy logs one request open for about 20 minutes, then `502` or `504` errors, raise [`CLAUDE_STREAM_IDLE_TIMEOUT_MS`](../02-Claude-Code-CLI/env-vars.md) in a gateway policy.
+If `provider: anthropic` is the model’s only upstream and your proxy logs one or two roughly 20-minute requests followed by `502` or `504` errors, raise [`CLAUDE_STREAM_IDLE_TIMEOUT_MS`](../02-Claude-Code-CLI/env-vars.md) in a gateway policy.
 
-- **The long request**: a stream that delivers `message_start` and then only pings while Claude thinks. Claude Code ends it after about 20 minutes with default settings, and later once you raise the variable.
+- **Each long request**: a stream that delivers `message_start` and then only pings while Claude thinks. Claude Code ends it after about 20 minutes with default settings, and later once you raise the variable.
 - **The errors**: requests that Claude Code then sends [without streaming](../02-Claude-Code-CLI/errors.md#streaming-response-ended-before-any-complete-data-was-received). Each one fails with a `502` from the gateway, or with your proxy’s `504` if the proxy’s timeout is shorter than the gateway’s wait. That wait is [`timeouts.upstream_ttfb_ms`](claude-apps-gateway-config.md#http-tuning), which you don’t need to raise for this fix.
 
 To confirm the cause, see [Confirm the cause](#confirm-the-cause). Pick the value whose time covers your longest thinking pause: about 20 minutes at the default, 30 at `900000`, and 45 at `1800000`. Then follow [Deliver the value in a policy](#deliver-the-value-in-a-policy).
@@ -493,3 +494,9 @@ To confirm the cause, see [Confirm the cause](#confirm-the-cause). Pick the valu
 
 - [Claude apps gateway overview](claude-apps-gateway.md): quickstart and developer connection
 - [Configuration reference](claude-apps-gateway-config.md): every `gateway.yaml` option
+
+
+Spend limits
+
+
+Deployment example: AWS

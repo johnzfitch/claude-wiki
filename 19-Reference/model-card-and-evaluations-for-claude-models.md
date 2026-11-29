@@ -1,8 +1,8 @@
 ---
 title: "Model Card and Evaluations for Claude Models"
-source_url: "https://www-cdn.anthropic.com/5c49cc247484cecf107c699baf29250302e5da70/ModelCardClaudev2_with_appendix_v1.pdf"
+source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/5c49cc247484cecf107c699baf29250302e5da70.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:49Z"
+fetched_at: "2026-11-29T06:24:33Z"
 tags: ["evaluation", "news-research"]
 ---
 

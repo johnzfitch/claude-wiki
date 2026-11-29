@@ -2,7 +2,7 @@
 title: "How enterprises are building AI agents in 2026 | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-enterprises-are-building-ai-agents-in-2026"
 category: "09-Agents-Patterns"
-fetched_at: "2026-11-18T06:26:55Z"
+fetched_at: "2026-11-29T06:22:45Z"
 tags: ["agents", "enterprise"]
 ---
 
@@ -60,16 +60,24 @@ The question for leaders in 2026 isn't whether to adopt AI agents but how to sca
 
 Nine in 10 leaders report that agents are shifting how their teams work, with employees spending more time on strategic activities, relationship building, and skill development rather than routine execution.
 
-This transition requires purpose-built infrastructure: models optimized for coding and enterprise workflows, frameworks like the Agent SDK, and tools like Claude Code that help teams move from prototype to production faster.
+This transition requires purpose-built infrastructure: models optimized for coding and enterprise workflows, frameworks like the [Agent SDK](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk), and tools like [Claude Code](../15-Claude-AI-Features/product-claude-code.md) that help teams move from prototype to production faster.
 
 We're also finding that while coding has been the proving ground for AI agents, it's just the beginning. As agents expand into research, customer service, financial planning, and supply chain operations, the organizations that build expertise now will capture disproportionate value as the technology matures.
 
-**Read the full 2026 State of AI Agents Report, [here](https://cdn.sanity.io/files/4zrzovbb/website/cd77281ebc251e6b860543d8943ede8d06c4ef50.pdf).**
+**Read the full 2026 State of AI Agents Report, [here](https://claude.com/resources/guides/the-2026-state-of-ai-agents-report).**
 
 ## Related articles
 
 Explore more product news and best practices for teams building with Claude.
 
+
+ArticleNov 13, 2026
+
+### Building strong safety evaluations
+
+Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.
+
+(opens in new tab)[](../19-Reference/claude-electronics-design.md)
 
 ArticleNov 9, 2026
 
@@ -94,15 +102,5 @@ ArticleOct 22, 2026
 ### LLMs are making formal software verification feasible at a much larger scale
 
 We need ways to prove that code is free of bugs. Formal software verification could provide this guarantee.
-
-(opens in new tab)[](https://claude.dev/blog/what-a-task-costs-on-opus-5-5/)
-
-ArticleSep 25, 2026
-
-### What a task costs on Opus 5.5
-
-The same token price can cost very different amounts per task. Learn what Claude Code tasks cost on Opus 5.5 and which settings change the bill.
-
-Claude Code
 
 (opens in new tab)

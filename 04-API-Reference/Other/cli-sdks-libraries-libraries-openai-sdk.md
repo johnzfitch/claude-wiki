@@ -2,7 +2,7 @@
 title: "OpenAI SDK compatibility - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:59Z"
+fetched_at: "2026-11-28T06:37:15Z"
 tags: ["api", "sdk"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Get External Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/external_keys/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:21Z"
+fetched_at: "2026-11-26T06:25:44Z"
 tags: ["api"]
 ---
 
@@ -80,6 +80,10 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -106,6 +110,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

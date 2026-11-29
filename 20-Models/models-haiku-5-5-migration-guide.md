@@ -2,7 +2,7 @@
 title: "Claude Haiku 5.5 migration guide - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide"
 category: "20-Models"
-fetched_at: "2026-11-16T06:26:18Z"
+fetched_at: "2026-11-24T06:32:03Z"
 tags: ["models"]
 ---
 
@@ -50,6 +50,7 @@ Work down the groups and stop after the one that names your current model. If yo
 8.  If you replay stored conversations through a different account, replay each one through the account that produced it. See [Replay thinking blocks through the account that produced them](#replay-thinking-blocks-through-the-producing-account).
 9.  If your code changes `system`, `tools`, or earlier `messages` between requests in a conversation and sends thinking blocks back, keep the conversation append-only. See [Keep earlier turns unchanged](#keep-earlier-turns-unchanged).
 10. Handle `stop_reason: "refusal"`. Claude Haiku 5.5 runs safety classifiers that can decline a request, and it has no server-side fallback. See [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md#safeguard-refusals).
+11. If your prompts ask the model to write its reasoning in the response, such as in `<thinking>` or `<reasoning>` tags, remove those instructions. Claude Haiku 5.5 might decline a request that includes them and return the `reasoning_extraction` category. See [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md#safeguard-refusals).
 
 If your organization has a [Priority Tier](../04-API-Reference/Endpoints/service-tiers.md#supported-models) commitment on Claude Haiku 4.5, plan capacity separately: Priority Tier is not supported on Claude Haiku 5.5.
 

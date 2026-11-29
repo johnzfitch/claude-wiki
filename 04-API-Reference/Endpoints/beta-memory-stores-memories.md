@@ -2,7 +2,7 @@
 title: "Memories - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/memory_stores/memories"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:31Z"
+fetched_at: "2026-11-28T06:34:54Z"
 tags: ["api"]
 ---
 
@@ -56,7 +56,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-BetaManagedAgentsConflictError object{ type: "conflict_error", message }
+BetaManagedAgentsConflictErrorObject object{ type: "conflict_error", message }
 
 
 
@@ -116,7 +116,7 @@ ID of the deleted memory (a `mem_...` value).
 
 
 
-BetaManagedAgentsError = [BetaInvalidRequestError](platform-claude-com-http-beta.md#beta_invalid_request_error) or [BetaAuthenticationError](platform-claude-com-http-beta.md#beta_authentication_error) or [BetaBillingError](platform-claude-com-http-beta.md#beta_billing_error) or 9 more
+BetaManagedAgentsErrorObject = [BetaInvalidRequestErrorObject](platform-claude-com-http-beta.md#beta_invalid_request_error_object) or [BetaAuthenticationErrorObject](platform-claude-com-http-beta.md#beta_authentication_error_object) or [BetaBillingErrorObject](platform-claude-com-http-beta.md#beta_billing_error_object) or 9 more
 
 
 
@@ -178,7 +178,7 @@ The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pas
 
 
 
-BetaManagedAgentsMemoryPathConflictError object{ type: "memory_path_conflict_error", conflicting_memory_id, conflicting_path, message }
+BetaManagedAgentsMemoryPathConflictErrorObject object{ type: "memory_path_conflict_error", conflicting_memory_id, conflicting_path, message }
 
 
 
@@ -214,7 +214,7 @@ message: optional string
 
 
 
-BetaManagedAgentsMemoryPreconditionFailedError object{ type: "memory_precondition_failed_error", message }
+BetaManagedAgentsMemoryPreconditionFailedErrorObject object{ type: "memory_precondition_failed_error", message }
 
 
 

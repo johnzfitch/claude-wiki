@@ -2,8 +2,8 @@
 title: "CLI reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cli-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:03Z"
-last_modified: "Wed, 18 Nov 2026 02:19:26 GMT"
+fetched_at: "2026-11-29T06:22:54Z"
+last_modified: "Sun, 29 Nov 2026 01:28:09 GMT"
 tags: ["claude-code", "cli"]
 ---
 
@@ -23,7 +23,7 @@ Reference
 
 Copy pageCopy page
 
-Complete reference for Claude Code command-line interface, including commands and flags.
+Reference for the Claude Code command-line interface, including commands and flags.
 
 Copy pageCopy page
 
@@ -43,9 +43,9 @@ You can start sessions, pipe content, resume conversations, and manage updates w
 | `claude update` | Update to latest version | `claude update` |
 | `claude gateway` | Start the self-hosted [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) server, for administrators deploying SSO and policy in front of Claude Code on Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. Requires `--config` pointing at a [`gateway.yaml`](../13-Enterprise-Admin/claude-apps-gateway-config.md). | `claude gateway --config gateway.yaml` |
 | `claude install [version]` | Install or reinstall the native binary. Accepts a version like `2.1.118`, or `stable` or `latest`. See [Install a specific version](../01-Getting-Started/setup.md#install-a-specific-version) | `claude install stable` |
-| `claude auth login` | Sign in to your Anthropic account. Use `--email` to pre-fill your email address, `--sso` to force SSO authentication, and `--console` to sign in with Anthropic Console for API usage billing instead of a Claude subscription | `claude auth login --console` |
+| `claude auth login` | Sign in to your Anthropic account. Use `--email` to pre-fill your email address, `--sso` to force SSO authentication, and `--console` to sign in with Anthropic Console for API usage billing instead of a Claude subscription. If managed settings require a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sign-in, run the command with no flags in a terminal, on v2.1.316 or later. If the command points you to `/login`, run that inside `claude` | `claude auth login --console` |
 | `claude auth logout` | Log out from your Anthropic account | `claude auth logout` |
-| `claude auth status` | Show authentication status as JSON. Use `--text` for human-readable output. Exits with code 0 if logged in, 1 if not. The JSON includes a `configDirectory` field naming the [configuration directory](claude-directory.md) the CLI uses. The field requires Claude Code v2.1.268 or later. The JSON’s `authMethod` field is one of `none`, `claude.ai`, `oauth_token`, `api_key`, `api_key_helper`, or `third_party` | `claude auth status` |
+| `claude auth status` | Show authentication status as JSON. Use `--text` for human-readable output. Exits with code 0 if logged in, 1 if not. The JSON includes a `configDirectory` field naming the [configuration directory](claude-directory.md) the CLI uses. The field requires Claude Code v2.1.268 or later. The JSON’s `authMethod` field is one of `none`, `claude.ai`, `oauth_token`, `api_key`, `api_key_helper`, or `third_party`. From v2.1.318, its `loginExpiresAt` field gives [a stored login’s latest expected end date](authentication.md#check-when-a-stored-login-ends), or `null` | `claude auth status` |
 | `claude agents` | Open [agent view](../09-Agents-Patterns/agent-view.md) to monitor and dispatch parallel background sessions. Use `--cwd <path>` to show only sessions started under that directory, or `--json` to print active sessions as a JSON array for scripting (`--json --all` also includes completed background sessions). Pass `--permission-mode`, `--model`, `--effort`, or `--agent` to set [defaults for dispatched sessions](../09-Agents-Patterns/agent-view.md#permission-mode-model-and-effort). Accepts `--settings`, `--add-dir`, `--plugin-dir`, and `--mcp-config` like the top-level `claude` command. Opening agent view requires an interactive terminal | `claude agents --json` |
 | `claude attach <id|name>` | Attach to a [background session](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell) in this terminal. Passing part of a running session’s name in place of the ID requires Claude Code v2.1.290 or later | `claude attach 7c5dcf5d` |
 | `claude auto-mode defaults` | Print the [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) classifier rules built into Claude Code as JSON. Use `claude auto-mode config` to see those rules with your settings applied. `--label <prefix>` prints only the rules whose label starts with that prefix, matched case-insensitively. Requires Claude Code v2.1.208 or later | `claude auto-mode defaults --label 'Git Destructive'` |
@@ -60,7 +60,7 @@ You can start sessions, pipe content, resume conversations, and manage updates w
 | `claude mcp` | Configure Model Context Protocol (MCP) servers | See the [Claude Code MCP documentation](../06-MCP-Tools/General/mcp.md). |
 | `claude mcp login <name>` | Run a configured MCP server’s OAuth flow without opening the interactive `/mcp` panel. Works for HTTP, SSE, and claude.ai connector servers. Add `--no-browser` over SSH to print the authorization URL instead of opening a browser. For an HTTP or SSE server, paste the redirect URL back at the prompt. For a claude.ai connector, see [Authorize a connector again from your shell](remote-control.md#authorize-a-connector-again-from-your-shell). See [Authenticate from the command line](../06-MCP-Tools/General/mcp.md#authenticate-from-the-command-line) | `claude mcp login sentry` |
 | `claude mcp logout <name>` | Clear stored OAuth credentials for an MCP server | `claude mcp logout sentry` |
-| `claude plugin` | Manage Claude Code [plugins](../08-Plugins-Skills/plugins-overview.md). Alias: `claude plugins`. See [plugin reference](../08-Plugins-Skills/plugins-cli-reference.md#claude-plugin-commands) for subcommands | `claude plugin install code-review@claude-plugins-official` |
+| `claude plugin` | Manage Claude Code [plugins](../08-Plugins-Skills/plugins.md). Alias: `claude plugins`. See [plugin reference](../08-Plugins-Skills/plugins-cli-reference.md#claude-plugin-commands) for subcommands | `claude plugin install code-review@claude-plugins-official` |
 | `claude purge [path]` | Delete all local Claude Code state for a project: transcripts, task lists, debug logs, file-edit history, prompt history lines, and the project’s entry in `~/.claude.json`. Omit `[path]` to pick from an interactive list. Flags: `--dry-run` to preview, `-y`/`--yes` to skip confirmation, `-i`/`--interactive` to confirm each item, `--all` for every project. See [Clear local data](claude-directory.md#clear-local-data) | `claude purge ~/work/repo --dry-run` |
 | `claude remote-control` | Start a [Remote Control](remote-control.md) server to control Claude Code from claude.ai or the Claude app. Alias: `claude rc`. Runs in server mode (no local interactive session). See [Server mode flags](remote-control.md#start-a-remote-control-session). After you stop the server, you can bring back the sessions it was serving. See [Resume sessions after stopping the server](remote-control.md#resume-sessions-after-stopping-the-server) | `claude remote-control --name "My Project"` |
 | `claude respawn <id>` | Restart a [background session](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell), running or stopped, with its conversation intact. Use `--all` to restart every running session, e.g. to pick up an updated Claude Code binary | `claude respawn 7c5dcf5d` |
@@ -110,3 +110,6 @@ By default, Claude Code builds the system prompt once, on a conversation’s fir
 - [Common workflows](common-workflows.md) - Advanced workflows and patterns
 - [Settings](settings.md) - Configuration options
 - [Agent SDK documentation](../05-Agent-SDK/agent-sdk-overview.md) - Programmatic usage and integrations
+
+
+Commands

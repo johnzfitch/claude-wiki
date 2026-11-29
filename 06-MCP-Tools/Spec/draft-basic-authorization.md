@@ -2,8 +2,8 @@
 title: "Authorization - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/draft/basic/authorization"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-16T06:24:38Z"
-last_modified: "Mon, 16 Nov 2026 04:22:08 GMT"
+fetched_at: "2026-11-25T06:24:51Z"
+last_modified: "Tue, 24 Nov 2026 21:53:14 GMT"
 tags: ["authorization", "cli", "mcp", "mcp-spec", "security"]
 ---
 
@@ -208,13 +208,13 @@ Mcp-Method: tools/list
 
 ### [](#token-handling)Token Handling
 
-MCP servers, acting in their role as an OAuth 2.1 resource server, **MUST** validate access tokens as described in [OAuth 2.1 Section 5.2](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13#section-5.2). MCP servers **MUST** validate that access tokens were issued specifically for them as the intended audience, according to [RFC 8707 Section 2](https://www.rfc-editor.org/rfc/rfc8707.html#section-2). If validation fails, servers **MUST** respond according to [OAuth 2.1 Section 5.3](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13#section-5.3) error handling requirements. Invalid or expired tokens **MUST** receive a HTTP 401 response. MCP clients **MUST NOT** send tokens to the MCP server other than ones issued by the MCP server’s authorization server. MCP servers **MUST** only accept tokens that are valid for use with their own resources. MCP servers **MUST NOT** accept or transit any other tokens.
+MCP servers, acting in their role as an OAuth 2.1 resource server, **MUST** validate access tokens as described in [OAuth 2.1 Section 5.2](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13#section-5.2). MCP servers **MUST** validate that access tokens were issued specifically for them as the intended audience, according to [RFC 8707 Section 2](https://www.rfc-editor.org/rfc/rfc8707.html#section-2). If validation fails, servers **MUST** respond according to [OAuth 2.1 Section 5.3](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13#section-5.3) error handling requirements. Invalid or expired tokens **MUST** receive an HTTP 401 response. MCP clients **MUST NOT** send tokens to the MCP server other than ones issued by the MCP server’s authorization server. MCP servers **MUST** only accept tokens that are valid for use with their own resources. MCP servers **MUST NOT** accept or transit any other tokens.
 
 ## [](#refresh-tokens)Refresh Tokens
 
 This section provides guidance for MCP Clients and MCP Servers when handling or issuing refresh tokens for both OAuth and OpenID Connect. **MCP Clients** that desire refresh tokens:
 
-- **MUST** keep refresh tokens confidential in transit and storage as specified in [OAuth 2.1 Section 4.3](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14#section-4.3)
+- **MUST** keep refresh tokens confidential in transit and storage as specified in [OAuth 2.1 Section 4.3](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13#section-4.3)
 - **SHOULD** include `refresh_token` in their `grant_types` client metadata
 - **MAY** add `offline_access` to the `scope` parameter of the authorization and token requests when the Authorization Server metadata contains it in `scopes_supported`
 - **MUST NOT** assume refresh tokens will be issued; the AS retains discretion
@@ -263,7 +263,7 @@ Clients will receive scope-related errors during initial authorization or at run
 1.  **Parse error information** from the authorization server response or `WWW-Authenticate` header
 2.  **Determine required scopes** by computing the union of the client’s previously requested scope set and the scopes from the current challenge. This ensures previously granted permissions are preserved when servers emit per-operation scope challenges per [RFC 6750 Section 3.1](https://datatracker.ietf.org/doc/html/rfc6750#section-3.1). Clients **MAY** also consult the [Scope Selection Strategy](#scope-selection-strategy) for initial scope selection guidance.
 3.  **Initiate (re-)authorization** with the determined scope set
-4.  **Retry the original request** with the new authorization no more than a few times and treat this as a permanent authorization failure
+4.  **Retry the original request** with the new authorization no more than a few times. If it still fails, treat this as a permanent authorization failure
 
 Clients **SHOULD** implement retry limits and **SHOULD** track scope upgrade attempts to avoid repeated failures for the same resource and operation combination. Servers **MUST** account for scope hierarchies, where a broader scope implies narrower ones, when deciding whether a token is sufficient for an operation.
 

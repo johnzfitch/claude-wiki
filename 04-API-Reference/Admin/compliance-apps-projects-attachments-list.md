@@ -2,7 +2,7 @@
 title: "List project attachments - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:36:06Z"
+fetched_at: "2026-11-28T06:35:06Z"
 tags: ["api"]
 ---
 
@@ -242,6 +242,10 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/$PROJECT_ID/attachmen
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -265,6 +269,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

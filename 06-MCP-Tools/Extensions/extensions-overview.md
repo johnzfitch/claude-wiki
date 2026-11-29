@@ -2,8 +2,8 @@
 title: "Extensions Overview - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/extensions/overview"
 category: "06-MCP-Tools/Extensions"
-fetched_at: "2026-11-18T06:27:08Z"
-last_modified: "Tue, 17 Nov 2026 19:02:46 GMT"
+fetched_at: "2026-11-20T20:44:43Z"
+last_modified: "Fri, 20 Nov 2026 20:35:22 GMT"
 tags: ["mcp", "mcp-extensions", "skills"]
 ---
 
@@ -19,6 +19,7 @@ Back to top
   - [MCP Tasks](#mcp-tasks)
   - [Skills over MCP](#skills-over-mcp)
   - [MCP Server Cards](#mcp-server-cards)
+  - [MCP Events](#mcp-events)
 - [Experimental Extensions](#experimental-extensions)
   - [Ground Rules](#ground-rules)
 - [Creating Extensions](#creating-extensions)
@@ -42,7 +43,7 @@ Copy pageCopy page
 
 # [](#mcp-extensions)MCP Extensions
 
-MCP extensions are optional additions to the specification that define capabilities beyond the core protocol. Extensions enable functionality that may be modular (e.g., distinct features like authentication), specialized (e.g., industry-specific logic), or experimental (e.g., features being incubated for potential core inclusion). Extensions are identified using a unique *extension identifier* with the format: `{vendor-prefix}/{extension-name}`, e.g. `io.modelcontextprotocol/oauth-client-credentials`. Identifiers follow the same rules as [`_meta` keys](https://modelcontextprotocol.io/specification/draft/basic/index#meta), with a mandatory prefix. Official extensions use the `io.modelcontextprotocol` vendor prefix.
+MCP extensions are optional additions to the specification that define capabilities beyond the core protocol. Extensions enable functionality that may be modular (e.g., distinct features like authentication), specialized (e.g., industry-specific logic), or experimental (e.g., features being incubated for potential core inclusion). Extensions are identified using a unique *extension identifier* with the format: `{vendor-prefix}/{extension-name}`, e.g. `io.modelcontextprotocol/oauth-client-credentials`. Identifiers follow the same rules as [`_meta` keys](https://modelcontextprotocol.io/specification/draft/basic/index#_meta), with a mandatory prefix. Official extensions use the `io.modelcontextprotocol` vendor prefix.
 
 If you’re building a third-party extension, use a reversed domain name you own as the vendor prefix to avoid collisions (similar to Java package naming). For example, a company owning `example.com` would use `com.example/` as their prefix (e.g., `com.example/my-extension`).
 
@@ -116,6 +117,16 @@ HTTP discovery of MCP server metadata.
 | Extension | Stage | Description |
 |----|----|----|
 | [Server Cards](../SEPs/seps-2127-mcp-server-cards.md) | Beta, destination not yet stated | Lets clients discover a server’s metadata before connecting to it. |
+
+### [](#mcp-events)MCP Events
+
+## modelcontextprotocol/ext-events
+
+Subscriptions to events in upstream systems.
+
+| Extension | Stage | Description |
+|----|----|----|
+| [Events](extensions-events-overview.md) | Beta, destination not yet stated | Subscribe to upstream events and receive them by polling, push or webhook. |
 
 ## [](#experimental-extensions)Experimental Extensions
 

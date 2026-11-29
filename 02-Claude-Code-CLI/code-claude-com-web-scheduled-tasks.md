@@ -2,8 +2,8 @@
 title: "Automate work with scheduled tasks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:07Z"
-last_modified: "Wed, 18 Nov 2026 02:19:27 GMT"
+fetched_at: "2026-11-29T06:23:18Z"
+last_modified: "Sun, 29 Nov 2026 01:28:07 GMT"
 tags: ["claude-code"]
 ---
 
@@ -41,7 +41,8 @@ Back to top
 - [Troubleshooting](#troubleshooting)
   - [/schedule returns “Unknown command”](#schedule-returns-unknown-command)
   - [Scheduled tasks are off for your organization](#routines-are-disabled-by-your-organizations-policy)
-  - [“The last run” warnings](#the-last-run-didnt-start)
+  - [A scheduled task turned off with a usage credits notice](#a-scheduled-task-turned-off-with-a-usage-credits-notice)
+  - [Warnings under History](#the-last-run-didnt-start)
 - [Related resources](#related-resources)
 
 Claude Code in the cloud
@@ -79,14 +80,14 @@ Each example pairs a trigger type with the kind of work scheduled tasks are suit
 
 - **Backlog maintenance**: a schedule trigger runs every weeknight in your repository, with your issue tracker added as a connector. The scheduled task reads issues opened since the last run, applies labels, and assigns owners based on the area of code referenced. It then posts a summary to Slack so the team starts the day with a groomed queue.
 - **Alert triage**: your monitoring tool calls the scheduled task’s API endpoint when an error threshold is crossed, passing the alert body as `text`. The task’s prompt tells Claude to investigate the alert in the fire payload, so it pulls the stack trace and correlates it with recent commits in the repository. It then opens a draft pull request with a proposed fix and a link back to the alert. On-call reviews the PR instead of starting from a blank terminal.
-- **Bespoke code review**: a GitHub trigger runs on `pull_request.opened`. The scheduled task applies your team’s own review checklist and leaves inline comments for security, performance, and style issues. It also adds a summary comment so human reviewers can focus on design instead of mechanical checks.
+- **Bespoke code review**: a GitHub trigger runs on `pull_request.opened`. The scheduled task applies your own review checklist and leaves inline comments for security, performance, and style issues. It also adds a summary comment so human reviewers can focus on design instead of mechanical checks.
 - **Deploy verification**: your CD pipeline calls the scheduled task’s API endpoint after each production deploy. The task runs smoke checks against the new build, scans error logs for regressions, and posts a go or no-go to the release channel before the deploy window closes.
 - **Docs drift**: a schedule trigger runs weekly. The scheduled task scans merged PRs since the last run, flags documentation that references changed APIs, and opens update PRs against the docs repository for an editor to review.
 - **Library port**: a GitHub trigger runs on `pull_request.closed` filtered to merged PRs in one SDK repository. The scheduled task ports the change to a parallel SDK in another language and opens a matching PR, keeping the two libraries in step without a human re-implementing each change.
 
 ## [](#create-a-scheduled-task)Create a scheduled task
 
-Create a scheduled task from the web at [claude.ai/code/routines](https://claude.ai/code/routines), from the Desktop app, or from the CLI. All three surfaces write to the same cloud account, so a scheduled task you create in one shows up in the others immediately. In the Desktop app’s **Code** tab, click **Scheduled** in the sidebar or in the sidebar’s **More** menu, then **New task**, and continue with [Create from the web](#create-from-the-web). Scheduled tasks run autonomously as full Claude Code cloud sessions. The session runs shell commands, uses [skills](../08-Plugins-Skills/skills.md), and calls any connectors you include. Outside a [project](claude-projects.md#what-threads-pick-up-from-your-repositories)’s threads, those skills include the ones committed to the cloned repository. You don’t choose a permission mode when you create the task: see [Permission prompts during a run](#permission-prompts-during-a-run) for when a run stops to wait for you. What a scheduled task can reach is determined by:
+Create a scheduled task from the web at [claude.ai/code/routines](https://claude.ai/code/routines), from the Desktop app, or from the CLI. All three surfaces write to the same cloud account, so a scheduled task you create in one shows up in the others immediately. In the Desktop app’s **Code** tab, click **Scheduled** in the sidebar or in the sidebar’s **More** menu, then **New task**, and continue with [Create from the web](#create-from-the-web). Scheduled tasks run autonomously as full Claude Code cloud sessions. The session runs shell commands, uses [skills](../08-Plugins-Skills/skills.md), and calls any connectors you include. Those skills include the ones committed to the cloned repository. For a task in a project, check [which threads load them](claude-projects.md#what-threads-pick-up-from-your-repositories). You don’t choose a permission mode when you create the task: see [Permission prompts during a run](#permission-prompts-during-a-run) for when a run stops to wait for you. What a scheduled task can reach is determined by:
 
 - The repositories you select
 - The [environment’s](cloud-environments.md) network access and variables
@@ -107,7 +108,7 @@ Go to [claude.ai/code/routines](https://claude.ai/code/routines) and click **New
 - If a menu opens with **Create with Claude** and **Set up manually**, select **Set up manually** to open the dialog. **Create with Claude** lets you describe the task in a chat and have Claude create it instead.
 - If a full page opens in place of the dialog, go to [Full-page form](#full-page-form).
 
-If **Repositories** and **Environment** are already showing when the dialog opens, see [how that dialog differs](#dialog-with-repositories-and-environment-in-the-main-view). Otherwise, this dialog also creates scheduled tasks for claude.ai chat. To make yours what the dialog calls a Claude Code task, select a repository or add a GitHub event or API trigger in the steps that follow. That kind of task runs Claude Code in a cloud session.
+If **Repositories** and **Environment** are already showing when the dialog opens, see [how that dialog differs](#dialog-with-repositories-and-environment-in-the-main-view).
 
 2
 
@@ -137,13 +138,17 @@ Select **API** here. When you click **Create**, the **API token** dialog shows t
 
 Select repositories
 
-Expand **Advanced settings**. Under **Repository** on the **General** tab, select one or more GitHub repositories for Claude to work in.Each repository is cloned at the start of a run. Claude creates `claude/`-prefixed branches for its changes.
+In the **Repository** row below **Trigger**, select one or more GitHub repositories for Claude to work in. If the row isn’t there, expand **Advanced settings** and find **Repository** on the **General** tab.
+
+If the row says **Picking a repository makes this a Claude Code task**, select a repository so the task runs Claude Code in a [cloud session](claude-code-on-the-web.md). If you skip the repository in that case and add only a schedule trigger, you create a scheduled task for claude.ai chat.
+
+Each repository is cloned at the start of a run. Claude creates `claude/`-prefixed branches for its changes.
 
 5
 
 Select an environment
 
-After you select a repository, **Cloud environment** appears below it. Pick a [cloud environment](cloud-environments.md) for the task. If an environment is already selected, you can keep it or select a different one. Environments control what the cloud session has access to:
+Find **Cloud environment** below **Trigger**, or under **Advanced settings \> General** if it isn’t there, and pick a [cloud environment](cloud-environments.md) for the task. If an environment is already selected, you can keep it or select a different one. Environments control what the cloud session has access to:
 
 - **Network access**: set the level of internet access available during each run
 - **Environment variables**: provide values Claude can use during each run. They’re [visible to anyone who uses the environment](cloud-environments.md#what-carries-over-from-your-setup), so in an Anthropic-hosted environment, store keys for the APIs Claude calls during a run as [network secrets](cloud-environments.md#add-network-secrets) instead. That section also lists the requests that never get a secret
@@ -161,7 +166,7 @@ Select a model in the prompt input’s model selector for Claude to use on every
 
 Review connectors
 
-Switch to the **Connectors** tab of **Advanced settings**. All of your connected [MCP connectors](../06-MCP-Tools/General/mcp.md) are included by default. Remove any the task doesn’t need: Claude can use an included connector during a run, including writes. For when a run stops to ask you first, see [Permission prompts during a run](#permission-prompts-during-a-run).
+Expand **Advanced settings** and open the **Connectors** tab. All of your connected [MCP connectors](../06-MCP-Tools/General/mcp.md) are included by default. Remove any the task doesn’t need: Claude can use an included connector during a run, including writes. For when a run stops to ask you first, see [Permission prompts during a run](#permission-prompts-during-a-run).
 
 8
 
@@ -363,7 +368,7 @@ Click any run to open it as a full session. From there you can see what Claude d
 - **Failed**: the session didn’t finish normally. For example, it stopped unexpectedly, ended on an error, or was archived before the run started
 - **Cancelled**: the run didn’t fail, and its session was archived. If you archive the session of a run that succeeded, the run changes to **Cancelled**. Nothing in the task needs to change
 
-If a warning appears under **History**, see [“The last run” warnings](#the-last-run-didnt-start).
+If a warning appears under **History**, see [Warnings under History](#the-last-run-didnt-start).
 
 ### [](#edit-and-control-scheduled-tasks)Edit and control scheduled tasks
 
@@ -438,7 +443,7 @@ Go to [claude.ai/code/routines](https://claude.ai/code/routines), click the sche
 
 Open the environment selector
 
-Go to **Advanced settings \> General \> Cloud environment**, expanding **Advanced settings** first if it’s collapsed. Click the cloud icon showing your environment’s name, such as **Default**.
+Find **Cloud environment** below **Trigger**, or under **Advanced settings \> General** if it isn’t there. Click the cloud icon showing your environment’s name, such as **Default**.
 
 3
 
@@ -476,11 +481,11 @@ None of these hourly limits has overage. When a scheduled task hits your subscri
 
 ## [](#where-the-name-routines-still-appears)Where the name routines still appears
 
-Scheduled tasks were previously called routines, and these places keep the earlier name. Each one refers to the same feature:
+Scheduled tasks were previously called routines, and these places keep the earlier name:
 
 - **App**: in some accounts the sidebar entry and page title read **Routines**, the button reads **New routine**, and other labels say routine. To create a task there, see [Full-page form](#full-page-form).
 - **Web address**: `claude.ai/code/routines`
-- **CLI**: the `/routines` alias for `/schedule`, the command’s description, and Claude’s replies while it sets up a task
+- **CLI**: the `/routines` alias for `/schedule`
 - **API**: the `/fire` endpoint path, its beta header, its response `type`, the `<routine-fire-payload>` tag, and the [Trigger a routine through the API](../04-API-Reference/Endpoints/claude-code-routines-fire.md) reference page
 - **Organization settings**: the **Scheduled tasks (Was Routines)** or **Routines** toggle
 
@@ -488,9 +493,9 @@ Scheduled tasks were previously called routines, and these places keep the earli
 
 ### [](#schedule-returns-unknown-command)`/schedule` returns “Unknown command”
 
-The CLI hides `/schedule` when one of its requirements isn’t met: the command menu shows `No commands match "/schedule"` while you type. Submitting it returns `Unknown command: /schedule`, except in the cases below that note a different answer. The cause is usually one of the following:
+If you submit `/schedule` when one of its requirements isn’t met, you see `Unknown command: /schedule` or a message that says why the command is unavailable. The cause is usually one of the following:
 
-- You are authenticated with a Console API key, an [Anthropic profile or federation credential](authentication.md#anthropic-profiles-and-federation-credentials), or a cloud provider such as Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. `/schedule` requires a claude.ai subscription login. With a Console API key or a profile, and feature-flag fetching enabled, submitting `/schedule` instead shows `/schedule is available with Claude for Enterprise — ask your admin about migrating from API-key access`. With a cloud-provider login, you still see `Unknown command: /schedule`. If `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` is set in your shell, or `apiKeyHelper` is set in `settings.json`, remove it first, since these take precedence over a claude.ai login. A profile or federation credential takes precedence too, so switch that off as well
+- You are authenticated with a Console API key, an [Anthropic profile or federation credential](authentication.md#anthropic-profiles-and-federation-credentials), or a cloud provider such as Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. `/schedule` requires a claude.ai subscription login. With a Console API key or a profile, and feature-flag fetching enabled, submitting `/schedule` shows `/schedule is available with Claude for Enterprise — ask your admin about migrating from API-key access`. If `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` is set in your shell, or `apiKeyHelper` is set in `settings.json`, remove it, since it takes precedence over a claude.ai login. If you use a profile or federation credential, switch that off as well
 - You are fully signed out, with no API key or other credential. With feature-flag fetching enabled, submitting `/schedule` shows `/schedule requires a claude.ai subscription. Run /login to sign in with your claude.ai account.` Before v2.1.268, a signed-out session showed the same Claude for Enterprise message as a Console API key
 - You are inside a cloud session, where submitting `/schedule` answers that the command isn’t available in that environment. Manage scheduled tasks from the [web UI](https://claude.ai/code/routines) instead
 - Your organization’s policy disables [cloud sessions](claude-code-on-the-web.md), which scheduled tasks require. In this case, submitting `/schedule` answers [`Cloud sessions are disabled by your organization's policy`](errors.md#cloud-sessions-are-disabled-by-your-organizations-policy) instead. Before v2.1.268, it returned `Unknown command: /schedule`
@@ -503,14 +508,18 @@ If the cause is your CLI sign-in or being inside a cloud session, you can still 
 
 Cloud scheduled tasks are off for your organization, and you can’t change that from your local configuration. Ask your Team or Enterprise Owner whether they can turn on the **Scheduled tasks (Was Routines)** or **Routines** toggle at [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities).
 
-### [](#the-last-run-didnt-start)“The last run” warnings
+### [](#a-scheduled-task-turned-off-with-a-usage-credits-notice)A scheduled task turned off with a usage credits notice
 
-When a warning under **History** begins with “The last run”, find it in the first column and do what its row says. The warning clears once a later run starts.
+If a task’s model [requires usage credits](model-config.md#fable-and-usage-credits) on your plan, claude.ai can skip the next run and turn the task off. On the task’s [detail page](#edit-and-control-scheduled-tasks), turn the task back on to use usage credits, or change its model before you turn it on.
+
+### [](#the-last-run-didnt-start)Warnings under History
+
+When a warning under **History** begins with “The last run” or “This didn’t run”, find it in the first column and do what its row says. The warning clears once a later run starts.
 
 | Warning | What to do |
 |:---|:---|
-| ”The last run didn’t start because your organization had reached its limit on cloud sessions running at once.” | The task needs no change. Click **Run now** later, or wait for the next run |
-| ”The last run didn’t start because its cloud environment couldn’t be found or used.” | On the task’s detail page, open the menu next to its name, select **Edit**, and find the [cloud environment selector](#environments-and-network-access). If it reads **Unavailable environment**, that environment was archived or is no longer available to your account, so choose another one there and save your changes. Otherwise, retry with **Run now** on the detail page, or pick another environment in the selector and save your changes |
+| ”This didn’t run” followed by the run’s time, then “You were at the limit for tasks Claude can work on at the same time.” or “Your organization was at its limit for tasks Claude can work on at the same time.” | The task needs no change. Click **Run now** later, or wait for the next run |
+| ”The last run didn’t start because its environment couldn’t be found or used.” | On the task’s detail page, open the menu next to its name, select **Edit**, and find the [cloud environment selector](#environments-and-network-access). If it reads **Unavailable environment**, that environment was archived or is no longer available to your account, so choose another one there and save your changes. Otherwise, retry with **Run now** on the detail page, or pick another environment in the selector and save your changes |
 | ”The last run was blocked because it couldn’t access something it needs, or your organization’s policy doesn’t allow it.” | Check that your [GitHub access](#repositories-and-branch-permissions) covers the task’s repositories. If it does, ask an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) of your Claude organization whether a policy blocks the task |
 | ”The last run didn’t start because of a problem that’s usually temporary.” | Click **Run now** to try again, or wait for the next run |
 | ”The last run didn’t start because its repository or branch wasn’t available.” | Check on GitHub that each repository in the task has the [branch the run starts from](#repositories-and-branch-permissions). Also check that your [GitHub access](#repositories-and-branch-permissions) covers each repository, and reconnect GitHub if your connection expired |
@@ -526,3 +535,9 @@ When a warning under **History** begins with “The last run”, find it in the 
 - [Projects](claude-projects.md): ongoing work Claude coordinates across parallel cloud sessions; scheduled tasks created from a project appear in its **Scheduled tasks** view
 - [MCP connectors](../06-MCP-Tools/General/mcp.md): connect external services like Slack, Linear, and Google Drive
 - [GitHub Actions](github-actions.md): run Claude in your CI pipeline on repository events
+
+
+Share sessions
+
+
+Projects

@@ -2,8 +2,8 @@
 title: "Enterprise network configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/network-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-14T06:24:25Z"
-last_modified: "Sat, 14 Nov 2026 06:18:25 GMT"
+fetched_at: "2026-11-25T06:24:39Z"
+last_modified: "Wed, 25 Nov 2026 06:19:01 GMT"
 tags: ["agents", "authentication", "claude-code", "enterprise"]
 ---
 
@@ -101,7 +101,7 @@ export CLAUDE_CODE_CERT_STORE=system
 
 ## [](#custom-ca-certificates)Custom CA certificates
 
-If your enterprise environment uses a custom CA, configure Claude Code to trust it directly:
+If your environment uses a custom CA, configure Claude Code to trust it directly:
 
 ```python
 export NODE_EXTRA_CA_CERTS=/path/to/ca-cert.pem
@@ -150,7 +150,7 @@ Claude Code notes each ignored key in the session’s debug log. In [Claude Desk
 
 ## [](#verify-your-configuration)Verify your configuration
 
-You usually find out about a wrong proxy address or a bad certificate path from a [connection or certificate error](../02-Claude-Code-CLI/errors.md#network-and-connection-errors) on a later request, since Claude Code doesn’t validate most of these settings when it reads them. The one setting it checks at startup is the proxy URL: when it can’t parse the value, such as one missing the `http://` scheme, Claude Code stops launch with an error naming the variable to fix. To confirm your configuration loaded before you send a request, start Claude Code with debug logging:
+You usually find out about a wrong proxy address or a bad certificate path from a [connection or certificate error](../02-Claude-Code-CLI/errors.md#network-and-connection-errors) on a later request. When Claude Code can’t parse a proxy URL from your shell or `~/.claude/settings.json`, it stops launch with an error naming the variable to fix. With Claude Code v2.1.327 or later, some starts go ahead on an `HTTPS_PROXY` value that lacks `http://`, where neither standard input nor standard output is a terminal. That is so when Claude Desktop, an SDK, or cron starts Claude Code. Write the proxy value as a complete URL, such as `http://proxy.example.com:8080`, even if a plain `host:port` works in some of your sessions. To confirm your configuration loaded before you send a request, start Claude Code with debug logging:
 
 ```python
 claude --debug
@@ -189,19 +189,19 @@ An already-running supervisor keeps the launch configuration it started with. Af
 Claude Code runs four independent timers that abort a streaming model response when it goes quiet, so a dead connection fails and retries instead of hanging. A request that gets no response headers at all ends in one of two ways:
 
 - **Where the first-byte deadline runs**: the first attempt ends no later than that deadline. To change it, set `CLAUDE_STREAM_FIRST_BYTE_TIMEOUT_MS`. For the retry’s wait, see [No response from API](../02-Claude-Code-CLI/errors.md#no-response-from-api).
-- **On the other connections**: the request ends after 5 to 6 minutes, when the body idle timeout fires, unless you turned that timeout off. To end the request sooner, lower `API_TIMEOUT_MS`. In a [Claude apps gateway](claude-apps-gateway.md) session, you can instead end the first attempt sooner by [turning on the first-byte deadline](claude-apps-gateway-deploy.md#retry-an-unanswered-request-sooner-with-the-first-byte-deadline).
+- **On the other connections**: by default, the request ends after 5 to 6 minutes, when the body idle timeout fires. To end the request sooner, lower `API_TIMEOUT_MS`. In a [Claude apps gateway](claude-apps-gateway.md) session, you can instead end the first attempt sooner by [turning on the first-byte deadline](claude-apps-gateway-deploy.md#retry-an-unanswered-request-sooner-with-the-first-byte-deadline).
 
 | Timer | Aborts when | Runs on | Default timeout |
 |:---|:---|:---|:---|
 | First-byte deadline | No response headers arrive after Claude Code sends the request | Direct Anthropic API and [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md), including through an HTTPS proxy, but not when `ANTHROPIC_BASE_URL` or `ANTHROPIC_AWS_BASE_URL` routes them through a [gateway](gateways.md). Opt-in for a [Claude apps gateway session](claude-apps-gateway-deploy.md#retry-an-unanswered-request-sooner-with-the-first-byte-deadline), and on Amazon Bedrock with `CLAUDE_ENABLE_BYTE_WATCHDOG_BEDROCK=1`; doesn’t run on Google Cloud’s Agent Platform or Microsoft Foundry | 180 seconds on the direct Anthropic API and 300 seconds on Claude Platform on AWS or Amazon Bedrock, plus one second per 32KB of request body |
 | Event-level watchdog | No response events parse. Where the byte-level watchdog runs on a connection other than Amazon Bedrock, arriving bytes, including keep-alive pings, also reset this watchdog, for a limited time without a parsed event. That time is about five minutes when bytes arrive at least every 10 seconds. On a Claude apps gateway’s 15-second pings it is about 7.5 minutes, so a pings-only stream ends after about 12.5 minutes at the default timeout. | Every provider | 300 seconds |
 | Byte-level watchdog | No bytes arrive on the wire, including SSE keep-alive pings | Direct Anthropic API, [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md), and [gateway](gateways.md) connections, including a custom `ANTHROPIC_BASE_URL`. Opt-in on Amazon Bedrock `vnd.amazon.eventstream` responses with `CLAUDE_ENABLE_BYTE_WATCHDOG_BEDROCK=1`; doesn’t run on Google Cloud’s Agent Platform or Microsoft Foundry | 180 seconds on the direct Anthropic API. 300 seconds on Claude Platform on AWS, on Amazon Bedrock, in a [Claude apps gateway](claude-apps-gateway.md) session, and through a custom `ANTHROPIC_BASE_URL` |
-| Body idle timeout | No bytes arrive for 5 minutes, counting the wait for response headers | Providers other than the direct Anthropic API, Claude Platform on AWS, and Amazon Bedrock with `CLAUDE_ENABLE_BYTE_WATCHDOG_BEDROCK=1` set, unless [`API_FORCE_IDLE_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md) changes that | 5 minutes |
+| Body idle timeout | No bytes arrive, counting the wait for response headers | Providers other than the direct Anthropic API, Claude Platform on AWS, and Amazon Bedrock with `CLAUDE_ENABLE_BYTE_WATCHDOG_BEDROCK=1` set, unless [`API_FORCE_IDLE_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md) changes that | 5 minutes |
 
 If you set `CLAUDE_ENABLE_BYTE_WATCHDOG_BEDROCK=1`, the byte-level watchdog replaces the body idle timeout on Bedrock rather than running alongside it. `CLAUDE_STREAM_IDLE_TIMEOUT_MS` then also governs how long a Bedrock stream may stay silent before Claude Code treats the connection as dead, within the limits listed below. Arriving bytes still don’t reset the event-level watchdog on Bedrock. With debug logging on, each Bedrock stream then logs a debug message that starts with `wire-heartbeat: _chunkTimes absent`. Configure the timers with these variables, each detailed in the [environment variables reference](../02-Claude-Code-CLI/env-vars.md):
 
 - `CLAUDE_ENABLE_STREAM_WATCHDOG` and `CLAUDE_ENABLE_BYTE_WATCHDOG` force the corresponding watchdog on with `1` or off with `0`, within the connections the table lists; neither variable extends a watchdog to a connection type it doesn’t cover. `CLAUDE_ENABLE_BYTE_WATCHDOG` set to `0` also turns off the first-byte deadline.
-- `CLAUDE_STREAM_IDLE_TIMEOUT_MS` sets both watchdogs’ timeout. Claude Code raises values below 5 minutes to 5 minutes, and caps the value at 30 minutes for the byte-level watchdog.
+- `CLAUDE_STREAM_IDLE_TIMEOUT_MS` sets both watchdogs’ timeout. Claude Code raises values below 5 minutes to 5 minutes, and caps the value at 30 minutes for the byte-level watchdog. Set more than 5 minutes to also lengthen the body idle timeout, up to 30 minutes, on v2.1.328 or later.
 - `CLAUDE_BYTE_STREAM_IDLE_TIMEOUT_MS` sets the byte-level watchdog’s timeout without changing the event-level watchdog’s, clamped to between 10 seconds and 30 minutes, and takes precedence over `CLAUDE_STREAM_IDLE_TIMEOUT_MS` for that watchdog.
 - `CLAUDE_STREAM_FIRST_BYTE_TIMEOUT_MS` sets the first-byte deadline. In a Claude apps gateway session, set this variable to [turn the deadline on](claude-apps-gateway-deploy.md#retry-an-unanswered-request-sooner-with-the-first-byte-deadline). If you leave the variable unset on another connection where the deadline runs, Claude Code uses the byte-level watchdog’s timeout, so `CLAUDE_STREAM_IDLE_TIMEOUT_MS` and `CLAUDE_BYTE_STREAM_IDLE_TIMEOUT_MS` change the deadline too. For the limits on the value, see [No response from API](../02-Claude-Code-CLI/errors.md#no-response-from-api).
 - `API_TIMEOUT_MS` limits the wait for response headers, not how long a response streams after them. Where the first-byte deadline doesn’t run, set `API_TIMEOUT_MS` to a positive value under `300000` to retry an unanswered request in less than 5 minutes. Keep `API_TIMEOUT_MS` above the longest wait for headers, and the longest [non-streaming request](../02-Claude-Code-CLI/errors.md#streaming-response-ended-before-any-complete-data-was-received), that you expect: a request that needs longer times out again on each retry.
@@ -226,8 +226,8 @@ Claude Code requires access to the following URLs. Allowlist these in your proxy
 | `storage.googleapis.com` | Native installer and native auto-updater on versions prior to 2.1.116 |
 | `registry.npmjs.org` | Plugin installs (fetching npm-source plugin packages and installing plugins’ Node.js package dependencies), `npx`-launched MCP servers, and the package registry for npm and bun installs of Claude Code itself |
 | `bridge.claudeusercontent.com` | [Claude in Chrome](../03-IDE-Integrations/chrome.md) extension WebSocket bridge |
-| `*.frame.claudeusercontent.com` | [Artifact](../02-Claude-Code-CLI/artifacts.md) content reads. The CLI fetches an artifact’s files from this host when Claude opens one, and only when the Artifact tool is [available](../02-Claude-Code-CLI/artifacts.md#availability) for your account. To turn the tool off and drop this requirement, set [`"enableArtifact": false`](../02-Claude-Code-CLI/settings-reference.md#enableartifact) or [`CLAUDE_CODE_DISABLE_ARTIFACT=1`](../02-Claude-Code-CLI/env-vars.md) |
-| `github.com` | Cloning GitHub-hosted [plugin marketplaces](../08-Plugins-Skills/plugins-overview.md) and plugins, including the official Anthropic marketplace, over HTTPS or SSH. To clone GitHub `owner/repo` sources over HTTPS only, set [`CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`](../02-Claude-Code-CLI/env-vars.md) |
+| `*.frame.claudeusercontent.com` | [Artifact](../02-Claude-Code-CLI/artifacts.md) content reads. The CLI fetches an artifact’s files from this host when Claude opens one. You need it only when the Artifact tool is [available](../02-Claude-Code-CLI/artifacts.md#availability) for your account. To turn the tool off and drop this requirement, set [`"enableArtifact": false`](../02-Claude-Code-CLI/settings-reference.md#enableartifact) or [`CLAUDE_CODE_DISABLE_ARTIFACT=1`](../02-Claude-Code-CLI/env-vars.md) |
+| `github.com` | Cloning GitHub-hosted [plugin marketplaces](../08-Plugins-Skills/plugins.md) and plugins, including the official Anthropic marketplace, over HTTPS or SSH. To clone GitHub `owner/repo` sources over HTTPS only, set [`CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`](../02-Claude-Code-CLI/env-vars.md) |
 | `raw.githubusercontent.com` | Changelog feed for [`/release-notes`](../02-Claude-Code-CLI/commands.md). In interactive sessions, Claude Code also fetches it in the background at startup when its cached changelog doesn’t yet cover the running version, such as the first start after an update; non-interactive and cloud sessions never fetch it |
 | `*-review.googlesource.com` | Gerrit change lookup on `googlesource.com` checkouts. When a Claude Desktop Code tab session starts or resumes on a [trusted](../02-Claude-Code-CLI/permissions.md#project-allow-rules-and-workspace-trust) checkout whose `origin` is a `googlesource.com` host, Claude Code asks that host’s `-review` server anonymously for the open change matching HEAD’s `Change-Id`, once per start or resume. Other session types skip the lookup, and no other Gerrit host is contacted. Optional: disable with [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](../02-Claude-Code-CLI/env-vars.md) |
 | `http-intake.logs.us5.datadoghq.com` | Operational telemetry events, sent only when the CLI uses the Anthropic API directly, never for Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. Optional: disable with [`DISABLE_TELEMETRY`](data-usage.md#telemetry-services) or `DO_NOT_TRACK` |
@@ -239,7 +239,7 @@ If you install Claude Code through npm or manage your own binary distribution, e
 
 ### [](#cloud-provider-and-llm-gateway-routing)Cloud provider and LLM gateway routing
 
-When using [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md), [Google Cloud’s Agent Platform](../02-Claude-Code-CLI/google-vertex-ai.md), [Microsoft Foundry](../02-Claude-Code-CLI/microsoft-foundry.md), or a signed-in [Claude apps gateway](claude-apps-gateway.md) session, model traffic and authentication go to your provider or gateway instead of `api.anthropic.com`, `claude.ai`, or `platform.claude.com`. The WebFetch tool still calls `api.anthropic.com` for its [domain safety check](data-usage.md#webfetch-domain-safety-check) unless you set `skipWebFetchPreflight: true` in [settings](../02-Claude-Code-CLI/settings.md). If your developers use [fast mode](../02-Claude-Code-CLI/fast-mode.md) behind an [LLM gateway](llm-gateway.md) set with [`ANTHROPIC_BASE_URL`](llm-gateway-connect.md#set-the-base-url-and-credential), keep `api.anthropic.com` reachable through your proxy. When Claude Code sends the fast mode availability check, it goes to that host through any configured HTTP proxy, never to the gateway. For when the check isn’t sent, and the variable that restores fast mode in each case, see [Use fast mode behind proxies and LLM gateways](../02-Claude-Code-CLI/fast-mode.md#use-fast-mode-behind-proxies-and-llm-gateways).
+When using [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md), [Google Cloud’s Agent Platform](../02-Claude-Code-CLI/google-vertex-ai.md), [Microsoft Foundry](../02-Claude-Code-CLI/microsoft-foundry.md), or a signed-in [Claude apps gateway](claude-apps-gateway.md) session, model traffic and authentication go to your provider or gateway instead of `api.anthropic.com`, `claude.ai`, or `platform.claude.com`. The WebFetch tool still calls `api.anthropic.com` for its [domain safety check](data-usage.md#webfetch-domain-safety-check) unless you set `skipWebFetchPreflight: true` in [settings](../02-Claude-Code-CLI/settings.md). If you set your provider or gateway in the Enterprise Admin Console, developers who sign in to your organization also need [these Anthropic hosts](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#before-you-start). If your developers use [fast mode](../02-Claude-Code-CLI/fast-mode.md) behind an [LLM gateway](llm-gateway.md) set with [`ANTHROPIC_BASE_URL`](llm-gateway-connect.md#set-the-base-url-and-credential), keep `api.anthropic.com` reachable through your proxy. When Claude Code sends the fast mode availability check, it goes to that host through any configured HTTP proxy, never to the gateway. For when the check isn’t sent, and the variable that restores fast mode in each case, see [Use fast mode behind proxies and LLM gateways](../02-Claude-Code-CLI/fast-mode.md#use-fast-mode-behind-proxies-and-llm-gateways).
 
 ### [](#organization-ip-allowlists-and-proxy-egress)Organization IP allowlists and proxy egress
 
@@ -262,3 +262,9 @@ An [artifact](../02-Claude-Code-CLI/artifacts.md) that loads a typeface from [Go
 - [Settings files and precedence](../02-Claude-Code-CLI/settings.md)
 - [Environment variables reference](../02-Claude-Code-CLI/env-vars.md)
 - [Troubleshooting guide](../02-Claude-Code-CLI/troubleshooting.md)
+
+
+Microsoft Foundry
+
+
+Corporate launcher

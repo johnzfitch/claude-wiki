@@ -117,7 +117,7 @@ type "hooks", and tell me what results appear
 
 If Claude Code asks for permission before a browser action, approve it. The dialog starts with `Claude in Chrome wants to` and offers an option to allow all actions on that site for the session. Claude opens a new tab and starts the task.
 
-Run `/chrome` at any time to check the connection status, manage permissions, reconnect the extension, or choose which connected browser to use. The integration is working when the status panel shows “Status: Enabled” and “Extension: Installed”. If more than one browser is connected, you choose which one Claude uses. When a browser action starts before you’ve chosen, Claude prompts you to pick one. To switch browsers later, run `/chrome` and select **Select browser…**. Claude keeps using your choice even when another browser connects. For VS Code, see [browser automation in VS Code](vs-code.md#automate-browser-tasks-with-chrome).
+Run `/chrome` at any time to check the connection status, manage permissions, reconnect the extension, or choose which connected browser to use. If more than one browser is connected, you choose which one Claude uses. When a browser action starts before you’ve chosen, Claude prompts you to pick one. To switch browsers later, run `/chrome` and choose another browser. Claude keeps using your choice even when another browser connects. For VS Code, see [browser automation in VS Code](vs-code.md#automate-browser-tasks-with-chrome).
 
 ### [](#install-the-extension-when-claude-asks)Install the extension when Claude asks
 
@@ -134,9 +134,11 @@ Two managed MCP policies turn the prompt off:
 
 ### [](#enable-chrome-by-default)Enable Chrome by default
 
-To connect Chrome without passing `--chrome` each time, run `/chrome` in a CLI session and select **Enabled by default**. In the [VS Code extension](vs-code.md#automate-browser-tasks-with-chrome), type `/chrome` in the prompt box and turn on the **Enabled by default** switch. The two share one setting, so turning it on in either place turns it on for both the CLI and VS Code. With the setting on and Claude Code v2.1.287 or later, each VS Code session connects to your browser as it starts, so Claude can use it before you type `@browser`. On earlier versions, or with the setting off, a VS Code session connects when you type `@browser`. Claude Code starts normally when Chrome isn’t running.
+To connect Chrome without passing `--chrome` each time, run `/chrome` in a CLI session and select the option that turns Chrome on by default. In the [VS Code extension](vs-code.md#automate-browser-tasks-with-chrome), type `/chrome` in the prompt box and turn on the **Enabled by default** switch. The CLI and VS Code share one setting. With the setting on and Claude Code v2.1.287 or later, each VS Code session connects to your browser as it starts, so Claude can use it before you type `@browser`. On earlier versions, or with the setting off, a VS Code session connects when you type `@browser`. Claude Code starts normally when Chrome isn’t running.
 
 Enabling Chrome by default increases context usage since the browser tools and their instructions are always loaded. If you notice increased context consumption, turn the setting off and connect only when needed, with `--chrome` in the CLI or by typing [`@browser`](vs-code.md#automate-browser-tasks-with-chrome) in the VS Code prompt box.
+
+To start one CLI session without Chrome and leave the setting on, run [`claude --no-chrome`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) in your terminal.
 
 ### [](#answer-the-startup-dialog)Answer the startup dialog
 
@@ -149,11 +151,11 @@ To change your answer for later sessions, run `/chrome`.
 
 ### [](#manage-site-permissions)Manage site permissions
 
-Site-level permissions are inherited from the Chrome extension. Manage permissions in the Chrome extension settings to control which sites Claude can browse, click, and type on. In [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), when the auto mode classifier itself approves a browser call to a site, the extension skips its own per-site check for that call, unless your permission rules deny any site to Claude in Chrome.
+To let Claude act on a site, approve it when Claude Code asks. In [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), when the classifier itself approves a browser call to a site, the extension can skip its own per-site check for that call, unless your permission rules deny any site to Claude in Chrome.
 
 ### [](#permission-prompts-in-vs-code-sessions)Permission prompts in VS Code sessions
 
-In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel. When the action targets a site you haven’t allowed, the card also offers to allow that site. In a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before browser actions on a site you haven’t allowed, in Manual, Edit automatically, Auto, and Bypass permissions modes. In Auto and Bypass permissions modes, this applies until you type `@browser` in that session.
+In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel. In a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before browser actions on a site you haven’t allowed, in Manual, Edit automatically, Auto, and Bypass permissions modes. In Auto and Bypass permissions modes, this applies until you type `@browser` in that session.
 
 ### [](#browser-tools-in-plan-mode)Browser tools in plan mode
 
@@ -306,7 +308,7 @@ Claude Code ignored CLAUDE_CODE_ENABLE_CFC in this project's settings: a project
 The project’s `.claude/settings.json` or `.claude/settings.local.json` sets [`CLAUDE_CODE_ENABLE_CFC`](../02-Claude-Code-CLI/env-vars.md#variables) to `1` in its `env` block to turn Chrome integration on. Claude Code didn’t apply that setting, so Chrome integration is off in this session and Claude has no browser tools. Claude Code skips the setting because those files are stored in the project directory, and a repository you check out must not be able to connect Claude to your browser. You can keep working as you are. If you want browser tools, or want the warning gone, do one of these:
 
 - **To get browser tools now**: exit and start again with `claude --chrome` in your shell.
-- **To get browser tools in later sessions**: run `/chrome` at the Claude Code prompt and select [**Enabled by default**](#enable-chrome-by-default). This applies to sessions you start afterward, not the one that’s running.
+- **To get browser tools in later sessions**: run `/chrome` at the Claude Code prompt and [turn Chrome on by default](#enable-chrome-by-default).
 - **To stop the warning without browser tools**: remove the `CLAUDE_CODE_ENABLE_CFC` line from the project’s settings file.
 
 ### [](#browser-not-responding)Browser not responding
@@ -356,7 +358,13 @@ These are the most frequently encountered errors and how to resolve them:
 - [CLI reference](../02-Claude-Code-CLI/cli-reference.md): command-line flags including `--chrome`
 - [Common workflows](../02-Claude-Code-CLI/common-workflows.md): more ways to use Claude Code
 - [Data and privacy](../13-Enterprise-Admin/data-usage.md): how Claude Code handles your data
-- [Getting started with Claude in Chrome](../15-Claude-AI-Features/getting-started-with-claude-in-chrome.md): full documentation for the Chrome extension, including shortcuts, scheduling, and permissions
+- [Getting started with Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome): full documentation for the Chrome extension, including shortcuts, scheduling, and permissions
+
+
+Mobile
+
+
+Computer use (preview)
 
 ---
 
@@ -950,6 +958,7 @@ Back to top
 - [Configure settings](#configure-settings)
   - [Extension settings](#extension-settings)
 - [Use third-party providers](#use-third-party-providers)
+- [Sign in to a Claude apps gateway](#sign-in-to-a-claude-apps-gateway)
 - [Use a screen reader](#use-a-screen-reader)
   - [Use the chat panel from the keyboard](#use-the-chat-panel-from-the-keyboard)
 - [VS Code extension vs. Claude Code CLI](#vs-code-extension-vs-claude-code-cli)
@@ -994,7 +1003,7 @@ The VS Code extension provides a native graphical interface for Claude Code, int
 Before installing, make sure you have:
 
 - VS Code 1.94.0 or later
-- An Anthropic account: any paid Claude subscription (Pro, Max, Ultra, Team, or Enterprise) or a Claude Console account works, and no API key is required. You’ll [sign in](../02-Claude-Code-CLI/authentication.md#log-in-to-claude-code) with this account when you first open the extension. If you access Claude through a third-party provider like Amazon Bedrock or Google Cloud’s Agent Platform, see [Use third-party providers](#use-third-party-providers) for setup instructions.
+- An Anthropic account: any paid Claude subscription (Pro, Max, Ultra, Team, or Enterprise) or a Claude Console account works, and no API key is required. You’ll [sign in](../02-Claude-Code-CLI/authentication.md#log-in-to-claude-code) with this account when you first open the extension. For a provider like Amazon Bedrock or Google Cloud’s Agent Platform, see [Use third-party providers](#use-third-party-providers). For a Claude apps gateway, see [Sign in to a Claude apps gateway](#sign-in-to-a-claude-apps-gateway).
 
 The extension bundles its own copy of the CLI (command-line interface) for the chat panel. To run `claude` in VS Code’s integrated terminal, you also need the [standalone CLI install](../01-Getting-Started/setup.md). See [VS Code extension vs. Claude Code CLI](#vs-code-extension-vs-claude-code-cli) for details.
 
@@ -1033,7 +1042,7 @@ Other ways to open Claude Code:
 
 - **Activity Bar**: click the Spark icon in the left sidebar to open the sessions list. Click any session to open it in your [preferred location](#extension-settings), or start a new one. This icon is always visible in the Activity Bar.
 - **Command Palette**: `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows/Linux), type “Claude Code”, and select an option like “Open in New Tab”
-- **Status Bar**: click **✻ Claude Code** in the bottom-right corner of the window. This works even when no file is open.
+- **Status Bar**: click **✻ Claude Code** in the bottom-right corner of the window. This works without an open file.
 
 You can drag the Claude panel to reposition it anywhere in VS Code. See [Customize your workflow](#customize-your-workflow) for details.
 
@@ -1100,12 +1109,12 @@ The prompt box supports several features:
 - **Copy a response**: hover over a response and click **Copy response** to copy it to your clipboard, or type `/copy` to copy the latest response. `/copy 2` copies the second-to-last. Requires Claude Code v2.1.277 or later.
 - **Bookmarks**: hover over a response and click **Bookmark response** to save it, or click **Remove bookmark** on a saved response to remove it. To review saved responses, open the Bookmarks panel. You can click the bookmark icon at the top of the Claude Code panel, select **Bookmarks** in the Context section of the command menu, or type `/bookmarks`. Requires Claude Code v2.1.286 or later.
 - **Files Claude sends you**: when the session is connected to [Remote Control](../02-Claude-Code-CLI/remote-control.md#start-a-remote-control-session) and Claude sends you files with the [`SendUserFile` tool](../02-Claude-Code-CLI/tools-reference.md), the conversation shows a row such as **Sent report.md, chart.png**. Click a file’s name to open it in the editor. The row stays visible in Focus view. Requires Claude Code v2.1.295 or later. A file appears as a full path you can’t click, such as `\\server\share\report.md`, when its path names a network host. Claude Code doesn’t link that file because opening it would contact that host and, on Windows, [could send your Windows credentials to that host](../02-Claude-Code-CLI/permissions.md#read-only-commands).
-- **Context indicator**: the prompt box shows how much of Claude’s context window you’re using. Claude automatically compacts when needed, or you can run `/compact` manually.
-- **Prompt cache clock**: a clock icon next to the context indicator estimates how much time the conversation’s [prompt cache](../02-Claude-Code-CLI/prompt-caching.md) has left before it expires. It counts down from the cache’s five-minute or one-hour [lifetime](../02-Claude-Code-CLI/prompt-caching.md#cache-lifetime), and each response that uses the cache restarts the countdown. Apart from compaction, the [actions that invalidate the cache](../02-Claude-Code-CLI/prompt-caching.md#actions-that-invalidate-the-cache) don’t reset the clock, so it can still show minutes left after you switch models.
+- **Context indicator**: the prompt box shows how much of Claude’s context window you’re using once usage exceeds [`contextUsageThreshold`](#extension-settings), 50% by default. Claude automatically compacts when needed, or you can run `/compact` manually.
+- **Prompt cache clock**: a clock icon in the prompt box estimates how much time the conversation’s [prompt cache](../02-Claude-Code-CLI/prompt-caching.md) has left before it expires. It counts down from the cache’s five-minute or one-hour [lifetime](../02-Claude-Code-CLI/prompt-caching.md#cache-lifetime), and each response that uses the cache restarts the countdown. Apart from compaction, the [actions that invalidate the cache](../02-Claude-Code-CLI/prompt-caching.md#actions-that-invalidate-the-cache) don’t reset the clock, so it can still show minutes left after you switch models.
   - Until the countdown runs out, the icon shows the minutes left, such as **12m**.
   - When the countdown runs out, the minutes disappear and the icon turns red, or your theme’s error color, until the next response. The cache has likely expired, so expect a slower, more expensive response to your next message while the cache rebuilds. If the five-minute lifetime keeps running out between your messages, see [Choose the TTL yourself](../02-Claude-Code-CLI/prompt-caching.md#choose-the-ttl-yourself).
   - Right after the conversation is [compacted](../02-Claude-Code-CLI/prompt-caching.md#compacting-the-conversation), the icon also turns red without minutes until the next response, because the cache doesn’t cover the compacted conversation yet.
-- **Agent map**: when the conversation includes [subagents](../09-Agents-Patterns/sub-agents.md), an agent count such as **2 agents** appears at the bottom of the prompt box. Its dot shows whether any subagent is working or waiting for your permission. Click the agent count to open the agent map, which draws the conversation’s subagents as a tree under the main agent, each with its status, elapsed time, and token count. Click a subagent to see its prompt and tool calls, open its read-only transcript, or stop it while it runs. Requires Claude Code v2.1.269 or later. The map also lists the session’s other [background tasks](../02-Claude-Code-CLI/tools-reference.md#background-commands), such as background shell commands and [monitors](../02-Claude-Code-CLI/tools-reference.md#monitor-tool), below the agents. Click a row to open the task’s card and stop it there. To open the map when no agent count is showing, such as when Claude has started a background shell but no subagents, type `/tasks` in the prompt box. Background tasks in the map and the typed `/tasks` require Claude Code v2.1.277 or later. With Claude Code v2.1.286 or later, when you click **Stop** or press `Esc`, the current turn ends. Background agents keep running until they finish or you stop them from the map.
+- **Agent map**: when the conversation includes [subagents](../09-Agents-Patterns/sub-agents.md), an agent count such as **2 agents** appears at the bottom of the prompt box. Its dot shows whether any subagent is working or waiting for your permission. Click the agent count to open the agent map, which draws the conversation’s subagents as a tree under the main agent, each with its status, elapsed time, and token count. Click a subagent to see its prompt and tool calls, open its read-only transcript, or stop it while it runs. Requires Claude Code v2.1.269 or later. The map also lists the session’s other [background tasks](../02-Claude-Code-CLI/tools-reference.md#background-commands), such as background shell commands and [monitors](../02-Claude-Code-CLI/tools-reference.md#monitor-tool), below the agents. Click a row to open the task’s card and stop it there. To open the map when no agent count is showing, such as when Claude has started a background shell but no subagents, type `/tasks` or `/workflows` in the prompt box. Background tasks in the map and the typed `/tasks` require Claude Code v2.1.277 or later. The typed `/workflows` requires Claude Code v2.1.330 or later. With Claude Code v2.1.286 or later, when you stop Claude, the current turn ends. Background agents keep running until they finish or you stop them from the map.
 - **Extended thinking**: lets Claude spend more time reasoning through complex problems. To turn it off or back on, use the **Thinking** switch in the Model section of the command menu (`/`). On models where [thinking can’t be turned off](../02-Claude-Code-CLI/model-config.md#extended-thinking), the menu has no **Thinking** switch and thinking stays on. A thinking block that shows only a label, such as `Thought for 12s`, has no text and doesn’t open when you click it. To see thinking summaries, set [`showThinkingSummaries`](../02-Claude-Code-CLI/settings-reference.md#showthinkingsummaries) to `true` in `~/.claude/settings.json`, then run **Developer: Reload Window** from the Command Palette. Thinking blocks you already have stay empty. In responses after the reload, click a block or press `Ctrl+O` to expand them all.
 - **Multi-line input**: press `Shift+Enter` to add a new line without sending. This also works in the “Other” free-text input of question dialogs.
 
@@ -1126,6 +1135,8 @@ Use @-mentions to give Claude context about specific files or folders. When you 
 Explain the logic in @auth (fuzzy matches auth.js, AuthService.ts, etc.)
 What's in @src/components/ (include a trailing slash for folders)
 ```
+
+To @-mention files or folders from the Explorer, right-click them and select **Claude Code: Add to Chat**. Requires Claude Code v2.1.327 or later.
 
 ### [](#read-specific-pages-of-a-pdf)Read specific pages of a PDF
 
@@ -1262,7 +1273,7 @@ The VS Code extension supports checkpoints, which track Claude’s file edits an
 - **Rewind code to here**: revert file changes back to this point in the conversation while keeping the full conversation history
 - **Fork conversation and rewind code**: start a new conversation branch and revert file changes to this point
 
-For full details on how checkpoints work and their limitations, see [Checkpointing](../02-Claude-Code-CLI/checkpointing.md).
+To fork from the latest message, type `/fork` in the prompt box once Claude finishes responding. Text you add, as in `/fork try the other approach`, waits unsent in the fork’s prompt box. Requires Claude Code v2.1.330 or later. For full details on how checkpoints work and their limitations, see [Checkpointing](../02-Claude-Code-CLI/checkpointing.md).
 
 ## [](#customize-your-workflow)Customize your workflow
 
@@ -1354,7 +1365,7 @@ By default, the extension opens a graphical chat panel. If you prefer the CLI-st
 
 ## [](#manage-plugins)Manage plugins
 
-The VS Code extension includes a graphical interface for installing and managing [plugins](../08-Plugins-Skills/plugins-overview.md). Type `/plugins` in the prompt box to open the **Manage plugins** interface.
+The VS Code extension includes a graphical interface for installing and managing [plugins](../08-Plugins-Skills/plugins.md). Type `/plugins` in the prompt box to open the **Manage plugins** interface.
 
 ### [](#install-plugins)Install plugins
 
@@ -1422,7 +1433,7 @@ Plugin changes you make in the dialog apply right away to the Claude Code sessio
 
 The extension manages plugins by running the same commands as the CLI. Plugins and marketplaces you configure in the extension are also available in the CLI, and vice versa.
 
-For more about the plugin system, see [Plugins](../08-Plugins-Skills/plugins-overview.md) and [Plugin marketplaces](../08-Plugins-Skills/plugins-overview.md).
+For more about the plugin system, see [Plugins](../08-Plugins-Skills/plugins.md) and [Plugin marketplaces](../08-Plugins-Skills/plugins.md).
 
 ### [](#plugins-that-draw-in-the-panel)Plugins that draw in the panel
 
@@ -1501,7 +1512,7 @@ To check on the task or stop it in the meantime, type `/tasks` in the prompt box
 
 #### [](#the-run-in-background-action-is-missing-under-a-subagent)The Run in background action is missing under a subagent
 
-By default in VS Code, subagents don’t show this action. To see why for one subagent, open its card in the [agent map](#use-the-prompt-box) and read the `Spawned by` line:
+By default in VS Code, most subagents don’t show this action. To see why for one subagent, open its card in the [agent map](#use-the-prompt-box) and read the `Spawned by` line:
 
 - **`Spawned by the main agent`**: the subagent started in the background, so Claude isn’t waiting for it and you don’t need to do anything. To have Claude wait for subagents instead, see [Let Claude wait for a subagent](../09-Agents-Patterns/sub-agents.md#let-claude-wait-for-a-subagent).
 - **`Spawned by` names another subagent**: the action appears only for subagents the main agent spawned, not a [nested subagent](../09-Agents-Patterns/sub-agents.md#let-subagents-spawn-their-own-subagents) another subagent waits for. To end the nested subagent early, click **Stop agent** on its card. The waiting subagent then carries on without that result.
@@ -1516,7 +1527,7 @@ When a subagent shows as one status line with no tool calls, type `/tasks` in th
 
 ## [](#vs-code-commands-and-shortcuts)VS Code commands and shortcuts
 
-To open the Command Palette, press `Cmd+Shift+P` on Mac or `Ctrl+Shift+P` on Windows/Linux. Type “Claude Code” there to see the extension’s Command Palette commands. Some shortcuts depend on which panel is “focused” (receiving keyboard input). When your cursor is in a code file, the editor is focused. When your cursor is in Claude’s prompt box, Claude is focused. Use `Cmd+Esc` / `Ctrl+Esc` to toggle between them.
+To open the Command Palette, press `Cmd+Shift+P` on Mac or `Ctrl+Shift+P` on Windows/Linux. Type “Claude Code” there to see the extension’s Command Palette commands. Some shortcuts depend on which panel is “focused” (receiving keyboard input). When your cursor is in a code file, the editor is focused. When your cursor is in Claude’s prompt box, Claude is focused.
 
 These are VS Code commands for controlling the extension. Not all built-in Claude Code commands are available in the extension. See [VS Code extension vs. Claude Code CLI](#vs-code-extension-vs-claude-code-cli) for details.
 
@@ -1524,13 +1535,15 @@ These are VS Code commands for controlling the extension. Not all built-in Claud
 |----|----|----|
 | Focus Input | `Cmd+Esc` (Mac) / `Ctrl+Esc` (Windows/Linux) | Toggle focus between editor and Claude |
 | Focus last message | \- | Move keyboard focus to the newest message in the conversation, or to a waiting permission prompt, so you can read from there with the keyboard or a screen reader. Not available in [terminal mode](#switch-to-terminal-mode). Requires Claude Code v2.1.268 or later |
-| Open in Side Bar | \- | Open Claude in the sidebar |
+| Open in Side Bar | \- | Open Claude in the sidebar. To prefill a new conversation on Claude Code v2.1.330 or later, bind a key to `claude-vscode.sidebar.open` with `"args": { "prompt": "Review this file" }` |
 | Open in Terminal | \- | Open Claude in terminal mode |
 | Open in New Tab | `Cmd+Shift+Esc` (Mac) / `Ctrl+Shift+Esc` (Windows/Linux) | Open a new conversation as an editor tab |
 | Open in New Window | \- | Open a new conversation in a separate window |
 | New Conversation | `Cmd+N` (Mac) / `Ctrl+N` (Windows/Linux) | Start a new conversation. Requires Claude to be focused and `enableNewConversationShortcut` set to `true` |
 | Reopen Closed Session | `Cmd+Shift+T` (Mac) / `Ctrl+Shift+T` (Windows/Linux) | Reopen the most recently closed Claude session tab. Falls through to VS Code’s normal reopen-closed-editor when the last closed tab wasn’t a Claude session. Disable with `enableReopenClosedSessionShortcut` |
 | Insert @-Mention Reference | `Option+K` (Mac) / `Alt+K` (Windows/Linux) | Insert a reference to the current file and selection (requires editor to be focused) |
+| Add Cell to Chat | \- | Add a notebook cell, its text output or error, and an @-mention of the notebook to the prompt box. Requires Claude Code v2.1.331 or later |
+| Resolve Merge Conflicts | \- | Put a conflict-resolution request in the prompt box. Click this command’s button in a conflicted file’s **Editor Toolbar** or on Source Control’s **Merge Changes**. Requires Claude Code v2.1.331 or later |
 | Accept Change at Cursor | \- | Accept the change at the cursor while [reviewing a proposed edit](#get-started) one change at a time. Requires Claude Code v2.1.275 or later |
 | Reject Change at Cursor | \- | Revert the change at the cursor while reviewing a proposed edit one change at a time. Requires Claude Code v2.1.275 or later |
 | Toggle Focus view | `Ctrl+Option+F` (Mac) / `Ctrl+Alt+F` (Windows/Linux) | Hide or show tool activity in the conversation. Works while a Claude panel or sidebar is visible. On Windows/Linux, `Ctrl+Alt+F` opens VS Code’s Find instead while focus is in the Debug Console or a searchable list such as the Explorer. Focus an editor or the Claude panel and press it again. Requires Claude Code v2.1.221 or later |
@@ -1606,16 +1619,20 @@ VS Code reads `initialPermissionMode` from your user settings and ignores worksp
 | `useTerminal` | `false` | Launch Claude in terminal mode instead of graphical panel |
 | `initialPermissionMode` | \- | Controls approval prompts for new conversations: `default`, `plan`, `acceptEdits`, or `bypassPermissions`. `manual` is an alias for `default` and selects the mode labeled **Manual** in the mode indicator. When you leave it unset, the extension chooses the starting permission mode as described in [Switch permission modes](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes). |
 | `preferredLocation` | `panel` | Where Claude opens: `sidebar` (right) or `panel` (new tab) |
-| `lockEditorGroups` | `true` | [Lock the editor groups Claude starts for its tabs](#choose-where-claude-lives), so files you open while a Claude tab is focused go to another group. When off, the extension never locks an editor group. Requires Claude Code v2.1.274 or later |
+| `lockEditorGroups` | `true` | [Lock the editor groups Claude starts for its tabs](#choose-where-claude-lives), so files you open while a Claude tab is focused go to another group. Requires Claude Code v2.1.274 or later |
 | `autosave` | `true` | Auto-save files before the Read, Edit, and Write tools run |
 | `attachOpenFile` | `true` | Add the file that is open in the editor to your messages and show it in the prompt box. When off, the file is added only along with text you select. Requires Claude Code v2.1.271 or later |
 | `attachSelection` | `true` | Add the text you select in the editor to your messages and show it in the prompt box. When off, you can still [add a selection as an @-mention](#automatic-context-from-your-selection-and-open-file). Requires Claude Code v2.1.300 or later |
+| `showFixActions` | `true` | Show **Fix with Claude Code** on editor errors, warnings, and failed tests. Selecting it puts a fix request in the prompt box. Requires Claude Code v2.1.331 or later |
 | `useCtrlEnterToSend` | `false` | Use Ctrl/Cmd+Enter instead of Enter to send prompts |
 | `scrollToBottomOnSend` | `true` | Scroll the conversation to the bottom when you send a message. When off, the conversation stays where you left it. Requires Claude Code v2.1.275 or later |
+| `pinPrompt` | `true` | Keep your message pinned at the top while you scroll through Claude’s reply. Requires Claude Code v2.1.330 or later |
 | `showMessageTimestamps` | `true` | Show when each message was sent. A date line marks where the day changes. Requires Claude Code v2.1.284 or later. Before v2.1.290, the default was `false` |
 | `spinnerVerbs` | `{"mode": "append", "verbs": []}` | Set the verbs the conversation spinner rotates through while a turn runs, with the same `mode` and `verbs` fields as the CLI’s [`spinnerVerbs`](../02-Claude-Code-CLI/settings-reference.md#spinnerverbs). |
+| `escapeStopsClaude` | `true` | Stop Claude mid-turn with `Esc`. When off, click **Stop** instead. `Esc` still closes menus and declines permission requests and questions. Requires Claude Code v2.1.330 or later |
+| `contextUsageThreshold` | `50` | Show the context indicator when context usage exceeds this percentage. Requires Claude Code v2.1.330 or later |
 | `enableNewConversationShortcut` | `false` | Enable Cmd/Ctrl+N to start a new conversation |
-| `enableReopenClosedSessionShortcut` | `true` | Use Cmd/Ctrl+Shift+T to reopen the most recently closed Claude session tab. When the last closed tab wasn’t a Claude session, the shortcut runs VS Code’s normal reopen-closed-editor command instead. |
+| `enableReopenClosedSessionShortcut` | `true` | Use Cmd/Ctrl+Shift+T to [reopen the most recently closed Claude session tab](#vs-code-commands-and-shortcuts). |
 | `archiveInactiveSessions` | `14` | [Archive a session automatically](#resume-past-conversations) after this many days without activity: `1`, `2`, `7`, or `14`. Set `0` to turn it off. Requires Claude Code v2.1.265 or later |
 | `continueAfterReload` | `true` | After a window reload, Claude [continues the step that was interrupted](#continue-conversations-after-a-reload) in the restored session. Requires Claude Code v2.1.274 or later |
 | `hideOnboarding` | `false` | Hide the onboarding checklist (graduation cap icon) |
@@ -1629,7 +1646,7 @@ VS Code reads `initialPermissionMode` from your user settings and ignores worksp
 
 ## [](#use-third-party-providers)Use third-party providers
 
-By default, Claude Code connects directly to Anthropic’s API. If your organization uses Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry to access Claude, configure the extension to use your provider instead:
+By default, Claude Code connects directly to Anthropic’s API. If you use Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry to access Claude, configure the extension to use your provider instead:
 
 1
 
@@ -1650,6 +1667,17 @@ Follow the setup guide for your provider:
 These guides cover configuring your provider in `~/.claude/settings.json`, which ensures your settings are shared between the VS Code extension and the CLI.
 
 On a third-party provider, the extension doesn’t offer features that require a claude.ai account, such as plan usage bars, [voice dictation](../02-Claude-Code-CLI/voice-dictation.md), and the Web tab for [cloud sessions](#resume-cloud-sessions-from-claude-ai). For what the Account & usage dialog shows on these sign-ins, see [Check account and usage](#check-account-and-usage). A claude.ai sign-in left over from an earlier `/login` stays unused: the extension doesn’t send it with any request.
+
+## [](#sign-in-to-a-claude-apps-gateway)Sign in to a Claude apps gateway
+
+Once your machine’s settings [name the gateway](../13-Enterprise-Admin/claude-apps-gateway.md#set-the-gateway-url), you can sign in to a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) from the Claude Code panel. Requires Claude Code v2.1.316 or later.
+
+1.  If the panel opens on a chat, type `/` in the prompt box and select **Sign in to Cloud gateway**. If that isn’t listed, select **Switch account**.
+2.  On the sign-in screen, click **Cloud gateway**.
+3.  Compare the gateway URL and any certificate fingerprint you’re shown with what your administrator published. If either differs, click **Cancel sign-in** and tell your administrator. Otherwise, click **Sign in** for the URL and **Yes, trust this gateway** for the fingerprint.
+4.  On the page that opens in your browser, check that the code matches the one in the panel. If it does, continue and sign in with your work account. If it doesn’t, close the page and tell your administrator.
+
+If the screen says `Login is managed by your organization and must be completed in the terminal.`, update the extension. To sign in without updating, [install the CLI](../01-Getting-Started/setup.md), click **Run `claude` in terminal**, and run `/login` there.
 
 ## [](#use-a-screen-reader)Use a screen reader
 
@@ -1672,7 +1700,7 @@ Each turn in the transcript starts with a visually hidden heading labeled with t
 - **Tool steps**: “Claude” plus the tool name, such as “Claude, Bash”
 - **Thinking blocks**: “Claude, thinking”
 
-Because the extension exposes the transcript as a labeled region, you can also move focus to the transcript itself with `Tab` and read it at your own pace. To move focus to the newest message or a waiting permission prompt instead, run **Claude Code: Focus last message** from the [Command Palette](#vs-code-commands-and-shortcuts). When a permission prompt option saves a permission rule or directory access, its label ends by naming where the approval is saved, such as “all projects” or “this session”. To change the destination:
+Because the extension exposes the transcript as a labeled region, you can also move focus to the transcript itself with `Tab` and read it at your own pace. To move focus to the newest message or a waiting permission prompt instead, run **Claude Code: Focus last message** from the [Command Palette](#vs-code-commands-and-shortcuts). When a permission prompt option saves a permission rule or directory access, its label names where the approval is saved, such as “all projects” or “this session”. To change the destination:
 
 - With that option focused, press the `Left` or `Right` arrow key. The extension announces each destination as you move to it. The arrow keys require Claude Code v2.1.268 or later.
 - Click the destination in the label.
@@ -1744,14 +1772,14 @@ The server is named `ide` and is hidden from `/mcp` because there’s nothing to
 - **Auth token**: each extension activation generates a fresh random auth token and writes it to a lock file at `~/.claude/ide/<port>.lock`. The CLI must present the token as the `X-Claude-Code-Ide-Authorization` header to connect.
 - **Lock file permissions**: the lock file has `0600` permissions in a `0700` directory, so only the user running VS Code can read it. If `CLAUDE_CONFIG_DIR` is set, the lock file is written to `$CLAUDE_CONFIG_DIR/ide/` instead.
 
-**Tools exposed to the model.** The server hosts a dozen tools, but only two are visible to the model. The rest are internal RPC the CLI uses for its own UI, such as opening diffs, reading selections, and saving files. They are filtered out before the tool list reaches Claude.
+**Tools exposed to the model.** Only two of the server’s tools are visible to the model. The CLI filters out the rest before the tool list reaches Claude.
 
 | Tool name (as seen by hooks) | What it does | Read-only |
 |----|----|----|
 | `mcp__ide__getDiagnostics` | Returns language-server diagnostics: the errors and warnings in VS Code’s Problems panel. Optionally scoped to one file. | Yes |
 | `mcp__ide__executeCode` | Runs Python code in the active Jupyter notebook’s kernel. See confirmation flow below. | No |
 
-**Diagnostics in the chat panel.** In the chat panel, with Claude Code v2.1.285 or later, Claude reads VS Code’s Problems panel through a separate built-in server named `claude-vscode`. Claude can ask it for the current errors and warnings in one file, or in every file VS Code has diagnostics for. Hooks and permission rules see the chat panel’s diagnostics tool as `mcp__claude-vscode__getDiagnostics`. To cover diagnostics in both the CLI and the chat panel, name both `mcp__ide__getDiagnostics` and `mcp__claude-vscode__getDiagnostics` in your hook or rule. This `settings.json` example denies both tools:
+**Diagnostics in the chat panel.** In the chat panel, with Claude Code v2.1.285 or later, Claude reads VS Code’s Problems panel through a separate built-in server named `claude-vscode`. Claude can ask it for the current errors and warnings in one file, or in every file VS Code has diagnostics for. Hooks and permission rules see the chat panel’s diagnostics tool as `mcp__claude-vscode__getDiagnostics`. To cover diagnostics in both the CLI and the chat panel, name both `mcp__ide__getDiagnostics` and `mcp__claude-vscode__getDiagnostics` in your hook or rule. This `settings.json` example blocks both tools by name with [deny rules](../02-Claude-Code-CLI/permissions.md#mcp):
 
 ```python
 {
@@ -1764,7 +1792,7 @@ The server is named `ide` and is hidden from `/mcp` because there’s nothing to
 }
 ```
 
-A `Read` deny rule covers neither tool, so block them by name with a [deny rule](../02-Claude-Code-CLI/permissions.md#mcp) as the example does. **Jupyter execution always asks first.** `mcp__ide__executeCode` can’t run anything silently. Each call goes through these steps:
+**Jupyter execution always asks first.** `mcp__ide__executeCode` can’t run anything silently. Each call goes through these steps:
 
 1.  The code is inserted as a new cell at the end of the active notebook.
 2.  VS Code scrolls the cell into view.
@@ -1782,6 +1810,7 @@ Sign-in, network, and launch errors have their own entries on the install troubl
 |----|----|
 | `API Error: 403 Request not allowed` after you sign in | [403 Forbidden after login](../02-Claude-Code-CLI/troubleshoot-install.md#403-forbidden-after-login) |
 | You’re asked to sign in again after you already signed in | [Not logged in or token expired](../02-Claude-Code-CLI/troubleshoot-install.md#not-logged-in-or-token-expired) |
+| `Login is managed by your organization and must be completed in the terminal.` | [Sign in to a Claude apps gateway](#sign-in-to-a-claude-apps-gateway) |
 | Cloud provider credentials work in your terminal but not in the extension | [Bedrock, Agent Platform, or Foundry credentials not loading](../02-Claude-Code-CLI/troubleshoot-install.md#bedrock-agent-platform-or-foundry-credentials-not-loading) |
 | `SSL certificate verification failed` or `Self-signed certificate detected` | [SSL certificate errors](../02-Claude-Code-CLI/errors.md#ssl-certificate-errors) |
 | `Dictation error: WebSocket error:` followed by a certificate error such as `unable to get local issuer certificate`, or `Remote server is not connected` on the Web tab | [Dictation or the Web tab fails behind a TLS-inspecting proxy](#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy) |
@@ -1790,6 +1819,7 @@ Sign-in, network, and launch errors have their own entries on the install troubl
 | `Could not locate the Claude CLI on PATH` | [Could not locate the Claude CLI on PATH](../02-Claude-Code-CLI/errors.md#could-not-locate-the-claude-cli-on-path) |
 | `The connection to Claude Code ended before this message completed` | [The connection to Claude Code ended before this message completed](../02-Claude-Code-CLI/errors.md#the-connection-to-claude-code-ended-before-this-message-completed) |
 | `The Claude Code program for this computer, the <build> build, could not be found` | [The Claude Code program for this computer could not be found](../02-Claude-Code-CLI/errors.md#the-claude-code-program-for-this-computer-could-not-be-found) |
+| `Failed to set model: Settings file is not valid JSON` | [Fix a broken settings file](../02-Claude-Code-CLI/settings.md#fix-a-broken-settings-file) |
 | `claude` isn’t found in VS Code’s integrated terminal | [Run CLI in VS Code](#run-cli-in-vs-code) |
 
 ### [](#extension-won’t-install)Extension won’t install
@@ -1802,13 +1832,13 @@ Sign-in, network, and launch errors have their own entries on the install troubl
 
 The Spark icon appears in the **Editor Toolbar** (top-right of editor) when you have a file open. If you don’t see it:
 
-1.  **Open a file**: The icon requires a file to be open. Having only a folder open isn’t enough.
+1.  **Open a file**: The icon requires a file to be open.
 2.  **Check VS Code version**: Requires 1.94.0 or later. Check under **Help \> About**
 3.  **Restart VS Code**: Run “Developer: Reload Window” from the Command Palette
 4.  **Disable conflicting extensions**: Temporarily disable other AI extensions (Cline, Continue, etc.)
 5.  **Check workspace trust**: The extension doesn’t work in Restricted Mode
 
-Alternatively, click **✻ Claude Code** in the **Status Bar** at the bottom-right corner of the window. This works even without a file open. You can also use the **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`) and type “Claude Code”.
+Alternatively, click **✻ Claude Code** in the **Status Bar** at the bottom-right corner of the window. This works without a file open. You can also use the **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`) and type “Claude Code”.
 
 ### [](#cmd+esc-does-nothing-on-macos)Cmd+Esc does nothing on macOS
 
@@ -1974,3 +2004,9 @@ Now that you have Claude Code set up in VS Code:
 - [Set up MCP servers](../06-MCP-Tools/General/mcp.md) to extend Claude’s capabilities with external tools. Add and manage them with `/mcp` in the chat panel.
 - [Configure Claude Code settings](../02-Claude-Code-CLI/settings.md) to customize allowed commands, hooks, and more. These settings are shared between the extension and CLI.
 - [Review security safeguards](../13-Enterprise-Admin/security.md) and [data usage](../13-Enterprise-Admin/data-usage.md) for Claude Code
+
+
+Computer use (preview)
+
+
+JetBrains IDEs

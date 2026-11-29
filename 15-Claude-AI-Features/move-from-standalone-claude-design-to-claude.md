@@ -2,7 +2,7 @@
 title: "Move from standalone Claude Design to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:18Z"
+fetched_at: "2026-11-29T06:23:31Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -127,9 +127,9 @@ When you move a project to Claude, it becomes an artifact.
 
 - Organizations with customer-managed encryption keys (CMEK) can move individual projects, lists of projects, design systems, or everything at once. Standalone Claude Design doesn't support CMEK, so its data won't be encrypted under your key until you move. Once a project moves to Claude, it's encrypted under your key.
 
-- Organizations with the HIPAA-ready configuration can't move projects right now.
+- Organizations with the HIPAA-ready configuration can move projects once an owner turns on **Artifacts** and **Design**. Moved projects and design systems aren't covered under your Business Associate Agreement (BAA), so keep protected health information (PHI) out of them. See **[For Team and Enterprise owners](#h_821522af39)**.
 
-- Organizations with zero data retention (ZDR) for Claude Code, but not the HIPAA-ready configuration, can move projects once an owner turns on artifacts. ZDR doesn’t cover artifacts. If artifacts stay off there, download your projects before the standalone version closes.
+- Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts. ZDR doesn’t cover artifacts. If artifacts stay off there, download your projects before the standalone version closes.
 
 To move a project:
 
@@ -147,7 +147,15 @@ After the move, the copy in the standalone version is read-only for everyone, an
 
 You can also move all of your own projects at once, or only the ones you choose. On Team and Enterprise plans, your organization's owners can move everyone's projects at once with "Move everything."
 
-"Move everything" is on the Artifacts page in Claude, and it moves templates and design systems too. Only an Owner or the Primary Owner can start it, not an Admin.
+"Move everything" moves templates and design systems too. Only an Owner or the Primary Owner can start it, not an Admin. To start it:
+
+1.  Open the **Artifacts** page in Claude. If you belong to more than one claude.ai organization, make sure the right one is selected first.
+
+2.  Click "Move" in the "Claude Design lives here now" banner. If you've closed the banner, click the "…" button on the Design tile and choose "Move from standalone."
+
+3.  In the window that opens, choose "Move everything." If a move of everything has already run and some items were left behind, the option reads "Move what's left."
+
+If you don't see "Move everything," check that you're an Owner or the Primary Owner, and that **Claude Design** and **Artifacts** are both turned on in **Organization settings**.
 
 Most projects keep their owner, and private projects stay private. If a project's owner has left your organization, it goes to an owner of your organization, usually the Primary Owner, and Claude shows that person a list called "Projects moved to you." Anything that can't move stays in the standalone version, and the results say why. Before December 14, 2026, download anything that can't move. As with any move, the standalone copies of moved projects become read-only for everyone.
 
@@ -181,7 +189,9 @@ While **Design systems** is off, owners who click "Move team design systems" see
 
 If your organization's default design system moves, it becomes the default in Claude too, unless you've already set one there.
 
-Organizations with zero data retention (ZDR) for Claude Code, but not the HIPAA-ready configuration, can move projects once an owner turns on artifacts, which are off until then. ZDR doesn’t cover artifacts, so moved projects are kept until deleted unless your organization has a retention period that covers artifacts. If you leave artifacts off, people can download their projects before the standalone version closes. See **[Can I download all my projects?](#h_a676b76d76)** If your organization has both ZDR for Claude Code and the HIPAA-ready configuration, people can’t move projects right now but can still download them one at a time.
+Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts, which are off until then. ZDR doesn’t cover artifacts, so moved projects are kept until deleted unless your organization has a retention period that covers artifacts. If you leave artifacts off, people can download their projects before the standalone version closes. See **[Can I download all my projects?](#h_a676b76d76)**
+
+Organizations with the HIPAA-ready configuration can move projects once an owner turns on **Artifacts** and **Design**. Projects arrive private to their owner, and design systems move only when an owner also turns on **Design systems** and moves everything. For these organizations, this replaces what the rest of this article says about sharing and about who can move design systems. An owner can turn on Claude Docs, Slides, Design, Dashboards, and Motion in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)** after accepting the terms. These artifact types, moved projects and design systems, and standalone Claude Design aren't covered under your BAA, so keep PHI out of them.
 
 ------------------------------------------------------------------------
 

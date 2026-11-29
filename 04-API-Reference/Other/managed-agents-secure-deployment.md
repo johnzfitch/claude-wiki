@@ -2,7 +2,7 @@
 title: "Secure your Managed Agents deployment - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-15T06:23:31Z"
+fetched_at: "2026-11-23T06:25:42Z"
 tags: ["agents", "api", "search", "security"]
 ---
 

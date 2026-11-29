@@ -2,8 +2,8 @@
 title: "Example Servers - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/examples"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-10-31T06:24:34Z"
-last_modified: "Fri, 30 Oct 2026 21:02:58 GMT"
+fetched_at: "2026-11-29T06:23:18Z"
+last_modified: "Sun, 29 Nov 2026 02:03:28 GMT"
 tags: ["mcp"]
 ---
 
@@ -32,17 +32,11 @@ Copy pageCopy page
 
 This page showcases various Model Context Protocol (MCP) servers that demonstrate the protocol’s capabilities and versatility. These servers enable Large Language Models (LLMs) to securely access tools and data sources.
 
-
-[​](#reference-implementations)
-
-Reference implementations
+## [](#reference-implementations)Reference implementations
 
 These official reference servers demonstrate core MCP features and SDK usage:
 
-
-[​](#current-reference-servers)
-
-Current reference servers
+### [](#current-reference-servers)Current reference servers
 
 - **[Everything](https://github.com/modelcontextprotocol/servers/tree/main/src/everything)** - Reference / test server with prompts, resources, and tools
 - **[Fetch](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch)** - Web content fetching and conversion for efficient LLM usage
@@ -52,51 +46,38 @@ Current reference servers
 - **[Sequential Thinking](https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking)** - Dynamic and reflective problem-solving through thought sequences
 - **[Time](https://github.com/modelcontextprotocol/servers/tree/main/src/time)** - Time and timezone conversion capabilities
 
-
-[​](#additional-example-servers-archived)
-
-Additional example servers (archived)
+### [](#additional-example-servers-archived)Additional example servers (archived)
 
 Visit the [servers-archived repository](https://github.com/modelcontextprotocol/servers-archived) to get access to archived example servers that are no longer actively maintained. They are provided for historical reference only.
 
-
-[​](#more-servers)
-
-More servers
+## [](#more-servers)More servers
 
 Visit the MCP Registry at [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/) for servers published by companies and community members.
 
+## [](#getting-started)Getting started
 
-[​](#getting-started)
-
-Getting started
-
-
-[​](#using-reference-servers)
-
-Using reference servers
+### [](#using-reference-servers)Using reference servers
 
 TypeScript-based servers can be used directly with `npx`:
 
 ```python
-npx -y @modelcontextprotocol/server-memory
+npx -y @modelcontextprotocol/server-memory@2.2.2
 ```
 
 Python-based servers can be used with `uvx` (recommended) or `pip`:
 
 ```python
 # Using uvx
-uvx mcp-server-git
+uvx mcp-server-git@2026.11.27
 
 # Using pip
-pip install mcp-server-git
+pip install mcp-server-git==2026.11.27
 python -m mcp_server_git
 ```
 
+Always specify an exact version, as shown above. Check the package’s npm or PyPI page for the current version, and update the pin when a security fix is released. The pin doesn’t cover the package’s dependencies. See [Local Server Security](https://modelcontextprotocol.io/docs/tutorials/security/local-server-security#check-provenance-before-you-install).
 
-[​](#configuring-with-claude)
-
-Configuring with Claude
+### [](#configuring-with-claude)Configuring with Claude
 
 To use an MCP server with Claude, add it to your configuration:
 
@@ -105,13 +86,16 @@ To use an MCP server with Claude, add it to your configuration:
   "mcpServers": {
     "memory": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-memory"]
+      "args": ["-y", "@modelcontextprotocol/server-memory@2.2.2"],
+      "env": {
+        "MEMORY_FILE_PATH": "/path/to/memory.jsonl"
+      }
     },
     "filesystem": {
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "/path/to/allowed/files"
       ]
     }
@@ -119,9 +103,6 @@ To use an MCP server with Claude, add it to your configuration:
 }
 ```
 
-
-[​](#additional-resources)
-
-Additional resources
+## [](#additional-resources)Additional resources
 
 Visit our [GitHub Discussions](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions) to engage with the MCP community.

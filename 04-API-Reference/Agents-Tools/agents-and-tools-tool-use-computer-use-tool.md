@@ -2,7 +2,7 @@
 title: "Computer use tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:33:55Z"
+fetched_at: "2026-11-28T06:34:09Z"
 tags: ["api", "security"]
 ---
 
@@ -32,12 +32,7 @@ Feature of
 - Managed Agents Not supported
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 [Data handling](#feature-data-handling)  
 ZDRZDR eligibleHIPAAHIPAA eligible
@@ -1011,7 +1006,11 @@ Two earlier versions of the computer use tool are available in beta. Each requir
 | Tool version | Beta header | Use with | Parameters |
 |----|----|----|----|
 | `computer_20251124` | `computer-use-2025-11-24` | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5, Claude Sonnet 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 4.6, and Claude Opus 4.5 | [API reference](../Endpoints/beta-messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
-| `computer_20250124` | `computer-use-2025-01-24` | Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)), Claude Haiku 4.5, Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](../../20-Models/about-claude-model-deprecations.md)), Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](../../20-Models/about-claude-model-deprecations.md)), and Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](../../20-Models/about-claude-model-deprecations.md)) | [API reference](../Endpoints/beta-messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
+| `computer_20250124` | `computer-use-2025-01-24` | Claude Sonnet 4.5, Claude Haiku 4.5, Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4 | [API reference](../Endpoints/beta-messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
+
+Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4 are retired on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview).
+
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is deprecated on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
 
 On Amazon Bedrock, Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 also accept the `computer_20251124` tool with the `computer-use-2025-11-24` beta header. With Amazon Bedrock’s InvokeModel API, send `computer-use-2025-11-24` in the `anthropic_beta` array of the request body instead of in a header. For that API, see [Claude on Amazon Bedrock (`bedrock-runtime`)](../Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md).
 
@@ -1195,6 +1194,40 @@ APIs
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- 
+  Claude Opus 4.7, Opus 4.6, Opus 4.5
+  Beta
+  requires
+  computer-use-2025-11-24
+- Claude Sonnet 5.5, Sonnet 5
+- 
+  Claude Sonnet 4.6
+  Beta
+  requires
+  computer-use-2025-11-24
+- 
+  Claude Sonnet 4.5
+  Beta
+  requires
+  computer-use-2025-01-24
+- Claude Haiku 5.5
+- 
+  Claude Haiku 4.5
+  Beta
+  requires
+  computer-use-2025-01-24
+
+Claude Models on Google Cloud (Anthropic managed)
+
+APIs  
+- Messages API
+
+- Managed Agents Not supported
+
+Models  
+- Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8
 - 
   Claude Opus 4.7, Opus 4.6, Opus 4.5

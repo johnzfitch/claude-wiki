@@ -2,7 +2,7 @@
 title: "Advisor tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:33:00Z"
+fetched_at: "2026-11-28T06:35:37Z"
 tags: ["agents", "api", "billing", "prompting"]
 ---
 
@@ -136,7 +136,14 @@ The advisor itself runs without tools and without context management. Its thinki
 
 ## Tool parameters
 
-[TABLE]
+| Parameter | Type | Default | Description |
+|----|----|----|----|
+| `type` | string | *required* | Must be `"advisor_20260301"`. |
+| `name` | string | *required* | Must be `"advisor"`. |
+| `model` | string | *required* | The advisor model ID, such as `claude-opus-5-5`. Billed at this model’s rates for the sub-inference. |
+| `max_uses` | integer | unlimited | Maximum number of advisor calls allowed in a single turn. Once the executor reaches this cap, further advisor calls return an `advisor_tool_result_error` with `error_code: "max_uses_exceeded"` and the executor continues without further advice. See [Cost control](#cost-control) for conversation-level limits. |
+| `max_tokens` | integer | advisor model’s output cap | Caps the advisor’s total output (thinking plus text) per call. Minimum 1024. See [Capping advisor output](#capping-advisor-output). |
+| `caching` | object \| null | `null` (off) | Enables [prompt caching](../Guides/build-with-claude-prompt-caching.md) for the advisor’s own transcript across calls within a conversation. See [Advisor prompt caching](#advisor-prompt-caching). |
 
 The `max_uses` cap applies to a whole turn, and a turn can span several requests. A request continues the turn when it [resumes after `pause_turn`](#resuming-a-paused-turn) or when its last message contains only `tool_result` blocks. Advisor calls from earlier requests in that turn count against the cap.
 
@@ -639,7 +646,7 @@ Without system-prompt steering, the executor tends to under-call the advisor in 
 
 Timing guidance:
 
-``` block
+```
 You have access to an `advisor` tool backed by a stronger reviewer model. It takes NO parameters — when you call advisor(), your entire conversation history is automatically forwarded. They see the task, every tool call you've made, every result you've seen.
 
 Call advisor BEFORE substantive work — before writing, before committing to an interpretation, before building on an assumption. If the task requires orientation first (finding files, fetching a source, seeing what's there), do that, then call advisor. Orientation is not substantive work. Writing, editing, and declaring an answer are.
@@ -715,7 +722,7 @@ Hard rule: your first write_file, edit_file, or state-changing bash call on a ta
 
 Advisor output is the advisor’s largest cost driver, and the top-level `max_tokens` does not bound it. The advisor receives both your system prompt and your user messages as quoted context about the executor’s task, so instructions that address the advisor directly are followed much more reliably than third-person descriptions. The most effective placement Anthropic tested is a line in the user message:
 
-``` block
+```
 (Advisor: please keep your guidance under 80 words. I need a focused starting point, not a comprehensive plan.)
 ```
 
@@ -847,459 +854,197 @@ Claude Fable 5.2
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
 
 [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md)For long-running agentic coding and knowledge work
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 
 [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md)The best combination of speed and intelligence
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
-- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (
-  claude-sonnet-5-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 
 [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md)For high-volume, latency-sensitive tasks such as classification, extraction, and routing
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
-- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (
-  claude-opus-4-8
-  )
-- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (
-  claude-opus-4-7
-  )
-- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (
-  claude-sonnet-5-5
-  )
-- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (
-  claude-sonnet-5
-  )
-- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (
-  claude-haiku-5-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
+- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
+- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
+- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (`claude-haiku-5-5`)
 
 [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) & [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md)
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 
 [Claude Fable 5](../../20-Models/models-fable-5-overview.md) & [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md)
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 
 [Claude Opus 5](../../20-Models/models-opus-5-overview.md)
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 
 [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md)
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
-- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (
-  claude-opus-4-8
-  )
-- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (
-  claude-opus-4-7
-  )
-- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (
-  claude-sonnet-5-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
+- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 
 [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md)
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
-- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (
-  claude-opus-4-8
-  )
-- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (
-  claude-opus-4-7
-  )
-- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (
-  claude-sonnet-5-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
+- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 
 [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md)
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
-- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (
-  claude-opus-4-8
-  )
-- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (
-  claude-opus-4-7
-  )
-- [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md) (
-  claude-opus-4-6
-  )
-- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (
-  claude-sonnet-5-5
-  )
-- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (
-  claude-sonnet-5
-  )
-- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (
-  claude-haiku-5-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
+- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md) (`claude-opus-4-6`)
+- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
+- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
+- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (`claude-haiku-5-5`)
 
 [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md)
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
-- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (
-  claude-opus-4-8
-  )
-- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (
-  claude-opus-4-7
-  )
-- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (
-  claude-sonnet-5-5
-  )
-- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (
-  claude-sonnet-5
-  )
-- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (
-  claude-haiku-5-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
+- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
+- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
+- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (`claude-haiku-5-5`)
 
 [Claude Sonnet 4.6](../../20-Models/models-sonnet-4-6-overview.md)
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
-- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (
-  claude-opus-4-8
-  )
-- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (
-  claude-opus-4-7
-  )
-- [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md) (
-  claude-opus-4-6
-  )
-- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (
-  claude-sonnet-5-5
-  )
-- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (
-  claude-sonnet-5
-  )
-- [Claude Sonnet 4.6](../../20-Models/models-sonnet-4-6-overview.md) (
-  claude-sonnet-4-6
-  )
-- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (
-  claude-haiku-5-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
+- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md) (`claude-opus-4-6`)
+- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
+- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
+- [Claude Sonnet 4.6](../../20-Models/models-sonnet-4-6-overview.md) (`claude-sonnet-4-6`)
+- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (`claude-haiku-5-5`)
 
 [Claude Haiku 4.5](../../20-Models/models-haiku-4-5-overview.md)
 
 **Supported advisor models**
 
-- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (
-  claude-mythos-5-2
-  )
-- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (
-  claude-fable-5-2
-  )
-- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (
-  claude-mythos-5-1
-  )
-- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (
-  claude-fable-5-1
-  )
-- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (
-  claude-mythos-5
-  )
-- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (
-  claude-fable-5
-  )
-- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (
-  claude-opus-5-5
-  )
-- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (
-  claude-opus-5
-  )
-- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (
-  claude-opus-4-8
-  )
-- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (
-  claude-opus-4-7
-  )
-- [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md) (
-  claude-opus-4-6
-  )
-- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (
-  claude-sonnet-5-5
-  )
-- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (
-  claude-sonnet-5
-  )
-- [Claude Sonnet 4.6](../../20-Models/models-sonnet-4-6-overview.md) (
-  claude-sonnet-4-6
-  )
-- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (
-  claude-haiku-5-5
-  )
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+- [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
+- [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md) (`claude-opus-4-6`)
+- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
+- [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
+- [Claude Sonnet 4.6](../../20-Models/models-sonnet-4-6-overview.md) (`claude-sonnet-4-6`)
+- [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (`claude-haiku-5-5`)
 
 If you request an invalid pair, the API returns a `400 invalid_request_error` naming the unsupported combination.
 
@@ -1397,7 +1142,7 @@ advisor-tool-2026-03-01
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2
+- Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
 - Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 - Claude Haiku 5.5, Haiku 4.5

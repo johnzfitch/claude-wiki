@@ -2,7 +2,7 @@
 title: "Update User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-14T06:25:03Z"
+fetched_at: "2026-11-22T06:26:43Z"
 tags: ["api"]
 ---
 
@@ -141,6 +141,10 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -187,6 +191,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

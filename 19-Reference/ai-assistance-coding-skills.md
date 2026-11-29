@@ -2,9 +2,11 @@
 title: "How AI assistance impacts the formation of coding skills \\ Anthropic"
 source_url: "https://www.anthropic.com/research/AI-assistance-coding-skills"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:29:59Z"
+fetched_at: "2026-11-19T06:23:52Z"
 tags: ["news-research", "skills"]
 ---
+
+### 01Study design
 
 # How AI assistance impacts the formation of coding skills
 
@@ -14,23 +16,20 @@ tags: ["news-research", "skills"]
 - [02Results](#results)
 - [03Conclusion](#conclusion)
 
-- Published
+Published  
+Jan 29, 2026
 
-  Jan 29, 2026
+Team  
+[Societal Impacts](team-societal-impacts.md)
 
-- Team
+Topics  
+- [Coding](https://www.anthropic.com/search?topic=coding)
+- [Education](https://www.anthropic.com/search?topic=education)
+- [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
+- [Productivity](https://www.anthropic.com/search?topic=productivity)
+- [Labor market](https://www.anthropic.com/search?topic=labor-market)
 
-  [Alignment](team-alignment.md)
-
-- Topics
-
-  - [Coding](https://www.anthropic.com/search?topic=coding)
-  - [Education](https://www.anthropic.com/search?topic=education)
-  - [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
-  - [Productivity](https://www.anthropic.com/search?topic=productivity)
-  - [Labor market](https://www.anthropic.com/search?topic=labor-market)
-
-  See more...
+See more...
 
 Related articles
 
@@ -60,7 +59,7 @@ We recruited 52 (mostly junior) software engineers, each of whom had been using 
 
 We split the study into three parts: a warm-up; the main task consisting of coding two different features using Trio (which requires understanding concepts related to asynchronous programming, a skill often learned in a professional setting); and a quiz. We told participants that a quiz would follow the task, but encouraged them to work as quickly as possible.
 
-We designed the coding task to mimic how someone might learn a new tool through a self-guided tutorial. Each participant was given a problem description, starter code, and a brief explanation of the Trio concepts needed to solve it. We used an online coding platform with an AI assistant in the sidebar which had access to participants’ code and could at any time produce the correct code if asked.^([1](#footnote-1))
+We designed the coding task to mimic how someone might learn a new tool through a self-guided tutorial. Each participant was given a problem description, starter code, and a brief explanation of the Trio concepts needed to solve it. We used an online coding platform with an AI assistant in the sidebar which had access to participants’ code and could at any time produce the correct code if asked.^([^1])
 
 ### Evaluation design
 
@@ -121,7 +120,7 @@ Read the [full paper](https://arxiv.org/abs/2601.20245) for details.
 
 01 Importantly, this setup is different from agentic coding products like Claude Code; we expect that the impacts of such programs on skill development are likely to be more pronounced than the results here.[](#footnote-ref-1)
 
-## Authors & Acknowledgments
+## Authors & acknowledgements
 
 ### Acknowledgements
 
@@ -133,7 +132,7 @@ We would like to thank Ethan Perez, Miranda Zhang, and Henry Sleight for making 
 
 Copy
 
-``` CodeBlock-module-scss-module__PbWBnq__code
+``` PbWBnq_code
 @misc{aiskillformation2026,
   author = {Shen, Judy Hanwen and Tamkin, Alex},
   title = {How AI Impacts Skill Formation},
@@ -141,3 +140,8 @@ Copy
   eprint = {2601.20245},
   archivePrefix = {arXiv},
   primaryClass = {cs.LG},
+  eprinttype = {arxiv}
+}
+```
+
+[^1]:

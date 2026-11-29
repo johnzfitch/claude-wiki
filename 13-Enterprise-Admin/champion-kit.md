@@ -2,8 +2,8 @@
 title: "Champion kit - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/champion-kit"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-13T06:34:51Z"
-last_modified: "Fri, 13 Nov 2026 06:21:50 GMT"
+fetched_at: "2026-11-25T06:24:31Z"
+last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -40,10 +40,7 @@ Copy pageCopy page
 
 This page is for individual engineers who are already using Claude Code and want to help their team adopt it. It covers what to share, how to answer the questions you will get, a thirty-day playbook, and responses to common concerns. Adoption of a developer tool rarely happens because of a rollout announcement. It happens because someone on the team begins using the tool well, talks about it openly, and makes it easy for others to follow. The work you do as a champion has a disproportionate effect: every example you share shortens the learning curve for the engineers who come after you, and every question you answer in public turns one person’s experience into something the whole team can build on.
 
-
-[​](#the-champion-role)
-
-The champion role
+## [](#the-champion-role)The champion role
 
 The role consists of three behaviors that reinforce one another.
 
@@ -53,10 +50,7 @@ The role consists of three behaviors that reinforce one another.
 | Be the person people ask | When a colleague asks how you accomplished something, respond with the actual prompt you used so they can apply it directly to their own task. | A concrete, runnable example removes the gap between curiosity and a first successful use, which is where most adoption efforts stall. |
 | Grow the circle | Establish a small number of lightweight, recurring habits, such as a dedicated channel or a weekly thread, so that momentum continues even when your attention is elsewhere. | Adoption that depends on a single person is fragile. Adoption that is carried by shared habits continues to compound on its own. |
 
-
-[​](#what-this-should-cost-you)
-
-What this should cost you
+### [](#what-this-should-cost-you)What this should cost you
 
 Set expectations with yourself and with your lead. The activities below are intended to fit inside a normal working week, and the role should remain a multiplier on your existing work rather than an additional support responsibility.
 
@@ -67,17 +61,11 @@ Set expectations with yourself and with your lead. The activities below are inte
 | Hosting a weekly show-and-tell thread | About 5 minutes | You post the opening prompt; the team supplies the content. |
 | Optional pairing or walkthroughs | 0 to 30 minutes | Reserve this for colleagues who are blocked, and offer the [Quickstart](../01-Getting-Started/quickstart.md) link before scheduling time. |
 
-
-[​](#share-what-you-discover)
-
-Share what you discover
+## [](#share-what-you-discover)Share what you discover
 
 Your own experience is the most persuasive material your colleagues will encounter, because it is specific to the codebase, workflows, and problems you all share. Documentation tells people what is possible; your posts show them what is actually working in your environment.
 
-
-[​](#what-is-worth-sharing)
-
-What is worth sharing
+### [](#what-is-worth-sharing)What is worth sharing
 
 The most useful posts describe a technique a colleague can reuse tomorrow rather than an outcome that is already complete. Techniques compound as they spread through a team; status updates do not. Examples of reusable techniques:
 
@@ -86,10 +74,7 @@ The most useful posts describe a technique a colleague can reuse tomorrow rather
 - “I configured a Stop hook so I receive a desktop notification when a long task completes. Configuration is in the thread.”
 - “Running `/init` generates a `CLAUDE.md` from the repository so the assistant stops re-asking about our conventions.”
 
-
-[​](#where-to-share-it)
-
-Where to share it
+### [](#where-to-share-it)Where to share it
 
 Post wherever your team already reads. The goal is to place examples in the path of normal work rather than to create a destination.
 
@@ -100,10 +85,7 @@ Post wherever your team already reads. The goal is to place examples in the path
 | Standups or weekly written updates | Normalizing usage with leads and skip-level managers | One sentence describing one concrete outcome |
 | Team wiki or internal documentation | Durable patterns, custom skills, and `CLAUDE.md` examples | A short page, linked from the channel topic so it remains discoverable |
 
-
-[​](#the-format-that-works)
-
-The format that works
+### [](#the-format-that-works)The format that works
 
 A screenshot accompanied by a single line of context, or a brief before-and-after description, is generally the right level of detail. Keep each post short enough that someone scrolling past still absorbs the point. A long write-up tends to be saved for later and forgotten, whereas a short post with a screenshot tends to be copied and tried. The example posts below illustrate tone and length; adapt them rather than copying verbatim.
 
@@ -125,17 +107,11 @@ Press Shift+Tab until you see "plan"; it lays out the changes it proposes
 without editing your source.
 ```
 
-
-[​](#be-the-person-people-ask)
-
-Be the person people ask
+## [](#be-the-person-people-ask)Be the person people ask
 
 Once you have shared a few examples, questions will follow. This is where a champion helps the most, because a good answer to one person frequently unblocks several others who are watching the same channel.
 
-
-[​](#answer-with-a-prompt-rather-than-an-explanation)
-
-Answer with a prompt rather than an explanation
+### [](#answer-with-a-prompt-rather-than-an-explanation)Answer with a prompt rather than an explanation
 
 When a colleague asks how you accomplished something, the most useful response is the prompt you actually used. They will learn more from running that prompt against their own problem than from any description you could write, and it gives them something they can act on immediately.
 
@@ -147,17 +123,11 @@ out why," and it traced two unjoined promises in the scheduler. Try the
 same phrasing on your test.
 ```
 
-
-[​](#point-at-the-feature-rather-than-the-documentation)
-
-Point at the feature rather than the documentation
+### [](#point-at-the-feature-rather-than-the-documentation)Point at the feature rather than the documentation
 
 A response such as “Try plan mode, press `Shift+Tab` until you see it” is more useful in the moment than a link to the documentation. If the person needs more depth later they will find it on their own; right now they need the single thing that unblocks them.
 
-
-[​](#questions-you-are-likely-to-hear)
-
-Questions you are likely to hear
+### [](#questions-you-are-likely-to-hear)Questions you are likely to hear
 
 | Question | Suggested response | Follow-up resource |
 |----|----|----|
@@ -169,33 +139,24 @@ Questions you are likely to hear
 | ”Is this just autocomplete?” | Offer a brief demonstration in which Claude explains an unfamiliar file, traces a bug across services, or drafts a migration plan. These tasks require reasoning across the repository rather than completing a single line. | A two-minute live demonstration |
 | ”What about security and data handling?” | Refer this question to your administrator. Your organization’s deployment and data-handling policy is already configured, and champions should not improvise this answer. | [Security](security.md) · [Data usage](data-usage.md) |
 
-
-[​](#grow-the-circle)
-
-Grow the circle
+## [](#grow-the-circle)Grow the circle
 
 The objective is to establish a small number of lightweight habits that allow momentum to continue after you have stopped actively driving it. You don’t need to build a program or own a rollout. When questions in the channel are being answered by people other than you, the role has done its job.
 
-
-[​](#patterns-that-tend-to-work)
-
-Patterns that tend to work
+### [](#patterns-that-tend-to-work)Patterns that tend to work
 
 | Pattern | How to run it | Effort required |
 |----|----|----|
 | A dedicated channel | Create a `#claude-code` channel (or a recurring thread in an existing one), pin the [Quickstart](../01-Getting-Started/quickstart.md) link and one strong example, and answer questions publicly so each answer benefits everyone watching. | About five minutes to set up, then ambient |
 | A weekly show-and-tell thread | Each Friday, post “What did Claude help you with this week?” No preparation, slides, or meeting are required; screenshots and short descriptions are sufficient. | About two minutes per week |
-| Share a custom skill | Post your most useful `.claude/skills/<name>/SKILL.md` file, for example a `/ship` skill that runs tests and lint before committing, with a one-line description. Because skills are plain Markdown, colleagues can adopt them immediately. | About five minutes per skill |
+| Share a custom skill | Post your most useful `.claude/skills/<name>/SKILL.md` file, for example a `/precommit` skill that runs tests and lint before committing, with a one-line description. Because skills are plain Markdown, colleagues can adopt them immediately. | About five minutes per skill |
 | Generate a setup guide from your own usage | Run `/team-onboarding` in a project you have spent real time in. Claude scans your recent sessions, commands, and MCP servers, then produces a guide a new teammate can paste as their first message to replay your setup. Pin it in the channel. | About two minutes |
 | Pair on a first task | Offer a single fifteen-minute pairing session to anyone getting started. One successful outcome on their own code is more persuasive than any presentation. | About fifteen minutes per person |
 | Identify the next champion | The colleague who asks you the most questions is usually ready to take on this role. Forward them this page and divide the channel responsibilities between you. | Negligible |
 
+### [](#thirty-day-playbook)Thirty-day playbook
 
-[​](#thirty-day-playbook)
-
-Thirty-day playbook
-
-If a loose plan is helpful, the sequence below reflects what tends to work across most teams. Adjust freely to fit your context.
+If a loose plan is helpful, the sequence below reflects what tends to work across most teams.
 
 1
 
@@ -221,17 +182,11 @@ Week 4: Hand off
 
 Identify a second champion and share a brief summary of what is working and what is not with your lead or administrator.**Signal that it is working:** questions in the channel are being answered by people other than you.
 
-
-[​](#when-someone-wants-to-go-deeper)
-
-When someone wants to go deeper
+### [](#when-someone-wants-to-go-deeper)When someone wants to go deeper
 
 You are the warm introduction rather than the onboarding program. When a colleague moves past “should I try this” into “how do I become effective with it,” point them to the [Quickstart](../01-Getting-Started/quickstart.md) and [Common workflows](../02-Claude-Code-CLI/common-workflows.md) pages. They contain short sections covering the features that are useful but difficult to discover on your own.
 
-
-[​](#respond-to-common-concerns)
-
-Respond to common concerns
+## [](#respond-to-common-concerns)Respond to common concerns
 
 Healthy skepticism is expected; engineers should be cautious about tools that touch their code. The most effective response is rarely to argue the general case. Instead, acknowledge the concern, offer a brief reframe, and propose one concrete demonstration on the person’s own code. Most concerns are resolved by a single successful experience.
 
@@ -243,10 +198,7 @@ Healthy skepticism is expected; engineers should be cautious about tools that to
 | ”I tried it once and it hallucinated.” | This is usually a context problem rather than a model problem. @-mentioning the relevant files, running `/init`, and providing the actual error output typically resolves it. | Re-run their original prompt with proper `@`-context. |
 | ”We do not have time to learn another tool.” | Claude Code is a terminal command rather than a platform. If it does not return value within the first session, it is reasonable to set it aside. | A two-minute install followed by one real bug. |
 
-
-[​](#quick-reference-sheet)
-
-Quick-reference sheet
+## [](#quick-reference-sheet)Quick-reference sheet
 
 The techniques below are the ones that most reliably move someone from a first trial to daily use. Pin this table in a channel or share it on its own.
 
@@ -260,4 +212,7 @@ The techniques below are the ones that most reliably move someone from a first t
 | Recover from an incorrect result | Rather than rephrasing the request, paste the failing test or stack trace back to Claude and ask it to address that specific failure. |
 | Keep edits surgical | Ask for a diff, or specify “only change X.” Claude respects scope when scope is stated. |
 
-Claude Code is updated frequently. Verify version-specific details against the [documentation home page](../01-Getting-Started/overview.md) before distributing this material internally.
+Claude Code is updated frequently. Verify version-specific details against the [documentation home page](../02-Claude-Code-CLI/code-home.md) before distributing this material internally.
+
+
+Communications kit

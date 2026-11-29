@@ -1,8 +1,8 @@
 ---
 title: "Build and share tools in Claude with custom artifacts · Claude Academy"
-source_url: "https://support.claude.com/en/articles/11649427-use-artifacts-to-visualize-and-create-ai-apps-without-ever-writing-a-line-of-code"
+source_url: "https://support.claude.com/en/articles/11649438-prototype-ai-powered-apps-with-claude-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:12Z"
+fetched_at: "2026-11-24T06:32:25Z"
 tags: ["claude-ai"]
 ---
 
@@ -67,7 +67,7 @@ Once Claude has built your artifact, you can improve or add additional features 
 Saved entries are still there the next time anyone opens the artifact, even after Claude changes it.
 
 - To save entries within your artifact, tell Claude what the artifact should keep.
-- Each artifact has a storage limit, which the [Help Center(opens in new tab)](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_97446f855f) lists.
+- Each artifact has a storage limit, which the [Help Center(opens in new tab)](what-are-artifacts-and-how-do-i-use-them.md#h_97446f855f) lists.
 
 Loading
 
@@ -76,7 +76,7 @@ Loading
 An artifact can read from tools you've connected, like Asana, Google Calendar, or Slack, and make changes in them.
 
 - To connect a tool to your Claude account, like your calendar, email, or drive, see [connecting your tools to Claude(opens in new tab)](https://support.claude.com/tutorials/getting-started-with-connectors).
-- [Each person connects their own tools(opens in new tab)](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_2d6486856e), even on a shared artifact. The artifact uses their connections, not yours, so if someone doesn't have access to a source, that part shows an error instead of your data.
+- [Each person connects their own tools(opens in new tab)](what-are-artifacts-and-how-do-i-use-them.md#h_2d6486856e), even on a shared artifact. The artifact uses their connections, not yours, so if someone doesn't have access to a source, that part shows an error instead of your data.
 
 Loading
 
@@ -145,7 +145,7 @@ When the work has to leave Claude, export your artifact as a file, or build it a
 - Read [Collaborate with your team in Claude artifacts(opens in new tab)](https://support.claude.com/tutorials/collaborate-with-your-team-in-claude-artifacts) for the other kinds of artifact.
 - To make the same kind of artifact again for each project, see [how to create a skill through conversation(opens in new tab)](https://support.claude.com/tutorials/how-to-create-a-skill-with-claude-through-conversation).
 - Read [connecting your tools to Claude(opens in new tab)](https://support.claude.com/tutorials/getting-started-with-connectors) to set up the tools your artifacts use.
-- Visit the Help Center for more on [artifacts(opens in new tab)](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) and [sharing(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts).
+- Visit the Help Center for more on [artifacts(opens in new tab)](what-are-artifacts-and-how-do-i-use-them.md) and [sharing(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts).
 - Artifacts you made in a chat before September 16, 2026 still work, and their published links still open. The Help Center explains [how to share or unpublish one(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts#h_a5750b9176).
 
 - [What are custom artifacts and when would you use them?](#what-are-custom-artifacts-and-when-would-you-use-them)

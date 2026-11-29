@@ -2,7 +2,7 @@
 title: "Use WIF with Kubernetes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/kubernetes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:48Z"
+fetched_at: "2026-11-28T06:36:17Z"
 tags: ["api"]
 ---
 

@@ -2,7 +2,7 @@
 title: "CLI quickstart - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:32Z"
+fetched_at: "2026-11-28T06:36:38Z"
 tags: ["api", "authentication", "cli"]
 ---
 
@@ -47,7 +47,7 @@ curl (Linux/WSL)
 For Linux environments, download the release binary directly.
 
 ```python
-VERSION=2.9.0
+VERSION=2.14.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -99,9 +99,7 @@ CLI
 ant auth login
 ```
 
-
-
-For other ways to authenticate (API key environment variable, headless hosts, multiple workspaces, named profiles, and Workload Identity Federation), see [CLI authentication options](cli-sdks-libraries-cli-authentication.md).
+To sign in on a host without a browser or to authenticate another way, see [CLI authentication options](cli-sdks-libraries-cli-authentication.md). The options include Workload Identity Federation, an API key, and Google Cloud credentials for [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md).
 
 ## Send your first request
 

@@ -143,7 +143,7 @@ Copy
 ```
 
 - The client **SHOULD NOT** send requests other than [pings](draft-basic-utilities-ping.md) before the server has responded to the `initialize` request.
-- The server **SHOULD NOT** send requests other than [pings](draft-basic-utilities-ping.md) and [logging](2026-07-28-server-utilities-logging.md) before receiving the `initialized` notification.
+- The server **SHOULD NOT** send requests other than [pings](draft-basic-utilities-ping.md) and [logging](draft-server-utilities-logging.md) before receiving the `initialized` notification.
 
 
 Version Negotiation
@@ -159,8 +159,8 @@ Client and server capabilities establish which optional protocol features will b
 
 | Category | Capability | Description |
 |----|----|----|
-| Client | `roots` | Ability to provide filesystem [roots](draft-client-roots.md) |
-| Client | `sampling` | Support for LLM [sampling](2026-07-28-client-sampling.md) requests |
+| Client | `roots` | Ability to provide filesystem [roots](specification-draft-client-roots.md) |
+| Client | `sampling` | Support for LLM [sampling](draft-client-sampling.md) requests |
 | Client | `elicitation` | Support for server [elicitation](2026-07-28-client-elicitation.md) requests |
 | Client | `tasks` | Support for [task-augmented](draft-basic-utilities-tasks.md) client requests |
 | Client | `extensions` | Support for optional [extensions](https://modelcontextprotocol.io/docs/extensions/overview) beyond the core protocol |
@@ -168,7 +168,7 @@ Client and server capabilities establish which optional protocol features will b
 | Server | `prompts` | Offers [prompt templates](draft-server-prompts.md) |
 | Server | `resources` | Provides readable [resources](2026-07-28-server-resources.md) |
 | Server | `tools` | Exposes callable [tools](draft-server-tools.md) |
-| Server | `logging` | Emits structured [log messages](2026-07-28-server-utilities-logging.md) |
+| Server | `logging` | Emits structured [log messages](draft-server-utilities-logging.md) |
 | Server | `completions` | Supports argument [autocompletion](draft-server-utilities-completion.md) |
 | Server | `tasks` | Support for [task-augmented](draft-basic-utilities-tasks.md) server requests |
 | Server | `extensions` | Support for optional [extensions](https://modelcontextprotocol.io/docs/extensions/overview) beyond the core protocol |

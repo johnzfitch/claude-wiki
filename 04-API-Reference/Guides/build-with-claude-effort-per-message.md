@@ -2,7 +2,7 @@
 title: "Per-message effort - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/effort-per-message"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-12T06:24:47Z"
+fetched_at: "2026-11-28T06:36:29Z"
 tags: ["api"]
 ---
 
@@ -78,7 +78,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-fable-5-1",
+    model="claude-opus-5-5",
     max_tokens=4096,
     output_config={"effort": "high"},
     messages=[
@@ -111,11 +111,11 @@ A `user` turn that holds only `tool_result` blocks doesn’t count as new input.
 
 The new level stays in effect until a later message changes it.
 
-Put the message after everything you’ve already sent, and keep it in place on later requests. Don’t insert it before turns you’ve already sent, and don’t move or remove it later. On models with [preserved thinking](build-with-claude-preserved-thinking.md), any of those changes invalidates the thinking blocks in the `assistant` turns after the message. [What the API does with an invalid block](build-with-claude-preserved-thinking.md#mismatch-behavior) says what happens next.
+Put the message after everything you’ve already sent, and keep it in place on later requests. Don’t insert it before turns you’ve already sent, and don’t move or remove it later. On models with [preserved thinking](build-with-claude-preserved-thinking.md), any of those changes invalidates the thinking blocks in the `assistant` turns after the message. For what happens next, see [Set `prefix_mismatch_behavior`](build-with-claude-preserved-thinking-prefix-checks.md#mismatch-behavior).
 
 If it sits next to a `system` message that has content, both messages must follow the [placement rules for mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md#limitations).
 
-With the Amazon Bedrock InvokeModel API, send the beta value in the `anthropic_beta` array of the request body instead of the header. For the models that support per-message effort there, see [Mid-conversation system messages on Bedrock](build-with-claude-claude-on-amazon-bedrock-legacy.md#mid-conversation-system-messages-on-bedrock).
+With the Amazon Bedrock InvokeModel API, send the beta in the `anthropic_beta` array of the request body instead of the header. For the models that support per-message effort there, see [Mid-conversation system messages on Bedrock](build-with-claude-claude-on-amazon-bedrock-legacy.md#mid-conversation-system-messages-on-bedrock).
 
 ## Errors
 
@@ -125,7 +125,7 @@ With the Amazon Bedrock InvokeModel API, send the beta value in the `anthropic_b
 
 ## Per-message or top-level effort
 
-Prefer per-message effort over [changing the top-level value](build-with-claude-effort.md#top-level-effort-on-the-next-request) between requests. A per-message change leaves everything before it unchanged, so the cached prefix still matches. A top-level change restarts the cache. On Claude Fable 5.1, a top-level change also steers the model less reliably. The model’s earlier replies were written at the previous level, and the model tends to stay consistent with them.
+Prefer per-message effort over [changing the top-level value](build-with-claude-effort.md#top-level-effort-on-the-next-request) between requests. A per-message change leaves everything before it unchanged, so the cached prefix still matches. A top-level change can invalidate all or part of the cache. On Claude Fable 5.1, a top-level change also steers the model less reliably. The model’s earlier replies were written at the previous level, and the model tends to stay consistent with them.
 
 ## Availability
 
@@ -234,7 +234,7 @@ mid-conversation-output-config-2026-07-01
 
 Models  
 - Claude Fable 5.2, Fable 5.1
-- Claude Mythos 5.2
+- Claude Mythos 5.2, Mythos 5.1
 - Claude Opus 5.5, Opus 5
 - Claude Sonnet 5.5
 - Claude Haiku 5.5

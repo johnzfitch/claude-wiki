@@ -2,7 +2,7 @@
 title: "Intro to Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/intro"
 category: "01-Getting-Started"
-fetched_at: "2026-11-13T06:36:35Z"
+fetched_at: "2026-11-28T06:36:41Z"
 tags: ["getting-started"]
 ---
 

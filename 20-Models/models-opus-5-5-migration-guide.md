@@ -2,7 +2,7 @@
 title: "Claude Opus 5.5 migration guide - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide"
 category: "20-Models"
-fetched_at: "2026-11-14T06:25:04Z"
+fetched_at: "2026-11-22T06:26:13Z"
 tags: ["models"]
 ---
 
@@ -162,7 +162,9 @@ Work down the groups and stop after the one that names your current model: every
 - Remove any context-window beta header.
 - If you rebuild conversation history to update instructions, switch to a mid-conversation system message. After a rebuild, a request can get a 400 error, and prompt cache hits are lost.
 - Verify your stop-reason handling reads `stop_details` on refusals.
-- If you want fast mode, which Claude Opus 4.7 rejects, set `speed: "fast"` on your Claude API requests.
+- If you want fast mode, which Claude Opus 4.7 rejects, check that [Availability of fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md#feature-availability) lists your platform. Then, turn it on:
+  - **Microsoft Foundry:** Send requests to a deployment of the fast mode model.
+  - **Other platforms:** Set `speed: "fast"`.
 
 ### Claude Opus 4.6 or earlier
 
@@ -175,7 +177,7 @@ Work down the groups and stop after the one that names your current model: every
 - If your application sends images, re-budget for [high-resolution image support](../04-API-Reference/Guides/build-with-claude-vision.md#high-resolution-image-support-on-claude-opus-4-7) (up to approximately 3x more image tokens per full-resolution image). Downsample before sending if you do not need the additional fidelity.
 - If you consume pointing or bounding-box coordinates from the model, remove any scale-factor conversion; coordinates are 1:1 with actual image pixels on Claude Opus 4.7 and later models.
 - Review the [behavior changes](#behavior-changes) that started in Claude Opus 4.7.
-- If your product does legitimate security work, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md) for access to lower restrictions on cyber content.
+- If your product does legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) for access to lower restrictions on cyber content.
 
 ### Claude Opus 4.5 or earlier
 
@@ -520,7 +522,9 @@ These items add no breaking changes beyond those in the earlier sections. Check 
 
 4.  **Refusal stop details:** When the model declines a request, Claude Opus 5.5 returns a `stop_details` object that names the category of refusal, alongside the `refusal` stop reason. You can’t turn it off. Claude Opus 4.7 returns the same object, so there’s nothing to change if your stop-reason handling already reads it. If it doesn’t, see [Stop reasons and fallback](../04-API-Reference/Guides/build-with-claude-handling-stop-reasons.md). Claude Opus 5.5 declines in more categories; see [Safety classifiers and fallback](#safety-classifiers-and-fallback).
 
-5.  **Fast mode:** Claude Opus 5.5 supports [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) on the Claude API and on [some cloud platforms](../04-API-Reference/Guides/build-with-claude-fast-mode.md#feature-availability). Fast mode is not available on Claude Opus 4.7, where requests with `speed: "fast"` return an error. To use it on the Claude API, set `speed: "fast"` on your requests.
+5.  **Fast mode:** Claude Opus 5.5 supports [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) on the Claude API and on [some cloud platforms](../04-API-Reference/Guides/build-with-claude-fast-mode.md#feature-availability). Fast mode is not available on Claude Opus 4.7, where requests with `speed: "fast"` return an error.
+
+    To use fast mode, set `speed: "fast"` on your requests. On Microsoft Foundry, send requests to a deployment of the fast mode model instead.
 
 6.  **Computer use toolset and browser use tool:** Claude Opus 5.5 supports [computer use](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) as the `computer_toolset_20260801` toolset and the [browser use tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md) for tasks inside webpages. Claude Opus 4.7 supports neither. To move a `computer_20251124` integration to the toolset, see the [computer use breaking change](#computer-use-toolset).
 
@@ -605,7 +609,7 @@ Claude Opus 4.7 introduced behavioral differences from Claude Opus 4.6 that are 
 
 1.  **Built-in progress updates in agentic traces:** Claude Opus 4.7 provides more regular, higher-quality updates to the user throughout long agentic traces. If you’ve added scaffolding to force interim status messages (“After every 3 tool calls, summarize progress”), try removing it. On Claude Opus 5.5 these updates arrive in `thinking` blocks, which are empty at the default `thinking.display`. To receive them, see [Text between tool calls is returned in thinking blocks](#text-between-tool-calls). To shape their length and contents, see [User-facing progress updates](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#user-facing-progress-updates).
 
-2.  **Real-time cybersecurity safeguards:** These safeguards are new in Claude Opus 4.7: requests that involve prohibited or high-risk topics might lead to refusals. For legitimate security work such as penetration testing, vulnerability research, or red-teaming, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md) to request reduced restrictions. The application route depends on how you access Claude.
+2.  **Real-time cybersecurity safeguards:** These safeguards are new in Claude Opus 4.7: requests that involve prohibited or high-risk topics might lead to refusals. For legitimate security work such as penetration testing, vulnerability research, or red-teaming, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) to request reduced restrictions. The application route depends on how you access Claude.
 
 3.  **High-resolution image support:** Claude Opus 4.7 is the first Claude model with high-resolution image support. Maximum image resolution is 2,576 pixels on the long edge, up from 1,568 pixels on prior models. This unlocks gains on vision-heavy workloads and is particularly valuable for computer use, screenshot understanding, and document analysis.
 

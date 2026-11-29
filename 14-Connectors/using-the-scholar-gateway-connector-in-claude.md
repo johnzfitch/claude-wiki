@@ -2,13 +2,13 @@
 title: "Using the Scholar Gateway Connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614815-using-the-scholar-gateway-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-11-18T06:27:48Z"
+fetched_at: "2026-11-24T06:26:17Z"
 tags: ["connectors"]
 ---
 
 # Using the Scholar Gateway Connector in Claude
 
-Set up and use the Scholar Gateway integration by Wiley with Claude for access to over 3 million peer-reviewed scientific articles.
+Set up and use the Wiley Scholar Gateway integration with Claude for access to millions of peer-reviewed articles.
 
 2 minClaude
 
@@ -20,51 +20,48 @@ The Scholar Gateway integration relies upon Claude's ability to [use remote conn
 
 ## What this integration provides[](#what-this-integration-provides)
 
-Currently \>3 million journal articles are available through Scholar Gateway with additional collections, databases and new articles being added all the time.
+Millions of articles from more than 2,000 Wiley journals are available through Scholar Gateway.
 
-These datasets cover key STEM subjects including articles from a significant number of leading Life Sciences journals. Specifically, Scholar Gateway has over 300 Life Sciences journals that cover over 900,000 research articles.
+Coverage spans the physical sciences, life and health sciences, social sciences, and humanities.
 
-Scholar Gateway (Beta) enables AI responses grounded in peer-reviewed sources with verifiable citations and DOI links.
+Scholar Gateway enables AI responses grounded in peer-reviewed sources with verifiable citations and DOI links. It covers Wiley content only.
 
-Instead of relying on general AI knowledge, Scholar Gateway (Beta) searches current literature from Wiley journals and research databases to deliver evidence-backed answers with complete source metadata.
-
-While the Beta currently provides access to Wiley content only, additional publisher sources will be added soon.
+Instead of relying on general AI knowledge, Scholar Gateway searches current literature from Wiley journals to deliver evidence-backed answers with complete source metadata.
 
 This enables you to verify that claims are backed with sourced research — ensuring your AI-assisted research meets professional research standards.
 
 ## Who can access the Scholar Gateway integration[](#who-can-access-the-scholar-gateway-integration)
 
-- Existing subscribers to Wiley journals will need to upgrade their subscription following a trial period to allow AI access.
-- New subscribers will need to subscribe subject to a trial period.
+- You can start on Wiley's free plan, which has a monthly query limit. A paid individual plan allows more queries.
+- If your institution subscribes to Wiley Scholar Gateway, researchers and students can use it with an institutional email address.
+- Opening an article's full text may depend on your own or your institution's subscriptions.
 
-More details on accessing the integration can be found in [Wiley’s MCP Server Documentation(opens in new tab)](https://docs.scholargateway.ai/).
+More details on plans can be found in [Wiley’s pricing and plans(opens in new tab)](https://www.wiley.com/en-us/research/products/wiley-scholar-gateway/pricing-and-plans).
 
 ## Setting up the Scholar Gateway integration[](#setting-up-the-scholar-gateway-integration)
 
 **For Organization Owners (Team and Enterprise)**
 
-1.  Navigate to Admin settings \> Connectors
-2.  Click "Browse connectors"
-3.  Click “**Scholar Gateway**”
-4.  Click “Add to your team”
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
+2.  Use the Add button to browse all available connectors, then find **Wiley Scholar Gateway** and add it for your team
 
 **For Individual Claude Users**
 
-1.  Navigate to Settings \> Connectors
-2.  Click “Connect”
+1.  Open [Wiley Scholar Gateway in the connectors directory(opens in new tab)](https://claude.ai/directory/scholar-gateway)
+2.  Connect it to Claude
 3.  Follow the instructions to authenticate with your Wiley account
 
 Learn about [finding and connecting tools(opens in new tab)](browse-skills-connectors-and-plugins-in-one-directory.md).
 
 **For Claude Code Users**
 
-1.  Connect **Scholar Gateway** in Claude by following the steps above
+1.  Connect **Wiley Scholar Gateway** in Claude by following the steps above
 2.  Sign in to Claude Code with the same Claude account (run `/login` to switch accounts), then restart Claude Code
 3.  Run `/mcp` and check that the connector appears in the claude.ai section of the list (if it isn't shown, select **Show unused connectors** at the end of that section)
 
 Learn about [using connectors from Claude in Claude Code(opens in new tab)](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai).
 
-Technical details of the Scholar Gateway integration can be found in [Wiley’s MCP Server Documentation(opens in new tab)](https://docs.scholargateway.ai/).
+More details on the Scholar Gateway integration can be found in [Wiley’s documentation(opens in new tab)](https://www.wiley.com/en-us/research/products/wiley-scholar-gateway/getting-started).
 
 ## Common use cases[](#common-use-cases)
 

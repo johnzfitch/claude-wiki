@@ -2,7 +2,7 @@
 title: "Manage members on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-18T06:27:52Z"
+fetched_at: "2026-11-29T06:23:18Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -13,7 +13,7 @@ This guide covers how to add, remove, and manage the people on your Team or Ente
 
 **Permissions note:** Organization Admins can manage members in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**, but only Owners and Primary Owners can access **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. For more information, see our article about **[roles and permissions](../13-Enterprise-Admin/roles-and-permissions.md)**.
 
-For information on purchasing seats or adjusting your plan's seat allocation, see our guides for **[Team plans](purchasing-and-managing-seats.md)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)**.
+For information on purchasing seats or adjusting your plan's seat allocation, see our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)**.
 
 ------------------------------------------------------------------------
 
@@ -41,7 +41,7 @@ This sends an email invitation to the person. The invitation expires after 21 da
 
 **Add multiple members at once:** You can invite multiple members by clicking "Bulk add" and typing or pasting email addresses separated by commas or new lines.
 
-**Note:** The seat type selector only shows seat types your plan already owns. If all seats of the selected type are assigned, you'll be prompted to purchase one. See our guides for **[Team plans](https://support.claude.com/en/articles/12004354)** and **[Enterprise plans](purchase-and-manage-seats-on-enterprise-plans-claude-help-center.md)** for more information.
+**Note:** The seat type selector only shows seat types your plan already owns. If all seats of the selected type are assigned, you'll be prompted to purchase one. See our guides for **[Team plans](https://support.claude.com/en/articles/12004354)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991)** for more information.
 
 ### Add members via organization discovery
 
@@ -73,7 +73,7 @@ Organizations with single sign-on (SSO) configured can automate member provision
 
 - **SCIM provisioning (Enterprise plan only):** With SCIM directory sync enabled, members assigned to the Anthropic app in your Identity Provider are provisioned automatically, up to the number of total seats on your plan. On plans with multiple seat types, seat types are distributed from highest to lowest available. On single-seat Enterprise plans, all users are automatically assigned the Enterprise seat. Admins and above can manually reassign seat types afterward in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**.
 
-**Important:** An Owner or Primary Owner must ensure seats are available before new users can be provisioned. We recommend monitoring your seat usage and adding seats proactively to ensure uninterrupted access for your team. You can **[enable group mappings with JIT or SCIM](../13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md#h_adee31eeba)** to provision users directly to a specific role and seat tier.
+**Important:** An Owner or Primary Owner must ensure seats are available before new users can be provisioned. We recommend monitoring your seat usage and adding seats proactively to ensure uninterrupted access for your team. You can **[enable group mappings with JIT or SCIM](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning#h_adee31eeba)** to provision users directly to a specific role and seat tier.
 
 ------------------------------------------------------------------------
 
@@ -117,7 +117,7 @@ When a member is removed:
 
 - If you re-add the member later using the same email address, their account history will be maintained.
 
-Removing a member frees up their seat for reassignment, but does not automatically reduce your plan's total seat count. See our guides for **[Team plans](purchasing-and-managing-seats.md)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)** for information on reducing seats.
+Removing a member frees up their seat for reassignment, but does not automatically reduce your plan's total seat count. See our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)** for information on reducing seats.
 
 **Note:** If you're on a Team plan, the option to remove members from **[Organization settings \> Members](https://claude.ai/admin-settings/members)** will no longer be available after you cancel your plan. For more information, see **[Cancel your organization's Team plan subscription](https://support.claude.com/en/articles/9267323)**.
 

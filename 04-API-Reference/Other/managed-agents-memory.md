@@ -2,7 +2,7 @@
 title: "Using agent memory - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/memory"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:43Z"
+fetched_at: "2026-11-28T06:36:51Z"
 tags: ["agents", "api"]
 ---
 
@@ -44,7 +44,7 @@ Each Managed Agents session starts with a fresh context by default. When a sessi
 
 
 
-Don’t combine `agent-memory-2026-07-22` with `managed-agents-2026-04-01` on a memory store request: sending both returns a `400` error. If your code sets beta headers explicitly, replace `managed-agents-2026-04-01` with `agent-memory-2026-07-22` on memory store calls rather than adding a second value. Session endpoints, including attaching a memory store to a session, still use `managed-agents-2026-04-01`.
+Don’t combine `agent-memory-2026-07-22` with `managed-agents-2026-04-01` on a memory store request: sending both returns a `400` error. If your code sets beta headers explicitly, replace `managed-agents-2026-04-01` with `agent-memory-2026-07-22` on memory store calls rather than adding a second beta. Session endpoints, including attaching a memory store to a session, still use `managed-agents-2026-04-01`.
 
 `GET /v1/memory_stores/{memory_store_id}/memories` behaves the same under either header: results come back in a stable, server-defined order, and `path_prefix` and `depth` apply the same way.
 
@@ -201,9 +201,7 @@ Each attached store is mounted inside the session’s sandbox as a directory und
 
 
 
-On [self-hosted sandboxes](managed-agents-self-hosted-sandboxes-memory.md), each store’s directory is a local copy that the worker manages rather than a live mount. The worker reconciles each copy with its store after tool calls, at most once per sync interval (15 seconds by default), and once more when the session ends. The agent’s `write` and `edit` tools change only the local copy; the worker uploads those changes at its next sync, so another session running on a self-hosted sandbox sees a change only after both workers have synced. Paths under `/mnt/memory/` outside the store directories are not scratch space there: the worker’s file tools refuse to write to them, and anything a shell command writes there is never synced to a store.
-
-For a `read_only` store, the worker’s `write` and `edit` tools refuse changes under that directory and the worker never uploads anything from it. To learn how the worker resolves write conflicts, and what the `bash` tool can still change in a read-only store’s local copy, see [Read-only stores and conflicts](managed-agents-self-hosted-sandboxes-memory.md#read-only-stores-and-conflicts).
+On self-hosted sandboxes, each store’s directory is a local copy that the worker syncs with the store, not a live mount. A change reaches the store, and other sessions, only at a sync. See [How the worker handles memory](managed-agents-self-hosted-sandboxes-memory.md#how-the-worker-handles-memory) and [Read-only stores and conflicts](managed-agents-self-hosted-sandboxes-memory.md#read-only-stores-and-conflicts).
 
 The agent’s reads and writes appear in the [event stream](managed-agents-events-and-streaming.md) as ordinary `agent.tool_use` and `agent.tool_result` events for whichever tool touched the mount.
 

@@ -2,8 +2,8 @@
 title: "Plugin security and trust - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/security"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-14T06:25:13Z"
-last_modified: "Sat, 14 Nov 2026 04:54:56 GMT"
+fetched_at: "2026-11-23T06:26:19Z"
+last_modified: "Mon, 23 Nov 2026 05:37:08 GMT"
 tags: ["claude-code", "plugins", "security"]
 ---
 
@@ -33,7 +33,7 @@ Decide whether to trust a plugin before you install it, from what a plugin can d
 
 Copy pageCopy page
 
-A Claude Code plugin you install can execute arbitrary code on your machine with your user privileges. You install a plugin from a marketplace, which is the catalog Claude Code fetches it from. Some marketplace names are [reserved for Anthropic’s own marketplaces](#marketplace-tiers), and every other marketplace is third-party. A marketplace’s name tells you who publishes the catalog, not what each plugin in it does, so [review a plugin before you install it](#review-a-plugin-before-you-install) whichever marketplace it comes from. Read this page if you’re deciding whether to install a plugin, or if you review tools before your team can use them.
+A Claude Code plugin you install can execute arbitrary code on your machine with your user privileges. You install a plugin from a marketplace, which is the catalog Claude Code fetches it from. Some marketplace names are [reserved for Anthropic’s own marketplaces](#marketplace-tiers), and every other marketplace is third-party. A marketplace’s name doesn’t tell you what each plugin in it does, so [review a plugin before you install it](#review-a-plugin-before-you-install) whichever marketplace it comes from. Read this page if you’re deciding whether to install a plugin, or if you review tools before your team can use them.
 
 These cases are covered on other pages:
 
@@ -64,7 +64,7 @@ Installing a plugin also enables it, unless its manifest or marketplace entry se
 
 ## [](#marketplace-tiers)Identify Anthropic’s marketplaces by name
 
-A marketplace’s name places it in one of three tiers: official, community, or third-party. Claude Code accepts the official and community names only for marketplaces sourced from `github.com/anthropics/` repositories, so a third-party marketplace can’t present itself as an Anthropic one. A marketplace that a coworker or your organization publishes is third-party. The table lists which names fall in each tier:
+A marketplace’s name places it in one of three tiers: official, community, or third-party. Claude Code accepts the official and community names for marketplaces sourced from `github.com/anthropics/` repositories. A marketplace that a coworker or your organization publishes is third-party. The table lists which names fall in each tier:
 
 | Tier | Which marketplaces |
 |:---|:---|
@@ -187,3 +187,9 @@ If your organization exports Claude Code’s [OpenTelemetry events](../13-Enterp
 - [Install and manage plugins](discover-plugins.md): review a plugin’s details pane before you choose a scope
 - [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md): which marketplace names are Anthropic’s
 - [Security](../13-Enterprise-Admin/security.md): Claude Code’s own security model
+
+
+Code intelligence
+
+
+Create a plugin

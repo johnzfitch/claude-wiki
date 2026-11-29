@@ -2,7 +2,7 @@
 title: "Get your Claude API key - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/get-api-key"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:01Z"
+fetched_at: "2026-11-28T06:37:17Z"
 tags: ["api"]
 ---
 
@@ -53,6 +53,8 @@ You can also create a **workspace key**, a legacy key without an owner: it belon
     The Console shows the full key, which starts with `sk-ant-`, only once, at creation. Copy it and store it somewhere safe, such as a secrets manager. If you lose a key, you can’t view it again in the Console. Create a new key instead.
 
 If the **Create key** button on the API keys page is disabled, your role might not allow you to create keys there. Ask an organization admin to change your role, or to create a service account key for your workload.
+
+These steps are for the Claude API. If you use Claude through a [cloud platform](../Endpoints/overview.md#claude-api-vs-cloud-platforms), follow that platform’s authentication steps instead.
 
 ## Use your API key
 

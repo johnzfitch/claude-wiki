@@ -2,7 +2,7 @@
 title: "Monitor and troubleshoot self-hosted workers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-18T06:27:33Z"
+fetched_at: "2026-11-26T06:25:58Z"
 tags: ["api"]
 ---
 
@@ -42,6 +42,8 @@ Beta
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 The queue statistics and stop calls on this page run from your monitoring or operations tooling, authenticated with your organization API key. The worker helpers handle the claim and keep-alive loop, so you don’t call those endpoints directly.
+
+For the credentials that replace the organization API key and the environment key on a cloud platform, see [Worker authentication on cloud platforms](managed-agents-self-hosted-sandboxes.md#worker-authentication-on-cloud-platforms).
 
 
 
@@ -151,7 +153,7 @@ print(work.state)
 
 ## Stop workers gracefully
 
-A worker that is canceled while a session runs shuts that session down before it exits, as it does when you [stop a session](#stop-a-session-gracefully). If the session has [memory stores](managed-agents-self-hosted-sandboxes-memory.md) attached, the worker skips the final sync but still uploads changed files and removes the store directories.
+A worker that is canceled while a session runs shuts that session down before it exits, as it does when you [stop a session](#stop-a-session-gracefully). If the session has [memory stores](managed-agents-self-hosted-sandboxes-memory.md) attached, the worker still uploads new and changed files and removes the store directories. It sends no deletions, so a memory that the agent deleted stays in the store unless an earlier sync already deleted it from the store.
 
 A killed process runs no teardown. To stop a worker cleanly:
 
@@ -163,7 +165,7 @@ A killed process runs no teardown. To stop a worker cleanly:
     | SDK worker that is its own process | `EnvironmentWorker` installs no signal handlers. Cancel the worker from a signal handler, as the standalone worker examples do. |
     | SDK worker inside a webhook server | Cancel the worker from the server’s own shutdown hook, as the webhook examples do. The worker must not take over the server’s signals. |
 
-2.  **Stop the worker with SIGTERM, and allow at least 30 seconds (3 minutes for a Python SDK worker) before any hard kill.** Uploading changed files to a memory store can take up to 30 seconds, and a Python SDK worker first lets an in-flight tool call complete. Docker sends SIGKILL 10 seconds after the stop signal by default. Raise that limit with `--stop-timeout` on `docker run`, or with your orchestrator’s termination grace period.
+2.  **Stop the worker with SIGTERM, and give it time to finish before any hard kill.** The worker needs time to end an in-flight tool call and to upload changed files to a memory store. Docker sends SIGKILL 10 seconds after the stop signal by default. Raise that limit with `--stop-timeout 210` on `docker run`, or set your orchestrator’s termination grace period to the same number of seconds.
 
 If a worker is killed before its teardown runs, any memory edits that had not synced are lost. On a long-lived host, also remove the leftover store directory under `/mnt/memory/` before the next session that attaches that store. A sandbox that serves one session and is then discarded needs no cleanup.
 
@@ -171,22 +173,27 @@ If a worker is killed before its teardown runs, any memory edits that had not sy
 
 ### The worker doesn’t connect
 
-If `workers_polling` stays at 0, the worker isn’t reaching the queue. Confirm that `ANTHROPIC_ENVIRONMENT_KEY` and `ANTHROPIC_ENVIRONMENT_ID` are set on the worker host.
+If `workers_polling` stays at 0, check each case that applies to your worker:
+
+- **A worker with an environment key:** Confirm that `ANTHROPIC_ENVIRONMENT_KEY` and `ANTHROPIC_ENVIRONMENT_ID` are set on the worker host.
+- **A worker that you wrote:** Confirm that it sends the `Anthropic-Worker-ID` header when it [polls for work](../Endpoints/beta-environments-work-poll.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. The count includes only workers that send this header.
 
 ### A session stays queued
 
 No worker is claiming work. A queued session waits rather than failing. Check `workers_polling` and `depth` in [Read queue depth](#read-queue-depth).
 
-### Memory stores fail to mount
+### Memory stores fail to mount or sync
 
-The worker logs mount and background sync failures rather than reporting them to the session. Only read-only refusals reach the agent, as tool errors (see [Read-only stores and conflicts](managed-agents-self-hosted-sandboxes-memory.md#read-only-stores-and-conflicts)).
+Where a memory store failure shows up depends on its kind:
 
-If the worker cannot mount a memory store when it claims a session, it fails the work item. The session emits no error event and stays idle.
+- **A mount failure:** If the worker cannot mount a memory store when it claims a session, it writes the failure to its log and fails the work item. The session emits no error event and stays idle.
+- **A sync failure:** The worker writes the failure to its log and doesn’t report it to the session.
+- **A refused write to a read-only store:** The agent gets a tool error. See [Read-only stores and conflicts](managed-agents-self-hosted-sandboxes-memory.md#read-only-stores-and-conflicts).
 
 | Symptom | Cause | Fix |
 |----|----|----|
-| The worker log contains `the work item carried no sessions token` (in Go, the `ErrSessionMemoryNoToken` error) and the work item fails. | The work item’s per-session `secret` did not reach the worker. Either your code did not forward it, or memory stores on self-hosted sandboxes are not enabled for your organization. | [Forward the work item’s secret](managed-agents-self-hosted-sandboxes-workers.md#forward-the-work-items-secret). If the worker polls and runs sessions in one process and still logs this, contact support. |
-| The worker log contains `something already exists at the memory store's path`. | A directory left over from a previous session, usually one whose worker was killed before its teardown ran. | Remove the leftover directory that the log line names. Edits in it that had not synced are lost. |
+| The worker log contains `the work item carried no sessions token` (in Go, the `ErrSessionMemoryNoToken` error) and the work item fails. | The work item’s per-session `secret` did not reach the worker. Either your code did not forward it, or memory stores on self-hosted sandboxes are not enabled for your organization. | [Forward the work item’s secret](managed-agents-self-hosted-sandboxes-per-session.md#forward-the-work-items-secret). If the worker polls and runs sessions in one process and still logs this, contact support. |
+| The worker log contains `something already exists at the memory store's path`. | Another session on the same filesystem is using that path. Or a previous session’s worker was killed before its teardown ran, so the directory stayed behind. | Check whether a worker still runs a session that uses that path. If one does, do not remove the directory: the worker removes it when it finishes with the session. If none does, remove the directory that the log line names. Edits in it that had not synced are lost. To run two such sessions at once, see [Isolate sessions that share a store](managed-agents-self-hosted-sandboxes-memory.md#isolate-sessions-that-share-a-store). |
 | The worker log contains `cannot create the memory store's folder` and `the worker host must make this mount path writable`. | The user the worker runs as cannot create directories under `/mnt/memory`. | Create `/mnt/memory` and `chown` it to that user. See [Prepare the host](managed-agents-self-hosted-sandboxes-memory.md#prepare-the-host). On macOS, follow [Prepare a macOS host](managed-agents-self-hosted-sandboxes-memory.md#prepare-a-macos-host) instead. |
 | The session sits `idle` with a `requires_action` stop reason and no error event shortly after a worker claimed it. | The worker failed the work item because it could not mount a memory store, for one of the preceding reasons. | Fix the cause on the host, then send a [`user.interrupt`](managed-agents-events-and-streaming.md#interrupt-the-agent) event. The session’s work is queued again, and the next worker that claims it retries the mount. |
 

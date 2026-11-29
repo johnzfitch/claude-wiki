@@ -2,7 +2,7 @@
 title: "Map Security posture events to OCSF - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/ocsf-mapping"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-11T06:25:27Z"
+fetched_at: "2026-11-27T06:22:12Z"
 tags: ["api", "security"]
 ---
 
@@ -38,7 +38,7 @@ Map these fields on every event.
 | `type` | `metadata.event_code` | Copy unchanged. |
 | `created_at` | `time` | Convert the RFC 3339 string to milliseconds since the Unix epoch and truncate to a whole number. |
 | `created_at` | `metadata.original_time` | Copy the string unchanged. |
-| None | `metadata.logged_time` | The time at which you stored the activity (`stored_at` on [Detect changes](manage-claude-compliance-security-posture-detect-changes.md#before-you-write-a-rule)), in milliseconds since the Unix epoch. |
+| None | `metadata.logged_time` | The time at which you stored the activity (`stored_at` on [Detect changes in Security posture](manage-claude-compliance-security-posture-detect-changes.md#before-you-write-a-rule)), in milliseconds since the Unix epoch. |
 | `organization_uuid` | `metadata.tenant_uid` | Copy unchanged. |
 | `organization_id` | `unmapped.organization_id` | Copy unchanged. |
 | None | `metadata.version` | Constant: `1.6.0`. |

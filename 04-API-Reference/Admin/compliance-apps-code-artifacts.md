@@ -2,7 +2,7 @@
 title: "Artifacts - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:24:59Z"
+fetched_at: "2026-11-24T06:25:37Z"
 tags: ["api"]
 ---
 

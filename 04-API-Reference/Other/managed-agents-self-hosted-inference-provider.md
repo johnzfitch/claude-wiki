@@ -2,7 +2,7 @@
 title: "Inference provider - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:13Z"
+fetched_at: "2026-11-28T06:36:56Z"
 tags: ["api", "bedrock"]
 ---
 
@@ -20,7 +20,7 @@ Send model calls from your self-hosted Claude Managed Agents server to Amazon Be
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
 
 By default, your server sends model calls to the Claude API. This page shows how to send them to a cloud provider, or to a model gateway that you run. To change the provider:
 
@@ -277,7 +277,7 @@ The token names that identity and no person, so a gateway that must know which p
 
 After you change the settings and restart the server, look for this line in the server log. It says that the server found a credential for the provider:
 
-``` block
+```
 level=INFO msg="upstream credential resolved" provider=bedrock
 ```
 

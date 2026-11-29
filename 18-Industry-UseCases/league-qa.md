@@ -2,7 +2,7 @@
 title: "League Q&A | Claude Enterprise | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/league-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:17Z"
+fetched_at: "2026-11-29T06:24:22Z"
 tags: ["agents", "case-studies", "enterprise", "evaluation"]
 ---
 
@@ -81,6 +81,9 @@ Claude helps healthcare organizations move faster without sacrificing accuracy, 
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### League cuts product development cycle times in half with Claude
 
 
@@ -88,6 +91,3 @@ Claude helps healthcare organizations move faster without sacrificing accuracy, 
 
 
 ### How Zingage automates care coordination for 400+ home care agencies with Claude
-
-
-### A conversation with Seth Hain about Epic’s internal AI adoption

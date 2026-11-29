@@ -2,11 +2,13 @@
 title: "Find and join a Console organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14793921-find-and-join-a-console-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-18T06:28:29Z"
+fetched_at: "2026-11-29T06:23:26Z"
 tags: ["enterprise"]
 ---
 
 # Find and join a Console organization
+
+October 19, 2026
 
 
 Organization discovery lets you find and join your company’s existing Console organization when you start the sign-up flow with a business email address. Instead of creating a personal account, you can request to join—or be added automatically—depending on your organization’s configuration.

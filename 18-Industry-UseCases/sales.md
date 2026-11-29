@@ -2,7 +2,8 @@
 title: "Claude for Sales | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/sales"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:20Z"
+fetched_at: "2026-11-29T06:24:32Z"
+last_modified: "Sun, 29 Nov 2026 06:16:05 GMT"
 tags: ["agents", "case-studies"]
 ---
 

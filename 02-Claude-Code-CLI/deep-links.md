@@ -2,9 +2,9 @@
 title: "Launch sessions from links - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/deep-links"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:34:55Z"
-last_modified: "Fri, 13 Nov 2026 06:20:55 GMT"
-tags: ["claude-code"]
+fetched_at: "2026-11-24T06:31:42Z"
+last_modified: "Mon, 23 Nov 2026 23:40:28 GMT"
+tags: ["claude-code", "desktop"]
 ---
 
 ## On this page
@@ -48,10 +48,7 @@ A deep link is a `claude-cli://` URL that opens Claude Code in a new terminal wi
 
 This page covers how to [build a link](#build-a-link), [embed one in a runbook or trigger it from the shell](#examples), and [manage or disable handler registration](#registration-and-supported-platforms) on each platform.
 
-
-[​](#how-deep-links-work)
-
-How deep links work
+## [](#how-deep-links-work)How deep links work
 
 The `claude-cli://` prefix is a custom URL scheme that Claude Code registers with your operating system, similar to how `mailto:` links open your email client. When you click a deep link:
 
@@ -62,17 +59,11 @@ The `claude-cli://` prefix is a custom URL scheme that Claude Code registers wit
 
 The link itself can be hosted anywhere, but the session always opens locally on the computer where you clicked. See [Registration and supported platforms](#registration-and-supported-platforms) for which terminal emulator opens on each operating system. The platform that displays the link must allow custom URL schemes. For what GitHub does with them and the workaround, see [The link renders as plain text instead of being clickable](#the-link-renders-as-plain-text-instead-of-being-clickable).
 
-
-[​](#what-a-launched-session-shows)
-
-What a launched session shows
+### [](#what-a-launched-session-shows)What a launched session shows
 
 A deep link never executes anything on its own. The link only chooses a directory and fills the prompt box. If you click a link from a page you do not trust, the prompt is still inert: nothing reaches the model until you read what was filled in and press Enter. When the session opens, a warning line below the input box reads `Prompt from an external link` and stays visible until you send or clear the prompt. For prompts over 1,000 characters, the warning includes the character count and tells you to scroll and review the full text before pressing Enter, since long prompts can push instructions off screen. Permission rules, `CLAUDE.md`, and trust prompts for the selected directory apply the same way as for any other session.
 
-
-[​](#build-a-link)
-
-Build a link
+## [](#build-a-link)Build a link
 
 A deep link starts with `claude-cli://open`, followed by optional query parameters. The minimal form opens Claude Code in your home directory with an empty prompt:
 
@@ -103,10 +94,7 @@ Check recent commits to main and the last successful build.
 
 You can edit the prompt before pressing Enter to send it. See [Choose between `cwd` and `repo`](#choose-between-cwd-and-repo) for how the local path is selected when you have multiple clones or worktrees.
 
-
-[​](#choose-between-cwd-and-repo)
-
-Choose between `cwd` and `repo`
+### [](#choose-between-cwd-and-repo)Choose between `cwd` and `repo`
 
 Use `cwd` when everyone who clicks the link has the project at the same absolute path, such as a standardized devcontainer or VM image. Use `repo` when the link is shared and each person clones to a different location. Claude Code resolves the slug to a local path as follows:
 
@@ -115,17 +103,11 @@ Use `cwd` when everyone who clicks the link has the project at the same absolute
 
 The welcome header shows which path it picked so you can confirm the right clone opened.
 
-
-[​](#examples)
-
-Examples
+## [](#examples)Examples
 
 The sections below show two common ways to use a deep link: as a Markdown link in a document and as a command in a script or shell alias.
 
-
-[​](#embed-a-link-in-a-runbook)
-
-Embed a link in a runbook
+### [](#embed-a-link-in-a-runbook)Embed a link in a runbook
 
 A deep link in a runbook gives whoever is triaging a one-click way to start investigating in the right repository with a prepared prompt. The platform that renders the runbook must allow custom URL schemes. GitHub-rendered Markdown does not allow `claude-cli://`, so a deep link in a GitHub README, issue, or wiki shows only its label with no clickable link. See [the troubleshooting note](#the-link-renders-as-plain-text-instead-of-being-clickable) for a workaround. The prompt is part of the URL and must be URL-encoded. To produce the encoded value, pass your prompt text through `encodeURIComponent` in a browser console or any URL encoder. The example below adds an investigation entry point to an incident runbook for a service called `web-gateway`:
 
@@ -139,10 +121,7 @@ A deep link in a runbook gives whoever is triaging a one-click way to start inve
 
 To use this in your own runbook, replace `acme/web-gateway` with your service’s repository slug. Before engineers click step 2, their machine must have the [`claude-cli://` handler registered](#registration-and-supported-platforms), and they must have run `claude` in their local clone or worktree.
 
-
-[​](#open-a-link-from-the-shell)
-
-Open a link from the shell
+### [](#open-a-link-from-the-shell)Open a link from the shell
 
 You can also open a deep link from a shell script, alias, or automation rather than by clicking it. Call your operating system’s URL-opening command with the link as the argument. These commands rely on the handler that Claude Code [registers](#registration-and-supported-platforms) on the machine.
 
@@ -182,17 +161,14 @@ start "" "claude-cli://open?repo=acme/payments&q=review%20open%20PRs"
 
 On success, a new terminal window opens with Claude Code running and the prompt pre-filled.
 
-
-[​](#registration-and-supported-platforms)
-
-Registration and supported platforms
+## [](#registration-and-supported-platforms)Registration and supported platforms
 
 Claude Code registers the `claude-cli://` handler with your operating system on macOS, Linux, and Windows when you do either of these:
 
 - Send anything to an interactive `claude` session, such as a message or `/help`. Starting one and sending nothing doesn’t register the handler.
 - Start Claude Code in [agent view](../09-Agents-Patterns/agent-view.md), such as with `claude agents`, in a folder you’ve [trusted](permissions.md#project-allow-rules-and-workspace-trust)
 
-You don’t run a separate install command. Registration writes to user-level locations only:
+Registration writes to user-level locations only:
 
 | Platform | Handler location |
 |----|----|
@@ -202,66 +178,45 @@ You don’t run a separate install command. Registration writes to user-level lo
 
 The handler launches Claude Code in a detected terminal emulator. On macOS, Claude Code remembers the terminal from your most recent interactive session and reuses it, supporting iTerm2, Ghostty, kitty, Alacritty, WezTerm, and Terminal.app. On Linux it honors the `$TERMINAL` environment variable, then `x-terminal-emulator`, then a list of common emulators. On Windows it prefers Windows Terminal, then PowerShell, then `cmd.exe`. To prevent registration entirely, set [`disableDeepLinkRegistration`](settings-reference.md#disabledeeplinkregistration) to `"disable"` in `settings.json`. To enforce this across an organization so users cannot re-enable it, set it in [managed settings](../13-Enterprise-Admin/server-managed-settings.md) instead. Claude Code’s `disableDeepLinkRegistration` setting covers `claude-cli://` links only.
 
-
-[​](#open-a-vs-code-tab-instead-of-a-terminal)
-
-Open a VS Code tab instead of a terminal
+## [](#open-a-vs-code-tab-instead-of-a-terminal)Open a VS Code tab instead of a terminal
 
 The VS Code extension registers its own handler at `vscode://anthropic.claude-code/open`, which opens a Claude Code editor tab rather than a terminal window. See [Launch a VS Code tab from other tools](../03-IDE-Integrations/vs-code.md#launch-a-vs-code-tab-from-other-tools) for that URL’s parameters.
 
-
-[​](#open-a-claude-desktop-session-on-an-ssh-connection)
-
-Open a Claude Desktop session on an SSH connection
+## [](#open-a-claude-desktop-session-on-an-ssh-connection)Open a Claude Desktop session on an SSH connection
 
 Claude Desktop handles its own `claude://` links. To open a Desktop session on a remote machine over SSH, see [Open an SSH session from a link](../16-Mobile-Desktop/desktop.md#open-an-ssh-session-from-a-link).
 
+## [](#troubleshooting)Troubleshooting
 
-[​](#troubleshooting)
-
-Troubleshooting
-
-
-[​](#clicking-the-link-does-nothing)
-
-Clicking the link does nothing
+### [](#clicking-the-link-does-nothing)Clicking the link does nothing
 
 The handler likely isn’t registered yet. In an interactive session, registration happens when you send something, not when the session starts. Start an interactive `claude` session on that machine, send any prompt, exit, and try the link again. If you are on Linux without a desktop environment, `xdg-open` may have nothing to dispatch to.
 
-
-[​](#xdg-open-is-not-found-on-linux)
-
-xdg-open is not found on Linux
+### [](#xdg-open-is-not-found-on-linux)xdg-open is not found on Linux
 
 The `xdg-open` command is part of the `xdg-utils` package, which minimal server images, containers, and WSL distributions often leave out. Install `xdg-utils` with your distribution’s package manager, for example `sudo apt install xdg-utils`, then run the command again. If the command then runs but nothing opens, `xdg-open` may have no desktop environment to dispatch to; see [Clicking the link does nothing](#clicking-the-link-does-nothing).
 
-
-[​](#the-link-renders-as-plain-text-instead-of-being-clickable)
-
-The link renders as plain text instead of being clickable
+### [](#the-link-renders-as-plain-text-instead-of-being-clickable)The link renders as plain text instead of being clickable
 
 Some Markdown renderers only allow `http` and `https` links and strip other URL schemes. GitHub does this in READMEs, issues, pull requests, and wikis: `[label](claude-cli://...)` renders as `label`, with no link and the URL removed. On these platforms, put the deep link in a code block so readers can see the URL and paste it into their browser’s address bar.
 
-
-[​](#the-session-opens-in-my-home-directory-instead-of-the-repo)
-
-The session opens in my home directory instead of the repo
+### [](#the-session-opens-in-my-home-directory-instead-of-the-repo)The session opens in my home directory instead of the repo
 
 The `repo` parameter only resolves to clones Claude Code has already seen. Run `claude` inside the clone once so Claude Code records its path, or switch the link to use `cwd` with an absolute path.
 
-
-[​](#the-link-opens-the-wrong-terminal)
-
-The link opens the wrong terminal
+### [](#the-link-opens-the-wrong-terminal)The link opens the wrong terminal
 
 On macOS, start `claude` in your preferred terminal once and the next deep link will use it. On Linux, set the `$TERMINAL` environment variable to your preferred emulator’s command name. On Windows, the order is fixed: install Windows Terminal if you want links to open there instead of a PowerShell or `cmd.exe` window.
 
-
-[​](#learn-more)
-
-Learn more
+## [](#learn-more)Learn more
 
 These pages cover related ways to launch or extend Claude Code sessions:
 
 - [Skills](../08-Plugins-Skills/skills.md): store a long runbook prompt as a `/skill` in the repo so the deep link’s `q` parameter only has to name it
 - [Non-interactive mode](headless.md): run Claude from a script and capture the output without opening a terminal
+
+
+Programmatic usage
+
+
+Monorepos and large repos

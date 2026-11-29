@@ -2,8 +2,8 @@
 title: "Manage costs effectively - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/costs"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-17T06:24:49Z"
-last_modified: "Tue, 17 Nov 2026 03:16:43 GMT"
+fetched_at: "2026-11-25T06:24:26Z"
+last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
 tags: ["billing", "claude-code", "cli"]
 ---
 
@@ -63,10 +63,10 @@ Claude Code charges by API token consumption. For subscription plan pricing (Pro
 
 The Session block in `/usage` shows API token usage and is intended for API users. Claude Pro, Max, and Ultra subscribers have usage included in their subscription, so the session cost figure isn’t relevant for billing purposes. Subscribers see plan usage bars, activity stats, and a usage breakdown on the same screen.
 
-Run `/usage` at the Claude Code prompt and look under the **Session** heading for your current session’s token usage. Claude Code computes the dollar figure locally from token counts at list price, unless a [`modelPricing`](../02-Claude-Code-CLI/settings-reference.md#modelpricing) table is in effect. An administrator sets one in your organization’s managed settings so the figure uses your contracted rates, and while a table is in effect the `Total cost` line carries the note `at your organization's configured rates`. The figure is an estimate, so for authoritative billing see [Manage costs for your organization](#manage-costs-for-your-organization).
+Run `/usage` at the Claude Code prompt and look under the **Session** heading for your current session’s token usage. Claude Code computes the dollar figure locally from token counts at list price, unless a [`modelPricing`](../02-Claude-Code-CLI/settings-reference.md#modelpricing) table is in effect. An administrator sets one in your organization’s managed settings so the figure uses your contracted rates, and while a table is in effect the `Estimated cost` line carries the note `at your organization's configured rates`. The figure is an estimate, so for authoritative billing see [Manage costs for your organization](#manage-costs-for-your-organization).
 
 ```python
-Total cost:            $0.55
+Estimated cost:        $0.55
 Total duration (API):  6m 20s
 Total duration (wall): 6h 33m 10s
 Total code changes:    0 lines added, 0 lines removed
@@ -197,7 +197,7 @@ Deploy it through managed settings
 
 Deliver it as [managed settings](../13-Enterprise-Admin/managed-settings.md): server-managed settings, an MDM policy, `managed-settings.json`, or a [policy helper](../13-Enterprise-Admin/managed-settings.md#compute-the-policy-with-a-helper-program). Claude Code ignores the key in user, project, and local settings and in `--settings`.
 
-To confirm the rates are in effect, run `/usage` in a session that has [received the managed settings](../13-Enterprise-Admin/managed-settings.md#read-the-source-in-%2Fstatus): the Session block’s `Total cost` line carries the note `at your organization's configured rates`. The figures are still estimates, not an invoice. The per-million-token prices in the `/model` picker stay at list price.
+To confirm the rates are in effect, run `/usage` in a session that has [received the managed settings](../13-Enterprise-Admin/managed-settings.md#read-the-source-in-%2Fstatus): the Session block’s `Estimated cost` line carries the note `at your organization's configured rates`. The figures are still estimates, not an invoice. The per-million-token prices in the `/model` picker stay at list price.
 
 ### [](#claude-for-teams-and-enterprise)Claude for Teams and Enterprise
 
@@ -208,13 +208,13 @@ On Claude for Teams and Enterprise plans, each member’s Claude Code usage draw
 - **Cap spend**: the seat allowance is the default ceiling. To let members continue past it, turn on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) and set spend limits at the organization, group, or individual member level.
 - **Pull per-user numbers**: on the Enterprise plan, the [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user usage and cost reports across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). On the Teams plan, export the [spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md), which lists token usage and estimated spend per user and per model.
 
-The [Claude Enterprise consumption guide](../13-Enterprise-Admin/claude-enterprise-consumption-guide.md) is the planning reference for admins. It explains how consumption differs across Claude chat, Claude Code, and Cowork, and gives per-user dollar starting points for budgeting. Budget more for a coding seat than a chat seat: each Claude Code turn carries file contents, tool calls, and multi-step reasoning, so one debugging session can consume more than a day of chat.
+The [Claude Enterprise consumption guide](../13-Enterprise-Admin/claude-enterprise-consumption-guide.md) is the planning reference for admins. It explains how consumption differs across Claude chat, Claude Code, and Cowork. Budget more for a coding seat than a chat seat: each Claude Code turn carries file contents, tool calls, and multi-step reasoning, so one debugging session can consume more than a day of chat.
 
 ### [](#claude-console)Claude Console
 
-API organizations manage Claude Code spend through [workspaces](../04-API-Reference/Guides/build-with-claude-workspaces.md). You can [set workspace spend limits](../04-API-Reference/Guides/build-with-claude-workspaces.md#workspace-limits) on total Claude Code spend and [view cost and usage reporting](../04-API-Reference/Guides/build-with-claude-workspaces.md#usage-and-cost-tracking) in the Console.
+API organizations manage Claude Code spend through [workspaces](../04-API-Reference/Guides/build-with-claude-workspaces.md). You can [set workspace spend limits](../04-API-Reference/Guides/build-with-claude-workspaces.md#workspace-limits) and [view cost and usage reporting](../04-API-Reference/Guides/build-with-claude-workspaces.md#usage-and-cost-tracking) in the Console.
 
-When you first authenticate Claude Code with your Claude Console account, a workspace called “Claude Code” is automatically created for you. This workspace provides centralized cost tracking and management for all Claude Code usage in your organization. You cannot create API keys for this workspace; it is exclusively for Claude Code authentication and usage.For organizations with custom rate limits, Claude Code traffic in this workspace counts toward your organization’s overall API rate limits. You can set a [workspace rate limit](../04-API-Reference/Endpoints/rate-limits.md#setting-lower-limits-for-workspaces) on this workspace’s Limits page in the Claude Console to cap Claude Code’s share and protect other production workloads.
+The first time a member signs in and Claude Code [creates an API key](../02-Claude-Code-CLI/authentication.md#sign-in-without-an-api-key) for them, a workspace called “Claude Code” is automatically created in your Console organization. You can’t create API keys for this workspace yourself; it is exclusively for Claude Code authentication and usage.For organizations with custom rate limits, Claude Code traffic in this workspace counts toward your organization’s overall API rate limits. You can set a [rate limit for this workspace](../04-API-Reference/Endpoints/rate-limits.md#setting-lower-limits-for-workspaces) on the [Rate limits page](../04-API-Reference/Other/playground.md) in the Claude Console to cap the workspace’s share and protect other production workloads.
 
 For per-user reporting, the [Console dashboard](../04-API-Reference/Other/playground.md) shows spend and lines accepted per member, and the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) returns daily per-user metrics programmatically with an [Admin API key](../04-API-Reference/Other/playground.md). See [analytics for API customers](../13-Enterprise-Admin/analytics.md#access-analytics-for-api-customers).
 
@@ -307,7 +307,7 @@ Custom [hooks](../07-Hooks/hooks.md) can preprocess data before Claude sees it. 
 
 - filter-test-output.sh
 
-Add this to your [settings.json](../02-Claude-Code-CLI/settings.md#where-settings-live) to run the hook before every Bash command:
+Add this to your [settings.json](../02-Claude-Code-CLI/settings.md#where-settings-live) to run the hook before every Bash tool call:
 
 ```python
 {
@@ -403,3 +403,9 @@ Claude Code regularly receives updates that may change how features work, includ
 - **Console (API) billing**: sign in at [platform.claude.com](../04-API-Reference/Other/playground.md), click your initials, and select **Get help**
 
 See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the full flow, including who can reach a human agent on each plan.
+
+
+Monitoring
+
+
+Track team usage with analytics

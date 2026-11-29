@@ -2,7 +2,7 @@
 title: "Using the CLI - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:01Z"
+fetched_at: "2026-11-28T06:35:32Z"
 tags: ["api", "cli"]
 ---
 
@@ -24,7 +24,7 @@ This page covers the `ant` CLI’s input and output mechanics that apply across 
 
 Commands follow a `resource action` pattern. Nested resources use colons:
 
-``` block
+```
 ant <resource>[:<subresource>] <action> [flags]
 ```
 
@@ -57,6 +57,7 @@ ant beta:sessions:events list --session-id session_01...
 | `--workspace-id` | Optional. Workspace ID (`wrkspc_...`) to send as the `anthropic-workspace-id` header, for API keys that aren’t scoped to a workspace (equivalent to setting `ANTHROPIC_WORKSPACE_ID`). See [Select a workspace](manage-claude-authentication.md#select-a-workspace). [Admin API](manage-claude-admin-api.md) commands take their own `--workspace-id`, which names the workspace they manage instead. |
 | `--debug` | Print full HTTP request and response to stderr |
 | `--format-error`, `--transform-error` | Same as `--format` and `--transform` but applied to [error responses](cli-sdks-libraries-cli-scripting.md#inspect-errors) |
+| `--google-cloud-*` | Settings for [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). Use them instead of `--workspace-id` and `--base-url`. The flags are `--google-cloud-project`, `--google-cloud-workspace-id`, `--google-cloud-location`, and `--google-cloud-base-url`. For defaults and environment variables, see that page’s [Project, location, and workspace resolution](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#project-location-and-workspace-resolution) section. |
 
 ## Output formats
 
@@ -181,6 +182,12 @@ YAML
 ```
 
 
+
+The CLI expands [file references](#file-references), such as `@./notes.txt`, in a stdin document: it reads the files that the document names and sends their contents in the request.
+
+
+
+A stdin document can name any file that you can read. Use one only if you trust its source as much as your own command line.
 
 ### File references
 

@@ -2,7 +2,7 @@
 title: "Update User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:28Z"
+fetched_at: "2026-11-28T06:35:59Z"
 tags: ["api"]
 ---
 
@@ -24,7 +24,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles/{user_profile_id}
 
-Update User Profile
+Change the details of a user profile, leaving the fields that you don't send as they are.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md#update-a-profile) for how each field is updated.
 
 ##### Path parameters
 
@@ -244,6 +246,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -447,6 +461,10 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -480,6 +498,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

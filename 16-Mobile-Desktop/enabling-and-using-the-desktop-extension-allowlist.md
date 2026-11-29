@@ -2,7 +2,7 @@
 title: "Enabling and using the desktop extension allowlist | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12592343-enabling-and-using-the-desktop-extension-allowlist"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-18T06:27:47Z"
+fetched_at: "2026-11-29T06:23:36Z"
 tags: ["desktop"]
 ---
 
@@ -33,7 +33,7 @@ The desktop extension allowlist is disabled by default, so an organization Owner
 5.  Toggle **Allowlist** on:
 
 
-On the Enterprise plan, you can also choose "Block all desktop extensions" under the allowlist switch, which turns off installed extensions, even those on your list, and stops new installs. Learn more in **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**.
+On the Enterprise plan, you can also choose "Block all desktop extensions" under the allowlist switch, which turns off installed extensions, even those on your list, and stops new installs. Learn more in **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
 
 ## What happens after enabling the allowlist?
 

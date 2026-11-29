@@ -2,8 +2,8 @@
 title: "Monitoring - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/monitoring-usage"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-18T06:27:35Z"
-last_modified: "Wed, 18 Nov 2026 02:20:12 GMT"
+fetched_at: "2026-11-29T06:23:17Z"
+last_modified: "Sun, 29 Nov 2026 01:34:17 GMT"
 tags: ["bedrock", "claude-code", "enterprise", "security"]
 ---
 
@@ -18,6 +18,8 @@ Back to top
   - [Common configuration variables](#common-configuration-variables)
   - [mTLS authentication](#mtls-authentication)
   - [Metrics cardinality control](#metrics-cardinality-control)
+  - [Identify the machine a session ran on](#identify-the-machine-a-session-ran-on)
+  - [Troubleshoot missing host attributes](#troubleshoot-missing-host-attributes)
   - [Traces (beta)](#traces-beta)
   - [Span hierarchy](#span-hierarchy)
   - [Span attributes](#span-attributes)
@@ -27,6 +29,7 @@ Back to top
   - [Refresh behavior](#refresh-behavior)
   - [Multi-team organization support](#multi-team-organization-support)
   - [Attribute telemetry to Desktop SSH sessions](#attribute-telemetry-to-desktop-ssh-sessions)
+  - [Name each remote machine in a custom attribute](#name-each-remote-machine-in-a-custom-attribute)
   - [Example configurations](#example-configurations)
 - [Telemetry from cloud sessions and Claude Tag](#telemetry-from-cloud-sessions-and-claude-tag)
   - [Attribute telemetry to cloud sessions](#attribute-telemetry-to-cloud-sessions)
@@ -203,8 +206,9 @@ These variables configure exporters, endpoints, and export behavior for all depl
 | `OTEL_LOG_TOOL_DETAILS` | Enable logging of tool parameters and input arguments in tool events and trace span attributes: Bash commands, MCP server and tool names, skill names, user-authored workflow names, and tool input. Also enables custom, plugin, and MCP command names on `user_prompt` events, and real agent, skill, plugin, and MCP server and tool names on the [cost and token counters](#cost-counter) (default: disabled). For Claude Desktop’s built-in servers, in sessions Claude Desktop owns, `mcp_server_name`/`mcp_tool_name` emit on `tool_decision`/`tool_result` even with the flag off. The exception requires Claude Code v2.1.214 or later | `1` to enable |
 | `OTEL_LOG_TOOL_CONTENT` | Enable logging of tool content in the [`tool.output` span event](#tool-output-span-event) (default: disabled). Span attributes carry tool content under [their own gates](#new-context-gates). Requires [tracing](#traces-beta). Content is truncated at the content limit (60 KB by default) | `1` to enable |
 | `OTEL_LOG_MANAGED_SETTINGS` | Add the redacted managed settings, and a SHA-256 digest of the settings before redaction, to [managed settings resolved](#managed-settings-resolved-event) events (default: disabled). A value in project or local settings doesn’t turn it on. Requires Claude Code v2.1.274 or later | `1` to enable |
-| `OTEL_LOG_RAW_API_BODIES` | Emit the full Anthropic Messages API request and response JSON as `api_request_body` / `api_response_body` log events (default: disabled). Bodies include the entire conversation history. Enabling this implies consent to everything `OTEL_LOG_USER_PROMPTS`, `OTEL_LOG_TOOL_DETAILS`, and `OTEL_LOG_TOOL_CONTENT` would reveal | `1` for inline bodies truncated at the content limit (60 KB by default), or `file:<dir>` for untruncated bodies on disk with a `body_ref` pointer in the event |
+| `OTEL_LOG_RAW_API_BODIES` | Emit the full Anthropic Messages API request and response JSON as `api_request_body` / `api_response_body` log events (default: disabled). Bodies can include the entire conversation history. Enabling this implies consent to everything `OTEL_LOG_USER_PROMPTS`, `OTEL_LOG_TOOL_DETAILS`, and `OTEL_LOG_TOOL_CONTENT` would reveal | `1` for inline bodies truncated at the content limit (60 KB by default), or `file:<dir>` for untruncated bodies on disk with a `body_ref` pointer in the event |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | Content limit: the maximum length of content-bearing attributes such as model responses, tool content, system prompts, and raw API bodies, truncation marker included, in UTF-16 code units (default: 61440, i.e. 60 KB). The default is sized for backends that cap attribute values at 64 KB; raise it only if your backend accepts larger values, or lower it to cut telemetry volume. When an OpenTelemetry SDK attribute limit, `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` or one of its logrecord and span variants, is set lower, Claude Code truncates at that smaller value so the `[TRUNCATED ...]` marker stays within the SDK limit | `262144` |
+| `OTEL_RESOURCE_INCLUDE_HOST` | Add the machine’s name and ID to the resource attributes of metrics, events, and traces (default: disabled). See [Identify the machine a session ran on](#identify-the-machine-a-session-ran-on). Requires Claude Code v2.1.326 or later | `1` to enable |
 | `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE` | Metrics temporality preference (default: `delta`). Set to `cumulative` if your backend expects cumulative temporality | `delta`, `cumulative` |
 | `CLAUDE_CODE_OTEL_HEADERS_HELPER_DEBOUNCE_MS` | Interval for refreshing dynamic headers (default: 1740000ms / 29 minutes) | `900000` |
 
@@ -235,6 +239,39 @@ The following environment variables control which attributes are included in met
 | `OTEL_METRICS_INCLUDE_REPOSITORY` | Include `vcs.*` [repository identity attributes](#repository-attributes) on metrics and events. Requires Claude Code v2.1.269 or later | `false` | `true` |
 
 Lower cardinality generally means better performance and lower storage costs but less granular data for analysis.
+
+### [](#identify-the-machine-a-session-ran-on)Identify the machine a session ran on
+
+To see which machine each session ran on, set `OTEL_RESOURCE_INCLUDE_HOST=1` on Claude Code v2.1.326 or later. Set it under `env` in [managed settings](managed-settings.md) or user settings, or in the shell you start `claude` from, not in [project or local settings](../02-Claude-Code-CLI/settings-reference.md#variables-claude-code-ignores-in-env). The following example sets it in a settings file:
+
+```python
+{
+  "env": {
+    "OTEL_RESOURCE_INCLUDE_HOST": "1"
+  }
+}
+```
+
+The attributes `host.name` and `host.id` then appear in the resource block of metrics, events, and traces, not on metric datapoints:
+
+- `host.name`: the machine’s host name
+- `host.id`: the operating system’s machine ID, not hashed. That’s the contents of `/etc/machine-id` on Linux, `IOPlatformUUID` on macOS, and the `MachineGuid` registry value on Windows. It’s left out when Claude Code can’t read one, for example in a container whose image has no machine ID.
+
+Both attributes name the machine that Claude Code runs on. In a Desktop SSH session that’s the remote machine, so set the variable there: see [Attribute telemetry to Desktop SSH sessions](#attribute-telemetry-to-desktop-ssh-sessions). In a container, `host.name` is the container’s own host name, so to name the machine that runs the container, declare the name yourself in [`OTEL_RESOURCE_ATTRIBUTES`](#multi-team-organization-support).
+
+#### [](#troubleshoot-missing-host-attributes)Troubleshoot missing host attributes
+
+If `host.name` and `host.id` are missing, check where and when you set `OTEL_RESOURCE_INCLUDE_HOST` and what started the session. Then check your exporter and endpoint variables and how your backend shows resource attributes:
+
+- **The session’s Claude Code is older than v2.1.326**: update it
+- **You set the variable only in project or local settings**: set it in managed settings, user settings, or your shell. Run `/status` to see which variables Claude Code ignored.
+- **The variable is `0` in a managed or user settings file**: if you set `1` [in your shell or in a lower-precedence file](../02-Claude-Code-CLI/settings-reference.md#how-env-values-interact-with-your-shell), the `0` still applies. Change the `0`, or ask your administrator if it’s in managed settings.
+- **You set the variable after the session started**: start a new session, because Claude Code reads it once at startup
+- **The desktop app started the session**: a local session gets some variables from your shell profile, but not this one, so set it in managed or user settings. For a Desktop SSH session, set it on the remote machine: see [Attribute telemetry to Desktop SSH sessions](#attribute-telemetry-to-desktop-ssh-sessions).
+- **The session is a cloud session in an Anthropic-hosted environment**: the attributes aren’t added there. To tell cloud sessions apart, see [Attribute telemetry to cloud sessions](#attribute-telemetry-to-cloud-sessions).
+- **Any exporter variable lists `console`**: remove `console` from `OTEL_METRICS_EXPORTER`, `OTEL_LOGS_EXPORTER`, and `OTEL_TRACES_EXPORTER`, and the attributes arrive at your other exporters
+- **A per-signal endpoint variable, such as `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT`, isn’t a URL**: write a bare `10.0.0.1:4317` as a URL, such as `http://10.0.0.1:4317`
+- **Your metrics backend doesn’t surface resource attributes**: with the `prometheus` exporter, look for the `host_name` and `host_id` labels of the `target_info` metric. Otherwise, look in the resource block of events and traces, or declare the name yourself in [`OTEL_RESOURCE_ATTRIBUTES`](#multi-team-organization-support), which by default also reaches metric datapoints.
 
 ### [](#traces-beta)Traces (beta)
 
@@ -338,7 +375,7 @@ Each retry attempt is also recorded as a `gen_ai.request.attempt` span event wit
 **`tool.output` span event on `claude_code.tool`** If you set `OTEL_LOG_TOOL_CONTENT=1`, Read and Bash calls can record a `tool.output` span event on the `claude_code.tool` span. Edit and Write calls record one only when you also set `OTEL_LOG_TOOL_DETAILS=1`. That variable isn’t scoped to those two tools, so check its [row in the configuration table](#common-configuration-variables) for the arguments it adds elsewhere. MCP tools, WebFetch, and WebSearch record this event too, on Claude Code v2.1.283 or later. Claude Code writes this event from a tool call’s successful return, so a call that raises an error records nothing, whatever the tool. Among the calls that do return, it records no `tool.output` event for:
 
 - A call to any tool other than Read, Edit, Write, Bash, WebFetch, WebSearch, and MCP tools
-- A Read that returns anything other than file text, such as an image, a PDF, or a re-read of a file whose contents haven’t changed
+- A Read that returns anything other than file text, such as an image or a PDF
 - An Edit or Write call, unless you also set `OTEL_LOG_TOOL_DETAILS=1`
 - A WebFetch or WebSearch call that Claude Code moved to the background while it ran so that a waiting message could reach Claude. The result that arrives later isn’t recorded either. To learn when Claude Code moves a call, see [When Claude Code sends what you queued](../02-Claude-Code-CLI/interactive-mode.md#when-claude-code-sends-what-you-queued) for the terminal and the [`priority` field](../05-Agent-SDK/agent-sdk-typescript.md#sdkusermessage) for Agent SDK sessions
 
@@ -485,7 +522,11 @@ Wrapping values in quotes doesn’t escape spaces.
 
 ### [](#attribute-telemetry-to-desktop-ssh-sessions)Attribute telemetry to Desktop SSH sessions
 
-To see which remote machine a [Desktop SSH session](../16-Mobile-Desktop/desktop.md#ssh-sessions) ran on, name each machine in a custom attribute. Metrics and events don’t name the machine a session ran on. On each remote machine, add [`OTEL_RESOURCE_ATTRIBUTES`](#multi-team-organization-support) to the `env` block that turns telemetry on, in the [managed settings file the session reads](../16-Mobile-Desktop/desktop.md#managed-settings). Write the name out in each machine’s file. Claude Code doesn’t expand the value, so `host.name=$(hostname)` arrives as those characters. The following example names the machine `build-7`:
+To see which remote machine a [Desktop SSH session](../16-Mobile-Desktop/desktop.md#ssh-sessions) ran on, either set [`OTEL_RESOURCE_INCLUDE_HOST=1`](#identify-the-machine-a-session-ran-on) or [name each machine in a custom attribute](#name-each-remote-machine-in-a-custom-attribute). Choose the custom attribute if you need the name on metric datapoints: with `OTEL_RESOURCE_INCLUDE_HOST=1`, `host.name` appears in the resource block only. Set `OTEL_RESOURCE_INCLUDE_HOST` on the remote machine, in the `env` block that turns telemetry on, in the [managed settings file the session reads](../16-Mobile-Desktop/desktop.md#managed-settings). The [copy of Claude Code that the session runs](../16-Mobile-Desktop/desktop.md#files-and-processes-on-the-remote-machine) must be v2.1.326 or later. If `host.name` and `host.id` don’t arrive, see [Troubleshoot missing host attributes](#troubleshoot-missing-host-attributes).
+
+#### [](#name-each-remote-machine-in-a-custom-attribute)Name each remote machine in a custom attribute
+
+On each remote machine, add [`OTEL_RESOURCE_ATTRIBUTES`](#multi-team-organization-support) to the `env` block that turns telemetry on, in the [managed settings file the session reads](../16-Mobile-Desktop/desktop.md#managed-settings). Write the name out in each machine’s file. Claude Code doesn’t expand the value, so `host.name=$(hostname)` arrives as those characters. The following example names the machine `build-7`:
 
 ```python
 {
@@ -500,11 +541,11 @@ To see which remote machine a [Desktop SSH session](../16-Mobile-Desktop/desktop
 }
 ```
 
-When nothing else sets the variable, `host.name` arrives in the resource block, in Desktop SSH sessions and in the CLI on that machine. For where else custom attributes appear, see [Multi-team organization support](#multi-team-organization-support). If the name doesn’t arrive, check for one of these causes:
+`host.name` arrives in the resource block and, by default, on metric datapoints and events. Desktop SSH sessions and the CLI on that machine both send it. To keep it off datapoints, see [Multi-team organization support](#multi-team-organization-support). If the name that you set in `OTEL_RESOURCE_ATTRIBUTES` doesn’t arrive, check for one of these causes:
 
 - **You set it on the computer that runs Desktop**: Desktop doesn’t pass a value you set there to the SSH session
 - **You exported it in `/etc/profile` or another file that only login shells read**: the name arrives when you run `claude` from a login shell, but not in a Desktop SSH session. Desktop doesn’t start Claude Code through a login shell. Set the variable under `env` in the [managed settings file](../16-Mobile-Desktop/desktop.md#managed-settings) on the remote machine instead.
-- **A value has a space inside it**: Claude Code then copies none of the keys onto events or datapoints. To see which value has the space, run `/status` in a session on the remote machine. [Take the space out of the value](#multi-team-organization-support).
+- **A value has a space inside it**: Claude Code can then leave `host.name` off events and datapoints. To see which value has the space, run `/status` in a session on the remote machine. [Take the space out of the value](#multi-team-organization-support).
 - **Something else already sets the variable**: in a session that the desktop app starts, a variable already set in the launch environment [takes precedence over settings files](../02-Claude-Code-CLI/settings-reference.md#how-env-values-interact-with-your-shell). The [debug log](../02-Claude-Code-CLI/debug-your-config.md) can name an ignored variable. When a third-party Desktop deployment [names an OTLP endpoint](#how-managed-settings-lock-the-otlp-destination) in the environment it provides, that environment carries Desktop’s own `OTEL_RESOURCE_ATTRIBUTES`.
 
 ### [](#example-configurations)Example configurations
@@ -746,7 +787,7 @@ When a user submits a prompt, Claude Code may make multiple API calls and run se
 |----|----|
 | `prompt.id` | UUID v4 identifier linking all events produced while processing a single user prompt |
 | `event.sequence` | 0-based counter for ordering events, counted per Claude Code process rather than per session |
-| `message.uuid` | UUID of the message as persisted in the session transcript, the `~/.claude/projects/*/*.jsonl` files. Present on `assistant_response`, on `api_response_body`, and on `user_prompt` except for command dispatches, which can produce zero or many messages. On `assistant_response` and `api_response_body`, this is the response’s final transcript entry, which the next turn’s `parentUuid` chains from. Requires Claude Code v2.1.274 or later on `api_response_body` |
+| `message.uuid` | UUID of the message as persisted in the session transcript, the `~/.claude/projects/*/*.jsonl` files. Present on `assistant_response`, on `api_response_body`, and on `user_prompt` except for command dispatches, which can produce zero or many messages. On `api_response_body`, and on an `assistant_response` event [without a `tool_use_id`](#assistant-response-event), this is the response’s final transcript entry, which the next turn’s `parentUuid` chains from. Requires Claude Code v2.1.274 or later on `api_response_body` |
 | `request_id` | Server-assigned ID of the API request, read from the `request-id` response header, such as `req_011...`. On a response with no `request-id` header, as on [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md), the value comes from the `x-amzn-requestid` header instead. Present on `api_request`, `api_error`, `api_refusal`, `assistant_response`, `api_response_body`, [`tool_result`](#tool-result-event), and [`tool_decision`](#tool-decision-event) when the response carries either header. Matches the same attribute on the `llm_request` trace span. The `x-amzn-requestid` source requires Claude Code v2.1.282 or later |
 | `client_request_id` | Client-generated UUID sent as the `x-client-request-id` request header. Present on `api_request` and `api_error` on first-party API connections; absent on third-party provider backends and when the request was retried through the non-streaming fallback. Pairs a request with its response and remains available for failures such as timeouts that never produced a server `request_id`. Matches the same attribute on the `llm_request` trace span |
 
@@ -754,7 +795,7 @@ To trace all activity triggered by a single prompt, filter your events by a spec
 
 - `message.uuid` on `user_prompt`, `assistant_response`, and `api_response_body`
 - `request_id` on the API events, persisted as `requestId` on the transcript’s assistant entries
-- `tool_use_id` on `tool_result` and `tool_decision` events, and on `safety_event` events except those for the [end of a turn](#safety-event)
+- `tool_use_id` on `tool_result` and `tool_decision` events, on [`assistant_response`](#assistant-response-event) events for messages sent with a tool, and on `safety_event` events except those for the [end of a turn](#safety-event)
 
 #### [](#user-prompt-event)User prompt event
 
@@ -773,7 +814,12 @@ Logged when a prompt is submitted, including on turns Claude Code starts on its 
 
 #### [](#assistant-response-event)Assistant response event
 
-Logged after each API request that returns text content from the model. Only the response’s text blocks are included; thinking blocks and tool-use blocks are excluded. **Event Name**: `claude_code.assistant_response` **Attributes**:
+An `assistant_response` event holds either the text of an API response or a message that Claude wrote to the user by calling a tool. The `tool_use_id` attribute tells you which:
+
+- **Text reply, no `tool_use_id`**: logged after each API request that returns text content from the model. Only the response’s text blocks are included; thinking blocks and tool-use blocks are excluded.
+- **Message sent with a tool, has `tool_use_id`**: `response` holds the message text from a successful call to `SendUserMessage` or Cowork’s `mcp__cowork__send_user_message`. Claude Code logs the event before [`PostToolUse`](../07-Hooks/hooks.md#posttooluse) hooks run. Requires Claude Code v2.1.332 or later.
+
+You receive `assistant_response` events with `tool_use_id` only while you include response text, as described under `response`. **Event Name**: `claude_code.assistant_response` **Attributes**:
 
 - All [standard attributes](#standard-attributes)
 - `event.name`: `"assistant_response"`
@@ -782,8 +828,9 @@ Logged after each API request that returns text content from the model. Only the
 - `response_length`: Length of the response text in characters
 - `response`: Response text, truncated at the content limit (60 KB by default). Redacted to `<REDACTED>` by default. Set `OTEL_LOG_ASSISTANT_RESPONSES=1` to include it. When `OTEL_LOG_ASSISTANT_RESPONSES` is unset, `OTEL_LOG_USER_PROMPTS` controls it instead, so set `OTEL_LOG_ASSISTANT_RESPONSES=0` to keep responses redacted while prompt logging is on
 - `model`: Model identifier (for example, “claude-sonnet-5”)
-- `request_id`: API request ID, described under [Event correlation attributes](#event-correlation-attributes)
-- `message.uuid`: UUID of the response’s final transcript entry. An API response is persisted as one transcript entry per content block; this is the last one, which the next turn’s `parentUuid` chains from.
+- `request_id`: API request ID, described under [Event correlation attributes](#event-correlation-attributes). On an event with `tool_use_id`, this is the ID of the API response that held the call. When that response also has text, both kinds of event share one `request_id`
+- `tool_use_id`: Present only on an event for a message sent with a tool. Same value as on the call’s [tool result event](#tool-result-event)
+- `message.uuid`: UUID of a transcript entry. An API response is persisted as one transcript entry per content block. For a text reply, this is the last one, which the next turn’s `parentUuid` chains from. For an event with `tool_use_id`, this is the entry that holds the tool call.
 - `query_source`: Subsystem that issued the request, such as `"repl_main_thread"`, `"compact"`, or a subagent name
 
 #### [](#tool-result-event)Tool result event
@@ -796,7 +843,7 @@ Logged when a tool completes execution. Not emitted if the tool call was rejecte
 - `event.sequence`: per-process counter for ordering events, described under [Event correlation attributes](#event-correlation-attributes)
 - `tool_name`: Name of the tool
 - `tool_use_id`: Unique identifier for this tool invocation. Matches the `tool_use_id` passed to hooks, allowing correlation between OTel events and hook-captured data.
-- `request_id`: the [`request_id`](#event-correlation-attributes) of the API response that contained this tool call, so you can join the call to that response’s API events. Absent when that response had no request ID, or when no API response contained the call. Requires Claude Code v2.1.310 or later
+- `request_id`: the [`request_id`](#event-correlation-attributes) of the API response that contained this tool call or the [Code Mode](../02-Claude-Code-CLI/code-mode.md#monitor-code-mode-with-opentelemetry) code that made it. Use it to join the call to that response’s API events. Absent when that response had no request ID, or when no API response contained the call or its code. Requires Claude Code v2.1.310 or later
 - `success`: `"true"` or `"false"`
 - `duration_ms`: Execution time in milliseconds
 - `error_type`: Error category string when the tool failed, such as `"Error:ENOENT"` or `"ShellError"`
@@ -924,7 +971,7 @@ Logged when a tool permission decision is made (accept/reject). **Event Name**: 
 - `event.sequence`: per-process counter for ordering events, described under [Event correlation attributes](#event-correlation-attributes)
 - `tool_name`: Name of the tool (for example, “Read”, “Edit”, “Write”, “NotebookEdit”)
 - `tool_use_id`: Unique identifier for this tool invocation. Matches the `tool_use_id` passed to hooks, allowing correlation between OTel events and hook-captured data.
-- `request_id`: the [`request_id`](#event-correlation-attributes) of the API response that contained this tool call, so you can join the call to that response’s API events. Absent when that response had no request ID, or when no API response contained the call. Requires Claude Code v2.1.310 or later
+- `request_id`: the [`request_id`](#event-correlation-attributes) of the API response that contained this tool call or the [Code Mode](../02-Claude-Code-CLI/code-mode.md#monitor-code-mode-with-opentelemetry) code that made it. Use it to join the call to that response’s API events. Absent when that response had no request ID, or when no API response contained the call or its code. Requires Claude Code v2.1.310 or later
 - `decision`: Either `"accept"` or `"reject"`
 - `tool_source`: Always present. The tool’s provenance, as a closed set of CLI-authored values:
   - `"builtin"`: the CLI’s own tools
@@ -956,6 +1003,7 @@ Logged when a tool permission decision is made (accept/reject). **Event Name**: 
   The attribute also appears on plan mode calls when [the classifier reviews commands in plan mode](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode). The attribute is absent in these cases:
   - An allow or deny [permission rule](../02-Claude-Code-CLI/permissions.md#manage-permissions) decided the call
   - Claude Code approved the call in auto mode without asking the classifier
+  - In [Code Mode](../02-Claude-Code-CLI/code-mode.md#monitor-code-mode-with-opentelemetry), the classifier’s review of the code covered the call
   - The user answered the prompt Claude Code showed after [repeated blocks](../02-Claude-Code-CLI/permission-modes.md#repeated-block-thresholds)
   - In a `-p` run without `--permission-prompt-tool`, Claude Code denied the call after repeated blocks because there was nobody to answer a prompt. That event reports `decision` as `"reject"` and `source` as `"config"`
 - `classifier_category` (when `OTEL_LOG_TOOL_DETAILS=1`): The name of the [policy](../02-Claude-Code-CLI/auto-mode-config.md#fix-a-policy-denial) or [built-in rule](../02-Claude-Code-CLI/auto-mode-config.md#inspect-the-defaults-and-your-effective-config) the classifier named when it blocked the call, in lowercase with underscores, such as `"data_exfiltration"` for the Data Exfiltration rule. Requires Claude Code v2.1.301 or later. The attribute is present when both of these hold:
@@ -1265,7 +1313,7 @@ Logged when all hooks for a hook event have finished. **Event Name**: `claude_co
 
 #### [](#hook-plugin-metrics-event)Hook plugin metrics event
 
-Logged when an official-marketplace plugin hook emits per-invocation metrics. Only plugins installed from an official Anthropic marketplace can emit these. Third-party marketplace plugins and user-configured hooks don’t emit to this event. Use this event to monitor plugin behavior such as finding rates, costs, and durations from your own observability stack. **Event Name**: `claude_code.hook_plugin_metrics` **Attributes**:
+Logged when an official-marketplace plugin hook emits per-invocation metrics. Only plugins installed from an official Anthropic marketplace can emit these. Use this event to monitor plugin behavior such as finding rates, costs, and durations from your own observability stack. **Event Name**: `claude_code.hook_plugin_metrics` **Attributes**:
 
 - All [standard attributes](#standard-attributes)
 - `event.name`: `"hook_plugin_metrics"`
@@ -1304,7 +1352,7 @@ Logged when a [subagent](../09-Agents-Patterns/sub-agents.md) finishes and retur
 - `is_built_in`: Whether the subagent is a built-in agent type
 - `is_async`: Whether the subagent ran in the [background](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background)
 - `total_tokens`: The token footprint of the subagent’s final API request: that one request’s input, cache creation, cache read, and output tokens, roughly the subagent’s context size at completion. Not a sum across the run
-- `total_tool_uses`: Number of tool calls the subagent made across the whole run
+- `total_tool_uses`: Number of tool calls the subagent made across the whole run, excluding [`SubagentHandback`](../02-Claude-Code-CLI/tools-reference.md)
 - `duration_ms`: Run time in milliseconds
 - `model`: The model the subagent was resolved to run
 - `final_model`: The model that produced the subagent’s final response, which differs from `model` after a mid-run switch such as a fallback
@@ -1330,7 +1378,7 @@ Logged when a session quality survey is shown or answered. See [Session quality 
 Logged once per run of the retention cleanup sweep, which deletes [session transcripts and other application data](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically) older than the [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays) setting. Claude Code runs the sweep in the background at most once per session, and a run that deletes nothing still emits the event. If Claude Code ran the sweep in any session on the same machine in the last 24 hours, it delays this session’s sweep by at least 10 minutes, so a session that exits sooner emits nothing. When you run `claude -p` with `--bare`, Claude Code doesn’t run the sweep and emits nothing. Like every OTel event on this page, it goes only to the telemetry backend you configure. Requires Claude Code v2.1.227 or later. Read `result` to see whether the sweep ran:
 
 - `"complete"`: the sweep ran, and the event carries its counts
-- `"skipped"`: Claude Code couldn’t safely determine the retention period, so it paused the sweep and the event carries no counts. If `skip_reason` is `"settings_unknowable"` or `"settings_invalid_key_set"`, fix the settings error that `/status` reports on that machine so a later session can run the sweep
+- `"skipped"`: Claude Code couldn’t safely determine the retention period, so it paused the sweep and the event carries no counts. If `skip_reason` is `"settings_unknowable"` or `"settings_invalid_key_set"`, fix any settings error that `/status` reports on that machine so a later session can run the sweep
 
 When [managed settings](server-managed-settings.md) set `cleanupPeriodDays`, the managed value pins the retention period and the sweep runs even when a settings file in a lower-priority scope is broken or invalid. **Event Name**: `claude_code.retention_sweep` **Attributes**:
 
@@ -1343,7 +1391,7 @@ When [managed settings](server-managed-settings.md) set `cleanupPeriodDays`, the
 - `used_default`: `"true"` when `period_days` fell back to `30`, `"false"` otherwise. On complete events, `"true"` means the 30-day default applied
 - `skip_reason`: Why Claude Code paused the sweep. Present only when `result` is `"skipped"`:
   - `"user_source_disabled"`: User settings are excluded, for example by the [`--setting-sources`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) flag or the SDK’s [`settingSources`](../05-Agent-SDK/agent-sdk-typescript.md#options) option, and no enabled source provides `cleanupPeriodDays`
-  - `"settings_unknowable"`: A settings file couldn’t be read or parsed, so `cleanupPeriodDays` or `desktopSessionCleanupPeriodDays` may be set to a value Claude Code can’t see
+  - `"settings_unknowable"`: A settings source couldn’t be read or parsed, so `cleanupPeriodDays` or `desktopSessionCleanupPeriodDays` may be set to a value Claude Code can’t see
   - `"settings_invalid_key_set"`: Settings have validation errors and `cleanupPeriodDays` or `desktopSessionCleanupPeriodDays` is explicitly set, so falling back to the default could delete or keep files against that setting
   - `"remote_settings_unknowable"`: A session in Claude Desktop’s Code tab on a third-party deployment requested [server-managed settings](server-managed-settings.md). It received no usable response, so `cleanupPeriodDays` may be set to a value Claude Code can’t see
 - `transcripts_deleted`: Number of session transcripts, the top-level `~/.claude/projects/*/*.jsonl` files, that the sweep deleted
@@ -1376,7 +1424,7 @@ In an interactive session in a folder you haven’t [trusted](../02-Claude-Code-
   - `"force_refresh_failed"`: the settings fetch that [`forceRemoteSettingsRefresh`](../02-Claude-Code-CLI/settings-reference.md#forceremotesettingsrefresh) requires failed
   - `"gateway_rejected"`: a [Claude apps gateway](claude-apps-gateway.md) answered the managed settings load with HTTP 403
   - `"version_below_minimum"`: this version of Claude Code is below [`requiredMinimumVersion`](../02-Claude-Code-CLI/settings-reference.md#requiredminimumversion) or above [`requiredMaximumVersion`](../02-Claude-Code-CLI/settings-reference.md#requiredmaximumversion)
-  - `"_OTHER"`: the Claude apps gateway managed settings load failed for another reason
+  - `"_OTHER"`: a cause that has no dedicated value, such as a gateway settings load that failed for another reason
 - `managed_settings.sources`: every managed source that delivers at least one [policy key](managed-settings.md#how-claude-code-combines-managed-sources), highest priority first, including sources whose keys don’t take effect under `first-wins`. Values are `"remote"`, `"plist"` or `"hklm"` for the MDM or OS-level policy, `"file"` for managed settings files and drop-ins, `"parent"` when an [embedding host](managed-settings.md#let-an-embedding-host-add-policy) supplies settings, and `"hkcu"` for the [Windows HKCU registry value](managed-settings.md#where-each-mechanism-stores-the-policy) when Claude Code [reads it](managed-settings.md#how-claude-code-combines-managed-sources). A source that carries only control keys, or that Claude Code couldn’t read, isn’t listed. Emitted as an array of strings, empty when no managed source delivers a policy key
 - `managed_settings.source_behavior`: the [`managedSourcesBehavior`](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior) value Claude Code read, `"first-wins"` or `"merge"`. `"first-wins"` when no source sets the key
 - `managed_settings.helper.state`: state of the policy helper that the selected MDM or file source configures:
@@ -1386,7 +1434,7 @@ In an interactive session in a folder you haven’t [trusted](../02-Claude-Code-
 - `managed_settings.helper.applied`: `"output"` while the helper’s own output serves as the managed settings, `"none"` when it doesn’t
 - `managed_settings.helper.entry`: `"policyHelper"` when Claude Code selected a [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper). Absent when it selected no helper
 - `managed_settings.helper.path`: the helper’s configured [`path`](../02-Claude-Code-CLI/settings-reference.md#policyhelper-path). Present whenever Claude Code selected a helper, whether or not `OTEL_LOG_MANAGED_SETTINGS` is set
-- `managed_settings.resolved_sha256` (when `OTEL_LOG_MANAGED_SETTINGS=1`): SHA-256 of the resolved managed settings before redaction, serialized as JSON with keys sorted recursively and no whitespace. Machines with the same digest run the same policy. Claude Code sends the digest only with the opt-in because a short policy can be recovered by hashing guesses. Absent when no managed settings resolved, and on `refused` events
+- `managed_settings.resolved_sha256` (when `OTEL_LOG_MANAGED_SETTINGS=1`): SHA-256 of the resolved managed settings before redaction, serialized as JSON with keys sorted recursively and no whitespace. Machines with the same digest resolved the same managed settings. The event carries the digest only with the opt-in because a short policy can be recovered by hashing guesses. Absent when no managed settings resolved, and on `refused` events
 - `managed_settings.settings` (when `OTEL_LOG_MANAGED_SETTINGS=1`): the names and shape of the resolved managed settings as a JSON string, with the values redacted. Absent on `refused` events. Claude Code builds it from its settings schema:
   - A setting name the schema declares is exported, and a key it doesn’t declare is left out
   - Booleans, numbers, and string values the schema restricts to a fixed set of options, such as `permissions.defaultMode`, are exported as-is. `sandbox.network.httpProxyPort` and `sandbox.network.socksProxyPort` are exported as `"[REDACTED]"`
@@ -1614,6 +1662,7 @@ All metrics and events are exported with the following resource attributes:
 - `os.type`: Operating system type (for example, `linux`, `darwin`, `windows`)
 - `os.version`: Operating system version string
 - `host.arch`: Host architecture (for example, `amd64`, `arm64`)
+- `host.name`, `host.id`: The machine’s name and ID, off by default. See [Identify the machine a session ran on](#identify-the-machine-a-session-ran-on).
 - `wsl.version`: WSL version number (only present when running on Windows Subsystem for Linux)
 - Meter Name: `com.anthropic.claude_code`
 
@@ -1650,10 +1699,17 @@ For a comprehensive guide on measuring return on investment for Claude Code, inc
   - The [cost and token counters](#cost-counter) and the `api_request`, `api_error`, and `api_refusal` events carry real agent, skill, plugin, and MCP server and tool names in their attribution attributes
   - The `claude_code.tool` span carries input-derived attributes such as `file_path`. Under detailed beta tracing it also carries a [`tool_input`](#new-context-gates) attribute
 - Tool content is not logged in trace spans by default. To include it, set `OTEL_LOG_TOOL_CONTENT=1`. The `claude_code.tool` span then carries a [`tool.output` span event](#tool-output-span-event) with raw file contents, Bash command output, and what MCP tools, WebFetch, and WebSearch return, truncated at the content limit (60 KB by default) per attribute. Results from MCP tools, WebFetch, and WebSearch require Claude Code v2.1.283 or later. Tool content also reaches spans through [`new_context`, whose gate differs per span](#new-context-gates). Configure your telemetry backend to filter or redact these attributes as needed
-- Raw Anthropic Messages API request and response bodies are not logged by default. To include them, set `OTEL_LOG_RAW_API_BODIES` in your shell, user settings, or managed settings. It’s ignored in [project and local settings](../02-Claude-Code-CLI/settings-reference.md#variables-claude-code-ignores-in-env). The bodies contain the full conversation history, including the system prompt, every prior user and assistant turn, and tool results, so enabling this implies consent to everything the other `OTEL_LOG_*` content flags would reveal. Claude Code always redacts Claude’s extended-thinking content from these bodies, regardless of other settings. The value you set determines how Claude Code delivers the bodies:
+- Raw Anthropic Messages API request and response bodies aren’t logged by default. To include them, set `OTEL_LOG_RAW_API_BODIES` in your shell, user settings, or managed settings. It’s ignored in [project and local settings](../02-Claude-Code-CLI/settings-reference.md#variables-claude-code-ignores-in-env). The bodies can contain the full conversation history, including the system prompt, every prior user and assistant turn, and tool results. Enabling this implies consent to everything the other `OTEL_LOG_*` content flags would reveal. Claude Code always redacts Claude’s extended-thinking content from these bodies, regardless of other settings. The value you set determines how Claude Code delivers the bodies:
   - With `=1`, Claude Code emits `api_request_body` and `api_response_body` log events for each API call. The events’ `body` attribute carries the JSON-serialized payload, truncated at the content limit (60 KB by default)
   - With `=file:<dir>`, Claude Code writes untruncated bodies to `.request.json` and `.response.json` files under that directory, and the events carry a `body_ref` path instead of the inline body. Ship the directory with a log collector or sidecar rather than through the telemetry stream. For each successful response, Claude Code also appends one line to `index.jsonl` in that directory, linking the response file to the request file that produced it and to the transcript message it became. Each line holds no message content, and the [API response body event](#api-response-body-event) section lists its fields. The index file requires Claude Code v2.1.274 or later
+- The machine’s name and ID aren’t included by default. To include them as `host.name` and `host.id`, set [`OTEL_RESOURCE_INCLUDE_HOST=1`](#identify-the-machine-a-session-ran-on). A host name often contains a person’s name, and `host.id` is a lasting identifier for the machine. If you set the variable in managed settings, tell the people who use those machines, because Claude Code shows them no notice.
 
 ## [](#monitor-claude-code-on-amazon-bedrock)Monitor Claude Code on Amazon Bedrock
 
 For detailed Claude Code usage monitoring guidance for Amazon Bedrock, see [Claude Code Monitoring Implementation (Amazon Bedrock)](https://github.com/aws-solutions-library-samples/guidance-for-claude-code-with-amazon-bedrock/blob/main/assets/docs/MONITORING.md).
+
+
+Compatibility guide
+
+
+Costs

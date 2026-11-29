@@ -2,7 +2,7 @@
 title: "Manage WIF with the Admin API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-admin-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:06Z"
+fetched_at: "2026-11-28T06:37:23Z"
 tags: ["api", "authentication"]
 ---
 
@@ -22,7 +22,7 @@ The Admin API lets you create and manage [Workload Identity Federation](manage-c
 
 ## Prerequisites
 
-Every request on this page authenticates with an OAuth bearer token that carries the `org:admin` scope. Anthropic grants the scope only to organization members with the admin, owner, or primary owner role. The scope grants access to the whole organization, and these endpoints ignore any workspace binding. There are two ways to obtain a token, and they carry different permissions. A token from your own login acts as a user. A federated token acts as a service account and cannot perform every operation on this page.
+Every request on this page authenticates with an OAuth bearer token that carries the `org:admin` scope. Anthropic grants the scope only to users and service accounts with the admin role. The scope grants access to the whole organization, and these endpoints ignore any workspace binding. There are two ways to obtain a token, and they carry different permissions. A token from your own login acts as a user. A federated token acts as a service account and cannot perform every operation on this page.
 
 ### Interactive (your terminal)
 

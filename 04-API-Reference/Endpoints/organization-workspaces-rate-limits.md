@@ -2,7 +2,7 @@
 title: "Rate Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/rate_limits"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:30Z"
+fetched_at: "2026-11-26T06:25:54Z"
 tags: ["api"]
 ---
 
@@ -68,7 +68,7 @@ WorkspaceRateLimitType = "fast_itpmca" or "fast_otpm" or "input_tokens_per_minut
 
 
 
-Rate limiter type.
+Rate limiter type. `input_tokens_per_minute` counts every input token, cache reads included. `input_tokens_per_minute_cache_aware` does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an `input_tokens_per_minute` limit, it can reject requests that read mostly from the cache while the organization's limit still has room.
 
 One of the following:
 
@@ -120,7 +120,7 @@ type: [WorkspaceRateLimitType](https://platform.claude.com/docs/en/api/http/orga
 
 
 
-Rate limiter type.
+Rate limiter type. `input_tokens_per_minute` counts every input token, cache reads included. `input_tokens_per_minute_cache_aware` does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an `input_tokens_per_minute` limit, it can reject requests that read mostly from the cache while the organization's limit still has room.
 
 One of the following:
 

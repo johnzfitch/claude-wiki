@@ -2,8 +2,8 @@
 title: "Auto mode classifier request charges - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/auto-mode-classifier-billing"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-11T06:25:32Z"
-last_modified: "Tue, 10 Nov 2026 23:54:59 GMT"
+fetched_at: "2026-11-29T06:23:03Z"
+last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
 tags: ["billing", "claude-code"]
 ---
 
@@ -34,22 +34,16 @@ We're changing auto mode to no longer charge for classifier requests in Claude C
 
 At the prompt, Claude Code holds the first action it would check that way until you answer. Auto mode keeps working, and its classifier requests are billed as they were before. The most common cause is an LLM gateway or proxy between Claude Code and the API, and when Claude Code can identify one, the notice names it. Press **Enter** to continue, or see [Make the session eligible](#make-the-session-eligible) to keep it from appearing in new sessions.
 
-
-[​](#respond-to-the-notice)
-
-Respond to the notice
+## [](#respond-to-the-notice)Respond to the notice
 
 The notice holds the action until you answer it:
 
 - **Enter** continues: the held action and the rest of the session use Claude Code’s own classifier requests, billed as token usage as before, and the notice doesn’t appear again in that session. When the notice named a gateway, acknowledging it keeps it from reappearing on this machine for 24 hours. When it didn’t, the notice returns the next time a session falls back.
 - **Esc** or **Ctrl+C** cancels: the held action doesn’t run and the current turn stops, with the session still in auto mode. Nothing is remembered, so the notice appears again before the next checked action.
 
-To stop using auto mode instead, switch permission modes with `Shift+Tab` after you answer. Where the notice can’t wait for an answer, Claude Code reports the same text and the session continues in auto mode, unless a gateway acknowledgment on this machine in the last 24 hours has dismissed it. In [non-interactive mode](../02-Claude-Code-CLI/headless.md) with `-p` it prints the text to stderr, and in `stream-json` output it emits a `system` warning message, which Agent SDK applications can read from the message stream.
+To stop using auto mode instead, switch permission modes with `Shift+Tab` after you answer. Your session continues in auto mode when the notice can’t wait for an answer, as in [non-interactive mode](../02-Claude-Code-CLI/headless.md). With `-p`, look for the notice’s text on stderr. In `stream-json` output, look instead for a `system` warning message, which Agent SDK applications can read from the message stream. After you acknowledge a notice naming a gateway, Claude Code can skip the notice’s text on this machine for 24 hours.
 
-
-[​](#make-the-session-eligible)
-
-Make the session eligible
+## [](#make-the-session-eligible)Make the session eligible
 
 If a gateway keeps auto mode’s server-side checks from reaching your sessions and you don’t run it, send the requirements below to your company’s admin or your gateway provider. Where [the upstream accepts the format that the gateway receives](../13-Enterprise-Admin/llm-gateway-protocol.md#format-mismatch-with-the-upstream), Claude Code expects the gateway to pass requests and responses through unchanged, as the [gateway compatibility guide](../13-Enterprise-Admin/llm-gateway-protocol.md#feature-pass-through) describes:
 
@@ -64,10 +58,7 @@ export CLAUDE_CODE_AUTO_MODE_SERVER=0
 
 Classifier requests are then always Claude Code’s own, billed the same way, and the notice doesn’t appear. On a direct connection to the Anthropic API, the variable requires Claude Code v2.1.281 or later. Setting `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` while `CLAUDE_CODE_AUTO_MODE_SERVER` is unset turns the server’s checks off as well, except as [Disable pre-release capabilities](../13-Enterprise-Admin/llm-gateway-protocol.md#disable-pre-release-capabilities) describes. `CLAUDE_CODE_AUTO_MODE_SERVER` is a temporary setting and may be removed in a later release.
 
-
-[​](#why-the-notice-appears)
-
-Why the notice appears
+## [](#why-the-notice-appears)Why the notice appears
 
 On a Pro, Max, Ultra, or Team plan, you never see the notice. To find out which sessions ask the server for the classifier checks, see [Server-side classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review). If you see the notice, check for these usual causes:
 
@@ -76,13 +67,16 @@ On a Pro, Max, Ultra, or Team plan, you never see the notice. To find out which 
 
 To check a session that’s in auto mode, run `/status` at the Claude Code prompt: its **Auto mode server** row reads `Enabled` while the server’s checks decide the session’s actions and `Disabled` once the session has fallen back. When a gateway cuts responses short or rewrites the results into a form Claude Code can’t read, you get denials with no verdict in place of this notice; see [Server-side classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review).
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode): what auto mode is and what it blocks by default
 - [Server-side classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review): which sessions ask the server to check actions, and the Claude Code version each one requires
 - [Gateway compatibility guide](../13-Enterprise-Admin/llm-gateway-protocol.md#feature-pass-through): what breaks when a gateway strips headers or body fields
 - [The server returned no safety verdict](../02-Claude-Code-CLI/errors.md#the-server-returned-no-safety-verdict): the denial you see when the server gives no verdict for an action
 - [Manage costs effectively](costs.md): track token usage and reduce Claude Code costs
+
+
+Permission modes
+
+
+Bash sandbox

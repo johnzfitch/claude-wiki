@@ -2,8 +2,8 @@
 title: "Deploy Claude apps gateway on Google Cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-13T06:34:40Z"
-last_modified: "Fri, 13 Nov 2026 06:21:45 GMT"
+fetched_at: "2026-11-23T06:25:40Z"
+last_modified: "Mon, 23 Nov 2026 05:37:01 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -32,10 +32,7 @@ This page walks through one way to run Claude apps gateway on Google Cloud. The 
 
 This example provisions Claude apps gateway on Google Cloud with Google Cloud’s Agent Platform as the model upstream, using either Cloud Run or GKE for compute. Google Workspace is the example identity provider (IdP), but any OpenID Connect (OIDC) compliant IdP works; only the `oidc` block changes. See [Identity provider setup](claude-apps-gateway-deploy.md#identity-provider-setup) for per-IdP details.
 
-
-[​](#what-you’ll-build)
-
-What you’ll build
+## [](#what-you’ll-build)What you’ll build
 
 The deployment consists of:
 
@@ -46,10 +43,7 @@ The deployment consists of:
 - **Service account** with `roles/aiplatform.user`, attached directly on Cloud Run or bound via Workload Identity on GKE
 - **HTTPS front end** that you provide: an internal Application Load Balancer in front of Cloud Run, which this walkthrough configures the gateway for but doesn’t create, or an internal **GKE Ingress** of class `gce-internal` on GKE
 
-
-[​](#prerequisites)
-
-Prerequisites
+## [](#prerequisites)Prerequisites
 
 - A GCP project with billing enabled, and permission to create the resources above
 - The `gcloud` CLI, authenticated with `gcloud auth login`, and Docker installed locally
@@ -66,10 +60,7 @@ export REGION=us-east5   # a region where the Claude models you need are publish
 gcloud config set project "$PROJECT_ID"
 ```
 
-
-[​](#deploy-the-gateway)
-
-Deploy the gateway
+## [](#deploy-the-gateway)Deploy the gateway
 
 The steps below provision the full deployment with `gcloud` commands.
 
@@ -153,7 +144,7 @@ gcloud services vpc-peerings connect \
   --ranges="google-managed-services-${VPC}" --network="$VPC"
 
 gcloud sql instances create claude-gateway-db \
-  --database-version=POSTGRES_16 --tier=db-g1-small --region="$REGION" \
+  --database-version=POSTGRES_16 --edition=enterprise --tier=db-g1-small --region="$REGION" \
   --network="projects/${PROJECT_ID}/global/networks/${VPC}" --no-assign-ip
 gcloud sql databases create claude_gateway --instance=claude-gateway-db
 PGPASS="$(openssl rand -hex 24)"
@@ -300,7 +291,7 @@ kubectl annotate serviceaccount gateway -n claude-gateway \
   iam.gke.io/gcp-service-account="claude-gateway@${PROJECT_ID}.iam.gserviceaccount.com"
 ```
 
-Deploy the gateway as a standard Deployment plus a Service and an internal Ingress, class `gce-internal`, as described in [Kubernetes deployment](claude-apps-gateway-deploy.md#kubernetes), with:
+An internal Ingress needs a proxy-only subnet in `$REGION` on the VPC, and a firewall rule that allows traffic from that subnet to port `8080` on the gateway pods. Create both as Google’s [internal Ingress guide](https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balance-ingress) describes.Deploy the gateway as a standard Deployment plus a Service and an internal Ingress, class `gce-internal`, as described in [Kubernetes deployment](claude-apps-gateway-deploy.md#kubernetes), with:
 
 - `serviceAccountName: gateway`
 - the Secret Manager CSI driver mounting secrets at `/secrets`
@@ -314,10 +305,7 @@ Push the gateway URL to developer machines
 
 The gateway is now running, but developers can’t reach it from `/login` until the gateway URL is on their machines. Deploy the full [managed settings snippet](claude-apps-gateway.md#set-the-gateway-url), with `forceLoginMethod`, `forceLoginGatewayUrl`, and the `parentSettingsBehavior: "merge"` opt-in, to each device via MDM. There is no gateway option in the login picker for a developer to select manually.
 
-
-[​](#terraform-reference)
-
-Terraform reference
+## [](#terraform-reference)Terraform reference
 
 The [reference deployment assets](https://github.com/anthropics/claude-code/tree/main/examples/gateway/gcp) automate the Cloud Run track on this page; the config and image assets apply to both tracks:
 
@@ -327,10 +315,7 @@ The [reference deployment assets](https://github.com/anthropics/claude-code/tree
 
 The artifacts default Cloud Run ingress to `internal`, matching the deploy command on this page; that setting works with or without an internal Application Load Balancer in front of the service, and the artifacts don’t create the load balancer either. The artifacts also default the invoker layer to an `allUsers` `run.invoker` grant rather than `--no-invoker-iam-check`, the inverse of this page’s walkthrough; either works, and the choice depends on your organization’s policy constraints. The assets are provided as working examples, not as a supported production artifact; review and adapt them to your environment.
 
-
-[​](#troubleshooting)
-
-Troubleshooting
+## [](#troubleshooting)Troubleshooting
 
 For gateway boot and login errors, see the platform-agnostic [troubleshooting table](claude-apps-gateway-deploy.md#troubleshooting). The entries below are specific to Google Cloud.
 
@@ -343,12 +328,15 @@ For gateway boot and login errors, see the platform-agnostic [troubleshooting ta
 | Google Cloud’s Agent Platform requests return `403 PERMISSION_DENIED` | Runtime isn’t using the `claude-gateway` service account, or the model isn’t enabled in Model Garden for the project | Set `--service-account` on Cloud Run or bind Workload Identity on GKE, and enable each Claude model in Model Garden for the target region |
 | Streaming responses cut off after a fixed duration | Front-end request timeout: the load balancer backend service behind GKE Ingress defaults to 30 seconds and Cloud Run to 300 seconds | Attach a BackendConfig with a raised `timeoutSec` on GKE, or deploy with `--timeout=3600` on Cloud Run |
 
-
-[​](#next-steps)
-
-Next steps
+## [](#next-steps)Next steps
 
 - [Configuration reference](claude-apps-gateway-config.md): every `gateway.yaml` option, including `managed.policies` and `telemetry`
 - [Deployment and operations](claude-apps-gateway-deploy.md): IdP setup, health checks, JWT secret rotation, upgrades, and the security model
 - [Load-test mode](claude-apps-gateway-config.md#load_test_mode): load testing a gateway without calling a model provider
 - [Claude apps gateway overview](claude-apps-gateway.md): quickstart and connecting developers
+
+
+Deployment example: AWS
+
+
+Overview

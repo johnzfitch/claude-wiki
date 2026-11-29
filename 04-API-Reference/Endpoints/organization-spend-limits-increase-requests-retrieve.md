@@ -2,7 +2,7 @@
 title: "Get Spend Limit Increase Request - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/spend_limits/increase_requests/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:46Z"
+fetched_at: "2026-11-28T06:36:58Z"
 tags: ["api"]
 ---
 
@@ -75,6 +75,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -127,6 +131,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

@@ -2,7 +2,7 @@
 title: "Message threads - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/message-threads"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-18T06:28:04Z"
+fetched_at: "2026-11-26T06:25:55Z"
 tags: ["api", "prompting", "sdk"]
 ---
 
@@ -172,7 +172,7 @@ for block in second.content:
 | Group | Fields | Rule |
 |----|----|----|
 | Create-only | `system`, `tools` | Send them on the create request only, with any `cache_control` breakpoints on them. Sending either one on a continue request, even as `null`, returns a 400 error. |
-| Fixed | `model`, `tool_choice`, `thinking`, `mcp_servers` (apart from each server’s authorization token), `context_management`, `output_config`, the `skills` in `container`, the top-level `cache_control`, and the set of `anthropic-beta` values | Send them on every request of the thread, with the same values as on the create request. A different value returns a 400 error with the code `thread_fingerprint_mismatch`, and the error message names the fields that differ. |
+| Fixed | `model`, `tool_choice`, `thinking`, `mcp_servers` (apart from each server’s authorization token), `context_management`, `output_config`, the `skills` in `container`, the top-level `cache_control`, and the set of betas in the `anthropic-beta` header | Send them on every request of the thread, with the same values as on the create request. A different value returns a 400 error with the code `thread_fingerprint_mismatch`, and the error message names the fields that differ. |
 | Free | `max_tokens`, `stop_sequences`, `stream`, `metadata`, `service_tier`, and other fields not named on this page | These can change from turn to turn. |
 
 The API does not store MCP server URLs, MCP authorization tokens, or the container `id`. Send `mcp_servers` and `container` on every request that uses them. An MCP authorization token can change between requests.
@@ -229,7 +229,17 @@ A continue request returns a 404 error with `error.details.error_code` set to `t
 - The request comes from a different user or service account from the one that created the thread. A thread created with a [workspace key (legacy)](../Other/manage-claude-authentication.md#key-types) stays with that key, so use the same key for the whole thread.
 - The new messages add something that the stored conversation can’t take. For example, the first image in a conversation that had none can return this error.
 
-To recover, send the full conversation from your own copy in a new create request with `system` and `tools`. The SDK thread helper sends this create request once by itself and leaves out the `cache_control` breakpoints of earlier turns when it does. If earlier messages in your copy carry `cache_control` breakpoints, remove them first (see [Prompt caching on a thread](#prompt-caching)). Then continue from the new response `id`. If a fallback model wrote the previous response, see [Use fallbacks with a thread](#fallbacks). To rule out the ownership causes, use the same API key and workspace for every request of a thread. On Claude Platform on AWS, sign every request of a thread with credentials for the IAM role or IAM user that created the thread.
+To recover, follow these steps:
+
+1.  If earlier messages in your own copy of the conversation carry `cache_control` breakpoints, remove them (see [Prompt caching on a thread](#prompt-caching)).
+2.  Send the full conversation from your copy in a new create request with `system` and `tools`.
+3.  Continue from the new response `id`.
+
+The SDK thread helper sends this create request once by itself. When it does, it leaves out the `cache_control` breakpoints of earlier turns.
+
+If a fallback model wrote the previous response, see [Use fallbacks with a thread](#fallbacks).
+
+Some of these causes depend on who sends the request. To rule them out, use the same workspace and the same API key, user, or service account for every request of a thread. On Claude Platform on AWS, sign every request of a thread with credentials for the IAM role or IAM user that created the thread.
 
 A request for a model that does not exist also returns a 404 error, so check `error.details.error_code` before you replay.
 

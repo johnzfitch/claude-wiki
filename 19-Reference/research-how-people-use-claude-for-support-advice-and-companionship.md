@@ -2,7 +2,7 @@
 title: "How people use Claude for support and advice \\ Anthropic"
 source_url: "https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship"
 category: "19-Reference"
-fetched_at: "2026-11-14T06:26:01Z"
+fetched_at: "2026-11-19T06:24:27Z"
 tags: ["news-research"]
 ---
 
@@ -23,7 +23,7 @@ Published
 Jun 27, 2025
 
 Team  
-[Alignment](team-alignment.md)
+[Societal Impacts](team-societal-impacts.md)
 
 Topics  
 - [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)

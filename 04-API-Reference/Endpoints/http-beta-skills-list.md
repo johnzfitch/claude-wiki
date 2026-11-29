@@ -2,7 +2,7 @@
 title: "List Skills - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/skills/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:23Z"
+fetched_at: "2026-11-28T06:35:53Z"
 tags: ["api", "skills"]
 ---
 
@@ -277,6 +277,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -489,6 +501,20 @@ Token for fetching the next page of results.
 
 If `null`, there are no more results available. Pass this value to the `page` parameter in the next request to get the next page.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
+
+error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
 List Skills
 
 cURL
@@ -502,6 +528,10 @@ curl https://api.anthropic.com/v1/skills \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -527,6 +557,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

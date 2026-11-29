@@ -2,7 +2,7 @@
 title: "Permissions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/organizations/roles/permissions"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:34:37Z"
+fetched_at: "2026-11-28T06:36:11Z"
 tags: ["api"]
 ---
 

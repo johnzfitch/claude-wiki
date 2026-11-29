@@ -2,7 +2,7 @@
 title: "Resources - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions/resources"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:29Z"
+fetched_at: "2026-11-28T06:35:20Z"
 tags: ["api"]
 ---
 

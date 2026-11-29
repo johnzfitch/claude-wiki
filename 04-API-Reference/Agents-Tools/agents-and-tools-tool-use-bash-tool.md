@@ -2,7 +2,7 @@
 title: "Bash tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:35:15Z"
+fetched_at: "2026-11-28T06:34:34Z"
 tags: ["api", "security"]
 ---
 
@@ -27,12 +27,7 @@ Feature of
 - All models
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 [Data handling](#feature-data-handling)  
 ZDRZDR eligibleHIPAAHIPAA eligible
@@ -178,7 +173,7 @@ The `bash_20241022` version works only with the October 2024 Claude Sonnet 3.5 m
 
 Claude can chain commands across tool calls to complete a multistep task:
 
-``` inline-block
+```
 User request:
 "Install the requests library and create a simple Python script that
 fetches a joke from an API, then run it."
@@ -732,6 +727,14 @@ Models
 - All models
 
 Claude Platform on AWS
+
+API  
+- Messages API
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 API  
 - Messages API

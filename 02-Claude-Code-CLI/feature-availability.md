@@ -2,8 +2,8 @@
 title: "Feature availability - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/feature-availability"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-15T06:24:09Z"
-last_modified: "Sat, 14 Nov 2026 19:07:18 GMT"
+fetched_at: "2026-11-25T06:24:27Z"
+last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
 tags: ["claude-code"]
 ---
 
@@ -53,7 +53,7 @@ These work on every provider:
 - [CLI](../01-Getting-Started/quickstart.md) and [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md)
 - [VS Code](../03-IDE-Integrations/vs-code.md) and [JetBrains](../03-IDE-Integrations/jetbrains.md) extensions
 - [Subagents](../09-Agents-Patterns/sub-agents.md), [hooks](../07-Hooks/hooks-guide.md), [commands](commands.md), and [skills](../08-Plugins-Skills/skills.md)
-- [CLAUDE.md memory](memory.md), [plugins](../08-Plugins-Skills/plugins-overview.md), and [MCP servers](../06-MCP-Tools/General/mcp.md)
+- [CLAUDE.md memory](memory.md), [plugins](../08-Plugins-Skills/plugins.md), and [MCP servers](../06-MCP-Tools/General/mcp.md)
 - [Checkpoints](checkpointing.md), [sandboxing](sandboxing.md), and [Workflows](workflows.md)
 - [OpenTelemetry metrics](../13-Enterprise-Admin/monitoring-usage.md) and the [managed settings file](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms)
 
@@ -71,11 +71,12 @@ These have provider-specific differences:
 These require signing in with a claude.ai account and are not reachable with an Anthropic Console API key or from a third-party provider:
 
 - [Cloud sessions](claude-code-on-the-web.md) and Claude Code on mobile
-- [Claude Code in Slack](../14-Connectors/slack.md): Pro, Max, and Ultra plans
 - [Claude Code Desktop](../16-Mobile-Desktop/desktop.md)
-- [Cloud scheduled tasks](web-scheduled-tasks.md) (`/schedule`)
+- [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) (`/schedule`)
 - [Ultrareview](ultrareview.md)
 - [Code Review](code-review.md): Team and Enterprise plans
+- [PR Steward](pr-steward.md): Team and Enterprise plans
+- [Claude Approvals](approvals.md): Team and Enterprise plans
 - [Remote Control](remote-control.md)
 - [Chrome extension](../03-IDE-Integrations/chrome.md)
 - [Computer use](computer-use.md): Pro, Max, and Ultra plans
@@ -94,7 +95,7 @@ These features work in the local CLI but depend on a server-side capability that
 | [Fast mode](fast-mode.md) | ✓ ([Owner-enabled](fast-mode.md#enable-fast-mode-for-your-organization) on Team and Enterprise) | ✓ (Opus 5 and 4.8 need provisioning) | ✗ | ✗ | ✗ | ✓ ([Fable 5.2, with conditions](fast-mode.md#use-fast-mode-on-agent-platform)) | ✗ |
 | [Auto mode](auto-mode-config.md) | ✓ | ✓ | See note ^([2](#fn2)) | ✓ | ✓ | See note ^([2](#fn2)) | See note ^([2](#fn2)) |
 | [Advisor](advisor.md) | ✓ | ✓ | ✗ | ✓ (Claude Code v2.1.300 or later) | ✓ (Claude Code v2.1.300 or later) | ✗ | ✗ |
-| [Code Mode](code-mode.md) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✗ | ✗ | ✗ | ✗ | ✗ |
+| [Code Mode](code-mode.md) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) |
 | [Cross-session messaging](cross-session-messaging.md) | ✓ ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) |
 | [Channels](channels.md) | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | [GitHub Actions](github-actions.md) | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ |
@@ -116,7 +117,7 @@ Organization-level controls and usage visibility.
 ⁴ Dashboard and API only. [Contribution metrics](../13-Enterprise-Admin/analytics.md#enable-contribution-metrics) requires a claude.ai Team or Enterprise organization.  
 ⁵ Requires Claude Code v2.1.224 or later on macOS and Linux, including Linux inside WSL 2. On native Windows, requires Claude Code v2.1.234 or later. With API key authentication, messaging is same-machine only. On Amazon Bedrock, Claude Platform on AWS, Google Cloud (Anthropic managed), Google Cloud (Google managed), and Microsoft Foundry, messaging is same-machine only and requires Claude Code v2.1.248 or later. Claude can find your [cloud sessions](claude-code-on-the-web.md) and your sessions on other machines only from a session that is connected to [Remote Control](remote-control.md). To connect, you need a claude.ai sign-in and the other [Remote Control requirements](remote-control.md#requirements). See [Message sessions on other machines](cross-session-messaging.md#message-sessions-on-other-machines).
 
-If you authenticate through an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md), feature availability matches the underlying provider the gateway forwards to, except for the features Claude Code itself turns off. Whenever `ANTHROPIC_BASE_URL` points at a host other than `api.anthropic.com`, Claude Code turns off features such as [Remote Control](remote-control.md#requirements) and [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md#platform-availability), whatever the gateway forwards. Some features, such as the [Advisor](advisor.md#requirements), work only if the gateway forwards requests intact.For how the requests Claude Code sends differ between an Amazon Bedrock- or Agent Platform-format gateway, an `ANTHROPIC_BASE_URL` gateway, and a Claude apps gateway sign-in, see [client behavior by connection method](../13-Enterprise-Admin/llm-gateway-protocol.md#how-the-connection-method-changes-client-behavior).
+If you authenticate through an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md), feature availability matches the underlying provider the gateway forwards to, except for the features Claude Code itself turns off. Whenever `ANTHROPIC_BASE_URL` points at a host other than `api.anthropic.com`, Claude Code turns off features such as [Remote Control](remote-control.md#requirements), whatever the gateway forwards. Some features, such as the [Advisor](advisor.md#requirements), work only if the gateway forwards requests intact.For how the requests Claude Code sends differ between an Amazon Bedrock- or Agent Platform-format gateway, an `ANTHROPIC_BASE_URL` gateway, and a Claude apps gateway sign-in, see [client behavior by connection method](../13-Enterprise-Admin/llm-gateway-protocol.md#how-the-connection-method-changes-client-behavior).
 
 ### [](#summary-by-provider)Summary by provider
 
@@ -134,7 +135,7 @@ Each tab lists what is unavailable or partially supported on that provider, with
 
 - Anthropic Console
 
-**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [web search](tools-reference.md#websearch-tool-behavior), [fast mode](fast-mode.md), [Advisor](advisor.md), [Channels](channels.md), [Code Mode](code-mode.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
+**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [web search](tools-reference.md#websearch-tool-behavior), [fast mode](fast-mode.md), [Advisor](advisor.md), [Channels](channels.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
 
 - [Desktop](../16-Mobile-Desktop/desktop.md): only via [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview)
 - [Auto mode](auto-mode-config.md): Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5, and Fable models only
@@ -143,20 +144,20 @@ Each tab lists what is unavailable or partially supported on that provider, with
 
 **Alternatives:** for scheduling, use [`/loop`](scheduled-tasks.md) instead of `/schedule`. For cloud sessions, use [GitHub Actions](github-actions.md) or [GitLab CI/CD](gitlab-ci-cd.md). For web lookups, use the [WebFetch tool](tools-reference.md#webfetch-tool-behavior) with a specific URL.
 
-**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [fast mode](fast-mode.md), [Channels](channels.md), [GitHub Actions](github-actions.md), [Code Mode](code-mode.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Available here, not on Amazon Bedrock:** [web search](tools-reference.md#websearch-tool-behavior), plus the [Advisor](advisor.md) in Claude Code v2.1.300 or later.**Partial support:**
+**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [fast mode](fast-mode.md), [Channels](channels.md), [GitHub Actions](github-actions.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Available here, not on Amazon Bedrock:** [web search](tools-reference.md#websearch-tool-behavior), plus the [Advisor](advisor.md) in Claude Code v2.1.300 or later.**Partial support:**
 
 - [Cross-session messaging](cross-session-messaging.md): between your sessions on this machine only ^([5](#fn5))
 
 **Alternatives:** for scheduling, use [`/loop`](scheduled-tasks.md) instead of `/schedule`. For cloud sessions, use [GitLab CI/CD](gitlab-ci-cd.md).
 
-**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [fast mode](fast-mode.md), [Channels](channels.md), [GitHub Actions](github-actions.md), [Code Mode](code-mode.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Available here, not on Google Cloud (Google managed):** the [Advisor](advisor.md) in Claude Code v2.1.300 or later.**Partial support:**
+**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [fast mode](fast-mode.md), [Channels](channels.md), [GitHub Actions](github-actions.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Available here, not on Google Cloud (Google managed):** the [Advisor](advisor.md) in Claude Code v2.1.300 or later.**Partial support:**
 
 - [Cross-session messaging](cross-session-messaging.md): between your sessions on this machine only ^([5](#fn5))
 - [Zero Data Retention](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#data-retention): available on request. Contact your Anthropic account representative
 
 **Alternatives:** for scheduling, use [`/loop`](scheduled-tasks.md) instead of `/schedule`.
 
-If you set `CLAUDE_CODE_USE_VERTEX` to use Claude Code with Google Cloud’s Agent Platform, you’re on this provider.**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [Advisor](advisor.md), [Channels](channels.md), [Code Mode](code-mode.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
+If you set `CLAUDE_CODE_USE_VERTEX` to use Claude Code with Google Cloud’s Agent Platform, you’re on this provider.**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [Advisor](advisor.md), [Channels](channels.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
 
 - [Desktop](../16-Mobile-Desktop/desktop.md): via [managed settings](https://claude.com/docs/third-party/claude-desktop/configuration) or [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview)
 - [Web search](tools-reference.md#websearch-tool-behavior): Opus 4, Sonnet 4, Haiku 4.5, and later models
@@ -167,7 +168,7 @@ If you set `CLAUDE_CODE_USE_VERTEX` to use Claude Code with Google Cloud’s Age
 
 **Alternatives:** for scheduling, use [`/loop`](scheduled-tasks.md) instead of `/schedule`. For cloud sessions, use [GitHub Actions](github-actions.md) or [GitLab CI/CD](gitlab-ci-cd.md).
 
-**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [fast mode](fast-mode.md), [Advisor](advisor.md), [Channels](channels.md), [GitLab CI/CD](gitlab-ci-cd.md), [Code Mode](code-mode.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
+**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [fast mode](fast-mode.md), [Advisor](advisor.md), [Channels](channels.md), [GitLab CI/CD](gitlab-ci-cd.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
 
 - [Desktop](../16-Mobile-Desktop/desktop.md): only via [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview)
 - [Auto mode](auto-mode-config.md): Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5, and Fable models only
@@ -187,12 +188,15 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 | Feature | Pro | Max | Ultra | Team | Enterprise |
 |:---|:---|:---|:---|:---|:---|
 | [Cloud sessions](claude-code-on-the-web.md) | ✓ | ✓ | ✓ | ✓ | ✓ ^([6](#fn6)) |
-| [Cloud scheduled tasks](web-scheduled-tasks.md) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Remote Control](remote-control.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Channels](channels.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
+| [Skills from MCP servers](../06-MCP-Tools/General/mcp.md#requirements-for-skills-from-mcp-servers) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Computer use](computer-use.md) | ✓ | ✓ | ✓ | ✗ | ✗ |
-| Dispatch ([Desktop](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)) | ✓ | ✓ | ✓ | ✗ | ✗ |
+| Dispatch ([Desktop](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)) | Not available to new users | Not available to new users | Not available to new users | ✗ | ✗ |
 | [Code Review](code-review.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
+| [PR Steward](pr-steward.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
+| [Claude Approvals](approvals.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [Artifacts](artifacts.md) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Analytics dashboard and contribution metrics](../13-Enterprise-Admin/analytics.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [Enterprise Analytics API](../13-Enterprise-Admin/analytics.md#access-data-programmatically) | ✗ | ✗ | ✗ | ✗ | ✓ |
@@ -218,3 +222,9 @@ For which Claude models and context-window sizes are available per provider and 
 - [Enterprise deployment overview](third-party-integrations.md): compare authentication, billing, and regions across providers
 - Provider setup guides: [Amazon Bedrock](amazon-bedrock.md), [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), [Microsoft Foundry](microsoft-foundry.md)
 - [Platforms and integrations](platforms.md): where Claude Code runs, including the CLI, Desktop, IDE extensions, web, mobile, and CI/CD
+
+
+Overview
+
+
+Amazon Bedrock

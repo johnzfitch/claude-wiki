@@ -1,10 +1,10 @@
 ---
 title: "Configuration and flags - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector/configuration"
+source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/configuration"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-01T06:24:48Z"
-last_modified: "Sat, 31 Oct 2026 18:11:08 GMT"
-tags: ["mcp"]
+fetched_at: "2026-11-19T06:23:40Z"
+last_modified: "Thu, 19 Nov 2026 06:22:42 GMT"
+tags: ["cli", "mcp", "oauth"]
 ---
 
 ## On this page
@@ -44,10 +44,7 @@ Copy pageCopy page
 
 The `mcp-inspector` binary is a launcher: it reads two flags of its own and forwards every other argument to one of three clients (web, CLI, or TUI). Each client defines its own flags, so a flag that works in one can be unknown to another (`--method`, for example, is CLI-only). This page groups flags and environment variables by the client that owns them.
 
-
-[​](#the-launcher-owns-exactly-two-things)
-
-The launcher owns exactly two things
+## [](#the-launcher-owns-exactly-two-things)The launcher owns exactly two things
 
 | Flag | Behavior |
 |----|----|
@@ -59,15 +56,9 @@ Everything below belongs to a client.
 
 The package also installs a second, separate bin, `mcpdo`, the experimental [connection client](draft-tools-inspector-mcpdo.md). It is not reached through the launcher and takes no mode flag.
 
+## [](#choosing-servers)Choosing servers
 
-[​](#choosing-servers)
-
-Choosing servers
-
-
-[​](#catalog-vs-config)
-
-`--catalog` vs. `--config`
+### [](#catalog-vs-config)`--catalog` vs. `--config`
 
 The CLI and TUI resolve `--catalog` and `--config` through the same shared code, and the web client applies the same rules, so each flag means the same thing in all three. Where the two differ from each other is the table below.
 
@@ -108,10 +99,7 @@ The CLI and TUI seed an empty `{ "mcpServers": {} }` instead: they are non-inter
 
 `--config` is what you want when pointing the Inspector at a config file you didn’t write: a coworker’s, a client application’s, or one checked into a repo. It guarantees the Inspector will not touch the file.
 
-
-[​](#ad-hoc-targets)
-
-Ad-hoc targets
+### [](#ad-hoc-targets)Ad-hoc targets
 
 Instead of a file you can name one server directly, either as a positional command (stdio) or a URL:
 
@@ -120,10 +108,7 @@ mcp-inspector node build/index.js                              # stdio, position
 mcp-inspector --server-url https://api.example.com/mcp --transport http
 ```
 
-
-[​](#shared-server-selection-flags)
-
-Shared server-selection flags
+### [](#shared-server-selection-flags)Shared server-selection flags
 
 Defined **separately by each of web, CLI, and TUI**, so they’re available in all three, with the divergences noted:
 
@@ -141,10 +126,7 @@ Defined **separately by each of web, CLI, and TUI**, so they’re available in a
 | `--skill-catalog-max-skills <n>` / `--skill-catalog-max-bytes <n>` | Budget for a skills verification run (most skills, most bytes read). | **CLI and TUI only.** Overrides the file’s `skillCatalogMaxSkills` / `skillCatalogMaxBytes`. |
 | `[target...]` | Positional command/URL for one ad-hoc server. | None |
 
-
-[​](#the-separator)
-
-The `--` separator
+### [](#the-separator)The `--` separator
 
 The **web and TUI** clients pass everything after a bare `--` to the target command as its own arguments. This is how you pass a flag that the Inspector would otherwise eat:
 
@@ -158,19 +140,13 @@ Without the separator, `--config` would be read as the Inspector’s own read-on
 mcp-inspector --cli node build/index.js --config /etc/myserver.conf --verbose -- --method tools/list
 ```
 
-
-[​](#web-only-flags)
-
-Web-only flags
+## [](#web-only-flags)Web-only flags
 
 | Flag | Meaning |
 |----|----|
 | `--dev` | Run the Vite dev server instead of the pre-built bundle. Useful when working on the Inspector itself. |
 
-
-[​](#cli-and-tui-oauth-client-flags)
-
-CLI and TUI: OAuth client flags
+## [](#cli-and-tui-oauth-client-flags)CLI and TUI: OAuth client flags
 
 These five are defined by the **CLI and TUI** only. The web client obtains the same settings through its Client Settings dialog.
 
@@ -182,10 +158,7 @@ These five are defined by the **CLI and TUI** only. The web client obtains the s
 | `--client-metadata-url <url>` | None | CIMD metadata URL. Overrides `client.json`. |
 | `--callback-url <url>` | `MCP_OAUTH_CALLBACK_URL` | The redirect URI sent to the authorization server. Default `http://127.0.0.1:6276/oauth/callback`. Must be a loopback host (`localhost`, `127.0.0.1` or any other `127.x.x.x` address, or `[::1]`): the local callback listener receives the authorization code over plaintext `http`, so any other host is rejected and there is no flag to override this. |
 
-
-[​](#cli-only-flags)
-
-CLI-only flags
+## [](#cli-only-flags)CLI-only flags
 
 The whole scripting surface belongs to the CLI. See [CLI client](draft-tools-inspector-cli.md) for usage.
 
@@ -193,20 +166,14 @@ The whole scripting surface belongs to the CLI. See [CLI client](draft-tools-ins
 |----|----|
 | **What to invoke** | `--method`, `--tool-name`, `--tool-arg`, `--tool-args-json`, `--uri`, `--cursor`, `--prompt-name`, `--prompt-args`, `--log-level`, `--metadata`, `--tool-metadata`, `--rename` |
 | **How to run it** | `--connect-timeout`, `--format`, `-q` / `--quiet`, `--output`, `--output-format`, `--app-info`, `--advertise-apps`, `--strict`, `--verify`, `--require-digests`, `--completion <shell>` (`bash`, `zsh`, or `fish`) |
-| **Load test** | `--load`, `--load-concurrency`, `--load-connections`, `--load-duration`, `--load-requests`, `--load-rate`, `--load-max-error-rate`, `--load-max-p99` (see [CI gates](draft-tools-inspector-cli.md#ci-gates)) |
+| **Load test** | `--load` and the `--load-*` flags that shape and judge a run, such as `--load-concurrency`, `--load-duration`, `--load-rate`, `--load-scenario` and `--load-max-p99` (see [Load testing](draft-tools-inspector-load-testing.md)) |
 | **Auth** | `--use-stored-auth`, `--stored-auth-only`, `--relogin`, `--no-revoke`, `--wait-for-auth`, `--list-stored-auth`, `--print-handoff` |
 
-
-[​](#environment-variables)
-
-Environment variables
+## [](#environment-variables)Environment variables
 
 Environment variables split the same way as flags: two are read by the launcher itself, and the rest belong to the CLI and TUI, to the web backend, or to every client (the secret store).
 
-
-[​](#read-by-the-launcher)
-
-Read by the launcher
+### [](#read-by-the-launcher)Read by the launcher
 
 | Variable | Effect |
 |----|----|
@@ -215,10 +182,7 @@ Read by the launcher
 
 The TUI reads both variables itself, with the same rule, for its own top-level failure.
 
-
-[​](#cli-and-tui)
-
-CLI and TUI
+### [](#cli-and-tui)CLI and TUI
 
 Some of these are read by the web backend or by `mcpdo` too, as the **Read by** column shows.
 
@@ -234,10 +198,7 @@ Some of these are read by the web backend or by `mcpdo` too, as the **Read by** 
 | `LOG_LEVEL` | TUI | Level of that log, as a pino level name. Defaults to `info`. |
 | `NO_COLOR` | CLI, mcpdo | Any non-empty value disables ANSI styling in human-readable output: all of mcpdo’s `--format text` output (the same as `--plain`), and the sign-in prompt the CLI writes to stderr. |
 
-
-[​](#web-backend-environment-variables)
-
-Web backend environment variables
+### [](#web-backend-environment-variables)Web backend environment variables
 
 | Variable | Effect |
 |----|----|
@@ -265,10 +226,7 @@ Never combine `DANGEROUSLY_OMIT_AUTH` and `DANGEROUSLY_BIND_ALL_INTERFACES`. The
 
 What the token does and does not protect is laid out under [The web backend and its API token](2026-07-28-tools-inspector-security.md#the-web-backend-and-its-api-token).
 
-
-[​](#secret-store-variables)
-
-Secret store variables
+### [](#secret-store-variables)Secret store variables
 
 Read by **every** client: web, CLI, TUI, and [mcpdo](draft-tools-inspector-mcpdo.md). How they combine is described under [Where secrets are stored](#where-secrets-are-stored).
 
@@ -280,10 +238,7 @@ Read by **every** client: web, CLI, TUI, and [mcpdo](draft-tools-inspector-mcpdo
 | `MCP_INSPECTOR_SECRET_KEY` | The passphrase itself. Use a generated, high-entropy value. Setting both key variables (with a non-blank `MCP_INSPECTOR_SECRET_KEY`) is an error. |
 | `MCP_INSPECTOR_PERSIST_TOKENS` | Which acquired OAuth tokens are persisted: `all` (default), `access` (no refresh tokens), or `none` (re-authorize every run). Client secrets are always persisted. |
 
-
-[​](#where-secrets-are-stored)
-
-Where secrets are stored
+## [](#where-secrets-are-stored)Where secrets are stored
 
 The Inspector keeps credentials out of `mcp.json`, `client.json` and `oauth.json`, so that sharing, committing or syncing those files does not leak them. These are stored in a **secret store** instead:
 
@@ -293,10 +248,7 @@ The Inspector keeps credentials out of `mcp.json`, `client.json` and `oauth.json
 
 **`headers` are not moved.** They are saved in `mcp.json` exactly as written, so a header that carries a credential stays in the file.
 
-
-[​](#how-the-store-is-chosen)
-
-How the store is chosen
+### [](#how-the-store-is-chosen)How the store is chosen
 
 Each process picks one store, once, the first time it needs it: the web backend at startup, the CLI and TUI on first use. All clients use the same order:
 
@@ -325,10 +277,7 @@ Even encrypted, secrets on disk carry moderate risk. See [what the file store pr
 
 [mcpdo](draft-tools-inspector-mcpdo.md) never falls back to `memory`: its commands and its daemon are separate processes, so it uses the file store instead.
 
-
-[​](#the-file-store)
-
-The file store
+### [](#the-file-store)The file store
 
 The file lives at `MCP_INSPECTOR_SECRET_FILE` if set, else `secrets.json` inside `MCP_STORAGE_DIR` if that is set, else `~/.mcp-inspector/secrets.json`. The default sits **beside** the storage directory (`~/.mcp-inspector/storage`), not inside it.
 
@@ -338,25 +287,16 @@ The file lives at `MCP_INSPECTOR_SECRET_FILE` if set, else `secrets.json` inside
 - **Permissions are enforced.** The file is written `0600` and re-tightened at startup. If it can’t be (another owner, a read-only mount), the log and the settings footer say so.
 - **Concurrent Inspectors are safe.** A CLI run next to a web session serializes on a lock beside the file and verifies each write by reading it back.
 
-
-[​](#where-the-active-store-is-reported)
-
-Where the active store is reported
+### [](#where-the-active-store-is-reported)Where the active store is reported
 
 - **On stderr**, when the store is selected: a warning on any keychain fallback, and another if the file is unencrypted, loosely permissioned or unreadable. Both end with a link to the Inspector’s [secret storage guide](https://github.com/modelcontextprotocol/inspector/blob/main/docs/secret-storage.md). The web client’s startup banner has a `Secrets:` line on every run.
 - **In the web client**, a footer in the **Client Settings**, **Server Settings** and **Add / Edit / Clone server** dialogs names the store, and turns into a warning when it is memory-only, unencrypted, loosely permissioned or unreadable.
 
-
-[​](#moving-back-to-a-keychain)
-
-Moving back to a keychain
+### [](#moving-back-to-a-keychain)Moving back to a keychain
 
 Install libsecret (or start a Secret Service) on a machine that was using the file store, and the next start selects the keychain and **moves the file’s contents into it**. A value already in the keychain wins over the file’s. The file is deleted only once every entry is accounted for, and a file that can’t be decrypted is left in place. Setting `MCP_INSPECTOR_SECRET_STORE=keyring` triggers the same hand-off. Choosing `file` or `memory` never copies anything out of the keychain.
 
-
-[​](#catalog-file-format)
-
-Catalog file format
+## [](#catalog-file-format)Catalog file format
 
 A catalog or config file is the familiar MCP client config shape (a `mcpServers` object) with per-server Inspector settings alongside:
 

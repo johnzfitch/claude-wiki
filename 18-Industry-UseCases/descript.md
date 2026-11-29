@@ -1,8 +1,9 @@
 ---
 title: "Descript Claude Platform (API) case study | Claude by Anthropic"
-source_url: "https://www.anthropic.com/customers/descript"
+source_url: "https://www.claude.com/customers/descript"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:02Z"
+fetched_at: "2026-11-29T06:24:59Z"
+last_modified: "Sun, 29 Nov 2026 06:22:35 GMT"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -54,7 +55,7 @@ Claude Platform
 
 Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
 
-[Read more](https://www.anthropic.com/platform/api)
+[Read more](https://www.claude.com/platform/api)
 
 ## The solution
 
@@ -100,10 +101,10 @@ For the Descript team, the most meaningful impact isn’t efficiency gains for p
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud

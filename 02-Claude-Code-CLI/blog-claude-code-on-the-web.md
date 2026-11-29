@@ -2,7 +2,7 @@
 title: "Claude Code on the web | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:26:42Z"
+fetched_at: "2026-11-29T06:22:57Z"
 tags: ["claude-code", "security"]
 ---
 
@@ -56,7 +56,7 @@ You can also use Claude Code on mobile. As part of this research preview, we’r
 
 ## Security-first cloud execution
 
-Every Claude Code task runs in an isolated sandbox environment with network and filesystem restrictions. Git interactions are handled through a secure proxy service that ensures Claude can only access authorized repositories—helping keep your code and credentials protected throughout the entire workflow.
+Every Claude Code task runs in an [isolated sandbox environment with network and filesystem restrictions](https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents#chapter-4). Git interactions are handled through a secure proxy service that ensures Claude can only access authorized repositories—helping keep your code and credentials protected throughout the entire workflow.
 
 You can also add custom network configuration to choose what domains Claude Code can connect to from its sandbox. For example, you can allow Claude to download npm packages over the internet so that it can run tests and validate changes.
 
@@ -73,31 +73,33 @@ Cloud-based sessions share rate limits with all other Claude Code usage. [Explor
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleNov 17, 2026
+ArticleNov 24, 2026
 
-### Linked billing on the Claude Platform
+### Turn artifacts into Mac and Windows apps
+
+Open the artifacts you use every day like any other app, and let them do more on your computer
+
+Claude apps
+
+
+ArticleNov 24, 2026
+
+### MCP servers can now ship skills, run tasks, and more with Claude
+
+Claude appsClaude Platform
+
+
+ArticleNov 23, 2026
+
+### Zero data retention with Enterprise Frontier Safeguards is now in beta
 
 Claude Platform
 
 
-ArticleNov 12, 2026
+ArticleNov 23, 2026
 
-### Operate Claude Managed Agents inside your security perimeter
+### Introducing Claude Ship
 
-Introducing self-hosted Claude Managed Agents. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise. You host the agents, credentials, and session history, and choose where requests to Claude are sent.
+Open a pull request and get back to building. Claude can now review pull requests, fix them, and approve the ones that a team's policy allows.
 
-Claude PlatformClaude Managed Agents
-
-
-ArticleNov 12, 2026
-
-### Introducing Claude for Manufacturing
-
-A new plugin with 17 skills and four connectors helps manufacturers draft quotes, quality reports, and supplier requests from the systems they already run.
-
-
-ArticleNov 12, 2026
-
-### Introducing Claude Meetings
-
-Add Claude to your video call and get the work started while you talk
+Claude Ship

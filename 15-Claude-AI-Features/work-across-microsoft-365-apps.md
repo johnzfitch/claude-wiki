@@ -2,8 +2,8 @@
 title: "Work across M365 apps - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/13892150-work-across-apps-with-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:25Z"
-last_modified: "Wed, 18 Nov 2026 02:56:17 GMT"
+fetched_at: "2026-11-29T06:23:30Z"
+last_modified: "Sat, 28 Nov 2026 19:03:44 GMT"
 tags: ["claude-ai", "skills"]
 ---
 
@@ -96,7 +96,7 @@ Claude carries relevant context forward when working across multiple files. If y
 
 ## [](#skills-work-across-apps)Skills work across apps
 
-Skills you’ve enabled in your Claude settings apply when Claude is working in Excel, PowerPoint, Word, or Outlook during a cross-app task. If you have a Skill that enforces your team’s modeling conventions in Excel and another that matches your slide template in PowerPoint, Claude uses each one in the right app as it moves through the workflow. For more on Skills, see [Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+Skills you’ve enabled in your Claude settings apply when Claude is working in Excel, PowerPoint, Word, or Outlook during a cross-app task. If you have a Skill that enforces your team’s modeling conventions in Excel and another that matches your slide template in PowerPoint, Claude uses each one in the right app as it moves through the workflow. For more on Skills, see [Use Skills in Claude](../02-Claude-Code-CLI/use-skills-in-claude.md).
 
 ## [](#manage-access-as-an-admin)Manage access as an admin
 
@@ -134,3 +134,9 @@ Make sure the add-in is activated in the app (Tools, Add-ins on Mac or Home, Add
 ### [](#changes-aren’t-appearing-in-the-other-app)Changes aren’t appearing in the other app
 
 Claude works on open files in sequence. Wait for Claude to finish its current action, then check the target file. You may need to ask Claude to refresh or re-read the file.
+
+
+Use Claude for Outlook
+
+
+Use dictation in Claude for M365

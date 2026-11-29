@@ -2,7 +2,7 @@
 title: "Update Organization Webhook Endpoint - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/webhooks/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:25:27Z"
+fetched_at: "2026-11-22T06:25:59Z"
 tags: ["api"]
 ---
 
@@ -253,6 +253,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -343,13 +351,21 @@ Notes about the endpoint.
 
 
 
-enabled_events: optional array of "user_profile.enforcement_action_opened" or "user_profile.enforcement_action_resolved" or "user_profile.program_status_updated"
+enabled_events: optional array of "external_key.failed" or "external_key.recovered" or "user_profile.enforcement_action_opened" or 2 more
 
 
 
 The event types to deliver to the endpoint. Replaces the whole set; an empty list leaves it unchanged.
 
 One of the following:
+
+"external_key.failed"
+
+
+
+"external_key.recovered"
+
+
 
 "user_profile.enforcement_action_opened"
 
@@ -424,6 +440,10 @@ curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -433,7 +453,7 @@ Response 200
   "description": "description",
   "disabled_reason": "disabled_reason",
   "enabled_events": [
-    "user_profile.enforcement_action_opened"
+    "external_key.failed"
   ],
   "name": "name",
   "state": "disabled",
@@ -446,6 +466,10 @@ Response 200
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -455,7 +479,7 @@ Response 200
   "description": "description",
   "disabled_reason": "disabled_reason",
   "enabled_events": [
-    "user_profile.enforcement_action_opened"
+    "external_key.failed"
   ],
   "name": "name",
   "state": "disabled",

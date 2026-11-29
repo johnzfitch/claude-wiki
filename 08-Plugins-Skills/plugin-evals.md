@@ -2,8 +2,8 @@
 title: "Test plugins with evals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugin-evals"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-17T06:24:38Z"
-last_modified: "Tue, 17 Nov 2026 05:07:17 GMT"
+fetched_at: "2026-11-29T06:23:15Z"
+last_modified: "Sun, 29 Nov 2026 01:28:08 GMT"
 tags: ["claude-code", "plugins", "security"]
 ---
 
@@ -31,8 +31,10 @@ Back to top
 - [Run evals](#run-evals)
   - [Choose what to evaluate](#choose-what-to-evaluate)
   - [Grant tools](#grant-tools)
+  - [Pre-approve reads from another path](#pre-approve-reads-from-another-path)
   - [Shell grants need a sandbox](#shell-grants-need-a-sandbox)
   - [Shell grants refused on a managed machine](#shell-grants-refused-on-a-managed-machine)
+  - [Remove a built-in tool from runs](#disallow-tools)
   - [Command options](#command-options)
   - [Run evals in CI](#run-evals-in-ci)
 - [Read the results](#read-the-results)
@@ -80,7 +82,7 @@ Write eval cases for your Claude Code plugin, run them with claude plugin eval, 
 
 Copy pageCopy page
 
-The `claude plugin eval` shell command runs your [plugin](plugins-overview.md) against a suite of test cases and scores the results. Each case is a realistic prompt plus one or more graders. A grader is a pass/fail check on what Claude produced, such as a regex over the reply, whether a particular tool was called, or a rubric that a second model judges the reply against. You don’t have to write the suite manually. `claude plugin eval init` asks you about your plugin, proposes the cases and graders, tries them, and writes the files. You can also ask Claude to do the same from a session you already have open. Use evals to:
+The `claude plugin eval` shell command runs your [plugin](plugins.md) against a suite of test cases and scores the results. Each case is a realistic prompt plus one or more graders. A grader is a pass/fail check on what Claude produced, such as a regex over the reply, whether a particular tool was called, or a rubric that a second model judges the reply against. You don’t have to write the suite manually. `claude plugin eval init` asks you about your plugin, proposes the cases and graders, tries them, and writes the files. You can also ask Claude to do the same from a session you already have open. Use evals to:
 
 - Measure how reliably your plugin leads Claude to produce the right outcome
 - Catch regressions when you change the plugin or a new model is released
@@ -247,7 +249,7 @@ This passes when Claude invoked that skill at least once during the run, includi
 
 ### [](#set-run-limits-and-tools-in-prompt-md)Set run limits and tools in prompt.md
 
-Set a case’s `max_turns`, `timeout_seconds`, `model`, `tags`, and the `allowed_tools` it may use in `prompt.md` frontmatter; the [prompt.md frontmatter](#prompt-md-fields) reference lists every field and its default. Claude receives the body exactly as you wrote it. `@path` mentions in it aren’t expanded into file attachments, so if Claude needs to read a file, grant a tool for it in `allowed_tools`.
+Set a case’s `max_turns`, `timeout_seconds`, `model`, `tags`, and `allowed_tools` in `prompt.md` frontmatter. For the other fields and the defaults, see the [prompt.md frontmatter](#prompt-md-fields) reference. Claude receives the body exactly as you wrote it. `@path` mentions in it aren’t expanded into file attachments, so if Claude needs to read a file, grant a tool for it in `allowed_tools`.
 
 ### [](#grade-the-result)Choose and weight graders
 
@@ -279,7 +281,7 @@ In a two-arm run, some graders are reported with `scored: false`. A check like �
 Three settings change that exclusion:
 
 - **Every grader excluded**: if every grader in a case is in the excluded set, they’re scored normally instead, since there would be nothing left to score.
-- **`arm: both`**: set `arm: both` on a grader to score it in both arms regardless, which is what you want for a “must not invoke the skill” check with `min: 0` and `max: 0`.
+- **`arm: both`**: set `arm: both` on a grader to score it in both arms, which is what you want for a “must not invoke the skill” check with `min: 0` and `max: 0`.
 - **`--ablation none`**: under `--ablation none` nothing is excluded, so the same suite can produce a different absolute score in the two modes.
 
 ### [](#use-a-different-eval-directory)Use a different eval directory
@@ -362,11 +364,11 @@ Most of the time you run `claude plugin eval .` from the plugin root, which runs
 | `name@skills-dir` | The same, for a [skills-directory plugin](plugins-loading.md#plugins-shared-through-a-repository) |
 | Omitted | The current directory as a path |
 
-Add `--case <glob>` to filter by case name and `--tag <tag>` to keep cases with any of the given tags. Put the target before `--tag`, `--allow-tools`, and `--json`. The first two take a list and `--json` takes an optional path, so each of them reads a target that follows as its own value.
+Add `--case <glob>` to filter by case name and `--tag <tag>` to keep cases with any of the given tags. Put the target before `--tag`, `--allow-tools`, `--disallow-tools`, and `--json`. The first three take a list and `--json` takes an optional path, so each of them reads a target that follows as its own value.
 
 ### [](#grant-tools)Grant tools
 
-Runs never stop to ask for permission. Built-in tools that need a grant you didn’t give, such as `Bash`, `Write`, `Edit`, `WebFetch`, and `WebSearch`, are removed from the session, so Claude can’t call them at all. A run allows only the read-only tools the case lists in `allowed_tools`, from `Read`, `Glob`, `Grep`, `NotebookRead`, `Skill`, `AskUserQuestion`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`, plus whatever you grant with `--allow-tools`. That grant applies to every case in the run. To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them yourself:
+Runs never stop to ask for permission. Built-in tools that need a grant you didn’t give, such as `Bash`, `Write`, `Edit`, `WebFetch`, and `WebSearch`, are removed from the session, so Claude can’t call them at all. A run pre-approves the read-only tools the case lists in `allowed_tools`, from `Read`, `Glob`, `Grep`, `NotebookRead`, `Skill`, `AskUserQuestion`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`, plus whatever you grant with `--allow-tools`. That grant applies to every case in the run. To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them with `--allow-tools`:
 
 ```python
 claude plugin eval . --allow-tools Write Edit "Bash(npm test *)"
@@ -374,18 +376,32 @@ claude plugin eval . --allow-tools Write Edit "Bash(npm test *)"
 
 When a case asked for a tool you didn’t grant, the progress output lists it as `not granted`. Tools on a [mocked](#mock-mcp-servers) MCP server need no grant. Tools on a real plugin MCP server need both the server started, with `--allow-real-servers` or `--mocks off`, and a grant by name, such as `--allow-tools "mcp__plugin_my-plugin_github__*"`; a plugin’s MCP tools are named `mcp__plugin_<plugin>_<server>__<tool>`.
 
+#### [](#pre-approve-reads-from-another-path)Pre-approve reads from another path
+
+To pre-approve reads under a folder such as `/data`, grant a [`Read` rule](../02-Claude-Code-CLI/permissions.md#read-and-edit) with a leading `//`, as in `--allow-tools "Read(//data/**)"`. On native Windows, the same grant for `C:\data` is `Read(//c/data/**)`. Listing `Read`, `Glob`, or `Grep` alone doesn’t pre-approve every path on your machine.
+
 #### [](#shell-grants-need-a-sandbox)Shell grants need a sandbox
 
 When you grant `Bash` in any form, every command runs under Claude Code’s [OS-level sandbox](../02-Claude-Code-CLI/sandboxing.md). Writes are confined to the run’s workspace, your home directory and Claude Code configuration are unreadable, and network access is limited to domains you grant with `--allow-tools "WebFetch(domain:example.com)"`. If you grant Bash or PowerShell on a machine with no sandbox backend, Claude Code refuses each run rather than running it unconfined, and the case shows a run error and usually scores 0. Native Windows has no backend, so run shell-granting suites under WSL2; on Linux, install `bubblewrap` and `socat` first. See the [sandboxing prerequisites](../02-Claude-Code-CLI/sandboxing.md).
 
 #### [](#shell-grants-refused-on-a-managed-machine)Shell grants refused on a managed machine
 
-When shell-granting runs are refused on a machine your organization manages, a `sandbox` key in its [managed settings](../13-Enterprise-Admin/managed-settings.md) can be the cause. The error begins `A shell tool (Bash or PowerShell) was granted but this machine cannot confine it (no sandbox backend on this platform, or it is not installed)`. It names a missing backend even where one is installed. When a managed key is the cause, the message ends with `this machine's managed settings:` and the key, which the per-run progress line cuts off:
+When shell-granting runs are refused on a machine your organization manages, a `sandbox` key in its [managed settings](../13-Enterprise-Admin/managed-settings.md) can be the cause. The error begins `A shell tool (Bash or PowerShell) was granted but this machine cannot confine it (no sandbox backend on this platform, or it is not installed)`. When a managed key is the cause, the message ends with `this machine's managed settings:` and the key, which the per-run progress line cuts off:
 
 - **Without `--json`**: read it from the summary table’s `NOTES` column, as in `sandbox.enabled is false`
 - **Under `--json`**: read it from the [JSON result](#json-result), in the run’s `error` field
 
 Ask your administrator whether that setting can change for your machine, or drop the shell grant from that run.
+
+### [](#disallow-tools)Remove a built-in tool from runs
+
+To remove a built-in tool from every case, pass its [exact name](../02-Claude-Code-CLI/tools-reference.md) to `--disallow-tools`. For one case, list the name in that case’s [`disallowed_tools`](#prompt-md-fields) field. Requires Claude Code v2.1.299 or later. If you only omit `Agent` from `allowed_tools`, Claude can still call it. To remove `Agent` and `TaskStop` from every case, run this in your shell:
+
+```python
+claude plugin eval . --disallow-tools Agent TaskStop
+```
+
+The output lists both tools after `Removed from Claude's tools in every case`.
 
 ### [](#command-options)Command options
 
@@ -401,6 +417,7 @@ This table covers the options for run count, models, scoring, cost, tool grants,
 | `--threshold <0..1>` | `1.0` | A case passes when its with-arm score is at least this. Any case below it makes the command exit 1 |
 | `--max-cost-usd <usd>` | No ceiling | A ceiling on the run’s list-price cost estimate, not on plan usage. Checked before each run starts. Once spent, nothing further starts; runs that already started finish, so spend can pass the ceiling by those runs. If any run is left unstarted, the command exits 2 with partial results |
 | `--allow-tools <tools...>` | None | Grant tools beyond the read-only set. See [Grant tools](#grant-tools) |
+| `--disallow-tools <tools...>` | None | Remove built-in tools from every case. See [Remove a built-in tool from runs](#disallow-tools) |
 | `--scaffold` | Off | Run each case’s [`scaffold_script`](#add-setup-or-history-with-case-yaml) |
 | `--trust-plugin` | Off | Skip the first-run trust prompt for a plugin whose code and suite you’d run yourself. Pass it in CI so the job is never refused by or left waiting at the prompt. See [What a run can access](#security) |
 | `--mocks <mode>` | `record` | `record` answers MCP tool calls from [mocks](#mock-mcp-servers), doesn’t start the plugin’s real servers, and saves agent-mock answers for replay. `off` ignores mocks and starts the plugin’s real MCP servers |
@@ -545,13 +562,14 @@ evals/
 | `model` | The child session’s default | Model for the agent under test. `--model` overrides it |
 | `max_turns` | `10` | Turn cap, up to 200. Hitting it is recorded as a run error and usually lowers the score, so set it generously |
 | `timeout_seconds` | `300` | Wall-clock cap per run, up to 3600 |
-| `allowed_tools` | `[]` | Tools the case wants, such as `[Read, Glob, Grep, Skill]`. Read-only tools are granted when listed here; for anything else, see [Grant tools](#grant-tools) |
+| `allowed_tools` | `[]` | Tools the case wants, such as `[Read, Glob, Grep, Skill]`. See [Grant tools](#grant-tools) |
+| `disallowed_tools` |  | Exact built-in tool names to [remove from this case](#disallow-tools), such as `[Agent, TaskStop]` |
 | `append_system_prompt` |  | Text appended to the child session’s system prompt |
 | `env` | `{}` | Extra environment variables for the child session. Keys must match `EVAL_[A-Z0-9_]*`; any other key fails the run. The run inherits only an allowlist from your shell: basics such as `PATH` and locale, proxy and certificate settings, the variables that select and authenticate your model provider, most `ANTHROPIC_*` and `CLAUDE_CODE_*` configuration, and `EVAL_*`. To pass the plugin anything else, such as a toolchain setting, export it as an `EVAL_*` variable |
 
 ### [](#case-yaml-fields)case.yaml fields
 
-`case.yaml` is an alternative or companion to `prompt.md`: it describes a case in YAML and adds the fields that point at other files. It requires `schema_version: "1.1"` and `name`. The `prompt.md` fields `description`, `tags`, `plugins`, `runs`, and `expected_outcome` go at the top level; `model`, `max_turns`, `timeout_seconds`, `allowed_tools`, `append_system_prompt`, and `env` go under `execution:`. When both files exist, `prompt.md` frontmatter overrides the matching `case.yaml` fields, the `prompt.md` body is the prompt, and `graders/*.md` are added after any graders listed in `case.yaml`. These fields exist only in `case.yaml`:
+`case.yaml` is an alternative or companion to `prompt.md`: it describes a case in YAML and adds the fields that point at other files. It requires `schema_version: "1.1"` and `name`. The `prompt.md` fields `description`, `tags`, `plugins`, `runs`, and `expected_outcome` go at the top level; `model`, `max_turns`, `timeout_seconds`, `allowed_tools`, `disallowed_tools`, `append_system_prompt`, and `env` go under `execution:`. When both files exist, `prompt.md` frontmatter overrides the matching `case.yaml` fields other than `disallowed_tools`, where the two lists combine. The `prompt.md` body is the prompt, and `graders/*.md` are added after any graders listed in `case.yaml`. These fields exist only in `case.yaml`:
 
 | Field | Purpose |
 |:---|:---|
@@ -671,7 +689,9 @@ If the summary has no `W/OUT` column, or a case fails with “ablation requested
 
 ### [](#”agent-type-’…’-not-found”-for-one-of-your-plugin’s-agents)”Agent type ’…’ not found” for one of your plugin’s agents
 
-By default each case runs both with your plugin and without it, and the runs without it are the [no-plugin baseline](#the-no-plugin-baseline). When Claude dispatches one of your plugin’s agents in a baseline run, the Agent tool call fails with `Agent type '<plugin>:<agent-name>' not found. Available agents: ...`. The list names only agents that exist without the plugin, such as the [built-in subagents](../09-Agents-Patterns/sub-agents.md#built-in-subagents). The error is expected, since `Δ` compares your plugin’s runs against the baseline. In the JSON result, the baseline runs are under `cases[].arms.without`. In runs with your plugin loaded, a case that lists `Agent` in `allowed_tools` can dispatch one of your plugin’s agents by its namespaced name, such as `my-plugin:code-reviewer` for the `code-reviewer` agent in a plugin named `my-plugin`. To skip the baseline runs, pass `--ablation none`.
+By default each case runs both with your plugin and without it, and the runs without it are the [no-plugin baseline](#the-no-plugin-baseline). When Claude dispatches one of your plugin’s agents in a baseline run, the Agent tool call fails with `Agent type '<plugin>:<agent-name>' not found. Available agents: ...`. The list names only agents that exist without the plugin, such as the [built-in subagents](../09-Agents-Patterns/sub-agents.md#built-in-subagents). The error is expected, since `Δ` compares your plugin’s runs against the baseline. In the JSON result, the baseline runs are under `cases[].arms.without`.
+
+In runs with your plugin loaded, Claude can dispatch one of your plugin’s agents by its namespaced name, such as `my-plugin:code-reviewer` for the `code-reviewer` agent in a plugin named `my-plugin`. To skip the baseline runs, pass `--ablation none`.
 
 ### [](#everything-scores-zero-although-the-right-files-were-produced)Everything scores zero although the right files were produced
 
@@ -728,3 +748,9 @@ The defaults are 10 turns and 300 seconds. Raise `max_turns` and `timeout_second
 - [Sandboxing](../02-Claude-Code-CLI/sandboxing.md): the OS-level sandbox that applies when you grant Bash to a run
 - [Publish a plugin](plugins-publish.md): publish the plugin once its suite passes
 - [Measure plugin cost and usage](plugins-measure.md): what the plugin adds to each session’s context and whether people still use it
+
+
+Dependencies
+
+
+Publish a plugin

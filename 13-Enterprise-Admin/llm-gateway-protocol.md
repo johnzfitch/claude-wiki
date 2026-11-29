@@ -2,8 +2,8 @@
 title: "Claude Code gateway compatibility guide - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-protocol"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-17T06:24:31Z"
-last_modified: "Tue, 17 Nov 2026 05:19:06 GMT"
+fetched_at: "2026-11-24T06:25:38Z"
+last_modified: "Mon, 23 Nov 2026 23:11:18 GMT"
 tags: ["api", "claude-code", "cli", "enterprise", "prompting"]
 ---
 
@@ -47,7 +47,7 @@ Keep an LLM gateway compatible with Claude Code: the endpoints it calls, the hea
 
 Copy pageCopy page
 
-This page documents the requests Claude Code sends to a gateway, including the endpoints it calls, the headers and body fields the gateway must forward, and which features stop working when it doesn’t. It is written for operators configuring a gateway product to work with Claude Code. The [Claude apps gateway](claude-apps-gateway.md), Anthropic’s self-hosted gateway, serves its own endpoint reference at `GET /protocol`, covering that gateway’s sign-in, inference, managed settings, model discovery, and telemetry endpoints. It is a separate document from this guide.
+This page documents the requests Claude Code sends to a gateway, including the endpoints it calls, the headers and body fields the gateway must forward, and which features stop working when it doesn’t. It is written for operators configuring a gateway product to work with Claude Code. The [Claude apps gateway](claude-apps-gateway.md), Anthropic’s self-hosted gateway, serves its own endpoint reference at `GET /protocol`, covering that gateway’s sign-in, inference, managed settings, model discovery, and telemetry endpoints.
 
 - To roll out an existing or third-party gateway for your organization, see [Roll out an LLM gateway](llm-gateway-rollout.md)
 - If you’re an individual developer authenticating Claude Code to a gateway with a credential you were given, see [Connect Claude Code to an LLM gateway](llm-gateway-connect.md)
@@ -367,3 +367,9 @@ For the rest of the gateway documentation set and the underlying API references:
 - [Connect Claude Code to an LLM gateway](llm-gateway-connect.md): per-developer configuration and the troubleshooting table
 - [Beta headers reference](../04-API-Reference/Endpoints/beta-headers.md): the current set of `anthropic-beta` values
 - [Messages API](../04-API-Reference/Endpoints/messages.md): the API format an Anthropic-format gateway implements
+
+
+Organization rollout
+
+
+Monitoring

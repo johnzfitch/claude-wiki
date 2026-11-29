@@ -2,7 +2,7 @@
 title: "Query the Activity Feed - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:37Z"
+fetched_at: "2026-11-28T06:36:44Z"
 tags: ["api"]
 ---
 
@@ -28,7 +28,12 @@ To enable the Compliance API, see [Set up the Compliance API](manage-claude-comp
 
 Both Compliance Access Keys (`sk-ant-api01-...`) carrying this scope and Admin API keys (`sk-ant-admin01-...`) can call the Activity Feed. See [Set up the Compliance API](manage-claude-compliance-api-access.md) for the conditions under which each key type carries the scope.
 
-The Activity Feed records authentication, chat, file, project, administrative, and platform activity across your organization and returns it in reverse chronological order. Activities are queryable within 1 minute of occurring and are retained for 6 years. Security posture activities can take longer than 1 minute to become queryable; see [Send Security posture events to your SIEM](manage-claude-compliance-security-posture-send-events.md#run-it-on-a-schedule). Recording is not retroactive: it begins when the Compliance API is first enabled for your organization, and activity from before enablement is not backfilled. Access Transparency events are an exception. If your organization is enrolled in [Access Transparency](manage-claude-access-transparency.md), these events are recorded even while the Compliance API is off. The feed can therefore include some from before the Compliance API was first enabled.
+The Activity Feed records authentication, chat, file, project, administrative, and platform activity across your organization and returns it in reverse chronological order.
+
+- **Availability:** Activities are queryable within 1 minute of occurring, with two exceptions. Some `ccr_session_deleted` activities take longer; see [Understand the Activity object](#understand-the-activity-object). Security posture activities can also take longer; see [Send Security posture events to your SIEM](manage-claude-compliance-security-posture-send-events.md#run-it-on-a-schedule).
+- **Retention:** Activities are retained for 6 years.
+- **No backfill:** Recording begins when the Compliance API is first enabled for your organization. Earlier activity is not backfilled.
+- **Access Transparency:** If your organization is enrolled in [Access Transparency](manage-claude-access-transparency.md), those events are recorded even while the Compliance API is off, so the feed can include some from before it was first enabled.
 
 cURL
 
@@ -70,6 +75,8 @@ Response
   "last_id": "activity_01DeFgHjKmNpQrStUvWxYzAb"
 }
 ```
+
+On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) and [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), use the platform’s base URL and credentials instead of a key. See [How the Compliance API works](manage-claude-compliance-api.md#how-the-compliance-api-works).
 
 ## Filter activities
 
@@ -150,7 +157,7 @@ A production **backfill** loop pages through older activities by driving iterati
 2.  Page through with `after_id=<last_id>` until `has_more` is `false`.
 3.  Persist the final `last_id` only after you’ve stored every page it covers.
 
-``` inline-block
+```
 cursor = stored_cursor
 loop:
   if cursor is not null:
@@ -192,11 +199,15 @@ The `actor` field is a discriminated union. The `type` discriminator tells you w
 | `system_actor` | Automated background processing performed by Anthropic systems, acting without a user or customer credential. | `service` (nullable; the name of the automated process that performed the action, when known) |
 | `scim_directory_sync_actor` | An identity provider (such as Okta, Microsoft Entra ID, or JumpCloud) pushed a change through SCIM directory sync. | `workos_event_id`, `directory_id`, `idp_connection_type` (nullable; for example `OktaSCIMV2`, `AzureSCIMV2`) |
 
-A `user_actor` activity does not always mean the user took the action. Processes that Anthropic runs on a user’s behalf can currently appear as `user_actor` for the affected user rather than as `system_actor`, and this attribution may change. For example, memory activities from a migration, such as `platform_memory_store_created`, `platform_memory_created`, and `platform_memory_deleted`, are attributed this way. The memory activities `platform_memory_store_created`, `platform_memory_created`, `platform_memory_updated`, and `platform_memory_deleted` currently show an `ip_address` of `0.0.0.0` whoever performed them. As a result, this value does not on its own identify a process that Anthropic runs on the user’s behalf.
+A `user_actor` activity does not always mean the user took the action. Processes that Anthropic runs on a user’s behalf, such as a memory migration, can currently appear as `user_actor` for that user rather than as `system_actor`. An `ip_address` of `0.0.0.0` does not tell these apart: `platform_memory_store_created`, `platform_memory_created`, `platform_memory_updated`, and `platform_memory_deleted` currently show that value whoever performed them.
 
 A `claude_*_viewed` activity means a Claude app loaded content, not that a person viewed it. Types such as `claude_chat_viewed`, `claude_file_viewed`, and `claude_project_viewed` are recorded each time a Claude app loads the chat, file, or project from Anthropic’s servers. Repeated loads are not deduplicated. The web, desktop, and mobile apps load content at different moments, sometimes in the background, and can display a cached copy without loading it. Counts of these activities vary by platform as a result, and they do not correspond to messages sent or screens viewed.
 
 A missing `*_deleted` activity does not mean the content still exists. When your organization’s retention policy deletes a chat, project, or published artifact, the Activity Feed records no `claude_chat_deleted`, `claude_project_deleted`, or `claude_published_artifact_deleted` activity. An admin’s change to the policy is recorded as a `data_retention_periods` update in `claude_organization_settings_updated`.
+
+A `ccr_session_deleted` activity records the deletion of a session in the cloud. It can take hours or days to arrive after the Compliance API or your retention policy deletes the session’s chat. Its `created_at` is the time of the deletion, so to collect it, query older time windows again and deduplicate on `id`.
+
+Activities such as `claude_organization_settings_updated` record a change that someone saves to a setting. When Anthropic changes a setting’s default, the Activity Feed records no activity. For a setting’s current value, call [Get effective organization settings](manage-claude-compliance-org-data.md#get-effective-organization-settings).
 
 Activities about a file, project document, or artifact do not include its name or title. As of September 24, 2026, the `filename` and `title` fields on these activities are always `null`, an empty string, or omitted, including on activities recorded before that date. To look up a name or title, pass the activity’s `claude_file_*`, `claude_proj_doc_*`, or `claude_artifact_version_*` ID to the matching metadata endpoint in [Retrieve files and artifacts](manage-claude-compliance-content-data.md#retrieve-files-and-artifacts), using a Compliance Access Key with the `read:compliance_user_data` scope. You cannot look up a name or title after the file, document, or artifact is deleted, or when the activity has no such ID.
 

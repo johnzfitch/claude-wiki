@@ -2,7 +2,7 @@
 title: "List local sessions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/sessions/local/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-15T06:23:17Z"
+fetched_at: "2026-11-23T06:25:45Z"
 tags: ["api"]
 ---
 
@@ -248,6 +248,10 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/local \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -273,6 +277,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

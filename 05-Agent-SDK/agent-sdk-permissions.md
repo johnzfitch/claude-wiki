@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/permissions"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-14T06:24:20Z"
-last_modified: "Sat, 14 Nov 2026 04:54:44 GMT"
+fetched_at: "2026-11-20T06:23:56Z"
+last_modified: "Fri, 20 Nov 2026 02:56:19 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -35,7 +35,7 @@ Control how your agent uses tools with permission modes, hooks, and declarative 
 
 Copy pageCopy page
 
-The Claude Agent SDK provides permission controls to manage how Claude uses tools. Use permission modes and rules to define what’s allowed automatically, and the [`canUseTool` callback](agent-sdk-user-input.md) to handle everything else at runtime.
+The Claude Agent SDK provides permission controls to manage how Claude uses tools. Use permission modes and rules to define what’s allowed automatically, and the [`canUseTool` callback](agent-sdk-user-input.md) to handle calls that still need approval.
 
 ## [](#how-permissions-are-evaluated)How permissions are evaluated
 

@@ -2,7 +2,7 @@
 title: "Claude Fable 5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/fable-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:35:13Z"
+fetched_at: "2026-11-28T06:36:26Z"
 tags: ["models"]
 ---
 
@@ -53,22 +53,22 @@ Output pricing
 ### Model IDs
 
 Claude API  
-claude-fable-5
+`claude-fable-5`
 
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-anthropic.claude-fable-5
+`anthropic.claude-fable-5`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-fable-5
+`claude-fable-5`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-fable-5
+`claude-fable-5`
 
 [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-claude-fable-5
+`claude-fable-5`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-fable-5
+`claude-fable-5`
 
 ### Pricing
 

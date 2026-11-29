@@ -2,8 +2,8 @@
 title: "Intercept and control agent behavior with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/hooks"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-13T06:32:22Z"
-last_modified: "Fri, 13 Nov 2026 06:21:44 GMT"
+fetched_at: "2026-11-29T06:23:05Z"
+last_modified: "Sun, 29 Nov 2026 01:28:09 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk"]
 ---
 
@@ -61,10 +61,7 @@ Hooks are callback functions that run your code in response to agent events, lik
 - **Require human approval** for sensitive actions like database writes or API calls
 - **Track session lifecycle** to manage state, clean up resources, or send notifications
 
-
-[​](#how-hooks-work)
-
-How hooks work
+## [](#how-hooks-work)How hooks work
 
 1
 
@@ -129,7 +126,7 @@ async def protect_env_files(input_data, tool_use_id, context):
             }
         }
 
-    # Return empty object to allow the operation
+    # Empty object: no decision, normal permissions apply
     return {}
 
 
@@ -177,7 +174,7 @@ const protectEnvFiles: HookCallback = async (input, toolUseID, { signal }) => {
     };
   }
 
-  // Return empty object to allow the operation
+  // Empty object: no decision, normal permissions apply
   return {};
 };
 
@@ -198,14 +195,11 @@ for await (const message of query({
 }
 ```
 
-The hook denies a Write or Edit call whose `file_path` ends in `/.env`, in any letter case. On Windows, `file_path` uses backslashes, such as `C:\project\.env`, and this hook allows a Write or Edit call to `C:\project\.env`.
+The hook denies a Write or Edit call whose `file_path` ends in `/.env`, in any letter case. On Windows, `file_path` uses backslashes, such as `C:\project\.env`, and this hook doesn’t block a Write or Edit call to `C:\project\.env`.
 
 The `Write|Edit` matcher limits this hook to the Write and Edit tools. If Claude writes `.env` with a Bash command, the hook doesn’t run. To block Bash writes to a file where [the sandbox runs](../02-Claude-Code-CLI/sandboxing.md), see the sandbox configuration for [Python](agent-sdk-python.md#sandbox-configuration) or [TypeScript](agent-sdk-typescript.md#sandbox-configuration).
 
-
-[​](#available-hooks)
-
-Available hooks
+## [](#available-hooks)Available hooks
 
 The SDK provides hooks for different stages of agent execution. Some hooks are available in both SDKs, while others are TypeScript-only.
 
@@ -217,7 +211,7 @@ The SDK provides hooks for different stages of agent execution. Some hooks are a
 | `PostToolBatch` | No | Yes | A full batch of tool calls resolves, once per batch before the next model call | Inject conventions once for the whole batch |
 | [`UserPromptSubmit`](../07-Hooks/hooks.md#userpromptsubmit) | Yes | Yes | A prompt is submitted, including a turn Claude Code starts on its own | Inject additional context into prompts |
 | [`UserPromptExpansion`](../07-Hooks/hooks.md#userpromptexpansion) | No | Yes | A user-typed command, or an MCP prompt, expands into a prompt before it reaches Claude. Doesn’t fire when Claude invokes a skill itself | Block a command from direct invocation or add context when a skill is typed |
-| `MessageDisplay` | No | Yes | An assistant message with text completes, once per message with the full message text | Redact or reformat the displayed text without changing the transcript |
+| `MessageDisplay` | No | Yes | An assistant message with text completes, once per message with the full message text | Reformat the displayed text without changing the transcript |
 | `Stop` | Yes | Yes | Agent execution stop | Save session state before exit |
 | `StopFailure` | No | Yes | The turn ends with an API error instead of a normal stop | Log failures or send alerts |
 | `SubagentStart` | Yes | Yes | Subagent initialization | Track parallel task spawning |
@@ -239,16 +233,13 @@ The SDK provides hooks for different stages of agent execution. Some hooks are a
 | `ElicitationResult` | No | Yes | A user responds to an MCP elicitation | Modify or block the response before it returns to the server |
 | `ConfigChange` | No | Yes | Configuration file changes | Reload settings dynamically |
 | `InstructionsLoaded` | No | Yes | A `CLAUDE.md` or rules file is loaded into context | Audit which instruction files load |
-| `WorktreeCreate` | No | Yes | Git worktree created | Track isolated workspaces |
+| `WorktreeCreate` | No | Yes | Claude Code needs a worktree, and the hook creates it instead of git | Create the worktree and return its path in [`hookSpecificOutput.worktreePath`](../07-Hooks/hooks.md#worktreecreate-output) |
 | `WorktreeRemove` | No | Yes | A worktree created by a `WorktreeCreate` hook is being removed | Clean up workspace resources |
 | `CwdChanged` | No | Yes | The working directory changes during a session | Reload environment variables per directory |
 | `FileChanged` | No | Yes | A watched file is modified, created, or deleted | Reload configuration when project files change |
 | `DirectoryAdded` | No | Yes | A working directory is added during a session | Install dependencies for a repository added mid-session |
 
-
-[​](#configure-hooks)
-
-Configure hooks
+## [](#configure-hooks)Configure hooks
 
 To configure a hook, pass it in the `hooks` field of your agent options (`ClaudeAgentOptions` in Python, the `options` object in TypeScript). This snippet assumes you have already defined a hook callback, like `protect_env_files` in Python or `protectEnvFiles` in TypeScript from the example above:
 
@@ -285,10 +276,7 @@ The `hooks` option is a dictionary in Python or an object in TypeScript, where:
 - **Keys**: [hook event names](#available-hooks) such as `'PreToolUse'`, `'PostToolUse'`, and `'Stop'`
 - **Values**: arrays of [matchers](#matchers), each containing an optional filter pattern and your [callback functions](#callback-functions)
 
-
-[​](#matchers)
-
-Matchers
+### [](#matchers)Matchers
 
 Use matchers to filter when your callbacks fire. The `matcher` field matches against a different value depending on the hook event type. For example, tool-based hooks match against the tool name, while `Notification` hooks match against the notification type. SDK matchers follow the same rules as [matchers in settings files](../07-Hooks/hooks.md#matcher-patterns). That section documents the exact-string and regular-expression evaluation paths, their version requirements, and the matcher values for each event type.
 
@@ -301,15 +289,9 @@ Use matchers to filter when your callbacks fire. The `matcher` field matches aga
 
 Use the `matcher` pattern to target specific tools whenever possible. With a `'Bash'` matcher, your callbacks run for Bash commands. On Claude Code v2.1.314 or later, they also run on `PreToolUse` and `PermissionRequest` for Monitor commands, which they [can deny but not approve](../07-Hooks/hooks.md#match-monitor-commands). With no matcher, they run for every occurrence of the event.
 
+### [](#callback-functions)Callback functions
 
-[​](#callback-functions)
-
-Callback functions
-
-
-[​](#inputs)
-
-Inputs
+#### [](#inputs)Inputs
 
 Every hook callback receives three arguments:
 
@@ -319,10 +301,7 @@ Every hook callback receives three arguments:
 - **Tool use ID** (`str | None` / `string | undefined`): correlates `PreToolUse` and `PostToolUse` events for the same tool call.
 - **Context:** in TypeScript, contains a `signal` property (`AbortSignal`) for cancellation. In Python, this argument is reserved for future use.
 
-
-[​](#outputs)
-
-Outputs
+#### [](#outputs)Outputs
 
 Your callback returns an object with two categories of fields:
 
@@ -332,14 +311,11 @@ Your callback returns an object with two categories of fields:
   - For `PostToolUse` hooks, you can set `additionalContext` to append information to the tool result. To replace the tool’s output before Claude sees it, set `updatedToolOutput`, which works for built-in and MCP tools in both SDKs. The older `updatedMCPToolOutput` field replaces MCP tool output only.
   - In the TypeScript SDK, a `PostToolUse` callback can also return `classifierContext`, a short note about the tool call’s result for the [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) permission classifier. Because your callback runs in your application’s own process, the classifier may weigh a user statement you relay in the note as user intent. The field requires TypeScript Agent SDK v0.3.236 or later. [Annotate a result for the auto mode classifier](../07-Hooks/hooks.md#annotate-a-result-for-the-auto-mode-classifier) covers the length cap, the synchronous-only rule, and what not to put in the note.
 
-Return `{}` to allow the operation without changes. SDK callback hooks use the same JSON output format as [Claude Code shell command hooks](../07-Hooks/hooks.md#json-output), which documents every field and event-specific option. For the SDK type definitions, see the [TypeScript](agent-sdk-typescript.md#synchookjsonoutput) and [Python](agent-sdk-python.md#synchookjsonoutput) SDK references.
+For `PreToolUse`, return `{}` to make no decision, so the normal [permission flow](agent-sdk-permissions.md#how-permissions-are-evaluated) applies. SDK callback hooks use the same JSON output format as [Claude Code shell command hooks](../07-Hooks/hooks.md#json-output), which documents every field and event-specific option. For the SDK type definitions, see the [TypeScript](agent-sdk-typescript.md#synchookjsonoutput) and [Python](agent-sdk-python.md#synchookjsonoutput) SDK references.
 
 When multiple `PreToolUse` hooks return different [decisions](../07-Hooks/hooks.md#pretooluse-decision-control), `deny` takes priority over `defer`, which takes priority over `ask`, which takes priority over `allow`.
 
-
-[​](#asynchronous-output)
-
-Asynchronous output
+#### [](#asynchronous-output)Asynchronous output
 
 By default, the agent waits for your hook to return before proceeding. If your hook performs a side effect, such as logging or sending a webhook, and doesn’t need to influence the agent’s behavior, you can return an async output instead. This tells the agent to continue immediately without waiting for the hook to finish. In this snippet, `send_to_logging_service` in Python and `sendToLoggingService` in TypeScript stand in for any logging function you define:
 
@@ -369,10 +345,7 @@ const asyncHook: HookCallback = async (input, toolUseID, { signal }) => {
 
 Async outputs can’t block, modify, or inject context into the operation since the agent has already moved on. Use them only for side effects like logging, metrics, or notifications.
 
-
-[​](#block-the-action-when-a-callback-fails)
-
-Block the action when a callback fails
+### [](#block-the-action-when-a-callback-fails)Block the action when a callback fails
 
 On most events, if a callback throws or returns output that fails validation, the action goes ahead and your app receives an [`SDKInformationalMessage`](agent-sdk-typescript.md#sdkinformationalmessage) warning whose `tag` is `hook_callback_failed`. A `PreToolUse` guard that crashes then lets the tool call reach the normal permission flow. A callback that returns nothing, such as a path with no `return`, also counts as failing. In Python, read `tag` from `SystemMessage.data`. To block the action instead, set `onFailure: "block"` in TypeScript or `on_failure="block"` in Python on the matcher. Requires TypeScript Agent SDK v0.3.317 or later, or Python Agent SDK v0.2.177 or later. This example blocks a Bash call when `check_policy` in Python or `checkPolicy` in TypeScript fails:
 
@@ -400,12 +373,9 @@ const options: Options = {
 };
 ```
 
-To test it, make the callback raise an error and ask Claude to run a Bash command. The tool result includes `failed; blocking because onFailure is "block"`, and Claude doesn’t see your error text. Return `{}` when the callback has no opinion. With `"block"` set, a path with no `return` blocks the action. A callback that catches its own error and returns `{}` isn’t failing, so let the error propagate from a guard.
+To test it, make the callback raise an error and ask Claude to run a Bash command. The tool result includes `failed; blocking because onFailure is "block"`, and Claude doesn’t see your error text. Return `{}` when the callback has no opinion. With `"block"` set, a path with no `return` blocks the action. A callback that catches its own error and returns `{}` isn’t failing, so let the error propagate from a guard. A `WorktreeCreate` callback must return `hookSpecificOutput.worktreePath`.
 
-
-[​](#events-that-behave-differently)
-
-Events that behave differently
+#### [](#events-that-behave-differently)Events that behave differently
 
 These events don’t always block with `"block"` set:
 
@@ -413,29 +383,20 @@ These events don’t always block with `"block"` set:
 - **`PermissionRequest`**: the block counts only if it arrives before your `canUseTool` callback answers.
 - **`PostToolUse`**: the tool has already run, so Claude receives the failure as feedback.
 
-A callback that exceeds its timeout follows [Hook timeout](#hook-timeout). With `"block"` set, a timeout also blocks `PreCompact`, `Elicitation`, and `WorktreeCreate`.
+A callback that exceeds its timeout follows [Hook timeout](#hook-timeout). With `"block"` set, a timeout also blocks `PreCompact` and `Elicitation`.
 
-
-[​](#startup-errors-for-onfailure)
-
-Startup errors for `onFailure`
+#### [](#startup-errors-for-onfailure)Startup errors for `onFailure`
 
 With `"block"` set, the query fails at startup and sends no prompt when it can’t honor the option:
 
 - **Claude Code doesn’t support the option**: the error includes `does not honor`. Update Claude Code, or remove the option.
 - **The session was already running and didn’t register your hooks**: the error includes `did not register your hooks`. Start a new session.
 
-
-[​](#examples)
-
-Examples
+## [](#examples)Examples
 
 Several examples in this section show only the callback function. To run one, register the callback under the matching event in the `hooks` field of your options, as shown in [Configure hooks](#configure-hooks).
 
-
-[​](#modify-tool-input)
-
-Modify tool input
+### [](#modify-tool-input)Modify tool input
 
 This example intercepts Write tool calls and rewrites the `file_path` argument to prepend `/sandbox`. The callback returns `updatedInput` with the modified path and `permissionDecision: 'allow'` to auto-approve the rewritten operation:
 
@@ -490,10 +451,7 @@ Pair `updatedInput` with `permissionDecision: 'allow'` to auto-approve the modif
 
 To confirm the redirect, set the prefix to a path you can write to, such as `./sandbox` or `/tmp/sandbox` (macOS doesn’t allow creating a root-level `/sandbox` directory), then ask the agent to write a file: the Write tool’s result in the message stream names the path with your sandbox prefix rather than the one Claude requested.
 
-
-[​](#add-context-and-block-a-tool)
-
-Add context and block a tool
+### [](#add-context-and-block-a-tool)Add context and block a tool
 
 This example denies tool calls whose `file_path` starts with `/etc` and explains why to both the model and the user:
 
@@ -547,10 +505,7 @@ const blockEtcWrites: HookCallback = async (input, toolUseID, { signal }) => {
 
 To confirm the block, register the callback under `PreToolUse` with a `Write|Edit` matcher and ask the agent to create a file under `/etc`: the Write tool’s result in the message stream contains `Writing to /etc is not allowed`, and no file is created.
 
-
-[​](#auto-approve-specific-tools)
-
-Auto-approve specific tools
+### [](#auto-approve-specific-tools)Auto-approve specific tools
 
 By default, the agent may prompt for permission before using certain tools. This example auto-approves read-only filesystem tools (Read, Glob, Grep) by returning `permissionDecision: 'allow'`, letting them run without user confirmation, apart from reads from [network paths](../02-Claude-Code-CLI/permissions.md#network-paths), while leaving all other tools subject to normal permission checks:
 
@@ -594,10 +549,7 @@ const autoApproveReadOnly: HookCallback = async (input, toolUseID, { signal }) =
 };
 ```
 
-
-[​](#register-multiple-hooks)
-
-Register multiple hooks
+### [](#register-multiple-hooks)Register multiple hooks
 
 When an event fires, the matching hooks run in parallel. For permission decisions, the most restrictive result applies. One hook’s `deny` blocks the tool call. Because completion order is non-deterministic, write each hook to act independently rather than relying on another hook having run first. The example below registers three independent checks, each with an [omitted matcher](../07-Hooks/hooks.md#matcher-patterns). The hook names in it, such as `audit_logger` in Python or `auditLogger` in TypeScript, stand in for callbacks you define:
 
@@ -629,10 +581,7 @@ const options = {
 };
 ```
 
-
-[​](#filter-with-multi-tool-matchers)
-
-Filter with multi-tool matchers
+### [](#filter-with-multi-tool-matchers)Filter with multi-tool matchers
 
 Use multi-tool matchers to share one callback across related tools. This example registers three matchers with different scopes, and each hook it names stands in for a callback you define:
 
@@ -676,12 +625,9 @@ const options = {
 };
 ```
 
+### [](#track-subagent-activity)Track subagent activity
 
-[​](#track-subagent-activity)
-
-Track subagent activity
-
-Use `SubagentStop` hooks to monitor when subagents finish their work. See the full input type in the [TypeScript](agent-sdk-typescript.md#hookinput) and [Python](agent-sdk-python.md#hookinput) SDK references. This example logs a summary each time a subagent completes:
+Use `SubagentStop` hooks to monitor when subagents finish their work. See the full input type in the [TypeScript](agent-sdk-typescript.md#hookinput) and [Python](agent-sdk-python.md#hookinput) SDK references. This example logs a summary when a subagent completes:
 
 Python
 
@@ -726,10 +672,7 @@ const options = {
 
 To confirm the hook fires, register the callback and ask the agent to delegate a small task to a subagent, such as listing the files in the current directory: when the subagent finishes, the callback prints the `[SUBAGENT] Completed:` lines with the subagent’s ID and transcript path.
 
-
-[​](#make-http-requests-from-hooks)
-
-Make HTTP requests from hooks
+### [](#make-http-requests-from-hooks)Make HTTP requests from hooks
 
 Hooks can perform asynchronous operations like HTTP requests. Catch errors inside your hook instead of letting them propagate. This example sends a webhook after each tool completes, logging which tool ran and when. The hook catches errors from a failed webhook:
 
@@ -820,10 +763,7 @@ for await (const message of query({
 
 To confirm the hook fires, point the webhook URL at an endpoint you can watch and send a prompt that uses a tool: the hook sends a POST with the tool name and timestamp after each tool completes.
 
-
-[​](#forward-notifications-to-slack)
-
-Forward notifications to Slack
+### [](#forward-notifications-to-slack)Forward notifications to Slack
 
 Use `Notification` hooks to receive system notifications from the agent and forward them to external services. In SDK sessions, Claude Code runs this hook for the following notification types:
 
@@ -931,15 +871,9 @@ for await (const message of query({
 
 When a `Notification` event fires, the hook posts the notification’s `message`, prefixed with `Agent status:`, to the channel your webhook targets.
 
+## [](#fix-common-issues)Fix common issues
 
-[​](#fix-common-issues)
-
-Fix common issues
-
-
-[​](#hook-not-firing)
-
-Hook not firing
+### [](#hook-not-firing)Hook not firing
 
 - Verify the hook event name is correct and case-sensitive (`PreToolUse`, not `preToolUse`)
 - Check that your matcher pattern matches the tool name exactly
@@ -947,10 +881,7 @@ Hook not firing
 - For non-tool hooks that support matchers, like `Notification` and `SubagentStop`, matchers match against different fields, and `Stop` ignores matchers entirely (see [matcher patterns](../07-Hooks/hooks.md#matcher-patterns))
 - Hooks may not fire when the agent hits the [`max_turns`](agent-sdk-python.md#claudeagentoptions) limit because the session ends before hooks can execute
 
-
-[​](#matcher-not-filtering-as-expected)
-
-Matcher not filtering as expected
+### [](#matcher-not-filtering-as-expected)Matcher not filtering as expected
 
 Matchers only match tool names, not file paths or other arguments. To filter by file path, check `tool_input.file_path` inside your hook:
 
@@ -965,12 +896,9 @@ const myHook: HookCallback = async (input, toolUseID, { signal }) => {
 };
 ```
 
+### [](#hook-timeout)Hook timeout
 
-[​](#hook-timeout)
-
-Hook timeout
-
-Claude Code runs each callback with a timeout, which you set in seconds with the `timeout` field on its `HookMatcher`. When you don’t set one, Claude Code uses the event’s default: 600 seconds for most events, 30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`, and 10 seconds for `MessageDisplay`. Claude Code runs `SessionEnd` callbacks during shutdown under the shorter [SessionEnd timeout budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds by default. When a callback exceeds its timeout, Claude Code cancels it and discards its output, and the session continues rather than hanging. What happens next depends on the event:
+Claude Code runs each callback with a timeout, which you set in seconds with the `timeout` field on its `HookMatcher`. When you don’t set one, Claude Code uses the event’s default: 600 seconds for most events, 30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`, and 10 seconds for `MessageDisplay`. Claude Code runs `SessionEnd` callbacks during shutdown under the shorter [SessionEnd timeout budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds by default. When a callback exceeds its timeout, Claude Code cancels it and discards its output. On the events below, Claude Code then blocks the action or continues without the callback:
 
 - `PreToolUse`: Claude Code blocks the tool call. If every other hook returned nothing or only an `allow` decision, the tool result tells Claude the hook didn’t respond before its timeout, and the turn continues. If another of your hooks already denied the call, its deny still reaches Claude: the tool result includes that hook’s reason, and the timeout text can follow it. Before v2.1.210, Claude Code reported the timeout to Claude as a user rejection, which made unattended sessions stop and wait for input.
 - `PostToolUse` and `PostToolUseFailure`: Claude Code keeps the tool result and the turn continues.
@@ -978,23 +906,19 @@ Claude Code runs each callback with a timeout, which you set in seconds with the
 - `Stop` and `SubagentStop`: the timed-out callback counts as returning no decision. The agent or subagent stops as if that callback had allowed it, and a decision from your other hooks on the event still applies. Before Claude Code v2.1.273, a timed-out `Stop` or `SubagentStop` callback counted as a failed hook run, and Claude Code discarded the decisions of your other hooks on the event.
 - `SessionStart`: the timed-out callback counts as returning no output, and the session continues with the output of your other `SessionStart` hooks.
 - `PreModelSwitch`: Claude Code blocks the model switch. A hook that doesn’t answer hasn’t approved the switch.
-- Other events, such as `Notification`, `PreCompact`, and `PostModelSwitch`: Claude Code logs the failure and continues. With [`onFailure: "block"`](#block-the-action-when-a-callback-fails), a timeout on `PreCompact`, `Elicitation`, or `WorktreeCreate` blocks the action.
+- `WorktreeCreate`: worktree creation fails with an error.
+- `Notification`, `PreCompact`, and `PostModelSwitch`: Claude Code logs the failure and continues. To block compaction when a `PreCompact` callback times out, set [`onFailure: "block"`](#block-the-action-when-a-callback-fails).
 
 The first time a `Stop` or `SessionStart` callback times out in the main session, Claude Code also adds an [`SDKInformationalMessage`](agent-sdk-typescript.md#sdkinformationalmessage) to the message stream saying the app driving the session didn’t respond. Later timeouts don’t repeat that message while your app stays unresponsive. If you interrupt the query while a callback is pending, Claude Code cancels the pending tool call. Before v2.1.208, the tool call could still proceed if you interrupted during a pending `PreToolUse` callback. If your callback needs more time, set a higher `timeout` on its `HookMatcher`. In TypeScript, use the `AbortSignal` from the third callback argument to handle cancellation gracefully when the timeout fires.
 
-
-[​](#tool-blocked-unexpectedly)
-
-Tool blocked unexpectedly
+### [](#tool-blocked-unexpectedly)Tool blocked unexpectedly
 
 - Check all `PreToolUse` hooks for `permissionDecision: 'deny'` returns
 - Add logging to your hooks to see what `permissionDecisionReason` they’re returning
 - Verify matcher patterns aren’t too broad: an empty matcher matches all tools
+- If the tool result says a hook `returned updatedInput that failed schema validation` or `returned updatedInput that the tool refused`, fix that hook’s `updatedInput`. Include the unchanged `tool_input` fields, as in [Modify tool input](#modify-tool-input), because `updatedInput` replaces the whole input.
 
-
-[​](#modified-input-not-applied)
-
-Modified input not applied
+### [](#modified-input-not-applied)Modified input not applied
 
 - Ensure `updatedInput` is inside `hookSpecificOutput`, not at the top level:
 
@@ -1010,10 +934,7 @@ Modified input not applied
 - Don’t pair `updatedInput` with `permissionDecision: 'defer'`, which drops the modified input. Omitting `permissionDecision` is fine: the modified input still applies through the normal permission evaluation. You can also return `'allow'` to auto-approve the modified input or `'ask'` to show it to the user for approval
 - Include `hookEventName` in `hookSpecificOutput` to identify which hook type the output is for
 
-
-[​](#session-hooks-not-available-in-python)
-
-Session hooks not available in Python
+### [](#session-hooks-not-available-in-python)Session hooks not available in Python
 
 `SessionStart` and `SessionEnd` can be registered as SDK callback hooks in TypeScript, but aren’t available in the Python SDK because its `HookEvent` type omits them. In Python, they are only available as [shell command hooks](../07-Hooks/hooks.md#hook-events) defined in settings files such as `.claude/settings.json`. Which settings files your SDK application loads depends on [`setting_sources`](agent-sdk-python.md#settingsource) or [`settingSources`](agent-sdk-typescript.md#settingsource). If you set that option, include the source that holds the hooks:
 
@@ -1035,34 +956,22 @@ const options = {
 
 To run initialization logic as a Python SDK callback instead, use the first message from `client.receive_response()` as your trigger.
 
-
-[​](#subagent-permission-prompts-multiplying)
-
-Subagent permission prompts multiplying
+### [](#subagent-permission-prompts-multiplying)Subagent permission prompts multiplying
 
 When spawning multiple subagents, each one may request permissions separately for its own tool calls. To avoid repeated prompts, use `PreToolUse` hooks to auto-approve specific tools, or configure permission rules, which subagents [inherit from the parent conversation](../09-Agents-Patterns/sub-agents.md#permission-modes).
 
-
-[​](#recursive-hook-loops-with-subagents)
-
-Recursive hook loops with subagents
+### [](#recursive-hook-loops-with-subagents)Recursive hook loops with subagents
 
 A `UserPromptSubmit` hook that spawns subagents can create infinite loops if those subagents trigger the same hook. To prevent this:
 
 - Use a shared variable or session state to track whether you’re already inside a subagent
 - Scope hooks to only run for the top-level agent session
 
-
-[​](#systemmessage-not-appearing-in-output)
-
-systemMessage not appearing in output
+### [](#systemmessage-not-appearing-in-output)systemMessage not appearing in output
 
 The `systemMessage` field shows a message to the user, not the model. On Claude Code v2.1.227 or later, a hook’s `systemMessage` can surface in the message stream as an [`SDKInformationalMessage`](agent-sdk-typescript.md#sdkinformationalmessage). Whether it does depends on the event. Each [event’s section](../07-Hooks/hooks.md#hook-events) on the hooks page says how output surfaces. To pass context to the model instead, return [`additionalContext`](../07-Hooks/hooks.md#add-context-for-claude). Before v2.1.227, the SDK surfaced hook output in the message stream only for `SessionStart` and `Setup` hooks. For any other event, the output appeared only in the lifecycle events that [`includeHookEvents`](agent-sdk-typescript.md#options) (`include_hook_events` in Python) adds. That option’s entry covers which lifecycle events each hook event produces. If you need to surface hook decisions to your application reliably, log them separately or use a dedicated output channel.
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Claude Code hooks reference](../07-Hooks/hooks.md): full JSON input/output schemas, event documentation, and matcher patterns
 - [Claude Code hooks guide](../07-Hooks/hooks-guide.md): shell command hook examples and walkthroughs
@@ -1070,3 +979,9 @@ Related resources
 - [Python SDK reference](agent-sdk-python.md): hook types, input/output definitions, and configuration options
 - [Permissions](agent-sdk-permissions.md): control what your agent can do
 - [Custom tools](agent-sdk-custom-tools.md): build tools to extend agent capabilities
+
+
+Configure permissions
+
+
+Rewind file changes with checkpointing

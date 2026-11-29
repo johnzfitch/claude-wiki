@@ -2,7 +2,7 @@
 title: "Define your agent - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/agent-setup"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:41Z"
+fetched_at: "2026-11-28T06:36:48Z"
 tags: ["agents", "api"]
 ---
 
@@ -50,7 +50,7 @@ Create the agent once as a reusable resource and reference it by ID each time yo
 | Field | Description |
 |----|----|
 | `name` | Required. A human-readable name for the agent. |
-| `model` | Required. The Claude [model](../../20-Models/about-claude-models-overview.md) that powers the agent. Accepts a model ID string or an object, for example `{"id": "claude-opus-5-5"}`. Claude 4.5 and later models are supported. The object form also accepts `speed`, `effort`, and `inference_geo` fields; see the tips under [Create an agent](#create-an-agent), [Effort levels](../Guides/build-with-claude-effort.md#effort-levels), and [Pin the inference geo](#pin-the-inference-geo). |
+| `model` | Required. The Claude model that powers the agent (see [Models overview](../../20-Models/about-claude-models-overview.md)). Accepts a model ID string (for example, `"claude-opus-5-5"`) or an object (for example, `{"id": "claude-opus-5-5", "speed": "standard", "effort": "high", "inference_geo": "global"}`). |
 | `system` | A [system prompt](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#give-claude-a-role) that defines the agent’s behavior and persona. The system prompt is distinct from [user messages](managed-agents-reference.md#event-types), which should describe the work to be done. |
 | `tools` | The tools available to the agent. Combines [pre-built agent tools](managed-agents-tools.md), [MCP tools](managed-agents-mcp-connector.md), and [custom tools](managed-agents-tools.md#custom-tools). |
 | `mcp_servers` | [MCP servers](managed-agents-mcp-connector.md) that provide standardized third-party capabilities. |
@@ -217,6 +217,8 @@ The API checks an `inference_geo` pin against the workspace’s [`allowed_infere
 ## Update an agent
 
 Updating an agent generates a new version when the configuration changes. The `version` field is optional. Supply the version that you last read, and the update applies only if the agent is still at that version. Otherwise, the request returns a 409 error. Omit `version` to apply the update whatever the agent’s current version. In that case, if two updates set the same field or `metadata` key, the last write wins. The API rejects updates to archived agents.
+
+To move an agent off a retiring model, see [When a model is retired](managed-agents-migration.md#when-a-model-is-retired).
 
 cURL
 

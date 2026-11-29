@@ -2,7 +2,7 @@
 title: "Additional resources - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/additional-resources"
 category: "04-API-Reference/About"
-fetched_at: "2026-11-14T06:24:34Z"
+fetched_at: "2026-11-22T06:25:49Z"
 tags: ["api"]
 ---
 

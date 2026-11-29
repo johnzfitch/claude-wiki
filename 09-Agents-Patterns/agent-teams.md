@@ -2,8 +2,8 @@
 title: "Orchestrate teams of Claude Code sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-teams"
 category: "09-Agents-Patterns"
-fetched_at: "2026-11-18T06:27:02Z"
-last_modified: "Wed, 18 Nov 2026 02:19:33 GMT"
+fetched_at: "2026-11-25T06:24:21Z"
+last_modified: "Wed, 25 Nov 2026 06:21:51 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -132,7 +132,7 @@ Tell the lead what you want in natural language. It handles team coordination, t
 
 Agent teams support two display modes:
 
-- **In-process**: all teammates run inside your main terminal. Use the up and down arrow keys in the agent panel to select a teammate, then press Enter to view it and type to message it directly. Works in any terminal, no extra setup required.
+- **In-process**: all teammates run inside your main terminal. Use the up and down arrow keys in the agent panel to select a teammate, then press Enter to view it and type to message it directly. Works in any terminal.
 - **Split panes**: each teammate gets its own pane. You can see everyone’s output at once and click into a pane to interact directly. Requires tmux, or iTerm2.
 
 `tmux` has known limitations on certain operating systems and traditionally works best on macOS. Using `tmux -CC` in iTerm2 is the suggested entrypoint into `tmux`.
@@ -201,7 +201,7 @@ If an installed [mod](../08-Plugins-Skills/plugins-mods-overview.md) sets a mode
 
 `teammateDefaultModel` was removed in v2.1.234; Claude Code ignores a leftover value. Name the model in your prompt instead.
 
-Claude Code checks the model it selects for a teammate against your organization’s [`availableModels`](../02-Claude-Code-CLI/model-config.md#restrict-model-selection) allowlist. When the allowlist blocks a value, Claude Code substitutes another model:
+Claude Code checks the model it selects for a teammate against any [`availableModels`](../02-Claude-Code-CLI/model-config.md#restrict-model-selection) allowlist. When the allowlist blocks a value, Claude Code substitutes another model:
 
 - **Family alias such as `opus`**: On the Anthropic API and Claude Platform on AWS, Claude Code runs the teammate on the newest version of that family the allowlist permits. On providers with provider-specific model IDs, where the [substitution doesn’t operate](../02-Claude-Code-CLI/model-config.md#restrict-model-selection), a blocked alias falls back like any other blocked value per the next bullet
 - **Any other blocked value, including a family alias on providers where the substitution doesn’t operate, or one whose family has no permitted version**: Claude Code runs the teammate on the lead’s model instead. If you set `CLAUDE_CODE_SUBAGENT_MODEL`, Claude Code tries that model first, under these same rules
@@ -324,13 +324,13 @@ Teammate permission prompts appear in the lead session, so approve them there yo
 When one agent sends another a message over `SendMessage`, Claude Code tells the receiving agent the message came from another Claude session, not from you. A teammate can’t approve a permission prompt or supply consent on your behalf, and a teammate that was denied an action can’t relay it to another teammate to bypass the check. The same rules apply to a message that arrives from [one of your other Claude Code sessions](../02-Claude-Code-CLI/cross-session-messaging.md#how-a-session-treats-an-incoming-message), outside the team entirely. In [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), the classifier applies two checks to messages between agents:
 
 - It treats an approval claim relayed from another agent as untrusted input rather than confirmation from you.
-- It reviews messages before Claude Code delivers them, including structured protocol messages such as a shutdown request. A message it blocks isn’t delivered. Before you rely on this review, check [which messages skip it](../02-Claude-Code-CLI/permission-modes.md#how-the-classifier-evaluates-actions).
+- It reviews `SendMessage` messages before Claude Code delivers them, including structured protocol messages such as a shutdown request. A message it blocks isn’t delivered. Before you rely on this review, check [which messages skip it](../02-Claude-Code-CLI/permission-modes.md#how-the-classifier-evaluates-actions).
 
 ### [](#context-and-communication)Context and communication
 
 Each teammate has its own context window. When spawned, a teammate loads the same project context as a regular session: CLAUDE.md, MCP servers, and skills. If you start the lead with [`--setting-sources`](../02-Claude-Code-CLI/cli-reference.md#cli-flags), teammates load from the same restricted list of sources. Before v2.1.281, [split-pane](#choose-a-display-mode) teammates loaded every settings source. A teammate also receives the spawn prompt from the lead. The lead’s conversation history does not carry over. **How teammates share information:**
 
-- **Automatic message delivery**: when teammates send messages, they’re delivered automatically to recipients. The lead doesn’t need to poll for updates.
+- **Automatic message delivery**: when teammates send messages, they’re delivered automatically to recipients.
 - **Idle notifications**: when a teammate finishes and stops, it automatically notifies the lead and includes its final answer in the notification. A teammate whose turn ends on an API error notifies the lead that it failed and includes the error text.
 - **Shared task list**: [agents that have the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability) can see task status and claim available work.
 - **Teammate messaging**: send a message to one specific teammate by name. To reach everyone, send one message per recipient.
@@ -503,3 +503,9 @@ Explore related approaches for parallel work and delegation:
 - **Lightweight delegation**: [subagents](sub-agents.md) spawn helper agents for research or verification within your session, better for tasks that don’t need inter-agent coordination
 - **Messaging between your own sessions**: [cross-session messaging](../02-Claude-Code-CLI/cross-session-messaging.md) lets Claude pass findings between the sessions you run yourself
 - **Manual parallel sessions**: [Git worktrees](../02-Claude-Code-CLI/worktrees.md) let you run multiple Claude Code sessions yourself without automated team coordination
+
+
+Agent view
+
+
+Cross-session messaging

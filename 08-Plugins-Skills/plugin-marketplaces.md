@@ -2,8 +2,8 @@
 title: "Create a marketplace - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugin-marketplaces"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-18T06:27:36Z"
-last_modified: "Wed, 18 Nov 2026 02:19:33 GMT"
+fetched_at: "2026-11-29T06:23:18Z"
+last_modified: "Sun, 29 Nov 2026 01:34:25 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -116,13 +116,13 @@ Register the directory as a marketplace.
 claude plugin marketplace add ./my-marketplace
 ```
 
-The command prints `✔ Successfully added marketplace: my-marketplace (declared in user settings)`, which means the marketplace is recorded in your user settings file.Install the plugin. The install id is the entry’s `name`, an `@`, and the marketplace `name`.
+In a terminal, the command prints `✔ Added marketplace: my-marketplace (declared in user settings)`, which means the marketplace is recorded in your user settings file.Install the plugin. The install id is the entry’s `name`, an `@`, and the marketplace `name`.
 
 ```python
 claude plugin install my-first-plugin@my-marketplace
 ```
 
-The command prints `✔ Successfully installed plugin: my-first-plugin@my-marketplace (scope: user)`.Inside a session, `/plugin marketplace add ./my-marketplace` registers the marketplace the same way. `/plugin install my-first-plugin@my-marketplace` opens the plugin’s details in the `/plugin` panel, where you install it. For that flow, see [Install and manage plugins](discover-plugins.md).
+In a terminal, the command prints `✔ Installed plugin: my-first-plugin@my-marketplace (scope: user)`.Inside a session, `/plugin marketplace add ./my-marketplace` registers the marketplace the same way. `/plugin install my-first-plugin@my-marketplace` opens the plugin’s details in the `/plugin` panel, where you install it. For that flow, see [Install and manage plugins](discover-plugins.md).
 
 5
 
@@ -244,3 +244,9 @@ Once you can install a plugin from the marketplace on your own machine, as in [C
 - [Marketplace reference](plugins-marketplace-reference.md): `marketplace.json` fields and source types
 - [Manage plugins for your organization](plugins-org.md): require your marketplace and its plugins on every machine
 - [Suggest plugins by relevance](plugins-relevance.md): have Claude Code suggest a plugin from your marketplace when a session matches
+
+
+Reference
+
+
+Host a marketplace

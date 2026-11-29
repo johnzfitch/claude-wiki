@@ -2,7 +2,7 @@
 title: "Analytics APIs - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/analytics-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:02Z"
+fetched_at: "2026-11-28T06:37:19Z"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -29,10 +29,15 @@ The two APIs use different key types, created in different places by different r
 
 | API | Key type | Created in | Who can create it | What it covers |
 |----|----|----|----|----|
-| **Claude Code Analytics API** | Admin API key (`sk-ant-admin01-...`) | [Admin keys](playground.md) page (`platform.claude.com/settings/admin-keys`) in the Claude Console | Organization admin | Daily Claude Code metrics per user: sessions, lines of code, commits, pull requests, tool acceptance, and estimated cost by model |
+| **Claude Code Analytics API** | Admin API key | [Admin keys](playground.md) page in the Claude Console | Organization admin | Daily Claude Code metrics for each user: sessions, lines of code, commits, pull requests, tool acceptance, and estimated cost by model |
 | **Claude Enterprise Analytics API** | Analytics API key | [claude.ai \> Organization settings \> API](https://claude.ai/admin-settings/api-access) | Primary owner | Organization-wide engagement and adoption (user activity, active-user summaries, project, skill, and connector usage), plus cost and usage reports |
 
-The key types are not interchangeable: an Admin API key cannot call the Claude Enterprise Analytics API, and an Analytics API key cannot call the Admin API. The one exception is the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which Claude Enterprise organizations call with their Analytics API key. Both product analytics APIs appear under the [Admin API reference](../Admin/http-beta-organization.md), but they are separate APIs with separate key types. If your organization uses both the Claude Platform and Claude Enterprise, you can provision both keys and use each API for its own data.
+The two key types differ in what they can call:
+
+- An **Admin API key** (`sk-ant-admin01-...`) cannot call the Claude Enterprise Analytics API.
+- An **Analytics API key** is a key created in claude.ai with the `read:analytics` scope. Besides the Claude Enterprise Analytics API, it works with the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md). To call Admin API endpoints such as members and invites, a key created in claude.ai needs other scopes (see [Choose scopes for a Claude Enterprise key](manage-claude-admin-api-keys.md#choose-scopes-for-a-claude-enterprise-key)).
+
+The Claude Code Analytics API and the Claude Enterprise Analytics API both appear under the [Admin API reference](../Admin/http-beta-organization.md), but they are separate APIs. If your organization uses both the Claude Platform and Claude Enterprise, you can provision both keys and use each API for its own data.
 
 
 
@@ -40,11 +45,11 @@ Looking for token usage and cost data rather than product analytics? See the [Us
 
 
 
-If you want to view engagement and adoption data in the product rather than programmatically, use the [Analytics dashboard](https://claude.ai/analytics/activity) in claude.ai. For governance and auditing use cases (individual user actions, raw activity events, conversation content), see the [Compliance API](manage-claude-compliance-api-access.md).
+If you want to view engagement and adoption data in the product rather than programmatically, use the [Analytics dashboard](https://claude.ai/analytics/activity) in claude.ai. For governance and auditing use cases (individual user actions, raw activity events, conversation content), see the [Compliance API](manage-claude-compliance-api.md).
 
 ## Get access to the Claude Code Analytics API
 
-The Claude Code Analytics API is available to every organization with access to the [Admin API](manage-claude-admin-api.md), and is free to use.
+The Claude Code Analytics API is free for Claude Console organizations on the Claude API. Your organization needs [access to the Admin API](manage-claude-admin-api.md#availability), and an organization admin creates the key.
 
 1.  1
 

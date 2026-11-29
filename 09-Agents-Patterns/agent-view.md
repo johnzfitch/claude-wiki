@@ -2,8 +2,8 @@
 title: "Manage multiple agents with agent view - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-view"
 category: "09-Agents-Patterns"
-fetched_at: "2026-11-17T06:24:29Z"
-last_modified: "Tue, 17 Nov 2026 03:37:02 GMT"
+fetched_at: "2026-11-29T06:23:05Z"
+last_modified: "Sun, 29 Nov 2026 01:28:07 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -65,7 +65,7 @@ Back to top
   - [The terminal host died or the session stopped responding](#the-terminal-host-died-or-the-session-stopped-responding)
   - [A session fails before starting with a possibly low memory note](#a-session-fails-before-starting-with-a-possibly-low-memory-note)
   - [Agent view says the background service did not respond](#agent-view-says-the-background-service-did-not-respond)
-  - [Dispatch fails with Could not resolve authentication method](#dispatch-fails-with-could-not-resolve-authentication-method)
+  - [A background session shows Not logged in](#dispatch-fails-with-could-not-resolve-authentication-method)
   - [A background session shows No LLM gateway](#a-background-session-shows-no-llm-gateway)
   - [Background sessions can’t read Desktop, Documents, or Downloads on macOS](#background-sessions-can%E2%80%99t-read-desktop-documents-or-downloads-on-macos)
   - [Background sessions can’t reach local-network hosts on macOS](#background-sessions-can%E2%80%99t-reach-local-network-hosts-on-macos)
@@ -133,7 +133,7 @@ This step needs a running session. If you followed the earlier steps you don’t
 
 In a regular `claude` session, pressing `←` on an empty prompt opens agent view, and a `←` hint in the footer reports on your background sessions:
 
-- **Hint**: the footer shows `← for agents` for ten seconds after the session opens. Pressing `←` still works after the hint disappears
+- **Hint**: the footer shows `← for agents` for ten seconds after the session opens
 - **Waiting count**: while background sessions wait on your input, the same spot counts them, such as `← 2 agents`, or `← 99+ agents` when more than 99 wait. The count refreshes about every ten seconds while the terminal is focused and immediately when focus returns
 - **Finished count**: when background sessions finish successfully while none wait on your input, the footer briefly shows how many finished, such as `← 2 done` for two
 
@@ -276,17 +276,17 @@ When the session is waiting on you, how you answer from the peek panel depends o
 
 - A question with predefined choices: the panel lists the choices by number. With the reply input empty, press a choice’s number to fill it in, then `Enter` to send it, or type your own answer instead
 - A question without predefined choices: type your answer. When the empty input shows a suggested reply, press `Tab` to fill it in and edit it before sending
-- A permission prompt or another dialog, such as a [sandbox](../02-Claude-Code-CLI/sandboxing.md) prompt or an MCP server’s [request for input](../06-MCP-Tools/General/mcp.md#respond-to-mcp-elicitation-requests): replying doesn’t answer it. Your message waits in the queue. To answer the dialog, attach with `→`
+- A permission prompt or another dialog, such as a [sandbox](../02-Claude-Code-CLI/sandboxing.md) prompt or an MCP server’s [request for input](../06-MCP-Tools/General/mcp.md#respond-to-mcp-elicitation-requests): replying doesn’t answer it. To answer the dialog, attach with `→` while the reply input is empty
 
 When a [`PermissionRequest`](../07-Hooks/hooks.md#permissionrequest) or [`PreToolUse`](../07-Hooks/hooks.md#pretooluse) hook returns output Claude Code can’t validate for the call the session is asking about, the row shows the hook event and `hook output invalid:` with the validation error before the pending request’s text. For a hook that fails another way, the row says the hook failed. The session still waits on the same request. When a reply can’t be delivered, the error message says whether it was saved. A reply prefixed with `!` or `/` is never saved. Claude Code sends a saved reply as the session’s next prompt the next time you restart the session; send any other reply again. With [voice dictation](../02-Claude-Code-CLI/voice-dictation.md) enabled in [hold mode](../02-Claude-Code-CLI/voice-dictation.md#hold-to-record), hold your push-to-talk key while the reply input is focused to dictate a reply instead of typing it. The same works in the dispatch input at the bottom of agent view. Use `↑` and `↓` to peek at adjacent sessions without closing the panel, or `→` to attach.
 
 ### [](#attach-to-a-session)Attach to a session
 
-Press `Enter` or `→` on a selected row to attach. Agent view is replaced by the full interactive session. When you attach, Claude posts a short recap of what happened while you were away. While attached, the session behaves like any other Claude Code session: [commands](../02-Claude-Code-CLI/commands.md), keyboard shortcuts, and features all work, with the exceptions below. While you’re attached, `/install-github-app` and the [`/mcp`](../06-MCP-Tools/General/mcp.md) settings list work normally, since a human at the terminal can complete their dialogs. When nobody is attached, these commands can’t open their dialogs, so the session appears under `Needs input` in agent view with a row such as `open this session to manage MCP servers`, and the transcript reply says the same. Attach and run the command again to continue; the needs-input row clears when you attach. `/mcp reconnect <server>`, `/mcp enable`, and `/mcp disable` work without attaching either way. Attached sessions always render in [fullscreen mode](../02-Claude-Code-CLI/fullscreen.md), regardless of your `tui` setting, because a background session has no terminal scrollback to append to. Scroll with `PgUp`, `PgDn`, or the mouse wheel, and press `Ctrl+O` for transcript mode. Your terminal’s native scroll and tmux copy mode show only the current viewport, the same as when you run any fullscreen application. An attached session doesn’t [report its status to your terminal](../02-Claude-Code-CLI/terminal-config.md#see-session-status-in-your-terminal). Press `←` on an empty prompt, or run `/exit`, to detach and return to agent view, whether you opened the session from agent view or with `claude attach <id>` from your shell. `←` also detaches while the [`/btw` overlay](../02-Claude-Code-CLI/interactive-mode.md#side-questions-with-%2Fbtw) is open. Requires Claude Code v2.1.257 or later. A side question that’s still answering keeps running while you’re away. The next time you attach, the overlay reopens with it, or with its answer. On Windows, if you press `←` within about half a second of attaching, Claude Code shows `Ambiguous ←, press again to detach`, because in that window the terminal can redeliver a press from before you attached. Press `←` again to detach. `Ctrl+Z` also detaches but goes back to where you started instead: agent view if you attached from there, or your shell if you ran `claude attach`. Use `Ctrl+Z` when a dialog has focus and isn’t responding to `←`. `Ctrl+C` keeps its standard interrupt behavior while attached: it cancels a running response or `!` shell command rather than detaching. Pressing `Ctrl+C` twice on an empty prompt detaches. Detaching never stops a background session: `←`, `Ctrl+Z`, `/exit`, and double `Ctrl+C` or double `Ctrl+D` all leave it running. If you detach while a `/loop` is waiting for its next iteration, the loop keeps running and that iteration starts on schedule without you. To stop the loop before you detach, see [Stop a loop](../02-Claude-Code-CLI/scheduled-tasks.md#stop-a-loop). To end a session from inside it, run `/stop`.
+Press `Enter` or `→` on a selected row to attach. Agent view is replaced by the full interactive session. When you attach, Claude posts a short recap of what happened while you were away. While you’re attached, [commands](../02-Claude-Code-CLI/commands.md), keyboard shortcuts, and features all work, with the exceptions below. A [`/ship` or `/steward` watch](../02-Claude-Code-CLI/ship-command-troubleshooting.md#a-session-setting-blocks-a-watch) doesn’t start in a background session. While you’re attached, `/install-github-app` and the [`/mcp`](../06-MCP-Tools/General/mcp.md) settings list work normally, since a human at the terminal can complete their dialogs. When nobody is attached, these commands can’t open their dialogs, so the session appears under `Needs input` in agent view with a row such as `open this session to manage MCP servers`, and the transcript reply says the same. Attach and run the command again to continue; the needs-input row clears when you attach. `/mcp reconnect <server>`, `/mcp enable`, and `/mcp disable` work without attaching either way. Attached sessions always render in [fullscreen mode](../02-Claude-Code-CLI/fullscreen.md), regardless of your `tui` setting, because a background session has no terminal scrollback to append to. Scroll with `PgUp`, `PgDn`, or the mouse wheel, and press `Ctrl+O` for transcript mode. Your terminal’s native scroll and tmux copy mode show only the current viewport, the same as when you run any fullscreen application. An attached session doesn’t [report its status to your terminal](../02-Claude-Code-CLI/terminal-config.md#see-session-status-in-your-terminal). Press `←` on an empty prompt, or run `/exit`, to detach and return to agent view, whether you opened the session from agent view or with `claude attach <id>` from your shell. `←` also detaches while the [`/btw` overlay](../02-Claude-Code-CLI/interactive-mode.md#side-questions-with-%2Fbtw) is open. Requires Claude Code v2.1.257 or later. A side question that’s still answering keeps running while you’re away. The next time you attach, the overlay reopens with it, or with its answer. On Windows, if you press `←` within about half a second of attaching, Claude Code shows `Ambiguous ←, press again to detach`, because in that window the terminal can redeliver a press from before you attached. Press `←` again to detach. `Ctrl+Z` also detaches but goes back to where you started instead: agent view if you attached from there, or your shell if you ran `claude attach`. Use `Ctrl+Z` when a dialog has focus and isn’t responding to `←`. `Ctrl+C` keeps its standard interrupt behavior while attached: it cancels a running response or `!` shell command rather than detaching. Pressing `Ctrl+C` twice on an empty prompt detaches. Detaching never stops a background session: `←`, `Ctrl+Z`, `/exit`, and double `Ctrl+C` or double `Ctrl+D` all leave it running. If you detach while a `/loop` is waiting for its next iteration, the loop keeps running and that iteration starts on schedule without you. To stop the loop before you detach, see [Stop a loop](../02-Claude-Code-CLI/scheduled-tasks.md#stop-a-loop). To end a session from inside it, run `/stop`.
 
 #### [](#switch-sessions-without-leaving-the-terminal)Switch sessions without leaving the terminal
 
-In a session running in the foreground, one you started in the terminal rather than attached to from agent view, pressing `←` on an empty prompt backgrounds it and opens agent view with that row selected, so you can switch sessions without leaving the terminal. The same single press detaches an attached session. If you press `←` right after you delete the last of the prompt’s text or move through prompt history, Claude Code asks you to confirm: the first press shows `Press ← again to open agents`, or `Press ← again to go back to agents` in an attached session, and the second press switches. After you background a session with `←`:
+In a session running in the foreground, one you started in the terminal rather than attached to from agent view, pressing `←` on an empty prompt backgrounds it and opens agent view with that row selected, so you can switch sessions without leaving the terminal. The same single press detaches an attached session. If you press `←` right after you delete the last of the prompt’s text or move through prompt history, Claude Code asks you to confirm. Press `←` again to switch. After you background a session with `←`:
 
 - Press `Enter` to reopen the conversation.
 - Press `Esc` to undo the switch and return to the conversation. If `Esc` shows `Still starting — try again in a moment`, the background session isn’t ready yet, so press `Esc` again in a moment.
@@ -377,6 +377,7 @@ Press `?` in agent view to see shortcuts in context. The table below summarizes 
 | `Esc` | Close the peek panel, clear the input, or exit. On Claude Code v2.1.323 or later, clearing a prompt takes two presses. When you opened agent view by backgrounding your session with `←`, the final `Esc` returns to that conversation instead of exiting. With [vim editor mode](../02-Claude-Code-CLI/interactive-mode.md#vim-editor-mode) on, pressing `Esc` in the input switches from INSERT to NORMAL mode and keeps your text, as in the main prompt |
 | `Ctrl+Y` | In the dispatch input, restore the text you last cleared, or removed with `Ctrl+K`, `Ctrl+U`, or `Ctrl+W`. When agent view exits, that text is gone |
 | `Ctrl+C` | Clear the input; press twice to exit. While text on screen is selected, the press clears the selection instead, copying it first unless [selecting already copied it](../02-Claude-Code-CLI/settings-reference.md#copyonselect) |
+| `Ctrl+D` | Delete the character after the cursor. On Claude Code v2.1.311 or later, press twice on an empty dispatch input to exit |
 | `?` | Show shortcuts |
 
 The shortcuts that have an action in the [`Agents` context](../02-Claude-Code-CLI/keybindings.md#agents-actions) follow your [`keybindings.json`](../02-Claude-Code-CLI/keybindings.md). So does `Ctrl+G`, through the `Chat` context’s `chat:externalEditor` binding.
@@ -415,7 +416,7 @@ A new session runs in the directory you opened agent view from. To target a diff
 - Open `claude agents` in that directory.
 - Open `claude agents` in a parent directory and mention a child repository with `@<repo>` in the prompt. Typing `@` lists these targets:
   - Git repositories one level below the launch directory
-  - The registered [git worktrees](../02-Claude-Code-CLI/worktrees.md) of the repository you launched from that live inside its directory tree, such as the ones Claude creates under `.claude/worktrees/`, labeled with their checked-out branch. Worktrees added outside the repository, such as with `git worktree add ../feature`, aren’t listed
+  - The registered [git worktrees](../02-Claude-Code-CLI/worktrees.md) of the repository you launched from that live inside its directory tree, such as the ones Claude creates under `.claude/worktrees/`, labeled with their checked-out branch
   - Any directory that already has a session in the list
 
   A directory whose name contains a space isn’t listed.
@@ -429,7 +430,11 @@ Two commands move work from the session you’re in to the background: `/backgro
 
 #### [](#send-the-session-to-the-background)Send the session to the background
 
-Run `/background` or its alias `/bg` to move the current conversation into a background session. Pass a prompt such as `/bg run the test suite and fix any failures` to give one more instruction first. If Claude is responding when you run `/bg`, the response continues in the background session. If you exit a session while some kinds of background work are running, such as subagents or workflows, a `Background work is running` dialog warns that the work stops. Choose `Move to background and exit` to background the session the same way `/background` does and return to your shell. The option isn’t shown when agent view is [turned off](#turn-off-agent-view). If a background session on the list already has the conversation’s name, Claude Code numbers the new row’s name, such as `my-session (2)`, and leaves the existing row’s name alone. To rename the new row, select it in agent view and press `Ctrl+R`.
+Run `/background` or its alias `/bg` to move the current conversation into a background session. Pass a prompt such as `/bg run the test suite and fix any failures` to give one more instruction first. If Claude is responding when you run `/bg`, the response continues in the background session.
+
+While a [`/ship` or `/steward` watch](../02-Claude-Code-CLI/ship-command.md) is on, `/bg` leaves the session in the foreground and prints the reason. See [Messages during a watch](../02-Claude-Code-CLI/ship-command-troubleshooting.md#messages-during-a-watch).
+
+If you exit a session while some kinds of background work are running, such as subagents or workflows, a `Background work is running` dialog warns that the work stops. Choose `Move to background and exit` to background the session the same way `/background` does and return to your shell. The option isn’t shown when agent view is [turned off](#turn-off-agent-view). If a background session on the list already has the conversation’s name, Claude Code numbers the new row’s name, such as `my-session (2)`, and leaves the existing row’s name alone. To rename the new row, select it in agent view and press `Ctrl+R`.
 
 #### [](#copy-the-session-with-/fork)Copy the session with /fork
 
@@ -537,7 +542,7 @@ From agent view, dispatch the same kind of job by typing `!` as the first charac
 When you dispatch a background session from agent view or start one with `claude --bg`, the session starts in your working directory. Before editing files, Claude moves the session into an isolated [git worktree](../02-Claude-Code-CLI/worktrees.md) under `.claude/worktrees/`, so parallel sessions can read the same checkout but each writes to its own. Once the session is in its worktree, Claude Code [enforces worktree isolation](../02-Claude-Code-CLI/worktrees.md#how-claude-code-enforces-isolation) for the session and for any subagents it spawns. Claude skips the worktree when:
 
 - You [moved a session you already had open to the background](#from-inside-a-session) with `←` or `/background`. That session keeps editing files where it was already working
-- The session is already inside a linked git worktree, whether Claude created it under `.claude/worktrees/` or you created it with `git worktree add` somewhere else
+- The session is already inside a linked git worktree
 - The file that Claude is editing is inside a linked git worktree, such as one that the session or its subagent created with `git worktree add`
 - The working directory isn’t a git repository and no [`WorktreeCreate` hook](../07-Hooks/hooks.md#worktreecreate) is configured
 - The write is outside the working directory
@@ -653,7 +658,7 @@ To set defaults for every session you dispatch from agent view, pass any of `--p
 claude agents --permission-mode plan --model opus --effort high
 ```
 
-`--effort` here accepts the same values as the [top-level `--effort` flag](../02-Claude-Code-CLI/cli-reference.md#cli-flags), including `ultracode`. `--agent` sets the [subagent](sub-agents.md) used when a dispatch prompt doesn’t name one, either with `@name` or as the first word. It defaults to the [`agent` setting](../02-Claude-Code-CLI/settings-reference.md#agent) if one is set, otherwise the built-in catch-all `claude` agent. Naming a subagent in the dispatch input overrides both. `claude agents` also accepts `--dangerously-skip-permissions` as shorthand for `--permission-mode bypassPermissions`, and `--allow-dangerously-skip-permissions` to make `bypassPermissions` available in each dispatched session’s `Shift+Tab` cycle without starting in that mode. Both match the [top-level CLI flags](../02-Claude-Code-CLI/cli-reference.md). Pass `--restricted` to start every session you dispatch from the view in [restricted mode](../02-Claude-Code-CLI/cli-reference.md#cli-flags), as if each were launched with the top-level `--restricted` flag. Requires Claude Code v2.1.248 or later. The active defaults appear in the footer below the dispatch input. A background session started in `bypassPermissions` mode needs your [acceptance of the bypass disclaimer](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) on record, since that mode lets a session you aren’t watching act without approval. Passing `--dangerously-skip-permissions` or `--permission-mode bypassPermissions` to `claude agents` shows the same disclaimer when you haven’t accepted it before, and accepting applies `bypassPermissions` to the sessions you launch from the view. Passing `--allow-dangerously-skip-permissions` shows the same disclaimer too, and accepting makes `bypassPermissions` available in the `Shift+Tab` cycle of those sessions without starting them in it.
+`--effort` here accepts the same values as the [top-level `--effort` flag](../02-Claude-Code-CLI/cli-reference.md#cli-flags), including `ultracode`. `--agent` sets the [subagent](sub-agents.md) used when a dispatch prompt doesn’t name one, either with `@name` or as the first word. It defaults to the [`agent` setting](../02-Claude-Code-CLI/settings-reference.md#agent) if one is set, otherwise the built-in catch-all `claude` agent. Naming a subagent in the dispatch input overrides both. `claude agents` also accepts `--dangerously-skip-permissions` as shorthand for `--permission-mode bypassPermissions`, and `--allow-dangerously-skip-permissions` to make `bypassPermissions` available in each dispatched session’s `Shift+Tab` cycle without starting in that mode. Both match the [top-level CLI flags](../02-Claude-Code-CLI/cli-reference.md). Pass `--restricted` to start every session you dispatch from the view in [restricted mode](../02-Claude-Code-CLI/cli-reference.md#cli-flags), as if each were launched with the top-level `--restricted` flag. Requires Claude Code v2.1.248 or later. A background session started in `bypassPermissions` mode needs your [acceptance of the bypass disclaimer](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) on record, since that mode lets a session you aren’t watching act without approval. Passing `--dangerously-skip-permissions` or `--permission-mode bypassPermissions` to `claude agents` shows the same disclaimer when you haven’t accepted it before, and accepting applies `bypassPermissions` to the sessions you launch from the view. Passing `--allow-dangerously-skip-permissions` shows the same disclaimer too, and accepting makes `bypassPermissions` available in the `Shift+Tab` cycle of those sessions without starting them in it.
 
 #### [](#what-persists-across-restarts)What persists across restarts
 
@@ -735,11 +740,11 @@ Claude Code treats every session listed in agent view as a background session, w
 
 ### [](#the-supervisor-process)The supervisor process
 
-The supervisor is a background service that runs your background sessions so they keep working after you close agent view or your terminal. Claude Code starts it the first time you background a session or open agent view, and you don’t need to manage it yourself. Each session is its own Claude Code process under the supervisor, and what happens to that process depends on the session’s state:
+The supervisor is a background service that runs your background sessions so they keep working after you close agent view or your terminal. Claude Code starts it the first time you background a session or open agent view. Each session is its own Claude Code process under the supervisor, and what happens to that process depends on the session’s state:
 
 - **Working, paused on a permission prompt or other dialog, or attached**: the process keeps running. A running subagent, workflow, or monitor counts as working, and so does a pending [session-scoped scheduled task](../02-Claude-Code-CLI/scheduled-tasks.md), such as a `/loop` wakeup.
 - **Finished or waiting for your next message, and unattached for about an hour**: the supervisor stops the process to free resources. A session that ended its turn by asking you a question counts as waiting for your next message. The conversation stays on disk, and the next time you attach or reply, the session resumes where it left off. Pin a session with `Ctrl+T` to keep its process running.
-- **Exited unexpectedly while the supervisor is running**: the supervisor restarts the process. Ending a session you backgrounded yourself with `←` or `/background`, for example with `kill`, marks it stopped instead of restarting it. For sessions that ended with a shutdown, see [Sessions show as failed or stopped after shutdown](#sessions-show-as-failed-after-shutdown).
+- **Exited unexpectedly while the supervisor is running**: the supervisor can restart the process. Ending a session you backgrounded yourself with `←` or `/background`, for example with `kill`, marks it stopped instead of restarting it. If the session’s row shows `∙`, select it and press `Enter` to restart the session. For sessions that ended with a shutdown, see [Sessions show as failed or stopped after shutdown](#sessions-show-as-failed-after-shutdown).
 - **After an auto-update**: the supervisor restarts itself onto the new version and moves idle sessions over in the background. Sessions that are working, waiting on you, or attached aren’t interrupted.
 - **The supervisor itself stops**, for example because its process was ended from outside Claude Code: on macOS and Linux, your sessions stop unless a new supervisor connects within about a minute. To start one, run `claude agents` in your shell. After that minute, see [Keep sessions running after the supervisor stops](#keep-sessions-running-after-the-supervisor-stops).
 
@@ -794,7 +799,7 @@ Run `/tasks` to see everything that’s running, then confirm to background anyw
 
 ### [](#carried-into-this-session-and-not-resumed)The conversation says a background agent `was carried into this session and not resumed`
 
-This notice names a background [subagent](sub-agents.md) that isn’t running in this session. Claude sees the notice and replies on its own, so you don’t need to prompt it. If you still need that subagent’s work after reading Claude’s reply, ask Claude for it.
+This notice names a background [subagent](sub-agents.md) that isn’t running in this session. Claude sees the notice and replies on its own. If you still need that subagent’s work after reading Claude’s reply, ask Claude for it.
 
 ### [](#prompt-rejected-as-too-short)Prompt rejected as too short
 
@@ -807,7 +812,7 @@ Shutting down or restarting your machine stops running background sessions. A se
 - Within 48 hours, the session shows as failed. Attach or reply to it and it restarts from its saved conversation. To pick the interrupted work back up, send it a reply asking it to continue.
 - Past 48 hours, such as after the machine was off for days, the session shows as stopped with `ended while the background service was off`. Press `Enter` on the row and the footer shows `Press enter again to resume this session (it ended while the background service was off), or ctrl+x to remove it.` Press `Enter` on the same row again to resume its saved conversation. A reply, or `claude attach <id>`, resumes it without that footer prompt.
 
-When [transcript cleanup](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays) has removed a stopped session’s saved conversation, Claude Code refuses to open the row: the message says there is nothing to resume. `claude rm <id>` deletes the row, unless [Claude Code refuses](#what-deleting-a-session-removes), and `claude respawn <id>` runs its original prompt again. See [This session’s saved conversation is no longer on disk](../02-Claude-Code-CLI/errors.md#this-sessions-saved-conversation-is-no-longer-on-disk). Sleep alone doesn’t stop sessions. Sessions are preserved across sleep and the supervisor reconnects to them on wake.
+When [transcript cleanup](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays) has removed a stopped session’s saved conversation, Claude Code refuses to open the row: the message says there is nothing to resume. `claude rm <id>` deletes the row, unless [Claude Code refuses](#what-deleting-a-session-removes), and `claude respawn <id>` runs its original prompt again. See [This session’s saved conversation is no longer on disk](../02-Claude-Code-CLI/errors.md#this-sessions-saved-conversation-is-no-longer-on-disk). Sessions are preserved across sleep and the supervisor reconnects to them on wake.
 
 ### [](#opening-a-session-says-the-conversation-is-already-open)Opening a session says the conversation is already open
 
@@ -856,15 +861,15 @@ Next, run `claude agents` in your shell to start a new supervisor. On macOS and 
 | `was not sent SIGKILL` | macOS, Linux | Run the stop command again. If the process remains, check it with `ps -ww -o args= -p <pid>`: Claude Code started with `daemon` is a supervisor, so run `kill -9 <pid>`. Leave anything else; if `claude agents` then can’t start a supervisor, delete `~/.claude/daemon.lock`. |
 | `supervisor (pid=<pid>) is still running` | Windows | End the process with `taskkill /PID <pid>` |
 
-### [](#dispatch-fails-with-could-not-resolve-authentication-method)Dispatch fails with `Could not resolve authentication method`
+### [](#dispatch-fails-with-could-not-resolve-authentication-method)A background session shows `Not logged in`
 
-If a background dispatch fails with `Could not resolve authentication method` while interactive sessions authenticate normally, the worker that received the dispatch didn’t pick up credentials. Background sessions get their credentials from the [supervisor](#the-supervisor-process), so this error means no stored credential was available to the supervisor process itself. Confirm you have run `/login` or configured an API key, then stop the supervisor:
+If a background session shows [`Not logged in`](../02-Claude-Code-CLI/errors.md#not-logged-in) while interactive sessions authenticate normally, confirm you have run `/login` or configured an API key, then stop the [supervisor](#the-supervisor-process):
 
 ```python
 claude daemon stop --any --keep-workers
 ```
 
-Within [about a minute](#the-supervisor-process), run `claude agents` or `claude --bg` in your shell to start a fresh supervisor that reads your stored credentials. If you authenticate with an environment variable such as `ANTHROPIC_API_KEY` rather than `/login`, run that next command from a shell where the variable is set. See the [error reference](../02-Claude-Code-CLI/errors.md#could-not-resolve-authentication-method) for the full list of causes and fixes.
+Within [about a minute](#the-supervisor-process) of stopping it, run `claude agents` in your shell to start a fresh supervisor. If you authenticate with an environment variable such as `CLAUDE_CODE_OAUTH_TOKEN`, run `claude agents` from a shell where the variable is set. Then run [`claude respawn <id>`](#manage-sessions-from-the-shell) to restart the session, and resend your message.
 
 ### [](#a-background-session-shows-no-llm-gateway)A background session shows `No LLM gateway`
 
@@ -913,3 +918,9 @@ For other ways to run Claude in parallel, and for passing findings between the s
 Agent view has evolved quickly during research preview. If you are on an older Claude Code version, some behavior on this page may differ; in particular, `claude agents` rejects flags it doesn’t yet support with an `unknown option` error. The table below lists when each flag and behavior was added.
 
 [TABLE]
+
+
+Create custom subagents
+
+
+Run agent teams

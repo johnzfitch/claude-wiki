@@ -2,7 +2,8 @@
 title: "Pictet Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pictet"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:24Z"
+fetched_at: "2026-11-29T06:24:21Z"
+last_modified: "Sun, 29 Nov 2026 06:12:58 GMT"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 

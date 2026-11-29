@@ -2,7 +2,7 @@
 title: "Go SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:00Z"
+fetched_at: "2026-11-28T06:37:16Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -28,7 +28,7 @@ For API feature documentation with code examples, see the [API reference](../End
 
 ```python
 import (
- "github.com/anthropics/anthropic-sdk-go/v2" // imported as anthropic
+    "github.com/anthropics/anthropic-sdk-go/v2" // imported as anthropic
 )
 ```
 
@@ -52,32 +52,32 @@ This library requires Go 1.25+.
 package main
 
 import (
- "context"
- "fmt"
+    "context"
+    "fmt"
 
- "github.com/anthropics/anthropic-sdk-go/v2"
- "github.com/anthropics/anthropic-sdk-go/v2/option"
+    "github.com/anthropics/anthropic-sdk-go/v2"
+    "github.com/anthropics/anthropic-sdk-go/v2/option"
 )
 
 func main() {
-    client := anthropic.NewClient(
-        option.WithAPIKey("my-anthropic-api-key"), // defaults to os.LookupEnv("ANTHROPIC_API_KEY")
- )
-    message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-        MaxTokens: 1024,
-        Messages: []anthropic.MessageParam{
-            anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
-     },
-        Model: anthropic.ModelClaudeOpus5_5,
- })
- if err != nil {
-     panic(err.Error())
- }
- for _, block := range message.Content {
-     if textBlock, ok := block.AsAny().(anthropic.TextBlock); ok {
-            fmt.Println(textBlock.Text)
-     }
- }
+   client := anthropic.NewClient(
+       option.WithAPIKey("my-anthropic-api-key"), // defaults to os.LookupEnv("ANTHROPIC_API_KEY")
+    )
+   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+       MaxTokens: 1024,
+       Messages: []anthropic.MessageParam{
+           anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
+        },
+       Model: anthropic.ModelClaudeOpus5_5,
+    })
+    if err != nil {
+        panic(err.Error())
+    }
+    for _, block := range message.Content {
+        if textBlock, ok := block.AsAny().(anthropic.TextBlock); ok {
+           fmt.Println(textBlock.Text)
+        }
+    }
 }
 ```
 
@@ -89,32 +89,32 @@ For authentication options including Workload Identity Federation, see [Authenti
 
 ```python
 messages := []anthropic.MessageParam{
-    anthropic.NewUserMessage(anthropic.NewTextBlock("What is my first name?")),
+   anthropic.NewUserMessage(anthropic.NewTextBlock("What is my first name?")),
 }
 
 message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    Model:     anthropic.ModelClaudeOpus5_5,
-    Messages:  messages,
-    MaxTokens: 1024,
+   Model:     anthropic.ModelClaudeOpus5_5,
+   Messages:  messages,
+   MaxTokens: 1024,
 })
 if err != nil {
- panic(err)
+    panic(err)
 }
 
 fmt.Printf("%+v\n", message.Content)
 
 messages = append(messages, message.ToParam())
 messages = append(messages, anthropic.NewUserMessage(
-    anthropic.NewTextBlock("My full name is John Doe"),
+   anthropic.NewTextBlock("My full name is John Doe"),
 ))
 
 message, err = client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    Model:     anthropic.ModelClaudeOpus5_5,
-    Messages:  messages,
-    MaxTokens: 1024,
+   Model:     anthropic.ModelClaudeOpus5_5,
+   Messages:  messages,
+   MaxTokens: 1024,
 })
 if err != nil {
- panic(err)
+    panic(err)
 }
 
 fmt.Printf("%+v\n", message.Content)
@@ -126,15 +126,15 @@ fmt.Printf("%+v\n", message.Content)
 
 ```python
 message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    Model:     anthropic.ModelClaudeOpus5_5,
-    MaxTokens: 1024,
-    System: []anthropic.TextBlockParam{
-     {Text: "Be very serious at all times."},
- },
-    Messages: messages,
+   Model:     anthropic.ModelClaudeOpus5_5,
+   MaxTokens: 1024,
+   System: []anthropic.TextBlockParam{
+        {Text: "Be very serious at all times."},
+    },
+   Messages: messages,
 })
 if err != nil {
- panic(err)
+    panic(err)
 }
 fmt.Printf("%+v\n", message.Content)
 ```
@@ -147,33 +147,33 @@ fmt.Printf("%+v\n", message.Content)
 content := "What is a quaternion?"
 
 stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-    Model:     anthropic.ModelClaudeOpus5_5,
-    MaxTokens: 1024,
-    Messages: []anthropic.MessageParam{
-        anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
- },
+   Model:     anthropic.ModelClaudeOpus5_5,
+   MaxTokens: 1024,
+   Messages: []anthropic.MessageParam{
+       anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
+    },
 })
 
 message := anthropic.Message{}
 for stream.Next() {
-    event := stream.Current()
-    err := message.Accumulate(event)
- if err != nil {
-     panic(err)
- }
+   event := stream.Current()
+   err := message.Accumulate(event)
+    if err != nil {
+        panic(err)
+    }
 
- switch eventVariant := event.AsAny().(type) {
- case anthropic.ContentBlockDeltaEvent:
-     switch deltaVariant := eventVariant.Delta.AsAny().(type) {
-     case anthropic.TextDelta:
-         print(deltaVariant.Text)
-     }
+    switch eventVariant := event.AsAny().(type) {
+    case anthropic.ContentBlockDeltaEvent:
+        switch deltaVariant := eventVariant.Delta.AsAny().(type) {
+        case anthropic.TextDelta:
+            print(deltaVariant.Text)
+        }
 
- }
+    }
 }
 
 if stream.Err() != nil {
- panic(stream.Err())
+    panic(stream.Err())
 }
 ```
 
@@ -183,84 +183,84 @@ if stream.Err() != nil {
 
 ```python
 messages := []anthropic.MessageParam{
-    anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
+   anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
 }
 
 toolParams := []anthropic.ToolParam{
- {
-        Name:        "get_coordinates",
-        Description: anthropic.String("Accepts a place as an address, then returns the latitude and longitude coordinates."),
-        InputSchema: GetCoordinatesInputSchema,
- },
+    {
+       Name:        "get_coordinates",
+       Description: anthropic.String("Accepts a place as an address, then returns the latitude and longitude coordinates."),
+       InputSchema: GetCoordinatesInputSchema,
+    },
 }
 tools := make([]anthropic.ToolUnionParam, len(toolParams))
 for i, toolParam := range toolParams {
-    tools[i] = anthropic.ToolUnionParam{OfTool: &toolParam}
+   tools[i] = anthropic.ToolUnionParam{OfTool: &toolParam}
 }
 
 for {
-    message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-        Model:     anthropic.ModelClaudeOpus5_5,
-        MaxTokens: 1024,
-        Messages:  messages,
-        Tools:     tools,
- })
+   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+       Model:     anthropic.ModelClaudeOpus5_5,
+       MaxTokens: 1024,
+       Messages:  messages,
+       Tools:     tools,
+    })
 
- if err != nil {
-     panic(err)
- }
+    if err != nil {
+        panic(err)
+    }
 
- print(color("[assistant]: "))
- for _, block := range message.Content {
-     switch block := block.AsAny().(type) {
-     case anthropic.TextBlock:
-         println(block.Text)
-         println()
-     case anthropic.ToolUseBlock:
-            inputJSON, _ := json.Marshal(block.Input)
-         println(block.Name + ": " + string(inputJSON))
-         println()
-     }
- }
+    print(color("[assistant]: "))
+    for _, block := range message.Content {
+        switch block := block.AsAny().(type) {
+        case anthropic.TextBlock:
+            println(block.Text)
+            println()
+        case anthropic.ToolUseBlock:
+           inputJSON, _ := json.Marshal(block.Input)
+            println(block.Name + ": " + string(inputJSON))
+            println()
+        }
+    }
 
-    messages = append(messages, message.ToParam())
-    toolResults := []anthropic.ContentBlockParamUnion{}
+   messages = append(messages, message.ToParam())
+   toolResults := []anthropic.ContentBlockParamUnion{}
 
- for _, block := range message.Content {
-     switch variant := block.AsAny().(type) {
-     case anthropic.ToolUseBlock:
-         print(color("[user (" + block.Name + ")]: "))
+    for _, block := range message.Content {
+        switch variant := block.AsAny().(type) {
+        case anthropic.ToolUseBlock:
+            print(color("[user (" + block.Name + ")]: "))
 
-         var response interface{}
-         switch block.Name {
-         case "get_coordinates":
-             var input struct {
-                    Location string `json:"location"`
-             }
+            var response interface{}
+            switch block.Name {
+            case "get_coordinates":
+                var input struct {
+                   Location string `json:"location"`
+                }
 
-                err := json.Unmarshal([]byte(variant.JSON.Input.Raw()), &input)
-             if err != nil {
-                 panic(err)
-             }
+               err := json.Unmarshal([]byte(variant.JSON.Input.Raw()), &input)
+                if err != nil {
+                    panic(err)
+                }
 
-                response = GetCoordinates(input.Location)
-         }
+               response = GetCoordinates(input.Location)
+            }
 
-            b, err := json.Marshal(response)
-         if err != nil {
-             panic(err)
-         }
+           b, err := json.Marshal(response)
+            if err != nil {
+                panic(err)
+            }
 
-         println(string(b))
+            println(string(b))
 
-            toolResults = append(toolResults, anthropic.NewToolResultBlock(block.ID, string(b), false))
-     }
+           toolResults = append(toolResults, anthropic.NewToolResultBlock(block.ID, string(b), false))
+        }
 
- }
- if len(toolResults) == 0 {
-     break
- }
-    messages = append(messages, anthropic.NewUserMessage(toolResults...))
+    }
+    if len(toolResults) == 0 {
+        break
+    }
+   messages = append(messages, anthropic.NewUserMessage(toolResults...))
 }
 ```
 
@@ -280,16 +280,16 @@ The `param.IsOmitted(any)` function can confirm the presence of any `omitzero` f
 
 ```python
 p := anthropic.ExampleParams{
-    ID:   "id_xxx",                // required property
-    Name: anthropic.String("..."), // optional property
+   ID:   "id_xxx",                // required property
+   Name: anthropic.String("..."), // optional property
 
-    Point: anthropic.Point{
-        X: 0,                // required field will serialize as 0
-        Y: anthropic.Int(1), // optional field will serialize as 1
-     // ... omitted non-required fields will not be serialized
- },
+   Point: anthropic.Point{
+       X: 0,                // required field will serialize as 0
+       Y: anthropic.Int(1), // optional field will serialize as 1
+        // ... omitted non-required fields will not be serialized
+    },
 
-    Origin: anthropic.Origin{}, // the zero value of [Origin] is considered omitted
+   Origin: anthropic.Origin{}, // the zero value of [Origin] is considered omitted
 }
 ```
 
@@ -319,7 +319,7 @@ To send a custom value instead of a struct, use the generic function `param.Over
 // In cases where the API specifies a given type,
 // but you want to send something else, use [SetExtraFields]:
 p.SetExtraFields(map[string]any{
- "x": 0.01, // send "x" as a float instead of int
+    "x": 0.01, // send "x" as a float instead of int
 })
 
 // Send a number instead of an object
@@ -337,22 +337,22 @@ Subproperties of the union can be accessed through methods on the union struct. 
 ```python
 // Only one field can be non-zero, use param.IsOmitted() to check if a field is set
 type AnimalUnionParam struct {
-    OfCat *Cat `json:",omitzero,inline"`
-    OfDog *Dog `json:",omitzero,inline"`
+   OfCat *Cat `json:",omitzero,inline"`
+   OfDog *Dog `json:",omitzero,inline"`
 }
 
 animal := AnimalUnionParam{
-    OfCat: &Cat{
-        Name: "Whiskers",
-        Owner: PersonParam{
-            Address: AddressParam{Street: "3333 Coyote Hill Rd", ZipCode: 0},
-     },
- },
+   OfCat: &Cat{
+       Name: "Whiskers",
+       Owner: PersonParam{
+           Address: AddressParam{Street: "3333 Coyote Hill Rd", ZipCode: 0},
+        },
+    },
 }
 
 // Mutating a field
 if address := animal.GetOwner().GetAddress(); address != nil {
-    address.ZipCode = 94304
+   address.ZipCode = 94304
 }
 ```
 
@@ -372,13 +372,13 @@ If you need to reconstruct parameters from raw JSON (for example, from a databas
 // Serialize params (for example, for storage or forwarding)
 b, err := json.Marshal(original)
 if err != nil {
- panic(err)
+    panic(err)
 }
 
 // Later, reconstruct params from the stored JSON
 var params anthropic.MessageNewParams
 if err := params.UnmarshalJSON(b); err != nil {
- panic(err)
+    panic(err)
 }
 param.SetJSON(b, &params)
 
@@ -400,15 +400,15 @@ All fields in response structs are ordinary value types (not pointers or wrapper
 
 ```python
 type Animal struct {
-    Name   string `json:"name,nullable"`
-    Owners int    `json:"owners"`
-    Age    int    `json:"age"`
-    JSON   struct {
-        Name        respjson.Field
-        Owners      respjson.Field
-        Age         respjson.Field
-        ExtraFields map[string]respjson.Field
- } `json:"-"`
+   Name   string `json:"name,nullable"`
+   Owners int    `json:"owners"`
+   Age    int    `json:"age"`
+   JSON   struct {
+       Name        respjson.Field
+       Owners      respjson.Field
+       Age         respjson.Field
+       ExtraFields map[string]respjson.Field
+    } `json:"-"`
 }
 ```
 
@@ -463,23 +463,23 @@ If a response value union contains primitive values, primitive fields will be al
 
 ```python
 type AnimalUnion struct {
- // From variants [Dog], [Cat]
-    Owner Person `json:"owner"`
- // From variant [Dog]
-    DogBreed string `json:"dog_breed"`
- // From variant [Cat]
-    CatBreed string `json:"cat_breed"`
- // ...
+    // From variants [Dog], [Cat]
+   Owner Person `json:"owner"`
+    // From variant [Dog]
+   DogBreed string `json:"dog_breed"`
+    // From variant [Cat]
+   CatBreed string `json:"cat_breed"`
+    // ...
 
-    JSON struct {
-        Owner respjson.Field
-     // ...
- } `json:"-"`
+   JSON struct {
+       Owner respjson.Field
+        // ...
+    } `json:"-"`
 }
 
 // If animal variant
 if animal.Owner.Address.ZipCode == "" {
- panic("missing zip code")
+    panic("missing zip code")
 }
 
 // Switch on the variant
@@ -487,7 +487,7 @@ switch variant := animal.AsAny().(type) {
 case Dog:
 case Cat:
 default:
- panic("unexpected type")
+    panic("unexpected type")
 }
 ```
 
@@ -501,32 +501,38 @@ To handle errors, use the `errors.As` pattern:
 
 ```python
 _, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    MaxTokens: 1024,
-    Messages: []anthropic.MessageParam{
-        anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
- },
-    Model: anthropic.ModelClaudeOpus5_5,
+   MaxTokens: 1024,
+   Messages: []anthropic.MessageParam{
+       anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
+    },
+   Model: anthropic.ModelClaudeOpus5_5,
 })
 if err != nil {
- var apierr *anthropic.Error
- if errors.As(err, &apierr) {
-     println("Request ID:", apierr.RequestID)
-     println(string(apierr.DumpRequest(true)))  // Prints the serialized HTTP request
-     println(string(apierr.DumpResponse(true))) // Prints the serialized HTTP response
- }
- panic(err.Error()) // POST "/v1/messages": 400 Bad Request (Request-ID: req_xxx) { ... }
+    var apierr *anthropic.Error
+    if errors.As(err, &apierr) {
+        println("Request ID:", apierr.RequestID)
+        println(string(apierr.DumpRequest(true)))  // Prints the serialized HTTP request
+        println(string(apierr.DumpResponse(true))) // Prints the serialized HTTP response
+    }
+    panic(err.Error()) // POST "/v1/messages": 400 Bad Request (Request-ID: req_xxx) { ... }
 }
 ```
 
 
 
+To branch on the error code and the HTTP status, see [Handle errors](../Endpoints/handle-errors.md).
+
 When other errors occur, they are returned unwrapped; for example, if HTTP transport fails, you might receive `*url.Error` wrapping `*net.OpError`.
 
 ## Retries
 
-Certain errors are automatically retried 2 times by default, with a short exponential backoff. The SDK retries by default all connection errors, 408 Request Timeout, 409 Conflict, 429 Rate Limit, and \>=500 Internal errors.
+By default, the SDK retries certain errors up to two times (three attempts in all). It retries [some create methods](#retries-for-create-methods) in fewer cases.
 
-You can use the `WithMaxRetries` option to configure or disable this:
+For most methods, such as `client.Messages.New()`, the SDK retries connection errors, timeouts, 408 Request Timeout, 409 Conflict, 429 Too Many Requests, and 5xx server errors.
+
+For these methods, if a response has an `x-should-retry` header (`true` or `false`), the SDK follows it instead of the status. Between attempts, the SDK waits as long as the `retry-after` header says, or it uses a short exponential backoff.
+
+Use `option.WithMaxRetries()` to configure or disable retries:
 
 ```python
 // Configure the default for all requests:
@@ -550,6 +556,17 @@ client := anthropic.NewClient(
 ```
 
 
+
+### Retries for create methods
+
+To avoid duplicate resources, the SDK retries some create methods, such as `client.Beta.Agents.New()`, in only two cases:
+
+- The API returns a 429 Too Many Requests response.
+- The SDK can’t connect to the API, so it never sends the request.
+
+In both cases, the API hasn’t processed the request, so a retry can’t create a second resource.
+
+These methods return any other error without a retry even if the response has `x-should-retry: true`. The API might have created the resource if a server error occurred or if the connection dropped or timed out after the SDK sent the request. Check whether the resource exists before you call the method again.
 
 ## Timeouts
 
@@ -596,12 +613,12 @@ Request parameters that correspond to file uploads in multipart requests are typ
 // A file from the filesystem
 file, err := os.Open("/path/to/file.json")
 anthropic.FileUploadParams{
-    File: anthropic.File(file, "custom-name.json", "application/json"),
+   File: anthropic.File(file, "custom-name.json", "application/json"),
 }
 
 // A file from a string
 anthropic.FileUploadParams{
-    File: anthropic.File(strings.NewReader("my file contents"), "custom-name.json", "application/json"),
+   File: anthropic.File(strings.NewReader("my file contents"), "custom-name.json", "application/json"),
 }
 ```
 
@@ -617,15 +634,15 @@ You can use `.ListAutoPaging()` methods to iterate through items across all page
 
 ```python
 iter := client.Messages.Batches.ListAutoPaging(context.TODO(), anthropic.MessageBatchListParams{
-    Limit: anthropic.Int(20),
+   Limit: anthropic.Int(20),
 })
 // Automatically fetches more pages as needed.
 for iter.Next() {
-    messageBatch := iter.Current()
-    fmt.Println(messageBatch.ID)
+   messageBatch := iter.Current()
+   fmt.Println(messageBatch.ID)
 }
 if err := iter.Err(); err != nil {
- panic(err.Error())
+    panic(err.Error())
 }
 ```
 
@@ -635,16 +652,16 @@ Or you can use simple `.List()` methods to fetch a single page and receive a sta
 
 ```python
 page, err := client.Messages.Batches.List(context.TODO(), anthropic.MessageBatchListParams{
-    Limit: anthropic.Int(20),
+   Limit: anthropic.Int(20),
 })
 for page != nil {
- for _, batch := range page.Data {
-        fmt.Println(batch.ID)
- }
-    page, err = page.GetNextPage()
+    for _, batch := range page.Data {
+       fmt.Println(batch.ID)
+    }
+   page, err = page.GetNextPage()
 }
 if err != nil {
- panic(err.Error())
+    panic(err.Error())
 }
 ```
 
@@ -656,15 +673,15 @@ This library uses the functional options pattern. Functions defined in the `opti
 
 ```python
 client := anthropic.NewClient(
- // Adds a header to every request made by the client
-    option.WithHeader("X-Some-Header", "custom_header_info"),
+    // Adds a header to every request made by the client
+   option.WithHeader("X-Some-Header", "custom_header_info"),
 )
 
 client.Messages.New(context.TODO(), // ...,
- // Override the header
-    option.WithHeader("X-Some-Header", "some_other_custom_header_info"),
- // Add an undocumented field to the request body, using sjson syntax
-    option.WithJSONSet("some.json.path", map[string]string{"my": "object"}),
+    // Override the header
+   option.WithHeader("X-Some-Header", "some_other_custom_header_info"),
+    // Add an undocumented field to the request body, using sjson syntax
+   option.WithJSONSet("some.json.path", map[string]string{"my": "object"}),
 )
 ```
 
@@ -713,18 +730,18 @@ You can access the raw HTTP response data by using the `option.WithResponseInto(
 // Create a variable to store the HTTP response
 var response *http.Response
 message, err := client.Messages.New(
-    context.TODO(),
- anthropic.MessageNewParams{
-        MaxTokens: 1024,
-        Messages: []anthropic.MessageParam{
-            anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
-     },
-        Model: anthropic.ModelClaudeOpus5_5,
- },
-    option.WithResponseInto(&response),
+   context.TODO(),
+    anthropic.MessageNewParams{
+       MaxTokens: 1024,
+       Messages: []anthropic.MessageParam{
+           anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
+        },
+       Model: anthropic.ModelClaudeOpus5_5,
+    },
+   option.WithResponseInto(&response),
 )
 if err != nil {
- // handle error
+    // handle error
 }
 fmt.Printf("%+v\n", message.Content)
 
@@ -748,17 +765,17 @@ To make requests to undocumented endpoints, you can use `client.Get`, `client.Po
 
 ```python
 var (
- // params can be an io.Reader, a []byte, an encoding/json serializable object,
- // or a "...Params" struct defined in this library.
-    params map[string]any
+    // params can be an io.Reader, a []byte, an encoding/json serializable object,
+    // or a "...Params" struct defined in this library.
+   params map[string]any
 
- // result can be an []byte, *http.Response, a encoding/json deserializable object,
- // or a model defined in this library.
-    result *http.Response
+    // result can be an []byte, *http.Response, a encoding/json deserializable object,
+    // or a model defined in this library.
+   result *http.Response
 )
 err := client.Post(context.Background(), "/unspecified", params, &result)
 if err != nil {
- // ...
+    // ...
 }
 ```
 
@@ -770,10 +787,10 @@ To make requests using undocumented parameters, you can use either the `option.W
 
 ```python
 params := FooNewParams{
-    ID: "id_xxxx",
-    Data: FooNewParamsData{
-        FirstName: anthropic.String("John"),
- },
+   ID: "id_xxxx",
+   Data: FooNewParamsData{
+       FirstName: anthropic.String("John"),
+    },
 }
 client.Foo.New(context.Background(), params, option.WithJSONSet("data.last_name", "Doe"))
 ```

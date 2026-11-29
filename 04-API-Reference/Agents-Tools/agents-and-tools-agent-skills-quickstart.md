@@ -2,7 +2,7 @@
 title: "Get started with Agent Skills in the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:33:52Z"
+fetched_at: "2026-11-28T06:34:05Z"
 tags: ["agents", "api", "skills"]
 ---
 
@@ -59,7 +59,7 @@ You need a [client SDK](../Other/cli-sdks-libraries-overview.md) for your langua
     For Linux environments, download the release binary directly.
 
     ``` shiki
-    VERSION=2.9.0
+    VERSION=2.14.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -142,7 +142,7 @@ curl (Linux/WSL)
 For Linux environments, download the release binary directly.
 
 ```python
-VERSION=2.9.0
+VERSION=2.14.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;

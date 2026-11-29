@@ -2,7 +2,7 @@
 title: "List Organization Rate Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/rate_limits/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:25:27Z"
+fetched_at: "2026-11-22T06:25:57Z"
 tags: ["api"]
 ---
 
@@ -291,7 +291,7 @@ type: string
 
 
 
-The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
+The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute_cache_aware`).
 
 value: number
 
@@ -325,6 +325,10 @@ curl https://api.anthropic.com/v1/organizations/rate_limits \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -356,6 +360,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

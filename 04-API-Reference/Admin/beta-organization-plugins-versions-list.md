@@ -2,7 +2,7 @@
 title: "List Plugin Versions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:23Z"
+fetched_at: "2026-11-26T06:25:37Z"
 tags: ["api"]
 ---
 
@@ -275,6 +275,14 @@ string
 
 
 "experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -645,6 +653,10 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -686,6 +698,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

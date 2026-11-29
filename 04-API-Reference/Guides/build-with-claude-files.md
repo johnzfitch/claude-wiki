@@ -2,7 +2,7 @@
 title: "Files API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/files"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:51Z"
+fetched_at: "2026-11-28T06:37:04Z"
 tags: ["api", "billing", "rag"]
 ---
 
@@ -65,7 +65,14 @@ The Files API provides a create-once, use-many-times approach for working with f
 
 Files are not scoped to an end user, conversation, or session. Any API key with access to a workspace can access any files uploaded to that workspace. Every service account, and every user whose organization role allows API access, can use the Default Workspace in addition to any workspace you add them to, so keep files that must stay separate in their own workspace and access them only with [keys scoped to that workspace](../Other/manage-claude-workspaces.md#api-keys-and-resource-scoping). Never accept `file_id` values from end users or other untrusted sources: a user-supplied file ID would let one user of your application read content that another user uploaded. Treat file IDs as server-side references, and keep the mapping between your users and their files in your application.
 
-If you are building a multitenant application on the Files API, create a separate [workspace](../Other/manage-claude-workspaces.md) for each tenant. The workspace is the isolation boundary for files, so a workspace for each tenant gives that tenant’s data hard isolation from every other tenant. Each organization can have up to 100 workspaces; contact your account team if you need more.
+If you are building a multitenant application on the Files API, create a separate [workspace](../Other/manage-claude-workspaces.md) for each tenant. The workspace is the isolation boundary for files, so a workspace for each tenant gives that tenant’s data hard isolation from every other tenant. Each organization can have up to 1,000 workspaces by default. Contact your account team if you need more.
+
+On the following platforms, your cloud provider’s IAM controls access to workspaces:
+
+- **Claude Platform on AWS:** An IAM policy can name a workspace to grant or deny access to it.
+- **Claude Models on Google Cloud (Anthropic managed):** An IAM role applies to every workspace in the Google Cloud project. Workspaces in one project don’t limit who can read, use, or manage their resources.
+
+Before you rely on workspaces to separate tenants on these platforms, read [Access on cloud platforms](../Other/manage-claude-workspaces.md#access-on-cloud-platforms).
 
 ## How to use the Files API
 
@@ -350,7 +357,11 @@ response = client.messages.create(
             "content": [
                 {
                     "type": "text",
-                    "text": f"Here's the document content:\n\n{text_content}\n\nPlease summarize this document.",
+                    "text": f"""Here's the document content:
+
+{text_content}
+
+Please summarize this document.""",
                 }
             ],
         }
@@ -400,7 +411,11 @@ files = client.files.list()
 print(files)
 ```
 
-To check a known set of files in one request instead of paging, pass up to 100 file IDs as `ids[]` query parameters. An `ids[]` request always returns a single page (`next_page` is `null`), and any ID that does not resolve to a file in your workspace is silently omitted from `data`; compare the returned IDs against the requested IDs to detect misses. `ids[]` cannot be combined with `page` or `limit`.
+To check a known set of files in one request instead of paging, pass up to 100 file IDs as `ids[]` query parameters. An `ids[]` request differs from a paged list in three ways:
+
+- You can’t combine `ids[]` with `page` or `limit`.
+- The response is always a single page (`next_page` is `null`).
+- If an ID doesn’t resolve to a file in your workspace, the API leaves that ID out of `data` without returning an error. To find the IDs that the API left out, compare the returned IDs against the requested IDs.
 
 #### Get file metadata
 
@@ -465,7 +480,7 @@ client.files.delete(file_id)
 
 ### Downloading a file
 
-Download files that were created by [skills](build-with-claude-skills-guide.md) or the [code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md). Files you upload cannot be downloaded. The `file_id` of a generated file appears in the [`bash_code_execution_tool_result` content block](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md#retrieve-generated-files) of the Messages response that created it:
+Download files that [skills](build-with-claude-skills-guide.md) or the [code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) created. Files you upload cannot be downloaded. The `file_id` of a generated file appears in the [`bash_code_execution_tool_result` content block](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md#retrieve-generated-files) of the Messages response that created the file. Use that `file_id` in the download request:
 
 cURL
 
@@ -536,7 +551,22 @@ Expiration is a lifecycle feature, not a guaranteed-deletion control. After `exp
 
 ### Audit logging
 
-If your organization has the [Compliance API](../Other/manage-claude-compliance-api.md) enabled, its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) records Files API operations made with a Claude API key or from the Claude Console: each upload (`POST /v1/files`), content download (`GET /v1/files/{file_id}/content`), and deletion (`DELETE /v1/files/{file_id}`) appears as a `platform_file_uploaded`, `platform_file_content_downloaded`, or `platform_file_deleted` activity. Listing files and retrieving file metadata are not recorded. Operations that occur while the Compliance API is off are not recorded and cannot be recovered later, so [set up the Compliance API](../Other/manage-claude-compliance-api-access.md) before you rely on this audit trail. On [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md#monitoring-and-logging), audit file operations with AWS CloudTrail data events instead.
+Where you audit Files API requests depends on how you make them.
+
+When the [Compliance API](../Other/manage-claude-compliance-api.md) is on for your organization, its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) records these operations made with a Claude API key or from the Claude Console:
+
+| Operation | Request | Activity type |
+|:---|:---|:---|
+| Upload | `POST /v1/files` | `platform_file_uploaded` |
+| Content download | `GET /v1/files/{file_id}/content` | `platform_file_content_downloaded` |
+| Deletion | `DELETE /v1/files/{file_id}` | `platform_file_deleted` |
+
+The Activity Feed doesn’t record listing files or retrieving file metadata. It also doesn’t record operations that occur while the Compliance API is off, and you can’t recover those records later. Before you rely on this audit trail, turn the Compliance API on. [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md) says who can do that.
+
+On the following platforms, turn on the cloud provider’s logs to audit Files API requests:
+
+- **[Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md#monitoring-and-logging):** AWS CloudTrail data events.
+- **[Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#monitoring-and-logging):** Data Access logs in Cloud Audit Logs. These logs can miss actions in the Claude Console. For those, turn on the Compliance API and use its Activity Feed.
 
 ## Migrate from `files-api-2025-04-14`
 
@@ -557,7 +587,28 @@ To migrate:
 
 ### SDK beta namespace
 
-Starting with Python SDK 1.2.0, TypeScript SDK 0.122.0, Go SDK 1.68.0, Java SDK 2.59.0, PHP SDK 0.45.0, Ruby SDK 1.67.0, and C# SDK 12.44.0, `client.beta.files` no longer sends `files-api-2025-04-14` and returns the same shapes as `client.files`, with `Beta`-prefixed type names (in PHP, classes in the `Anthropic\Beta` namespace). It takes beta names through `betas` for Files features that are in beta, such as `scope_id` filtering under a [Managed Agents](../Other/managed-agents-files.md) beta header. Earlier SDK releases are typed to the beta shapes; if you depend on those types, stay on an earlier release until you migrate.
+The SDK offers the Files API in two namespaces. This page uses the stable namespace, and Files features that are in beta use the beta namespace.
+
+Starting with your SDK’s release in the following table, the beta namespace differs from the one in earlier releases in two ways:
+
+- It no longer sends `files-api-2025-04-14`.
+- It returns the same shapes as the stable namespace but under `Beta`-prefixed type names.
+
+The table also gives each SDK’s namespace names and where the beta namespace takes betas:
+
+| SDK | Stable namespace | Beta namespace | Beta namespace changed in | Betas go in |
+|----|----|----|----|----|
+| Python | `client.files` | `client.beta.files` | 1.2.0 | `betas` |
+| TypeScript | `client.files` | `client.beta.files` | 0.122.0 | `betas` |
+| C# | `client.Files` | `client.Beta.Files` | 12.44.0 | `Betas` |
+| Go | `client.Files` | `client.Beta.Files` | 1.68.0 | `Betas` |
+| Java | `client.files()` | `client.beta().files()` | 2.59.0 | `.addBeta()` |
+| PHP | `$client->files` | `$client->beta->files` (classes in `Anthropic\Beta`) | 0.45.0 | `betas` |
+| Ruby | `client.files` | `client.beta.files` | 1.67.0 | `betas` |
+
+For a Files feature that’s in beta, use the beta namespace and pass the feature’s beta as the table shows. For example, under a Managed Agents beta header, `scope_id` limits a file list to the files of one session. To use `scope_id`, see [Listing and downloading session files](../Other/managed-agents-files.md#listing-and-downloading-session-files).
+
+In releases before your SDK’s release in the table, the beta namespace’s types match the shapes that `files-api-2025-04-14` returns. If you depend on those types, stay on such a release until you migrate off them.
 
 Requests that carry `anthropic-beta: managed-agents-2026-04-01` without `files-api-2025-04-14` receive the shapes on this page with one compatibility affordance on `GET /v1/files`: `before_id` and `after_id` are still accepted (not combinable with `page` or `ids[]`), and the list response includes `has_more`, `first_id`, and `last_id` alongside `next_page`. Later Managed Agents beta versions receive the plain shape.
 

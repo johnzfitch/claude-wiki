@@ -1,10 +1,10 @@
 ---
 title: "Resources - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/specification/draft/server/resources"
+source_url: "https://modelcontextprotocol.io/specification/2026-07-28/server/resources"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:28:40Z"
-last_modified: "Tue, 10 Nov 2026 00:48:06 GMT"
-tags: ["mcp", "mcp-spec"]
+fetched_at: "2026-11-25T06:25:27Z"
+last_modified: "Tue, 24 Nov 2026 21:56:40 GMT"
+tags: ["mcp", "mcp-spec", "security"]
 ---
 
 ## On this page
@@ -22,6 +22,7 @@ Back to top
 - [Message Flow](#message-flow)
 - [Data Types](#data-types)
   - [Resource](#resource)
+  - [Resource Template](#resource-template)
   - [Resource Contents](#resource-contents)
   - [Text Content](#text-content)
   - [Binary Content](#binary-content)
@@ -44,12 +45,9 @@ Copy pageCopy page
 
 The Model Context Protocol (MCP) provides a standardized way for servers to expose resources to clients. Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information. Each resource is uniquely identified by a [URI](https://datatracker.ietf.org/doc/html/rfc3986).
 
-For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#meta).
+For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/2026-07-28/basic/index#_meta).
 
-
-[​](#user-interaction-model)
-
-User Interaction Model
+## [](#user-interaction-model)User Interaction Model
 
 Resources in MCP are designed to be **application-driven**, with host applications determining how to incorporate context based on their needs. For example, applications could:
 
@@ -59,10 +57,7 @@ Resources in MCP are designed to be **application-driven**, with host applicatio
 
 However, implementations are free to expose resources through any interface pattern that suits their needs—the protocol itself does not mandate any specific user interaction model.
 
-
-[​](#capabilities)
-
-Capabilities
+## [](#capabilities)Capabilities
 
 Servers that support resources **MUST** declare the `resources` capability:
 
@@ -80,9 +75,9 @@ Servers that support resources **MUST** declare the `resources` capability:
 The capability supports two optional features:
 
 - `listChanged`: whether the server will emit notifications when the list of available resources changes.
-- `subscribe` : whether the server supports resource-specific update notifications for resources requested through subscriptions/listen using the resourceSubscriptions filter.
+- `subscribe`: whether the server supports resource-specific update notifications for resources requested through `subscriptions/listen` using the `resourceSubscriptions` filter.
 
-Servers may advertise either feature independently, together or neither. Servers that support neither `listChanged` nor `subscribe` may omit it:
+Servers may advertise either feature independently, together or neither. Servers that support neither `listChanged` nor `subscribe` may omit both fields:
 
 ```python
 {
@@ -94,15 +89,9 @@ Servers may advertise either feature independently, together or neither. Servers
 
 Servers that declare the `resources` capability **MUST** respond to `resources/list` requests with the set of resources currently available to the requesting client. This set **MAY** be empty and **MAY** change over time (see [List Changed Notification](#list-changed-notification)), but **MUST NOT** vary per-connection or as a side effect of other requests on the connection. The set **MAY** vary by the authorization presented on the request — for example, returning only the resources the caller’s granted scopes permit — since credentials are per-request input, not connection state.
 
+## [](#protocol-messages)Protocol Messages
 
-[​](#protocol-messages)
-
-Protocol Messages
-
-
-[​](#listing-resources)
-
-Listing Resources
+### [](#listing-resources)Listing Resources
 
 To discover available resources, clients send a `resources/list` request. This operation supports [pagination](draft-server-utilities-pagination.md) and [caching](2026-07-28-server-utilities-caching.md). **Request:**
 
@@ -148,10 +137,7 @@ To discover available resources, clients send a `resources/list` request. This o
 }
 ```
 
-
-[​](#reading-resources)
-
-Reading Resources
+### [](#reading-resources)Reading Resources
 
 To retrieve resource contents, clients send a `resources/read` request. This operation supports [caching](2026-07-28-server-utilities-caching.md). **Request:**
 
@@ -187,12 +173,9 @@ To retrieve resource contents, clients send a `resources/read` request. This ope
 }
 ```
 
-Servers **MAY** return multiple resource contents in response to a single `resources/read` request. For example, a server could return the contents of several files when a directory resource is read. Servers **MAY** also respond to `resources/read` with an [`InputRequiredResult`](draft-basic-patterns-mrtr.md#inputrequiredresult) to indicate that additional input is needed before the resource can be read. This follows the [multi round-trip requests](draft-basic-patterns-mrtr.md#multi-round-trip-requests) mechanism. When retrying the request, clients include `inputResponses` and, if provided by the server, `requestState` in the request parameters. Alternatively, if the scheme of `uri` is `https://`, clients may fetch the resource directly from the web. See the [Common URI Schemes section](#https%3A%2F%2F) for more information.
+Servers **MAY** return multiple resource contents in response to a single `resources/read` request. For example, a server could return the contents of several files when a directory resource is read. Servers **MAY** also respond to `resources/read` with an [`InputRequiredResult`](draft-basic-patterns-mrtr.md#inputrequiredresult) to indicate that additional input is needed before the resource can be read. This follows the [multi round-trip requests](draft-basic-patterns-mrtr.md#multi-round-trip-requests) mechanism. When retrying the request, clients include `inputResponses` and, if provided by the server, `requestState` in the request parameters. Alternatively, if the scheme of `uri` is `https://`, clients may fetch the resource directly from the web. See the [Common URI Schemes section](#https//) for more information.
 
-
-[​](#resource-templates)
-
-Resource Templates
+### [](#resource-templates)Resource Templates
 
 Resource templates allow servers to expose parameterized resources using [URI templates](https://datatracker.ietf.org/doc/html/rfc6570). Arguments may be auto-completed through [the completion API](draft-server-utilities-completion.md). This operation supports [pagination](draft-server-utilities-pagination.md) and [caching](2026-07-28-server-utilities-caching.md). **Request:**
 
@@ -238,26 +221,25 @@ Resource templates allow servers to expose parameterized resources using [URI te
 }
 ```
 
+### [](#list-changed-notification)List Changed Notification
 
-[​](#list-changed-notification)
-
-List Changed Notification
-
-When the list of available resources changes, servers that declared the `listChanged` capability **SHOULD** send a notification:
+When the list of available resources changes, servers that declared the `listChanged` capability **SHOULD** send a notification to clients that have opened a [`subscriptions/listen`](2026-07-28-basic-patterns-subscriptions.md) stream with `resourcesListChanged: true`:
 
 ```python
 {
   "jsonrpc": "2.0",
-  "method": "notifications/resources/list_changed"
+  "method": "notifications/resources/list_changed",
+  "params": {
+    "_meta": {
+      "io.modelcontextprotocol/subscriptionId": "listen-1"
+    }
+  }
 }
 ```
 
+### [](#subscriptions)Subscriptions
 
-[​](#subscriptions)
-
-Subscriptions
-
-Clients subscribe to change notifications for specific resources by sending a [`subscriptions/listen`](draft-schema.md#subscriptionslistenrequest) request with the resource URIs listed in `notifications.resourceSubscriptions`. The server delivers `notifications/resources/updated` on the resulting stream whenever a watched resource changes.
+Clients subscribe to change notifications for specific resources by sending a [`subscriptions/listen`](2026-07-28-schema.md#subscriptionslistenrequest) request with the resource URIs listed in `notifications.resourceSubscriptions`. The server delivers `notifications/resources/updated` on the resulting stream whenever a watched resource changes.
 
 ```python
 {
@@ -272,20 +254,11 @@ Clients subscribe to change notifications for specific resources by sending a [`
 
 See [Subscriptions](2026-07-28-basic-patterns-subscriptions.md) for the full protocol mechanics (acknowledgment, `subscriptionId` correlation, and cancellation).
 
+## [](#message-flow)Message Flow
 
-[​](#message-flow)
+## [](#data-types)Data Types
 
-Message Flow
-
-
-[​](#data-types)
-
-Data Types
-
-
-[​](#resource)
-
-Resource
+### [](#resource)Resource
 
 A resource definition includes:
 
@@ -295,19 +268,26 @@ A resource definition includes:
 - `description`: Optional description
 - `icons`: Optional array of icons for display in user interfaces
 - `mimeType`: Optional MIME type
+- `annotations`: Optional [annotations](#annotations)
 - `size`: Optional size in bytes
 
+### [](#resource-template)Resource Template
 
-[​](#resource-contents)
+A resource template definition includes:
 
-Resource Contents
+- `uriTemplate`: [URI template](https://datatracker.ietf.org/doc/html/rfc6570) for constructing resource URIs
+- `name`: The name of the resource template.
+- `title`: Optional human-readable name of the resource template for display purposes.
+- `description`: Optional description
+- `icons`: Optional array of icons for display in user interfaces
+- `mimeType`: Optional MIME type, only included if all resources that match the template have the same type
+- `annotations`: Optional [annotations](#annotations)
+
+### [](#resource-contents)Resource Contents
 
 Resources can contain either text or binary data:
 
-
-[​](#text-content)
-
-Text Content
+#### [](#text-content)Text Content
 
 ```python
 {
@@ -317,10 +297,7 @@ Text Content
 }
 ```
 
-
-[​](#binary-content)
-
-Binary Content
+#### [](#binary-content)Binary Content
 
 ```python
 {
@@ -330,10 +307,7 @@ Binary Content
 }
 ```
 
-
-[​](#annotations)
-
-Annotations
+### [](#annotations)Annotations
 
 Resources, resource templates and content blocks support optional annotations that provide hints to clients about how to use or display the resource:
 
@@ -363,45 +337,27 @@ Clients can use these annotations to:
 - Prioritize which resources to include in context
 - Display modification times or sort by recency
 
-
-[​](#common-uri-schemes)
-
-Common URI Schemes
+## [](#common-uri-schemes)Common URI Schemes
 
 The protocol defines several standard URI schemes. This list is not exhaustive—implementations are always free to use additional, custom URI schemes.
 
-
-[​](#https//)
-
-https://
+### [](#https//)https://
 
 Used to represent a resource available on the web. Servers **SHOULD** use this scheme only when the client is able to fetch and load the resource directly from the web on its own—that is, it doesn’t need to read the resource via the MCP server. For other use cases, servers **SHOULD** prefer to use another URI scheme, or define a custom one, even if the server will itself be downloading resource contents over the internet.
 
-
-[​](#file//)
-
-file://
+### [](#file//)file://
 
 Used to identify resources that behave like a filesystem. However, the resources do not need to map to an actual physical filesystem. MCP servers **MAY** identify file:// resources with an [XDG MIME type](https://specifications.freedesktop.org/shared-mime-info-spec/0.14/ar01s02.html#id-1.3.14), like `inode/directory`, to represent non-regular files (such as directories) that don’t otherwise have a standard MIME type.
 
-
-[​](#git//)
-
-git://
+### [](#git//)git://
 
 Git version control integration.
 
+### [](#custom-uri-schemes)Custom URI Schemes
 
-[​](#custom-uri-schemes)
+Custom URI schemes **MUST** be in accordance with [RFC3986](https://datatracker.ietf.org/doc/html/rfc3986), taking the above guidance into account.
 
-Custom URI Schemes
-
-Custom URI schemes **MUST** be in accordance with [RFC3986](https://datatracker.ietf.org/doc/html/rfc3986), taking the above guidance in to account.
-
-
-[​](#error-handling)
-
-Error Handling
+## [](#error-handling)Error Handling
 
 If the requested resource does not exist, servers **MUST** return a JSON-RPC error with code `-32602` (Invalid Params). Servers **SHOULD** return `-32603` for internal errors. For backwards compatibility, clients **SHOULD** also accept `-32002` as a resource not found error, as earlier protocol versions used this code. Servers **MUST NOT** return an empty `contents` array for a non-existent resource. An empty array is ambiguous—it could mean the resource exists but has no content, or that it doesn’t exist at all. Example error:
 
@@ -419,10 +375,7 @@ If the requested resource does not exist, servers **MUST** return a JSON-RPC err
 }
 ```
 
-
-[​](#security-considerations)
-
-Security Considerations
+## [](#security-considerations)Security Considerations
 
 1.  Servers **MUST** validate all resource URIs
 2.  Access controls **SHOULD** be implemented for sensitive resources

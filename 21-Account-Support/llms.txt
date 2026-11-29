@@ -11,6 +11,8 @@ Path: 21-Account-Support/account-management-faqs.md
 
 # Account management FAQs
 
+October 23, 2026
+
 
 ## How do I change my team name?
 
@@ -152,6 +154,8 @@ Path: 21-Account-Support/assign-a-program-to-workspaces-in-claude-console.md
 
 # Assign a program to workspaces in Claude Console
 
+October 21, 2026
+
 
 This article explains how to apply grants and enable programs for the Anthropic Console and API.
 
@@ -249,21 +253,21 @@ After the grant is active, you can use the program through the API with that wor
 
 ## Assign tasks from anywhere in Claude Cowork | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork
-Path: 21-Account-Support/assign-tasks-from-anywhere-in-claude-cowork.md
+Source: https://support.claude.com/en/articles/13947068-assign-tasks-to-claude-from-anywhere-in-cowork
+Path: 21-Account-Support/assign-tasks-to-claude-from-anywhere-in-cowork.md
 
 # Assign tasks from anywhere in Claude Cowork
 
 
 Claude Cowork gives you one continuous conversation with Claude that you can reach from your phone or your desktop. With Dispatch, you can message Claude from your phone and have it work on your desktop computer, using your local files, connectors, plugins, and apps, then come back to the finished work.
 
-Dispatch runs your tasks on your desktop, so your computer needs to be awake and the Claude Desktop app open while Claude works. This is different from a cloud session, which runs on Anthropic's servers and keeps working even when your computer is off. For where Cowork runs on each surface, see **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
+Dispatch runs your tasks on your desktop, so your computer needs to be awake and the Claude Desktop app open while Claude works. This is different from a cloud session, which runs on Anthropic's servers and keeps working even when your computer is off. For where Cowork runs on each surface, see **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
 
 ## Availability
 
 Dispatch is in limited beta on some Pro, Max, and Ultra plans, and it isn't available to new users. If you already use Dispatch, you can keep using it for now, and this article still applies. It requires both the Claude Desktop app and the Claude mobile app. If you don't see Dispatch in the Cowork side panel, use Cowork in the cloud instead of the pairing flow described here.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -353,7 +357,7 @@ For more on setting up and managing scheduled tasks, see **[Schedule recurring t
 
 Claude can use the apps on your computer to complete tasks you assign through Dispatch. If you ask Claude to update a spreadsheet in Excel, navigate an internal dashboard, or run your dev tools, Claude can work directly with those apps on your desktop.
 
-For details on how computer use works, permissions, and safety guidance, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
+For details on how computer use works, permissions, and safety guidance, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/computer-use-safety.md)**.
 
 **Note:** Computer use isn't available in the Linux beta. On a Linux desktop, Dispatch still works with your files, connectors, and plugins, but it can't drive desktop apps through computer use.
 
@@ -375,7 +379,7 @@ Before enabling this, make sure you:
 
 Only connect these agents if you're comfortable with what they *could* do, not just what you intend them to do.
 
-For additional safety guidance, see **[Use Cowork safely](../15-Claude-AI-Features/use-cowork-safely.md)**.
+For additional safety guidance, see **[Use Cowork safely](https://support.claude.com/en/articles/13364135-use-cowork-safely)**.
 
 ------------------------------------------------------------------------
 
@@ -383,9 +387,9 @@ For additional safety guidance, see **[Use Cowork safely](../15-Claude-AI-Featur
 
 The following limitations apply:
 
-- **Your desktop must be active.** Dispatch works with the local files and apps on your desktop computer, so your computer needs to be awake and the Claude Desktop app open while Claude works. If you want Claude to keep working while your computer is off, start a cloud session instead. See **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
+- **Your desktop must be active.** Dispatch works with the local files and apps on your desktop computer, so your computer needs to be awake and the Claude Desktop app open while Claude works. If you want Claude to keep working while your computer is off, start a cloud session instead. See **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
 
-- **Computer use has different safety properties than other Cowork tools.** Claude clicks, types, and navigates your screen directly rather than going through connectors or permission-gated file access. For details, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
+- **Computer use has different safety properties than other Cowork tools.** Claude clicks, types, and navigates your screen directly rather than going through connectors or permission-gated file access. For details, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/computer-use-safety.md)**.
 
 - **One continuous thread.** There's no way to start a new thread or manage multiple threads. All messages live in a single conversation.
 
@@ -423,7 +427,7 @@ Your personal account is the Claude account you signed up for yourself. Your org
 
 Unless your admin has claimed your account, you don't have to decide now. You can keep both accounts and nothing changes. You can move your account later from **[Settings \> Account](https://claude.ai/settings/account)**.
 
-**Note:** Enterprise organizations that have turned on HIPAA readiness or customer-managed encryption keys (CMEK) can't receive data from a personal account. If your organization uses either, you can't bring your data, whether you start the move or your admin does. You can **[export your data](../22-Safety-Policy/export-your-claude-data.md)** first if you want a copy. The export doesn't include the original files you uploaded. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](../22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek-claude-help-center.md)**.
+**Note:** Enterprise organizations that have turned on HIPAA readiness or customer-managed encryption keys (CMEK) can't receive data from a personal account. If your organization uses either, you can't bring your data, whether you start the move or your admin does. You can **[export your data](../22-Safety-Policy/export-your-claude-data.md)** first if you want a copy. The export doesn't include the original files you uploaded. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
 
 ------------------------------------------------------------------------
 
@@ -461,7 +465,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Docs and Claude Sheets. Export any docs or sheets you want to keep before you migrate.
 
-- Claude Data artifacts, other artifacts that [**store data**](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_97446f855f), and a few other kinds of artifacts.
+- Claude Data artifacts, other artifacts that [**store data**](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_97446f855f), and a few other kinds of artifacts.
 
 - Projects on the new version of projects (beta), and the chats in them. If we've switched a project of yours to the new version, only its earlier version moves: an archived project with the chats from before the switch.
 
@@ -481,7 +485,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Pending share invites
 
-- Cowork tasks in the cloud, including scheduled tasks. On Pro, Max, and Ultra plans, tasks started since October 6, 2026 **[run in the cloud](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md#h_fd499216c4)**, even in Claude Desktop. They sit beside your chats, so they're easy to mistake for chats. Download any files or outputs you want to keep before you migrate.
+- Cowork tasks in the cloud, including scheduled tasks. On Pro, Max, and Ultra plans, tasks started since October 6, 2026 **[run in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_fd499216c4)**, even in Claude Desktop. They sit beside your chats, so they're easy to mistake for chats. Download any files or outputs you want to keep before you migrate.
 
 - Cowork tasks that run only on your computer. Each one shows a banner saying so. These, and the folders you've connected, stay on your computer but don't move. Copy anything you want to keep.
 
@@ -499,11 +503,11 @@ Before you migrate, do the following in **[your personal account](#h_c20f7490d4)
 
 3.  Download any custom skills you want to keep: go to **[Customize \> Skills](https://claude.ai/customize/skills)**, click the skill to open it, then click "..." and select "Download."
 
-4.  Download any files you want from **[Cowork tasks in the cloud](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md#h_fd499216c4)**.
+4.  Download any files you want from **[Cowork tasks in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_fd499216c4)**.
 
 5.  If your organization has code execution and file creation turned off, files Claude created in your chats move but can't be opened. Download them first.
 
-6.  **[Save a copy](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8)** of anything you've published as an artifact, since published artifacts won't be available afterward.
+6.  **[Save a copy](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)** of anything you've published as an artifact, since published artifacts won't be available afterward.
 
 7.  Share any content you've sent out as a public link another way, because most of those links will stop working.
 
@@ -603,7 +607,7 @@ If you subscribed to the Pro, Max, or Ultra plan through the Apple App Store, yo
 
 - **How to move:** If you're invited to a Team, choose "Bring my work to \[your organization\]" when you join. Otherwise, on the web or in Claude Desktop, go to **[Settings \> Account](https://claude.ai/settings/account)** and select "Move to \[your organization\]."
 
-- **Cancel your subscription yourself:** We can't cancel or refund it. **[Cancel your iOS subscription](../17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription.md#h_54384c9962)** in your Apple ID settings. Until you do, Apple keeps charging you, even after your personal account closes. To ask Apple for a refund, see **[Request a refund for a paid Claude plan](https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan#h_0d726f5bbf)**.
+- **Cancel your subscription yourself:** We can't cancel or refund it. **[Cancel your iOS subscription](../17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription.md#h_54384c9962)** in your Apple ID settings. Until you do, Apple keeps charging you, even after your personal account closes. To ask Apple for a refund, see **[Request a refund for a paid Claude plan](../17-Billing-Plans/request-a-refund-for-a-paid-claude-plan.md#h_0d726f5bbf)**.
 
 - **When your personal account closes:** A few weeks after you move. It's then deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Chats you start in your personal account before it closes usually move to your organization too, and your organization can access them. Credits you buy after you move aren't refunded.
 
@@ -672,7 +676,7 @@ Before you can enable domain claiming, your organization must have all of the fo
 
 2.  Complete domain verification (DNS).
 
-3.  Enforce SSO (not just configured—SSO must be actively enforced). See **[Set up single sign-on (SSO)](set-up-single-sign-on-sso.md)**.
+3.  Enforce SSO (not just configured—SSO must be actively enforced). See **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**.
 
 4.  Enable JIT provisioning or SCIM. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**.
 
@@ -736,7 +740,7 @@ To migrate accounts on a domain you verified later:
 
 1.  Wait for the current claim's 30-day window to end. Only one claim can be in progress at a time.
 
-2.  Verify the new domain if you haven't already. See **[Set up single sign-on (SSO)](set-up-single-sign-on-sso.md)**.
+2.  Verify the new domain if you haven't already. See **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**.
 
 3.  Review the accounts on the new domain, then initiate a new claim. This claim has its own 30-day window, and the accounts on the new domain receive the same email and in-product notifications.
 
@@ -744,7 +748,7 @@ To migrate accounts on a domain you verified later:
 
 ## What’s not supported
 
-- Migrating data into organizations with HIPAA readiness or customer-managed encryption keys (CMEK) turned on. You can still claim your domain, and people on it are notified as usual, but they can only start fresh. Nothing from their personal accounts moves over. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](../22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek-claude-help-center.md)**.
+- Migrating data into organizations with HIPAA readiness or customer-managed encryption keys (CMEK) turned on. You can still claim your domain, and people on it are notified as usual, but they can only start fresh. Nothing from their personal accounts moves over. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
 
 - Claiming Team plan accounts. Only individual accounts (Free, Pro, Max, Ultra) and, for schools and districts, individual Claude for Teachers accounts can be claimed.
 
@@ -768,7 +772,7 @@ Domain claiming integrates with your existing SSO and provisioning setup:
 
 ### What happens if my organization doesn’t have enough seats available for migrated users?
 
-If you purchased your Enterprise plan directly through Anthropic, you'll see an error message in organization settings prompting you to **[buy more seats](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans)**.
+If you purchased your Enterprise plan directly through Anthropic, you'll see an error message in organization settings prompting you to **[buy more seats](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md)**.
 
 If you purchased your Enterprise plan through the AWS Marketplace, migrated users will see a message asking them to contact their admin when they try to log in after the migration.
 
@@ -786,7 +790,7 @@ Claude Design lets your team create on-brand designs, prototypes, and interactiv
 
 Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans. On Enterprise plans, it turns on by default on October 15, 2026, and owners can turn it on before then.
 
-**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**. This guide covers how to roll out Claude Design with a design system in place, and what to do before standalone Claude Design at **claude.ai/design** closes.
+**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**. This guide covers how to roll out Claude Design with a design system in place, and what to do before standalone Claude Design at **claude.ai/design** closes.
 
 Claude Design works best when a **design system** is set up for your organization first. This ensures every project your team creates stays true to your brand, typography, color palette, and component patterns. This guide walks you through enabling Claude Design, setting up the right foundation, and rolling it out to your team.
 
@@ -800,7 +804,7 @@ Your team can use Claude Design in two places, and each has its own setting. Tur
 
 ### Claude Design in conversations and the Artifacts tab
 
-To turn on the **Design** template, see the instructions in **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+To turn on the **Design** template, see the instructions in **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ### Standalone Claude Design at claude.ai/design
 
@@ -828,7 +832,7 @@ For best results, we recommend pulling in designers across both brand and produc
 
 ### What they’ll do
 
-1.  Create your organization in Claude Design (see **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**).
+1.  Create your organization in Claude Design (see **[Set up your design system in Claude Design](set-up-your-design-system-in-claude-design.md)**).
 
 2.  Complete the onboarding flow.
 
@@ -966,7 +970,7 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 1.  **Security Contact.** Customer must provide Anthropic with a named security contact who may receive security and misuse alerts and is able to act on them.
 
-2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#deadbbbdabacb7aaa79ebfb0aab6acb1aeb7bdf0bdb1b3) or your Account team contact.
+2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#99eafcfaecebf0ede0d9f8f7edf1ebf6e9f0fab7faf6f4) or your Account team contact.
 
 3.  **Cooperation.** Customer must investigate any abuse that Anthropic identifies within 48 hours, work with Anthropic to remediate it, and respond to misuse inquiries within seven (7) days.
 
@@ -1086,17 +1090,17 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 ## Designate support contacts for human support | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15263885
-Path: 21-Account-Support/designate-support-contacts-for-human-support-claude-help-center.md
+Source: https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support
+Path: 21-Account-Support/designate-support-contacts-for-human-support.md
 
 # Designate support contacts for human support
-
-August 6, 2026
 
 
 Choose which members of your organization can open tickets with Anthropic's human support team by designating support contacts. Users who aren't configured as support contacts get help from AI support, which can answer many common questions instantly.
 
 Available on the Enterprise plan, and configurable by Primary Owners and Owners.
+
+Support contacts control who can reach Anthropic's human support team. To tell members whom inside your organization to contact for help with Claude, use the internal help contact setting (see **[Set an internal help contact for your organization](set-an-internal-help-contact-for-your-organization.md)**).
 
 ## How support routing works
 
@@ -1145,8 +1149,6 @@ Path: 21-Account-Support/designated-point-of-contact-for-users-in-the-eu.md
 
 # Designated point of contact for users in the EU
 
-May 26, 2026
-
 
 Users in the EU can open a support inquiry from this page via the chat tool, which serves as our single point of contact for EU users under the DSA.
 
@@ -1156,7 +1158,7 @@ Follow these **[instructions](../15-Claude-AI-Features/how-to-get-support.md)** 
 
 In accordance with our obligations under Article 24(2) of the DSA, Anthropic publishes information on the average ‘monthly active recipients’ of our online services in the European Union, calculated over a six-month period.  
 ​  
-Anthropic has calculated its average monthly active recipients in the EU for the six-month period ending 31 October 2025, and has concluded that it falls well below the 45 million threshold set out in Article 33(1) of the DSA.  
+Anthropic has calculated its average monthly active recipients in the EU for the six-month period ending 31 October 2026, and has concluded that it falls well below the 45 million threshold set out in Article 33(1) of the DSA.  
 ​  
 Anthropic will continue to monitor the number of average monthly active recipients of its services in the EU and will publish updated information at least every 6 months.
 
@@ -1256,6 +1258,8 @@ Source: https://support.claude.com/en/articles/10366376-how-can-i-delete-my-clau
 Path: 21-Account-Support/how-can-i-delete-my-claude-console-account.md
 
 # How can I delete my Claude Console account?
+
+October 19, 2026
 
 
 This article explains how a Claude Console Admin can delete their organization via Console settings. Note that deletion impacts all members of a Console organization.
@@ -1458,6 +1462,8 @@ Path: 21-Account-Support/i-m-encountering-429-errors-and-i-m-worried-my-rate-lim
 
 # I’m encountering 429 errors, and I’m worried my rate limit is too low. What should I do?
 
+October 19, 2026
+
 
 Your Claude API organization's rate limit depends on your usage tier. There are three usage tiers: Start, Build, and Scale. Accounts whose limits are managed with their account team are on a separate Custom tier. You can see your tier and current limits on the **Rate limits** page (platform.claude.com/usage/limits) in the Claude Console.
 
@@ -1593,7 +1599,7 @@ Our single sign-on feature uses the concept of a "parent organization." This is 
 
 - **Each parent organization can only be linked to one Identity Provider.** This means that every organization linked to a single parent organization must be managed through the same IdP.
 
-- **Enabling group mappings** allows you to control which users are provisioned to which organizations under your parent, and with which roles. See **[Configure groups and assign users in your IdP](../13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md#h_0178209cfa)** for details.
+- **Enabling group mappings** allows you to control which users are provisioned to which organizations under your parent, and with which roles. See **[Configure groups and assign users in your IdP](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning#h_0178209cfa)** for details.
 
 - **Parent organizations manage identity and access only**—specifically, domain verification, SSO configuration, and user provisioning. Billing, invoicing, and usage tracking are handled at the individual organization level and aren't affected by parent organization relationships.
 
@@ -1601,7 +1607,7 @@ Our single sign-on feature uses the concept of a "parent organization." This is 
 
 You'll need to check the parent organization dynamic depending on your plan:
 
-- **If you have a Team or Enterprise plan:** You can proceed directly to the **[Setting up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)** guide. Your parent organization is already in place (or will be created when you enable SSO for Team plans).
+- **If you have a Team or Enterprise plan:** You can proceed directly to the **[Setting up single sign-on (SSO)](setting-up-single-sign-on-sso.md)** guide. Your parent organization is already in place (or will be created when you enable SSO for Team plans).
 
 - **If you have a Claude Console organization and an existing Team or Enterprise plan:** Your Console organization may already be linked to your Team or Enterprise parent organization. Check if you can access **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**. If so, this indicates that the org is linked to the parent organization and SSO is already configured. If not, an Owner on your Team or Enterprise plan can initiate a merge to link your Console organization (see **[Merge organizations](#h_3bad8701c8)** below) to their parent organization and the existing SSO configuration.
 
@@ -1739,7 +1745,7 @@ Taking time to test, communicate, and plan before enabling domain verification a
 
 ## Next steps
 
-Once you've reviewed these considerations and completed any necessary prerequisite steps (such as merging organizations), proceed to **[Set up single sign-on (SSO)](set-up-single-sign-on-sso.md)** for detailed implementation instructions.
+Once you've reviewed these considerations and completed any necessary prerequisite steps (such as merging organizations), proceed to **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)** for detailed implementation instructions.
 
 ---
 
@@ -1766,8 +1772,6 @@ Path: 21-Account-Support/logging-in-to-your-claude-account.md
 
 # Log in to your Claude account
 
-Updated today
-
 
 When you open Claude on a web browser ([claude.ai](https://claude.ai)), the desktop app, or a mobile app, you will see two different options for logging in to your Claude account.
 
@@ -1792,11 +1796,11 @@ If you requested the login email and clicked the link using a different device (
 
 Claude offers subscription plans (Free, Pro, Max, Ultra, Team, Enterprise) that let subscribers authenticate using OAuth tokens or other methods. Subscription plans can only be used by subscribers, and the usage included in these plans is designed to support ordinary use of native Anthropic applications, including the Claude web, desktop, and mobile applications and Claude Code.
 
-The preferred way to access Anthropic services using third-party software, tools, or services (“third-party tools”), including open-source projects, is through API key authentication through Claude Console or a supported cloud provider, or through **[linked billing](https://support.claude.com/en/articles/18467110)** in apps that offer it. Anthropic may at its discretion allow paid subscribers who have enabled **[usage credits](https://support.claude.com/en/articles/12429409-)** to use certain third-party tools to access Anthropic services included in paid subscription plans, but reserves the right to draw use of such third-party tools from usage credits rather than subscription limits. Users are responsible for any usage credit charges incurred this way. Use of third-party tools that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies is prohibited and such use may be enforced against.
+The preferred way to access Anthropic services using third-party software, tools, or services (“third-party tools”), including open-source projects, is through API key authentication through Claude Console or a supported cloud provider, or through **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)** in apps that offer it. Anthropic may at its discretion allow paid subscribers who have enabled **[usage credits](../17-Billing-Plans/12429409.md)** to use certain third-party tools to access Anthropic services included in paid subscription plans, but reserves the right to draw use of such third-party tools from usage credits rather than subscription limits. Users are responsible for any usage credit charges incurred this way. Use of third-party tools that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies is prohibited and such use may be enforced against.
 
 ## Developers
 
-If you’re building a product, application, or tool for others, use API key authentication through Claude Console or a supported cloud provider. You can also offer **[linked billing](https://support.claude.com/en/articles/18467110)**, which lets your customers link their own Claude Console organization to your app and pay Anthropic directly, without sharing an API key. Applications that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies are prohibited and may be enforced against.
+If you’re building a product, application, or tool for others, use API key authentication through Claude Console or a supported cloud provider. You can also offer **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**, which lets your customers link their own Claude Console organization to your app and pay Anthropic directly, without sharing an API key. Applications that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies are prohibited and may be enforced against.
 
 ------------------------------------------------------------------------
 
@@ -1876,9 +1880,11 @@ If you are already logged in to Claude for iOS, you can see the email address yo
 
 1.  Open Claude for iOS.
 
-2.  Click your initials in the top right corner.
+2.  Open the side menu.
 
-3.  Look for your email address under Settings.
+3.  Tap the gear or your initials at the bottom.
+
+4.  Look for your email address under Settings.
 
 ---
 
@@ -1939,7 +1945,7 @@ It's not possible to create a dedicated password for your Console account at thi
 
 ### Does my organization use Single Sign-On (SSO)?
 
-If you're a member of an organization that has configured single sign-on for the Console, you'll be redirected to your SSO provider when you attempt to log in. For information about setting up SSO for your organization, see **[Set up single sign-on (SSO)](set-up-single-sign-on-sso.md)**.
+If you're a member of an organization that has configured single sign-on for the Console, you'll be redirected to your SSO provider when you attempt to log in. For information about setting up SSO for your organization, see **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**.
 
 ### I have multiple Console accounts – how can I switch between them?
 
@@ -2255,11 +2261,11 @@ Each provider's setup guide explains how to connect your IdP.
 
 ## If you're changing IdPs
 
-- **By default, claude.ai takes one IdP.** **[Each parent organization links to one IdP](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)**, and **[all verified domains must use it](set-up-single-sign-on-sso.md)**. The exception is a beta: parent organizations enrolled in centralized management can **[connect more than one IdP](../15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md)**. A domain can't get a second IdP while any organization uses JIT provisioning, or while Microsoft Login is turned on for that domain. Outside the beta, you can't run the old and new IdPs side by side there.
+- **By default, claude.ai takes one IdP.** **[Each parent organization links to one IdP](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)**, and **[all verified domains must use it](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**. The exception is a beta: parent organizations enrolled in centralized management can **[connect more than one IdP](../15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md)**. A domain can't get a second IdP while any organization uses JIT provisioning, or while Microsoft Login is turned on for that domain. Outside the beta, you can't run the old and new IdPs side by side there.
 
 - **Follow our steps for switching IdPs.** See **[Switching to a different Identity Provider (IdP)](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**. Resetting the SSO connection signs out all users. They can sign in by email link until the new connection is live. For Entra ID, see **[Microsoft Entra ID SSO setup](../13-Enterprise-Admin/microsoft-entra-id-sso-setup.md)**.
 
-- **Make sure email addresses match exactly.** Claude **[matches SSO logins to seats by email](../13-Enterprise-Admin/microsoft-entra-id-sso-scim-email-mismatch.md)**. A mismatch in the new IdP **[creates duplicate accounts](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**, and a SCIM email change **[removes the old user and creates a new one](../13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations.md)**. Fix mismatches before anyone imports.
+- **Make sure email addresses match exactly.** Claude **[matches SSO logins to seats by email](../13-Enterprise-Admin/microsoft-entra-id-sso-scim-email-mismatch.md)**. A mismatch in the new IdP **[creates duplicate accounts](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**, and a SCIM email change **[removes the old user and creates a new one](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**. Fix mismatches before anyone imports.
 
 - **Check whether your Enterprise Admin Console organization shares the connection.** If it **[uses the existing SSO connection, SCIM directory, and verified domains](https://claude.com/docs/third-party/claude-desktop/admin-console)**, one IdP serves both. Before you reset SSO or close the older organization, ask your Anthropic account team how it affects the Enterprise Admin Console organization and the devices it manages.
 
@@ -2277,7 +2283,7 @@ We recommend this order:
 
 - **Sign-in screen:** Users can choose claude.ai or your provider configuration. **[`deploymentMode`](https://claude.com/docs/third-party/claude-desktop/mdm#restrict-a-device-to-one-deployment-mode)** set to `3p` hides the claude.ai option (Claude Desktop 4.16336.0 or later). Set it in a device profile that also sets your connection. For earlier versions, also set `disableDeploymentModeChooser` to `true`. You can't set either key in the console. Don't set them on a device the console manages, because they **[make the app stop using the console](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)**.
 
-- **Organization lock:** **[`forceLoginOrgUUID`](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)** limits standard sign-in on the device to your organization. It also accepts **[a list of organization IDs](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**. With the console, include your Enterprise Admin Console organization's ID as well as your Claude Enterprise organization's, and update devices to 2.37337.0 or later first. Otherwise, the console's settings don't apply.
+- **Organization lock:** **[`forceLoginOrgUUID`](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)** limits standard sign-in on the device to your organization. It also accepts **[a list of organization IDs](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**. With the console, include your Enterprise Admin Console organization's ID as well as your Claude Enterprise organization's, and update devices to 2.37337.0 or later first. Otherwise, the console's settings don't apply.
 
 - **Network allowlist:** **[Tenant Restrictions](../13-Enterprise-Admin/enforce-network-level-access-control-with-tenant-restrictions.md)** uses a header that lists allowed organization IDs. Make sure it includes every organization your users still sign in to.
 
@@ -2434,8 +2440,8 @@ Learn more here: **[Offering expanded Claude access across all three branches of
 
 ## Cyber Verification Program | Claude Help Center
 
-Source: https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet
-Path: 21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md
+Source: https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude
+Path: 21-Account-Support/real-time-cyber-safeguards-on-claude.md
 
 # Cyber Verification Program
 
@@ -2452,7 +2458,7 @@ The Cyber Verification Program lets verified security professionals use our most
 
 You don’t need CVP for everyday secure development. You can use our generally available models to review code, patch known issues, and triage security alerts.
 
-You may need CVP if Claude blocks your security work, such as validating exploits or running authorized penetration tests. Organizations can apply for any tier. Individuals, such as independent researchers, open-source maintainers, and bug bounty hunters, can apply for Defense Access.
+You may need CVP if Claude blocks your security work, such as validating exploits or running authorized penetration tests. Claude Console (API) and Claude Enterprise organizations can apply for any tier. Pro, Max, Ultra, and Team plans are eligible for Defense Access. Individuals, such as independent researchers, open-source maintainers, and bug bounty hunters, can apply for Defense Access.
 
 Every tier includes Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.2, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5. CVP adjusts the safeguards on these models based on your tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
 
@@ -2558,7 +2564,7 @@ If you're applying for Specialized Access, ensure your organization can attest i
 
 ### External use: what to prepare
 
-Each service or product you offer needs its own approval. You can apply once your organization is approved for a CVP tier.
+Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier.
 
 [TABLE]
 
@@ -2570,7 +2576,7 @@ Apply in the **[Verification Portal](https://portal.anthropic.com/programs)**. T
 
 You'll verify as a business or an individual. Choose carefully, because the type of verification affects your application:
 
-- **Business**: You're applying for a company, nonprofit, university, government team, or other organization. For Red Team or Specialized Access, you must apply from an account on a Team, Enterprise, or API plan.
+- **Business**: You're applying for a company, nonprofit, university, government team, or other organization. For Red Team or Specialized Access, you must apply from a Claude Console or Claude Enterprise organization.
 
 - **Individual**: You're applying for yourself, such as an independent researcher, open-source maintainer, or bug bounty hunter. Individuals can apply only for Defense Access. You can apply for Defense Access with a Pro, Max, Ultra, Team, Enterprise, or API plan.
 
@@ -2644,9 +2650,9 @@ You must be an Owner or Primary Owner of a Claude account or an Admin of a Claud
 
 1.  Open **[Cyber productization](https://portal.anthropic.com/programs/cyber-productization)** in the Verification Portal.
 
-2.  Select “Register an offering” and choose your type.
+2.  Select "Register an offering."
 
-3.  For a managed service, complete the form, accept the Anthropic Cyber Defender Partner Addendum, and select “Submit for Review.” For a product, describe it in one line, add a name and email, and select “Express interest.”
+3.  Complete the form for your managed service or constrained product, confirm the terms, accept the Anthropic Cyber Defender Partner Addendum, and submit. Applications for unconstrained products aren’t available yet.
 
 **Note:** You can’t edit or withdraw this application after you submit it. Repeat these steps for each additional service or product.
 
@@ -2747,7 +2753,7 @@ Ask your admin to confirm they’ve assigned you access. If you use Claude Conso
 
 ### I have Defense Access. Can I apply for a higher tier?
 
-Yes, if you applied as an organization. You’ll keep Defense Access while we review your application.
+Yes, if you applied as a Claude Console or Claude Enterprise organization. Team organizations are limited to Defense Access. You’ll keep Defense Access while we review your application.
 
 ### Can different parts of my company have different tiers?
 
@@ -2823,7 +2829,7 @@ The notification is a banner at the top of Claude, on the web and in Claude Desk
 
 ## Your two options
 
-**Note:** If your organization has turned on HIPAA readiness or customer-managed encryption keys (CMEK), the **Bring what you can** option isn't available. Your only option is to start fresh. **[Export your data](../22-Safety-Policy/export-your-claude-data.md)** before the deadline if you want a copy. The export doesn’t include the original files you uploaded. Your subscription is still handled as described below. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](../22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek-claude-help-center.md)**.
+**Note:** If your organization has turned on HIPAA readiness or customer-managed encryption keys (CMEK), the **Bring what you can** option isn't available. Your only option is to start fresh. **[Export your data](../22-Safety-Policy/export-your-claude-data.md)** before the deadline if you want a copy. The export doesn’t include the original files you uploaded. Your subscription is still handled as described below. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
 
 ### Bring what you can
 
@@ -2905,200 +2911,60 @@ You can choose "Bring what you can." What can move is added to your organization
 
 ---
 
-## Set up single sign-on (SSO) | Claude Help Center
+## Set an internal help contact for your organization | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso
-Path: 21-Account-Support/set-up-single-sign-on-sso.md
+Source: https://support.claude.com/en/articles/18559929-set-an-internal-help-contact-for-your-organization
+Path: 21-Account-Support/set-an-internal-help-contact-for-your-organization.md
 
-# Set up single sign-on (SSO)
+# Set an internal help contact for your organization
 
-October 13, 2026
 
+Available on Team and Enterprise plans, and configurable by Primary Owners and Owners.
 
-Single sign-on is available for Team plans, Enterprise plans, and Console organizations.
+An internal help contact is the person or team inside your organization that members contact about access, seats, and features your organization manages. When you set one, members see it in **[Settings \> Account](https://claude.ai/settings/account)** in place of your Primary Owner's name and email.
 
-This guide covers the steps to configure SSO for Team and Enterprise plans, and Claude Console organizations.
+**Note:** Setting a help contact doesn't change who your Primary Owner is, or anyone's role or permissions. It's also separate from support contacts, which control who can reach Anthropic's human support team on Enterprise plans. See **[Designate support contacts for human support](designate-support-contacts-for-human-support.md)**.
 
-## Step 1: Review prerequisites and important considerations
+## Set a help contact
 
-Before proceeding with SSO setup, complete the following:
+1.  Navigate to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
 
-**Review the considerations guide:** Read **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)** to understand parent organizations, determine your setup path, and complete any prerequisite steps such as merging organizations.
+2.  Find the **Internal help contact** section.
 
-**Confirm you have the required role:**
+3.  Enter an address in **Email**. This can be a shared inbox, such as your IT help desk.
 
-- For Team or Enterprise plans: You must be an Owner or Primary Owner
+4.  Optionally, enter the name of the person or team in **Name (optional)**, up to 100 characters.
 
-- For Claude Console: You must be an Admin
+5.  Click "Save changes."
 
-**Confirm you have access to the following:**
+The contact must be an email address, not a link, and the address can't include accented or non-Latin characters. No confirmation email is sent, so check the address before you save.
 
-- DNS settings for your company's email address domain
+To change the contact later, edit the fields and save again.
 
-- Your company's SSO Identity Provider (IdP) used to log in to third-party applications (e.g., Okta, Google Workspace, etc.)
+## What members see
 
-Please contact your organization's IT Administrator if you do not have permissions to manage Claude or company DNS settings.
+Members see **Your organization's help contact** in **Settings \> Account**, with the email address and the name, if you added one. If no contact is set, they see your Primary Owner's name and email.
 
-**Note:** WorkOS is Anthropic's provider for domain verification and SSO setup. More details can be found in **[Anthropic's Subprocessor List](https://trust.anthropic.com/subprocessors)**. You will be taken through a WorkOS setup flow when configuring SSO and provisioning features—find your Identity Provider in their **[Integration documentation](https://workos.com/docs/integrations)**.
+- The Primary Owner doesn't see the contact on their own account page. To check how it looks, ask another member.
 
-------------------------------------------------------------------------
+- Members of more than one organization see the contact for the organization they're currently using.
 
-## Step 2: Verify your domain(s)
+- The contact doesn't appear in the Claude mobile apps.
 
-Domain verification proves that you own your company's domain. Once verified, you can configure SSO for accounts with your company's domain.
+## Remove a help contact
 
-You can verify multiple domains for a single organization, but all domains must be managed through a single IdP. We don't support verifying domains from separate IdPs within the same organization.
+1.  Navigate to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
 
-**Note:** Verifying your domain by itself will not impact existing users' ability to access our products. End users’ access is only affected once SSO is set up and explicitly enforced.
+2.  In the **Internal help contact** section, click "Remove contact."
 
-1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**) – note this page will only appear on Console if you've worked with Sales to enable SSO or completed a merge proposal.
-
-2.  In the **Domains** section, click “Add or edit domains.”
-
-3.  Enter the domain(s) you want to verify in the **Update organization email domains** modal and click the “+” button:
-
-
-4.  Click “Save” when you’re finished adding domains.
-
-5.  The domain(s) you added will now appear in the **Domains** section; click “Verify” to the right of the domain(s) to begin the verification process.
-
-6.  Enter your domain in the text box and click “Continue”:
-
-
-7.  The setup screen displays a TXT record. **Copy the full Value using the copy button**—it begins with `anthropic-domain-verification-` and is longer than what's visible in the box. In your DNS provider, add a TXT record to your domain and **Value** set to the copied string. The domain must match exactly what you entered in the previous step, including any subdomains. Add it alongside any existing TXT records; don't replace them. The value is case-sensitive, so paste it exactly. Please refer to your DNS provider's documentation on this topic.
-
-    1.  **Important:** Save the TXT value before leaving the setup screen. Once the domain shows as Pending, the admin console doesn't display the value again. If you lose it, you'll need to remove and re-add the domain, which generates a new value.
-
-8.  Wait 10 minutes for your DNS change to propagate.
-
-    - **Note:** *DNS changes can take 24-48 hours to propagate globally.*
-
-9.  When you see the green "Verified" badge, you can close the instructions page.
-
-10. If your domain shows as "Pending," use the "Refresh" button.
-
-### If your domain stays Pending
-
-Clicking "Refresh" re-checks your DNS; it won't show Verified until the published TXT record exactly matches the expected value. If it stays Pending after DNS has propagated, check the following:
-
-- **The record exists at the root.** Look up your domain's TXT records with a tool such as **[DNSChecker](https://dnschecker.org/#TXT)** and confirm a record beginning with `anthropic-domain-verification-` appears for `yourdomain.com` (not `www.yourdomain.com` or another subdomain). If it doesn't appear, the record may have been added at the wrong host or hasn't propagated yet.
-
-- **The value matches exactly.** The check is case-sensitive and requires the full string including the `anthropic-domain-verification-…=` prefix. A single character difference will keep it Pending.
-
-- **You haven't removed and re-added the domain.** Each re-add generates a new verification value. If you re-added the domain after publishing the TXT record, the published value no longer matches—you'll need to update the DNS record with the new value.
-
-If the record is correct and propagated but the status still shows Pending, contact Support.
-
-
-**Note:** Once your domain is verified, you'll see a **Restrict organization creation** toggle under **Security** on the Organization and access organization settings page. Enable this if you want to prevent users from creating new Claude or Console organizations—including personal accounts—using your verified domains.
-
-------------------------------------------------------------------------
-
-## Step 3: Set up SSO with your Identity Provider
-
-1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**).
-
-2.  In the **Authentication** section, click “Setup SSO” (or “Manage SSO”).
-
-3.  Follow the setup guide provided for your Identity Provider (see below for additional guides).
-
-4.  At the end of these steps, you’ll be prompted to Test Single Sign-on to confirm there are no errors and the configuration is successful.
-
-5.  Once complete, navigate back to the **Organization and access** settings page for further configuration options.
-
-**Important:** SSO enforcement might result in users being unable to log in if they are not correctly assigned to the Anthropic app in the IdP. If you have more than one Claude/Console org connected to your “parent org,” you will want to consider creating a unique IdP Group for each. For more information, see **[enable group mappings](../13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md#h_adee31eeba)**.
-
-For IdP-specific setup instructions, see:
-
-- **[Okta SAML](https://workos.com/docs/integrations/okta-saml)**
-
-- **[Entra ID SAML (formerly Azure AD)](https://workos.com/docs/integrations/entra-id-saml)**
-
-- **[Google SAML](https://workos.com/docs/integrations/google-saml)**
-
-- **[OneLogin SAML](https://workos.com/docs/integrations/onelogin-saml)**
-
-- **[JumpCloud SAML](https://workos.com/docs/integrations/jumpcloud-saml)**
-
-- **[Duo SAML](https://workos.com/docs/integrations/duo-saml/4-enter-duo-saml-settings-in-your-workos-dashboard)**
-
-------------------------------------------------------------------------
-
-## Step 4: Choose to require SSO
-
-You can now choose to toggle on **Require SSO for Console** and/or **Require SSO for Claude,** on the **Organization and access** page, under the **Authentication** section:
-
-
-When SSO is required, users must use the “Continue with SSO” option to log in to their Claude/Console accounts. When SSO is not required, they will have the option to choose “Continue with SSO” or “Continue with email.”
-
-Before you decide, review **[What happens to existing users when SSO is enabled](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md#h_644f467167)**.
-
-------------------------------------------------------------------------
-
-## Step 5: Choose your provisioning approach
-
-Once SSO is enabled, you need to decide how users will be added to your organization by choosing an option within the **User provisioning** section of your **Organization and access** settings.
-
-**Invite only** is the default. Users are added and removed directly in your Claude or Console settings. Please see **[Manage members on Team and Enterprise plans](../17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)**.
-
-**Just-in-Time (JIT) provisioning** can be enabled to automatically provision users when they first log in. By default, users assigned to your Anthropic IdP app first login, they will receive the User role. This is the simplest automated option and requires no additional configuration beyond selecting "Just-in-Time (JIT)" as your provisioning mode.
-
-### Enable group mappings - when to configure additional provisioning features
-
-For more control over provisioning, see **[Set up JIT or SCIM provisioning](../13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md)**. You'll want to review this guide if you need to:
-
-- Automatically assign roles or seat tiers based on IdP group membership.
-
-- Use SCIM directory sync for automatic provisioning and deprovisioning.
-
-- Manage access across multiple organizations (e.g., if you have both a Team/Enterprise organization and a Console organization linked to the same parent and need to control which users are provisioned to each).
-
-**Note:** We don't currently support IdP-initiated login for Claude Console organizations that share SSO settings with a Team or Enterprise plan organization. Users will be redirected to claude.ai with IdP-initiated login. As a workaround, if possible in your IdP, create a bookmark called "Claude Console" that links to platform.claude.com/login?sso=true to redirect users to Console for SP-initiated login.
-
-------------------------------------------------------------------------
-
-## Update your SSO certificate or client secret
-
-When your Identity Provider’s X.509 signing certificate (SAML) or client secret (OpenID Connect) expires or is rotated, you’ll need to update it in Claude or Console to maintain SSO functionality.
-
-1.  Navigate to your settings:
-
-    - For Team and Enterprise plans: **[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**
-
-    - For Claude Console: **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
-
-2.  In the **Authentication** section, click “Manage SSO.”
-
-3.  Update the credential for your connection type:
-
-    1.  **SAML:** Find the **Metadata configuration** section, click “Edit,” and update your certificate information.
-
-    2.  **OpenID Connect:** Replace the expired client secret with the new one from your Identity Provider. OpenID Connect connections don’t use a certificate.
-
-4.  Save your changes.
-
-5.  Click "Test sign-in" on the same page to confirm everything is working.
-
-**Important:** If **Require SSO** is turned on and your certificate or client secret has already expired, no one in your organization can sign in to update it, because every sign-in option routes through SSO. **[Contact Support](https://support.claude.com/en/articles/9015913)** from an Owner’s or Primary Owner’s email address and we’ll help you regain access so an Owner can update it. To avoid this, note the expiry date of your certificate or client secret in your Identity Provider and rotate it ahead of time.
-
-------------------------------------------------------------------------
-
-## Turn off SSO
-
-You can toggle **Require SSO for Claude** or **Require SSO for Console** off at any time. This will make SSO optional for all users.
-
-To fully disconnect SSO, click “Manage SSO” then “Reset connection.” This will end all users’ sessions and require them to sign back in via email login link.
-
-## Locked out of admin access?
-
-If none of your Owners or Admins can sign in (for example, after a certificate or client secret expiry, an Identity Provider change, or a group mapping that removed your administrators), contact Support from an Owner’s or Primary Owner’s email address. We’ll verify your ownership of the organization and help you regain access so you can correct the configuration.
+Members see your Primary Owner's name and email again.
 
 ---
 
 ## Set up your design system in Claude Design | Claude Help Center
 
-Source: https://support.claude.com/en/articles/14604397
-Path: 21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md
+Source: https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design
+Path: 21-Account-Support/set-up-your-design-system-in-claude-design.md
 
 # Set up your design system in Claude Design
 
@@ -3143,7 +3009,7 @@ Each design system becomes an artifact Claude can use in any chat, including in 
 
 ## Manage your design systems
 
-Manage your design systems in Settings \> Capabilities by selecting Manage next to Design systems. If Design systems isn't there, go to Settings \> Design systems. On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+Manage your design systems in Settings \> Capabilities by selecting Manage next to Design systems. If Design systems isn't there, go to Settings \> Design systems. On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ------------------------------------------------------------------------
 
@@ -3238,14 +3104,200 @@ Try searching for your answer or just send us a message.
 
 ---
 
+## Set up single sign-on (SSO) | Claude Help Center
+
+Source: https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso
+Path: 21-Account-Support/setting-up-single-sign-on-sso.md
+
+# Set up single sign-on (SSO)
+
+
+Single sign-on is available for Team plans, Enterprise plans, and Console organizations.
+
+This guide covers the steps to configure SSO for Team and Enterprise plans, and Claude Console organizations.
+
+## Step 1: Review prerequisites and important considerations
+
+Before proceeding with SSO setup, complete the following:
+
+**Review the considerations guide:** Read **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)** to understand parent organizations, determine your setup path, and complete any prerequisite steps such as merging organizations.
+
+**Confirm you have the required role:**
+
+- For Team or Enterprise plans: You must be an Owner or Primary Owner
+
+- For Claude Console: You must be an Admin
+
+**Confirm you have access to the following:**
+
+- DNS settings for your company's email address domain
+
+- Your company's SSO Identity Provider (IdP) used to log in to third-party applications (e.g., Okta, Google Workspace, etc.)
+
+Please contact your organization's IT Administrator if you do not have permissions to manage Claude or company DNS settings.
+
+**Note:** WorkOS is Anthropic's provider for domain verification and SSO setup. More details can be found in **[Anthropic's Subprocessor List](https://trust.anthropic.com/subprocessors)**. You will be taken through a WorkOS setup flow when configuring SSO and provisioning features—find your Identity Provider in their **[Integration documentation](https://workos.com/docs/integrations)**.
+
+------------------------------------------------------------------------
+
+## Step 2: Verify your domain(s)
+
+Domain verification proves that you own your company's domain. Once verified, you can configure SSO for accounts with your company's domain.
+
+You can verify multiple domains for a single organization, but all domains must be managed through a single IdP. We don't support verifying domains from separate IdPs within the same organization.
+
+**Note:** Verifying your domain by itself will not impact existing users' ability to access our products. End users’ access is only affected once SSO is set up and explicitly enforced.
+
+1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**) – note this page will only appear on Console if you've worked with Sales to enable SSO or completed a merge proposal.
+
+2.  In the **Domains** section, click “Add or edit domains.”
+
+3.  Enter the domain(s) you want to verify in the **Update organization email domains** modal and click the “+” button:
+
+
+4.  Click “Save” when you’re finished adding domains.
+
+5.  The domain(s) you added will now appear in the **Domains** section; click “Verify” to the right of the domain(s) to begin the verification process.
+
+6.  Enter your domain in the text box and click “Continue”:
+
+
+7.  The setup screen displays a TXT record. **Copy the full Value using the copy button**—it begins with `anthropic-domain-verification-` and is longer than what's visible in the box. In your DNS provider, add a TXT record to your domain and **Value** set to the copied string. The domain must match exactly what you entered in the previous step, including any subdomains. Add it alongside any existing TXT records; don't replace them. The value is case-sensitive, so paste it exactly. Please refer to your DNS provider's documentation on this topic.
+
+    1.  **Important:** Save the TXT value before leaving the setup screen. Once the domain shows as Pending, the admin console doesn't display the value again. If you lose it, you'll need to remove and re-add the domain, which generates a new value.
+
+8.  Wait 10 minutes for your DNS change to propagate.
+
+    - **Note:** *DNS changes can take 24-48 hours to propagate globally.*
+
+9.  When you see the green "Verified" badge, you can close the instructions page.
+
+10. If your domain shows as "Pending," use the "Refresh" button.
+
+### If your domain stays Pending
+
+Clicking "Refresh" re-checks your DNS; it won't show Verified until the published TXT record exactly matches the expected value. If it stays Pending after DNS has propagated, check the following:
+
+- **The record exists at the root.** Look up your domain's TXT records with a tool such as **[DNSChecker](https://dnschecker.org/#TXT)** and confirm a record beginning with `anthropic-domain-verification-` appears for `yourdomain.com` (not `www.yourdomain.com` or another subdomain). If it doesn't appear, the record may have been added at the wrong host or hasn't propagated yet.
+
+- **The value matches exactly.** The check is case-sensitive and requires the full string including the `anthropic-domain-verification-…=` prefix. A single character difference will keep it Pending.
+
+- **You haven't removed and re-added the domain.** Each re-add generates a new verification value. If you re-added the domain after publishing the TXT record, the published value no longer matches—you'll need to update the DNS record with the new value.
+
+If the record is correct and propagated but the status still shows Pending, contact Support.
+
+
+**Note:** Once your domain is verified, you'll see a **Restrict organization creation** toggle under **Security** on the Organization and access organization settings page. Enable this if you want to prevent users from creating new Claude or Console organizations—including personal accounts—using your verified domains.
+
+------------------------------------------------------------------------
+
+## Step 3: Set up SSO with your Identity Provider
+
+1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**).
+
+2.  In the **Authentication** section, click “Setup SSO” (or “Manage SSO”).
+
+3.  Follow the setup guide provided for your Identity Provider (see below for additional guides).
+
+4.  At the end of these steps, you’ll be prompted to Test Single Sign-on to confirm there are no errors and the configuration is successful.
+
+5.  Once complete, navigate back to the **Organization and access** settings page for further configuration options.
+
+**Important:** SSO enforcement might result in users being unable to log in if they are not correctly assigned to the Anthropic app in the IdP. If you have more than one Claude/Console org connected to your “parent org,” you will want to consider creating a unique IdP Group for each. For more information, see **[enable group mappings](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning#h_adee31eeba)**.
+
+For IdP-specific setup instructions, see:
+
+- **[Okta SAML](https://workos.com/docs/integrations/okta-saml)**
+
+- **[Entra ID SAML (formerly Azure AD)](https://workos.com/docs/integrations/entra-id-saml)**
+
+- **[Google SAML](https://workos.com/docs/integrations/google-saml)**
+
+- **[OneLogin SAML](https://workos.com/docs/integrations/onelogin-saml)**
+
+- **[JumpCloud SAML](https://workos.com/docs/integrations/jumpcloud-saml)**
+
+- **[Duo SAML](https://workos.com/docs/integrations/duo-saml/4-enter-duo-saml-settings-in-your-workos-dashboard)**
+
+------------------------------------------------------------------------
+
+## Step 4: Choose to require SSO
+
+You can now choose to toggle on **Require SSO for Console** and/or **Require SSO for Claude,** on the **Organization and access** page, under the **Authentication** section:
+
+
+When SSO is required, users must use the “Continue with SSO” option to log in to their Claude/Console accounts. When SSO is not required, they will have the option to choose “Continue with SSO” or “Continue with email.”
+
+Before you decide, review **[What happens to existing users when SSO is enabled](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md#h_644f467167)**.
+
+------------------------------------------------------------------------
+
+## Step 5: Choose your provisioning approach
+
+Once SSO is enabled, you need to decide how users will be added to your organization by choosing an option within the **User provisioning** section of your **Organization and access** settings.
+
+**Invite only** is the default. Users are added and removed directly in your Claude or Console settings. Please see **[Manage members on Team and Enterprise plans](../17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)**.
+
+**Just-in-Time (JIT) provisioning** can be enabled to automatically provision users when they first log in. By default, users assigned to your Anthropic IdP app first login, they will receive the User role. This is the simplest automated option and requires no additional configuration beyond selecting "Just-in-Time (JIT)" as your provisioning mode.
+
+### Enable group mappings - when to configure additional provisioning features
+
+For more control over provisioning, see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning)**. You'll want to review this guide if you need to:
+
+- Automatically assign roles or seat tiers based on IdP group membership.
+
+- Use SCIM directory sync for automatic provisioning and deprovisioning.
+
+- Manage access across multiple organizations (e.g., if you have both a Team/Enterprise organization and a Console organization linked to the same parent and need to control which users are provisioned to each).
+
+**Note:** We don't currently support IdP-initiated login for Claude Console organizations that share SSO settings with a Team or Enterprise plan organization. Users will be redirected to claude.ai with IdP-initiated login. As a workaround, if possible in your IdP, create a bookmark called "Claude Console" that links to platform.claude.com/login?sso=true to redirect users to Console for SP-initiated login.
+
+------------------------------------------------------------------------
+
+## Update your SSO certificate or client secret
+
+When your Identity Provider’s X.509 signing certificate (SAML) or client secret (OpenID Connect) expires or is rotated, you’ll need to update it in Claude or Console to maintain SSO functionality.
+
+1.  Navigate to your settings:
+
+    - For Team and Enterprise plans: **[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**
+
+    - For Claude Console: **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
+
+2.  In the **Authentication** section, click “Manage SSO.”
+
+3.  Update the credential for your connection type:
+
+    1.  **SAML:** Find the **Metadata configuration** section, click “Edit,” and update your certificate information.
+
+    2.  **OpenID Connect:** Replace the expired client secret with the new one from your Identity Provider. OpenID Connect connections don’t use a certificate.
+
+4.  Save your changes.
+
+5.  Click "Test sign-in" on the same page to confirm everything is working.
+
+**Important:** If **Require SSO** is turned on and your certificate or client secret has already expired, no one in your organization can sign in to update it, because every sign-in option routes through SSO. **[Contact Support](https://support.claude.com/en/articles/9015913)** from an Owner’s or Primary Owner’s email address and we’ll help you regain access so an Owner can update it. To avoid this, note the expiry date of your certificate or client secret in your Identity Provider and rotate it ahead of time.
+
+------------------------------------------------------------------------
+
+## Turn off SSO
+
+You can toggle **Require SSO for Claude** or **Require SSO for Console** off at any time. This will make SSO optional for all users.
+
+To fully disconnect SSO, first turn off **Require SSO for Claude** and **Require SSO for Console** if they’re on. Otherwise, people can be blocked from signing in until the change takes effect. Then click “Manage SSO,” select “Delete connection” under **Danger zone**, and type DELETE CONNECTION to confirm. This can’t be undone. It signs out everyone with an email address on your verified domains, and they sign back in with an email login link.
+
+## Locked out of admin access?
+
+If none of your Owners or Admins can sign in (for example, after a certificate or client secret expiry, an Identity Provider change, or a group mapping that removed your administrators), contact Support from an Owner’s or Primary Owner’s email address. We’ll verify your ownership of the organization and help you regain access so you can correct the configuration.
+
+---
+
 ## Use your Claude Platform account in a third-party app | Claude Help Center
 
 Source: https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app
 Path: 21-Account-Support/use-your-claude-platform-account-in-a-third-party-app.md
 
 # Use your Claude Platform account in a third-party app
-
-Updated today
 
 
 This article explains linked billing, which lets an administrator (Admin or Billing member) link your Claude Console organization to an app. You pay Anthropic directly for your usage in that app, and you never share an API key.
@@ -3338,7 +3390,7 @@ Linked usage is billed to your organization's prepaid balance or invoice. Some p
 
 - Sign-up credits limited to specific products
 
-- Credits from Anthropic's partner, venture capital, and startup programs (we're still rolling this out)
+- Credits from Anthropic's partner, venture capital, and startup programs
 
 ### What to expect
 
@@ -3371,14 +3423,12 @@ Path: 21-Account-Support/verifying-your-phone-number.md
 
 # Verify your phone number
 
-August 17, 2026
-
 
 When you first create a Claude account, you’ll be asked to enter your phone number from a **[supported location](../15-Claude-AI-Features/where-can-i-access-claude.md)** to receive a verification code via text message. Once you receive the text message with the code, type it into the box and click "Verify code." This will complete the verification and account creation process and allow you to start chatting with Claude.
 
 ## Why do I need to verify my phone number?
 
-Verifying your phone number helps us prevent spam and abuse. Your phone number is only used for account verification and not for any other purposes.
+Verifying your phone number helps us prevent spam and abuse. The phone number you verify at sign-up is used for account verification and protection. If you turn on two-step verification by text message, we text the number you set up for it: verification codes when you set it up and when you sign in.
 
 ## What happens during phone verification?
 

@@ -2,7 +2,7 @@
 title: "Task budgets - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/task-budgets"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:33:59Z"
+fetched_at: "2026-11-28T06:35:29Z"
 tags: ["api"]
 ---
 
@@ -36,6 +36,7 @@ Feature of
 [Cloud platforms](#feature-availability)  
 - Claude API
 - Claude Platform on AWS
+- Claude Models on Google CloudAnthropic managed
 - Claude Models on Google CloudGoogle managed
 - Microsoft Foundry
 
@@ -387,7 +388,7 @@ The minimum accepted `task_budget.total` is **20,000 tokens** on every model tha
 | Claude Sonnet 4.6 | Not supported                               |
 | Claude Haiku 4.5  | Not supported                               |
 
-Task budgets are not supported on [Claude Code](../../01-Getting-Started/overview.md) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](#feature-support).
+Task budgets are not supported on [Claude Code](../../02-Claude-Code-CLI/code-home.md) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](#feature-support).
 
 ## Next steps
 
@@ -462,6 +463,28 @@ task-budgets-2026-03-13
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
+
+Claude Models on Google Cloud (Anthropic managed)
+
+Status  
+Beta
+
+APIs  
+- Messages API
+
+- Managed Agents Not supported
+
+Beta header  
+Requires
+
+task-budgets-2026-03-13
+
+Models  
+- Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
 - Claude Sonnet 5.5
 - Claude Haiku 5.5

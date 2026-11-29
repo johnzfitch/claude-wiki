@@ -2,8 +2,8 @@
 title: "Enterprise deployment overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/third-party-integrations"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-15T06:23:39Z"
-last_modified: "Sat, 14 Nov 2026 19:07:53 GMT"
+fetched_at: "2026-11-24T06:25:21Z"
+last_modified: "Tue, 24 Nov 2026 06:08:57 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -55,7 +55,7 @@ For Amazon Bedrock and Google Vertex AI, you can also run `claude` and select **
 
 ## [](#configure-proxies-and-gateways)Configure proxies and gateways
 
-Most organizations can use a cloud provider directly without additional configuration. However, you may need to configure a corporate proxy or LLM gateway if your organization has specific network or management requirements. These are different configurations that can be used together:
+You may need to configure a corporate proxy or LLM gateway if your organization has specific network or management requirements. These are different configurations that can be used together:
 
 - **Corporate proxy**: Routes traffic through an HTTP/HTTPS proxy. Use this if your organization requires all outbound traffic to pass through a proxy server for security monitoring, compliance, or network policy enforcement. Configure with the `HTTPS_PROXY` or `HTTP_PROXY` environment variables. Learn more in [Enterprise network configuration](../13-Enterprise-Admin/network-config.md).
 - **LLM Gateway**: A service that sits between Claude Code and the cloud provider to handle authentication and routing. Use this if you need centralized usage tracking across teams, custom rate limiting or budgets, or centralized authentication management. Configure with the `ANTHROPIC_BASE_URL`, `ANTHROPIC_BEDROCK_BASE_URL`, `ANTHROPIC_AWS_BASE_URL`, `ANTHROPIC_VERTEX_BASE_URL`, or `ANTHROPIC_FOUNDRY_BASE_URL` environment variables. Learn more in [LLM gateways](../13-Enterprise-Admin/llm-gateway.md).
@@ -82,7 +82,7 @@ If you deploy through [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Age
 
 ### [](#configure-security-policies)Configure security policies
 
-Security teams can configure managed permissions for what Claude Code is and is not allowed to do, which cannot be overwritten by local configuration. [Learn more](../13-Enterprise-Admin/security.md). To limit which of these deployment options a managed machine may use, set [`allowedProviders`](settings-reference.md#allowedproviders) in managed settings. For example, `["bedrock"]` allows Amazon Bedrock and nothing else; a Bedrock fleet that also enables the Mantle endpoint lists `"mantle"` too. The entry says which endpoint variables also need a managed `env` pin. Requires Claude Code v2.1.285 or later.
+Security teams can configure managed permissions for what Claude Code is and is not allowed to do. [Learn more](../13-Enterprise-Admin/security.md). To limit which of these deployment options a managed machine may use, set [`allowedProviders`](settings-reference.md#allowedproviders) in managed settings. For example, `["bedrock"]` allows Amazon Bedrock and nothing else; a Bedrock fleet that also enables the Mantle endpoint lists `"mantle"` too. The entry says which endpoint variables also need a managed `env` pin. Requires Claude Code v2.1.285 or later.
 
 With Desktop signed in to claude.ai, a Cowork session on the user’s machine counts as [`"anthropic"`](settings-reference.md#allowedproviders). If you leave it out of this list in an MDM policy or managed settings file, that session is refused. With it in, sessions sent to Anthropic directly also pass this list.
 
@@ -97,3 +97,9 @@ Once you’ve chosen a deployment option and configured access for your team:
 1.  **Roll out to your team**: Share installation instructions and have team members [install Claude Code](../01-Getting-Started/setup.md) and authenticate with their credentials.
 2.  **Set up shared configuration**: Create a [CLAUDE.md file](memory.md) in your repositories to help Claude Code understand your codebase and coding standards.
 3.  **Configure permissions**: Review [security settings](../13-Enterprise-Admin/security.md) to define what Claude Code can and cannot do in your environment.
+
+
+Configure auto mode
+
+
+Feature availability

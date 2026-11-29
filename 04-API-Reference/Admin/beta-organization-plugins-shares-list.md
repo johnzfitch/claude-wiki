@@ -2,7 +2,7 @@
 title: "List Plugin Shares - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/shares/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:47Z"
+fetched_at: "2026-11-26T06:25:05Z"
 tags: ["api"]
 ---
 
@@ -30,7 +30,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 List the shares the owner of a member-owned Plugin has given — to every member of the organization, to an RBAC Group, or to one member — most recently granted first.
 
-Shares are read-only in this API: members give and withdraw them in claude.ai, and who gave a share is recorded on the Compliance API activity feed rather than on the share. An organization-owned Plugin has installation settings instead, so this path returns 404 for one.
+Shares are read-only in this API: members give and withdraw them in claude.ai. The Plugin's `owner` gave each share listed. An organization-owned Plugin has installation settings instead of shares, so this path returns 404 for one.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
@@ -300,6 +300,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -509,6 +517,10 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/shares \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -530,6 +542,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

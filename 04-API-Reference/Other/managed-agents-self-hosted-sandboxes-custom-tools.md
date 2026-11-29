@@ -2,7 +2,7 @@
 title: "Custom tools in self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-custom-tools"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-18T06:27:41Z"
+fetched_at: "2026-11-26T06:25:57Z"
 tags: ["api", "mcp"]
 ---
 
@@ -18,36 +18,36 @@ Serve custom tools from a self-hosted sandbox worker, and wrap an MCP server ins
 
 
 
-[Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+[Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
 
 Feature of  
-[Managed Agents](managed-agents-overview.md)
+[Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
 
-[Status](managed-agents-self-hosted-sandboxes.md#feature-availability)  
+[Status](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
 Beta
 
-[Models](managed-agents-self-hosted-sandboxes.md#feature-availability)  
+[Models](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
 - All models
 
-[Cloud platforms](managed-agents-self-hosted-sandboxes.md#feature-availability)  
+[APIs](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
+- Managed Agents
+
+[Cloud platforms](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
 - Claude API
 - Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
 
-[Beta header](managed-agents-self-hosted-sandboxes.md#feature-availability)  
+[Beta header](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
 - 
   Copy`managed-agents-2026-04-01`
 
-[Data handling](managed-agents-self-hosted-sandboxes.md#feature-data-handling)  
+[Data handling](managed-agents-self-hosted-sandboxes-workers.md#feature-data-handling)  
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 [Custom tools](managed-agents-tools.md#custom-tools) are tools your own code runs: the agent emits an `agent.custom_tool_use` event and waits for a matching `user.custom_tool_result`. Your worker can be that code. Because it runs inside your sandbox, the tool reaches the internal services, credentials, and network egress you configured for the sandbox, and nothing more.
 
 The environment key authorizes posting custom tool results, so your Claude API key stays off the worker host.
 
-
-
-To serve custom tools, you need the SDK worker. The `ant` CLI worker has no way to register a custom tool implementation. In the sandbox-per-session pattern, [run the SDK worker inside the sandbox](managed-agents-self-hosted-sandboxes-workers.md#run-the-sdk-worker-inside-the-sandbox).
+To serve custom tools from a prebuilt worker, you need the SDK worker. The `ant` CLI worker has no way to register a custom tool implementation. In the sandbox-per-session pattern, [run the SDK worker inside the sandbox](managed-agents-self-hosted-sandboxes-per-session.md#run-the-sdk-worker-inside-the-sandbox).
 
 ## Serve a custom tool
 
@@ -78,8 +78,10 @@ To serve custom tools, you need the SDK worker. The `ant` CLI worker has no way 
 
     ### Register the implementation with the worker
 
-    Pass the tool through the worker’s `tools` factory (see [`EnvironmentWorker`](managed-agents-self-hosted-sandboxes-reference.md#environment-worker)), alongside the built-in toolset:
+    This step uses [`EnvironmentWorker`](managed-agents-self-hosted-sandboxes-reference.md#environment-worker), which only the Python, TypeScript, and Go SDKs have. Pass the tool alongside the built-in toolset through the worker’s `tools` factory. The samples use `/workspace` as the working directory, which must exist before the worker starts. [Run an always-on worker](managed-agents-self-hosted-sandboxes-workers.md#run-an-always-on-worker) says how to create the directory and what to use on macOS.
 
+    cURL
+    CLI
     Python
     TypeScript
     C#
@@ -125,6 +127,8 @@ To serve custom tools, you need the SDK worker. The `ant` CLI worker has no way 
 
 The worker answers only the tools registered with it. If you declare a tool on the agent but no worker or client serves it, the session pauses with a `requires_action` stop reason. It stays paused until something posts the result. See [Answer tool calls that pause the session](managed-agents-events-and-streaming.md#answer-tool-calls-that-pause-the-session) for the event flow.
 
+On Claude Models on Google Cloud (Anthropic managed), you [write your own worker](managed-agents-self-hosted-sandboxes.md#worker-authentication-on-cloud-platforms), which uses Google Cloud credentials instead of the environment key. Have it send each custom tool’s result as a `user.custom_tool_result` event, as [Return a custom tool result](managed-agents-events-and-streaming.md#return-a-custom-tool-result) describes.
+
 ## Wrap an MCP server as custom tools
 
 The [MCP connector](managed-agents-mcp-connector.md) connects to MCP servers from Anthropic’s side. A server must therefore expose an HTTP endpoint that Anthropic can reach, directly or through an [MCP tunnel](../Agents-Tools/agents-and-tools-mcp-tunnels-overview.md).
@@ -151,6 +155,8 @@ The examples connect without authentication. To send credentials, configure the 
 
     List the MCP server’s tools and declare each one as a `custom` tool. The MCP `name`, `description`, and `inputSchema` map one to one onto the custom tool’s fields. If the server paginates its tool list, declare every page; the worker must list the same pages.
 
+    cURL
+    CLI
     Python
     TypeScript
     C#
@@ -221,8 +227,12 @@ The examples connect without authentication. To send credentials, configure the 
 
     ### Serve the tools from the worker
 
-    Connect to the same MCP server at startup, convert its tools with `async_mcp_tool()`, and register them alongside `beta_agent_toolset_20260401()`. Keep one MCP session open for the life of the worker.
+    This step uses `EnvironmentWorker`, which only the Python, TypeScript, and Go SDKs have. Connect to the same MCP server at startup. Convert its tools with `async_mcp_tool()`, and register them alongside `beta_agent_toolset_20260401()`. Keep one MCP session open for the life of the worker.
 
+    The samples use `/workspace` as the working directory, which must exist before the worker starts. [Run an always-on worker](managed-agents-self-hosted-sandboxes-workers.md#run-an-always-on-worker) says how to create the directory and what to use on macOS.
+
+    cURL
+    CLI
     Python
     TypeScript
     C#
@@ -308,7 +318,7 @@ Two cases need extra work:
 
 When the MCP server reports a tool error, the worker posts an error tool result the model can react to. MCP content with no tool result equivalent, such as audio blocks and resource links, also surfaces as an error.
 
-Set a timeout on the MCP client for a faster and clearer failure, as the Python worker example does with `read_timeout_seconds`. See [A wrapped MCP tool call hangs](managed-agents-self-hosted-sandboxes-operations.md#a-wrapped-mcp-tool-call-hangs) for what occurs without one.
+Set a timeout on the MCP client for a faster and clearer failure. See [A wrapped MCP tool call hangs](managed-agents-self-hosted-sandboxes-operations.md#a-wrapped-mcp-tool-call-hangs) for what occurs without one.
 
 ### Wrap only servers you operate or trust
 

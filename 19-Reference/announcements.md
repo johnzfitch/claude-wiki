@@ -2,13 +2,13 @@
 title: "Announcements \\ Anthropic"
 source_url: "https://www.anthropic.com/news/announcements"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:29:02Z"
+fetched_at: "2026-11-29T06:24:31Z"
 tags: ["news-research"]
 ---
 
 # Announcements
 
-79
+81
 
 ARTICLES
 
@@ -26,6 +26,30 @@ Title
 Description
 
 
+  ### Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement
+
+  Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of \$83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price.
+
+  Nov 20, 2026
+
+  Nov 20, 2026
+
+  ### Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement
+
+  Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of \$83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price.
+
+  ### Anthropic prices initial public offering
+
+  Today Anthropic, PBC priced its initial public offering of its Class A common stock.
+
+  Nov 18, 2026
+
+  Nov 18, 2026
+
+  ### Anthropic prices initial public offering
+
+  Today Anthropic, PBC priced its initial public offering of its Class A common stock.
+
   ### Anthropic launches roadshow for proposed initial public offering
 
   Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.
@@ -289,30 +313,6 @@ Description
   ### Apply for Anthropic’s AI for Science rare disease research grants
 
   Anthropic is sharing a focused call for AI for Science applications centered specifically on rare genetic diseases. Accepted applicants will receive up to \$50,000 in Claude credits over six months, with the goal of building a community of researchers looking into how AI can reshape our understanding of rare disease.
-
-  ### Anthropic commits \$10 million to Canadian AI research
-
-  Anthropic is committing \$10M to Canadian research institutions to fund the next generation of AI research.
-
-  Jul 14, 2026
-
-  Jul 14, 2026
-
-  ### Anthropic commits \$10 million to Canadian AI research
-
-  Anthropic is committing \$10M to Canadian research institutions to fund the next generation of AI research.
-
-  ### Ben Bernanke appointed to Anthropic’s Long-Term Benefit Trust
-
-  Former Federal Reserve Chair Ben Bernanke has been appointed to Anthropic's Long-Term Benefit Trust, bringing expertise on AI's economic impacts.
-
-  Jul 9, 2026
-
-  Jul 9, 2026
-
-  ### Ben Bernanke appointed to Anthropic’s Long-Term Benefit Trust
-
-  Former Federal Reserve Chair Ben Bernanke has been appointed to Anthropic's Long-Term Benefit Trust, bringing expertise on AI's economic impacts.
 
 See more
 

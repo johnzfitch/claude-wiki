@@ -2,8 +2,8 @@
 title: "Connect Claude Code to an LLM gateway - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-connect"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-13T06:34:50Z"
-last_modified: "Fri, 13 Nov 2026 06:21:46 GMT"
+fetched_at: "2026-11-25T06:25:00Z"
+last_modified: "Wed, 25 Nov 2026 06:23:45 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -26,7 +26,7 @@ Back to top
   - [Desktop app](#desktop-app)
   - [GitHub Actions](#github-actions)
   - [Agent SDK](#agent-sdk)
-  - [Slack, cloud sessions, and Remote Control](#slack-cloud-sessions-and-remote-control)
+  - [Cloud sessions, Claude Tag, and Remote Control](#slack-cloud-sessions-and-remote-control)
 - [Additional configuration](#additional-configuration)
   - [Send additional headers](#send-additional-headers)
   - [Add gateway models to the model picker](#add-gateway-models-to-the-model-picker)
@@ -56,10 +56,7 @@ An [LLM gateway](llm-gateway.md) is a proxy your organization runs between Claud
 - To deploy a gateway for your organization, see [Roll out an LLM gateway](llm-gateway-rollout.md)
 - For what Claude Code sends to a gateway, see the [gateway compatibility guide](llm-gateway-protocol.md)
 
-
-[​](#check-for-an-existing-configuration)
-
-Check for an existing configuration
+## [](#check-for-an-existing-configuration)Check for an existing configuration
 
 Administrators can distribute the gateway address and credential through [managed settings](managed-settings.md), device management, or an [`apiKeyHelper`](#rotate-credentials-with-apikeyhelper), so Claude Code picks them up at startup with nothing for you to set. To check whether your organization already did this:
 
@@ -86,10 +83,7 @@ Close the `/status` menu and send any prompt in Claude Code. A normal response f
 
 If both lines in the `/status` menu look right but the message to Claude fails, see the [troubleshooting table](#troubleshoot-gateway-errors).
 
-
-[​](#configure-claude-code-yourself)
-
-Configure Claude Code yourself
+## [](#configure-claude-code-yourself)Configure Claude Code yourself
 
 To configure Claude Code for the gateway yourself, you need from your gateway team:
 
@@ -104,10 +98,7 @@ The sections below cover the configuration in order:
 - [Configure each surface](#configure-each-surface): if you are using a surface besides the Claude Code CLI, such as VS Code, see how to configure it with your gateway credentials
 - [Additional configuration](#additional-configuration): variables some gateways need beyond the base URL and credential, such as a custom header, a credential helper, model discovery, a provider-format base URL, or turning off traffic outside the gateway path. Set these only if your administrator named them or your network restricts egress
 
-
-[​](#set-the-credential-variable)
-
-Set the credential variable
+### [](#set-the-credential-variable)Set the credential variable
 
 To authenticate Claude Code to the gateway, set your credential in an environment variable. Which variable depends on what your gateway team told you:
 
@@ -119,17 +110,11 @@ To authenticate Claude Code to the gateway, set your credential in an environmen
 
 If you weren’t told which kind, use `ANTHROPIC_AUTH_TOKEN`; the [verification request](#verify-the-connection) below shows how to tell if you need to switch.
 
-
-[​](#set-the-base-url-and-credential)
-
-Set the base URL and credential
+### [](#set-the-base-url-and-credential)Set the base URL and credential
 
 Set the gateway’s base URL and the credential variable you picked above as environment variables. The examples use `ANTHROPIC_AUTH_TOKEN`; swap it for `ANTHROPIC_API_KEY` if that’s [the variable you picked](#set-the-credential-variable). You can set them [in your shell](#set-as-shell-environment-variables), which lasts for one terminal session, or [in a Claude Code settings file](#set-in-a-settings-file), which persists everywhere Claude Code runs. For your first connection, start with shell exports and run the [verification request](#verify-the-connection) before moving the values to a settings file.
 
-
-[​](#set-as-shell-environment-variables)
-
-Set as shell environment variables
+#### [](#set-as-shell-environment-variables)Set as shell environment variables
 
 Replace the values with the ones your gateway team gave you:
 
@@ -149,10 +134,7 @@ $env:ANTHROPIC_AUTH_TOKEN = "sk-gateway-key"
 
 Shell exports apply only to that terminal session and programs started from it. An editor launched from the dock or Start menu won’t see them. To make the values persist across new terminals, add the same lines to your shell profile, such as `~/.zshrc`, `~/.bashrc`, or your PowerShell `$PROFILE`. If you export the gateway only in your shell, it doesn’t reliably reach background agents hosted by the [supervisor](../09-Agents-Patterns/agent-view.md#how-background-sessions-are-hosted); see [how each background session sources its gateway](../09-Agents-Patterns/agent-view.md#llm-gateway). Use a settings file for any gateway that background agents must always route through.
 
-
-[​](#set-in-a-settings-file)
-
-Set in a settings file
+#### [](#set-in-a-settings-file)Set in a settings file
 
 To make the configuration apply everywhere Claude Code runs, including [background agents](../09-Agents-Patterns/agent-view.md#how-background-sessions-are-hosted), set the variables in the `env` block of a [settings file](../02-Claude-Code-CLI/settings.md) instead of relying on your shell. Settings files have different scopes:
 
@@ -174,10 +156,7 @@ The `env` block looks the same in either file:
 
 When both a shell export and a settings-file `env` block set the same variable, the settings-file value applies. Run `/status` to see which base URL and credential source Claude Code is using.
 
-
-[​](#verify-the-connection)
-
-Verify the connection
+### [](#verify-the-connection)Verify the connection
 
 With the variables exported in your shell, send a one-token request to the gateway directly. This confirms the URL and credential work before you open Claude Code, so a failure points at the gateway rather than your configuration. The commands below read the shell variables, so they need the [shell exports](#set-as-shell-environment-variables) even if you also put the values in a settings file.
 
@@ -202,38 +181,23 @@ Invoke-RestMethod -Method Post -Uri "$env:ANTHROPIC_BASE_URL/v1/messages" `
 
 If your gateway expects keys in the `x-api-key` header, replace the `Authorization` header with `x-api-key: $ANTHROPIC_API_KEY` in the Bash command, or the `"Authorization"` hashtable entry with `"x-api-key" = "$env:ANTHROPIC_API_KEY"` in the PowerShell command. A JSON response that starts with `{"id":"msg_` and includes a `"content":[...]` field means the gateway is reachable and the credential works. An error naming an unknown model still proves the URL and credential work, since the gateway authenticated the request before rejecting the model name; you don’t need to find a model your gateway serves for this test. A `401` means the credential was rejected: if you guessed the variable, switch to the other one and re-export.
 
-
-[​](#confirm-in-claude-code)
-
-Confirm in Claude Code
+#### [](#confirm-in-claude-code)Confirm in Claude Code
 
 Start `claude` from the same shell so it inherits the exports, send a message, and run `/status`. On the **Status** tab, the `Anthropic base URL` line should show your gateway address, which confirms requests are routing there; if the line isn’t there, the variable didn’t reach the session. An `Auth token` or `API key` line naming the variable you set confirms the gateway credential is active rather than a saved claude.ai login. If the message fails, or `/status` doesn’t show the gateway URL, see the [troubleshooting table](#troubleshoot-gateway-errors) below.
 
-
-[​](#how-the-credential-variable-maps-to-a-header)
-
-How the credential variable maps to a header
+### [](#how-the-credential-variable-maps-to-a-header)How the credential variable maps to a header
 
 Each variable sends the credential in a different HTTP header: `ANTHROPIC_AUTH_TOKEN` in `Authorization: Bearer`, `ANTHROPIC_API_KEY` in `x-api-key`, and `apiKeyHelper` in both. A credential in the wrong variable reaches the gateway in a header it doesn’t read, and the request fails with `401`. If the verification request returned `401`, switch to the other variable and try again.
 
-
-[​](#conflicts-with-an-existing-login)
-
-Conflicts with an existing login
+### [](#conflicts-with-an-existing-login)Conflicts with an existing login
 
 Your requests use a gateway credential variable rather than a saved claude.ai login. With `ANTHROPIC_AUTH_TOKEN`, the variable takes precedence immediately. With `ANTHROPIC_API_KEY`, you are prompted once in interactive mode to approve the key before it takes over. Run `/status` to confirm which credential source is active. If startup shows an auth-conflict warning naming two sources, see the first row of the [troubleshooting table](#troubleshoot-gateway-errors) for which one to drop. To clear a saved login so only the gateway credential remains, run `/logout`.
 
+## [](#configure-each-surface)Configure each surface
 
-[​](#configure-each-surface)
+The CLI reads the environment variables and settings files above. The other surfaces are the VS Code extension, the desktop app, GitHub Actions, the Agent SDK, and the cloud surfaces such as Claude Tag and the web. The sections below cover whether those settings reach each one.
 
-Configure each surface
-
-The CLI reads the environment variables and settings files above. The other surfaces are the VS Code extension, the desktop app, GitHub Actions, the Agent SDK, and the cloud surfaces such as Slack and the web; the sections below cover whether those settings reach each one.
-
-
-[​](#vs-code-extension)
-
-VS Code extension
+### [](#vs-code-extension)VS Code extension
 
 Set the gateway variables for the [VS Code extension](../03-IDE-Integrations/vs-code.md) in `claudeCode.environmentVariables`, in VS Code’s own user settings opened with the **Preferences: Open User Settings (JSON)** command. The extension checks credentials from this setting before launching, so it’s the reliable place for the gateway credential; values in `~/.claude/settings.json` reach the spawned process but not the extension’s own login check.
 
@@ -246,10 +210,7 @@ Set the gateway variables for the [VS Code extension](../03-IDE-Integrations/vs-
 }
 ```
 
-
-[​](#desktop-app)
-
-Desktop app
+### [](#desktop-app)Desktop app
 
 The desktop app reads gateway routing from its [third-party inference configuration](https://claude.com/docs/third-party/claude-desktop/gateway), not from `ANTHROPIC_BASE_URL` or `settings.json`. That configuration can come from your organization or from a form in the app itself:
 
@@ -263,9 +224,7 @@ With the gateway configuration active, the environment selector doesn’t offer 
 
 See [SSH remote sessions in Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions). You can also run the CLI on the remote host with [`ANTHROPIC_BASE_URL` and the gateway credential](#set-the-base-url-and-credential) set there. If the desktop app shows `Gateway was unreachable`, the app couldn’t reach the configured base URL at startup; check the URL and network path with the [curl test above](#verify-the-connection).
 
-
-[​](#github-actions)
-
+### [](#github-actions)GitHub Actions
 
 [Claude Code GitHub Actions](../02-Claude-Code-CLI/github-actions.md) reads `ANTHROPIC_BASE_URL` and `ANTHROPIC_CUSTOM_HEADERS` from the workflow’s `env` block. Pass the credential as the action’s `anthropic_api_key` input; the action sets it as `ANTHROPIC_API_KEY`, so it reaches the gateway in the `x-api-key` header. For an `x-api-key` gateway, set the base URL in `env` and pass the gateway key as the input:
 
@@ -294,10 +253,7 @@ steps:
 
 For the action’s other authentication options, including `CLAUDE_CODE_OAUTH_TOKEN` and workload identity federation, see [Claude Code GitHub Actions](../02-Claude-Code-CLI/github-actions.md) and the action’s [README](https://github.com/anthropics/claude-code-action#readme).
 
-
-[​](#agent-sdk)
-
-Agent SDK
+### [](#agent-sdk)Agent SDK
 
 The [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) has no gateway-specific options; it passes environment variables to the Claude Code process it spawns. Each SDK accepts an `env` option that sets the spawned process’s environment, and the TypeScript and Python SDKs treat it differently:
 
@@ -330,27 +286,18 @@ options = ClaudeAgentOptions(
 )
 ```
 
+### [](#slack-cloud-sessions-and-remote-control)Cloud sessions, Claude Tag, and Remote Control
 
-[​](#slack-cloud-sessions-and-remote-control)
-
-Slack, cloud sessions, and Remote Control
-
-[Claude Code in Slack](../14-Connectors/slack.md) and [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) aren’t part of a gateway deployment. Gateway variables set in a cloud session’s environment configuration are not applied. If your traffic must stay on the gateway, don’t enable these surfaces for those users. [Remote Control](../02-Claude-Code-CLI/remote-control.md) and [voice dictation](../02-Claude-Code-CLI/voice-dictation.md) both rely on a claude.ai identity: Remote Control to pair a live session with your account, and voice dictation to reach the claude.ai transcription endpoint. They are unavailable while `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or an `apiKeyHelper` is active. Remote Control is also disabled while `ANTHROPIC_BASE_URL` points at a non-Anthropic host, so signing in with claude.ai isn’t enough on its own. To restore either feature, log in with claude.ai and unset the gateway variables that feature checks. The Remote Control section of `claude doctor` names what is currently blocking Remote Control.
+[Cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) and [Claude Tag](https://claude.com/docs/claude-tag/overview) aren’t part of a gateway deployment. If your traffic must stay on the gateway, turn these surfaces off. [Remote Control](../02-Claude-Code-CLI/remote-control.md) and [voice dictation](../02-Claude-Code-CLI/voice-dictation.md) both rely on a claude.ai identity: Remote Control to pair a live session with your account, and voice dictation to reach the claude.ai transcription endpoint. They are unavailable while `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or an `apiKeyHelper` is active. Remote Control is also disabled while `ANTHROPIC_BASE_URL` points at a non-Anthropic host, so signing in with claude.ai isn’t enough on its own. To restore either feature, log in with claude.ai and unset the gateway variables that feature checks. The Remote Control section of `claude doctor` names what is currently blocking Remote Control.
 
 - Voice dictation: unset the gateway credential
 - Remote Control: unset the gateway credential and `ANTHROPIC_BASE_URL`
 
-
-[​](#additional-configuration)
-
-Additional configuration
+## [](#additional-configuration)Additional configuration
 
 These settings cover cases beyond the base URL and credential. Set them only if your administrator’s instructions, your network’s egress rules, or the [troubleshooting table](#troubleshoot-gateway-errors) call for one.
 
-
-[​](#send-additional-headers)
-
-Send additional headers
+### [](#send-additional-headers)Send additional headers
 
 Some gateways route or tag requests using a custom header in addition to the credential, for example a tenant identifier or a routing key. To send one, set [`ANTHROPIC_CUSTOM_HEADERS`](../02-Claude-Code-CLI/env-vars.md) with one `Name: Value` pair per line. The example below adds a routing header named `X-Org-Route`:
 
@@ -378,17 +325,11 @@ You can also set `ANTHROPIC_CUSTOM_HEADERS` in the `env` block of a settings fil
 
 Routing and tenant header names like these count as [headers that need approval](server-managed-settings.md#environment-variables-and-the-approval-dialog). When the headers come from a project settings file, Claude Code applies them under the [rules for when it applies `env` values](../02-Claude-Code-CLI/settings-reference.md#when-claude-code-applies-env-values).
 
-
-[​](#add-gateway-models-to-the-model-picker)
-
-Add gateway models to the model picker
+### [](#add-gateway-models-to-the-model-picker)Add gateway models to the model picker
 
 With model discovery enabled, Claude Code queries the gateway for its model list at startup and adds those names to the `/model` picker alongside the built-in entries. If you or your administrator set `replaceBuiltInOptions` in a [`modelPicker`](../02-Claude-Code-CLI/settings-reference.md#modelpicker) lineup, Claude Code hides the discovered names too. It keeps a row for the model the session is already using. Enable it if your gateway serves model names that aren’t in Claude Code’s built-in list and you want to select them from the picker. If the built-in models are what you use, you don’t need discovery; your administrator may also have already enabled it through managed settings. To enable it, set `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1` in your shell or in the `env` block of `~/.claude/settings.json`. Discovered models appear as additional `/model` entries. Each entry shows the description your gateway supplies for the model, or `From gateway` when it doesn’t supply one. To confirm discovery ran, start `claude --debug` and look for the `[gatewayDiscovery]` lines in the debug log at `~/.claude/debug/<session-id>.txt`. The first time discovery succeeds, Claude Code logs how many models it cached, and it logs again only when the gateway’s list changes. A `404`, timeout, or redirect appears there too. For when discovery runs, what it filters, and the response format gateways serve, see the [model discovery reference](llm-gateway-protocol.md#model-discovery).
 
-
-[​](#rotate-credentials-with-apikeyhelper)
-
-Rotate credentials with apiKeyHelper
+### [](#rotate-credentials-with-apikeyhelper)Rotate credentials with apiKeyHelper
 
 An `apiKeyHelper` is a command Claude Code runs to fetch your gateway credential, instead of reading it from a static environment variable. Use a helper when the credential expires on a schedule, comes from a vault or SSO command, or your administrator told you to configure one. If your credential is a fixed string you set once, the [credential variable](#set-the-credential-variable) is all you need and you can skip this section. The helper is any shell command that prints the current credential to stdout. Claude Code runs it through your system shell, so on Windows it can be an executable or a PowerShell invocation. Make the command print nothing but the credential. On Claude Code v2.1.227 or later, a banner or a log line printed alongside the key makes the [helper fail](../02-Claude-Code-CLI/errors.md#your-apikeyhelper-script-is-failing). Write the script, make it executable, and reference it from `apiKeyHelper` in your [settings file](../02-Claude-Code-CLI/settings.md):
 
@@ -427,10 +368,7 @@ Reference the PowerShell invocation in `%USERPROFILE%\.claude\settings.json`, es
 
 Claude Code caches the helper’s output for five minutes by default and re-runs the helper after the cache lifetime elapses. To change the lifetime, set `CLAUDE_CODE_API_KEY_HELPER_TTL_MS` in milliseconds, for example `CLAUDE_CODE_API_KEY_HELPER_TTL_MS=900000` for 15 minutes. See [`apiKeyHelper`](../02-Claude-Code-CLI/settings-reference.md#apikeyhelper) for the other cases in which Claude Code re-runs the helper. The helper’s value is sent in both the `Authorization` and `x-api-key` headers, so it works whichever header your gateway reads.
 
-
-[​](#turn-off-traffic-outside-the-gateway-path)
-
-Turn off traffic outside the gateway path
+### [](#turn-off-traffic-outside-the-gateway-path)Turn off traffic outside the gateway path
 
 The gateway carries model requests, but Claude Code also sends nonessential background traffic outside the gateway path, to Anthropic and to third-party services such as GitHub: version checks, telemetry, release notes, and similar requests. On a network that only allows egress to the gateway, these requests fail and can appear as blocked connections in your egress monitoring. To turn that traffic off, set `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` alongside the gateway variables, in the same shell exports or settings-file `env` block:
 
@@ -454,20 +392,14 @@ Setting the variable has these effects and limits:
 - The WebFetch tool’s [domain safety check](data-usage.md#webfetch-domain-safety-check) isn’t affected and still calls `api.anthropic.com`. Turn it off separately with `skipWebFetchPreflight: true` in [settings](../02-Claude-Code-CLI/settings.md) if your network blocks that host.
 - For each telemetry stream and the variable that controls it, see [telemetry services](data-usage.md#telemetry-services).
 
-
-[​](#route-to-a-cloud-provider-through-a-gateway)
-
-Route to a cloud provider through a gateway
+### [](#route-to-a-cloud-provider-through-a-gateway)Route to a cloud provider through a gateway
 
 These configurations point Claude Code at a gateway through a provider-specific base URL variable in place of `ANTHROPIC_BASE_URL`. Amazon Bedrock and Google Cloud’s Agent Platform gateways accept those providers’ native request formats; Microsoft Foundry and Claude Platform on AWS gateways accept the Anthropic Messages format. On the Amazon Bedrock and Google Cloud’s Agent Platform routes, Claude Code also limits the beta headers and request fields it sends to the set that provider accepts. For what your gateway receives on each route, see the [gateway compatibility guide](llm-gateway-protocol.md). Use one only if your gateway team specifically named Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or the Claude Platform on AWS. If the [verification request](#verify-the-connection) above returned JSON, you can skip this section. Set the block for the provider your gateway team named. The skip-auth variables in the Amazon Bedrock, Google Cloud’s Agent Platform, and Claude Platform on AWS blocks tell Claude Code not to sign requests with the cloud provider’s credentials, since the gateway holds those. If the gateway also needs its own token, where you put it depends on the provider:
 
 - **Amazon Bedrock, Google Cloud’s Agent Platform, or Claude Platform on AWS**: add `ANTHROPIC_AUTH_TOKEN` after the block. Claude Code sends it to the gateway as an `Authorization: Bearer` header. For a credential in a different scheme or header, use [`ANTHROPIC_CUSTOM_HEADERS`](#send-additional-headers) instead. Keep the skip-auth variable set either way, since without it Claude Code removes any `Authorization` header that `ANTHROPIC_AUTH_TOKEN`, an [`apiKeyHelper`](#rotate-credentials-with-apikeyhelper), or `ANTHROPIC_CUSTOM_HEADERS` would add.
 - **Microsoft Foundry**: use `ANTHROPIC_FOUNDRY_API_KEY` as [its block](#microsoft-foundry) shows
 
-
-[​](#amazon-bedrock)
-
-Amazon Bedrock
+#### [](#amazon-bedrock)Amazon Bedrock
 
 Leave `AWS_BEARER_TOKEN_BEDROCK` unset when the gateway issues its own credential. If you set it, Claude Code sends that [Amazon Bedrock API key](../02-Claude-Code-CLI/amazon-bedrock.md#2-configure-aws-credentials) as the `Authorization` header instead of your gateway token, even with `CLAUDE_CODE_SKIP_BEDROCK_AUTH` set.
 
@@ -487,10 +419,7 @@ $env:CLAUDE_CODE_SKIP_BEDROCK_AUTH = "1"
 $env:CLAUDE_CODE_USE_BEDROCK = "1"
 ```
 
-
-[​](#google-cloud’s-agent-platform)
-
-Google Cloud’s Agent Platform
+#### [](#google-cloud’s-agent-platform)Google Cloud’s Agent Platform
 
 Replace the project ID and region with your own values. Claude Code includes both in the path of each request it sends to the gateway:
 
@@ -520,10 +449,7 @@ The block covers routing and authentication. The region overrides and model pins
 - **Model versions**: pin `ANTHROPIC_DEFAULT_OPUS_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, and `ANTHROPIC_DEFAULT_HAIKU_MODEL` as in [Pin model versions](../02-Claude-Code-CLI/google-vertex-ai.md#5-pin-model-versions). Setting `ANTHROPIC_DEFAULT_HAIKU_MODEL` also moves background tasks such as session titles to that model, and that section explains which model runs them otherwise.
 - **Model capabilities**: if you pin a model ID that your Claude Code version doesn’t recognize, features such as effort levels or extended thinking can stay disabled on it. Declare what the model supports with [`ANTHROPIC_DEFAULT_OPUS_MODEL_SUPPORTED_CAPABILITIES`](../02-Claude-Code-CLI/model-config.md#customize-pinned-model-display-and-capabilities) and its Sonnet and Haiku counterparts.
 
-
-[​](#microsoft-foundry)
-
-Microsoft Foundry
+#### [](#microsoft-foundry)Microsoft Foundry
 
 Put the gateway’s credential in `ANTHROPIC_FOUNDRY_API_KEY`; it is sent to the gateway as the `x-api-key` header. A gateway that expects a bearer token can take [`ANTHROPIC_FOUNDRY_AUTH_TOKEN`](../02-Claude-Code-CLI/env-vars.md) instead. Claude Code sends that value as the `Authorization: Bearer` header, and it takes precedence over `ANTHROPIC_FOUNDRY_API_KEY` when both are set. Requires Claude Code v2.1.203 or later. For a gateway that injects its own `Authorization` header, set `CLAUDE_CODE_SKIP_FOUNDRY_AUTH=1` and leave both credential variables unset. Claude Code then sends requests without an Azure credential and preserves the `Authorization` header you supply, for example through `ANTHROPIC_CUSTOM_HEADERS`.
 
@@ -543,10 +469,7 @@ $env:ANTHROPIC_FOUNDRY_API_KEY = "sk-gateway-key"
 $env:CLAUDE_CODE_USE_FOUNDRY = "1"
 ```
 
-
-[​](#claude-platform-on-aws)
-
-Claude Platform on AWS
+#### [](#claude-platform-on-aws)Claude Platform on AWS
 
 See [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md) for the workspace ID.
 
@@ -568,10 +491,7 @@ $env:CLAUDE_CODE_SKIP_ANTHROPIC_AWS_AUTH = "1"
 $env:CLAUDE_CODE_USE_ANTHROPIC_AWS = "1"
 ```
 
-
-[​](#confirm-the-provider-route)
-
-Confirm the provider route
+#### [](#confirm-the-provider-route)Confirm the provider route
 
 Start `claude` from the shell where you set the block and run `/status`. With the Amazon Bedrock block, the **Status** tab shows rows like these:
 
@@ -583,10 +503,7 @@ AWS auth skipped
 
 The other blocks produce the same rows under their provider’s names, for example `Vertex base URL` and `GCP auth skipped` for Google Cloud’s Agent Platform; the Microsoft Foundry block shows an auth skipped row only if you set `CLAUDE_CODE_SKIP_FOUNDRY_AUTH`. If you also route through a corporate proxy, a `Proxy` row shows the proxy URL. If the base URL row is missing, the variable didn’t reach the session.
 
-
-[​](#troubleshoot-gateway-errors)
-
-Troubleshoot gateway errors
+## [](#troubleshoot-gateway-errors)Troubleshoot gateway errors
 
 These are the most common errors when running Claude Code through a gateway, with the gateway-side cause and the fix:
 
@@ -615,13 +532,16 @@ These are the most common errors when running Claude Code through a gateway, wit
 
 If Claude Code prompts you to log in repeatedly after removing gateway configuration, the cause is usually credential storage rather than the gateway; see [authentication errors](../02-Claude-Code-CLI/errors.md#authentication-errors).
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [LLM gateways overview](llm-gateway.md): what a gateway is and how it interacts with claude.ai subscriptions
 - [Roll out an LLM gateway for your organization](llm-gateway-rollout.md): the admin-facing checklist for deploying and distributing gateway configuration
 - [Gateway compatibility guide](llm-gateway-protocol.md): what Claude Code sends to a gateway, including the headers and fields the gateway must forward
 - [Settings](../02-Claude-Code-CLI/settings.md): where settings files live and how the `env` block is read
 - [Authentication](../02-Claude-Code-CLI/authentication.md): how credential variables, `apiKeyHelper`, and OAuth login interact
+
+
+Overview
+
+
+Organization rollout

@@ -2,8 +2,8 @@
 title: "Push events into a running session with channels - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/channels"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:03Z"
-last_modified: "Wed, 18 Nov 2026 02:19:24 GMT"
+fetched_at: "2026-11-25T06:24:36Z"
+last_modified: "Wed, 25 Nov 2026 06:23:38 GMT"
 tags: ["claude-code", "enterprise", "search", "security"]
 ---
 
@@ -311,7 +311,7 @@ If Claude hits a permission prompt while you’re away from the terminal, the se
 
 ## [](#security)Security
 
-Every approved channel plugin maintains a sender allowlist: only IDs you’ve added can push messages, and everyone else is silently dropped. Telegram and Discord bootstrap the list by pairing:
+The Telegram, Discord, and iMessage channel plugins check direct messages against a sender allowlist. Other people’s direct messages reach your session only after you add those people to the list. Telegram and Discord bootstrap the list by pairing:
 
 1.  Find your bot in Telegram or Discord and send it any message
 2.  The bot replies with a pairing code
@@ -368,7 +368,7 @@ Several Claude Code features connect to systems outside the terminal, each suite
 | Feature | What it does | Good for |
 |----|----|----|
 | [Cloud sessions](claude-code-on-the-web.md) | Run tasks in a fresh cloud sandbox, cloned from GitHub | Delegating self-contained async work you check on later |
-| [Claude in Slack](../14-Connectors/slack.md) | Spawns a cloud session from an `@Claude` mention in a channel or thread | Starting tasks directly from a team conversation |
+| [Claude Tag](https://claude.com/docs/claude-tag/overview) | Spawns a cloud session from an `@Claude` mention in a channel or thread | Starting tasks directly from a team conversation |
 | Standard [MCP server](../06-MCP-Tools/General/mcp.md) | Claude queries it during a task; nothing is pushed to the session | Giving Claude on-demand access to read or query a system |
 | [Remote Control](remote-control.md) | You drive your local session from claude.ai or the Claude mobile app | Steering an in-progress session while away from your desk |
 
@@ -384,3 +384,9 @@ Once you have a channel running, explore these related features:
 - [Build your own channel](channels-reference.md) for systems that don’t have plugins yet
 - [Remote Control](remote-control.md) to drive a local session from your phone instead of forwarding events into it
 - [Session-scoped scheduled tasks](scheduled-tasks.md) to poll on a timer instead of reacting to pushed events
+
+
+Automate with hooks
+
+
+Run prompts on a schedule

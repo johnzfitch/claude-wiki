@@ -2,8 +2,8 @@
 title: "Control MCP server access for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-18T06:26:59Z"
-last_modified: "Wed, 18 Nov 2026 02:19:32 GMT"
+fetched_at: "2026-11-29T06:23:14Z"
+last_modified: "Sun, 29 Nov 2026 01:28:11 GMT"
 tags: ["claude-code", "mcp"]
 ---
 
@@ -159,7 +159,7 @@ To confirm the file is in effect, run two checks on a managed machine:
 
 1.  `claude mcp list` shows only the servers in `managed-mcp.json`, plus any you provide through `managedMcpServers`. Two other results mean something is wrong:
     - If a user’s own servers still appear, Claude Code isn’t reading the file, so check its path and the permissions on its parent directories.
-    - If the file’s servers don’t appear and the `MCP config diagnostics` section marks the enterprise config as failed to parse, Claude Code can’t read or parse the file. Fix the error that section names, then have the user restart Claude Code.
+    - If the file’s servers don’t appear and the `MCP config diagnostics` section lists errors for the enterprise config, fix those errors, then have the user restart Claude Code.
 2.  `claude mcp add --transport http test https://example.com/mcp` fails with `Cannot add MCP server: enterprise MCP configuration is active and has exclusive control over MCP servers`. The URL doesn’t need to be a real server, since the policy check rejects the command before anything is contacted.
 
 ### [](#disable-mcp-entirely)Disable MCP entirely
@@ -301,9 +301,11 @@ To turn off all the claude.ai connectors Claude Code fetches itself, see [`disab
 
 #### [](#how-servercommand-entries-match)How `serverCommand` entries match
 
-A `serverCommand` entry holds the command and its arguments as one array, as in `{ "serverCommand": ["npx", "-y", "server"] }`. Claude Code compares that array with the command and arguments in the server’s configuration:
+A `serverCommand` entry holds the command and its arguments as one array, as in `{ "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "."] }`. Claude Code compares that array with the command and arguments in the server’s configuration:
 
-- **Commands match exactly.** Every argument, in order. `["npx", "-y", "server"]` does not match `["npx", "server"]` or `["npx", "-y", "server", "--flag"]`.
+- **Commands match exactly.** Every argument, in order. The entry `["npx", "-y", "@modelcontextprotocol/server-filesystem", "."]` doesn’t match either of these commands:
+  - `["npx", "@modelcontextprotocol/server-filesystem", "."]`, which drops `-y`
+  - `["npx", "-y", "@modelcontextprotocol/server-filesystem", ".", "--flag"]`, which adds an argument
 - **The `env` block isn’t compared.** `["node", "server.js"]` matches a server that runs that command with any `env` values. Some environment variables change what `node` loads at startup. To set the `env` values yourself, define the server in [`managed-mcp.json`](#exclusive-control-with-managed-mcp-json).
 
 #### [](#how-serverurl-entries-match)How `serverUrl` entries match
@@ -365,14 +367,14 @@ Before loading a server, including one from `managed-mcp.json`, Claude Code runs
 Three groups of servers skip the allowlist check, in addition to the in-process `type: "sdk"` servers that skip [all three checks](#how-a-server-is-evaluated):
 
 - The organization’s own servers: every `managedMcpServers` entry, and any `managed-mcp.json` entry whose values use no `${VAR}` expansion outside `env`.
-- Built-in servers, such as Claude in Chrome, the `ide` server Claude Code connects to in a running VS Code or JetBrains IDE, and servers the CLI itself configures.
+- Some built-in servers, such as the `ide` server Claude Code connects to in a running VS Code or JetBrains IDE, and Claude in Chrome in terminal sessions.
 - A [Claude Tag](../../02-Claude-Code-CLI/claude-tag.md) session’s Slack tools: the servers it uses to read the thread and post its replies load without an allowlist entry.
 
 A `managed-mcp.json` server that uses `${VAR}` expansion in its command, arguments, URL, or headers is still checked. Claude Code also checks every server a user, a plugin, or claude.ai adds, and every server a user passes with `--mcp-config`. For the versions that changed which `managed-mcp.json` servers are checked, and how to keep one from loading, see [How allowlists and denylists apply to the managed set](#how-allowlists-and-denylists-apply-to-the-managed-set).
 
 ### [](#example-configuration)Example configuration
 
-The configuration below sets up a hard allowlist with a denylist. The highlighted lines change how the rest of the list is evaluated, and the callouts after the block explain each one:
+The configuration below sets up an allowlist with a denylist. The highlighted lines change how the rest of the list is evaluated, and the callouts after the block explain each one:
 
 ```python
 {
@@ -386,7 +388,7 @@ The configuration below sets up a hard allowlist with a denylist. The highlighte
   ],
   "deniedMcpServers": [
     { "serverName": "dangerous-server" },
-    { "serverCommand": ["npx", "-y", "unapproved-package"] },
+    { "serverCommand": ["python", "/usr/local/bin/unapproved-server.py"] },
     { "serverUrl": "https://*.untrusted.example.com/*" }
   ]
 }
@@ -421,14 +423,14 @@ Command-only allowlist
 ```python
 {
   "allowedMcpServers": [
-    { "serverCommand": ["npx", "-y", "approved-package"] }
+    { "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "."] }
   ]
 }
 ```
 
 | Server | Result |
 |:---|:---|
-| Stdio server with `["npx", "-y", "approved-package"]` | Allowed: matches command |
+| Stdio server with `["npx", "-y", "@modelcontextprotocol/server-filesystem", "."]` | Allowed: matches command |
 | Stdio server with `["node", "server.js"]` | Blocked: doesn’t match command |
 | HTTP server named `my-api` | Blocked: no name entries to match |
 
@@ -438,14 +440,14 @@ Mixed name and command allowlist
 {
   "allowedMcpServers": [
     { "serverName": "github" },
-    { "serverCommand": ["npx", "-y", "approved-package"] }
+    { "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "."] }
   ]
 }
 ```
 
 | Server | Result |
 |:---|:---|
-| Stdio server named `local-tool` with `["npx", "-y", "approved-package"]` | Allowed: matches command |
+| Stdio server named `local-tool` with `["npx", "-y", "@modelcontextprotocol/server-filesystem", "."]` | Allowed: matches command |
 | Stdio server named `local-tool` with `["node", "server.js"]` | Blocked: command entries exist but doesn’t match |
 | Stdio server named `github` with `["node", "server.js"]` | Blocked: stdio servers must match commands when command entries exist |
 | HTTP server named `github` | Allowed: matches name |
@@ -549,3 +551,9 @@ Every file and setting this page covers, what it controls, and how to deliver it
 - [Server-managed settings](../../13-Enterprise-Admin/server-managed-settings.md): deliver `allowedMcpServers` and `deniedMcpServers` from the claude.ai admin console
 - [Security](../../13-Enterprise-Admin/security.md): the threat model these controls defend against
 - [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide): SSO, SCIM, seat management, and rollout playbook
+
+
+Server-managed settings
+
+
+Configure auto mode

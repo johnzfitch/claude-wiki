@@ -2,11 +2,13 @@
 title: "Set up Code Review for Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:28:27Z"
+fetched_at: "2026-11-29T06:23:23Z"
 tags: ["claude-code"]
 ---
 
 # Set up Code Review for Claude Code
+
+October 20, 2026
 
 
 Code Review analyzes your GitHub pull requests and posts findings as inline comments on the lines of code where it found issues. A fleet of specialized agents examine the code changes in the context of your full codebase, looking for logic errors, security vulnerabilities, broken edge cases, and regressions.

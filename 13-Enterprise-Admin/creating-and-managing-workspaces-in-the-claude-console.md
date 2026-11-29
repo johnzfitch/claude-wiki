@@ -2,11 +2,13 @@
 title: "Create and manage Workspaces in the Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-18T06:28:29Z"
+fetched_at: "2026-11-29T06:24:10Z"
 tags: ["api", "enterprise"]
 ---
 
 # Create and manage Workspaces in the Claude Console
+
+October 21, 2026
 
 
 This guide will walk you through the process of creating, editing, and managing Workspaces in your Claude Console organization.
@@ -53,7 +55,7 @@ Your new Workspace will now appear in the list of Workspaces.
 
 ## Add members to a Workspace
 
-**Note:** You must add members to your Console organization by following **[these instructions](../04-API-Reference/Other/inviting-members-to-the-claude-console.md)** before you can add them to a Workspace.
+**Note:** You must add members to your Console organization by following **[these instructions](https://support.claude.com/en/articles/13443764-inviting-members-to-the-claude-console)** before you can add them to a Workspace.
 
 1.  Go to the **Members** page (platform.claude.com/settings/members).
 

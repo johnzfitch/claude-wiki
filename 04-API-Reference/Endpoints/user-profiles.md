@@ -2,7 +2,7 @@
 title: "User Profiles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-14T06:25:01Z"
+fetched_at: "2026-11-22T06:26:21Z"
 tags: ["api"]
 ---
 
@@ -95,6 +95,16 @@ The user profile represents an individual end-user of a product that the platfor
 
 
 The user profile represents a company that the platform resells Claude access to.
+
+
+
+UserProfileBillingNotAuthorizedErrorDetails object{ error_code }
+
+
+
+error_code: "user_profile_billing_not_authorized"
+
+
 
 
 
@@ -514,11 +524,19 @@ Sort by `name`, ignoring the case of ASCII letters. Profiles without a name come
 
 
 
-UserProfileNotFoundErrorDetails object{ error_code }
+UserProfileNotBillableErrorDetails object{ error_code }
 
 
 
-The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
+error_code: "user_profile_not_billable"
+
+
+
+
+
+UserProfileNotFoundErrorDetails object{ error_code }
+
+
 
 error_code: "user_profile_not_found"
 
@@ -559,6 +577,90 @@ UserProfilePrograms object{ cyber, efs }
 
 
 A user profile's standing in each program. A program is a set of capabilities or exemptions that Anthropic approves for the entity the profile represents. A program reads `null` when the profile has no status in it, when the caller's organization is not entitled to read programs, or when the response does not report that program. Retrieving the profile reports every program. Anthropic may add programs; ignore a key you do not recognize.
+
+
+
+UserProfileRequiredErrorDetails object{ error_code }
+
+
+
+error_code: "user_profile_required"
+
+
+
+##### Errors
+
+
+
+"user_profile_not_found"⁠HTTP status 400
+
+
+
+The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
+
+
+
+details: [UserProfileNotFoundErrorDetails](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found_error_details) { error_code }
+
+
+
+error_code: "user_profile_not_found"
+
+
+
+
+
+"user_profile_required"⁠HTTP status 400
+
+
+
+The request sets `billing_policy.bill_to` to `"user_profile"` but names no user profile. Name the profile to bill in the `anthropic-user-profile-id` header.
+
+
+
+details: [UserProfileRequiredErrorDetails](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_required_error_details) { error_code }
+
+
+
+error_code: "user_profile_required"
+
+
+
+
+
+"user_profile_billing_not_authorized"⁠HTTP status 403
+
+
+
+The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
+
+
+
+details: [UserProfileBillingNotAuthorizedErrorDetails](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_billing_not_authorized_error_details) { error_code }
+
+
+
+error_code: "user_profile_billing_not_authorized"
+
+
+
+
+
+"user_profile_not_billable"⁠HTTP status 403
+
+
+
+The request's user profile cannot be billed. The response gives no more specific error code and does not say what the reason is.
+
+
+
+details: [UserProfileNotBillableErrorDetails](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_billable_error_details) { error_code }
+
+
+
+error_code: "user_profile_not_billable"
+
+
 
 #### User Profiles[Action URLs](https://platform.claude.com/docs/en/api/http/user_profiles/action_urls)
 

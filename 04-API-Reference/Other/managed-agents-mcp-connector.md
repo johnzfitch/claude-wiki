@@ -2,7 +2,7 @@
 title: "MCP connector - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/mcp-connector"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:10Z"
+fetched_at: "2026-11-28T06:35:44Z"
 tags: ["agents", "api", "authentication", "mcp"]
 ---
 

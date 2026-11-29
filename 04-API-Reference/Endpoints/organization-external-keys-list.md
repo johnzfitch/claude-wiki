@@ -2,7 +2,7 @@
 title: "List External Keys - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/external_keys/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:28Z"
+fetched_at: "2026-11-26T06:26:09Z"
 tags: ["api"]
 ---
 
@@ -172,7 +172,7 @@ kms_arn: string
 
 
 
-Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key in your organization's AWS account.
+Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
 
 maxLength2048
 
@@ -272,6 +272,10 @@ curl https://api.anthropic.com/v1/organizations/external_keys \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -303,6 +307,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

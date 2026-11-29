@@ -2,7 +2,7 @@
 title: "Deployments - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/deployments"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:24Z"
+fetched_at: "2026-11-28T06:35:17Z"
 tags: ["api"]
 ---
 
@@ -73,7 +73,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-BetaManagedAgentsAgentArchivedDeploymentPausedReasonError object{ type: "agent_archived_error" }
+BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorObject object{ type: "agent_archived_error" }
 
 
 
@@ -231,7 +231,7 @@ type: "error"
 
 
 
-error: [BetaManagedAgentsDeploymentPausedReasonError](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_deployment_paused_reason_error)
+error: [BetaManagedAgentsDeploymentPausedReasonErrorObject](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_deployment_paused_reason_error_object)
 
 
 
@@ -241,7 +241,7 @@ One of the following:
 
 
 
-BetaManagedAgentsDeploymentPausedReasonError = [BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_environment_archived_deployment_paused_reason_error) or [BetaManagedAgentsAgentArchivedDeploymentPausedReasonError](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_agent_archived_deployment_paused_reason_error) or [BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_environment_not_found_deployment_paused_reason_error) or 11 more
+BetaManagedAgentsDeploymentPausedReasonErrorObject = [BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorObject](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_environment_archived_deployment_paused_reason_error_object) or [BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorObject](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_agent_archived_deployment_paused_reason_error_object) or [BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorObject](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_environment_not_found_deployment_paused_reason_error_object) or 11 more
 
 
 
@@ -323,7 +323,7 @@ A user message sent to the session.
 
 
 
-BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError object{ type: "environment_archived_error" }
+BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorObject object{ type: "environment_archived_error" }
 
 
 
@@ -335,7 +335,7 @@ type: "environment_archived_error"
 
 
 
-BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError object{ type: "environment_not_found_error" }
+BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorObject object{ type: "environment_not_found_error" }
 
 
 
@@ -359,7 +359,7 @@ type: "error"
 
 
 
-error: [BetaManagedAgentsDeploymentPausedReasonError](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_deployment_paused_reason_error)
+error: [BetaManagedAgentsDeploymentPausedReasonErrorObject](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_deployment_paused_reason_error_object)
 
 
 
@@ -369,7 +369,7 @@ One of the following:
 
 
 
-BetaManagedAgentsFileNotFoundDeploymentPausedReasonError object{ type: "file_not_found_error" }
+BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorObject object{ type: "file_not_found_error" }
 
 
 
@@ -425,7 +425,7 @@ type: "manual"
 
 
 
-BetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonError object{ type: "mcp_egress_blocked_error" }
+BetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonErrorObject object{ type: "mcp_egress_blocked_error" }
 
 
 
@@ -437,7 +437,7 @@ type: "mcp_egress_blocked_error"
 
 
 
-BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError object{ type: "memory_store_archived_error" }
+BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonErrorObject object{ type: "memory_store_archived_error" }
 
 
 
@@ -491,7 +491,7 @@ Per-attachment guidance for the agent on how to use this store. Rendered into th
 
 
 
-BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError object{ type: "organization_disabled_error" }
+BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorObject object{ type: "organization_disabled_error" }
 
 
 
@@ -587,7 +587,7 @@ minLength1
 
 
 
-BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError object{ type: "self_hosted_resources_unsupported_error" }
+BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorObject object{ type: "self_hosted_resources_unsupported_error" }
 
 
 
@@ -609,7 +609,7 @@ One of the following:
 
 
 
-BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError object{ type: "session_resource_not_found_error" }
+BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorObject object{ type: "session_resource_not_found_error" }
 
 
 
@@ -621,7 +621,7 @@ type: "session_resource_not_found_error"
 
 
 
-BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError object{ type: "skill_not_found_error" }
+BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorObject object{ type: "skill_not_found_error" }
 
 
 
@@ -633,7 +633,7 @@ type: "skill_not_found_error"
 
 
 
-BetaManagedAgentsUnknownDeploymentPausedReasonError object{ type: "unknown_error" }
+BetaManagedAgentsUnknownDeploymentPausedReasonErrorObject object{ type: "unknown_error" }
 
 
 
@@ -645,7 +645,7 @@ type: "unknown_error"
 
 
 
-BetaManagedAgentsVaultArchivedDeploymentPausedReasonError object{ type: "vault_archived_error" }
+BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorObject object{ type: "vault_archived_error" }
 
 
 
@@ -657,7 +657,7 @@ type: "vault_archived_error"
 
 
 
-BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError object{ type: "vault_not_found_error" }
+BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorObject object{ type: "vault_not_found_error" }
 
 
 
@@ -669,7 +669,7 @@ type: "vault_not_found_error"
 
 
 
-BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError object{ type: "workspace_archived_error" }
+BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorObject object{ type: "workspace_archived_error" }
 
 
 

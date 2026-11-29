@@ -2,7 +2,7 @@
 title: "What 81,000 people told us about AI economics \\ Anthropic"
 source_url: "https://www.anthropic.com/research/81k-economics"
 category: "19-Reference"
-fetched_at: "2026-11-14T06:26:00Z"
+fetched_at: "2026-11-19T06:24:55Z"
 tags: ["news-research"]
 ---
 

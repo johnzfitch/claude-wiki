@@ -2,7 +2,7 @@
 title: "Delete Code Artifact - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/delete"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:24:40Z"
+fetched_at: "2026-11-24T06:25:45Z"
 tags: ["api"]
 ---
 
@@ -93,6 +93,8 @@ curl https://api.anthropic.com/v1/compliance/apps/code/artifacts/$ARTIFACT_ID \
 
 Response 200
 
+
+
 
 
 ```python
@@ -105,6 +107,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 

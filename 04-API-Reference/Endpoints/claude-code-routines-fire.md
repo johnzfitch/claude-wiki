@@ -2,7 +2,7 @@
 title: "Trigger a routine through the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/claude-code/routines-fire"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:36:06Z"
+fetched_at: "2026-11-28T06:36:36Z"
 tags: ["api", "authentication", "sdk"]
 ---
 
@@ -22,7 +22,7 @@ Start a Claude Code routine session on demand by sending an authenticated POST r
 
 This is an experimental API. Request and response shapes, rate limits, and token semantics might change.
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md) is Anthropic’s agentic coding tool. [Claude Code on the web](../../02-Claude-Code-CLI/claude-code-on-the-web.md) runs Claude Code sessions on Anthropic-managed cloud infrastructure at claude.ai/code, and a [routine](../../02-Claude-Code-CLI/web-scheduled-tasks.md) is a saved configuration there: a prompt, one or more repositories, and connectors, packaged so it can run unattended on a schedule, in response to GitHub events, or when called over HTTP.
+[Claude Code](../../02-Claude-Code-CLI/code-home.md) is Anthropic’s agentic coding tool. [Claude Code on the web](../../02-Claude-Code-CLI/claude-code-on-the-web.md) runs Claude Code sessions on Anthropic-managed cloud infrastructure at claude.ai/code, and a [routine](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) is a saved configuration there: a prompt, one or more repositories, and connectors, packaged so it can run unattended on a schedule, in response to GitHub events, or when called over HTTP.
 
 This endpoint is the HTTP entry point. POSTing to it starts a new run of an existing routine and returns the resulting session ID and URL. Typical callers are alerting systems, CI pipelines, and internal tools that need to start a Claude Code session programmatically.
 
@@ -48,7 +48,7 @@ To call this endpoint, you need:
 1.  A routine created at [claude.ai/code/routines](https://claude.ai/code/routines).
 2.  A bearer token generated for that routine: open the routine for editing, click **Add another trigger** under **Select a trigger**, choose **API**, then click **Generate token** in the modal window. The token is shown once and cannot be retrieved later.
 
-See [Add an API trigger](../../02-Claude-Code-CLI/web-scheduled-tasks.md#add-an-api-trigger) in the Claude Code documentation for the full setup walkthrough.
+See [Add an API trigger](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#add-an-api-trigger) in the Claude Code documentation for the full setup walkthrough.
 
 ## Trigger a routine
 
@@ -152,7 +152,7 @@ Errors use the standard Anthropic [error envelope](errors.md):
 
 | HTTP status | Error type | Cause |
 |:---|:---|:---|
-| 400 | `invalid_request_error` | Missing or unsupported `anthropic-version` header, `text` exceeds 65,536 characters, or the routine is paused (see [Edit and control routines](../../02-Claude-Code-CLI/web-scheduled-tasks.md#edit-and-control-routines)). |
+| 400 | `invalid_request_error` | Missing or unsupported `anthropic-version` header, `text` exceeds 65,536 characters, or the routine is paused (see [Edit and control routines](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#edit-and-control-routines)). |
 | 401 | `authentication_error` | No bearer token in the `Authorization` header, or the token does not match this routine. |
 | 403 | `permission_error` | The account or organization does not have access to this endpoint. |
 | 404 | `not_found_error` | The routine does not exist. |
@@ -174,7 +174,7 @@ Each successful request creates a new session. There is no idempotency key. If a
 
 API fires are limited per hour: each routine accepts up to 30 fires per hour (shared across API fires, the **Run now** button in the web UI, and one-shot re-arms), and each account can make up to 100 API fires per hour across all routines. The resulting sessions draw down the same Claude Code subscription usage as interactive sessions. When a limit is reached, the endpoint returns `429 rate_limit_error` with a `Retry-After` header.
 
-To learn how routine usage interacts with subscription limits and extra usage billing, see [Usage and limits](../../02-Claude-Code-CLI/web-scheduled-tasks.md#usage-and-limits) in the Claude Code documentation.
+To learn how routine usage interacts with subscription limits and extra usage billing, see [Usage and limits](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#usage-and-limits) in the Claude Code documentation.
 
 ## SDK support
 
@@ -182,5 +182,5 @@ This endpoint is not in the Anthropic SDKs. Its token model differs from API key
 
 ## See also
 
-- [Automate work with routines](../../02-Claude-Code-CLI/web-scheduled-tasks.md) in the Claude Code documentation
+- [Automate work with routines](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) in the Claude Code documentation
 - [Claude API errors](errors.md)

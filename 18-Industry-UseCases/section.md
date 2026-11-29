@@ -2,7 +2,7 @@
 title: "Section Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/section"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:27Z"
+fetched_at: "2026-11-29T06:25:14Z"
 tags: ["api", "case-studies"]
 ---
 

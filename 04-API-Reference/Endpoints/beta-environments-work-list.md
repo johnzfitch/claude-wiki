@@ -2,7 +2,7 @@
 title: "List Work Items - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/environments/work/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:13Z"
+fetched_at: "2026-11-28T06:35:54Z"
 tags: ["api"]
 ---
 
@@ -25,9 +25,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/environments/{environment_id}/work
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
-
 List work items in an environment.
+
+This endpoint accepts the environment key as a bearer token. It rejects a Claude API key. On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md) or [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), use that platform's credentials instead.
 
 ##### Path parameters
 
@@ -267,6 +267,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -372,6 +384,10 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/work \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -405,6 +421,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

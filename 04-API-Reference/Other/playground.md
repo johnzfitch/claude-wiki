@@ -1,8 +1,8 @@
 ---
-title: "Credential vaults | Claude Platform"
-source_url: "https://platform.claude.com/vaults"
+title: "Data privacy | Claude Platform"
+source_url: "https://platform.claude.com/settings/data-privacy"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-16T06:26:31Z"
+fetched_at: "2026-11-28T06:36:38Z"
 tags: ["api"]
 ---
 

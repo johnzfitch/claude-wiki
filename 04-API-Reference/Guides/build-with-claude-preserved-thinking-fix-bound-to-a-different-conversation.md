@@ -2,7 +2,7 @@
 title: "Fix a thinking block bound to a different conversation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:33:56Z"
+fetched_at: "2026-11-28T06:35:26Z"
 tags: ["api"]
 ---
 
@@ -40,7 +40,7 @@ Sending the same request again can’t work, because your history still holds wh
 
 The thinking block failed the [prefix check](build-with-claude-preserved-thinking-prefix-checks.md#prefix-check): something before it changed after Claude produced it (see [What counts as a change](build-with-claude-preserved-thinking-prefix-checks.md#what-counts-as-an-edit)), or a thinking block between others was left out or moved. The error looks like this, and can go on to [name what changed](#prefix-mismatch-error-details):
 
-``` block
+```
 messages.1.content.0: Invalid `signature` in `thinking` block. The block is bound to a different conversation. Remove the block, or set `thinking.block_binding.prefix_mismatch_behavior` to "drop_block".
 ```
 
@@ -69,7 +69,7 @@ If the app isn’t yours, start a new conversation and tell its maintainer. If y
 
     
 
-    In the SDK, call the beta Messages method and pass the header value, as [the test program](#how-to-tell-whether-your-integration-is-impacted-details) does. If the error [still asks for the header](#setting-not-received), the header didn’t arrive.
+    In the SDK, call the beta Messages method and pass the beta, as [the test program](#how-to-tell-whether-your-integration-is-impacted-details) does. If the error [still asks for the header](#setting-not-received), the header didn’t arrive.
 
     That stops the errors by dropping the invalid thinking, but it [can cost more](#drop-block-cost) and can affect output quality and latency. The next request succeeds, and its `input_transformations` array lists each block the API dropped.
 
@@ -243,7 +243,7 @@ Output
 
 
 
-``` block
+```
 thinking blocks: 1, entries: 0
 thinking blocks: 1, entries: 0
 thinking blocks: 1, entries: 2

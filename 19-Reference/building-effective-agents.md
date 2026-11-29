@@ -2,7 +2,7 @@
 title: "Building effective AI agents \\ Anthropic"
 source_url: "https://www.anthropic.com/news/building-effective-agents"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:41Z"
+fetched_at: "2026-11-29T06:24:04Z"
 tags: ["agents", "news-research", "prompting"]
 ---
 
@@ -35,11 +35,11 @@ See more...
 
 Related articles
 
-- Announcements
+- Engineering
 
-  May 18, 2026
+  Nov 25, 2026
 
-  [Anthropic acquires Stainless](anthropic-acquires-stainless.md)
+  [Migrating our Messages API to Rust](migrating-api-to-rust.md)
 
 [View more](https://www.anthropic.com/search?topic=agents)
 

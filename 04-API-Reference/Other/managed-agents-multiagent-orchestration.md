@@ -2,7 +2,7 @@
 title: "Multiagent orchestration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:51Z"
+fetched_at: "2026-11-28T06:36:21Z"
 tags: ["agents", "api", "subagents"]
 ---
 
@@ -514,7 +514,7 @@ Keep the following in mind:
 
 Turning dynamic workflows on gives the agent the ability to start workflow runs. The agent determines when to start one. To guide that choice, add an instruction such as the following to the agent’s system prompt. The contract-review agent in [Turn on dynamic workflows](#turn-on-dynamic-workflows) uses this system prompt:
 
-``` block
+```
 You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.
 ```
 

@@ -2,7 +2,7 @@
 title: "Agent identity and credentials - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:11Z"
+fetched_at: "2026-11-28T06:36:23Z"
 tags: ["agents", "api"]
 ---
 
@@ -20,7 +20,7 @@ Have your self-hosted Claude Managed Agents server sign a short-lived token that
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
 
 This page shows how to let the systems outside your server trust an agent, and where to keep the credentials that your agents use:
 

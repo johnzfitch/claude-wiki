@@ -2,7 +2,7 @@
 title: "Retrieve local session messages - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/sessions/local/messages/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-15T06:24:18Z"
+fetched_at: "2026-11-23T06:25:39Z"
 tags: ["api"]
 ---
 
@@ -515,6 +515,10 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/local/$LOCAL_SESSION_
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -557,6 +561,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

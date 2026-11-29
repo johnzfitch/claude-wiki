@@ -2,7 +2,7 @@
 title: "Token counting - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/token-counting"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:57Z"
+fetched_at: "2026-11-28T06:37:13Z"
 tags: ["api"]
 ---
 
@@ -1039,13 +1039,15 @@ Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude
 
 ## Pricing and rate limits
 
-Token counting is **free to use** but subject to requests per minute rate limits based on your [usage tier](../Endpoints/rate-limits.md#rate-limits). If you need higher limits, use **Request tier increase** on the [Rate limits](../Other/playground.md) page in the Claude Console.
+Token counting is **free to use** but subject to requests per minute rate limits based on your [usage tier](../Endpoints/rate-limits.md#rate-limits).
 
 | Usage tier | Requests per minute (RPM) |
 |------------|---------------------------|
 | Start      | 5,000                     |
 | Build      | 10,000                    |
 | Scale      | 20,000                    |
+
+If you need higher limits, see [Requesting higher limits](../Endpoints/rate-limits.md#requesting-higher-limits).
 
 
 

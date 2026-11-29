@@ -2,7 +2,7 @@
 title: "Browser use tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-14T06:24:44Z"
+fetched_at: "2026-11-22T06:25:48Z"
 tags: ["api", "security"]
 ---
 
@@ -32,12 +32,7 @@ Feature of
 - Managed Agents Not supported
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 [Data handling](#feature-data-handling)  
 ZDRZDR eligibleHIPAANot HIPAA eligible
@@ -401,7 +396,7 @@ Member tools that act on a location take a `target` object, which is either a vi
 
 **Element references come from `read_page` and `find`.** Each element in their output carries a tag such as `[ref_2]`, as in the Quick start result:
 
-``` block
+```
 link "Documentation" [ref_1]
 link "Getting started" [ref_2]
 textbox "Search docs" [ref_3]
@@ -641,7 +636,7 @@ For `new_tab`, `switch_tab`, `close_tab`, and `list_tabs`, a successful result�
 
 A `list_tabs` result whose block lists two tabs with the first one active renders as follows, with each line indented two spaces and ` (current)` appended to the active tab only:
 
-``` block
+```
 Available tabs:
   • tab_id tab-1: "Documentation" (https://example.com/docs) (current)
   • tab_id tab-2: "Pricing" (https://example.com/pricing)
@@ -983,6 +978,20 @@ APIs
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+- Claude Haiku 5.5
+
+Claude Models on Google Cloud (Anthropic managed)
+
+APIs  
+- Messages API
+
+- Managed Agents Not supported
+
+Models  
+- Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8
 - Claude Sonnet 5.5, Sonnet 5
 - Claude Haiku 5.5

@@ -2,7 +2,7 @@
 title: "Automated Researchers Can Reliably Mitigate"
 source_url: "https://www-cdn.anthropic.com/7b1c44894e980876479947dcdd40716278aeeffd/automated-alignment-researchers-august-2026.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:50Z"
+fetched_at: "2026-11-29T06:23:51Z"
 tags: ["news-research", "search"]
 ---
 

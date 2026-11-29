@@ -2,7 +2,7 @@
 title: "User Profiles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:26Z"
+fetched_at: "2026-11-28T06:35:57Z"
 tags: ["api"]
 ---
 
@@ -21,29 +21,43 @@ API version 2026-10-21
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
+Register the end customers that your platform serves, so each request can name who it's for. To get started, see the [User profiles guide](../Other/manage-claude-user-profiles.md).
+
 ##### [Create User Profile](platform-claude-com-http-beta-user-profiles-create.md)
 
 POST/v1/user_profiles
+
+Register one of your end customers and get the ID to send on the requests you make for them.
 
 ##### [List User Profiles](platform-claude-com-http-beta-user-profiles-list.md)
 
 GET/v1/user_profiles
 
+List the user profiles in your organization, newest first by default.
+
 ##### [Get User Profile](platform-claude-com-http-beta-user-profiles-retrieve.md)
 
 GET/v1/user_profiles/{user_profile_id}
+
+Get a user profile by ID to check the details stored for it.
 
 ##### [Update User Profile](platform-claude-com-http-beta-user-profiles-update.md)
 
 POST/v1/user_profiles/{user_profile_id}
 
+Change the details of a user profile, leaving the fields that you don't send as they are.
+
 ##### [Delete User Profile](https://platform.claude.com/docs/en/api/http/beta/user_profiles/delete)
 
 DELETE/v1/user_profiles/{user_profile_id}
 
+Delete a user profile, for example when the end customer closes their account.
+
 ##### [Create Enrollment URL](platform-claude-com-http-beta-user-profiles-create-enrollment-url.md)
 
 POST/v1/user_profiles/{user_profile_id}/enrollment_url
+
+Create a link that sends the profile's end customer to the Verification Portal from Claude Platform on AWS.
 
 ##### Models
 
@@ -154,3 +168,5 @@ One of the following:
 ##### [Create Action URL](https://platform.claude.com/docs/en/api/http/beta/user_profiles/action_urls/create)
 
 POST/v1/user_profiles/{user_profile_id}/action_urls
+
+Create a link that sends the profile's end customer to the Verification Portal.

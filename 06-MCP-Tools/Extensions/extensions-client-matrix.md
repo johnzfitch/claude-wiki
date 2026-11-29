@@ -2,8 +2,8 @@
 title: "Extension Support Matrix - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/extensions/client-matrix"
 category: "06-MCP-Tools/Extensions"
-fetched_at: "2026-11-16T06:24:51Z"
-last_modified: "Mon, 16 Nov 2026 04:15:36 GMT"
+fetched_at: "2026-11-29T06:23:24Z"
+last_modified: "Sun, 29 Nov 2026 02:10:24 GMT"
 tags: ["cli", "mcp", "mcp-extensions"]
 ---
 
@@ -35,28 +35,32 @@ This list is maintained by the community. If you notice any inaccuracies or woul
 | [OAuth Client Credentials](extensions-auth-oauth-client-credentials.md) | `io.modelcontextprotocol/oauth-client-credentials` | Machine-to-machine auth without interactive user login |
 | [Enterprise-Managed Authorization](extensions-auth-enterprise-managed-authorization.md) | `io.modelcontextprotocol/enterprise-managed-authorization` | Centralized access control via enterprise IdP |
 | [Skills over MCP](extensions-skills-overview.md) | `io.modelcontextprotocol/skills` | Discover skills and read their instructions and supporting files |
+| [Events](extensions-events-overview.md) | `io.modelcontextprotocol/events` | Subscribe to upstream events and receive them by poll, push or webhook |
 
 ## [](#support-matrix)Support matrix
 
-| Client | [MCP Apps](extensions-apps-overview.md) | [OAuth Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) |
-|----|:--:|:--:|:--:|:--:|:--:|
-| [Claude (web)](https://claude.ai) |  |  |  |  |  |
-| [Claude Desktop](https://claude.ai/download) |  |  |  |  |  |
-| [Claude Code](https://claude.com/claude-code) |  |  |  |  |  |
-| [VS Code GitHub Copilot](https://code.visualstudio.com/) |  |  |  |  |  |
-| [Microsoft 365 Copilot](https://www.microsoft.com/microsoft-365-copilot) |  |  |  |  |  |
-| [Goose](https://block.github.io/goose/) |  |  |  |  |  |
-| [Postman](https://postman.com) |  |  |  |  |  |
-| [MCPJam](https://www.mcpjam.com/) |  |  |  |  |  |
-| [ChatGPT](https://chatgpt.com/) |  |  |  | [Partial](https://developers.openai.com/plugins/build/mcp-server#import-skills-from-the-mcp-server) |  |
-| [Cursor](https://cursor.com/) |  |  |  |  |  |
-| [Archestra.AI](https://www.archestra.ai/) |  |  |  |  |  |
-| [PostHog Code](https://posthog.com/code/) |  |  |  |  |  |
-| [Kiro Crew](https://kiro.dev/crew/) |  |  |  |  |  |
-| [fast-agent](https://github.com/evalstate/fast-agent) |  |  |  | [Partial](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/skills-over-mcp.md) |  |
-| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/docs/mcp-app-review.md) |  |  | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md#skill-verification---verify) |  |
-| [mcpc MCP CLI](https://github.com/apify/mcpc) |  |  |  |  |  |
-| [Glean](https://www.glean.com/) |  |  |  |  |  |
+| Client | [MCP Apps](extensions-apps-overview.md) | [OAuth Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
+|----|:--:|:--:|:--:|:--:|:--:|:--:|
+| [Claude (web)](https://claude.ai) |  |  |  |  |  |  |
+| [Claude Desktop](https://claude.ai/download) |  |  |  |  |  |  |
+| [Claude Code](https://claude.com/claude-code) |  |  |  |  |  |  |
+| [VS Code GitHub Copilot](https://code.visualstudio.com/) |  |  |  |  |  |  |
+| [Microsoft 365 Copilot](https://www.microsoft.com/microsoft-365-copilot) |  |  |  |  |  |  |
+| [Goose](https://block.github.io/goose/) |  |  |  |  |  |  |
+| [Postman](https://postman.com) |  |  |  |  |  |  |
+| [MCPJam](https://www.mcpjam.com/) |  |  |  |  |  |  |
+| [ChatGPT](https://chatgpt.com/) |  |  |  | [Partial](https://developers.openai.com/plugins/build/mcp-server#import-skills-from-the-mcp-server) |  | [Partial](https://developers.openai.com/plugins/build/mcp-events) |
+| [Cursor](https://cursor.com/) |  |  |  |  |  |  |
+| [Archestra.AI](https://www.archestra.ai/) |  |  |  |  |  |  |
+| [Kiro Crew](https://kiro.dev/crew/) |  |  |  |  |  |  |
+| [fast-agent](https://github.com/evalstate/fast-agent) |  |  |  | [Partial](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/skills-over-mcp.md) |  |  |
+| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/docs/mcp-app-review.md) |  |  | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md#skill-verification---verify) |  |  |
+| [mcpc MCP CLI](https://github.com/apify/mcpc) |  |  |  |  |  |  |
+| [Glean](https://www.glean.com/) |  |  |  |  |  |  |
+| [mcp-use](https://github.com/mcp-use/mcp-use) |  |  |  |  |  |  |
+| [OpenCode](https://opencode.ai/) |  |  |  |  |  | [Partial](https://github.com/anomalyco/opencode/pull/65271) |
+
+Events support marked **Partial** means only some delivery modes: webhook only for ChatGPT, and push only for OpenCode. Clients marked with a check support poll, push and webhook delivery. Most of these implementations predate SEP-3415 reaching Final and track the draft specification.
 
 Auth extension support (OAuth Client Credentials and Enterprise-Managed Authorization) is tracked separately from the core MCP authorization features. Check each extension’s specification and the [ext-auth repository](https://github.com/modelcontextprotocol/ext-auth) for the latest implementation status.
 

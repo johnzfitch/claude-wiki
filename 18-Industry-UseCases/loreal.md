@@ -2,7 +2,7 @@
 title: "L’Oréal Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/loreal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:04Z"
+fetched_at: "2026-11-29T06:25:06Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

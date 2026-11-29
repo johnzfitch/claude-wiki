@@ -2,7 +2,7 @@
 title: "Multilingual support - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/multilingual-support"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:31Z"
+fetched_at: "2026-11-28T06:36:00Z"
 tags: ["api"]
 ---
 
@@ -28,12 +28,7 @@ Multilingual support
 - Managed Agents
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 ## Overview
 
@@ -190,6 +185,15 @@ Models
 - All models
 
 Claude Platform on AWS
+
+APIs  
+- Messages API
+- Managed Agents
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
 - Messages API

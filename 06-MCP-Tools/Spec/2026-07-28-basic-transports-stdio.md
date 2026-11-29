@@ -1,9 +1,9 @@
 ---
 title: "stdio - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/specification/draft/basic/transports/stdio"
+source_url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:28:38Z"
-last_modified: "Tue, 10 Nov 2026 04:53:06 GMT"
+fetched_at: "2026-11-19T06:23:10Z"
+last_modified: "Thu, 19 Nov 2026 06:22:15 GMT"
 tags: ["mcp", "mcp-spec"]
 ---
 
@@ -39,44 +39,29 @@ In the **stdio** transport, the client launches the MCP server as a subprocess. 
 
 Standard streams are the canonical channel, but nothing in this binding depends on them except the process lifecycle. The wire format (one newline-delimited JSON-RPC message per line over a reliable bidirectional byte stream) works unchanged over Unix domain sockets, TCP connections, or any similar channel. [Custom transports](draft-basic-transports.md#custom-transports) built on such streams **SHOULD** reuse this framing and the message rules on this page; only the subprocess-specific aspects (launch, `stderr`, shutdown by closing the stream, process restart) need channel-specific equivalents.
 
-
-[​](#sending-messages)
-
-Sending Messages
+## [](#sending-messages)Sending Messages
 
 The client sends messages by writing JSON-RPC *requests* and *notifications* to the server’s `stdin`, one message per line. The client **MUST NOT** write JSON-RPC *responses*.
 
-
-[​](#receiving-messages)
-
-Receiving Messages
+## [](#receiving-messages)Receiving Messages
 
 The client reads server messages from `stdout`, one message per line. All messages share this single channel; there are no per-request streams. The server writes three kinds of messages:
 
 1.  *Responses* to client requests, correlated by JSON-RPC `id`.
 2.  *Notifications* that relate to an in-flight request, such as `notifications/progress` and `notifications/message`.
-3.  *Notifications* delivered for an active [`subscriptions/listen`](2026-07-28-basic-patterns-subscriptions.md) request. Clients **MUST** correlate these using the `io.modelcontextprotocol/subscriptionId` field in `_meta`; see [`SubscriptionsListenRequest`](draft-schema.md#subscriptionslistenrequest).
+3.  *Notifications* delivered for an active [`subscriptions/listen`](2026-07-28-basic-patterns-subscriptions.md) request. Clients **MUST** correlate these using the `io.modelcontextprotocol/subscriptionId` field in `_meta`; see [`SubscriptionsListenRequest`](2026-07-28-schema.md#subscriptionslistenrequest).
 
 The server **MUST NOT** write JSON-RPC *requests* to `stdout`. Server-to-client interactions are carried in [`InputRequiredResult`](draft-basic-patterns-mrtr.md#inputrequiredresult) replies; see [Multi Round-Trip Requests](draft-basic-patterns-mrtr.md).
 
+## [](#request-metadata)Request Metadata
 
-[​](#request-metadata)
+All request metadata for the stdio transport is carried inline in the JSON-RPC message body. The protocol version, per-request capabilities, and optional client identity live in [`_meta.io.modelcontextprotocol/*`](https://modelcontextprotocol.io/specification/2026-07-28/basic/index#_meta); the method name and arguments live where JSON-RPC puts them. There is no header layer.
 
-Request Metadata
-
-All request metadata for the stdio transport is carried inline in the JSON-RPC message body. The protocol version, per-request capabilities, and optional client identity live in [`_meta.io.modelcontextprotocol/*`](https://modelcontextprotocol.io/specification/draft/basic/index#meta); the method name and arguments live where JSON-RPC puts them. There is no header layer.
-
-
-[​](#cancellation)
-
-Cancellation
+## [](#cancellation)Cancellation
 
 To cancel an in-flight request, the client **MUST** send a `notifications/cancelled` notification referencing the request’s ID. Because stdio is a single shared bidirectional channel, there is no per-request stream to close. Servers **SHOULD** stop work on a cancelled request as soon as practical and **MUST NOT** send any further messages for it. See [Cancellation](draft-basic-patterns-cancellation.md) for the full rules.
 
-
-[​](#shutdown)
-
-Shutdown
+## [](#shutdown)Shutdown
 
 The client **SHOULD** initiate shutdown by:
 
@@ -86,22 +71,16 @@ The client **SHOULD** initiate shutdown by:
 
 On POSIX systems, forced termination typically escalates from [`SIGTERM`](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/signal.h.html) to `SIGKILL`. On Windows, where POSIX signals are not available, clients can use [`TerminateProcess`](https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess) or [Job Objects](https://learn.microsoft.com/windows/win32/procthread/job-objects). Servers **SHOULD** exit promptly when their standard input is closed or reads return end-of-file. This is the primary graceful-shutdown signal and the only portable one, so honoring it reduces the need for forced termination. The server **MAY** initiate shutdown by closing its output stream to the client and exiting.
 
-
-[​](#unexpected-termination)
-
-Unexpected Termination
+## [](#unexpected-termination)Unexpected Termination
 
 If the server process exits unexpectedly, the client **SHOULD** restart it. Because the protocol is stateless, any in-flight requests are simply lost and the client can retry them against the fresh process. Active [`subscriptions/listen`](2026-07-28-basic-patterns-subscriptions.md) streams must also be re-established after restart.
 
+## [](#backward-compatibility)Backward Compatibility
 
-[​](#backward-compatibility)
-
-Backward Compatibility
-
-A client that supports both modern (per-request-metadata) MCP versions and a legacy version that requires an `initialize` handshake **SHOULD** probe with [`server/discover`](draft-schema.md#discoverrequest) before sending any other request, setting its preferred modern version in `_meta`. The probe has three possible outcomes:
+A client that supports both modern (per-request-metadata) MCP versions and a legacy version that requires an `initialize` handshake **SHOULD** probe with [`server/discover`](2026-07-28-schema.md#discoverrequest) before sending any other request, setting its preferred modern version in `_meta`. The probe has three possible outcomes:
 
 - The server returns a `DiscoverResult`: the server is modern. Select a mutually supported version from `supportedVersions` and continue.
-- The server returns a recognized modern JSON-RPC error such as [`UnsupportedProtocolVersionError`](draft-schema.md#unsupportedprotocolversionerror): the server is modern but does not support the requested version. Use one of the versions in its advertised `supported` list. Do **not** fall back to `initialize`.
+- The server returns a recognized modern JSON-RPC error such as [`UnsupportedProtocolVersionError`](2026-07-28-schema.md#unsupportedprotocolversionerror): the server is modern but does not support the requested version. Use one of the versions in its advertised `supported` list. Do **not** fall back to `initialize`.
 - The server returns any other error, or does not respond within a reasonable timeout: the server is legacy. Fall back to the `initialize` handshake.
 
 The fallback **MUST NOT** be keyed to one specific error code: legacy servers respond to unknown pre-`initialize` requests with implementation-defined errors (commonly `-32601` or `-32602`) or not at all. A client that only supports modern versions does not need to probe, but probing is still **RECOMMENDED**: some legacy servers do not validate that a request arrives after `initialize` and would process an era-ambiguous method (such as `tools/call`) under legacy semantics. Probing yields a deterministic failure instead. See [Versioning: Backward Compatibility](draft-basic-versioning.md#backward-compatibility-with-initialization-based-versions) for the era model and a compatibility matrix for implementors.

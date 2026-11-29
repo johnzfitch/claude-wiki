@@ -2,7 +2,7 @@
 title: "SDK middleware - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/middleware"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:38Z"
+fetched_at: "2026-11-28T06:36:08Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -131,8 +131,9 @@ Models
 
 Claude Models on Google Cloud (Anthropic managed)
 
-API  
+APIs  
 - Messages API
+- Managed Agents Beta
 
 Models  
 - All models

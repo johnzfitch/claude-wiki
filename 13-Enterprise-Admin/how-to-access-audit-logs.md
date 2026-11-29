@@ -2,13 +2,11 @@
 title: "Access audit logs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9970975-how-to-access-audit-logs"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-18T06:28:20Z"
+fetched_at: "2026-11-29T06:23:46Z"
 tags: ["enterprise"]
 ---
 
 # Access audit logs
-
-June 15, 2026
 
 
 Audit logs are available for Enterprise organizations only.

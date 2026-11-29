@@ -2,7 +2,7 @@
 title: "Service tiers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/service-tiers"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:36:25Z"
+fetched_at: "2026-11-28T06:35:54Z"
 tags: ["api"]
 ---
 
@@ -153,7 +153,7 @@ This allows you to determine which service tier was assigned to the request.
 
 When requesting `service_tier="auto"` with a model with a Priority Tier commitment, these response headers provide insights:
 
-``` block
+```
 anthropic-priority-input-tokens-limit: 10000
 anthropic-priority-input-tokens-remaining: 9618
 anthropic-priority-input-tokens-reset: 2025-01-12T23:11:59Z

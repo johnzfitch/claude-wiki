@@ -2,7 +2,7 @@
 title: "Claude Sonnet 3.5 system prompts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-5"
 category: "20-Models"
-fetched_at: "2026-11-13T06:35:16Z"
+fetched_at: "2026-11-28T06:36:31Z"
 tags: ["models", "prompting"]
 ---
 
@@ -18,7 +18,7 @@ See updates to the core system prompt for Claude Sonnet 3.5 on [claude.ai(opens 
 
 
 
-Changes between the following dated versions are marked with `**` around the changed text.
+Only one version, September 9, 2024, uses `**` to mark text that changed from the version before it. Any `**` in other versions is part of the system prompt.
 
 ## November 22, 2024
 

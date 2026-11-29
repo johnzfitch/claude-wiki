@@ -2,7 +2,7 @@
 title: "Rate Limits API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/rate-limits-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:44Z"
+fetched_at: "2026-11-28T06:36:14Z"
 tags: ["api"]
 ---
 
@@ -75,6 +75,8 @@ for entry in rate_limits:
     for limit in entry.limits:
         print(f"  {limit.type}: {limit.value}")
 ```
+
+On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), you can call the endpoints that read limits. Use the platform’s base URL and credentials instead of `https://api.anthropic.com` and an Admin API key. See the Admin API page’s [Cloud platforms](manage-claude-admin-api.md#cloud-platforms) section.
 
 ## Organization rate limits
 

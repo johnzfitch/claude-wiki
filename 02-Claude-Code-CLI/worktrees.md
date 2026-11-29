@@ -2,8 +2,8 @@
 title: "Run parallel sessions with worktrees - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/worktrees"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:39Z"
-last_modified: "Tue, 17 Nov 2026 03:15:13 GMT"
+fetched_at: "2026-11-29T06:23:20Z"
+last_modified: "Sun, 29 Nov 2026 01:29:11 GMT"
 tags: ["agents", "claude-code", "git", "subagents"]
 ---
 
@@ -17,6 +17,8 @@ Back to top
   - [Claude has no EnterWorktree tool](#claude-has-no-enterworktree-tool)
 - [Clean up worktrees](#clean-up-worktrees)
 - [Resume a worktree session](#resume-a-worktree-session)
+  - [Resume without --worktree](#resume-without-worktree)
+  - [Transcript location](#transcript-location)
 - [How Claude Code enforces isolation](#how-claude-code-enforces-isolation)
 - [Isolate subagents with worktrees](#isolate-subagents-with-worktrees)
   - [Clean up subagent and background-session worktrees](#clean-up-subagent-and-background-session-worktrees)
@@ -63,7 +65,7 @@ Worktrees are one of several ways to run Claude in parallel. They isolate file e
 
 ## [](#start-claude-in-a-worktree)Start Claude in a worktree
 
-Pass `--worktree` or `-w` with a name to create an isolated worktree and start Claude in it. By default, the worktree is created under `.claude/worktrees/<name>/` at your repository root, on a new branch named `worktree-<name>`:
+Pass `--worktree` or `-w` with a name to create a worktree and start Claude in it. By default, the worktree is created under `.claude/worktrees/<name>/` at your repository root, on a new branch named `worktree-<name>`:
 
 ```python
 claude --worktree feature-auth
@@ -100,10 +102,11 @@ To get the tools back, run `/status` in the session to list the [setting sources
 
 ## [](#clean-up-worktrees)Clean up worktrees
 
-When you exit an interactive worktree session, Claude checks the worktree for work that removal would delete: changed or untracked files, uncommitted work inside checked-out submodules, and new commits. These rules apply to worktrees Claude created with git. For a worktree your [WorktreeCreate hook](../07-Hooks/hooks.md#worktreecreate) created, see [WorktreeRemove](../07-Hooks/hooks.md#worktreeremove) instead.
+When you exit an interactive session in a worktree Claude created with git, Claude checks for work: changed or untracked files, uncommitted work inside checked-out submodules, and new commits. Your gitignored files, such as `.env`, don’t count, so you can lose them at exit. Copy out files you need before exiting. For a worktree your [WorktreeCreate hook](../07-Hooks/hooks.md#worktreecreate) created, see [WorktreeRemove](../07-Hooks/hooks.md#worktreeremove).
 
+- **Claude Code finds another session in the worktree**: the worktree and branch stay even if you choose removal. Follow the `Worktree kept at` message
 - **The worktree is clean**: for an unnamed session, Claude removes the worktree and its branch automatically. A [named](sessions.md#name-your-sessions) session prompts you first so you can keep the worktree for later
-- **The worktree has work in it**: Claude prompts you to keep or remove the worktree. Keeping preserves the directory and branch. To return later, run the `claude --worktree <name> --resume` command that Claude Code prints on exit. Removing deletes the worktree directory and its branch, along with all the work in them
+- **The worktree has work in it**: Claude prompts you to keep or remove the worktree. Keeping preserves the directory and branch so you can [return later](#resume-a-worktree-session). Removing deletes the worktree directory and its branch, along with all the work in them
 - **Another branch is checked out**: if the worktree is on a branch other than its own that has commits past the worktree’s starting commit, Claude prompts you to keep or remove the worktree. Either answer keeps that other branch and its commits. Removing deletes the worktree directory and the worktree’s own branch, the one Claude created with it
 - **The worktree’s state can’t be verified**: when Claude Code can’t count the worktree’s changes or can’t inspect its submodule checkouts, it prompts you rather than removing the worktree automatically. The prompt names what it couldn’t check
 
@@ -111,19 +114,26 @@ Non-interactive runs with `-p` have no exit prompt, so Claude doesn’t clean up
 
 ## [](#resume-a-worktree-session)Resume a worktree session
 
-When you resume a session that ended inside a worktree without [exiting it](#clean-up-worktrees), Claude Code returns the session to that worktree. This holds for interactive resumes, for `--continue` and `--resume` in [non-interactive mode](headless.md) with `-p`, and for the Agent SDK. `--continue` picks the most recent session recorded under the directory you launch from. Back inside the worktree, Claude can leave with the [`ExitWorktree`](tools-reference.md) tool [when the session has that tool](#claude-has-no-enterworktree-tool). Before returning the session to its worktree, Claude Code verifies that the worktree is still a checkout separate from the main one, and declines to re-enter a worktree that fails the check. For a git worktree, the check reads its git metadata. A worktree without git metadata, such as one a [`WorktreeCreate` hook](#non-git-version-control) created, can pass the check; the cases Claude Code still refuses are listed with their recoveries under [Claude Code refuses to use a worktree](#claude-code-refuses-to-use-a-worktree). For the messages and how to recover from each, see [The session resumes outside its worktree](#the-session-resumes-outside-its-worktree). Where you launch from, and how you resume, change what Claude Code re-enters:
+To return to a worktree you kept, run `claude --worktree <name> --resume <session-id>` from the main checkout, using the session ID printed on exit. For `<name>`, type the folder name under `.claude/worktrees/` with `/` in place of any `+`.
+
+### [](#resume-without-worktree)Resume without `--worktree`
+
+When you resume a session that ended [isolated](#how-claude-code-enforces-isolation) in its worktree and that you didn’t [exit](#clean-up-worktrees), Claude Code returns the session to that worktree and keeps it isolated. This holds for interactive resumes, for `--continue` and `--resume` in [non-interactive mode](headless.md) with `-p`, and for the Agent SDK. Back inside the worktree, Claude can leave with the [`ExitWorktree`](tools-reference.md) tool [when the session has that tool](#claude-has-no-enterworktree-tool). Before returning the session to its worktree, Claude Code verifies that the worktree is still a checkout separate from the main one, and declines to re-enter a worktree that fails the check. For a git worktree, the check reads its git metadata. A worktree without git metadata, such as one a [`WorktreeCreate` hook](#non-git-version-control) created, can pass the check; the cases Claude Code still refuses are listed with their recoveries under [Claude Code refuses to use a worktree](#claude-code-refuses-to-use-a-worktree). For the messages and how to recover from each, see [The session resumes outside its worktree](#the-session-resumes-outside-its-worktree). Where you launch from, and how you resume, change what Claude Code re-enters:
 
 - **Launch directory**: resume with `--resume` from the main checkout or another directory of the repository. Claude Code re-enters a worktree it created with git under `.claude/worktrees/` even when you launch from inside it. When you launch from inside any other worktree, Claude Code re-enters it only if it can vouch for it from there: a worktree that is its own repository, one without git metadata, or a launch from a subdirectory of a worktree you created with `git worktree add` declines, so launch those from the main checkout.
+- **`--continue`**: Claude Code picks the most recent session recorded under the directory you launch from.
 - **`--fork-session`**: the forked session starts in the directory you launched Claude from, and Claude Code leaves the original session’s worktree untouched.
 - **Deleted worktree**: if the worktree directory no longer exists, Claude Code resumes the session in the directory you launched Claude from. It tells you the worktree is gone and clears the session’s worktree binding.
 
 Before v2.1.212, a non-interactive resume stayed in the starting directory and `ExitWorktree` reported that there was no active worktree session to exit.
 
+### [](#transcript-location)Transcript location
+
 When Claude enters or exits a worktree that Claude Code created with git, the transcript follows. Claude Code records the session under the session’s new working directory, the same way [`/cd`](commands.md) does, so `/desktop` and `--resume` find it there. Exiting moves it back the same way. A worktree created by a [`WorktreeCreate` hook](#non-git-version-control) keeps its transcript at the launch directory.
 
 ## [](#how-claude-code-enforces-isolation)How Claude Code enforces isolation
 
-While a session is isolated in a worktree, Claude Code blocks the tool calls the checks below define. The same rules apply whether you started the session with `--worktree`, Claude entered a worktree with `EnterWorktree`, or you resumed a worktree session. The same enforcement covers every subagent Claude spawns from the isolated session. It applies whether the session is interactive or runs in the [background](../09-Agents-Patterns/agent-view.md#how-file-edits-are-isolated). [Subagents that run in their own worktree](#isolate-subagents-with-worktrees) carry the same checks. Their version history is under [Write subagent files](../09-Agents-Patterns/sub-agents.md#write-subagent-files). Claude Code applies four checks:
+While a session is isolated in a worktree, Claude Code blocks the tool calls the checks below define. A session becomes isolated when you start it with `--worktree` but not `--tmux`, or Claude moves it with `EnterWorktree`. The same enforcement covers every subagent Claude spawns from the isolated session. It applies whether the session is interactive or started in the [background](../09-Agents-Patterns/agent-view.md#how-file-edits-are-isolated). [Subagents that run in their own worktree](#isolate-subagents-with-worktrees) carry the same checks. Claude Code applies four checks:
 
 - **File edits**: Claude Code blocks an `Edit`, `Write`, or `NotebookEdit` that targets a path in the main checkout. To change a file in the main checkout, edit it yourself or start an interactive session there.
 - **Command working directory**: Claude Code blocks a Bash, PowerShell, or Monitor command whose working directory resolves to the main checkout, or whose working directory it can’t verify stays outside it.
@@ -147,23 +157,26 @@ Apply the requested refactor across every affected file, then run the tests
 and report the results.
 ```
 
-Each subagent gets a temporary worktree that Claude Code removes automatically when the subagent finishes without changes; a worktree with changes stays on disk until the [periodic sweep below](#clean-up-subagent-and-background-session-worktrees) can remove it without losing work. For a worktree your [WorktreeCreate hook](../07-Hooks/hooks.md#worktreecreate) created, see [WorktreeRemove](../07-Hooks/hooks.md#worktreeremove) instead. Subagent worktrees use the same [base branch](#choose-the-base-branch) as `--worktree`, so they branch from your repository’s default branch unless `worktree.baseRef` is set to `"head"`. A subagent in its own worktree takes the instruction files it [starts with](../09-Agents-Patterns/sub-agents.md#what-loads-at-startup) from your main conversation, not from its worktree. When that worktree is in the default location under `.claude/worktrees/`, the subagent also doesn’t load the `CLAUDE.md` file or `.claude/rules/` directory at the worktree’s root as it reads files there, even if those differ on the worktree’s branch.
+If your [WorktreeCreate hook](../07-Hooks/hooks.md#worktreecreate) created the subagent’s worktree, see [WorktreeRemove](../07-Hooks/hooks.md#worktreeremove). Otherwise, Claude Code checks the worktree with git when the subagent finishes:
+
+- **Changed files, untracked files, or new commits**: the worktree stays until it qualifies for the [periodic sweep](#clean-up-subagent-and-background-session-worktrees).
+- **A clean `git status` and no new commits**: Claude Code can remove the worktree right away.
+
+Subagent worktrees use the same [base branch](#choose-the-base-branch) as `--worktree`, so they branch from your repository’s default branch unless `worktree.baseRef` is set to `"head"`. A subagent in its own worktree takes the instruction files it [starts with](../09-Agents-Patterns/sub-agents.md#what-loads-at-startup) from your main conversation, not from its worktree. When that worktree is in the default location under `.claude/worktrees/`, the subagent also doesn’t load the `CLAUDE.md` file or `.claude/rules/` directory at the worktree’s root as it reads files there, even if those differ on the worktree’s branch.
 
 ### [](#clean-up-subagent-and-background-session-worktrees)Clean up subagent and background-session worktrees
 
-Claude Code runs a periodic sweep that removes worktrees that Claude created for subagents and [background sessions](../09-Agents-Patterns/agent-view.md#how-file-edits-are-isolated) once they are older than your [`cleanupPeriodDays`](settings-reference.md#cleanupperioddays) setting, following the [retention sweep rules](claude-directory.md#cleaned-up-automatically). When you [background](../09-Agents-Patterns/agent-view.md#send-the-session-to-the-background) a `--worktree` session, its worktree becomes a background-session worktree that the sweep can remove. The sweep leaves a worktree in place in these cases:
+Claude Code runs a periodic sweep that removes worktrees that Claude created for subagents and [background sessions](../09-Agents-Patterns/agent-view.md#how-file-edits-are-isolated) once they are older than your [`cleanupPeriodDays`](settings-reference.md#cleanupperioddays) setting, following the [retention sweep rules](claude-directory.md#cleaned-up-automatically). When you [background](../09-Agents-Patterns/agent-view.md#send-the-session-to-the-background) a `--worktree` session, its worktree becomes a background-session worktree that the sweep can remove. The sweep leaves a worktree in place in cases such as these:
 
-- The worktree still holds work: changed or untracked files, or unpushed commits.
+- The worktree still holds work: changed or untracked files, or unpushed commits. Your gitignored files don’t count, so copy out any you need.
 - A checked-out submodule in the worktree holds changed or untracked files, or Claude Code can’t inspect the worktree’s submodules. This check requires Claude Code v2.1.274 or later.
-- One of the [four cases that also block worktree creation](#git-lfs-content-is-missing-from-a-worktree-claude-code-created) applies: Claude Code can’t determine which filter drivers the repository config defines, or finds a setting there it can’t switch off.
+- One of the [git config errors that block worktree creation](#git-lfs-content-is-missing-from-a-worktree-claude-code-created) applies.
 - The worktree belongs to a `--worktree` session you haven’t backgrounded, whatever its age.
-- You created the worktree yourself with `git worktree add`, even if you then ran a `--worktree <name>` session in it and backgrounded that session.
-
-Claude Code writes a marker into the git metadata of every worktree it creates with git, and the sweep keeps any worktree without one, including a worktree a [`WorktreeCreate` hook](#non-git-version-control) created.
+- You created the worktree with `git worktree add` outside `.claude/worktrees/`.
 
 #### [](#worktree-locks-and-manual-removal)Worktree locks and manual removal
 
-While an agent is running, Claude Code holds a `git worktree lock` on its worktree so that concurrent cleanup can’t remove it, and releases the lock when the agent finishes. Claude Code holds the same lock on the worktree it created for a backgrounded session while the session runs, so the sweep leaves the worktree in place and `git worktree remove` refuses to remove it. The sweep also releases a lock Claude Code set for a session whose process has exited, so a killed background session doesn’t leave its worktree permanently locked. The sweep never releases a lock you set yourself with `git worktree lock`. To clean up a worktree that the sweep keeps, run `git worktree remove`, adding `--force` if the worktree has uncommitted changes or untracked files. If git refuses because the worktree is locked, run `git worktree unlock` on it first.
+Claude Code takes a `git worktree lock` on the worktree it creates for an agent, so that concurrent cleanup can’t remove it during the agent’s first run, before any [resume](../09-Agents-Patterns/sub-agents.md#resume-subagents). The worktree Claude Code created for a backgrounded session has the same lock while the session runs, so the sweep keeps the worktree and `git worktree remove` refuses it. The sweep also releases a lock Claude Code set for a session whose process has exited, so a killed background session doesn’t leave its worktree permanently locked. The sweep never releases a lock you set yourself with `git worktree lock`. To clean up a worktree that the sweep keeps, run `git worktree remove`, adding `--force` if the worktree has uncommitted changes or untracked files. If git refuses because the worktree is locked, run `git worktree unlock` on it first.
 
 ## [](#customize-worktree-creation)Customize worktree creation
 
@@ -171,7 +184,7 @@ Claude Code’s defaults for creating worktrees cover most sessions: it creates 
 
 ### [](#choose-the-base-branch)Choose the base branch
 
-New worktrees branch from the repository’s default branch, so most sessions don’t need this setting. Set `worktree.baseRef` in [settings](settings-reference.md#worktree) to branch from your current work instead. The setting accepts two values:
+New worktrees branch from the repository’s default branch. Set `worktree.baseRef` in [settings](settings-reference.md#worktree) to branch from your current work instead. The setting accepts two values:
 
 - `"fresh"` (default): branch from the repository’s default branch on the remote, usually `main`, so the worktree starts from a clean tree matching the remote.
 - `"head"`: branch from your current local `HEAD`, so the worktree carries your unpushed commits and feature-branch state. Use this when isolating subagents that need to operate on in-progress work. Inside a worktree, `"head"` resolves to that worktree’s `HEAD`, not the main checkout’s.
@@ -200,11 +213,11 @@ To branch from a specific pull request or merge request, pass `--worktree` the n
 claude --worktree "#1234"
 ```
 
-Claude Code reads only the number from the URL. It always fetches from your repository’s `origin` remote, and picks the fetch path by `origin`’s host:
+Claude Code ignores the host and repository in a URL you pass, and picks the fetch path by `origin`’s host:
 
 - **github.com**: fetches `pull/<number>/head`
 - **gitlab.com**: fetches `merge-requests/<number>/head`
-- **GitHub Enterprise, self-managed GitLab, or any other host**: tries `pull/<number>/head` first, then `merge-requests/<number>/head`
+- **GitHub Enterprise, self-managed GitLab, or any other host**: uses `pull/` for a pull request URL, `merge-requests/` for a merge request URL, and whichever exists for a `#` number. If both exist at different commits, follow the `Cannot use PR/MR #<number>` message.
 
 This fetch never waits for input in your terminal. If git or ssh would ask for a password, a key passphrase, or confirmation of a new SSH host, the fetch fails instead and Claude Code exits with an `Error creating worktree: Failed to fetch PR/MR #<number>` message. A key that `ssh-agent` holds still works, so load your key there and run `git fetch` once by hand to record a new host before you start.
 
@@ -249,7 +262,7 @@ Configure a [`WorktreeCreate` hook](../07-Hooks/hooks.md#worktreecreate) to repl
 A worktree gets its own files and branch, but it shares the following with the main checkout:
 
 - **The repository’s `.git` directory**: git commands in a worktree write to the main repository’s shared `.git` directory. With the [sandbox](sandboxing.md#filesystem-isolation) enabled, commands such as `git commit` work in a session at the worktree’s root, which is where `--worktree` starts one. By default, they [fail with an `index.lock` error if you run `claude` in a subdirectory of the worktree](sandboxing.md#git-index-lock).
-- **Plugins**: plugins installed at [project scope](../08-Plugins-Skills/plugins-loading.md#find-where-a-plugin-is-enabled) from the main checkout also load in worktrees of the same repository, so you don’t need to reinstall them per worktree.
+- **Plugins**: plugins installed at [project scope](../08-Plugins-Skills/plugins-loading.md#find-where-a-plugin-is-enabled) from the main checkout also load in worktrees of the same repository.
 - **Permission approvals**: choosing “Yes, and don’t ask again” for a Bash command in a worktree session saves the rule to the main checkout’s `.claude/settings.local.json`. The rule applies in the main checkout and in every other worktree of the repository, and it survives the worktree’s removal. On Windows and in the other cases where Claude Code [doesn’t use the repository root](settings.md#where-claude-code-looks-for-each-file), the rule stays with that worktree. See [where approvals are saved](permissions.md#permission-system).
 - **Untracked skills, agents, and commands**: when the worktree checkout has no `.claude/skills` directory at its root, for example because your `.claude/skills` is gitignored, Claude Code loads the main checkout’s [project skills](../08-Plugins-Skills/skills.md#where-skills-live) in the worktree session. In a worktree with its own `.claude/skills` directory, only that copy loads. The same read-through covers `.claude/agents` and `.claude/commands`. For skills, the read-through requires Claude Code v2.1.277 or later.
 
@@ -331,7 +344,7 @@ If your repository uses [`git replace`](https://git-scm.com/docs/git-replace), t
 
 ### [](#git-lfs-content-is-missing-from-a-worktree-claude-code-created)Git LFS files are pointer files in a worktree Claude Code created
 
-If you set up [Git LFS](https://git-lfs.com) with `git lfs install --local`, a worktree that Claude Code creates contains LFS pointer files instead of the real files. The `--local` flag writes the LFS filter into the repository’s own `.git/config` rather than your global git config. A plain `git lfs install` writes to your global config and isn’t affected. The same applies to any other [filter driver](https://git-scm.com/docs/gitattributes) defined in the repository’s own config. Claude Code skips the repository’s own filter drivers when it creates a worktree because a filter driver is a shell command, and anything that can write to the repository, including Claude, could have put one there. Before v2.1.247, Claude Code ran those drivers during worktree creation. To get the real files, run `git lfs pull` inside the worktree. In four rare cases, Claude Code creates no worktree at all: it can’t tell which filter drivers the repository’s config defines, or it finds a setting there it can’t switch off. Match the error to its fix:
+If you set up [Git LFS](https://git-lfs.com) with `git lfs install --local`, a worktree that Claude Code creates contains LFS pointer files instead of the real files. The `--local` flag writes the LFS filter into the repository’s own `.git/config` rather than your global git config. A plain `git lfs install` writes to your global config and isn’t affected. The same applies to any other [filter driver](https://git-scm.com/docs/gitattributes) defined in the repository’s own config. Claude Code skips the repository’s own filter drivers when it creates a worktree because a filter driver is a shell command, and anything that can write to the repository, including Claude, could have put one there. Before v2.1.247, Claude Code ran those drivers during worktree creation. To get the real files, run `git lfs pull` inside the worktree. If worktree creation fails with one of these errors, match the error to its fix:
 
 - **`Could not read the repository git config to neutralize filter drivers`**: Claude Code couldn’t read the repository’s `.git/config`, for example because of its permissions. Fix that and retry.
 - **`The repository git config defines a filter driver whose name cannot be neutralized (contains "=" or a newline)`**: rename or remove that filter driver in `.git/config` and retry.
@@ -362,7 +375,7 @@ An error starting `Refusing to use <path> as an isolation worktree` means Claude
 - **Says `it cannot be resumed or re-entered`**: nothing in this session vouches for the worktree from where you launched. Recreate it; the directory and its work remain on disk for manual recovery, and when the worktree has a parent checkout, resuming from there also works.
 - **Says `it contains the protected checkout`**: the refused directory is a parent of your main checkout, such as your home directory. Don’t delete it. Change the worktree path, such as the path your `WorktreeCreate` hook returns or the `EnterWorktree` target, so the worktree doesn’t contain the checkout.
 - **Says `the protected checkout <path> has a .git entry that could not be examined` or `has git metadata that could not be resolved`**: the problem is the main checkout’s git metadata, not the worktree’s. Don’t delete the worktree, and ignore the message’s trailing advice to recreate it, which doesn’t apply to these two endings. Repair the main checkout, for example a permissions problem or a git `dubious ownership` refusal on its `.git`, and retry. Before v2.1.302, with git 2.56 or later, the `could not be resolved` ending also appeared when the `<path>` after `the protected checkout` held a stray `.git` file. Stray here means the path on that file’s `gitdir:` line doesn’t lead to a valid git repository. To recover, [update Claude Code](../01-Getting-Started/setup.md#update-claude-code) and retry. When that `gitdir:` path no longer exists, you can also delete the `.git` file and retry.
-- **Says `its recorded path has a network spelling`**: Claude Code never resumes into a worktree at a network path. Recreate the worktree at a local path.
+- **Says `its recorded path`**: if you can’t open a folder on that path, restore your access to it. Otherwise recreate the worktree at a local path. Claude Code doesn’t resume into a worktree at a network path.
 - **Any other ending**: the message names the problem and its fix, such as removing a `core.worktree` redirect or recreating the worktree; follow it. Before deleting a directory whose message says its git identity could not be verified, address the named cause first, for example a symbolic link in the worktree’s path or git itself failing to run, since the directory may be healthy. When you do recreate, salvage any changes you need from the old directory first; it stays on disk.
 
 ### [](#the-session-resumes-outside-its-worktree)The session resumes outside its worktree
@@ -394,3 +407,9 @@ Worktrees handle file isolation. The related pages below cover delegating work i
 - [Agent teams](../09-Agents-Patterns/agent-teams.md): coordinate multiple Claude sessions automatically
 - [Manage sessions](sessions.md): name, resume, and switch between conversations
 - [Run a Desktop session in its own worktree](../16-Mobile-Desktop/desktop.md#run-a-session-in-its-own-worktree): worktree-backed sessions in the desktop app
+
+
+Dynamic workflows
+
+
+Quickstart

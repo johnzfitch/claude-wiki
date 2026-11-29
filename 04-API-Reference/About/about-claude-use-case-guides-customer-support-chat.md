@@ -2,7 +2,7 @@
 title: "Customer support agent - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
 category: "04-API-Reference/About"
-fetched_at: "2026-11-13T06:33:51Z"
+fetched_at: "2026-11-28T06:34:03Z"
 tags: ["agents", "api"]
 ---
 

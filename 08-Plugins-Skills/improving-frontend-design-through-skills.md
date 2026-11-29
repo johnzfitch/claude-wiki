@@ -2,7 +2,7 @@
 title: "Improving frontend design through Skills | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/improving-frontend-design-through-skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-18T06:26:42Z"
+fetched_at: "2026-11-29T06:22:57Z"
 tags: ["plugins", "prompting", "skills"]
 ---
 
@@ -161,7 +161,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -215,6 +215,35 @@ Start using Skills with Claude to build more powerful applications today.
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleNov 23, 2026
+
+### The enterprise guide to securing coding agents
+
+How security and technical leaders can understand and bound risk as they scale Claude Code
+
+Claude Code
+
+
+ArticleNov 17, 2026
+
+### Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests
+
+How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
+
+Claude CodeClaude apps
+
+(opens in new tab)[](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+
+ArticleNov 16, 2026
+
+### How the Claude Code team thinks about verification
+
+How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.
+
+Claude Code
+
+(opens in new tab)[](https://www.claude.com/resources/articles/building-always-on-agents)
+
 ArticleNov 13, 2026
 
 ### Building always-on agents
@@ -222,30 +251,3 @@ ArticleNov 13, 2026
 Always-on agents run indefinitely, deciding how and when to act across many sessions. This guide walks through their core primitives and how they fit together.
 
 Claude Platform
-
-
-ArticleNov 13, 2026
-
-### The Claude Tag guide for startups
-
-How leading startups use Claude Tag to ship faster and scale operations
-
-Claude Tag
-
-
-ArticleNov 10, 2026
-
-### How Curative is building a national provider network with agents on Claude
-
-Curative’s deal-making agent negotiates 2,000+ provider contracts a week.
-
-Claude PlatformClaude Code
-
-
-ArticleNov 9, 2026
-
-### Safely scaling multi-agent teams with Claude Fable 5.2
-
-How a team of 1,000 agents running an early version of Claude Fable 5.2 reproduced a formal proof of Fermat's Last Theorem with general tools, a shared database, and layered safety controls.
-
-(opens in new tab)

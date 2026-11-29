@@ -270,6 +270,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/apps/chat/projects \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -299,6 +303,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -618,6 +626,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/artifacts \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -642,6 +654,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -1031,6 +1047,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/connectors \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -1089,6 +1109,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -1450,6 +1474,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/plugins \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -1483,6 +1511,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -1903,6 +1935,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/skills \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -1962,6 +1998,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -2390,6 +2430,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/summaries \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -2440,6 +2484,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -2894,6 +2942,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/users \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -3068,6 +3120,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -4541,6 +4597,10 @@ curl https://api.anthropic.com/v1/organizations/api_keys \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -4577,6 +4637,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -4678,6 +4742,10 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -4707,6 +4775,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -4828,6 +4900,24 @@ APIKey object{ type: "api_key", id, created_at, 7 more }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [org_api_key_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization/api_keys#org_api_key_limit_exceeded)HTTP status 400
+
+The organization has reached its limit of active API keys.
+
+error code [workspace_api_key_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization/api_keys#workspace_api_key_limit_exceeded)HTTP status 400
+
+The workspace has reached its limit of active API keys.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update API Key
 
 cURL
@@ -4843,6 +4933,10 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -4873,6 +4967,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -5065,8 +5163,6 @@ OrgAPIKeyLimitExceededErrorDetails object{ error_code }
 
 
 
-The organization has reached its limit of active API keys.
-
 error_code: "org_api_key_limit_exceeded"
 
 
@@ -5077,7 +5173,43 @@ WorkspaceAPIKeyLimitExceededErrorDetails object{ error_code }
 
 
 
+error_code: "workspace_api_key_limit_exceeded"
+
+
+
+##### Errors
+
+
+
+"org_api_key_limit_exceeded"⁠HTTP status 400
+
+
+
+The organization has reached its limit of active API keys.
+
+
+
+details: [OrgAPIKeyLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/organization/api_keys#org_api_key_limit_exceeded_error_details) { error_code }
+
+
+
+error_code: "org_api_key_limit_exceeded"
+
+
+
+
+
+"workspace_api_key_limit_exceeded"⁠HTTP status 400
+
+
+
 The workspace has reached its limit of active API keys.
+
+
+
+details: [WorkspaceAPIKeyLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/organization/api_keys#workspace_api_key_limit_exceeded_error_details) { error_code }
+
+
 
 error_code: "workspace_api_key_limit_exceeded"
 
@@ -5323,6 +5455,16 @@ type: "disabled"
 
 
 defaultdisabled
+
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
 Update Compliance Settings
 
@@ -5601,7 +5743,7 @@ kms_arn: string
 
 
 
-Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key in your organization's AWS account.
+Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
 
 maxLength2048
 
@@ -5705,6 +5847,20 @@ CMEK external key config belonging to the caller's organization.
 
 Configs are organization-scoped. Workspaces attach to a config; once any workspace references it, the provider fields become effectively immutable (existing encrypted data needs the config for decrypt).
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Create External Key
 
 cURL
@@ -5726,6 +5882,10 @@ curl https://api.anthropic.com/v1/organizations/external_keys \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -5753,6 +5913,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -5848,6 +6012,20 @@ id: string
 
 ID of the deleted External Key.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [external_key_in_workspace_policy](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_in_workspace_policy)HTTP status 400
+
+The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Delete External Key
 
 cURL
@@ -5863,6 +6041,8 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID \
 
 Response 200
 
+
+
 
 
 ```python
@@ -5875,6 +6055,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -6056,7 +6238,7 @@ kms_arn: string
 
 
 
-Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key in your organization's AWS account.
+Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
 
 maxLength2048
 
@@ -6156,6 +6338,10 @@ curl https://api.anthropic.com/v1/organizations/external_keys \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -6187,6 +6373,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -6292,6 +6482,10 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -6318,6 +6512,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -6371,7 +6569,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Partially update an external key config. Omitted fields are left unchanged.
 
-`display_name` is always editable. `geo` and `provider_config` cannot be changed once any workspace references this config, because previously encrypted data requires the original key identity to decrypt.
+`display_name` is always editable. `geo` and `provider_config` cannot be changed once any workspace references this config, and a Google Cloud key's provider and `key_name` cannot be changed at all.
 
 ##### Path parameters
 
@@ -6443,7 +6641,7 @@ kms_arn: string
 
 
 
-Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key in your organization's AWS account.
+Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
 
 maxLength2048
 
@@ -6523,6 +6721,20 @@ CMEK external key config belonging to the caller's organization.
 
 Configs are organization-scoped. Workspaces attach to a config; once any workspace references it, the provider fields become effectively immutable (existing encrypted data needs the config for decrypt).
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [external_key_in_workspace_policy](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_in_workspace_policy)HTTP status 400
+
+The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update External Key
 
 cURL
@@ -6538,6 +6750,10 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -6565,6 +6781,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -6678,6 +6898,16 @@ One of the following:
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Validate External Key
 
 cURL
@@ -6693,6 +6923,8 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID/v
 
 Response 200
 
+
+
 
 
 ```python
@@ -6706,6 +6938,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -6795,7 +7029,7 @@ kms_arn: string
 
 
 
-Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key in your organization's AWS account.
+Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
 
 maxLength2048
 
@@ -6911,8 +7145,6 @@ ExternalKeyChangedErrorDetails object{ error_code }
 
 
 
-The external key changed while the request was validating it. Send the request again.
-
 error_code: "external_key_changed"
 
 
@@ -6922,8 +7154,6 @@ error_code: "external_key_changed"
 ExternalKeyInWorkspacePolicyErrorDetails object{ error_code }
 
 
-
-The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
 
 error_code: "external_key_in_workspace_policy"
 
@@ -6949,8 +7179,6 @@ ExternalKeyValidationFailedErrorDetails object{ error_code }
 
 
 
-The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
-
 error_code: "external_key_validation_failed"
 
 
@@ -6960,8 +7188,6 @@ error_code: "external_key_validation_failed"
 ExternalKeyValidationTimedOutErrorDetails object{ error_code }
 
 
-
-Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
 error_code: "external_key_validation_timed_out"
 
@@ -7035,6 +7261,88 @@ status: "failure" or "success"
 
 `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
 
+One of the following:
+
+"failure"
+
+
+
+"success"
+
+
+
+##### Errors
+
+
+
+"external_key_in_workspace_policy"⁠HTTP status 400
+
+
+
+The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
+
+
+
+details: [ExternalKeyInWorkspacePolicyErrorDetails](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_in_workspace_policy_error_details) { error_code }
+
+
+
+error_code: "external_key_in_workspace_policy"
+
+
+
+
+
+"external_key_validation_failed"⁠HTTP status 400
+
+
+
+The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
+
+
+
+details: [ExternalKeyValidationFailedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed_error_details) { error_code }
+
+
+
+error_code: "external_key_validation_failed"
+
+
+
+
+
+"external_key_validation_timed_out"⁠HTTP status 400
+
+
+
+Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
+
+
+
+details: [ExternalKeyValidationTimedOutErrorDetails](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_timed_out_error_details) { error_code }
+
+
+
+error_code: "external_key_validation_timed_out"
+
+
+
+
+
+"external_key_changed"⁠HTTP status 409
+
+
+
+The external key changed while the request was validating it. Send the request again.
+
+
+
+details: [ExternalKeyChangedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed_error_details) { error_code }
+
+
+
+error_code: "external_key_changed"
+
 ---
 
 ## Archive Federation Issuer - Claude API Reference
@@ -7103,6 +7411,16 @@ Registered external OIDC identity provider.
 
 Records an external IdP the organization trusts for the RFC 7523 jwt-bearer grant. The `issuer_url` must match the JWT `iss` claim exactly.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Archive Federation Issuer
 
 cURL
@@ -7117,6 +7435,10 @@ curl https://api.anthropic.com/v1/organizations/federation_issuers/$FEDERATION_I
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -7151,6 +7473,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -7374,6 +7700,16 @@ Registered external OIDC identity provider.
 
 Records an external IdP the organization trusts for the RFC 7523 jwt-bearer grant. The `issuer_url` must match the JWT `iss` claim exactly.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Create Federation Issuer
 
 cURL
@@ -7386,12 +7722,16 @@ curl https://api.anthropic.com/v1/organizations/federation_issuers \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "issuer_url": "x",
-          "name": "x"
+          "issuer_url": "https://token.actions.githubusercontent.com",
+          "name": "github-actions"
         }'
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -7426,6 +7766,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -7785,6 +8129,10 @@ curl https://api.anthropic.com/v1/organizations/federation_issuers \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -7823,6 +8171,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -7934,6 +8286,10 @@ curl https://api.anthropic.com/v1/organizations/federation_issuers/$FEDERATION_I
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -7967,6 +8323,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -8206,6 +8566,16 @@ Registered external OIDC identity provider.
 
 Records an external IdP the organization trusts for the RFC 7523 jwt-bearer grant. The `issuer_url` must match the JWT `iss` claim exactly.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update Federation Issuer
 
 cURL
@@ -8221,6 +8591,10 @@ curl https://api.anthropic.com/v1/organizations/federation_issuers/$FEDERATION_I
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -8255,6 +8629,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -8537,6 +8915,16 @@ Authorization rule binding an external OIDC identity to Anthropic.
 
 Evaluates the match conditions and mints an OAuth access token for the resolved target, scoped to a single workspace where the rule is enabled (chosen by the caller at exchange time when the rule is enabled for more than one). For rules enabled via `workspace_ids` or `applies_to_all_workspaces`, the target service account must be a member of that workspace (it is implicitly a member of the default workspace); rules carrying only the legacy `workspace_id` binding do not enforce this.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Archive Federation Rule
 
 cURL
@@ -8551,6 +8939,10 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -8597,6 +8989,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -8833,6 +9229,16 @@ Authorization rule binding an external OIDC identity to Anthropic.
 
 Evaluates the match conditions and mints an OAuth access token for the resolved target, scoped to a single workspace where the rule is enabled (chosen by the caller at exchange time when the rule is enabled for more than one). For rules enabled via `workspace_ids` or `applies_to_all_workspaces`, the target service account must be a member of that workspace (it is implicitly a member of the default workspace); rules carrying only the legacy `workspace_id` binding do not enforce this.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Create Federation Rule
 
 cURL
@@ -8845,18 +9251,30 @@ curl https://api.anthropic.com/v1/organizations/federation_rules \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "issuer_id": "issuer_id",
-          "match": {},
-          "name": "x",
-          "oauth_scope": "x",
+          "issuer_id": "fdis_01SDCCSbTxrXDpWc1phhtcfK",
+          "match": {
+            "claims": {
+              "event_name": "push",
+              "ref": "refs/heads/main",
+              "repository_id": "123456789",
+              "repository_owner_id": "987654321"
+            }
+          },
+          "name": "prod-deploy-pipeline",
+          "oauth_scope": "workspace:developer",
           "target": {
             "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
             "type": "service_account"
-          }
+          },
+          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
         }'
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -8903,6 +9321,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -9245,6 +9667,10 @@ curl https://api.anthropic.com/v1/organizations/federation_rules \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -9295,6 +9721,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -9415,6 +9845,10 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -9460,6 +9894,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -9698,6 +10136,16 @@ Authorization rule binding an external OIDC identity to Anthropic.
 
 Evaluates the match conditions and mints an OAuth access token for the resolved target, scoped to a single workspace where the rule is enabled (chosen by the caller at exchange time when the rule is enabled for more than one). For rules enabled via `workspace_ids` or `applies_to_all_workspaces`, the target service account must be a member of that workspace (it is implicitly a member of the default workspace); rules carrying only the legacy `workspace_id` binding do not enforce this.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update Federation Rule
 
 cURL
@@ -9713,6 +10161,10 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -9759,6 +10211,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -9912,6 +10368,16 @@ workspace_name: string or null
 
 Workspace display name. Populated when listing; null in the enable response.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Add Federation Rule Workspace
 
 cURL
@@ -9924,11 +10390,13 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "workspace_id": "workspace_id"
+          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
         }'
 ```
 
 Response 200
+
+
 
 
 
@@ -9946,6 +10414,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -10107,6 +10577,10 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -10128,6 +10602,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -10227,6 +10705,16 @@ workspace_id: string
 
 Tagged ID of the workspace named in the delete request. Removal is idempotent.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Remove Federation Rule Workspace
 
 cURL
@@ -10242,6 +10730,8 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 
 Response 200
 
+
+
 
 
 ```python
@@ -10255,6 +10745,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -10762,6 +11254,44 @@ OrganizationInvite object{ type: "invite", id, accepted_at, 6 more }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [already_member](https://platform.claude.com/docs/en/api/http/organization/invites#already_member)HTTP status 400
+
+The email address already belongs to a user in the organization. The message names the user.
+
+error code [cannot_invite_emails_with_unverified_domains](https://platform.claude.com/docs/en/api/http/organization/invites#cannot_invite_emails_with_unverified_domains)HTTP status 400
+
+The email address's domain is not one of the verified domains of the organization's parent organization.
+
+error code [email_domain_not_allowed](https://platform.claude.com/docs/en/api/http/organization/invites#email_domain_not_allowed)HTTP status 400
+
+The organization restricts invites to an allowed list of email domains, and the list is empty or does not include the email address's domain.
+
+error code [invite_already_exists](https://platform.claude.com/docs/en/api/http/organization/invites#invite_already_exists)HTTP status 400
+
+A pending invite already exists for the email address. The message names the invite.
+
+error code [org_member_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization#org_member_limit_exceeded)HTTP status 400
+
+The organization has reached the member limit that Anthropic set for it. Pending invites count toward the limit.
+
+error code [rbac_group_grants_owner_access](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access)HTTP status 400
+
+A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
+
+error code [rbac_group_owner_access_unconfirmed](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed)HTTP status 400
+
+The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Create Invite
 
 cURL
@@ -10780,6 +11310,10 @@ curl https://api.anthropic.com/v1/organizations/invites \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -10802,6 +11336,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -10884,6 +11422,16 @@ id: string
 
 ID of the Invite.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Delete Invite
 
 cURL
@@ -10899,6 +11447,8 @@ curl https://api.anthropic.com/v1/organizations/invites/$INVITE_ID \
 
 Response 200
 
+
+
 
 
 ```python
@@ -10911,6 +11461,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -11205,6 +11757,10 @@ curl https://api.anthropic.com/v1/organizations/invites \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -11233,6 +11789,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -11319,6 +11879,10 @@ curl https://api.anthropic.com/v1/organizations/invites/$INVITE_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -11340,6 +11904,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -11409,8 +11977,6 @@ AlreadyMemberErrorDetails object{ error_code }
 
 
 
-The email address already belongs to a user in the organization. The message names the user.
-
 error_code: "already_member"
 
 
@@ -11420,8 +11986,6 @@ error_code: "already_member"
 CannotInviteEmailsWithUnverifiedDomainsErrorDetails object{ error_code }
 
 
-
-The email address's domain is not one of the verified domains of the organization's parent organization.
 
 error_code: "cannot_invite_emails_with_unverified_domains"
 
@@ -11433,8 +11997,6 @@ EmailDomainNotAllowedErrorDetails object{ error_code }
 
 
 
-The organization restricts invites to an allowed list of email domains, and the list is empty or does not include the email address's domain.
-
 error_code: "email_domain_not_allowed"
 
 
@@ -11444,8 +12006,6 @@ error_code: "email_domain_not_allowed"
 InviteAlreadyExistsErrorDetails object{ error_code }
 
 
-
-A pending invite already exists for the email address. The message names the invite.
 
 error_code: "invite_already_exists"
 
@@ -11480,6 +12040,78 @@ id: string
 
 
 ID of the Invite.
+
+##### Errors
+
+
+
+"already_member"⁠HTTP status 400
+
+
+
+The email address already belongs to a user in the organization. The message names the user.
+
+
+
+details: [AlreadyMemberErrorDetails](https://platform.claude.com/docs/en/api/http/organization/invites#already_member_error_details) { error_code }
+
+
+
+error_code: "already_member"
+
+
+
+
+
+"cannot_invite_emails_with_unverified_domains"⁠HTTP status 400
+
+
+
+The email address's domain is not one of the verified domains of the organization's parent organization.
+
+
+
+details: [CannotInviteEmailsWithUnverifiedDomainsErrorDetails](https://platform.claude.com/docs/en/api/http/organization/invites#cannot_invite_emails_with_unverified_domains_error_details) { error_code }
+
+
+
+error_code: "cannot_invite_emails_with_unverified_domains"
+
+
+
+
+
+"email_domain_not_allowed"⁠HTTP status 400
+
+
+
+The organization restricts invites to an allowed list of email domains, and the list is empty or does not include the email address's domain.
+
+
+
+details: [EmailDomainNotAllowedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/invites#email_domain_not_allowed_error_details) { error_code }
+
+
+
+error_code: "email_domain_not_allowed"
+
+
+
+
+
+"invite_already_exists"⁠HTTP status 400
+
+
+
+A pending invite already exists for the email address. The message names the invite.
+
+
+
+details: [InviteAlreadyExistsErrorDetails](https://platform.claude.com/docs/en/api/http/organization/invites#invite_already_exists_error_details) { error_code }
+
+
+
+error_code: "invite_already_exists"
 
 ---
 
@@ -11776,7 +12408,7 @@ type: string
 
 
 
-The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
+The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute_cache_aware`).
 
 value: number
 
@@ -11810,6 +12442,10 @@ curl https://api.anthropic.com/v1/organizations/rate_limits \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -11841,6 +12477,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -12019,7 +12659,7 @@ type: string
 
 
 
-The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
+The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute_cache_aware`).
 
 value: number
 
@@ -12184,6 +12824,16 @@ RFC 3339 timestamp of when the RBAC Group was last updated.
 
 formatdate-time
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Create RBAC Group
 
 cURL
@@ -12201,6 +12851,10 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -12221,6 +12875,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -12315,6 +12973,24 @@ id: string
 
 ID of the RBAC Group.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [rbac_group_grants_owner_access](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access)HTTP status 400
+
+A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
+
+error code [rbac_group_owner_access_unconfirmed](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed)HTTP status 400
+
+The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Delete RBAC Group
 
 cURL
@@ -12330,6 +13006,8 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID \
 
 Response 200
 
+
+
 
 
 ```python
@@ -12342,6 +13020,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -12520,6 +13200,10 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -12545,6 +13229,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -12676,6 +13364,24 @@ user_id: string
 
 ID of the User.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [rbac_group_grants_owner_access](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access)HTTP status 400
+
+A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
+
+error code [rbac_group_owner_access_unconfirmed](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed)HTTP status 400
+
+The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Add RBAC Group Member
 
 cURL
@@ -12694,6 +13400,8 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID/membe
 
 Response 200
 
+
+
 
 
 ```python
@@ -12709,6 +13417,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -12872,6 +13582,10 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID/membe
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -12893,6 +13607,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -13000,6 +13718,24 @@ user_id: string
 
 ID of the User.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [rbac_group_grants_owner_access](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access)HTTP status 400
+
+A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
+
+error code [rbac_group_owner_access_unconfirmed](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed)HTTP status 400
+
+The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Remove RBAC Group Member
 
 cURL
@@ -13015,6 +13751,8 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID/membe
 
 Response 200
 
+
+
 
 
 ```python
@@ -13028,6 +13766,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -13301,6 +14041,10 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -13320,6 +14064,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -13478,6 +14226,16 @@ RFC 3339 timestamp of when the RBAC Group was last updated.
 
 formatdate-time
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update RBAC Group
 
 cURL
@@ -13495,6 +14253,10 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -13515,6 +14277,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -13692,8 +14458,6 @@ RBACGroupGrantsOwnerAccessErrorDetails object{ error_code }
 
 
 
-A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
-
 error_code: "rbac_group_grants_owner_access"
 
 
@@ -13704,7 +14468,43 @@ RBACGroupOwnerAccessUnconfirmedErrorDetails object{ error_code }
 
 
 
+error_code: "rbac_group_owner_access_unconfirmed"
+
+
+
+##### Errors
+
+
+
+"rbac_group_grants_owner_access"⁠HTTP status 400
+
+
+
+A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
+
+
+
+details: [RBACGroupGrantsOwnerAccessErrorDetails](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access_error_details) { error_code }
+
+
+
+error_code: "rbac_group_grants_owner_access"
+
+
+
+
+
+"rbac_group_owner_access_unconfirmed"⁠HTTP status 400
+
+
+
 The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
+
+
+
+details: [RBACGroupOwnerAccessUnconfirmedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed_error_details) { error_code }
+
+
 
 error_code: "rbac_group_owner_access_unconfirmed"
 
@@ -13905,6 +14705,20 @@ next_page: string or null
 
 Opaque cursor for the next page. Pass as the `page` parameter on the next request.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
+error code [parent_organization_required](https://platform.claude.com/docs/en/api/http/$shared#parent_organization_required)HTTP status 400
+
+The endpoint serves only organizations that belong to a parent organization, and this organization belongs to none.
+
 List RBAC Roles
 
 cURL
@@ -13918,6 +14732,10 @@ curl https://api.anthropic.com/v1/organizations/rbac_roles \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -13943,6 +14761,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -14219,6 +15041,24 @@ next_page: string or null
 
 Opaque cursor for the next page. Pass as the `page` parameter on the next request.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
+error code [parent_organization_required](https://platform.claude.com/docs/en/api/http/$shared#parent_organization_required)HTTP status 400
+
+The endpoint serves only organizations that belong to a parent organization, and this organization belongs to none.
+
+error code [rbac_role_not_found](https://platform.claude.com/docs/en/api/http/organization#rbac_role_not_found)HTTP status 404
+
+No RBAC Role with this ID was found.
+
 List RBAC Role Permissions
 
 cURL
@@ -14232,6 +15072,10 @@ curl https://api.anthropic.com/v1/organizations/rbac_roles/$RBAC_ROLE_ID/permiss
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -14255,6 +15099,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -14497,6 +15345,24 @@ RBACRole object{ type: "rbac_role", id, created_at, 3 more }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
+error code [parent_organization_required](https://platform.claude.com/docs/en/api/http/$shared#parent_organization_required)HTTP status 400
+
+The endpoint serves only organizations that belong to a parent organization, and this organization belongs to none.
+
+error code [rbac_role_not_found](https://platform.claude.com/docs/en/api/http/organization#rbac_role_not_found)HTTP status 404
+
+No RBAC Role with this ID was found.
+
 Get RBAC Role
 
 cURL
@@ -14510,6 +15376,10 @@ curl https://api.anthropic.com/v1/organizations/rbac_roles/$RBAC_ROLE_ID \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -14529,6 +15399,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -14761,6 +15635,8 @@ curl https://api.anthropic.com/v1/organizations/me \
 
 Response 200
 
+
+
 
 
 ```python
@@ -14774,6 +15650,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -14848,6 +15726,16 @@ Named non-human identity within the caller's organization.
 
 A service account is a pure identity: name + org. Authorization lives on whatever references it (federation rules).
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Archive Service Account
 
 cURL
@@ -14862,6 +15750,8 @@ curl https://api.anthropic.com/v1/organizations/service_accounts/$SERVICE_ACCOUN
 ```
 
 Response 200
+
+
 
 
 
@@ -14884,6 +15774,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -15002,6 +15894,16 @@ Named non-human identity within the caller's organization.
 
 A service account is a pure identity: name + org. Authorization lives on whatever references it (federation rules).
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Create Service Account
 
 cURL
@@ -15019,6 +15921,8 @@ curl https://api.anthropic.com/v1/organizations/service_accounts \
 ```
 
 Response 200
+
+
 
 
 
@@ -15041,6 +15945,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -15257,6 +16163,10 @@ curl https://api.anthropic.com/v1/organizations/service_accounts \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -15283,6 +16193,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -15381,6 +16295,8 @@ curl https://api.anthropic.com/v1/organizations/service_accounts/$SERVICE_ACCOUN
 
 Response 200
 
+
+
 
 
 ```python
@@ -15402,6 +16318,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -15516,6 +16434,16 @@ Named non-human identity within the caller's organization.
 
 A service account is a pure identity: name + org. Authorization lives on whatever references it (federation rules).
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update Service Account
 
 cURL
@@ -15531,6 +16459,8 @@ curl https://api.anthropic.com/v1/organizations/service_accounts/$SERVICE_ACCOUN
 ```
 
 Response 200
+
+
 
 
 
@@ -15553,6 +16483,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -15730,6 +16662,16 @@ One of the following:
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Add Workspace To Service Account
 
 cURL
@@ -15749,6 +16691,8 @@ curl https://api.anthropic.com/v1/organizations/service_accounts/$SERVICE_ACCOUN
 
 Response 200
 
+
+
 
 
 ```python
@@ -15765,6 +16709,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -15945,6 +16891,10 @@ curl https://api.anthropic.com/v1/organizations/service_accounts/$SERVICE_ACCOUN
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -15966,6 +16916,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -16064,6 +17018,16 @@ workspace_id: string
 
 Tagged workspace ID (`wrkspc_...`) named in the delete request.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Remove Workspace From Service Account
 
 cURL
@@ -16079,6 +17043,8 @@ curl https://api.anthropic.com/v1/organizations/service_accounts/$SERVICE_ACCOUN
 
 Response 200
 
+
+
 
 
 ```python
@@ -16092,6 +17058,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -16846,6 +17814,16 @@ next_page: string or null
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
 List Effective Spend Limits
 
 cURL
@@ -16859,6 +17837,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limits/effective \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -16895,6 +17877,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -17148,6 +18134,16 @@ One of the following:
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Approve Spend Limit Increase Request
 
 cURL
@@ -17166,6 +18162,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -17233,6 +18233,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -17363,6 +18367,16 @@ SpendLimitIncreaseRequest object{ type: "spend_limit_increase_request", id, acto
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Deny Spend Limit Increase Request
 
 cURL
@@ -17378,6 +18392,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -17431,6 +18449,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -17695,6 +18717,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -17752,6 +18778,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -17878,6 +18908,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -17930,6 +18964,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -18598,6 +19636,10 @@ curl https://api.anthropic.com/v1/organizations/users \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -18621,6 +19663,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -18703,6 +19749,24 @@ id: string
 
 ID of the User.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [cannot_remove_last_member](https://platform.claude.com/docs/en/api/http/organization/users#cannot_remove_last_member)HTTP status 400
+
+The user is the organization's only member. Add another member before removing this one.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+error code [concurrent_membership_change](https://platform.claude.com/docs/en/api/http/organization#concurrent_membership_change)HTTP status 409
+
+Another change to the organization's members is in progress. Retry the request once it completes.
+
 Remove User
 
 cURL
@@ -18718,6 +19782,8 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 
 Response 200
 
+
+
 
 
 ```python
@@ -18730,6 +19796,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -18896,6 +19964,8 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 
 Response 200
 
+
+
 
 
 ```python
@@ -18912,6 +19982,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -19100,6 +20172,16 @@ One of the following:
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update User
 
 cURL
@@ -19118,6 +20200,8 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 
 Response 200
 
+
+
 
 
 ```python
@@ -19134,6 +20218,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -19200,8 +20286,6 @@ Remove a member from the organization.
 CannotRemoveLastMemberErrorDetails object{ error_code }
 
 
-
-The user is the organization's only member. Add another member before removing this one.
 
 error_code: "cannot_remove_last_member"
 
@@ -19323,6 +20407,24 @@ id: string
 
 ID of the User.
 
+##### Errors
+
+
+
+"cannot_remove_last_member"⁠HTTP status 400
+
+
+
+The user is the organization's only member. Add another member before removing this one.
+
+
+
+details: [CannotRemoveLastMemberErrorDetails](https://platform.claude.com/docs/en/api/http/organization/users#cannot_remove_last_member_error_details) { error_code }
+
+
+
+error_code: "cannot_remove_last_member"
+
 ---
 
 ## Archive Workspace - Claude API Reference
@@ -19380,6 +20482,20 @@ Workspace object{ type: "workspace", id, archived_at, 8 more }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+error code [storage_attached_during_archive](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_attached_during_archive)HTTP status 409
+
+The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+
 Archive Workspace
 
 cURL
@@ -19394,6 +20510,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/archive
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -19423,6 +20543,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -19528,7 +20652,7 @@ external_key_id: optional string or null
 
 
 
-ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same AWS account and Region as the Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same.
+ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same.
 
 tags: optional map\[string\] or null
 
@@ -19549,6 +20673,44 @@ ID of a user profile to attach to the Workspace. Every inference request through
 Workspace object{ type: "workspace", id, archived_at, 8 more }
 
 
+
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [external_key_validation_failed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed)HTTP status 400
+
+The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
+
+error code [external_key_validation_timed_out](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_timed_out)HTTP status 400
+
+Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
+
+error code [key_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch)HTTP status 400
+
+After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
+
+error code [workspace_policy_violation](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_policy_violation)HTTP status 400
+
+The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+error code [external_key_changed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed)HTTP status 409
+
+The external key changed while the request was validating it. Send the request again.
+
+error code [workspace_created_incomplete](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_created_incomplete)HTTP status 503
+
+The Workspace was created, but some of what the request asked for did not take effect, or may not have. Don't send the create again. The error's `message` says what to do with the Workspace at `workspace_id`.
 
 Create Workspace
 
@@ -19574,6 +20736,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -19603,6 +20769,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -19850,7 +21020,7 @@ external_key_id: string or null
 
 
 
-ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same AWS account and Region as the Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same.
+ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same.
 
 name: string
 
@@ -19902,6 +21072,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -19937,6 +21111,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -20111,6 +21289,20 @@ One of the following:
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [workspace_member_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_member_limit_exceeded)HTTP status 400
+
+The workspace has reached the member limit that Anthropic set for it.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Create Workspace Member
 
 cURL
@@ -20130,6 +21322,8 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 
 Response 200
 
+
+
 
 
 ```python
@@ -20144,6 +21338,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -20330,6 +21526,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -20351,6 +21551,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -20447,6 +21651,16 @@ workspace_id: string
 
 ID of the Workspace.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Delete Workspace Member
 
 cURL
@@ -20462,6 +21676,8 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 
 Response 200
 
+
+
 
 
 ```python
@@ -20475,6 +21691,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -20618,6 +21836,8 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 
 Response 200
 
+
+
 
 
 ```python
@@ -20632,6 +21852,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -20794,6 +22016,20 @@ One of the following:
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [workspace_member_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_member_limit_exceeded)HTTP status 400
+
+The workspace has reached the member limit that Anthropic set for it.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update Workspace Member
 
 cURL
@@ -20812,6 +22048,8 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 
 Response 200
 
+
+
 
 
 ```python
@@ -20826,6 +22064,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -21217,7 +22457,7 @@ type: string
 
 
 
-The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
+The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute_cache_aware`).
 
 org_limit: number or null
 
@@ -21311,6 +22551,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/rate_li
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -21347,6 +22591,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -21458,7 +22706,7 @@ type: [WorkspaceRateLimitType](https://platform.claude.com/docs/en/api/http/orga
 
 
 
-Rate limiter type.
+Rate limiter type. `input_tokens_per_minute` counts every input token, cache reads included. `input_tokens_per_minute_cache_aware` does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an `input_tokens_per_minute` limit, it can reject requests that read mostly from the cache while the organization's limit still has room.
 
 One of the following:
 
@@ -21518,6 +22766,16 @@ WorkspaceRateLimit object{ type: "workspace_rate_limit", group, limits, 3 more 
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Set Workspace Rate Limits
 
 cURL
@@ -21540,6 +22798,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/rate_li
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -21572,6 +22834,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -21668,7 +22934,7 @@ WorkspaceRateLimitType = "fast_itpmca" or "fast_otpm" or "input_tokens_per_minut
 
 
 
-Rate limiter type.
+Rate limiter type. `input_tokens_per_minute` counts every input token, cache reads included. `input_tokens_per_minute_cache_aware` does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an `input_tokens_per_minute` limit, it can reject requests that read mostly from the cache while the organization's limit still has room.
 
 One of the following:
 
@@ -21720,7 +22986,7 @@ type: [WorkspaceRateLimitType](https://platform.claude.com/docs/en/api/http/orga
 
 
 
-Rate limiter type.
+Rate limiter type. `input_tokens_per_minute` counts every input token, cache reads included. `input_tokens_per_minute_cache_aware` does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an `input_tokens_per_minute` limit, it can reject requests that read mostly from the cache while the organization's limit still has room.
 
 One of the following:
 
@@ -21865,6 +23131,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -21893,6 +23163,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -22077,6 +23351,16 @@ One of the following:
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Create Service Account Workspace Member
 
 cURL
@@ -22089,12 +23373,14 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/service
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "service_account_id": "service_account_id",
+          "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
           "workspace_role": "workspace_admin"
         }'
 ```
 
 Response 200
+
+
 
 
 
@@ -22112,6 +23398,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -22292,6 +23580,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/service
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -22313,6 +23605,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -22411,6 +23707,16 @@ workspace_id: string
 
 Tagged workspace ID (`wrkspc_...`) named in the delete request.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Delete Service Account Workspace Member
 
 cURL
@@ -22426,6 +23732,8 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/service
 
 Response 200
 
+
+
 
 
 ```python
@@ -22439,6 +23747,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -22594,6 +23904,8 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/service
 
 Response 200
 
+
+
 
 
 ```python
@@ -22610,6 +23922,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -22782,6 +24096,16 @@ One of the following:
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update Service Account Workspace Member
 
 cURL
@@ -22800,6 +24124,8 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/service
 
 Response 200
 
+
+
 
 
 ```python
@@ -22816,6 +24142,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 
@@ -23036,7 +24364,7 @@ external_key_id: optional string
 
 
 
-ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same AWS account and Region as the Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same.
+ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same.
 
 
 
@@ -23070,6 +24398,48 @@ Workspace object{ type: "workspace", id, archived_at, 8 more }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [external_key_validation_failed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed)HTTP status 400
+
+The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
+
+error code [external_key_validation_timed_out](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_timed_out)HTTP status 400
+
+Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
+
+error code [key_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch)HTTP status 400
+
+After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+error code [storage_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_profile_mismatch)HTTP status 400
+
+The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
+
+error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
+
+error code [workspace_policy_violation](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_policy_violation)HTTP status 400
+
+The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+error code [external_key_changed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed)HTTP status 409
+
+The external key changed while the request was validating it. Send the request again.
+
+error code [change_outcome_unknown](https://platform.claude.com/docs/en/api/http/organization#change_outcome_unknown)HTTP status 503
+
+Some of the request's changes may have been saved and others not. Send the same request again to finish it; changes already saved aren't repeated.
+
 Update Workspace
 
 cURL
@@ -23094,6 +24464,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -23123,6 +24497,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 
@@ -23391,8 +24769,6 @@ KeyProfileMismatchErrorDetails object{ error_code }
 
 
 
-After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
-
 error_code: "key_profile_mismatch"
 
 
@@ -23423,9 +24799,51 @@ One of the following:
 
 
 
+StorageAttachedDuringArchiveErrorDetails object{ error_code }
+
+
+
+error_code: "storage_attached_during_archive"
+
+
+
+
+
+StorageProfileMismatchErrorDetails object{ error_code, field }
+
+
+
+error_code: "storage_profile_mismatch"
+
+
+
+field: string
+
+
+
+The storage setting that doesn't match the Workspace's user profile.
+
+
+
 Workspace object{ type: "workspace", id, archived_at, 8 more }
 
 
+
+
+
+WorkspaceCreatedIncompleteErrorDetails object{ error_code, workspace_id }
+
+
+
+error_code: "workspace_created_incomplete"
+
+
+
+workspace_id: string
+
+
+
+ID of the Workspace the request created.
 
 
 
@@ -23493,8 +24911,6 @@ WorkspaceMemberLimitExceededErrorDetails object{ error_code }
 
 
 
-The workspace has reached the member limit that Anthropic set for it.
-
 error_code: "workspace_member_limit_exceeded"
 
 
@@ -23509,8 +24925,6 @@ WorkspacePolicyViolationErrorDetails object{ error_code, field }
 
 
 
-The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
-
 error_code: "workspace_policy_violation"
 
 
@@ -23519,7 +24933,7 @@ field: [WorkspacePolicyField](https://platform.claude.com/docs/en/api/http/organ
 
 
 
-The request field the broken rule applies to.
+The request field the broken rule applies to. Other values may be returned.
 
 
 
@@ -23548,6 +24962,134 @@ One of the following:
 "workspace_user"
 
 
+
+##### Errors
+
+
+
+"key_profile_mismatch"⁠HTTP status 400
+
+
+
+After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+
+
+details: [KeyProfileMismatchErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch_error_details) { error_code }
+
+
+
+error_code: "key_profile_mismatch"
+
+
+
+
+
+"storage_profile_mismatch"⁠HTTP status 400
+
+
+
+The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
+
+
+
+details: [StorageProfileMismatchErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_profile_mismatch_error_details) { error_code, field }
+
+
+
+error_code: "storage_profile_mismatch"
+
+
+
+field: string
+
+
+
+The storage setting that doesn't match the Workspace's user profile.
+
+
+
+"workspace_member_limit_exceeded"⁠HTTP status 400
+
+
+
+The workspace has reached the member limit that Anthropic set for it.
+
+
+
+details: [WorkspaceMemberLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_member_limit_exceeded_error_details) { error_code }
+
+
+
+error_code: "workspace_member_limit_exceeded"
+
+
+
+
+
+"workspace_policy_violation"⁠HTTP status 400
+
+
+
+The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
+
+
+
+details: [WorkspacePolicyViolationErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_policy_violation_error_details) { error_code, field }
+
+
+
+error_code: "workspace_policy_violation"
+
+
+
+field: [WorkspacePolicyField](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_policy_field)
+
+
+
+The request field the broken rule applies to. Other values may be returned.
+
+
+
+"storage_attached_during_archive"⁠HTTP status 409
+
+
+
+The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+
+
+
+details: [StorageAttachedDuringArchiveErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_attached_during_archive_error_details) { error_code }
+
+
+
+error_code: "storage_attached_during_archive"
+
+
+
+
+
+"workspace_created_incomplete"⁠HTTP status 503
+
+
+
+The Workspace was created, but some of what the request asked for did not take effect, or may not have. Don't send the create again. The error's `message` says what to do with the Workspace at `workspace_id`.
+
+
+
+details: [WorkspaceCreatedIncompleteErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_created_incomplete_error_details) { error_code, workspace_id }
+
+
+
+error_code: "workspace_created_incomplete"
+
+
+
+workspace_id: string
+
+
+
+ID of the Workspace the request created.
 
 #### Workspaces[Rate Limits](https://platform.claude.com/docs/en/api/http/organization/workspaces/rate_limits)
 
@@ -23652,11 +25194,19 @@ Retrieve information about the organization associated with the authenticated AP
 
 
 
-ConcurrentMembershipChangeErrorDetails object{ error_code }
+ChangeOutcomeUnknownErrorDetails object{ error_code }
 
 
 
-Another change to the organization's members is in progress. Retry the request once it completes.
+error_code: "change_outcome_unknown"
+
+
+
+
+
+ConcurrentMembershipChangeErrorDetails object{ error_code }
+
+
 
 error_code: "concurrent_membership_change"
 
@@ -23667,8 +25217,6 @@ error_code: "concurrent_membership_change"
 OrgMemberLimitExceededErrorDetails object{ error_code }
 
 
-
-The organization has reached the member limit that Anthropic set for it. Pending invites count toward the limit.
 
 error_code: "org_member_limit_exceeded"
 
@@ -23758,9 +25306,81 @@ RBACRoleNotFoundErrorDetails object{ error_code }
 
 
 
+error_code: "rbac_role_not_found"
+
+
+
+##### Errors
+
+
+
+"org_member_limit_exceeded"⁠HTTP status 400
+
+
+
+The organization has reached the member limit that Anthropic set for it. Pending invites count toward the limit.
+
+
+
+details: [OrgMemberLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/organization#org_member_limit_exceeded_error_details) { error_code }
+
+
+
+error_code: "org_member_limit_exceeded"
+
+
+
+
+
+"rbac_role_not_found"⁠HTTP status 404
+
+
+
 No RBAC Role with this ID was found.
 
+
+
+details: [RBACRoleNotFoundErrorDetails](https://platform.claude.com/docs/en/api/http/organization#rbac_role_not_found_error_details) { error_code }
+
+
+
 error_code: "rbac_role_not_found"
+
+
+
+
+
+"concurrent_membership_change"⁠HTTP status 409
+
+
+
+Another change to the organization's members is in progress. Retry the request once it completes.
+
+
+
+details: [ConcurrentMembershipChangeErrorDetails](https://platform.claude.com/docs/en/api/http/organization#concurrent_membership_change_error_details) { error_code }
+
+
+
+error_code: "concurrent_membership_change"
+
+
+
+
+
+"change_outcome_unknown"⁠HTTP status 503
+
+
+
+Some of the request's changes may have been saved and others not. Send the same request again to finish it; changes already saved aren't repeated.
+
+
+
+details: [ChangeOutcomeUnknownErrorDetails](https://platform.claude.com/docs/en/api/http/organization#change_outcome_unknown_error_details) { error_code }
+
+
+
+error_code: "change_outcome_unknown"
 
 
 

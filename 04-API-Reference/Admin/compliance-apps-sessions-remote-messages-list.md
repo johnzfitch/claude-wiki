@@ -2,7 +2,7 @@
 title: "Retrieve remote session messages - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/messages/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:26:13Z"
+fetched_at: "2026-11-24T06:26:13Z"
 tags: ["api"]
 ---
 
@@ -33,7 +33,7 @@ API version 2026-10-21
 
 GET/v1/compliance/apps/sessions/remote/{claude_remote_session_id}/messages
 
-Retrieve one remote session's transcript: user prompts, assistant responses, and tool calls and results. Thinking blocks and images are not included.
+Retrieve one remote session's transcript: user prompts, assistant responses, and tool calls and results. Thinking blocks and images are not included. Some notes for the assistant that Claude's apps add to a user's message, without showing them to the user, are withheld: such a `text` block is returned empty with `added_as_context: true`. Other added text is returned in full.
 
 Messages are returned oldest first by default; pass `order=desc` to reverse. Pagination uses the same `page`/`next_page` scheme as the list endpoint, with at most `limit` messages per page (default 100, maximum 1000); keep paginating until `next_page` is null. `tool_use_input_max_bytes` and `tool_result_max_bytes` cap how many bytes of each tool-use input and each tool-result text item are returned; a block shortened by either cap carries `truncated: true`.
 
@@ -165,7 +165,7 @@ One of the following:
 
 
 
-Text object{ type: "text", text, truncated }
+Text object{ type: "text", added_as_context, text, truncated }
 
 
 
@@ -179,11 +179,21 @@ type: "text"
 
 defaulttext
 
+
+
+added_as_context: boolean
+
+
+
+True when the server recognized this text block, by its exact wording, as a note that a Claude app adds to a user's message for the assistant, and withheld it: `text` is then empty. The match is on the text alone, so it does not prove that an app wrote the block. False does not mean that the user typed the text: other added text, including some of the apps' notes, is exported in full. Always false on assistant messages.
+
+defaultfalse
+
 text: string
 
 
 
-Text content from the user or the assistant
+Text content from the user or the assistant. Empty when the text is withheld: see `added_as_context`.
 
 
 
@@ -473,6 +483,10 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/remote/$CLAUDE_REMOTE
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -482,6 +496,7 @@ Response 200
       "id": "id",
       "content": [
         {
+          "added_as_context": true,
           "text": "text",
           "truncated": true,
           "type": "text"
@@ -519,6 +534,10 @@ Response 200
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -528,6 +547,7 @@ Response 200
       "id": "id",
       "content": [
         {
+          "added_as_context": true,
           "text": "text",
           "truncated": true,
           "type": "text"

@@ -2,7 +2,7 @@
 title: "Get started with self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:12Z"
+fetched_at: "2026-11-28T06:36:25Z"
 tags: ["agents", "api"]
 ---
 
@@ -20,7 +20,7 @@ Start self-hosted Claude Managed Agents on one machine with Docker Compose and r
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
 
 In this quickstart, you start self-hosted Claude Managed Agents on one machine with Docker Compose. The Compose stack is the server, its PostgreSQL database, and a set of workers that run each session in a sandbox container of its own. You then chat with an agent from your terminal and confirm that its tool calls ran in a sandbox container. You can then open the session in the [console on your server](managed-agents-self-hosted-console.md).
 
@@ -42,7 +42,7 @@ Run in
 
 ## Prerequisites
 
-- **The release archive:** To request access to the download, contact your Anthropic account team.
+- **The release archive:** To request access to the download, contact your Anthropic account team. If your organization already has access, follow the note at the top of this page.
 - **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](playground.md).
 - **Docker:** The [latest version of Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin (`docker compose`, not the older `docker-compose`).
 - **A host with at least two CPUs:** x86-64 or Arm. On a smaller host, set `CMA_SANDBOX_CPUS` to its CPU count when you create `.env`.
@@ -55,7 +55,7 @@ Run in
 
     ### Extract the archive
 
-    Extract the archive, and work from its `compose` directory. In the command, replace `<archive>` with your archive’s name, without `.tar.gz`.
+    Extract the archive and work from its `compose` directory. In the command, replace `<archive>` with your archive’s name, without `.tar.gz`.
 
     ``` shiki
     tar -xzf <archive>.tar.gz && cd <archive>/compose
@@ -193,7 +193,7 @@ Create an agent and chat with it from your terminal with the `ant` CLI.
 
     The command opens a [chat view](cli-sdks-libraries-cli-sessions-connect.md) of the session. Send this message:
 
-    ``` block
+    ```
     Run `hostname` with the bash tool and tell me the output.
     ```
 
@@ -264,6 +264,7 @@ The command deletes the containers and keeps the database. To also delete the da
 
 ## Troubleshooting
 
+- **`docker compose up` stops with `required variable CMA_PG_USER is missing a value`:** On a new install, add the line `CMA_PG_USER=cma_server` to `.env`, and run `docker compose up --build -d` again. To upgrade a stack, don’t add the line. See [If the upgrade fails](managed-agents-self-hosted-upgrade.md#if-the-upgrade-fails).
 - **Your archive has no `compose` directory:** The archive holds an earlier release, and this page’s commands don’t match it. Ask your Anthropic account team for the current release. To move a running deployment to the current release, see [Upgrade self-hosted Claude Managed Agents](managed-agents-self-hosted-upgrade.md).
 - **The server never comes up:** Run `docker compose logs migrate`. The one-time `migrate` container creates the database tables. It must exit with status `0` before the server starts.
 - **The readiness check stays `degraded`, or every turn fails:** If you ran `docker compose up` in a terminal where `ANTHROPIC_BASE_URL` is `http://127.0.0.1:8400`, the server calls itself instead of the Claude API. Run `docker compose up -d` again in the first terminal, where the variable isn’t set. Otherwise, the server log shows what failed. To read it, run `docker compose logs -f cma-server` again.

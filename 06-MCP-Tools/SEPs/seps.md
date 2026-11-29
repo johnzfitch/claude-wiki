@@ -2,8 +2,8 @@
 title: "Specification Enhancement Proposals (SEPs) - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/seps"
 category: "06-MCP-Tools/SEPs"
-fetched_at: "2026-10-30T06:26:41Z"
-last_modified: "Thu, 29 Oct 2026 18:14:38 GMT"
+fetched_at: "2026-11-20T06:25:46Z"
+last_modified: "Fri, 20 Nov 2026 06:24:54 GMT"
 tags: ["mcp", "mcp-seps"]
 ---
 
@@ -29,21 +29,16 @@ Specification Enhancement Proposals (SEPs) are the primary mechanism for proposi
 
 Learn how to submit your own Specification Enhancement Proposal
 
+## [](#summary)Summary
 
-[​](#summary)
-
-Summary
-
+- **Final**: 45
 - **Accepted**: 1
-- **Final**: 44
 
-
-[​](#all-seps)
-
-All SEPs
+## [](#all-seps)All SEPs
 
 | SEP | Title | Status | Type | Created |
 |----|----|----|----|----|
+| [SEP-3415](seps-3415-events-extension.md) | Events Extension | Final | Extensions Track | 2026-10-05 |
 | [SEP-3398](seps-3398-release-cycle-updates.md) | Release Cycle Updates | Accepted | Process | 2026-09-17 |
 | [SEP-3392](seps-3392-extension-lifecycle.md) | Extension Lifecycle | Final | Process | 2026-09-25 |
 | [SEP-2663](seps-2663-tasks-extension.md) | Tasks Extension | Final | Extensions Track | 2026-04-27 |
@@ -90,10 +85,7 @@ All SEPs
 | [SEP-932](seps-932-model-context-protocol-governance.md) | Model Context Protocol Governance | Final | Process | 2025-07-08 |
 | [SEP-414](seps-414-request-meta.md) | Document OpenTelemetry Trace Context Propagation Conventions | Final | Standards Track | 2025-04-25 |
 
-
-[​](#sep-status-definitions)
-
-SEP Status Definitions
+## [](#sep-status-definitions)SEP Status Definitions
 
 | Status     | Definition                                               |
 |------------|----------------------------------------------------------|

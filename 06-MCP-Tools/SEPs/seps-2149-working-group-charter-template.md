@@ -2,11 +2,14 @@
 title: "SEP-2149: MCP Group Governance and Charter Template - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/seps/2149-working-group-charter-template"
 category: "06-MCP-Tools/SEPs"
-fetched_at: "2026-08-02T05:39:29Z"
-tags: ["mcp", "mcp-seps"]
+fetched_at: "2026-11-22T06:25:53Z"
+last_modified: "Sun, 22 Nov 2026 00:31:30 GMT"
+tags: ["mcp", "mcp-seps", "security"]
 ---
 
 ## On this page
+
+Back to top
 
 - [Abstract](#abstract)
 - [Motivation](#motivation)
@@ -59,30 +62,24 @@ FinalProcess
 
 This SEP has reached Final status and is preserved as a historical record of the design as accepted. Changes made to the protocol after finalization are not reflected here. Refer to the [current specification](https://modelcontextprotocol.io/specification/latest) and its changelog for authoritative requirements.
 
-| Field         | Value                                                                                                                        |
-|---------------|------------------------------------------------------------------------------------------------------------------------------|
-| **SEP**       | 2149                                                                                                                         |
-| **Title**     | MCP Group Governance and Charter Template                                                                                    |
-| **Status**    | Final                                                                                                                        |
-| **Type**      | Process                                                                                                                      |
-| **Created**   | 2025-01-15                                                                                                                   |
+| Field | Value |
+|----|----|
+| **SEP** | 2149 |
+| **Title** | MCP Group Governance and Charter Template |
+| **Status** | Final |
+| **Type** | Process |
+| **Created** | 2025-01-15 |
 | **Author(s)** | David Soria Parra ([@dsp-ant](https://github.com/dsp-ant)), Sarah Novotny ([@sarahnovotny](https://github.com/sarahnovotny)) |
-| **Sponsor**   | David Soria Parra ([@dsp-ant](https://github.com/dsp-ant))                                                                   |
-| **PR**        | [\#2149](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2149)                                             |
+| **Sponsor** | David Soria Parra ([@dsp-ant](https://github.com/dsp-ant)) |
+| **PR** | [\#2149](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2149) |
 
 ------------------------------------------------------------------------
 
-
-[​](#abstract)
-
-Abstract
+## [](#abstract)Abstract
 
 This SEP establishes governance rules and a standardized charter template for MCP’s two collaborative group types: **Working Groups (WGs)** and **Interest Groups (IGs)**. Working Groups produce concrete deliverables — SEPs, implementations, and code. Interest Groups facilitate discussion and knowledge-sharing to identify problems and gather requirements. The governance rules define the requirements that all groups must follow, with lighter expectations for IGs where appropriate. The charter template defines the structure each group uses to document its specific mission, scope, leadership, and work. Together they address community feedback about unclear authority delegation and inconsistent processes across groups. This SEP is a companion to [SEP-2148: MCP Contributor Ladder](seps-2148-contributor-ladder.md), which defines the org-wide contributor roles (Member, Maintainer, Core Maintainer, Lead Maintainer) referenced throughout this document. Group leadership roles intersect with the contributor ladder: WG Leads and IG Facilitators must hold at least Member status on the ladder, and group participation is a recognized pathway to ladder advancement.
 
-
-[​](#motivation)
-
-Motivation
+## [](#motivation)Motivation
 
 Community interviews and feedback identified several challenges with the current group structure:
 
@@ -95,10 +92,7 @@ Community interviews and feedback identified several challenges with the current
 
 A standardized charter template and shared governance rules address these issues by establishing consistent processes across all groups while requiring each group to explicitly define its specific scope and boundaries.
 
-
-[​](#specification)
-
-Specification
+## [](#specification)Specification
 
 MCP maintains two types of collaborative groups:
 
@@ -112,17 +106,11 @@ This specification has two parts:
 
 ------------------------------------------------------------------------
 
-
-[​](#part-1-group-governance)
-
-Part 1: Group Governance
+### [](#part-1-group-governance)Part 1: Group Governance
 
 The following rules apply to all MCP Working Groups and Interest Groups. Individual charters cannot override these requirements. Where rules differ between WGs and IGs, this is noted explicitly.
 
-
-[​](#1-1-leadership)
-
-1.1 Leadership
+#### [](#1-1-leadership)1.1 Leadership
 
 Each group has one or more **Leads** (referred to as **Facilitators** for Interest Groups). **Requirements for all Leads and Facilitators:**
 
@@ -136,10 +124,7 @@ Each group has one or more **Leads** (referred to as **Facilitators** for Intere
 
 - Commitment to 2-3 hours/week for WG activities
 
-
-[​](#1-2-leadership-responsibilities)
-
-1.2 Leadership Responsibilities
+#### [](#1-2-leadership-responsibilities)1.2 Leadership Responsibilities
 
 **All Leads are responsible for:**
 
@@ -159,19 +144,16 @@ Each group has one or more **Leads** (referred to as **Facilitators** for Intere
 - Solicit feedback from one or more Core Maintainers on the general direction of the group on a continuous basis
 - Provide quarterly status updates to the Community and Core Maintainer Group
 
-
-[​](#1-3-participation-levels)
-
-1.3 Participation Levels
+#### [](#1-3-participation-levels)1.3 Participation Levels
 
 All groups use the following participation tiers. Note that **WG Member** is a group-specific participation level distinct from the org-wide **Member** role defined in the [Contributor Ladder](seps-2148-contributor-ladder.md) — an individual may be a WG Member in a specific group without holding org-wide Member status, and vice versa.
 
-| Level                | Description                                       | Privileges                                                         |
-|----------------------|---------------------------------------------------|--------------------------------------------------------------------|
-| **Observer**         | Anyone interested in following the group’s work   | Read access, may attend meetings, limited discussion participation |
-| **Participant**      | Active contributor to group discussions           | Can propose agenda items, participate in async votes               |
-| **WG Member**        | Sustained contributor with demonstrated expertise | Counted for quorum (WGs only)                                      |
-| **Lead/Facilitator** | Operational leadership of the group               | Sets agenda, facilitates, escalates                                |
+| Level | Description | Privileges |
+|----|----|----|
+| **Observer** | Anyone interested in following the group’s work | Read access, may attend meetings, limited discussion participation |
+| **Participant** | Active contributor to group discussions | Can propose agenda items, participate in async votes |
+| **WG Member** | Sustained contributor with demonstrated expertise | Counted for quorum (WGs only) |
+| **Lead/Facilitator** | Operational leadership of the group | Sets agenda, facilitates, escalates |
 
 Interest Groups primarily operate with Observers, Participants, and Facilitators. IGs may adopt the WG Member tier if their work warrants formal decision-making, but are not required to. **Becoming a WG Member (WGs, and IGs that adopt the WG Member tier):**
 
@@ -187,10 +169,7 @@ Interest Groups primarily operate with Observers, Participants, and Facilitators
 
 **Active vs. Emeritus:** WG Members who do not participate for 3 consecutive months are moved to emeritus status and may return by demonstrating renewed participation.
 
-
-[​](#1-4-decision-making-process)
-
-1.4 Decision-Making Process
+#### [](#1-4-decision-making-process)1.4 Decision-Making Process
 
 This section applies primarily to Working Groups, which make binding decisions (consensus on technical designs, spec changes, etc.). Interest Groups typically operate by rough consensus in discussions and do not make binding decisions — their output is recommendations, problem statements, and use cases. IGs that adopt the WG Member tier may use this process for internal decisions. **WG Consensus** is achieved through the following progression. Each step is attempted before moving to the next: **Step 1: Lazy Consensus (default)**
 
@@ -214,10 +193,7 @@ Voting rules:
 
 **Step 3: Escalation (when voting does not resolve)** If a vote fails to resolve the matter (no quorum, does not pass, or the result is contested), the Lead escalates to Core Maintainers following the escalation path defined below.
 
-
-[​](#1-5-escalation-path)
-
-1.5 Escalation Path
+#### [](#1-5-escalation-path)1.5 Escalation Path
 
 For technical and design disagreements within a group’s scope, groups should resolve disagreements locally before involving Core Maintainers. For WGs, this means using the decision-making progression (lazy consensus → vote → escalation). For IGs, the Facilitator should attempt to find rough consensus before escalating. Some disagreements are not appropriate for group-level resolution and should be escalated directly to Core Maintainers:
 
@@ -235,10 +211,7 @@ When escalation is necessary:
 4.  The designated CM either: (a) provides binding guidance, (b) requests more information, or (c) recommends the full Core Maintainer group deliberate
 5.  Timeline: Escalations should receive initial response within 5 business days
 
-
-[​](#1-6-meeting-requirements)
-
-1.6 Meeting Requirements
+#### [](#1-6-meeting-requirements)1.6 Meeting Requirements
 
 Leads determine meeting frequency, format, and duration based on the group’s current needs and lifecycle stage. There is no fixed cadence requirement — a WG near a specification release may meet weekly, while an IG in early exploration may meet monthly or work primarily asynchronously. Regardless of format or frequency, all group meetings must:
 
@@ -249,24 +222,18 @@ Leads determine meeting frequency, format, and duration based on the group’s c
 
 Leads should actively involve WG Members and Participants in operational duties such as preparing agendas, taking meeting notes, and facilitating discussions.
 
-
-[​](#1-7-communication-channels)
-
-1.7 Communication Channels
+#### [](#1-7-communication-channels)1.7 Communication Channels
 
 All groups use the following channels:
 
-| Channel                              | Purpose                        | Response Expectation |
-|--------------------------------------|--------------------------------|----------------------|
-| Discord `#{name}-wg` or `#{name}-ig` | Quick questions, coordination  | Best effort          |
-| GitHub Discussions                   | Long-form technical discussion | Weekly triage        |
+| Channel | Purpose | Response Expectation |
+|----|----|----|
+| Discord `#{name}-wg` or `#{name}-ig` | Quick questions, coordination | Best effort |
+| GitHub Discussions | Long-form technical discussion | Weekly triage |
 
 In addition to Discord, groups can establish a discussion category in the [GitHub Discussions](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/). Leads will be granted the appropriate roles to manage and moderate discussions.
 
-
-[​](#1-8-reporting)
-
-1.8 Reporting
+#### [](#1-8-reporting)1.8 Reporting
 
 **Working Groups** provide quarterly updates (end of January, April, July, October) including:
 
@@ -278,10 +245,7 @@ In addition to Discord, groups can establish a discussion category in the [GitHu
 
 The quarterly updates are provided as a document posted in the [GitHub Discussions](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/) category of the Working Group. They are optionally discussed with the Core Maintainers in a core maintainer meeting. **Interest Groups** do not have formal reporting requirements but should keep their charter and member list current.
 
-
-[​](#1-9-lifecycle)
-
-1.9 Lifecycle
+#### [](#1-9-lifecycle)1.9 Lifecycle
 
 **Working Group Formation:**
 
@@ -292,7 +256,7 @@ The quarterly updates are provided as a document posted in the [GitHub Discussio
 
 **Interest Group Formation:**
 
-- Fill out the creation template in the `#wg-ig-group-creation` channel on [Discord](https://discord.gg/6CSzBmMkjX)
+- Fill out the creation template in the `#wg-ig-group-creation` channel on [Discord](https://discord.gg/modelcontextprotocol)
 - A Core Maintainer reviews the proposal; the IG and its Facilitator(s) must be sponsored by at least two Core Maintainers or one Lead Maintainer
 - Once sponsored, the Facilitator(s) organize the IG and create a charter
 
@@ -302,10 +266,7 @@ The quarterly updates are provided as a document posted in the [GitHub Discussio
 - **IGs**: Core Maintainers or Lead Maintainers may retire an IG that is no longer active or needed.
 - In both cases, documentation is archived and channels are marked inactive.
 
-
-[​](#1-10-charter-amendments)
-
-1.10 Charter Amendments
+#### [](#1-10-charter-amendments)1.10 Charter Amendments
 
 Changes to a group’s charter (WG or IG) require:
 
@@ -314,24 +275,15 @@ Changes to a group’s charter (WG or IG) require:
 
 ------------------------------------------------------------------------
 
-
-[​](#part-2-charter-template)
-
-Part 2: Charter Template
+### [](#part-2-charter-template)Part 2: Charter Template
 
 Every MCP Working Group and Interest Group must maintain a charter document following this template structure. Charters are stored as MDX files at `docs/community/<group-name>/charter.mdx` in the modelcontextprotocol repository and added to the `docs/docs.json` file. A copyable version of this template is published at [`docs/community/charter-template.mdx`](../Community/community-charter-template.md). The charter captures information specific to each group. Governance rules from Part 1 apply automatically and do not need to be repeated in the charter. Sections marked **(WG only)** are required for Working Groups but optional for Interest Groups.
 
-
-[​](#1-group-type)
-
-1. Group Type
+#### [](#1-group-type)1. Group Type
 
 State whether this is a **Working Group** or an **Interest Group**.
 
-
-[​](#2-mission-statement)
-
-2. Mission Statement
+#### [](#2-mission-statement)2. Mission Statement
 
 A 2-3 sentence summary of the group’s purpose, articulating:
 
@@ -348,10 +300,7 @@ A 2-3 sentence summary of the group’s purpose, articulating:
 
 > The Enterprise IG explores the challenges of deploying MCP in enterprise environments, gathering use cases and requirements to inform future specification work.
 
-
-[​](#3-scope)
-
-3. Scope
+#### [](#3-scope)3. Scope
 
 **In Scope**: Enumerated responsibilities. For WGs, this includes:
 
@@ -367,10 +316,7 @@ For IGs, this includes:
 
 **Out of Scope**: Explicit statements of what is NOT within the group’s purview to prevent mission creep. **Related Groups**: List of other WGs or IGs with intersecting work and nature of overlap.
 
-
-[​](#4-leadership)
-
-4. Leadership
+#### [](#4-leadership)4. Leadership
 
 **Leads/Facilitators** table with:
 
@@ -378,49 +324,37 @@ For IGs, this includes:
 
 Leadership requirements and responsibilities are defined in the governance rules (Sections 1.1 and 1.2).
 
-
-[​](#5-authority-&-decision-rights-wg-only)
-
-5. Authority & Decision Rights (WG only)
+#### [](#5-authority-&-decision-rights-wg-only)5. Authority & Decision Rights (WG only)
 
 Each WG must explicitly define its decision authority. The decision-making process and escalation path are defined in the governance rules (Sections 1.4 and 1.5). This section documents which decisions the WG can make at which authority level. *Example:*
 
-| Decision Type                       | Authority Level                                        |
-|-------------------------------------|--------------------------------------------------------|
-| Meeting logistics & scheduling      | WG Leads (autonomous)                                  |
-| Proposal prioritization within WG   | WG Leads (autonomous)                                  |
-| SEP triage & closure (in scope)     | WG Leads (autonomous, with documented rationale)       |
-| Technical design within scope       | WG consensus                                           |
-| Spec changes (additive)             | WG consensus → Core Maintainer approval                |
+| Decision Type | Authority Level |
+|----|----|
+| Meeting logistics & scheduling | WG Leads (autonomous) |
+| Proposal prioritization within WG | WG Leads (autonomous) |
+| SEP triage & closure (in scope) | WG Leads (autonomous, with documented rationale) |
+| Technical design within scope | WG consensus |
+| Spec changes (additive) | WG consensus → Core Maintainer approval |
 | Spec changes (breaking/fundamental) | WG consensus → Core Maintainer approval + wider review |
-| Scope expansion                     | Core Maintainer approval required                      |
-| WG Member approval                  | WG Member sponsors                                     |
+| Scope expansion | Core Maintainer approval required |
+| WG Member approval | WG Member sponsors |
 
 IGs do not make binding decisions and do not need this section.
 
-
-[​](#6-membership)
-
-6. Membership
+#### [](#6-membership)6. Membership
 
 List current group members and their participation levels, if any. Leave out if no members exist yet. Participation tiers and membership criteria are defined in the governance rules (Section 1.3).
 
-
-[​](#7-operations)
-
-7. Operations
+#### [](#7-operations)7. Operations
 
 Document the group’s current meeting approach. Meeting requirements and communication channels are defined in the governance rules (Sections 1.6 and 1.7). *Example:*
 
-| Meeting         | Frequency       | Duration | Purpose                               |
-|-----------------|-----------------|----------|---------------------------------------|
-| Working Session | Weekly/Biweekly | 60 min   | Technical discussion, proposal review |
-| Office Hours    | Monthly         | 30 min   | Open Q&A for newcomers and observers  |
+| Meeting | Frequency | Duration | Purpose |
+|----|----|----|----|
+| Working Session | Weekly/Biweekly | 60 min | Technical discussion, proposal review |
+| Office Hours | Monthly | 30 min | Open Q&A for newcomers and observers |
 
-
-[​](#8-deliverables-&-success-metrics-wg-only)
-
-8. Deliverables & Success Metrics (WG only)
+#### [](#8-deliverables-&-success-metrics-wg-only)8. Deliverables & Success Metrics (WG only)
 
 **Active Work Items:**
 
@@ -430,36 +364,21 @@ Document the group’s current meeting approach. Meeting requirements and commun
 
 **Success Criteria:** Measurable outcomes for WG success. Quarterly reporting requirements are defined in the governance rules (Section 1.8). IGs do not track formal deliverables but may list current discussion topics or planned outputs (problem statements, recommendations, etc.) in their charter.
 
-
-[​](#9-changelog)
-
-9. Changelog
+#### [](#9-changelog)9. Changelog
 
 Track charter versions with date and changes.
 
+## [](#rationale)Rationale
 
-[​](#rationale)
-
-Rationale
-
-
-[​](#why-separate-governance-from-charter-template)
-
-Why Separate Governance from Charter Template?
+### [](#why-separate-governance-from-charter-template)Why Separate Governance from Charter Template?
 
 Separating fixed governance rules from the per-group charter template makes it clear what is consistent across all groups (decision-making, membership tiers, escalation) versus what each group defines for itself (scope, leadership roster, deliverables). This prevents groups from accidentally diverging on process while preserving flexibility where it matters.
 
-
-[​](#why-cover-both-wgs-and-igs)
-
-Why Cover Both WGs and IGs?
+### [](#why-cover-both-wgs-and-igs)Why Cover Both WGs and IGs?
 
 Working Groups and Interest Groups serve different purposes but share common operational needs — leadership, meeting requirements, communication channels, and escalation paths. A unified governance framework ensures consistency while clearly articulating where IGs have lighter requirements (no formal decision authority, no deliverables tracking, no quarterly reporting).
 
-
-[​](#why-a-standardized-template)
-
-Why a Standardized Template?
+### [](#why-a-standardized-template)Why a Standardized Template?
 
 Standardization:
 
@@ -468,17 +387,11 @@ Standardization:
 - Reduces overhead for forming new groups
 - Creates accountability through explicit documentation
 
-
-[​](#why-explicit-authority-tables)
-
-Why Explicit Authority Tables?
+### [](#why-explicit-authority-tables)Why Explicit Authority Tables?
 
 The authority table directly addresses the “unclear authority” feedback. By enumerating decision types and required approvals, WGs and community members know exactly what can be decided autonomously versus what needs escalation. IGs are exempt from this because they produce recommendations, not binding decisions.
 
-
-[​](#why-tiered-participation)
-
-Why Tiered Participation?
+### [](#why-tiered-participation)Why Tiered Participation?
 
 Different engagement levels serve different community needs:
 
@@ -487,10 +400,7 @@ Different engagement levels serve different community needs:
 - **WG Members** take on accountability and get decision rights (primarily WGs)
 - **Leads/Facilitators** provide operational continuity
 
-
-[​](#why-lazy-consensus-as-default)
-
-Why Lazy Consensus as Default?
+### [](#why-lazy-consensus-as-default)Why Lazy Consensus as Default?
 
 Lazy consensus:
 
@@ -501,22 +411,13 @@ Lazy consensus:
 
 Voting is reserved for contested or high-impact decisions.
 
-
-[​](#model-inspiration)
-
-Model Inspiration
+### [](#model-inspiration)Model Inspiration
 
 This template is adapted from Kubernetes governance structures and tailored for MCP’s specific needs identified through community interviews.
 
+## [](#backward-compatibility)Backward Compatibility
 
-[​](#backward-compatibility)
-
-Backward Compatibility
-
-
-[​](#transition-for-existing-groups)
-
-Transition for Existing Groups
+### [](#transition-for-existing-groups)Transition for Existing Groups
 
 Working Groups and Interest Groups that exist at the time this SEP is accepted are grandfathered in — they are recognized as valid groups and do not need to re-apply through the formation process defined in Section 1.9. However, existing groups must create a charter conforming to the template in Part 2 within **8 weeks** of this SEP’s acceptance. During this transition period:
 
@@ -525,17 +426,11 @@ Working Groups and Interest Groups that exist at the time this SEP is accepted a
 - Core Maintainers will review and approve both WG and IG charters
 - Groups that do not produce a charter within 8 weeks will be considered inactive and subject to retirement
 
-
-[​](#security-implications)
-
-Security Implications
+## [](#security-implications)Security Implications
 
 No direct security implications. However, clear authority delegation and decision processes indirectly support security by ensuring decisions are made at appropriate levels with proper accountability.
 
-
-[​](#reference-implementation)
-
-Reference Implementation
+## [](#reference-implementation)Reference Implementation
 
 This SEP is implemented by:
 

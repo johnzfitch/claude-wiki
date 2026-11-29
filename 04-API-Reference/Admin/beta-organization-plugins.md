@@ -2,7 +2,7 @@
 title: "Plugins - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:12Z"
+fetched_at: "2026-11-26T06:25:59Z"
 tags: ["api", "plugins"]
 ---
 
@@ -44,7 +44,7 @@ Retrieve a Plugin by ID.
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
-Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
+Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
 
 ##### [List Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/list)
 
@@ -232,8 +232,6 @@ BetaPluginNameTakenErrorDetails object{ error_code, plugin_id }
 
 
 
-The marketplace already holds this name. `plugin_id` is the Plugin that holds it, and can be absent.
-
 error_code: "plugin_name_taken"
 
 
@@ -374,8 +372,6 @@ BetaRegistrationPendingErrorDetails object{ error_code, plugin_id, plugin_versio
 
 
 
-The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
-
 error_code: "registration_pending"
 
 
@@ -394,8 +390,6 @@ BetaScanFailedErrorDetails object{ error_code, plugin_version_id }
 
 
 
-The version in `plugin_version_id` did not pass its content scan, so it cannot be served.
-
 error_code: "scan_failed"
 
 
@@ -409,8 +403,6 @@ plugin_version_id: string
 BetaScanPendingErrorDetails object{ error_code, plugin_version_id }
 
 
-
-The content scan of the version in `plugin_version_id` is still running. Retry once the scan finishes.
 
 error_code: "scan_pending"
 
@@ -426,13 +418,127 @@ BetaSkillNameTakenErrorDetails object{ error_code, skill_name }
 
 
 
+error_code: "skill_name_taken"
+
+
+
+skill_name: string
+
+
+
+##### Errors
+
+
+
+"scan_failed"⁠HTTP status 400
+
+
+
+The version in `plugin_version_id` did not pass its content scan, so it cannot be served.
+
+
+
+details: [BetaScanFailedErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_scan_failed_error_details) { error_code, plugin_version_id }
+
+
+
+error_code: "scan_failed"
+
+
+
+plugin_version_id: string
+
+
+
+
+
+"plugin_name_taken"⁠HTTP status 409
+
+
+
+The marketplace already holds this name. `plugin_id` is the Plugin that holds it, and can be absent.
+
+
+
+details: [BetaPluginNameTakenErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_plugin_name_taken_error_details) { error_code, plugin_id }
+
+
+
+error_code: "plugin_name_taken"
+
+
+
+plugin_id: optional string or null
+
+
+
+
+
+"scan_pending"⁠HTTP status 409
+
+
+
+The content scan of the version in `plugin_version_id` is still running. Retry once the scan finishes.
+
+
+
+details: [BetaScanPendingErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_scan_pending_error_details) { error_code, plugin_version_id }
+
+
+
+error_code: "scan_pending"
+
+
+
+plugin_version_id: string
+
+
+
+
+
+"skill_name_taken"⁠HTTP status 409
+
+
+
 One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+
+
+
+details: [BetaSkillNameTakenErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_skill_name_taken_error_details) { error_code, skill_name }
+
+
 
 error_code: "skill_name_taken"
 
 
 
 skill_name: string
+
+
+
+
+
+"registration_pending"⁠HTTP status 503
+
+
+
+The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
+
+
+
+details: [BetaRegistrationPendingErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_registration_pending_error_details) { error_code, plugin_id, plugin_version_id }
+
+
+
+error_code: "registration_pending"
+
+
+
+plugin_id: string
+
+
+
+plugin_version_id: string
 
 
 
@@ -468,7 +574,7 @@ Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
-Download one version's `.zip` archive, exactly as stored. Each download of a Plugin from a member's personal plugin marketplace is recorded on the Compliance API activity feed.
+Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed.
 
 #### Plugins[Installation Settings](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/installation_settings)
 

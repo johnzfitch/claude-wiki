@@ -2,7 +2,7 @@
 title: "Memory tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:35:18Z"
+fetched_at: "2026-11-28T06:34:38Z"
 tags: ["api", "prompting", "security"]
 ---
 
@@ -60,7 +60,7 @@ A typical interaction looks like this:
 
 **1. User request:**
 
-``` block
+```
 "Help me respond to this customer service ticket."
 ```
 
@@ -68,7 +68,7 @@ A typical interaction looks like this:
 
 **2. Claude checks the memory directory:**
 
-``` block
+```
 "I'll help you respond to the customer service ticket. Let me check my memory for any previous context."
 ```
 
@@ -132,7 +132,7 @@ Claude calls the memory tool:
 
 **6. Claude uses the memory to help:**
 
-``` block
+```
 "Based on your customer service guidelines, I can help you craft a response. Please share the ticket details..."
 ```
 
@@ -267,7 +267,7 @@ Shows directory contents or file contents with optional line ranges:
 
 **For directories:** Return a list that shows files and directories with their sizes:
 
-``` inline-block
+```
 Here're the files and directories up to 2 levels deep in {path}, excluding hidden items and node_modules:
 {size}\t{path}
 {size}\t{path}/{filename1}
@@ -285,7 +285,7 @@ The first `view` of `/memories` on an empty store is not an error. Where your SD
 
 **For files:** Return file contents with a header and line numbers:
 
-``` block
+```
 Here's the content of {path} with line numbers:
 {line_numbers}{tab}{content}
 ```
@@ -301,7 +301,7 @@ Line number formatting:
 
 **Example output:**
 
-``` inline-block
+```
 Here's the content of /memories/notes.txt with line numbers:
      1  Hello World
      2  This is line two
@@ -458,7 +458,7 @@ Renames the directory. The tool description tells Claude it cannot rename the `/
 
 When the memory tool is present in your request’s `tools`, the API automatically adds this instruction to the system prompt. You don’t need to send it yourself:
 
-``` block
+```
 IMPORTANT: ALWAYS VIEW YOUR MEMORY DIRECTORY BEFORE DOING ANYTHING ELSE.
 MEMORY PROTOCOL:
 1. Use the `view` command of your `memory` tool to check for earlier progress.

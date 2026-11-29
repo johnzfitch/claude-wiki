@@ -2,7 +2,7 @@
 title: "Use the cloud browser in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18442783-use-the-cloud-browser-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:09Z"
+fetched_at: "2026-11-29T06:23:34Z"
 tags: ["claude-ai"]
 ---
 

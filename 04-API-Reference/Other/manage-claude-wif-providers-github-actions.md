@@ -2,7 +2,7 @@
 title: "Use WIF with GitHub Actions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:06Z"
+fetched_at: "2026-11-28T06:37:24Z"
 tags: ["api", "git", "github"]
 ---
 

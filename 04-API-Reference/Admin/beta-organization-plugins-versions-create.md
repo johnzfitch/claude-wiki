@@ -2,7 +2,7 @@
 title: "Create Plugin Version - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/create"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:15Z"
+fetched_at: "2026-11-26T06:25:42Z"
 tags: ["api"]
 ---
 
@@ -248,6 +248,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -358,6 +366,36 @@ BetaPluginVersion object{ type: "plugin_version", id, components, 9 more }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
+
+error code [cmek_key_network_blocked](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_network_blocked)HTTP status 400
+
+The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
+
+error code [unsupported_charset](../Endpoints/platform-claude-com-http-beta.md#beta_unsupported_charset)HTTP status 400
+
+The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+error code [skill_name_taken](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_skill_name_taken)HTTP status 409
+
+One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+
+error code [registration_pending](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_registration_pending)HTTP status 503
+
+The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
+
 Create Plugin Version
 
 cURL
@@ -374,6 +412,10 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -411,6 +453,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

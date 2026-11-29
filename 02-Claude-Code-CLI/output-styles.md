@@ -2,8 +2,8 @@
 title: "Output styles - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/output-styles"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:34:59Z"
-last_modified: "Fri, 13 Nov 2026 06:15:37 GMT"
+fetched_at: "2026-11-24T06:31:44Z"
+last_modified: "Mon, 23 Nov 2026 23:34:10 GMT"
 tags: ["claude-code"]
 ---
 
@@ -45,10 +45,7 @@ An output style gives Claude instructions to follow. It doesn’t guarantee that
 - For something that has to happen every time, such as formatting after each edit or blocking a command, use a [hook](../07-Hooks/hooks-guide.md).
 - For skills, subagents, and the other options, see [Choose between an output style and other features](#choose-between-an-output-style-and-other-features).
 
-
-[​](#built-in-output-styles)
-
-Built-in output styles
+## [](#built-in-output-styles)Built-in output styles
 
 Claude Code starts in the [**Default**](#default) style, its standard instructions for completing software engineering tasks. Each of the four other built-in styles keeps those instructions and adds its own. This table shows what each style changes about a session and when it fits:
 
@@ -59,36 +56,24 @@ Claude Code starts in the [**Default**](#default) style, its standard instructio
 | [Explanatory](#explanatory) | Claude adds short `Insight` blocks that explain the choices behind the code it writes | You’re getting to know a codebase or want the reasoning along with the change |
 | [Learning](#learning) | Claude explains its choices and leaves small pieces of code for you to write yourself | You want hands-on coding practice while the task still gets done |
 
-
-[​](#default)
-
-Default
+### [](#default)Default
 
 Default means no output style is selected. Claude Code adds no style instructions, and Claude works from Claude Code’s standard system prompt, which is written for software engineering tasks. `default` appears in the `/output-style` list with the other styles, so you [select it the same way](#change-your-output-style).
 
-
-[​](#proactive)
-
-Proactive
+### [](#proactive)Proactive
 
 In the Proactive style, Claude starts implementing as soon as you send a task. It makes reasonable assumptions about routine decisions rather than stopping to ask, and it doesn’t switch to plan mode unless you ask for a plan. You can redirect it at any point. The style’s instructions also tell Claude to check with you in the conversation before an action that deletes data or changes a shared or production system. That check is an instruction Claude follows and is separate from permission prompts. Switching to the Proactive style doesn’t change your [permission mode](permission-modes.md). Your permission mode still decides which tool calls run without asking you, so permission prompts appear the same way they did before you switched.
 
-
-[​](#concise)
-
-Concise
+### [](#concise)Concise
 
 In the Concise style, the first sentence of a response states what happened or what the answer is. Claude leaves out the lead-in, the step-by-step narration, and the closing recap, and answers a simple question in one to three sentences. It does the engineering work as thoroughly as in the Default style. Requires Claude Code v2.1.237 or later. Claude still writes at full length in these cases:
 
 - **Anything you ask for**: when you ask for an explanation or more detail, Claude answers in full.
 - **Anything you need in order to act safely**: error reports, failing test output, security warnings, and confirmations for destructive actions keep their complete content.
 
+### [](#explanatory)Explanatory
 
-[​](#explanatory)
-
-Explanatory
-
-In the Explanatory style, Claude does the task the way it does in the Default style and adds short explanations of why it made the choices it made. Each explanation appears in the conversation, before or after the code it’s about, in a block labeled `Insight`. The explanations aren’t written into your files as comments. An `Insight` block carries two or three points about your codebase or the code Claude wrote, such as this one after adding an API endpoint:
+In the Explanatory style, Claude does the task the way it does in the Default style and adds short explanations of why it made the choices it made. Each explanation appears in the conversation, before or after the code it’s about, in a block labeled `Insight`. An `Insight` block carries two or three points about your codebase or the code Claude wrote, such as this one after adding an API endpoint:
 
 ```python
 ★ Insight ─────────────────────────────────────
@@ -97,10 +82,7 @@ In the Explanatory style, Claude does the task the way it does in the Default st
 ─────────────────────────────────────────────────
 ```
 
-
-[​](#learning)
-
-Learning
+### [](#learning)Learning
 
 In the Learning style, Claude adds the same `Insight` blocks as the [Explanatory style](#explanatory) and also asks you to write some of the code. Claude handles routine implementation itself. When it reaches a piece with a real design decision, such as error handling, a data structure, or business logic with more than one valid approach, it leaves a few lines for you. Claude marks the spot with a `TODO(human)` comment in the file, then sends a request that says what’s already built, what to write, and what to weigh:
 
@@ -116,10 +98,7 @@ Guidance: Decide on a size limit for documents and whether the file extension ha
 
 Claude then stops and waits. Write your code at the `TODO(human)` comment and tell Claude when you’re done. Claude responds with one `Insight` about your code and continues the task.
 
-
-[​](#change-your-output-style)
-
-Change your output style
+## [](#change-your-output-style)Change your output style
 
 Pick a style with the command, a menu, or a settings file. The command and both menus save your choice to `.claude/settings.local.json` at the [local project level](settings.md).
 
@@ -138,10 +117,7 @@ To set a style without the menu, edit the `outputStyle` field directly in a sett
 
 The value is case-sensitive, so write the built-in names as `Proactive`, `Concise`, `Explanatory`, and `Learning`. A value that doesn’t match a style name exactly, such as `explanatory`, gives you the Default style. The `/output-style` command ignores case. To make a style your default across projects, set `outputStyle` in `~/.claude/settings.json`. A project’s own settings files [take precedence](settings.md#settings-precedence) over that value. When you switch styles mid-session, Claude uses the new style starting with your next message. For what that first message costs in prompt caching, see [Changing output style](prompt-caching.md#changing-output-style). Before v2.1.251, the new style applied only after you ran `/clear` or started a new session.
 
-
-[​](#create-a-custom-output-style)
-
-Create a custom output style
+## [](#create-a-custom-output-style)Create a custom output style
 
 A custom output style is a Markdown file: frontmatter for metadata, then the instructions for Claude. In the VS Code extension, you can also create the file from the [**Output styles** menu](../03-IDE-Integrations/vs-code.md#use-the-prompt-box) rather than writing it by hand. This requires Claude Code v2.1.261 or later.
 
@@ -185,10 +161,7 @@ Run `/output-style <style>` in the terminal, or run `/config` and select your st
 
 [Plugins](../08-Plugins-Skills/plugins-reference.md) can also ship output styles in an `output-styles/` directory.
 
-
-[​](#frontmatter)
-
-Frontmatter reference
+### [](#frontmatter)Frontmatter reference
 
 Configure an output style with YAML [frontmatter](glossary.md#frontmatter) between `---` markers at the top of the file. All fields are optional, and field names use lowercase words separated by hyphens. A misspelled field is ignored without an error. If the YAML doesn’t parse, the style still loads under its file name with no fields set; run `claude --debug` to see the parse error.
 
@@ -197,12 +170,9 @@ Configure an output style with YAML [frontmatter](glossary.md#frontmatter) betwe
 | `name` | No | Name of the output style, shown in the `/config` picker. Default: the file name |
 | `description` | No | Description of the output style, shown in the `/config` picker |
 | `keep-coding-instructions` | No | Set to `true` to keep Claude Code’s section of built-in software engineering instructions, which only the full system prompt includes, alongside your style. See [How output styles work](#how-output-styles-work). Default: `false` |
-| `force-for-plugin` | No | Plugin output styles only. Set to `true` to apply this style automatically whenever the plugin is enabled, without requiring users to select it. Overrides the user’s `outputStyle` setting. If multiple enabled plugins set this, Claude Code uses the first one loaded. Default: `false` |
+| `force-for-plugin` | No | Plugin output styles only. Set to `true` to apply this style automatically whenever the plugin is enabled. Overrides the user’s `outputStyle` setting. If multiple enabled plugins set this, Claude Code uses the first one loaded. Default: `false` |
 
-
-[​](#choose-between-an-output-style-and-other-features)
-
-Choose between an output style and other features
+## [](#choose-between-an-output-style-and-other-features)Choose between an output style and other features
 
 An output style applies to every response in a session. It’s an instruction Claude follows, so nothing enforces it. When what you want is narrower than every response, or has to happen without fail, another feature fits better. This table matches what you want to the feature that does it:
 
@@ -217,10 +187,7 @@ An output style applies to every response in a session. It’s an instruction Cl
 
 These features combine. For example, you can use CLAUDE.md for what Claude should know, an output style for how it responds, and a hook for anything that has to be guaranteed. [Extend Claude Code](features-overview.md) compares the rest of the extension features.
 
-
-[​](#how-output-styles-work)
-
-How output styles work
+## [](#how-output-styles-work)How output styles work
 
 An output style changes the instructions Claude Code gives Claude.
 
@@ -229,12 +196,15 @@ An output style changes the instructions Claude Code gives Claude.
 
 Output styles apply to the main conversation and to a [fork](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation), which inherits the parent’s whole conversation and system prompt. Other [subagents run their own system prompt](../09-Agents-Patterns/sub-agents.md#what-loads-at-startup), so styles don’t change how they respond. Token usage depends on the style. A style’s instructions add input tokens, though prompt caching reduces this cost after the first request in a session. The built-in Explanatory and Learning styles produce longer responses than Default by design, which increases output tokens. The Concise style does the opposite by instructing Claude to keep responses short by default. For custom styles, output token usage depends on what your instructions tell Claude to produce.
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Settings](settings.md): where the `outputStyle` field lives and how settings precedence works
 - [Permission modes](permission-modes.md): how the Proactive style compares to auto mode
-- [Plugins](../08-Plugins-Skills/plugins-overview.md): package and distribute output styles alongside skills, hooks, and agents
+- [Plugins](../08-Plugins-Skills/plugins.md): package and distribute output styles alongside skills, hooks, and agents
 - [Debug your configuration](debug-your-config.md): diagnose why an output style isn’t taking effect
+
+
+Code Mode
+
+
+Terminal configuration

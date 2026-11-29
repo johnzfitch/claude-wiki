@@ -2,8 +2,8 @@
 title: "Connect to local MCP servers - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/draft/develop/connect-local-servers"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-10-31T06:24:47Z"
-last_modified: "Fri, 30 Oct 2026 20:34:31 GMT"
+fetched_at: "2026-11-29T06:23:31Z"
+last_modified: "Sun, 29 Nov 2026 06:22:34 GMT"
 tags: ["mcp"]
 ---
 
@@ -34,24 +34,15 @@ Copy pageCopy page
 
 Model Context Protocol (MCP) servers extend AI applications’ capabilities by providing secure, controlled access to local resources and tools. Many clients support MCP, enabling diverse integration possibilities across different platforms and applications. This guide demonstrates how to connect to local MCP servers using Claude Desktop as an example, one of the many clients that support MCP. While we focus on Claude Desktop’s implementation, the concepts apply broadly to other MCP-compatible clients. By the end of this tutorial, Claude will be able to interact with files on your computer, create new documents, organize folders, and search through your file system—all with your explicit permission for each action.
 
-
-[​](#prerequisites)
-
-Prerequisites
+## [](#prerequisites)Prerequisites
 
 Before starting this tutorial, ensure you have the following installed on your system:
 
-
-[​](#claude-desktop)
-
-Claude Desktop
+### [](#claude-desktop)Claude Desktop
 
 Download and install [Claude Desktop](https://claude.ai/download) for your operating system. Claude Desktop is available for macOS, Windows, and Linux. If you already have Claude Desktop installed, verify you’re running the latest version by clicking the Claude menu and selecting “Check for Updates…”
 
-
-[​](#node-js)
-
-Node.js
+### [](#node-js)Node.js
 
 The Filesystem Server and many other MCP servers require Node.js to run. Verify your Node.js installation by opening a terminal or command prompt and running:
 
@@ -59,12 +50,9 @@ The Filesystem Server and many other MCP servers require Node.js to run. Verify 
 node --version
 ```
 
-If Node.js is not installed, download it from [nodejs.org](https://nodejs.org/). We recommend the LTS (Long Term Support) version for stability.
+If Node.js is not installed, download it from [nodejs.org](https://nodejs.org/). We recommend the LTS (Long Term Support) version for stability. The Filesystem Server requires Node.js 24 or later.
 
-
-[​](#understanding-mcp-servers)
-
-Understanding MCP Servers
+## [](#understanding-mcp-servers)Understanding MCP Servers
 
 MCP servers are programs that run on your computer and provide specific capabilities to Claude Desktop through a standardized protocol. Each server exposes tools that Claude can use to perform actions, with your approval. The Filesystem Server we’ll install provides tools for:
 
@@ -75,10 +63,7 @@ MCP servers are programs that run on your computer and provide specific capabili
 
 All actions require your explicit approval before execution, ensuring you maintain full control over what Claude can access and modify.
 
-
-[​](#installing-the-filesystem-server)
-
-Installing the Filesystem Server
+## [](#installing-the-filesystem-server)Installing the Filesystem Server
 
 The process involves configuring Claude Desktop to automatically start the Filesystem Server whenever you launch the application. This configuration is done through a JSON file that tells Claude Desktop which servers to run and how to connect to them.
 
@@ -119,7 +104,7 @@ Windows
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "/Users/username/Desktop",
         "/Users/username/Downloads"
       ]
@@ -135,7 +120,7 @@ Windows
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "C:\\Users\\username\\Desktop",
         "C:\\Users\\username\\Downloads"
       ]
@@ -151,8 +136,10 @@ Replace `username` with your actual computer username. The paths listed in the `
 - `"filesystem"`: A friendly name for the server that appears in Claude Desktop
 - `"command": "npx"`: Uses Node.js’s npx tool to run the server
 - `"-y"`: Automatically confirms the installation of the server package
-- `"@modelcontextprotocol/server-filesystem"`: The package name of the Filesystem Server
+- `"@modelcontextprotocol/server-filesystem@2.4.1"`: The package name and exact version of the Filesystem Server
 - The remaining arguments: Directories the server is allowed to access
+
+**Pin the Version**Always specify an exact version, as shown above. Check the package’s [npm page](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem) for the current version, and update the pin when a security fix is released. The pin doesn’t cover the package’s dependencies. See [Local Server Security](2026-07-28-tutorials-security-local-server-security.md#check-provenance-before-you-install).
 
 **Security Consideration**Only grant access to directories you’re comfortable with Claude reading and modifying. The server runs with your user account permissions, so it can perform any file operations you can perform manually.
 
@@ -170,39 +157,27 @@ Click on this indicator, then move the mouse over “Connectors” and click “
 
 If the Filesystem Server doesn’t connect, refer to the [Troubleshooting](#troubleshooting) section for debugging steps.
 
-
-[​](#using-the-filesystem-server)
-
-Using the Filesystem Server
+## [](#using-the-filesystem-server)Using the Filesystem Server
 
 With the Filesystem Server connected, Claude can now interact with your file system. Try these example requests to explore the capabilities:
 
-
-[​](#file-management-examples)
-
-File Management Examples
+### [](#file-management-examples)File Management Examples
 
 - **“Can you write a poem and save it to my desktop?”** - Claude will compose a poem and create a new text file on your desktop
 - **“What work-related files are in my downloads folder?”** - Claude will scan your downloads and identify work-related documents
 - **“Please organize all images on my desktop into a new folder called ‘Images’”** - Claude will create a folder and move image files into it
 
-
-[​](#how-approval-works)
-
-How Approval Works
+### [](#how-approval-works)How Approval Works
 
 Before executing any file system operation, Claude will request your approval. This ensures you maintain control over all actions:
 
 Review each request carefully before approving. You can always deny a request if you’re not comfortable with the proposed action.
 
-
-[​](#troubleshooting)
-
-Troubleshooting
+## [](#troubleshooting)Troubleshooting
 
 If you encounter issues setting up or using the Filesystem Server, these solutions address common problems:
 
-Server not showing up in Claude / hammer icon missing
+Server not showing up in Claude
 
 1.  Restart Claude Desktop completely
 2.  Check your `claude_desktop_config.json` file syntax
@@ -215,11 +190,11 @@ macOS/Linux
 Windows
 
 ```python
-npx -y @modelcontextprotocol/server-filesystem /Users/username/Desktop /Users/username/Downloads
+npx -y @modelcontextprotocol/server-filesystem@2.4.1 /Users/username/Desktop /Users/username/Downloads
 ```
 
 ```python
-npx -y @modelcontextprotocol/server-filesystem C:\Users\username\Desktop C:\Users\username\Downloads
+npx -y @modelcontextprotocol/server-filesystem@2.4.1 C:\Users\username\Desktop C:\Users\username\Downloads
 ```
 
 Getting logs from Claude Desktop
@@ -249,7 +224,7 @@ tail -n 20 -f ~/.config/Claude/logs/mcp*.log
 ```
 
 ```python
-type "%APPDATA%\Claude\logs\mcp*.log"
+type "$env:AppData\Claude\logs\mcp*.log"
 ```
 
 Tool calls failing silently
@@ -270,12 +245,18 @@ If your configured server fails to load, and you see within its logs an error re
 
 ```python
 {
-  "brave-search": {
-    "command": "npx",
-    "args": ["-y", "@modelcontextprotocol/server-brave-search"],
-    "env": {
-      "APPDATA": "C:\\Users\\user\\AppData\\Roaming\\",
-      "BRAVE_API_KEY": "..."
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
+        "C:\\Users\\username\\Desktop",
+        "C:\\Users\\username\\Downloads"
+      ],
+      "env": {
+        "APPDATA": "C:\\Users\\username\\AppData\\Roaming"
+      }
     }
   }
 }
@@ -289,16 +270,13 @@ With this change in place, launch Claude Desktop once again.
 npm install -g npm
 ```
 
-
-[​](#next-steps)
-
-Next Steps
+## [](#next-steps)Next Steps
 
 Now that you’ve successfully connected Claude Desktop to a local MCP server, explore these options to expand your setup:
 
 ## Explore other servers
 
-Browse our collection of official and community-created MCP servers for additional capabilities
+Browse the servers published to the MCP Registry
 
 ## Build your own server
 

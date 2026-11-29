@@ -2,7 +2,7 @@
 title: "Steering thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:37Z"
+fetched_at: "2026-11-28T06:36:06Z"
 tags: ["api"]
 ---
 
@@ -92,7 +92,7 @@ Level availability varies by model; the [effort availability table](build-with-c
 
 System prompt guidance shifts Claude’s thinking threshold for every request in the conversation. If Claude is thinking more often than your workload needs, add guidance such as the following to your system prompt:
 
-``` block
+```
 Extended thinking adds latency and should only be used when it
 will meaningfully improve answer quality, typically for problems
 that require multistep reasoning. When in doubt, respond directly.
@@ -102,7 +102,7 @@ that require multistep reasoning. When in doubt, respond directly.
 
 To encourage thinking instead, use a phrase such as:
 
-``` block
+```
 This task involves multistep reasoning. Think carefully before responding.
 ```
 
@@ -254,7 +254,7 @@ Output
 
 
 
-``` block
+```
 First request - establishing cache
 First response usage: { cache_creation_input_tokens: 3546, cache_read_input_tokens: 0, input_tokens: 15, output_tokens: 1033 }
 

@@ -2,7 +2,7 @@
 title: "Create a Message Batch - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/messages/batches/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:19Z"
+fetched_at: "2026-11-28T06:36:02Z"
 tags: ["api"]
 ---
 
@@ -241,6 +241,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -369,7 +381,7 @@ pattern^\[a-zA-Z0-9\_-\]{1,64}\$
 
 
 
-params: object{ max_tokens, messages, model, 21 more }
+params: object{ max_tokens, messages, model, 22 more }
 
 
 
@@ -513,6 +525,42 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
+
+
+
+billing_policy: optional [BetaBillingPolicy](platform-claude-com-http-beta-messages.md#beta_billing_policy) { type: "billing_policy", bill_to } or null
+
+⁠
+
+
+
+
+
+Declares which organization is billed for this request. `{"type": "billing_policy", "bill_to": "user_profile"}` bills the customer behind the user profile named in the `anthropic-user-profile-id` header, instead of your organization. If that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you. Omit the field, or send `"bill_to": "self"` (the default), to be billed as usual.
+
+Message Batches does not currently support billing the customer behind a user profile. In a batch, omit the field or send `"bill_to": "self"`. A request in a batch that sets `"bill_to": "user_profile"` gets an `errored` result with an `invalid_request_error`, nobody is billed for it, and the batch's other requests run as usual.
+
+type: "billing_policy"
+
+
+
+
+
+bill_to: optional [BetaBillTo](platform-claude-com-http-beta-messages.md#beta_bill_to)
+
+
+
+Who is billed. `self`, the default, bills your organization, as if `billing_policy` were omitted. `user_profile` bills the customer behind the user profile the request names; if that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you.
+
+One of the following:
+
+"self"
+
+
+
+"user_profile"
+
+
 
 
 
@@ -1588,11 +1636,7 @@ Allows configuring enabled status and defer_loading for all tools from an MCP se
 
 
 
-output_format: optional [BetaJSONOutputFormat](platform-claude-com-http-beta-messages.md#beta_json_output_format) { type: "json_schema", schema } or null
-
-⁠Deprecated
-
-
+output_format: optional [BetaJSONOutputFormat](platform-claude-com-http-beta-messages.md#beta_json_output_format) { type: "json_schema", schema } or null⁠Deprecated
 
 
 
@@ -1617,6 +1661,32 @@ The JSON schema of the format
 BetaMessageBatch object{ type: "message_batch", id, archived_at, 7 more }
 
 
+
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
+
+error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
+
+error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
+error code [workspace_human_review_disabled](https://platform.claude.com/docs/en/api/http/$shared#workspace_human_review_disabled)HTTP status 400
+
+The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
+
+error code [enforced_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#enforced_spend_limit_reached)HTTP status 429
+
+The organization has crossed the monthly API usage threshold of its API tier.
 
 Create a Message Batch
 
@@ -1650,6 +1720,10 @@ curl https://api.anthropic.com/v1/messages/batches \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -1676,6 +1750,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

@@ -2,8 +2,8 @@
 title: "Track team usage with analytics - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/analytics"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-17T06:24:45Z"
-last_modified: "Tue, 17 Nov 2026 03:14:04 GMT"
+fetched_at: "2026-11-24T06:31:38Z"
+last_modified: "Tue, 24 Nov 2026 00:58:02 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -146,7 +146,7 @@ When a pull request is merged:
 3.  PR lines are matched against Claude Code output using multiple strategies
 4.  Metrics are calculated for AI-assisted lines and total lines
 
-Before comparison, lines are normalized: whitespace is trimmed, multiple spaces are collapsed, quotes are standardized, and text is converted to lowercase. Merged pull requests containing Claude Code-assisted lines are labeled as `claude-code-assisted` in GitHub.
+Before comparison, lines are normalized: whitespace is trimmed, multiple spaces are collapsed, quotes are standardized, and text is converted to lowercase.
 
 #### [](#time-window)Time window
 
@@ -200,7 +200,7 @@ The Leaderboard helps you find team members with high Claude Code adoption who c
 
 #### [](#access-data-programmatically)Access data programmatically
 
-On the Enterprise plan, the [Claude Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user engagement, usage, and cost reports for your organization across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). The API is not available on the Teams plan. To query contribution data through GitHub instead, search for PRs labeled with `claude-code-assisted`.
+On the Enterprise plan, the [Claude Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user engagement, usage, and cost reports for your organization across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). The API is not available on the Teams plan.
 
 ## [](#access-analytics-for-api-customers)Access analytics for API customers
 
@@ -230,3 +230,9 @@ Spend figures in the Console dashboard are estimates for analytics purposes. For
 - [Monitoring with OpenTelemetry](monitoring-usage.md): export real-time metrics and events to your observability stack
 - [Manage costs effectively](../17-Billing-Plans/costs.md): set spend limits and optimize token usage
 - [Permissions](../02-Claude-Code-CLI/permissions.md): configure roles and permissions
+
+
+Costs
+
+
+Security

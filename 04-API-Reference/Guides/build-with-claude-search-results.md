@@ -2,7 +2,7 @@
 title: "Search results - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/search-results"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:33:58Z"
+fetched_at: "2026-11-28T06:35:28Z"
 tags: ["api", "search"]
 ---
 
@@ -28,12 +28,7 @@ Search results
 - Managed Agents
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 [Data handling](#feature-data-handling)  
 ZDRZDR eligibleHIPAAHIPAA eligible
@@ -752,6 +747,15 @@ Models
 - All models
 
 Claude Platform on AWS
+
+APIs  
+- Messages API
+- Managed Agents
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
 - Messages API

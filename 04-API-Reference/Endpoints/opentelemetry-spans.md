@@ -2,7 +2,7 @@
 title: "OpenTelemetry span reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/opentelemetry/spans"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-14T06:25:38Z"
+fetched_at: "2026-11-22T06:26:07Z"
 tags: ["api"]
 ---
 
@@ -30,7 +30,12 @@ Beta
 - Managed Agents
 
 [Cloud platforms](../Other/manage-claude-opentelemetry.md#feature-availability)  
-- All platforms
+- Claude API
+- Amazon Bedrock
+- Amazon Bedrockbedrock-runtime
+- Claude Platform on AWS
+- Claude Models on Google CloudGoogle managed
+- Microsoft Foundry
 
 
 

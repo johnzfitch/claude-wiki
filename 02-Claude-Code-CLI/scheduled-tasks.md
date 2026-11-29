@@ -2,8 +2,8 @@
 title: "Run prompts on a schedule - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:36Z"
-last_modified: "Tue, 17 Nov 2026 04:07:05 GMT"
+fetched_at: "2026-11-29T06:22:59Z"
+last_modified: "Sun, 29 Nov 2026 01:28:07 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -25,7 +25,7 @@ Back to top
   - [Jitter](#jitter)
   - [How late a recurring task runs](#how-late-a-recurring-task-runs)
   - [When a one-shot task runs early](#when-a-one-shot-task-runs-early)
-  - [Seven-day expiry](#seven-day-expiry)
+  - [Recurring task expiry](#recurring-task-expiry)
 - [Cron expression reference](#cron-expression-reference)
 - [Disable session-scoped scheduled tasks](#disable-session-scoped-scheduled-tasks)
 - [Limitations](#limitations)
@@ -47,13 +47,13 @@ These cases are covered on other pages:
 - **Reacting to events as they happen instead of polling**: see [Channels](channels.md). Your CI can push the failure into the session directly.
 - **Keeping the session working turn after turn toward a condition rather than on an interval**: see [`/goal`](goal.md).
 
-Tasks are session-scoped. When you resume with `--resume` or `--continue`, Claude Code restores tasks that haven’t [expired](#seven-day-expiry), except those listed under [Limitations](#limitations). For scheduling that survives independently of any session, create a [cloud scheduled task](web-scheduled-tasks.md), set up a [Desktop scheduled task](../16-Mobile-Desktop/desktop-scheduled-tasks.md), or use [GitHub Actions](github-actions.md).
+Tasks are session-scoped. When you resume with `--resume` or `--continue`, Claude Code restores tasks that haven’t [expired](#recurring-task-expiry), except those listed under [Limitations](#limitations). For scheduling that survives independently of any session, create a [cloud scheduled task](code-claude-com-web-scheduled-tasks.md), set up a [Desktop scheduled task](../16-Mobile-Desktop/desktop-scheduled-tasks.md), or use [GitHub Actions](github-actions.md).
 
 ## [](#compare-scheduling-options)Compare scheduling options
 
 Claude Code offers three ways to schedule recurring or one-off work:
 
-|  | [Cloud](web-scheduled-tasks.md) | [Desktop](../16-Mobile-Desktop/desktop-scheduled-tasks.md) | [`/loop`](scheduled-tasks.md) |
+|  | [Cloud](code-claude-com-web-scheduled-tasks.md) | [Desktop](../16-Mobile-Desktop/desktop-scheduled-tasks.md) | [`/loop`](scheduled-tasks.md) |
 |:---|:---|:---|:---|
 | Runs on | Cloud, Anthropic-managed by default | Your machine | Your machine |
 | Requires machine on | No | Yes | Yes |
@@ -61,7 +61,7 @@ Claude Code offers three ways to schedule recurring or one-off work:
 | Persistent across restarts | Yes | Yes | Restored on `--resume`, with [exceptions](scheduled-tasks.md#limitations) |
 | Access to local files | No (fresh clone) | Yes | Yes |
 | MCP servers | Connectors configured per task | [Config files](../06-MCP-Tools/General/mcp.md) and connectors | Inherits from session |
-| Permission prompts | [Auto mode](web-scheduled-tasks.md#permission-prompts-during-a-run) by default | Configurable per task | Inherits from session |
+| Permission prompts | [Auto mode](code-claude-com-web-scheduled-tasks.md#permission-prompts-during-a-run) by default | Configurable per task | Inherits from session |
 | Customizable schedule | Yes | Yes | Yes |
 | Minimum interval | 1 hour | 1 minute when Claude sets it, [1 hour in the forms](../16-Mobile-Desktop/desktop-scheduled-tasks.md#schedule-options) | 1 minute |
 
@@ -102,7 +102,7 @@ When you omit the interval, Claude chooses one dynamically instead of running on
 /loop check whether CI passed and address any review comments
 ```
 
-In a session where the [Monitor tool is available](tools-reference.md#monitor-tool), Claude may use it directly when you ask for a dynamic `/loop` schedule. Monitor runs a background script and streams each output line back, which avoids polling altogether and is often more token-efficient and responsive than re-running a prompt on an interval. A dynamically scheduled loop appears in your [scheduled task list](#manage-scheduled-tasks) like any other task, so you can list or cancel it the same way. The list shows its pending wakeup as a one-shot task, so a wakeup scheduled for `:00` or `:30` can [run a little early](#when-a-one-shot-task-runs-early). The [seven-day expiry](#seven-day-expiry) applies to the loop too.
+In a session where the [Monitor tool is available](tools-reference.md#monitor-tool), Claude may use it directly when you ask for a dynamic `/loop` schedule. Monitor runs a background script and streams each output line back, which avoids polling altogether and is often more token-efficient and responsive than re-running a prompt on an interval. A dynamically scheduled loop appears in your [scheduled task list](#manage-scheduled-tasks), so you can ask Claude to list or cancel it. The list shows its pending wakeup as a one-shot task, so a wakeup scheduled for `:00` or `:30` can [run a little early](#when-a-one-shot-task-runs-early). The loop [expires 30 days after it starts](#recurring-task-expiry).
 
 Dynamically chosen intervals and the [built-in maintenance prompt](#run-the-built-in-maintenance-prompt) work on every provider, and with [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) turned off. On Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, and Microsoft Foundry, or with fetching turned off, both require Claude Code v2.1.248 or later.
 
@@ -147,9 +147,9 @@ Edits to `loop.md` take effect on the next iteration, so you can refine the inst
 ### [](#stop-a-loop)Stop a loop
 
 - **[Self-paced loop](#let-claude-choose-the-interval)**: while the loop is waiting for its next iteration, press `Esc` on an empty prompt to stop it. You can also stop it with `Ctrl+C` while Claude is idle, except in a [background session you’ve attached to](#detach-without-stopping-a-loop). A `Pending wakeup cancelled` notice confirms that the loop won’t fire again.
-- **[Fixed-interval loop](#run-on-a-fixed-interval)**: to stop a loop such as `/loop 5m`, ask Claude to cancel it, for example `cancel the deploy check loop`. `Esc` and `Ctrl+C` don’t stop it, or any task you [scheduled by asking Claude directly](#manage-scheduled-tasks). A loop you don’t cancel ends when [seven days elapse](#seven-day-expiry).
+- **[Fixed-interval loop](#run-on-a-fixed-interval)**: to stop a loop such as `/loop 5m`, ask Claude to cancel it, for example `cancel the deploy check loop`. `Esc` and `Ctrl+C` don’t stop it, or any task you [scheduled by asking Claude directly](#manage-scheduled-tasks). A loop you don’t cancel ends [30 days after you start it](#recurring-task-expiry).
 
-In [self-paced mode](#let-claude-choose-the-interval), Claude can also end the loop on its own once the task is complete. Claude calls the [`ScheduleWakeup` tool](tools-reference.md) with `stop: true`, which cancels the pending wakeup immediately. If an iteration ends without either rescheduling or stopping, Claude Code schedules one fallback wakeup about 20 minutes later and ends the loop when that iteration doesn’t reschedule either.
+In [self-paced mode](#let-claude-choose-the-interval), Claude can also end the loop on its own once the task is complete. Claude calls the [`ScheduleWakeup` tool](tools-reference.md) with `stop: true`, which cancels the pending wakeup immediately. A self-paced loop can also stop when an iteration ends without Claude scheduling the next one. For one extra iteration about 20 minutes later, see [`CLAUDE_CODE_LOOP_KEEPALIVE`](env-vars.md#variables).
 
 #### [](#detach-without-stopping-a-loop)Detach without stopping a loop
 
@@ -193,7 +193,7 @@ Each scheduled task has an 8-character ID you can pass to `CronDelete`. A sessio
 
 ## [](#how-session-scoped-scheduled-tasks-run)How session-scoped scheduled tasks run
 
-The scheduler checks every second for due tasks and enqueues them at low priority. A scheduled prompt fires between your turns, not while Claude is mid-response. If Claude is busy when a task comes due, the prompt waits until the current turn ends. All times are interpreted in your local timezone. A cron expression like `0 9 * * *` means 9am wherever you’re running Claude Code, not UTC.
+The scheduler checks every second for due tasks and enqueues them at low priority. A scheduled prompt fires between your turns, not while Claude is mid-response. If Claude is busy when a task comes due, the prompt waits until the current turn ends. All times are interpreted in your local timezone. A cron expression like `0 9 * * *` means 9am wherever you’re running Claude Code.
 
 ### [](#jitter)Jitter
 
@@ -222,9 +222,9 @@ For example, `7,37 * * * *` schedules a task for `:07` and `:37`, which are 30 m
 
 A one-shot task scheduled for `:00` or `:30` runs up to 90 seconds early. Claude Code doesn’t shift a one-shot task scheduled for any other minute, so when the timing matters, schedule it off the hour and half hour: `3 9 * * *` instead of `0 9 * * *`.
 
-### [](#seven-day-expiry)Seven-day expiry
+### [](#recurring-task-expiry)Recurring task expiry
 
-Recurring tasks automatically expire 7 days after creation. The task fires one final time, then deletes itself. This bounds how long a forgotten loop can run. If you need a recurring task to last longer, cancel and recreate it before it expires, or use [cloud scheduled tasks](web-scheduled-tasks.md) or [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) for durable scheduling.
+Recurring tasks automatically expire 30 days after creation. The task fires one final time, then deletes itself. This bounds how long a forgotten loop can run. Before v2.1.330, the limit was 7 days, and recurring tasks created with `CronCreate` on those versions keep it. If you need a recurring task to last longer, cancel and recreate it before it expires, or use [cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) or [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) for durable scheduling.
 
 ## [](#cron-expression-reference)Cron expression reference
 
@@ -252,13 +252,19 @@ Session-scoped scheduling has inherent constraints:
 - Tasks only fire while Claude Code is running and idle. Closing the terminal or letting the session exit stops them firing. [Backgrounding the session](../09-Agents-Patterns/agent-view.md#from-inside-a-session) carries `/loop` tasks over to a background session, which keeps running without a terminal.
 - No catch-up for missed fires. If a task’s scheduled time passes while Claude is busy on a long-running request, it fires once when Claude becomes idle, not once per missed interval.
 - In a [background session](../09-Agents-Patterns/agent-view.md#from-inside-a-session), a [self-paced loop](#let-claude-choose-the-interval) stops if its next wakeup comes due while the session’s process isn’t running, such as after a crash. When the process starts again, the transcript shows a [notice that the wakeup won’t fire](errors.md#restarted-after-its-next-loop-wakeup-was-due). To continue the loop, [reply to the session](../09-Agents-Patterns/agent-view.md#peek-and-reply) and ask Claude to keep it running.
-- When you resume a session with `claude --resume` or `claude --continue`, Claude Code restores the tasks scheduled with `CronCreate`, except recurring tasks that have [expired](#seven-day-expiry) and one-shot tasks whose scheduled time has passed. A [self-paced `/loop`](#let-claude-choose-the-interval) isn’t restored, so run `/loop` again to restart it.
+- When you resume with `claude --resume` or `claude --continue`, Claude Code restores tasks scheduled with `CronCreate`, except [expired](#seven-day-expiry) recurring tasks and one-shot tasks whose time has passed. You also lose session-scoped tasks if you exit between turns by choosing `Exit and stop tasks`. A [self-paced `/loop`](#let-claude-choose-the-interval) isn’t restored either. To restart a loop that didn’t come back, run `/loop` again.
 - A restored recurring task doesn’t fire for the runs it missed while the session wasn’t running. Its next run is the first one due after you resume, and [jitter](#jitter) applies to that run.
 - When you resume with `claude --resume` or `claude --continue`, Claude Code doesn’t restart the background Bash commands and monitors that were running when the session ended. If you still need one, ask Claude to start it again.
 - With [feature-flag fetching off](env-vars.md#features-that-need-feature-flag-fetching), Claude Code stores a task you asked to keep across sessions in the project’s `.claude/scheduled_tasks.json` file. When the `.claude` directory or that file is a symlink, Claude Code returns an error instead of scheduling the task. A saved task runs only in the project folder where you created it. If you copy the file into another folder, such as a new worktree, sessions there list the copied tasks but don’t run them, so create the task again in that folder.
 
 For cron-driven automation that needs to run unattended:
 
-- [Cloud scheduled tasks](web-scheduled-tasks.md): run in the cloud on a schedule, via API call, or on GitHub events
+- [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md): run in the cloud on a schedule, via API call, or on GitHub events
 - [GitHub Actions](github-actions.md): use a `schedule` trigger in CI
 - [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md): run locally on your machine
+
+
+Push external events to Claude
+
+
+Goals

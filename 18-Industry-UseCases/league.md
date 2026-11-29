@@ -2,7 +2,7 @@
 title: "League Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/league"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:28:59Z"
+fetched_at: "2026-11-29T06:24:52Z"
 tags: ["case-studies", "evaluation"]
 ---
 
@@ -101,6 +101,9 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -108,6 +111,3 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 
 
 ### How Zingage automates care coordination for 400+ home care agencies with Claude
-
-
-### A conversation with Seth Hain about Epic’s internal AI adoption

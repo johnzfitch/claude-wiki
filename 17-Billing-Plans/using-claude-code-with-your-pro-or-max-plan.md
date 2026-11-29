@@ -2,14 +2,14 @@
 title: "Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-18T06:27:39Z"
+fetched_at: "2026-11-29T06:23:06Z"
 tags: ["billing", "claude-code"]
 ---
 
 # Use Claude Code with your Pro, Max, or Ultra plan
 
 
-This article applies to individual consumers using Pro, Max, or Ultra plan subscriptions to access Claude Code. If you’re a member of a Team or Enterprise plan organization, see **[Use Claude Code with your Team or Enterprise plan](https://support.claude.com/en/articles/11845131)**.
+This article applies to individual consumers using Pro, Max, or Ultra plan subscriptions to access Claude Code. If you’re a member of a Team or Enterprise plan organization, see **[Use Claude Code with your Team or Enterprise plan](use-claude-code-with-your-team-or-enterprise-plan-claude-help-center.md)**.
 
 ## What is Claude Code?
 
@@ -85,7 +85,7 @@ When you reach your usage limits, you can select from a few options based on you
 
 - Consider upgrading to the Max plan if you consistently hit limits and need more capacity for larger repositories.
 
-- **[Enable usage credits](https://support.claude.com/en/articles/12429409-)** to keep using Claude with your Pro plan after you reach your five-hour session limit or your weekly limit.
+- **[Enable usage credits](12429409.md)** to keep using Claude with your Pro plan after you reach your five-hour session limit or your weekly limit.
 
 - Switch to a Claude Console account and **[purchase API usage credits](../22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)** for intensive coding sprints.
 
@@ -95,7 +95,7 @@ When you reach your usage limits, you can select from a few options based on you
 
 - Consider upgrading to the Ultra plan if you consistently hit limits.
 
-- **[Enable usage credits](https://support.claude.com/en/articles/12429409-)** to keep using Claude with your Max plan after you reach your five-hour session limit, your general weekly limit, or your separate weekly limit for Fable.
+- **[Enable usage credits](12429409.md)** to keep using Claude with your Max plan after you reach your five-hour session limit, your general weekly limit, or your separate weekly limit for Fable.
 
 - Switch to a Claude Console account and **[purchase API usage credits](../22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)** for intensive coding sprints.
 

@@ -2,7 +2,7 @@
 title: "Claude for Small Business | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/small-business"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:37Z"
+fetched_at: "2026-11-29T06:25:27Z"
 tags: ["case-studies"]
 ---
 
@@ -134,7 +134,7 @@ Send Claude a voice memo and photos from your site visit, get back a proposal in
 
 ### Never lose a lead
 
-Claude can work all hours, so a 9pm inquiry will get a reply with two real meeting times that land in your CRM before you wake up. Nothing sends until you say so.
+Claude can work all hours, so a 9pm inquiry will get a reply with two real meeting times that land in your CRM before you wake up. You choose how often Claude asks for approval.
 
 ### Run your marketing
 
@@ -146,7 +146,7 @@ Run on a system Claude doesn't connect to yet? Tell Claude what the system is an
 
 ## You stay in charge
 
-Claude drafts and prepares. You decide what goes out. Payroll is set up for you to submit, bills wait for your approval before they're paid, and Claude doesn't file anything for you. The permissions you've set in each tool still apply.
+Claude drafts and prepares. You choose which tools Claude connects to, and how often it asks for approval. Payroll is set up for you to submit, and Claude doesn't file anything for you. The permissions you've set in each tool still apply.
 
 [Visit trust center (opens in new tab)](https://trust.anthropic.com/)
 
@@ -182,7 +182,7 @@ Install the Small Business plugin and pick what Claude handles. Set when each on
 
 ### Approve what matters
 
-Claude shows its plan before it acts. By default, nothing sends or pays without your OK, and Claude only sees what your accounts allow.
+Claude shows its plan before it acts. You choose how often Claude asks for approval. In each tool, Claude only sees what your connected account sees.
 
 ## Works with the apps you already run on
 
@@ -198,6 +198,26 @@ In-person
 
 Virtual
 
+### No upcoming events right now
+
+Check back soon for new dates.
+
+### Past events
+
+titleLocationDate
+
+- NCRaleigh \| Claude SMB WorkshopRaleigh, NCNovember 12, 2026
+
+- FLTampa \| Claude SMB WorkshopTampa, FLNovember 10, 2026
+
+- ARBentonville \| Claude SMB WorkshopBentonville, ARNovember 4, 2026
+
+- GASavannah \| Claude SMB WorkshopSavannah, GAOctober 22, 2026
+
+- TNMemphis \| Claude SMB WorkshopMemphis, TNOctober 20, 2026
+
+View more
+
 Course
 
 Can’t make an in-person event? Take the AI Fluency course, co-presented with PayPal.
@@ -210,9 +230,25 @@ How to install and use the Claude for Small Business plugin.
 
 [Read now (opens in new tab)](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin)
 
+### No upcoming events right now
+
+Check back soon for new dates.
+
+### Past events
+
 titleLocationDate
 
-- [VAtlassian WebinarVirtualNovember 17, 2026](https://www.linkedin.com/events/run-grow-andenableyourbusinessw7503923852599525376/)
+- VAtlassian WebinarVirtualNovember 17, 2026
+
+- VAlignable WebinarVirtualNovember 5, 2026
+
+- VTikTok WebinarVirtualOctober 29, 2026
+
+- VClay WebinarVirtualOctober 28, 2026
+
+- VXero WebinarVirtualOctober 27, 2026
+
+View more
 
 Course
 
@@ -242,7 +278,7 @@ Privacy & security
 
 ### Does it run on its own, or do I have to start it each time?
 
-Once you set it up, it runs on the schedule you choose. Anything that sends or pays still waits for your approval.
+Set it up once, and it runs on your schedule. You choose how often Claude asks for approval, and you can disconnect any tool in Settings.
 
 ### Do I need IT to set this up?
 
@@ -272,7 +308,7 @@ Visit the resources section for support, review the [small business tutorial](ht
 
 ### Is my data safe?
 
-Yes. Claude respects the permissions you've already set in each tool. If an employee can't see something in Gmail or Docusign today, they can't see it through Claude. You also see which tool Claude is touching before anything runs, and, by default you approve every action. Full details are in the [Trust Center](https://trust.anthropic.com).
+Yes. Claude respects the permissions you've already set in each tool. If an employee can't see something in Gmail or Docusign today, they can't see it through Claude. You also see which tool Claude is touching before anything runs, and you choose how often Claude asks for approval. Full details are in the [Trust Center](https://trust.anthropic.com).
 
 ### What can Claude see, and what does it keep, when I connect a tool?
 
@@ -280,7 +316,7 @@ Only what the account you connect is allowed to see, and only when a workflow yo
 
 ### Do you train on my business data?
 
-No. We don't train our models on your business data.
+By default, we don't train on your business data on Team and Enterprise plans.
 
 ### Will Anthropic use my data to compete with my business?
 

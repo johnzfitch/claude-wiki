@@ -2,7 +2,7 @@
 title: "Add RBAC Group Member - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/rbac_groups/members/add"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:44Z"
+fetched_at: "2026-11-28T06:36:55Z"
 tags: ["api"]
 ---
 
@@ -109,6 +109,24 @@ user_id: string
 
 ID of the User.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [rbac_group_grants_owner_access](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access)HTTP status 400
+
+A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
+
+error code [rbac_group_owner_access_unconfirmed](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed)HTTP status 400
+
+The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Add RBAC Group Member
 
 cURL
@@ -127,6 +145,8 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID/membe
 
 Response 200
 
+
+
 
 
 ```python
@@ -142,6 +162,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 

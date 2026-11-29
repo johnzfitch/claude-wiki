@@ -2,7 +2,7 @@
 title: "What is the Team plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-18T06:28:42Z"
+fetched_at: "2026-11-29T06:24:13Z"
 tags: ["billing"]
 ---
 
@@ -41,7 +41,7 @@ Users with Standard seats on the Team plan can access the following:
 
   - Search across Slack, Microsoft 365, and custom connectors
 
-  - For more details, see **[Use enterprise search](../13-Enterprise-Admin/use-enterprise-search-claude-help-center.md)**
+  - For more details, see **[Use enterprise search](https://support.claude.com/en/articles/12489464)**
 
 - **Connectors for your workplace tools:** Connect Claude to Google Drive, Gmail, Google Calendar, GitHub, Microsoft 365, and Slack to search and retrieve context from your existing documents, emails, calendars, and team communications—without manual uploads.
 
@@ -53,7 +53,7 @@ Users with Standard seats on the Team plan can access the following:
 
   - Access to Claude Code to delegate coding tasks from concept to completion directly from your terminal.
 
-  - Access to **[Cowork](../15-Claude-AI-Features/get-started-with-cowork.md)**.
+  - Access to **[Cowork](https://support.claude.com/en/articles/13345190-get-started-with-cowork)**.
 
   - Access to projects, knowledge bases, and collaboration features.
 
@@ -93,7 +93,7 @@ Prices shown are for US customers and exclude applicable taxes. Pricing, currenc
 
 For more details on billing, see **[How is my Team plan bill calculated?](how-is-my-team-plan-bill-calculated.md)**
 
-Team plans support up to 150 seats. If your organization is on the Team plan and needs more than 150 seats, you can upgrade to the **[Enterprise plan](what-is-the-enterprise-plan.md)**. For more information, see **[Migrate your organization from Team to Enterprise](https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise)**.
+Team plans support up to 150 seats. If your organization is on the Team plan and needs more than 150 seats, you can upgrade to the **[Enterprise plan](what-is-the-enterprise-plan.md)**. For more information, see **[Migrate your organization from Team to Enterprise](../13-Enterprise-Admin/migrate-your-organization-from-team-to-enterprise.md)**.
 
 Price and plans are subject to change at Anthropic's discretion.
 
@@ -109,7 +109,7 @@ Usage limits differ between Standard and Premium seats in the following ways:
 
 **Premium seats:** Team plan Premium seats include 6.25x the Pro plan's per-session usage allowance and have a weekly usage limit that applies across all models.
 
-**Note:** If you have a limit reset, you can use it to reset your five-hour session limit or weekly usage limits back to full. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
+**Note:** If you have a limit reset, you can use it to reset your five-hour session limit or weekly usage limits back to full. Learn more **[about limit resets](../15-Claude-AI-Features/what-is-a-limit-reset-claude-help-center.md)**.
 
 ### Do usage limits apply across the team or to individual members?
 

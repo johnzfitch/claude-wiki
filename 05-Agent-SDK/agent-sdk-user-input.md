@@ -2,8 +2,8 @@
 title: "Handle approvals and user input - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/user-input"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-13T06:32:24Z"
-last_modified: "Fri, 13 Nov 2026 06:21:44 GMT"
+fetched_at: "2026-11-24T06:25:32Z"
+last_modified: "Mon, 23 Nov 2026 23:40:24 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -38,10 +38,7 @@ Copy pageCopy page
 
 While working on a task, Claude sometimes needs to check in with users. It might need permission before deleting files, or need to ask which database to use for a new project. Your application needs to surface these requests to users so Claude can continue with their input. Claude requests user input in two situations: when it needs **permission to use a tool** (like deleting files or running commands), and when it has **clarifying questions** (via the `AskUserQuestion` tool). Both trigger your `canUseTool` callback, which pauses execution until you return a response. This is different from normal conversation turns where Claude finishes and waits for your next message. For clarifying questions, Claude generates the questions and options. Your role is to present them to users and return their selections. You can’t add your own questions to this flow; if you need to ask users something yourself, do that separately in your application logic. The callback can stay pending indefinitely. Execution remains paused until your callback returns. If a user might take longer to respond than your process can reasonably stay running, register a [`PreToolUse` hook](agent-sdk-hooks.md) that returns the [`defer` decision](../07-Hooks/hooks.md#defer-a-tool-call-for-later) instead of waiting in the callback, so the process can exit and resume later from the persisted session. This guide shows you how to detect each type of request and respond appropriately.
 
-
-[​](#detect-when-claude-needs-input)
-
-Detect when Claude needs input
+## [](#detect-when-claude-needs-input)Detect when Claude needs input
 
 Pass a `canUseTool` callback in your query options. The callback fires whenever Claude needs user input, receiving the tool name and input as arguments:
 
@@ -75,17 +72,14 @@ const options = { canUseTool: handleToolRequest };
 
 The callback fires in two cases:
 
-1.  **Tool needs approval**: Claude wants to use a tool that isn’t auto-approved by a [permission rule](agent-sdk-permissions.md) or permission mode. Check `tool_name` for the tool (e.g., `"Bash"`, `"Write"`).
+1.  **Tool needs approval**: Claude makes a call that the [permission flow](agent-sdk-permissions.md#how-permissions-are-evaluated) hasn’t already approved or denied. Check `tool_name` for the tool (for example, `"Bash"`, `"Write"`).
 2.  **Claude asks a question**: Claude calls the `AskUserQuestion` tool. Check if `tool_name == "AskUserQuestion"` to handle it differently. If you specify a `tools` array, include `AskUserQuestion` for this to work. For more information, see [Handle clarifying questions](#handle-clarifying-questions).
 
-**An earlier step can allow or deny a call before `canUseTool` runs.** The [permission evaluation flow](agent-sdk-permissions.md#how-permissions-are-evaluated) checks deny rules, the permission mode, and allow rules before your callback.To run your checks on calls that a rule or the permission mode already allowed, use a [`PreToolUse` hook](agent-sdk-hooks.md), which runs for those calls and can allow, deny, or modify them.
+**An earlier step can allow or deny a call before `canUseTool` runs.** The [permission evaluation flow](agent-sdk-permissions.md#how-permissions-are-evaluated) checks deny rules, the permission mode, and allow rules before your callback.To check calls that run without your callback, such as file reads inside your [working directories](../02-Claude-Code-CLI/permissions.md#working-directories), use a [`PreToolUse` hook](agent-sdk-hooks.md), which can allow, deny, or modify them.
 
 You can also use the [`PermissionRequest` hook](agent-sdk-hooks.md#available-hooks) to send external notifications (Slack, email, push) when Claude is waiting for approval.
 
-
-[​](#handle-tool-approval-requests)
-
-Handle tool approval requests
+## [](#handle-tool-approval-requests)Handle tool approval requests
 
 Once you’ve passed a `canUseTool` callback in your query options, it fires when Claude wants to use a tool that nothing earlier in the permission flow has approved. In some configurations, such as `dontAsk` mode, Claude Code doesn’t call it; the last step of [How permissions are evaluated](agent-sdk-permissions.md#how-permissions-are-evaluated) lists them and says what happens to the call instead. Your callback receives three arguments:
 
@@ -227,10 +221,7 @@ for await (const message of query({
 
 This example uses a `y/n` flow where any input other than `y` is treated as a denial. In practice, you might build a richer UI that lets users modify the request, provide feedback, or redirect Claude entirely. See [Respond to tool requests](#respond-to-tool-requests) for all the ways you can respond.
 
-
-[​](#respond-to-tool-requests)
-
-Respond to tool requests
+### [](#respond-to-tool-requests)Respond to tool requests
 
 Your callback returns one of two response types:
 
@@ -290,7 +281,7 @@ canUseTool: async (toolName, input) => {
 };
 ```
 
-The user approves but wants to modify the request first. You can change the input before the tool executes. Claude sees the result but isn’t told you changed anything. Useful for sanitizing parameters, adding constraints, or scoping access.
+The user approves but wants to modify the request first. You can change the input before the tool executes. Useful for sanitizing parameters, adding constraints, or scoping access.
 
 Python
 
@@ -426,10 +417,7 @@ canUseTool: async (toolName, input) => {
 
 For a complete change of direction (not just a nudge), use [streaming input](agent-sdk-streaming-vs-single-mode.md) to send Claude a new instruction directly. This bypasses the current tool request and gives Claude entirely new instructions to follow.
 
-
-[​](#handle-clarifying-questions)
-
-Handle clarifying questions
+## [](#handle-clarifying-questions)Handle clarifying questions
 
 When Claude needs more direction on a task with multiple valid approaches, it calls the `AskUserQuestion` tool. This triggers your `canUseTool` callback with `toolName` set to `AskUserQuestion`. The input contains Claude’s questions as multiple-choice options, which you display to the user and return their selections.
 
@@ -586,10 +574,7 @@ return {
 };
 ```
 
-
-[​](#question-format)
-
-Question format
+### [](#question-format)Question format
 
 The input contains Claude’s generated questions in a `questions` array. Each question has these fields:
 
@@ -618,10 +603,7 @@ The structure your callback receives:
 }
 ```
 
-
-[​](#option-previews-typescript)
-
-Option previews (TypeScript)
+#### [](#option-previews-typescript)Option previews (TypeScript)
 
 `toolConfig.askUserQuestion.previewFormat` adds a `preview` field to each option so your app can show a visual mockup alongside the label. Without this setting, Claude does not generate previews and the field is absent.
 
@@ -662,10 +644,7 @@ An option with an HTML preview:
 }
 ```
 
-
-[​](#response-format)
-
-Response format
+### [](#response-format)Response format
 
 Return an `answers` object mapping each question’s `question` field to the selected option’s `label`:
 
@@ -689,10 +668,7 @@ For multi-select questions, pass an array of labels or join them with `", "`. Fo
 }
 ```
 
-
-[​](#support-free-text-input)
-
-Support free-text input
+#### [](#support-free-text-input)Support free-text input
 
 Claude’s predefined options won’t always cover what users want. To let users type their own answer:
 
@@ -701,10 +677,7 @@ Claude’s predefined options won’t always cover what users want. To let users
 
 See the [complete example](#complete-example) below for a full implementation.
 
-
-[​](#complete-example)
-
-Complete example
+### [](#complete-example)Complete example
 
 Claude asks clarifying questions when it needs user input to proceed. For example, when asked to help decide on a tech stack for a mobile app, Claude might ask about cross-platform vs native, backend preferences, or target platforms. These questions help Claude make decisions that match the user’s preferences rather than guessing. This example handles those questions in a terminal application. Here’s what happens at each step:
 
@@ -874,25 +847,16 @@ async function main() {
 main();
 ```
 
-
-[​](#limitations)
-
-Limitations
+## [](#limitations)Limitations
 
 - **Subagents**: `AskUserQuestion` is not currently available in subagents spawned via the Agent tool
 - **Question limits**: each `AskUserQuestion` call supports 1-4 questions with 2-4 options each
 
-
-[​](#other-ways-to-get-user-input)
-
-Other ways to get user input
+## [](#other-ways-to-get-user-input)Other ways to get user input
 
 The `canUseTool` callback and `AskUserQuestion` tool cover most approval and clarification scenarios, but the SDK offers other ways to get input from users:
 
-
-[​](#streaming-input)
-
-Streaming input
+### [](#streaming-input)Streaming input
 
 Use [streaming input](agent-sdk-streaming-vs-single-mode.md) when you need to:
 
@@ -902,10 +866,7 @@ Use [streaming input](agent-sdk-streaming-vs-single-mode.md) when you need to:
 
 Streaming input is ideal for conversational UIs where users interact with the agent throughout execution, not just at approval checkpoints.
 
-
-[​](#custom-tools)
-
-Custom tools
+### [](#custom-tools)Custom tools
 
 Use [custom tools](agent-sdk-custom-tools.md) when you need to:
 
@@ -915,11 +876,14 @@ Use [custom tools](agent-sdk-custom-tools.md) when you need to:
 
 Custom tools give you full control over the interaction, but require more implementation work than using the built-in `canUseTool` callback.
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Configure permissions](agent-sdk-permissions.md): set up permission modes and rules
 - [Control execution with hooks](agent-sdk-hooks.md): run custom code at key points in the agent lifecycle
 - [TypeScript SDK reference](agent-sdk-typescript.md#canusetool): full canUseTool API documentation
+
+
+Send messages to a running agent
+
+
+Stream responses in real-time

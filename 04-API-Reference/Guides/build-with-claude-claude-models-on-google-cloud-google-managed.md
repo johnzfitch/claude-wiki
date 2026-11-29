@@ -2,7 +2,7 @@
 title: "Claude Models on Google Cloud (Google managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-16T06:24:41Z"
+fetched_at: "2026-11-24T06:25:46Z"
 tags: ["api", "billing"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["api", "billing"]
 
 
 
-Google operates Claude Models on Google Cloud (Google managed) as part of Google Cloud’s Agent Platform. You can call Claude with Anthropic’s client SDKs.
+Set up Claude Models on Google Cloud (Google managed), which Google operates as part of Google Cloud’s Agent Platform. Then, call Claude with the Anthropic SDK or cURL.
 
 Copy page
 
@@ -64,7 +64,11 @@ Requests to Claude Models on Google Cloud (Google managed) go to an Agent Platfo
 A request is nearly identical to a [Messages API](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. request. It differs in two main ways:
 
 - **Model:** The endpoint URL names the model. In a cURL request, leave `model` out of the body.
-- **Version:** In a cURL request, pass `anthropic_version` in the body, not as a header. Set it to `vertex-2023-10-16`, or to [API version `2026-10-21`](../Endpoints/migration-2026-10-21.md).
+- **Version:** In a cURL request, pass `anthropic_version` in the body and not as a header. Set it to `vertex-2023-10-16` or to [API version `2026-10-21`](../Endpoints/migration-2026-10-21.md).
+
+The SDK handles both differences for you. It moves your `model` value into the URL and sets `anthropic_version` to the API version that it uses with the Claude API. For the model IDs to pass, see [API model IDs](#api-model-ids).
+
+In the following examples, the SDK client authenticates with Application Default Credentials. To set up Application Default Credentials, see [Before making API calls](#before-making-api-calls).
 
 The following examples use the global endpoint. For the other endpoint types, see [Global, multi-region, and regional endpoints](#global-multi-region-and-regional-endpoints).
 
@@ -115,27 +119,27 @@ print(message)
 
 | Model | Agent Platform API model ID |
 |----|----|
-| Claude Fable 5.2 | claude-fable-5-2 |
-| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | claude-mythos-5-2 |
-| Claude Fable 5.1 | claude-fable-5-1 |
-| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | claude-mythos-5-1 |
-| Claude Fable 5 | claude-fable-5 |
-| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | claude-mythos-5 |
-| Claude Opus 5.5 | claude-opus-5-5 |
-| Claude Opus 5 | claude-opus-5 |
-| Claude Opus 4.8 | claude-opus-4-8 |
-| Claude Opus 4.7 | claude-opus-4-7 |
-| Claude Opus 4.6 | claude-opus-4-6 |
-| Claude Opus 4.5 | claude-opus-4-5@20251101 |
-| Claude Opus 4.1 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | claude-opus-4-1@20250805 |
-| Claude Opus 4 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | claude-opus-4@20250514 |
-| Claude Sonnet 5.5 | claude-sonnet-5-5 |
-| Claude Sonnet 5 | claude-sonnet-5 |
-| Claude Sonnet 4.6 | claude-sonnet-4-6 |
-| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | claude-sonnet-4-5@20250929 |
-| Claude Sonnet 4 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | claude-sonnet-4@20250514 |
-| Claude Haiku 5.5 | claude-haiku-5-5 |
-| Claude Haiku 4.5 | claude-haiku-4-5@20251001 |
+| Claude Fable 5.2 | `claude-fable-5-2` |
+| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-2` |
+| Claude Fable 5.1 | `claude-fable-5-1` |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-1` |
+| Claude Fable 5 | `claude-fable-5` |
+| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5` |
+| Claude Opus 5.5 | `claude-opus-5-5` |
+| Claude Opus 5 | `claude-opus-5` |
+| Claude Opus 4.8 | `claude-opus-4-8` |
+| Claude Opus 4.7 | `claude-opus-4-7` |
+| Claude Opus 4.6 | `claude-opus-4-6` |
+| Claude Opus 4.5 | `claude-opus-4-5@20251101` |
+| Claude Opus 4.1 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4-1@20250805` |
+| Claude Opus 4 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4@20250514` |
+| Claude Sonnet 5.5 | `claude-sonnet-5-5` |
+| Claude Sonnet 5 | `claude-sonnet-5` |
+| Claude Sonnet 4.6 | `claude-sonnet-4-6` |
+| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4-5@20250929` |
+| Claude Sonnet 4 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4@20250514` |
+| Claude Haiku 5.5 | `claude-haiku-5-5` |
+| Claude Haiku 4.5 | `claude-haiku-4-5@20251001` |
 
 Claude Models on Google Cloud (Google managed) offers different Claude models in different regions. To check which models a region offers, search “Claude” in [Model Garden](https://cloud.google.com/model-garden) or see Google Cloud’s [Anthropic Claude models on Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude) page.
 

@@ -2,8 +2,8 @@
 title: "Explore the .claude directory - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-directory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:10Z"
-last_modified: "Wed, 18 Nov 2026 02:19:25 GMT"
+fetched_at: "2026-11-29T06:23:04Z"
+last_modified: "Sun, 29 Nov 2026 01:34:18 GMT"
 tags: ["claude-code"]
 ---
 
@@ -15,7 +15,7 @@ Where Claude Code reads CLAUDE.md, settings.json, hooks, skills, commands, subag
 
 Copy pageCopy page
 
-Claude Code reads instructions, settings, skills, subagents, and memory from your project directory and from `~/.claude` in your home directory. Commit project files to git to share them with your team; files in `~/.claude` are personal configuration that applies across all your projects. On Windows, `~/.claude` resolves to `%USERPROFILE%\.claude`. If you set [`CLAUDE_CONFIG_DIR`](env-vars.md), every `~/.claude` path on this page lives under that directory instead. The same applies to `.claude.json`, which otherwise sits at `~/.claude.json`. Most users only edit `CLAUDE.md` and `settings.json`. If your repository already has an `AGENTS.md` for other coding agents, Claude Code [can read that](memory.md#agents-md) in place of a `CLAUDE.md`. The rest of the directory is optional: add skills, rules, or subagents as you need them.
+Claude Code reads instructions, settings, skills, subagents, and memory from your project directory and from `~/.claude` in your home directory. Commit project files to git to share them; files in `~/.claude` are personal configuration that applies across all your projects. On Windows, `~/.claude` resolves to `%USERPROFILE%\.claude`. If you set [`CLAUDE_CONFIG_DIR`](env-vars.md), every `~/.claude` path on this page lives under that directory instead. The same applies to `.claude.json`, which otherwise sits at `~/.claude.json`. Most users only edit `CLAUDE.md` and `settings.json`. If your repository already has an `AGENTS.md` for other coding agents, Claude Code [can read that](memory.md#agents-md) in place of a `CLAUDE.md`. The rest of the directory is optional: add skills, rules, or subagents as you need them.
 
 ## [](#explore-the-directory)Explore the directory
 
@@ -131,13 +131,14 @@ Claude Code deletes the files in the paths below once they’re older than [`cle
 | `dev-mods/<session>/` | [Mods that Claude wrote](../08-Plugins-Skills/plugins-mods-create.md#ask-claude-for-a-mod) during the session |
 | `session-env/` | Per-session environment metadata |
 | `tasks/` | Task lists written by the task tools, one directory per list |
-| `shell-snapshots/` | Aliases, functions, and shell options captured at startup and applied by the [Bash tool](tools-reference.md#bash-tool-behavior) to each command. Removed on clean exit. The sweep clears any left after a crash. |
+| `shell-snapshots/` | Aliases, functions, and shell options applied by the [Bash tool](tools-reference.md#bash-tool-behavior) to each command. Removed on clean exit. The sweep clears any left after a crash. |
 | `backups/` | Earlier versions of `~/.claude.json`, copied when Claude Code rewrites the file. Claude Code keeps the five newest copies, plus a copy of any version it couldn’t parse. Past the age cutoff, the last copy that holds your configuration is deleted too. If the current file parses, holds your configuration, and is under 8 MiB, you’re left with a new copy of it. |
 | `feedback-bundles/` | Redacted transcript archives written by `/feedback` on third-party providers or when no Anthropic credentials are configured, for sending to your Anthropic account team |
 | `feedback/drafts/` | Queued [Claude-drafted feedback](tools-reference.md#sendfeedback-tool-behavior) awaiting your review in `/feedback`. Swept after `cleanupPeriodDays` or 30 days, whichever is shorter. When the queue is at its 10-draft limit, Claude Code deletes the oldest draft to make room. |
 | `usage-data/` | `report.html` and timestamped report copies written by [`/insights`](../17-Billing-Plans/costs.md#analyze-your-usage-patterns), plus cached per-session analysis data used to build them |
-| `skills/.trash/`, `plugins/.trash/` | [Skills](../08-Plugins-Skills/skills.md#how-synced-skills-behave) and [plugins](../08-Plugins-Skills/plugins-loading.md#synced-plugins) that the claude.ai sync removed, such as after you turn one off on claude.ai or stop syncing. The files stay here so you can recover them until the sweep deletes them |
+| `skills/.trash/`, `plugins/.trash/` | [Skills](../08-Plugins-Skills/skills.md#how-synced-skills-behave) and [plugins](../08-Plugins-Skills/plugins-loading.md#synced-plugins) that the claude.ai sync removed, such as after you turn one off on claude.ai or stop syncing. Recover them here. Claude Code can delete a folder before the age cutoff when it’s over 7 days old and has three newer copies, or when `.trash/` holds over 1,024 folders |
 | `plugins/installed_plugins.set-aside.<date>.<hash>.json`, `plugins/installed_plugins.unreadable.<date>.<hash>.kept` | Dated copies Claude Code makes before rewriting [`installed_plugins.json`](../08-Plugins-Skills/plugins-loading.md#find-plugins-on-disk): install records it dropped, and the contents of a file it couldn’t read. |
+| `plugins/data/.set-aside/` | Data directories of plugins from a marketplace that your organization replaced with one of the same name. Their age counts from the day Claude Code moved them, and a shorter `cleanupPeriodDays` in project settings doesn’t apply. To keep one, move it somewhere else before the sweep deletes it. |
 | `plugins/mcpb/` | The files Claude Code extracted from the [MCP bundles](../08-Plugins-Skills/plugins-components.md#include-a-packaged-mcpb-server) that plugins declare. A bundle’s age counts from the last session that used it. |
 | `todos/`, `statsig/`, `logs/` | Legacy directories from older versions. No longer written. The sweep removes their contents and then the empty directory. |
 
@@ -153,7 +154,7 @@ Session files in `sessions/`, auto memory, and Claude Desktop and Cowork transcr
 Claude Code skips the age-based sweep in these cases:
 
 - **Bare mode**: when you run `claude -p` with [`--bare`](headless.md#start-faster-with-bare-mode), Claude Code doesn’t run the sweep in that session.
-- **Paused sweep**: if Claude Code can’t safely determine the retention period, it pauses the sweep; the [`retention_sweep` event](../13-Enterprise-Admin/monitoring-usage.md#retention-sweep-event) lists each configuration that pauses it. When the cause is a settings file that can’t be read or parsed, or settings errors with `cleanupPeriodDays` or `desktopSessionCleanupPeriodDays` set, `/status` shows a warning until you fix the cause.
+- **Paused sweep**: if Claude Code can’t safely determine the retention period, it pauses the sweep; the [`retention_sweep` event](../13-Enterprise-Admin/monitoring-usage.md#retention-sweep-event) reports why. When the cause is a settings file that can’t be read or parsed, or settings errors with `cleanupPeriodDays` or `desktopSessionCleanupPeriodDays` set, `/status` shows a warning until you fix the cause.
 
 When [managed settings](../13-Enterprise-Admin/managed-settings.md) provide `cleanupPeriodDays`, Claude Code runs the sweep at the managed value even when a lower-priority settings file has errors. To check that the machines in your organization run the sweep with the retention period you set, see [Check the retention sweep](../13-Enterprise-Admin/monitoring-usage.md#check-the-retention-sweep).
 
@@ -280,3 +281,9 @@ Don’t delete `~/.claude.json`, `~/.claude/settings.json`, or `~/.claude/plugin
 - [Configure settings](settings.md): set permissions, hooks, environment variables, and model defaults
 - [Create skills](../08-Plugins-Skills/skills.md): build reusable prompts and workflows
 - [Configure subagents](../09-Agents-Patterns/sub-agents.md): define specialized agents with their own context
+
+
+Extend Claude Code
+
+
+Explore the context window

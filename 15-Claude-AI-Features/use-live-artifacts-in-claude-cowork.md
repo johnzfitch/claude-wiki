@@ -2,7 +2,7 @@
 title: "Use live artifacts in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14729249-use-live-artifacts-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:01Z"
+fetched_at: "2026-11-29T06:23:50Z"
 tags: ["claude-ai"]
 ---
 
@@ -15,7 +15,7 @@ Artifacts made in Cowork on or after August 19, 2026 work like any other artifac
 
 If your organization uses customer-managed encryption keys (CMEK), zero data retention (ZDR), or a HIPAA-ready configuration, you'll keep using live artifacts.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

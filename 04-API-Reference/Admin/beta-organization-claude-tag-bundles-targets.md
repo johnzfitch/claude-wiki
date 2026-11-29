@@ -2,7 +2,7 @@
 title: "Targets - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:25:53Z"
+fetched_at: "2026-11-24T06:25:51Z"
 tags: ["api"]
 ---
 

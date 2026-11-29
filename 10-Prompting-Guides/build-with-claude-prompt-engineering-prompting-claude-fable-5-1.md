@@ -2,7 +2,7 @@
 title: "Prompting Claude Fable 5.1 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1"
 category: "10-Prompting-Guides"
-fetched_at: "2026-11-13T06:36:33Z"
+fetched_at: "2026-11-28T06:36:02Z"
 tags: ["agents", "prompting", "search", "subagents"]
 ---
 
@@ -63,7 +63,7 @@ Second, audit your prompt for instructions that suppress narration. Some earlier
 
 If you still want more updates, for example when pair programming or in other human-in-the-loop work, add a short system prompt line that says when you want user-facing text from the model and what each update should contain:
 
-``` block
+```
 Before you start, say in a line what you're about to do; brief updates while you work help the user follow along. Close with a short recap that stands on its own — what you found, what you did, and what's next — so a reader who only sees the last message has the full picture.
 ```
 
@@ -71,7 +71,7 @@ Before you start, say in a line what you're about to do; brief updates while you
 
 If your product collapses or hides tool output, tell the model. Otherwise it might run commands to “show” the user output that your UI never displays. Each time you send back tool output that your UI hides, follow it with the note in a [turn-scoped system message](../04-API-Reference/Guides/build-with-claude-mid-conversation-system-messages.md#turn-scoped-system-messages) (`clear_at: "next_user_message"`, beta):
 
-``` block
+```
 Only you see that command's output — the user's terminal shows at most a few lines of it. If the user needs to read any of it, put it in your reply.
 ```
 
@@ -81,7 +81,7 @@ Only you see that command's output — the user's terminal shows at most a few l
 
 Claude Fable 5.1 usually issues parallel tool calls as expected: when a request names several things to fetch, it issues those calls in parallel. The exception is coding and computer-use loops where the next independent calls are implied by the task rather than explicitly requested (custom coding agents, bash-and-editor harnesses, computer use): there it might issue them one in each turn instead. This doesn’t affect answer quality, but each extra turn costs tokens, a round trip, and wall-clock time. A one-sentence nudge at the end of the current request addresses it:
 
-``` block
+```
 First privately list what you need next; then request every item that doesn't depend on another's result in this one response.
 ```
 
@@ -223,7 +223,7 @@ To find edits your harness makes, run a session with `prefix_mismatch_behavior: 
 
 Claude Fable 5.1’s writing has few stock phrases and little unexplained jargon. In some cases, though, its prose is denser than Claude Fable 5’s: sentences run longer and there are fewer paragraph breaks. An instruction that defines the anti-pattern, mannered prose, helps. Add it to a user message (preferred) or the system prompt:
 
-``` block
+```
 Mannered prose substitutes metaphor and flourish for direct statement. Instead of "a parameter worth varying," the mannered writer produces "a dial worth turning." Instead of "this point still matters," they write "this point earns its keep." The phrases exist to display the writer, not to convey the idea, and readers can tell. That is why mannered prose irritates: it makes the reader work harder so the writer can perform. It is also imprecise. Metaphors drag in connotations the writer did not choose and cannot control. The fix is to say what you mean. When a literal phrase is available, use it.
 ```
 
@@ -231,7 +231,7 @@ Mannered prose substitutes metaphor and flourish for direct statement. Instead o
 
 The short version also tends to work:
 
-``` block
+```
 Please remove all mannered prose.
 ```
 
@@ -241,7 +241,7 @@ Please remove all mannered prose.
 
 Earlier models overused bullets and bold in chat, and many prompts carry anti-formatting rules written to reduce that. Claude Fable 5.1 tends toward the opposite: it uses bold less and is less likely to reach for headers, lists, or quotation marks. If your prompt contains anti-formatting language, remove it or replace it with a rule that says when specific formatting is appropriate, such as the following:
 
-``` block
+```
 Use lists and bullet points when asked to, or when the content is multifaceted enough that they help with clarity. If the person explicitly requests minimal formatting, always format your responses without bullet points, headers, lists, or bold emphasis, as requested. In conversational, personal, or emotional exchanges, keep to plain prose.
 ```
 
@@ -304,7 +304,7 @@ Keep changes to what the request needs. Something else you notice worth doing �
 
 Claude Fable 5.1 responds well to being told explicitly what its summary must retain when a long conversation is compacted. Server-side [compaction](../04-API-Reference/Guides/build-with-claude-compaction.md) already does this. If you compact on the client side, use the following summarization instruction:
 
-``` block
+```
 Summarize the transcript inside <summary></summary> tags. Include relevant information in the summary such that this conversation will be continued by a new context window without needing to redo work or be reprovided with relevant constraints or context. Be sure to preserve: (1) any difficulties or problems that came up, and how they were handled or resolved; (2) any possibilities, options, or approaches that were raised, tried, or set aside, and why; (3) anything that was asked for, decided, agreed, ruled out, or established as a preference, constraint, or boundary — stated exactly; (4) exactly where things stand now — what has been covered, settled, or completed so far; (5) anything still open, unresolved, promised, or expected to happen next; (6) specific details that would be hard to reconstruct — names, numbers, dates, exact wording, links or references — kept exactly. Be complete on these even at the cost of length; keep everything else concise. Weight the two voices differently: keep what the user said, asked for, shared, or established carefully and close to their own words; your own explanations and reasoning can be condensed much further, to what they concluded or produced — as long as nothing in the six items above is dropped.
 ```
 
@@ -344,7 +344,7 @@ Claude Fable 5.1’s safety classifiers produce fewer false positives than Claud
 
 If Claude Fable 5.1 rewrites whole files for small changes, append the following instruction to the system prompt or the first user message. Claude Fable 5.1 is more likely than Claude Fable 5 to rewrite an entire text file rather than make a targeted edit. The resulting file is usually the same, but unless the file is short or most of it is changing, a rewrite costs more output tokens and time. With the instruction, Claude Fable 5.1 behaves like Claude Fable 5 on small and medium changes.
 
-``` block
+```
 The number of tokens used to edit files is best minimized, all else being equal. Therefore, when it will not affect the end result, try to surgically edit a file rather than rewrite the entire thing.
 ```
 

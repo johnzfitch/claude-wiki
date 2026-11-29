@@ -2,11 +2,11 @@
 title: "Alignment \\ Anthropic"
 source_url: "https://www.anthropic.com/research/team/alignment"
 category: "19-Reference"
-fetched_at: "2026-10-23T06:29:24Z"
+fetched_at: "2026-11-25T06:25:34Z"
 tags: ["evaluation", "news-research", "security"]
 ---
 
-# The Alignment team works to understand the risks of AI models and develop ways to ensure that future ones remain helpful, honest, and harmless. We also work to develop and implement the ideal persona for our AI assistant, Claude.
+# The Alignment team works to understand the risks of AI models and develops ways to ensure that future ones remain helpful, honest, and harmless. We also work to develop and implement the ideal persona for our AI assistant, Claude.
 
 Team blog  
 [Visit](https://alignment.anthropic.com)
@@ -59,7 +59,7 @@ Why would AI assistants behave like they’re human? We articulate a theory—dr
 
 03
 
-47
+50
 
 ARTICLES
 
@@ -73,6 +73,14 @@ Grid view
 - 
 - 
 - 
+
+Oct 27, 2026
+
+### [How AI agents shape experts’ judgment calls](agents-judgment-calls.md)
+
+Oct 23, 2026
+
+### [An alignment assessment of the UK AISI cybertesting incident](alignment-assessment-ukaisi.md)
 
 Oct 9, 2026
 
@@ -106,6 +114,10 @@ Apr 14, 2026
 
 ### [Automated Alignment Researchers: Using large language models to scale scalable oversight](automated-alignment-researchers.md)
 
+Feb 25, 2026
+
+### [An update on our model deprecation commitments for Claude Opus 3](news-deprecation-updates-opus-3.md)
+
 Feb 23, 2026
 
 ### [The persona selection model](persona-selection-model.md)
@@ -138,6 +150,10 @@ Nov 21, 2025
 
 ### [From shortcuts to sabotage: Natural emergent misalignment from reward hacking](emergent-misalignment-reward-hacking.md)
 
+Nov 4, 2025
+
+### [Commitments on model deprecation and preservation](research-deprecation-commitments.md)
+
 Oct 9, 2025
 
 ### [A small number of samples can poison LLMs of any size](small-samples-poison.md)
@@ -150,25 +166,9 @@ Aug 15, 2025
 
 ### [Claude Opus 4 and 4.1 can now end a rare subset of conversations](end-subset-conversations.md)
 
-Jun 27, 2025
-
-### [How people use Claude for support, advice, and companionship](research-how-people-use-claude-for-support-advice-and-companionship.md)
-
 Jun 20, 2025
 
 ### [Agentic misalignment: How LLMs could be insider threats](agentic-misalignment.md)
-
-Jun 16, 2025
-
-### [SHADE-Arena: Evaluating sabotage and monitoring in LLM agents](shade-arena-sabotage-monitoring.md)
-
-Apr 24, 2025
-
-### [Exploring model welfare](exploring-model-welfare.md)
-
-Apr 3, 2025
-
-### [Reasoning models don't always say what they think](reasoning-models-dont-say-think.md)
 
 See more
 
@@ -177,21 +177,21 @@ See more
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ### Engineering
 
-27 posts
+29 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-34 posts
+38 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -205,42 +205,42 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-24 posts
+30 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ### Engineering
 
-27 posts
+29 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-34 posts
+38 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -254,20 +254,22 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-24 posts
+30 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
+
+01/07

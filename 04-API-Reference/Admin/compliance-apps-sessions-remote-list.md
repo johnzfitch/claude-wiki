@@ -2,7 +2,7 @@
 title: "List remote sessions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:24:54Z"
+fetched_at: "2026-11-22T06:26:35Z"
 tags: ["api"]
 ---
 
@@ -268,6 +268,10 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/remote \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -294,6 +298,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

@@ -2,7 +2,7 @@
 title: "Coding agents in the social sciences \\ Anthropic"
 source_url: "https://www.anthropic.com/research/coding-agents-social-sciences"
 category: "19-Reference"
-fetched_at: "2026-11-14T06:26:28Z"
+fetched_at: "2026-11-19T06:24:27Z"
 tags: ["agents", "news-research", "search"]
 ---
 
@@ -30,7 +30,7 @@ Authors
 See more...
 
 Team  
-[Societal Impacts](team-societal-impacts.md)
+[Economics](team-economics.md)
 
 Topics  
 - [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)

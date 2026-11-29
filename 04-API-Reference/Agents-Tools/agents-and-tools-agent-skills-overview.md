@@ -2,7 +2,7 @@
 title: "Agent Skills - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-14T06:25:13Z"
+fetched_at: "2026-11-22T06:26:00Z"
 tags: ["agents", "api", "security", "skills"]
 ---
 
@@ -40,7 +40,7 @@ Agent Skills are modular capabilities that extend Claude’s functionality. Each
 
 Messages API
 
-List `skill_ids` in the `container` parameter and include the code execution tool, whose container the skills run in.
+List each Skill’s `type` and `skill_id` in `container.skills`, and include the code execution tool, whose container the Skills run in.
 
 Managed Agents
 
@@ -64,9 +64,9 @@ For more on the architecture and real-world applications of Agent Skills, see th
 
 Anthropic provides pre-built Agent Skills for common document tasks (PowerPoint, Excel, Word, PDF), and you can create your own custom Skills. Both work the same way: once a Skill is available in your environment, Claude uses it automatically when relevant to your request.
 
-**Pre-built Agent Skills** are available on claude.ai, the Claude API, [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), and [Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md). On Microsoft Foundry, Agent Skills require a [Hosted on Anthropic deployment](../Guides/build-with-claude-claude-in-microsoft-foundry.md#additional-features-not-supported-when-hosted-on-azure). See [Available Skills](#available-skills) for the complete list.
+**Pre-built Agent Skills** are available on claude.ai, the Claude API, and [some cloud platforms](#feature-availability). For the list of Skills, see [Available Skills](#available-skills).
 
-**Custom Skills** let you package domain expertise and organizational knowledge. They’re available across Claude’s products: create them in Claude Code, upload them through the Claude API, or add them in claude.ai settings. On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md) and [Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md), upload custom Skills through the Skills API.
+**Custom Skills** let you package domain expertise and organizational knowledge. Create them in Claude Code, upload them through the [Skills API](../Guides/build-with-claude-skills-guide.md), or add them in claude.ai settings.
 
 
 
@@ -176,19 +176,17 @@ Here’s how Claude loads and uses the custom `pdf-processing` Skill from the ea
 
 ## Where Skills work
 
-Skills are available across Claude’s agent products:
+Skills are available across Claude’s agent products. For Claude Managed Agents, see its [Skills](../Other/managed-agents-skills.md) page.
 
-
-
-Claude Platform on AWS and Microsoft Foundry inherit the same Skills behavior as the Claude API in all following sections, except where [Limitations and constraints](#limitations-and-constraints) says otherwise.
+This page’s Claude API details also apply on the cloud platforms that offer Skills. For the exceptions, see [Sharing scope](#sharing-scope) and your platform’s entry in [Availability](#feature-availability).
 
 ### Claude API
 
-The Claude API supports both pre-built Agent Skills and custom Skills. Both work identically: specify the relevant `skill_id` in the `container` parameter along with the [code execution tool](agents-and-tools-tool-use-code-execution-tool.md).
+The Claude API supports both pre-built Agent Skills and custom Skills. Both work identically: list each Skill’s `type` and `skill_id` in `container.skills`.
 
 **Prerequisites:** Using Skills through the API requires the [code execution tool](agents-and-tools-tool-use-code-execution-tool.md), whose container Skills run in.
 
-Use pre-built Agent Skills by referencing their `skill_id` (`pptx`, `xlsx`, `docx`, or `pdf`), or create and upload your own through the Skills API (`/v1/skills` endpoints). Custom Skills are shared workspace-wide: all workspace members can access them.
+Use pre-built Agent Skills by referencing their `skill_id` (`pptx`, `xlsx`, `docx`, or `pdf`), or create and upload your own through the Skills API (`/v1/skills` endpoints). For how custom Skills are shared, see [Sharing scope](#sharing-scope).
 
 Skills on the API run in a sandboxed container with no network access and no runtime package installation. See [Limitations and constraints](#limitations-and-constraints) for details.
 
@@ -196,7 +194,7 @@ To learn more, see [Using Agent Skills with the API](../Guides/build-with-claude
 
 ### Claude Code
 
-[Claude Code](../../01-Getting-Started/overview.md) supports custom Skills. The pre-built document Skills (PowerPoint, Excel, Word, PDF) are not available in Claude Code, though the open-source [Claude API skill](agents-and-tools-agent-skills-claude-api-skill.md) comes bundled with it. See the full list of [built-in commands and Skills](../../02-Claude-Code-CLI/commands.md) that ship with Claude Code.
+[Claude Code](../../02-Claude-Code-CLI/code-home.md) supports custom Skills. The pre-built document Skills (PowerPoint, Excel, Word, PDF) are not available in Claude Code, though the open-source [Claude API skill](agents-and-tools-agent-skills-claude-api-skill.md) comes bundled with it. See the full list of [built-in commands and Skills](../../02-Claude-Code-CLI/commands.md) that ship with Claude Code.
 
 **Custom Skills:** Create Skills as directories with `SKILL.md` files. Claude discovers and uses them automatically.
 
@@ -288,7 +286,7 @@ The following pre-built Agent Skills are available for immediate use:
 - **Word (docx):** Create documents, edit content, format text
 - **PDF (pdf):** Generate formatted PDF documents and reports
 
-These Skills are available on the Claude API, [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), [Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md), and claude.ai. See the [quickstart tutorial](agents-and-tools-agent-skills-quickstart.md) to start using them in the API.
+To start using them, see [Get started with Agent Skills in the API](agents-and-tools-agent-skills-quickstart.md).
 
 ### Open-source Skills
 
@@ -308,7 +306,7 @@ For audit logging of Skills API operations, see [Audit logging](../Guides/build-
 
 ## Limitations and constraints
 
-Claude Platform on AWS and Microsoft Foundry follow the same limitations as the Claude API in the following subsections. In addition, on Microsoft Foundry, the [Skill version download endpoint](../Endpoints/beta-skills-versions-download.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. (`GET /v1/skills/{skill_id}/versions/{version}/content`) is not available.
+Check these limits before you build or share a Skill. On a cloud platform, also check your platform’s entry in [Availability](#feature-availability) for any hosting or endpoint limits.
 
 ### Cross-surface availability
 
@@ -326,6 +324,7 @@ Skills have different sharing models depending on where you use them:
 
 - **Claude API:** Workspace-wide. All workspace members can access uploaded Skills.
 - **Claude Code:** Personal (`~/.claude/skills/`) or project-based (`.claude/skills/`). Can also be shared through Claude Code plugins.
+- **[Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md):** Each Skill belongs to one workspace. An IAM role applies to every workspace in the Google Cloud project, so workspaces don’t separate who can read, use, or manage Skills. For separate access, use separate projects, as [Workspaces](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#workspaces) in Claude Models on Google Cloud (Anthropic managed) describes.
 
 ### Runtime environment constraints
 

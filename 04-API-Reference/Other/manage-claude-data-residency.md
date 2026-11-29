@@ -2,7 +2,7 @@
 title: "Data residency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/data-residency"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:39Z"
+fetched_at: "2026-11-28T06:36:46Z"
 tags: ["api"]
 ---
 
@@ -127,7 +127,7 @@ Output
 
 ### Model availability
 
-The `inference_geo` parameter is supported on Claude 4.6 and later models. Requests with `inference_geo` on Claude Opus 4.5, Claude Sonnet 4.5 (deprecated), Claude Haiku 4.5, or earlier models return a 400 error.
+The `inference_geo` parameter is supported on Claude 4.6 and later models. Requests with `inference_geo` on earlier models return a 400 error.
 
 
 
@@ -137,10 +137,19 @@ The `inference_geo` parameter is available on the Claude API (first-party), [Cla
 
 Workspace settings also support restricting which inference geos are available:
 
-- **`allowed_inference_geos`:** Restricts which geos a workspace can use. If a request specifies an `inference_geo` not in this list, the API returns an error.
-- **`default_inference_geo`:** Sets the fallback geo when `inference_geo` is omitted from a request. Individual requests can override this by setting `inference_geo` explicitly.
+- **`allowed_inference_geos`:** Restricts which geos a workspace can use. If a request specifies an `inference_geo` not in this list, the API returns a 400 error.
+- **`default_inference_geo`:** Sets the fallback geo when `inference_geo` is omitted from a request. It must be one of the allowed geos. A request can override it with any other allowed geo.
 
-These settings can be configured through the Console or the [Admin API](manage-claude-admin-api.md) under the `data_residency` field.
+To change these settings in the Claude Console:
+
+1.  Go to the [Data residency](playground.md) page (`platform.claude.com/settings/data-residency`). If the **Data controls** page opens instead, find its **Data residency** section.
+2.  Select the workspace from the dropdown menu beside the **Data residency** heading.
+3.  Under **Inference geo**, select the allowed geos from the **Allowed** dropdown menu and the fallback geo from the **Default** dropdown menu.
+4.  Click **Save**, then click **Confirm**.
+
+If these menus are missing or disabled, your role might not allow the change. Ask an organization admin to make it.
+
+To set them with the [Admin API](manage-claude-admin-api.md), put both fields inside the `data_residency` object of a [Create Workspace](../Endpoints/organization-workspaces-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. or [Update Workspace](../Endpoints/organization-workspaces-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. request. In an update, a field that you leave out keeps its value.
 
 
 
@@ -284,13 +293,13 @@ API
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2
+- Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
 - Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 - Claude Haiku 5.5
 
 Note  
-Workspace geo is not configurable.
+Workspace geo and the workspace’s inference geo settings are not configurable.
 
 ### Data handling
 

@@ -2,9 +2,9 @@
 title: "Use Claude for M365 with third-party platforms - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/13945233-use-claude-in-excel-and-powerpoint-with-an-llm-gateway"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:08Z"
-last_modified: "Wed, 18 Nov 2026 02:56:16 GMT"
-tags: ["claude-ai"]
+fetched_at: "2026-11-29T06:23:31Z"
+last_modified: "Sat, 28 Nov 2026 19:03:32 GMT"
+tags: ["claude-ai", "enterprise"]
 ---
 
 ## On this page
@@ -27,6 +27,7 @@ Back to top
   - [Publish a new or changed skill](#publish-a-new-or-changed-skill)
   - [Deploy to Outlook](#deploy-to-outlook)
   - [Deploy to Microsoft 365](#deploy-to-microsoft-365)
+- [Manage the add-in from the Enterprise Admin Console](#manage-the-add-in-from-the-enterprise-admin-console)
 - [Connection instructions for end users](#connection-instructions-for-end-users)
   - [LLM gateway](#llm-gateway)
   - [Bedrock, Vertex AI, or Foundry direct](#bedrock-vertex-ai-or-foundry-direct)
@@ -57,11 +58,16 @@ Back to top
 - [Differences from signing in with a Claude account](#differences-from-signing-in-with-a-claude-account)
 - [Troubleshooting](#troubleshooting)
   - [”Connection refused” or network error](#%E2%80%9Dconnection-refused%E2%80%9D-or-network-error)
-  - [401 Unauthorized or “Invalid token”](#401-unauthorized-or-%E2%80%9Cinvalid-token%E2%80%9D)
+  - [400 or “Something went wrong with your request”](#400-or-%E2%80%9Csomething-went-wrong-with-your-request%E2%80%9D)
+  - [401 Unauthorized, “Authentication failed”, or “Invalid authentication token”](#401-unauthorized-%E2%80%9Cauthentication-failed%E2%80%9D-or-%E2%80%9Cinvalid-authentication-token%E2%80%9D)
   - [403 Forbidden or “Access denied”](#403-forbidden-or-%E2%80%9Caccess-denied%E2%80%9D)
   - [404 Not found](#404-not-found)
   - [500 or other server errors](#500-or-other-server-errors)
-  - [”No models available”](#%E2%80%9Dno-models-available%E2%80%9D)
+  - [”Enter model name” screen or “No Claude model” error](#%E2%80%9Denter-model-name%E2%80%9D-screen-or-%E2%80%9Cno-claude-model%E2%80%9D-error)
+  - [Outlook messages fail or the model menu is missing](#outlook-messages-fail-or-the-model-menu-is-missing)
+  - [Fix a gateway that uses the anthropic format](#fix-a-gateway-that-uses-the-anthropic-format)
+  - [Fix a Foundry direct connection](#fix-a-foundry-direct-connection)
+  - [Fix Bedrock, Vertex AI, and gateways in those formats](#fix-bedrock-vertex-ai-and-gateways-in-those-formats)
   - [Streaming responses fail or hang](#streaming-responses-fail-or-hang)
   - [A feature I expected is not available](#a-feature-i-expected-is-not-available)
 
@@ -97,13 +103,14 @@ All paths need:
 - Claude for Excel, PowerPoint, Word, or Outlook installed from Microsoft AppSource or via admin deployment.
 - Microsoft 365 with Entra ID for admin consent and token issuance.
 - For Outlook: Microsoft Graph admin consent for `Mail.ReadWrite`, `Calendars.Read`, `User.Read`, and `offline_access`, granted via Anthropic’s app or your own Entra app registration.
+- For Outlook: Claude Opus 4.7 or later, or Claude Sonnet 5 or later, available on your connection path.
 
 | Path | Additional requirements |
 |----|----|
 | LLM gateway | Gateway URL and API token from your IT team. |
 | Bedrock direct | AWS account with Claude model access enabled in target region. IAM OIDC identity provider and role configured to trust Microsoft Entra ID tokens. |
 | Vertex AI direct | Google Cloud project with Vertex AI API enabled and Claude model access. Google OAuth client configured with the add-in’s redirect URI. |
-| Foundry direct | Azure AI Foundry resource with at least one Claude model deployed. Deployment names must use default model IDs (for example, `claude-opus-4-6`), not custom names. Then one credential path: **keyless**, your own Entra app registration with the Azure Cognitive Services `user_impersonation` delegated permission (admin-consented) and users holding the Cognitive Services User role on the resource (see [Foundry direct without an API key](#foundry-direct-without-an-api-key)); or the resource API key from Azure Portal, your Foundry resource, Keys and Endpoint, KEY 1. |
+| Foundry direct | Azure AI Foundry resource with at least one Claude model deployed. Deployment names must use default model IDs (for example, `claude-opus-4-8`), not custom names. Then one credential path: **keyless**, your own Entra app registration with the Azure Cognitive Services `user_impersonation` delegated permission (admin-consented) and users holding the Cognitive Services User role on the resource (see [Foundry direct without an API key](#foundry-direct-without-an-api-key)); or the resource API key from Azure Portal, your Foundry resource, Keys and Endpoint, KEY 1. |
 
 Your organization’s IT team manages these resources. Anthropic cannot provide or reset credentials.
 
@@ -259,6 +266,7 @@ The `disabled_features` configuration key turns off individual add-in features f
 | `addin.access` | Kill switch: the add-in refuses to run. |
 | `file.upload` | Blocks attaching files to the conversation. |
 | `web_search` | Removes the built-in web search and web fetch tools, whose queries are served by Anthropic’s search provider, along with the user-facing web search toggle. Code execution is unaffected. |
+| `code_execution` | Removes server-side code execution, where Claude runs Python in a sandbox outside the user’s device. Attached files stay in the add-in, which reads them there. Web search, and the code Claude runs in the add-in to read and edit the open document, are unaffected. |
 | `permission_mode.accept_all_edits` | Keeps users in “Ask before edits”: “Accept all edits” and “Skip all permissions” can’t be turned on, and users already in either mode go back to “Ask before edits”. Connector “Always allow” choices and Outlook’s “Always allow mailbox search” are unaffected. |
 | `permission_mode.dangerously_always_allow` | Removes the “Dangerously always allow” button from approval cards. It switches users to the mode shown as “Skip all permissions”; users already in that mode are moved to “Accept all edits”. |
 
@@ -270,22 +278,32 @@ A bootstrap endpoint can return a `skills` array of admin-provisioned skills. Th
 
 | Limit | Value |
 |----|----|
-| Skills kept | The first 20 skill names, in array order. No setting changes this number. Uploaded and built-in skills don’t count toward it. |
+| Skills kept | The first 200 skill names, in array order. No setting changes this number. Uploaded and built-in skills don’t count toward it. |
 | Repeated names | One skill for each name: the last entry with that name, in the position of the first. |
-| Skill `url` | HTTPS, no redirects, CORS for `https://pivot.claude.ai`, and 15 seconds for each download. |
+| Skill `url` | HTTPS, no redirects, CORS for `https://pivot.claude.ai`, and 15 seconds for each download, including the time that it waits for a connection. The add-in downloads up to 20 files at a time. |
 | Bootstrap call | 10 seconds in total to get the user’s Microsoft Entra token, when the add-in uses one, and to receive the response. This limit applies to each bootstrap call, except the call made when the add-in sets up a new connection, for example at first use or after a sign-out. |
 
-If a skill fails to load, the add-in doesn’t replace it with a later skill. To see which skills failed to load, select the + button at the bottom of the chat pane, and then select Skills. A note at the top of the list names up to three of those skills and gives the number of any others. The note leaves out a skill that still has a copy from an earlier load. If a bootstrap call takes more than 10 seconds when the add-in loads with an existing connection, the add-in has no admin-provisioned skills until a later bootstrap call succeeds. To stay within these limits:
+If a skill fails to load, the add-in doesn’t replace it with a later skill. To see which skills failed to load, select the + button at the bottom of the chat pane, and then select Skills. A note at the top of the list names up to three of those skills and gives the number of any others. The note leaves out a skill that still has a copy from an earlier load. If a response holds more than 200 different skill names, a note at the top of the same list tells the user how many skills the organization has and that Claude can use only 200 of them. If a bootstrap call takes more than 10 seconds when the add-in loads with an existing connection, the add-in has no admin-provisioned skills until a later bootstrap call succeeds. To stay within these limits:
 
 - Put the most important skills first.
+- Keep each `description` short. The add-in sends the name and description of every skill that it keeps to the model with each request, so long descriptions add to its size and cost.
+- Give each `url` entry a `sha256`. Without one, the add-in downloads every file again each time a user opens a list of skills. See [Publish a new or changed skill](#publish-a-new-or-changed-skill).
+- Keep skill files small. The add-in holds every skill that it loads in memory.
+- Serve a long list of skill files over HTTP/2. Over HTTP/1.1, a browser opens about six connections to a host, and the other downloads wait for one. That wait counts toward the 15 seconds.
 - Return a different list for each app. The `X-Claude-User-Agent` header on each bootstrap call starts with `claude-word`, `claude-excel`, `claude-powerpoint`, or `claude-outlook`.
 - Use `url` instead of inline `content` for large skills. Inline content is part of the bootstrap response, so it counts toward the 10 seconds. The add-in downloads skill URLs after the bootstrap call, and only for the skills that it keeps.
 
-If a response holds more than 20 different skill names, the add-in sends the warning log record `Bootstrap skill count exceeds cap — truncating` to your [OpenTelemetry collector](https://support.claude.com/docs/office-agents/opentelemetry) at `{your_url}/v1/logs`. Your collector might not receive this record for the bootstrap call made when the add-in sets up a new connection. On that record, `count` is the number of different skill names in the response, and `cap` is the limit, 20.
+If a response holds more than 200 different skill names, the add-in sends the warning log record `Bootstrap skill count exceeds cap — truncating` to your [OpenTelemetry collector](https://support.claude.com/docs/office-agents/opentelemetry) at `{your_url}/v1/logs`. Your collector might not receive this record for the bootstrap call made when the add-in sets up a new connection. On that record, `count` is the number of different skill names in the response, and `cap` is the limit, 200.
 
 ### [](#publish-a-new-or-changed-skill)Publish a new or changed skill
 
-The add-in loads the `skills` array when the pane loads and at each scheduled bootstrap call before the response expires. It also calls the bootstrap endpoint when a user selects New chat or starts to type the first message of a chat. That extra call happens at most once every 30 seconds in each open pane, counted from the last time the pane read the skills. The add-in retries a call up to three times if the endpoint can’t be reached or answers with a 5xx, 408, 425, or 429 status. Skill file downloads aren’t retried. From the response, the add-in uses only the `skills` array. It doesn’t apply a token or any other setting, so keep tokens from earlier calls valid until they expire. After that call, the add-in loads the array again if an entry might have changed.
+The add-in loads the `skills` array when the pane loads and at each scheduled bootstrap call before the response expires. It also calls the bootstrap endpoint when a user does one of these:
+
+- Selects New chat.
+- Starts the first message of a chat, by typing it or by selecting a suggested prompt.
+- Opens a list of skills in any chat: types `/` at the start of a word in the chat input, or selects the + button at the bottom of the chat pane and then selects Skills.
+
+At New chat and at a first message, that extra call happens at most once every 30 seconds in each open pane, counted from the last time the pane read the skills. When a user opens a list of skills, the add-in always calls, unless an earlier call still waits for its answer or the skills are still loading. So a pane has one of these calls open at a time, and it ends a call that has no answer after 10 seconds. Nothing else limits how many of these calls a pane makes in a minute. A `/` typed while Claude is replying calls when the reply ends. The add-in retries a call up to three times if the endpoint can’t be reached or answers with a 5xx, 408, 425, or 429 status. Skill file downloads aren’t retried. From the response, the add-in uses only the `skills` array. It doesn’t apply a token or any other setting, so keep tokens from earlier calls valid until they expire. After that call, the add-in loads the array again if an entry might have changed.
 
 | Skill entry | Counts as changed when |
 |----|----|
@@ -293,12 +311,13 @@ The add-in loads the `skills` array when the pane loads and at each scheduled bo
 | Inline `content`, no `sha256` | The `content`, `name`, or `description` differs. |
 | `url`, no `sha256` | Always. The add-in can’t tell whether the file changed. |
 
-An added, removed, or reordered entry also counts as a change, and so does an entry that failed to load the last time. When the add-in loads the array again, it downloads the `url` of each skill within the limit of 20, unless the entry has inline `content`. It does the same when the pane loads and at each scheduled bootstrap call. To avoid downloads on the call at New chat or the first message when nothing changed, give each `url` entry a `sha256`: the SHA-256 of the file, as 64 hexadecimal characters. Update the `sha256` whenever the file changes: the add-in refuses a file that doesn’t match it. The load runs in the background and a chat never waits for it:
+An added, removed, or reordered entry also counts as a change, and so does an entry that failed to load the last time. For entries past the limit of 200, only a change in their number counts. When the add-in loads the array again, it downloads the `url` of each skill within the limit of 200, unless the entry has inline `content`. It does the same when the pane loads and at each scheduled bootstrap call. To avoid downloads on that extra call when nothing changed, give each `url` entry a `sha256`: the SHA-256 of the file, as 64 hexadecimal characters. Update the `sha256` whenever the file changes: the add-in refuses a file that doesn’t match it. The load runs in the background and a chat never waits for it:
 
 - A message sent before the load ends goes without the new skill. A message sent after the load ends has it.
+- The skills of a load become available together, when its last download ends.
 - If the call fails or takes more than 10 seconds, the add-in keeps the skills that it has.
 - A skill that fails to load keeps the copy the pane already had, until a later load of that skill succeeds. The copy is held only in memory: if the pane reloads while the file still fails, the skill is missing until it loads. The add-in sends the warning log record `Bootstrap skill failed to load` to your [OpenTelemetry collector](https://support.claude.com/docs/office-agents/opentelemetry).
-- A skill published within 30 seconds of the last read appears in a later chat.
+- A list of skills that is open when the load ends shows the new skill.
 
 To remove every skill, return an empty `skills` array. If a response has no `skills` key, the add-in keeps the skills that it has. Serve the bootstrap response with `Cache-Control: no-store`, so that no cache between the add-in and the endpoint answers with an older copy. A response with `Last-Modified` and no `Cache-Control` can be stored too.
 
@@ -306,7 +325,7 @@ To remove every skill, return an empty `skills` array. If a response has no `ski
 
 Outlook requires a separate manifest file from Excel, PowerPoint, and Word. Microsoft uses a different add-in schema for mail applications, so the two cannot be combined into one file. When you tell the setup wizard you are deploying to Outlook, it generates a second file named `manifest-outlook.xml` alongside `manifest.xml`. Upload each file as its own custom app in the steps below. Claude for Outlook reads mail and calendar data through Microsoft Graph, which requires a one-time tenant-wide grant from a Global Administrator or a Cloud Application Administrator, regardless of which platform serves the model. Complete the [Microsoft Graph admin consent](https://support.claude.com/docs/office-agents/outlook#grant-microsoft-graph-consent) step before deployment so users are not prompted individually. The Graph token stays in the user’s Outlook client and is never sent to your gateway or to Anthropic. If your organization’s policy does not permit consenting to a third-party multi-tenant application, register your own single-tenant Entra application with the same delegated Graph permissions and provide its client ID to the setup wizard as `graph_client_id`. See [Use your own Entra app instead](https://support.claude.com/docs/office-agents/outlook#use-your-own-entra-app-instead).
 
-Claude for Outlook on third-party platforms supports Claude Opus 4.7 and later and Claude Sonnet 5 and later. Earlier model generations are not available on the Outlook surface.
+Claude for Outlook on third-party platforms supports Claude Opus 4.7 and later and Claude Sonnet 5 and later. Earlier model generations are not available on the Outlook surface. If your connection doesn’t offer one of these models under an ID that Outlook accepts, messages in Outlook can fail. See [Outlook messages fail or the model menu is missing](#outlook-messages-fail-or-the-model-menu-is-missing).
 
 ### [](#deploy-to-microsoft-365)Deploy to Microsoft 365
 
@@ -333,6 +352,10 @@ Accept permissions and finish deployment.
 Propagation to users takes up to 24 hours, usually faster. The add-in appears under Tools, Add-ins on Mac or Home, Add-ins on Windows in Excel, PowerPoint, and Word once deployed. In Outlook it appears in the message ribbon when an email is open. Custom manifest deployment is where most issues surface: the add-in does not appear, users see old configuration after an update, or sign-in fails. Run `/claude-for-msft-365-install:debug` to diagnose these, or to sideload and validate a manifest locally before a tenant-wide upload.
 
 Start with a pilot group to confirm functionality, then widen assignment. You can change assignment later without redeploying.
+
+## [](#manage-the-add-in-from-the-enterprise-admin-console)Manage the add-in from the Enterprise Admin Console
+
+If you manage Claude Desktop from the [Enterprise Admin Console](https://support.claude.com/docs/third-party/claude-desktop/admin-console), you can manage Claude for Microsoft 365 there too. For the requirements and the steps for admins and members, see [Manage Claude for Microsoft 365 from the Enterprise Admin Console](https://support.claude.com/docs/office-agents/admin-console).
 
 ## [](#connection-instructions-for-end-users)Connection instructions for end users
 
@@ -428,7 +451,7 @@ If your organization reaches Vertex AI through a gateway or proxy it operates, s
 
 ### [](#change-or-update-your-gateway-connection)Change or update your gateway connection
 
-If your gateway API token expires or your IT team provides a new URL, select Logout from the account menu and sign in again with your new credentials. This applies to LLM gateway, Bedrock, Vertex AI, and Foundry direct connections alike.
+If your gateway API token expires or your IT team provides a new URL, log out and sign in again with your new credentials. This applies to LLM gateway, Bedrock, Vertex AI, and Foundry direct connections alike. A bootstrap endpoint can change some details with no log-out: the token or URL of an LLM gateway connection, and the API key of a Foundry connection to the same resource. Logging out deletes saved Claude for Outlook conversations, your writing style, and what Claude has learned about your writing, for every account that has used Claude on the device. It does this whether you log out in Outlook or in another Office app that shares its storage. The add-in asks you to confirm first, and deleted data can’t be recovered. See [Outlook data deleted when a sign-in ends](https://support.claude.com/docs/office-agents/data-storage#outlook-data-deleted-when-a-sign-in-ends). Conversations in Excel, PowerPoint, and Word aren’t deleted. If you sign in with a different gateway URL, Foundry resource, Google Cloud project, or AWS account, they stop appearing in chat history until you sign in with the earlier details again. The same happens when your IT team adds or removes a gateway in front of Foundry or Vertex AI. When a bootstrap endpoint delivers a new LLM gateway URL, the change deletes nothing, but conversations in every app, including Outlook, stop appearing in chat history until the URL changes back. In each of these cases, the conversations that stop appearing still count toward the 50 that each app keeps, so the oldest are deleted as new ones are saved. See [Data retention](https://support.claude.com/docs/office-agents/data-storage#data-retention). Logging out also removes the stored token or key and connector sign-ins, and it can sign out other Claude panes on the same device. See [Sign-in and credentials](https://support.claude.com/docs/office-agents/data-storage#sign-in-and-credentials). To log out, select More options, then Logout.
 
 ## [](#gateway-requirements-for-it-teams)Gateway requirements for IT teams
 
@@ -473,7 +496,7 @@ The add-in can send your gateway’s authorization token in either the `x-api-ke
 
 ### [](#model-discovery)Model discovery
 
-For gateways using `gateway_api_format: anthropic`, the add-in attempts to discover available Claude models via `GET /v1/models` on login. If your gateway doesn’t expose a model list at that path, the add-in falls back to prompting the user for a model ID manually. For `gateway_api_format: bedrock` and `gateway_api_format: vertex`, the add-in uses a built-in model list and probes the gateway to verify each model is reachable, rather than calling `GET /v1/models`.
+For gateways using `gateway_api_format: anthropic`, the add-in discovers available Claude models via `GET /v1/models` at sign-in and each time the pane loads. Outlook offers only the listed models that it supports. See [Outlook messages fail or the model menu is missing](#outlook-messages-fail-or-the-model-menu-is-missing) for the model IDs that Outlook accepts. If the response lists no Claude models, or the gateway refuses or doesn’t answer test requests to the listed models, the add-in usually prompts the user for a model ID at sign-in. If a test request fails for a reason that applies to the whole account, such as a 401 status, a budget limit, or a server error, and no listed model works, sign-in stops with an error. If `GET /v1/models` itself fails, sign-in stops with an error and the user can’t enter a model ID. For `gateway_api_format: bedrock` and `gateway_api_format: vertex`, the add-in uses a built-in model list and sends test requests until one model responds, rather than calling `GET /v1/models`.
 
 ### [](#differences-from-claude-code-gateway-setup)Differences from Claude Code gateway setup
 
@@ -484,9 +507,9 @@ If your team already runs Claude Code through a gateway, the table below summari
 | Credential storage | OS keychain or environment variables | Browser localStorage (sandboxed iframe) |
 | Auth configuration | Environment variables, settings file, helper scripts | Manual entry in add-in UI (gateway), Entra ID (Bedrock, keyless Foundry), Google OAuth (Vertex AI), or Azure API key (Foundry) |
 | Token refresh | Supports helper scripts for rotation | Automatic via a bootstrap endpoint (gateway), Entra ID (Bedrock, keyless Foundry), or Google OAuth (Vertex AI); gateway tokens entered manually in the add-in UI require signing out and back in when they rotate |
-| Custom model names | Configurable via environment variables | Not configurable in v1 |
+| Custom model names | Configurable via environment variables | With `gateway_api_format: anthropic`, taken from your gateway’s model list |
 
-When gateway configuration comes from a bootstrap endpoint, the add-in keeps the token current without user action. It calls the bootstrap endpoint again about five minutes before the expiry declared in the bootstrap response and applies the returned token to the running session. If the gateway rejects a request as unauthorized before that expiry, the add-in calls the bootstrap endpoint once and retries the request if the token changed. Gateway tokens entered manually in the add-in UI do not refresh automatically: sign out and sign in again with the new token when it rotates.
+When gateway configuration comes from a bootstrap endpoint, the add-in keeps the token current without user action. It calls the bootstrap endpoint again about five minutes before the expiry declared in the bootstrap response and applies the returned token to the running session. If that call fails, the add-in tries again after about a minute, then at growing intervals of up to 90 minutes, until a call succeeds. Meanwhile, it also calls the endpoint before each message that a user sends, at most once every 30 seconds. If the gateway rejects a request as unauthorized before that expiry, the add-in calls the bootstrap endpoint once and retries the request if the token changed. Gateway tokens entered manually in the add-in UI do not refresh automatically. When one rotates, sign out and sign in again with the new token, as described in [Change or update your gateway connection](#change-or-update-your-gateway-connection). Signing out deletes saved Claude for Outlook conversations. A bootstrap endpoint keeps the token current, so users don’t have to sign out.
 
 ## [](#example-gateway-configuration-with-litellm)Example gateway configuration with LiteLLM
 
@@ -562,7 +585,7 @@ For detailed setup instructions, see [LiteLLM’s Anthropic format documentation
 
 ## [](#what-anthropic-collects)What Anthropic collects
 
-Even when inference goes through your own infrastructure, the add-in communicates with `pivot.claude.ai` to load its interface and with `claude.ai/api/` to evaluate feature flags. These connections transmit operational telemetry such as which features are used, performance timings, and error rates, so Anthropic can maintain and improve the add-in experience. They do not transmit your prompts or Claude’s responses. When the add-in uses Amazon Bedrock or Google Cloud Vertex AI, directly or through a gateway, Anthropic collects information in accordance with that platform’s terms, consistent with Anthropic’s arrangements with customers. Anthropic does not have access to a customer’s AWS or Google instance, including prompts or outputs it contains. Anthropic does not train generative models with such content or use it for other purposes. Anthropic can access metadata such as tool use and token counts, and uses such metadata for analytic and product-improvement purposes. When the add-in uses Azure AI Foundry, directly or through a gateway, Anthropic operates the Claude models as an independent processor for Microsoft, and Anthropic’s data use terms apply. For deployments hosted on Azure, Anthropic processes prompts and completions on Azure infrastructure and stores retained content there. Retained content includes content flagged by Anthropic’s safety systems for Anthropic to review. Operational data that contains no prompts or completions is stored on Anthropic’s systems outside Azure. Examples include safety classifier scores, identifiers, and usage and billing data. For deployments hosted on Anthropic, prompts and responses are processed on Anthropic’s infrastructure. See [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) for details. For details on what your organization’s gateway or cloud provider logs, contact your IT team. To route a full audit trail, including prompts, tool inputs, tool outputs, and document references, to your own infrastructure, see [Configure a custom OpenTelemetry collector](https://support.claude.com/docs/office-agents/opentelemetry). That page covers the `otlp_endpoint`, `otlp_headers`, and `otlp_attr_max_chars` configuration keys, the CORS requirements for the collector endpoint, and the full span reference.
+Even when inference goes through your own infrastructure, the add-in communicates with `pivot.claude.ai` to load its interface and with `claude.ai/api/` to evaluate feature flags. These connections transmit operational telemetry such as which features are used, performance timings, and error rates, so Anthropic can maintain and improve the add-in experience. They do not transmit your prompts or Claude’s responses. For members of an organization that manages the add-in from the Enterprise Admin Console, they also carry account details, as [What leaves the device](https://support.claude.com/docs/office-agents/data-storage#what-leaves-the-device) describes. When the add-in uses Amazon Bedrock or Google Cloud Vertex AI, directly or through a gateway, Anthropic collects information in accordance with that platform’s terms, consistent with Anthropic’s arrangements with customers. Anthropic does not have access to a customer’s AWS or Google instance, including prompts or outputs it contains. Anthropic does not train generative models with such content or use it for other purposes. Anthropic can access metadata such as tool use and token counts, and uses such metadata for analytic and product-improvement purposes. When the add-in uses Azure AI Foundry, directly or through a gateway, Anthropic operates the Claude models as an independent processor for Microsoft, and Anthropic’s data use terms apply. For deployments hosted on Azure, Anthropic processes prompts and completions on Azure infrastructure and stores retained content there. Retained content includes content flagged by Anthropic’s safety systems for Anthropic to review. Operational data that contains no prompts or completions is stored on Anthropic’s systems outside Azure. Examples include safety classifier scores, identifiers, and usage and billing data. For deployments hosted on Anthropic, prompts and responses are processed on Anthropic’s infrastructure. See [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) for details. For details on what your organization’s gateway or cloud provider logs, contact your IT team. To route a full audit trail, including prompts, tool inputs, tool outputs, and document references, to your own infrastructure, see [Configure a custom OpenTelemetry collector](https://support.claude.com/docs/office-agents/opentelemetry). That page covers the `otlp_endpoint`, `otlp_headers`, and `otlp_attr_max_chars` configuration keys, the CORS requirements for the collector endpoint, and the full span reference.
 
 ## [](#why-sign-in-redirects-through-pivot-claude-ai)Why sign-in redirects through pivot.claude.ai
 
@@ -612,7 +635,6 @@ The add-in uses the following redirect URIs with this application. Each one exis
 | `https://pivot.claude.ai/auth/callback` | Web | admin consent confirmation page, receives only `admin_consent` and `tenant` from Microsoft. Google sign-in for Vertex AI reuses this URI for its [OAuth authorization-code redirect](#oauth-authorization-code-redirects) |
 | `https://pivot.claude.ai/msal-redirect.html` | Single-page application | MSAL response bridge for Office on the web, where the host cannot broker tokens natively |
 | `brk-multihub://pivot.claude.ai` | Single-page application | Nested App Authentication broker on Office desktop and Mac |
-| `https://pivot.claude.ai/auth/3p` | Web | legacy entry from earlier builds, not used by current builds, scheduled for removal |
 
 ### [](#verify-this-in-your-own-environment)Verify this in your own environment
 
@@ -625,7 +647,7 @@ You can confirm every claim above with a network capture on a test machine:
 
 ## [](#differences-from-signing-in-with-a-claude-account)Differences from signing in with a Claude account
 
-When you sign in with a Claude account, the add-ins connect directly to Anthropic. When you connect through a third-party platform, the add-ins send inference requests to your organization’s infrastructure instead, and your IT team controls how that traffic is routed and logged. Some features work differently through third-party platforms, and others aren’t available.
+When you sign in with a Claude account, the add-ins connect directly to Anthropic, unless you sign in to an organization that manages them from the Enterprise Admin Console. When you connect through a third-party platform, the add-ins send inference requests to your organization’s infrastructure instead, and your IT team controls how that traffic is routed and logged. Some features work differently through third-party platforms, and others aren’t available. The third-party platform column also applies to members of an organization that [manages the add-in from the Enterprise Admin Console](https://support.claude.com/docs/office-agents/admin-console).
 
 | Feature | Claude account | Third-party platform |
 |----|----|----|
@@ -648,25 +670,126 @@ On a gateway using `gateway_api_format: anthropic`, the add-in tells where reque
 
 The gateway URL or cloud endpoint is unreachable from the user’s network. Verify the URL is correct, the service is running, and there are no firewall or VPN restrictions blocking the connection. Check the [Network allowlist](#network-allowlist) to confirm all required domains are allowed.
 
-### [](#401-unauthorized-or-“invalid-token”)401 Unauthorized or “Invalid token”
+### [](#400-or-“something-went-wrong-with-your-request”)400 or “Something went wrong with your request”
 
-The auth token is invalid or expired. For gateway connections, confirm the token with your IT team. For direct-cloud connections, verify the user’s Entra ID account is in the assigned group and that the OIDC trust or OAuth client is configured correctly. For Foundry with an API key, regenerate the key in Azure Portal, Keys and Endpoint. For keyless Foundry sign-in, confirm the Entra app has the Azure Cognitive Services `user_impersonation` permission with admin consent and that `entra_scope` is `https://cognitiveservices.azure.com/.default`.
+The gateway or cloud provider rejected the request. Select Copy error details, or the copy icon, next to the error: the text under `Raw error` shows the gateway’s or provider’s own message. Your gateway or provider logs have more. In Outlook, if the model menu is missing or that message doesn’t explain the error, see [Outlook messages fail or the model menu is missing](#outlook-messages-fail-or-the-model-menu-is-missing).
+
+### [](#401-unauthorized-“authentication-failed”-or-“invalid-authentication-token”)401 Unauthorized, “Authentication failed”, or “Invalid authentication token”
+
+The auth token is invalid or expired. For gateway connections, confirm the token with your IT team. For direct-cloud connections, verify the user’s Entra ID account is in the assigned group and that the OIDC trust or OAuth client is configured correctly. For Foundry with an API key, regenerate the key in Azure Portal, Keys and Endpoint. For keyless Foundry sign-in, confirm the Entra app has the Azure Cognitive Services `user_impersonation` permission with admin consent and that `entra_scope` is `https://cognitiveservices.azure.com/.default`. In Outlook, if the model menu is missing or these checks don’t explain the error, see [Outlook messages fail or the model menu is missing](#outlook-messages-fail-or-the-model-menu-is-missing).
 
 ### [](#403-forbidden-or-“access-denied”)403 Forbidden or “Access denied”
 
-The token is valid but lacks the right permissions. For Bedrock, verify the IAM role has `bedrock:InvokeModel` permissions. For Vertex, verify your Google account has the Vertex AI User role on the project. For gateways, check the token’s scope with your IT admin. For Foundry, check the resource’s networking rules, or confirm the key belongs to the right resource. For keyless Foundry sign-in, confirm the user holds the Cognitive Services User role on the resource.
+The token is valid but lacks the right permissions. For Bedrock, verify the IAM role has `bedrock:InvokeModel` permissions. For Vertex, verify your Google account has the Vertex AI User role on the project. For gateways, check the token’s scope with your IT admin, including which models it may call. For Foundry, check the resource’s networking rules, or confirm the key belongs to the right resource. For keyless Foundry sign-in, confirm the user holds the Cognitive Services User role on the resource. In Outlook, if the model menu is missing or these checks don’t explain the error, see [Outlook messages fail or the model menu is missing](#outlook-messages-fail-or-the-model-menu-is-missing).
 
 ### [](#404-not-found)404 Not found
 
-The add-in could not reach the expected API path. For gateways, verify the URL is the base URL such as `https://litellm.example.com:4000`. Don’t include `/v1/messages` in the URL field.
+The add-in could not reach the expected API path. For gateways, verify the URL is the base URL such as `https://litellm.example.com:4000`. Don’t include `/v1/messages` in the URL field. With `gateway_api_format: anthropic`, the gateway must also answer `GET /v1/models`. If that call fails, sign-in stops with an error. In Outlook, if the error says that a model isn’t available, the model menu is missing, or these checks don’t explain the error, see [Outlook messages fail or the model menu is missing](#outlook-messages-fail-or-the-model-menu-is-missing).
 
 ### [](#500-or-other-server-errors)500 or other server errors
 
 The gateway or cloud provider encountered an internal error. Check your gateway logs, such as `docker logs litellm` for LiteLLM, for upstream provider errors. Try the request again, and contact your IT admin if the issue persists.
 
-### [](#”no-models-available”)”No models available”
+### [](#”enter-model-name”-screen-or-“no-claude-model”-error)”Enter model name” screen or “No Claude model” error
 
-The add-in could not find Claude models. For gateways using `gateway_api_format: anthropic`, your gateway may not expose a model list at `GET /v1/models`; your IT team can configure the gateway to serve a model list or give you a specific model ID to enter manually. For gateways using `gateway_api_format: bedrock` or `vertex`, none of the built-in models responded to the add-in’s probe; confirm with your IT team that the gateway routes to a region or project with Claude models enabled. For Bedrock or Vertex direct, confirm that at least one Claude model (Claude Sonnet 4.5 or later) is enabled in your account and region. For Foundry, confirm at least one Claude model is deployed in the resource Model catalog.
+The add-in could not find Claude models when it connected. On a gateway, sign-in usually stops at an “Enter model name” screen. On Bedrock, Vertex AI, or Foundry direct, the connection error usually starts with “No Claude model” or “Model unavailable”. Check the cause for your connection path.
+
+- **Gateway with `gateway_api_format: anthropic`**: the gateway’s `GET /v1/models` response lists no Claude models, or test requests to the models that it lists failed. The screen says that it could not retrieve the model list in both cases. If the list has no Claude models, your IT team can correct it or give you a model ID to enter. If it has Claude models, your IT team needs to correct the list or allow your token to call those models. Entering an ID yourself usually doesn’t help then, because the add-in replaces an ID that isn’t on the list.
+- **Gateway with `gateway_api_format: bedrock` or `vertex`**: none of the built-in models responded to the add-in’s test requests. Confirm with your IT team that the gateway routes to a region or project with Claude models enabled.
+- **Bedrock or Vertex AI direct**: confirm that at least one Claude model, Claude Sonnet 4.5 or later, is enabled in your account and region.
+- **Foundry direct**: confirm that at least one Claude model is deployed in the resource Model catalog under its default deployment name, such as `claude-opus-4-8`.
+
+Connecting doesn’t show that Outlook will work: a model that Outlook doesn’t support, such as Claude Sonnet 4.6, is enough to connect. If you use Outlook and enter a model ID, enter the ID of a model that Outlook supports and your gateway serves. The example that Outlook shows on the “Enter model name” screen is a supported model. If the add-in connects and Outlook has no model menu or its messages fail, see [Outlook messages fail or the model menu is missing](#outlook-messages-fail-or-the-model-menu-is-missing).
+
+### [](#outlook-messages-fail-or-the-model-menu-is-missing)Outlook messages fail or the model menu is missing
+
+In Outlook, messages fail, the model menu at the bottom of the chat pane doesn’t appear, or both. Outlook supports fewer models than Excel, PowerPoint, and Word. It needs a Claude Opus model at version 4.7 or later, or a Claude Sonnet model at version 5 or later. A newer model in another family doesn’t meet this requirement. A connection that works in the other apps can therefore fail in Outlook. To see what failed, select Copy error details, or the copy icon, next to the error, and paste the result into a text editor. The `status` line shows the HTTP status, the `model` line shows the model ID that Outlook sent, and the text under `Raw error` shows what your gateway or cloud provider said. If you don’t manage the connection, send this text and a link to this section to your IT team. On Foundry direct, and on an LLM gateway that uses the default `gateway_api_format: anthropic`, Outlook shows no model menu when the connection offers no model under an ID that Outlook accepts. A supported model isn’t enough if its ID is a gateway alias that doesn’t include its Anthropic model ID, or a Foundry deployment name other than the default. With no accepted ID to offer, Outlook usually sends each message to `claude-opus-4-7`. If your gateway or Foundry resource serves Claude Opus 4.7 under that ID, messages work without the menu. If it refuses that ID, the error in the chat pane depends on the HTTP status it returns.
+
+| Status | Error in the chat pane |
+|----|----|
+| 400 | Starts with “Something went wrong with your request.” |
+| 401 | Starts with “Authentication failed.” and tells the user to sign out and sign back in. Some gateways return this status when a key or team isn’t allowed to call the model. Signing out doesn’t help then, and it deletes saved Outlook conversations. |
+| 403 | Starts with “Access denied.” On a gateway, the gateway’s own message can follow. |
+| 404 | Names the model and says that it “isn’t available in your organization’s Claude setup. Ask your administrator to enable it.” |
+
+Other statuses, and some gateway messages, show other errors. Outlook can add this sentence to the 400, 401, and 403 errors in the table: “If this keeps happening, tell your administrator that Claude for Outlook needs Opus 4.7 or later, or Sonnet 5 or later.” All four errors in the table can also have a Learn more link, which opens [Model availability](https://support.claude.com/docs/office-agents/outlook#model-availability). The sentence or the link means that Outlook has a list of model IDs for the connection and accepts none of them. The list holds the Claude models that your gateway lists or the ID entered on the “Enter model name” screen. On Foundry direct, it holds the deployments that have a default name. This can happen even if you serve a supported model, because Outlook reads the model family and version from the ID. An error without the sentence or the link can have the same cause. If your gateway or Foundry resource doesn’t serve the ID on the `model` line, or doesn’t allow the user’s token to call it, follow the steps for your connection path. They can also bring back the model menu when messages work without it. On Foundry direct and on gateways that use the `anthropic` format, the menu can also appear while the selected model fails. The errors then start the same way, without the added sentence or the Learn more link. If the menu holds more than one model, the 404 error ends with “or choose another in the model menu.” Choose another model in the menu. On Foundry direct, the menu shows what the add-in found when the user signed in, so a deployment removed since then stays in it until the user signs in again.
+
+#### [](#fix-a-gateway-that-uses-the-anthropic-format)Fix a gateway that uses the `anthropic` format
+
+These steps are for your IT team.
+
+1
+
+Choose a model ID that Outlook accepts
+
+Serve Claude Opus 4.7 as `claude-opus-4-7`, as in the [LiteLLM examples](#example-gateway-configuration-with-litellm), or another supported model under its Anthropic model ID, such as `claude-opus-5`. If your gateway uses its own alias, the alias must include the whole Anthropic model ID of the supported model that it routes to, such as `prod-claude-opus-4-8` or `claude-sonnet-5-eu`. Outlook reads the model family and version from the ID, so keep both in the alias and write the version with hyphens.
+
+2
+
+Serve and list the model
+
+Add the model to the gateway under that ID, and list the ID in the response to `GET /v1/models` for your users’ tokens. Outlook doesn’t add a model ID to its model menu when the ID appears only in the `available_models` key in your manifest or bootstrap response.If `GET /v1/models` fails, fix that first, because sign-in stops with an error. If it succeeds but can’t include any Claude models, serve Claude Opus 4.7 as `claude-opus-4-7` if you can. For a user who is already signed in, Outlook then usually sends messages to that ID, and they work without the model menu and without a log-out. A user who signs in later has to enter that ID on the “Enter model name” screen, so give it to them.If you can’t serve that ID, serve another supported model under its exact Anthropic model ID and give that ID to users who sign in later. For users who are already signed in, follow the steps after “Reopen the Claude pane”.
+
+3
+
+Allow your users' tokens to call the model
+
+If the gateway limits each key or team to a list of models, add the model ID to that list.
+
+4
+
+Reopen the Claude pane
+
+Check that `GET /v1/models` answers a user’s token successfully within 5 seconds, because the model menu needs that answer. Then ask each Outlook user to close the Claude pane, select an email, and select the [Claude button](https://support.claude.com/docs/office-agents/outlook#install-for-yourself) again. The add-in reads the gateway’s model list each time the pane loads, so a change to that list doesn’t need a log-out. If the gateway now lists the model and the menu still doesn’t appear, ask the user to restart Outlook, or to reload the page in Outlook on the web.
+
+If `GET /v1/models` can’t include any Claude models and you can’t serve the ID on the `model` line of a user’s failed message, that user has to enter a model ID, which takes a new sign-in. Use these steps only in that case.
+
+1
+
+Confirm the model ID
+
+Confirm that the gateway serves a model that Outlook supports under that model’s exact Anthropic model ID, such as Claude Opus 5 as `claude-opus-5`. The add-in doesn’t test that ID at sign-in, so a wrong ID shows up only when a message fails.
+
+2
+
+Tell the user what logging out deletes
+
+Tell the user that logging out deletes their saved Outlook conversations, their writing style, and what Claude has learned about their writing, as described in [Change or update your gateway connection](#change-or-update-your-gateway-connection).
+
+3
+
+Ask the user to log out and sign in again
+
+Ask them to log out, sign in again, and enter that ID on the “Enter model name” screen.
+
+#### [](#fix-a-foundry-direct-connection)Fix a Foundry direct connection
+
+These steps are for your IT team.
+
+1
+
+Deploy a supported model under its default name
+
+In Azure AI Foundry, deploy a supported model and keep its default deployment name, which is one of the following:
+
+- `claude-opus-4-7`
+- `claude-opus-4-8`
+- `claude-opus-5`
+- `claude-opus-5-5`
+- `claude-sonnet-5`
+- `claude-sonnet-5-5`
+
+See [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) for where each model is hosted. Outlook ignores a deployment with any other name, even if the `available_models` key in your manifest or bootstrap response lists it. A deployment’s name can’t be changed, so if yours has a custom name, create a new deployment.
+
+2
+
+Sign in again
+
+The add-in checks which models are deployed only when it connects. Ask each Outlook user to send a message first, choosing another model if the menu is there. If it works and they don’t need the menu, they can skip this step. Anyone else needs a new sign-in. Logging out deletes their saved Outlook conversations, their writing style, and what Claude has learned about their writing, so tell them that first. Then ask them to log out and sign in again, as described in [Change or update your gateway connection](#change-or-update-your-gateway-connection).
+
+#### [](#fix-bedrock-vertex-ai-and-gateways-in-those-formats)Fix Bedrock, Vertex AI, and gateways in those formats
+
+On Bedrock direct, Vertex AI direct, and gateways that use `gateway_api_format: bedrock` or `vertex`, the add-in uses a built-in model list, so Outlook shows the model menu. If the selected model fails, choose another in the menu. If every model fails, confirm that at least one of the models in the menu is enabled in the account or project that serves your requests and, on a gateway, that the gateway routes that model’s ID. Then choose that model in the menu.
 
 ### [](#streaming-responses-fail-or-hang)Streaming responses fail or hang
 
@@ -675,3 +798,9 @@ Verify that your gateway supports Server-Sent Events (SSE) pass-through. Some pr
 ### [](#a-feature-i-expected-is-not-available)A feature I expected is not available
 
 Dictation and working across apps aren’t available through third-party platforms, and connectors are limited to the MCP servers your admin configures. If you need these, ask your admin about signing in with a Claude account instead. Web search and code execution depend on where your gateway or cloud provider sends requests; see [Differences from signing in with a Claude account](#differences-from-signing-in-with-a-claude-account).
+
+
+Data storage and retention
+
+
+Install financial services plugins for Cowork

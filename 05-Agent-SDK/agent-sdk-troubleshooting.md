@@ -2,8 +2,8 @@
 title: "Troubleshoot the Agent SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/troubleshooting"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-17T06:24:45Z"
-last_modified: "Tue, 17 Nov 2026 05:33:02 GMT"
+fetched_at: "2026-11-29T06:22:52Z"
+last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
 tags: ["agents", "claude-code", "cli", "sdk"]
 ---
 
@@ -55,6 +55,7 @@ This page covers Agent SDK errors in CLI startup, CLI process exit, large tool c
 | `CLINotFoundError`, `CLIConnectionError`, `ProcessError`, `Claude Code process exited with code N`, `Claude Code returned an error result`, `CLIJSONDecodeError`, `structured_output` is `None` | [CLI startup](#cli-startup), [CLI process exit](#cli-process-exit), [Large tool calls and results](#large-tool-calls-and-results), and [Structured outputs](#structured-outputs) on this page |
 | `Operation aborted`, `Claude Code process aborted by user`, `Prompt stream failed; closing stdin`, or a Python `query()` loop that stops, with no exception, before all your messages are answered | [Streaming input](#streaming-input) on this page |
 | `Image could not be processed` | [Image could not be processed](#image-could-not-be-processed) on this page |
+| `option can't be sent to Claude Code` in TypeScript | [`Options`](agent-sdk-typescript.md#options): fix the option the message names |
 
 ## [](#cli-startup)CLI startup
 
@@ -184,7 +185,7 @@ options = ClaudeAgentOptions(max_buffer_size=64 * 1024 * 1024)
 That value is enough for a screenshot, and for a Read of a whole PDF up to Read’s 20 MB limit. If the error comes back, for example on an Edit of a very large file, set a higher value. Any change a tool already made stays in place, and the tool call whose message was too long may have made one. To pick up the work that stopped:
 
 1.  If you hold a `ClaudeSDKClient` open, call `disconnect()`. The client receives no more messages after this error, but Claude Code keeps running and can still make changes.
-2.  Start a new `query()` or `ClaudeSDKClient` with the larger limit and [`continue_conversation=True`](agent-sdk-sessions.md#continue-resume-and-fork), which picks the most recent session in the working directory. To pick a specific session, set `resume` to `data["session_id"]` from the init [`SystemMessage`](agent-sdk-python.md#systemmessage).
+2.  Start a new `query()` or `ClaudeSDKClient` with the larger limit, and set `resume` to `data["session_id"]` from the init [`SystemMessage`](agent-sdk-python.md#systemmessage). In an app that serves several users, keep each user’s session ID and resume with it, and start a new session for a user whose ID you didn’t keep. If your app runs one conversation at a time and you didn’t keep the ID, set [`continue_conversation=True`](agent-sdk-sessions.md#continue-resume-and-fork) instead to resume the most recent session in the working directory.
 
 ## [](#streaming-input)Streaming input
 
@@ -234,3 +235,9 @@ A result message can end with `subtype: "success"` while `structured_output` is 
 ## [](#report-a-new-issue)Report a new issue
 
 If your error isn’t covered here, check the open issues or file a new one in the SDK repositories: [claude-agent-sdk-typescript](https://github.com/anthropics/claude-agent-sdk-typescript/issues) or [claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python/issues). Include the full error text and your SDK version.
+
+
+Migration Guide
+
+
+Configure your agent

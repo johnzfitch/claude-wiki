@@ -2,7 +2,7 @@
 title: "Migrating to API version 2026-10-21 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/migration-2026-10-21"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-14T06:25:37Z"
+fetched_at: "2026-11-22T06:26:06Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -297,7 +297,7 @@ page = client.beta.models.list(betas=[beta])
 
 The SDK and the CLI send your API key as `Authorization: Bearer <key>` instead of in the `X-Api-Key` header, so change any proxy or gateway that reads or sets `X-Api-Key` to use `Authorization`, or [send the key in `X-Api-Key` yourself](#sdk-proxy-x-api-key). Also change code in your own program that reads `X-Api-Key`, such as middleware, a log filter, or a test stub. The Claude API accepts a key in either header.
 
-``` block
+```
 # Before
 X-Api-Key: <key>
 

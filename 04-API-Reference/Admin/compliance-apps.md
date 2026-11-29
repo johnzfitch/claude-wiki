@@ -2,7 +2,7 @@
 title: "Apps - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:25:32Z"
+fetched_at: "2026-11-22T06:26:04Z"
 tags: ["api"]
 ---
 
@@ -189,7 +189,7 @@ List remote sessions (Cowork sessions that run in Anthropic-managed cloud enviro
 
 GET/v1/compliance/apps/sessions/remote/{claude_remote_session_id}/messages
 
-Retrieve one remote session's transcript: user prompts, assistant responses, and tool calls and results. Thinking blocks and images are not included.
+Retrieve one remote session's transcript: user prompts, assistant responses, and tool calls and results. Thinking blocks and images are not included. Some notes for the assistant that Claude's apps add to a user's message, without showing them to the user, are withheld: such a `text` block is returned empty with `added_as_context: true`. Other added text is returned in full.
 
 #### AppsCode[Artifacts](https://platform.claude.com/docs/en/api/http/compliance/apps/code/artifacts)
 

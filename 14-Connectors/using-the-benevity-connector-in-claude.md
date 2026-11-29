@@ -2,7 +2,7 @@
 title: "Using the Benevity connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923227-using-the-benevity-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-11-18T06:28:20Z"
+fetched_at: "2026-11-24T06:32:31Z"
 tags: ["connectors"]
 ---
 
@@ -23,27 +23,23 @@ The Benevity integration relies on Claude's ability to [use remote connectors(op
 - Access to Benevity's database of verified nonprofit organizations
 - Detailed profiles including mission statements, program descriptions, and geographic focus
 - Keyword search for local and international organizations
-- Direct website links to organizations
+- Verified website links to organizations
 
 ## Who can use this[](#who-can-use-this)
 
-Available to all paid Claude plan users (Pro, Max, Ultra, Team, or Enterprise). No Benevity account or authentication is required.
+Available on all Claude plans. No Benevity account or authentication is required.
 
 ## Setting up the connector[](#setting-up-the-connector)
 
 ### For organization owners (Team and Enterprise)[](#for-organization-owners-team-and-enterprise)
 
-1.  Navigate to [Admin settings(opens in new tab)](https://claude.ai/admin-settings) \> Connectors
-2.  Select `Browse connectors`
-3.  Find and select Benevity
-4.  Select `Add to your team`
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
+2.  Use the Add button to browse all available connectors, then find **Benevity** and add it for your team
 
 ### For individual users[](#for-individual-users)
 
-1.  Navigate to [Settings(opens in new tab)](https://claude.ai/settings) \> Connectors
-2.  Select `Browse connectors`
-3.  Find and select Benevity
-4.  Follow the instructions to enable
+1.  Open [Benevity in the connectors directory(opens in new tab)](https://claude.ai/directory/benevity)
+2.  Connect it to Claude
 
 ## Example use cases[](#example-use-cases)
 
@@ -83,7 +79,7 @@ Find verified nonprofits focused on STEM education for workplace giving programs
 
 ### Does it cost extra?[](#does-it-cost-extra)
 
-No. The integration is free for all paid Claude plans. No separate Benevity account is needed.
+No. The integration is free on all Claude plans. No separate Benevity account is needed.
 
 ### Can I donate through Claude?[](#can-i-donate-through-claude)
 
@@ -91,7 +87,7 @@ The connector supports research only. To donate, visit the nonprofit's website d
 
 ### How current is the data?[](#how-current-is-the-data)
 
-Claude accesses Benevity's database in real time. Organization profiles are updated regularly.
+Benevity curates and updates its nonprofit data continuously. The connector uses cached data that refreshes regularly.
 
 ### Does it include international organizations?[](#does-it-include-international-organizations)
 

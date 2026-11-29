@@ -2,11 +2,13 @@
 title: "How do I use the playground? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8606378-how-do-i-use-the-workbench"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:13Z"
+fetched_at: "2026-11-29T06:23:38Z"
 tags: ["claude-ai"]
 ---
 
 # How do I use the playground?
+
+October 19, 2026
 
 
 Playground enables developers to try out Claude models and API features directly in the Claude Console, but doesn't support saving prompt history or evaluating prompts. The playground replaces Workbench, which was previously used to create and test prompts in the Claude Console.

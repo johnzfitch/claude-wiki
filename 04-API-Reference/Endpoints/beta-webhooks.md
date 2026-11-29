@@ -2,7 +2,7 @@
 title: "Webhooks - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/webhooks"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:31Z"
+fetched_at: "2026-11-28T06:36:03Z"
 tags: ["api", "hooks"]
 ---
 
@@ -469,11 +469,91 @@ One of the following:
 
 
 
-BetaWebhookEventData = [BetaWebhookSessionCreatedEventData](http-beta-webhooks.md#beta_webhook_session_created_event_data) or [BetaWebhookSessionPendingEventData](http-beta-webhooks.md#beta_webhook_session_pending_event_data) or [BetaWebhookSessionRunningEventData](http-beta-webhooks.md#beta_webhook_session_running_event_data) or 44 more
+BetaWebhookEventData = [BetaWebhookSessionCreatedEventData](http-beta-webhooks.md#beta_webhook_session_created_event_data) or [BetaWebhookSessionPendingEventData](http-beta-webhooks.md#beta_webhook_session_pending_event_data) or [BetaWebhookSessionRunningEventData](http-beta-webhooks.md#beta_webhook_session_running_event_data) or 48 more
 
 
 
 One of the following:
+
+
+
+BetaWebhookExternalKeyFailedEventData object{ type: "external_key.failed", id, organization_id }
+
+
+
+type: "external_key.failed"
+
+
+
+id: string
+
+
+
+ID (`ekey_...`) of the external key that stopped working or works again.
+
+organization_id: string
+
+
+
+
+
+BetaWebhookExternalKeyRecoveredEventData object{ type: "external_key.recovered", id, organization_id }
+
+
+
+type: "external_key.recovered"
+
+
+
+id: string
+
+
+
+ID (`ekey_...`) of the external key that stopped working or works again.
+
+organization_id: string
+
+
+
+
+
+BetaWebhookExternalStorageFailedEventData object{ type: "external_storage.failed", id, organization_id }
+
+
+
+type: "external_storage.failed"
+
+
+
+id: string
+
+
+
+ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
+
+organization_id: string
+
+
+
+
+
+BetaWebhookExternalStorageRecoveredEventData object{ type: "external_storage.recovered", id, organization_id }
+
+
+
+type: "external_storage.recovered"
+
+
+
+id: string
+
+
+
+ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
+
+organization_id: string
+
+
 
 
 

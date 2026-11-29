@@ -2,7 +2,7 @@
 title: "Workflow runs - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/workflow-runs"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-18T06:27:35Z"
+fetched_at: "2026-11-26T06:26:00Z"
 tags: ["api"]
 ---
 

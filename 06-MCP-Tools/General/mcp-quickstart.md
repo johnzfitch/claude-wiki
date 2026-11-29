@@ -2,8 +2,8 @@
 title: "Connect to MCP servers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp-quickstart"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-15T06:23:33Z"
-last_modified: "Sat, 14 Nov 2026 19:07:18 GMT"
+fetched_at: "2026-11-20T06:24:16Z"
+last_modified: "Fri, 20 Nov 2026 02:51:26 GMT"
 tags: ["claude-code", "mcp"]
 ---
 
@@ -290,7 +290,7 @@ The fields differ by server type:
 - For HTTP servers, `url` is the endpoint Claude Code connects to.
 - For stdio servers, `command` and `args` are the program it runs.
 
-After saving the file, start a new Claude Code session in the project. Claude Code reads `.mcp.json` at startup. The first time Claude Code sees a project-scoped server, it asks you to approve it. The prompt exists so a repository you clone can’t launch processes on your machine without your consent. Approve the prompt. If you dismissed it, run `claude mcp reset-project-choices` and restart Claude Code to see it again. Once you’ve approved, run `/mcp` and check that the servers show as connected. If one shows an error instead, see [Troubleshooting](#troubleshooting).
+After saving the file, start a new Claude Code session in the project. Claude Code reads `.mcp.json` at startup. If Claude Code asks you to approve the servers, approve them. If you dismissed the prompt, run `claude mcp reset-project-choices` and restart Claude Code to see it again. Then run `/mcp` and check that the servers show as connected. If one shows an error instead, see [Troubleshooting](#troubleshooting).
 
 ## [](#connect-from-other-surfaces)Connect from other surfaces
 
@@ -306,7 +306,7 @@ This guide uses the `claude mcp` CLI commands, but every Claude Code surface can
 
 If a server doesn’t connect, check its status with `/mcp` inside a session or `claude mcp list` from your shell, then match the symptom below. The `/mcp` panel also lets you reconnect or authenticate without leaving the session.
 
-/mcp shows No MCP servers configured
+/mcp shows No MCP servers
 
 Claude Code didn’t find any servers for the current directory. The most common causes:
 

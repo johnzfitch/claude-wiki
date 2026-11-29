@@ -2,7 +2,7 @@
 title: "Set Up Slack Channel - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/create"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:24:57Z"
+fetched_at: "2026-11-24T06:25:41Z"
 tags: ["api", "slack"]
 ---
 
@@ -240,6 +240,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -372,6 +384,44 @@ BetaClaudeTagSlackChannel object{ type: "slack_channel", id, created_at, 4 more�
 
 A Slack channel set up for Claude Tag, with the settings it stores or, with `include_inherited`, the settings that apply in it.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [slack_channel_set_up_settings_refused](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_slack_channel_set_up_settings_refused)HTTP status 400
+
+The request set the channel up, and `settings` was then refused. The channel stays set up with every setting unset.
+
+error code [api_key_scope_missing](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_api_key_scope_missing)HTTP status 403
+
+The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+error code [claude_tag_writes_not_enabled](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_claude_tag_writes_not_enabled)HTTP status 403
+
+Changes through the Claude Tag API are not enabled for the organization.
+
+error code [compliance_configuration_restricted](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_compliance_configuration_restricted)HTTP status 403
+
+The organization's compliance configuration does not let Claude Tag store anything new.
+
+error code [organization_level_scoped_api_key_required](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_organization_level_scoped_api_key_required)HTTP status 403
+
+The credential is not a scoped API key that is bound at the organization level.
+
+error code [environment_not_found](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_not_found)HTTP status 404
+
+`settings.environment_id` names no Environment within the organization's reach.
+
+error code [slack_channel_set_up_environment_not_found](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_slack_channel_set_up_environment_not_found)HTTP status 404
+
+`settings.environment_id` names no Environment within the organization's reach, and the request had set the channel up by then. The channel stays set up with every setting unset.
+
+error code [slack_channel_set_up_settings_conflict](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_slack_channel_set_up_settings_conflict)HTTP status 409
+
+The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
 Set Up Slack Channel
 
 cURL
@@ -393,6 +443,10 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -452,6 +506,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

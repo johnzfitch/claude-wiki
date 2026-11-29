@@ -2,7 +2,7 @@
 title: "Develop an Inference hooks integration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-16T06:26:17Z"
+fetched_at: "2026-11-24T06:25:50Z"
 tags: ["api", "hooks", "prompting"]
 ---
 
@@ -482,7 +482,7 @@ Timeouts, non-200 statuses (redirects included), unparseable or oversized respon
 
 Sustained webhook failures attributable to your AI security server trip a circuit breaker that stops enforcement: Anthropic stops contacting your server, and failure handling applies to every request.
 
-Starting 10 minutes after the trip, Anthropic checks whether your server has recovered: at most about once per minute it sends your server the same synthetic test request that **Test connection** sends (`source.application` is `config-test`), signed like any other request and carrying no user content. Respond to it normally. A valid verdict, allow or deny, resets the breaker and enforcement resumes; a webhook failure leaves the breaker tripped, and the checks continue. An administrator can also reset the breaker at any time, and administrator configuration changes stop the automatic checks; see [Circuit breaker](manage-claude-inference-hooks-configuration.md#circuit-breaker).
+Starting 3 minutes after the trip, Anthropic checks whether your server has recovered. At most about once per minute, it sends your server the same synthetic test request that **Test connection** sends (`source.application` is `config-test`). The request is signed like any other request and carries no user content. Respond to it normally. A valid verdict, allow or deny, resets the breaker and enforcement resumes; a webhook failure leaves the breaker tripped, and the checks continue. An administrator can also reset the breaker at any time, and administrator configuration changes stop the automatic checks; see [Circuit breaker in Configure Inference hooks](manage-claude-inference-hooks-configuration.md#circuit-breaker).
 
 Prompt frames and tool call frames share one circuit breaker, and failures on either count toward it.
 

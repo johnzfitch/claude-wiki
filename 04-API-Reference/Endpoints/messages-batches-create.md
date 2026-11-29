@@ -2,7 +2,7 @@
 title: "Create a Message Batch - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/messages/batches/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:36:12Z"
+fetched_at: "2026-11-28T06:36:14Z"
 tags: ["api"]
 ---
 
@@ -1089,6 +1089,32 @@ MessageBatch object{ type: "message_batch", id, archived_at, 7 more }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
+
+error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
+
+error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
+error code [workspace_human_review_disabled](https://platform.claude.com/docs/en/api/http/$shared#workspace_human_review_disabled)HTTP status 400
+
+The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
+
+error code [enforced_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#enforced_spend_limit_reached)HTTP status 429
+
+The organization has crossed the monthly API usage threshold of its API tier.
+
 Create a Message Batch
 
 cURL
@@ -1121,6 +1147,10 @@ curl https://api.anthropic.com/v1/messages/batches \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -1147,6 +1177,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

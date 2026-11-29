@@ -2,8 +2,8 @@
 title: "Deploy managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-15T06:23:12Z"
-last_modified: "Sat, 14 Nov 2026 20:13:17 GMT"
+fetched_at: "2026-11-26T06:25:34Z"
+last_modified: "Thu, 26 Nov 2026 04:50:33 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -95,6 +95,7 @@ The file in the steps above is one of four ways to get managed settings onto a m
 
 - **Delivery controls**: [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper), [`wslInheritsWindowsSettings`](../02-Claude-Code-CLI/settings-reference.md#wslinheritswindowssettings), and [`managedSourcesBehavior`](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior)
 - **Gateway login keys**: [`forceLoginGatewayUrl`](../02-Claude-Code-CLI/settings-reference.md#forcelogingatewayurl), [`gatewayInternalNetworks`](../02-Claude-Code-CLI/settings-reference.md#gatewayinternalnetworks), and the `"gateway"` value of [`forceLoginMethod`](../02-Claude-Code-CLI/settings-reference.md#forceloginmethod)
+- **Sign-in requirement**: [`enforceAnthropicSignIn`](../02-Claude-Code-CLI/settings-reference.md#enforceanthropicsignin)
 
 With a managed settings file or an MDM profile, everyone it reaches gets one policy. To give one group of developers a different policy, deploy a different file or profile to that group. On an Enterprise plan, you can also [give each group its own configuration](server-managed-settings.md#give-groups-different-settings) in server-managed settings. A self-hosted [Claude apps gateway](claude-apps-gateway.md) delivers managed settings per IdP group. When more than one mechanism delivers a policy to the same machine, Claude Code by default uses one and ignores the others. [How Claude Code combines managed sources](#how-claude-code-combines-managed-sources) gives the order and the opt-in that applies every source. The MDM and file rows are together called endpoint-managed settings, because the policy is stored on the developer’s device, as opposed to the server-managed row, where Claude Code fetches it. Pick a mechanism by how you already manage devices, using the table below.
 
@@ -149,7 +150,7 @@ If several teams own parts of one policy, put each part in its own file in `mana
 
 ## [](#how-claude-code-combines-managed-sources)How Claude Code combines managed sources
 
-When your organization delivers more than one managed source to the same machine, the [`managedSourcesBehavior`](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior) key decides what Claude Code does with the others:
+If you set your provider or gateway at claude.ai under [**Organization settings \> Desktop 3P**](https://claude.ai/admin-settings/desktop-deployment), first read [which settings take priority](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#which-settings-take-priority) in the Enterprise Admin Console guide. When your organization delivers more than one managed source to the same machine, the [`managedSourcesBehavior`](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior) key decides what Claude Code does with the others:
 
 - **`"first-wins"`, the default**: Claude Code uses the highest-ranked source that delivers at least one policy key and ignores the rest rather than merging them, apart from the keys in [Keys read from every admin source](#keys-read-from-every-admin-source). Claude Code shows no warning for the sources it skips; `/status` [names the source it used and the ones it skipped](#read-the-source-in-/status).
 - **`"merge"`**: Claude Code applies every admin source that delivers a policy key and combines them by kind of key: on most keys the higher-ranked source’s value applies, lists union, and locks take the strictest value. [Compose every managed source](#compose-every-managed-source) says where to set the key and how each kind of key combines. Requires Claude Code v2.1.242 or later.
@@ -161,7 +162,12 @@ Both settings rank the sources the same way. These terms recur in this section:
 
 Claude Code checks the sources in this order, highest priority first:
 
-1.  Remote settings, delivered from claude.ai as [server-managed settings](server-managed-settings.md) or by a [Claude apps gateway](claude-apps-gateway.md). Claude Code fetches this source only when the session authenticates to Anthropic’s API directly with an [eligible credential](server-managed-settings.md#platform-availability), signs in to a gateway with `/login`, or runs in Claude Desktop’s Code tab behind a gateway that [serves that session settings](claude-apps-gateway-config.md#apply-code-settings-in-the-code-tab). On other providers, or when `ANTHROPIC_BASE_URL` points somewhere other than Anthropic’s API, it starts at the next source
+1.  Remote settings, delivered from claude.ai as [server-managed settings](server-managed-settings.md) or by a [Claude apps gateway](claude-apps-gateway.md). Claude Code can fetch this source when the session meets one of these conditions:
+    - It has an [eligible credential](server-managed-settings.md#platform-availability)
+    - It signs in to a gateway with `/login`
+    - It runs in Claude Desktop’s Code tab behind a gateway that [serves that session settings](claude-apps-gateway-config.md#apply-code-settings-in-the-code-tab)
+
+    If you set a provider or `ANTHROPIC_BASE_URL`, [check the fetch outcome on a machine](server-managed-settings.md#verify-settings-delivery) to see whether Claude Code skips this source
 2.  MDM or OS-level policies: the macOS plist or the HKLM registry key
 3.  Managed settings files, `managed-settings.d/*.json` and `managed-settings.json` merged together
 4.  The HKCU registry, on Windows, and on WSL once the HKLM registry or the Windows managed settings file turns [`wslInheritsWindowsSettings`](../02-Claude-Code-CLI/settings-reference.md#wslinheritswindowssettings) on and the HKCU value also sets it. Claude Code reads it only when [no admin document is present above it](#present-admin-documents) and no [host-supplied parent settings](#let-an-embedding-host-add-policy) supply a restrictive key
@@ -185,6 +191,7 @@ Under the default `"first-wins"` setting, Claude Code reads most keys only from 
 - `allowAllClaudeAiMcps`
 - `allowManagedMcpServersOnly`: a `true` in any admin source turns the MCP allowlist lock on. While the lock is on, the managed `allowedMcpServers` list comes from the highest-ranked admin source that sets one. A server-managed list replaces a lower source’s list rather than combining with it. If no admin source sets a list, every server that passes the denylist loads, unless [parent settings](#let-an-embedding-host-add-policy) supply a list. Without the lock, Claude Code reads `allowedMcpServers` from the managed source it applies, so under `"first-wins"` an unselected admin source’s list is ignored. Requires Claude Code v2.1.273 or later
 - `deniedMcpServers` and [`disableClaudeAiConnectors`](../02-Claude-Code-CLI/settings-reference.md#disableclaudeaiconnectors): an entry or a `true` in any admin source applies. Requires Claude Code v2.1.273 or later
+- [`disableDirectMcpSkills`](../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills): a `true` in any admin source turns off skills from MCP servers other than claude.ai connectors. To turn them on, set `false` in the highest-ranked admin source you use. Claude Code ignores a `false` in the HKCU registry. Skills from MCP servers require Claude Code v2.1.331 or later
 - The sandbox binary paths `sandbox.bwrapPath` and `sandbox.socatPath`
 - The sandbox `ripgrep` binary, [`sandbox.ripgrep`](../02-Claude-Code-CLI/settings-reference.md#sandbox-ripgrep)
 - `sandbox.filesystem.disabled` and `sandbox.network.strictAllowlist`
@@ -228,7 +235,7 @@ To confirm which sources combined on a machine, [read the `Setting sources` line
 
 A [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper) is an executable your MDM policy or managed settings file names, and Claude Code runs it to compute managed settings at startup. When the selected source configures one and the helper emits a `managedSettings` object, that output changes what Claude Code reads:
 
-- **The emitted `managedSettings` object is the only managed settings for the session**, including for the [keys it otherwise reads from every admin source](#keys-read-from-every-admin-source), apart from [`forceRemoteSettingsRefresh`, which has its own startup rule](../02-Claude-Code-CLI/settings-reference.md#forceremotesettingsrefresh)
+- **The emitted `managedSettings` object is the only managed settings for the session**, including for [keys otherwise read from every admin source](#keys-read-from-every-admin-source), apart from [a few keys](../02-Claude-Code-CLI/settings-reference.md#write-the-helper-output)
 
 For which helper runs fail, and what Claude Code does when one does, see [Helper failures](../02-Claude-Code-CLI/settings-reference.md#helper-failures).
 
@@ -271,6 +278,7 @@ A developer’s own settings files, `--settings` values, and project files never
 - **Local admin rights**: a developer who is an administrator on the machine can edit the managed source itself, which is why MDM tooling can redeploy the profile or file on a schedule and why the HKLM registry and the macOS managed preferences domain exist.
 - **The server-managed cache**: server-managed settings come from Anthropic’s servers, and an edit to the local cache [lasts only until the next successful fetch](server-managed-settings.md#security-considerations).
 - **Other tools**: managed settings bind Claude Code only. A developer who calls the API from another tool isn’t under them.
+- **Allow rules and allowlists**: a developer can [add entries](../02-Claude-Code-CLI/settings.md#lists-merge-instead-of-overriding) to lists such as `permissions.allow` and `allowedMcpServers`, so deploy the list’s [`allowManaged*Only` key](#managed-only-settings) where it has one. With [`allowManagedPermissionRulesOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly), move the deny and ask rules you rely on into managed settings too.
 
 ## [](#check-that-a-policy-is-in-force)Check that a policy is in force
 
@@ -307,7 +315,7 @@ Three source states don’t cause this refusal:
 - An empty managed settings file counts as `{}`.
 - A malformed value in the user-writable HKCU registry key never blocks launch. Claude Code reports it as a notice in `/status` and `claude doctor` instead.
 
-When a managed settings file, drop-in file, `managed-settings.d/` directory, MDM profile, or HKLM registry value exists but can’t be read, and no admin source supplies a policy, what happens depends on why the read failed:
+If a managed settings file, drop-in file, `managed-settings.d/` directory, or MDM profile exists but can’t be read and no admin source supplies a policy, sessions exit unless access was denied:
 
 - If the operating system denied the read, for example on a root-only file, every session starts without that source’s policies. `/status` and `claude doctor` record the failure, and a run with `-p` also prints it to stderr.
 - For any other read failure, such as an I/O error, every session exits at startup with [a message to contact an administrator](../02-Claude-Code-CLI/errors.md#unable-to-read-managed-policy-settings).
@@ -383,6 +391,7 @@ Claude Code reads the following keys only from a managed source; placing them in
 | [`blockedMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#blockedmarketplaces) | Blocklist of marketplace sources. Blocked sources are checked before downloading, so they never touch the filesystem. See [managed marketplace restrictions](../08-Plugins-Skills/plugins-org.md#restrict-what-users-can-install) |
 | [`channelsEnabled`](../02-Claude-Code-CLI/settings-reference.md#channelsenabled) | Allow [channels](../02-Claude-Code-CLI/channels.md) for the organization. See [enterprise controls](../02-Claude-Code-CLI/channels.md#enterprise-controls) for the default on each plan |
 | [`disableCommandPluginSources`](../02-Claude-Code-CLI/settings-reference.md#disablecommandpluginsources) | When `true`, blocks [`command` plugin sources](../08-Plugins-Skills/plugins-marketplace-reference.md#command-plugin-source) entirely, so the marketplace-declared command never runs. Also blocks marketplace [`headersHelper` commands](../08-Plugins-Skills/plugins-host-marketplace.md#authenticate-archive-downloads), except for a marketplace that managed settings themselves declare. When unset, follows `allowManagedHooksOnly`. Requires Claude Code v2.1.229 or later, and the `headersHelper` block requires v2.1.238 or later |
+| [`disableDirectMcpSkills`](../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) | Controls [skills from MCP servers other than claude.ai connectors](../06-MCP-Tools/General/mcp.md#turn-on-skills-for-an-organization). Set to `false` to turn them on for Team and Enterprise plans, or to `true` to turn them off. Skills from MCP servers require Claude Code v2.1.331 or later |
 | [`disableSideloadFlags`](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags) | Reject the `--plugin-dir`, `--plugin-url`, `--agents`, and `--mcp-config` flags at startup. In cloud sessions, Claude Code instead starts the session and drops the server-delivered `--mcp-config` servers, apart from the exceptions its [reference entry](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags) lists. Requires Claude Code v2.1.193 or later |
 | [`forceRemoteSettingsRefresh`](../02-Claude-Code-CLI/settings-reference.md#forceremotesettingsrefresh) | When `true`, blocks CLI startup until remote managed settings are freshly fetched and exits if the fetch fails. See [fail-closed enforcement](server-managed-settings.md#enforce-fail-closed-startup) |
 | [`managedMcpServers`](../02-Claude-Code-CLI/settings-reference.md#managedmcpservers) | Remote MCP servers provided to every user alongside their own. It provides servers rather than locking anything down. See [Provide servers through managed settings](../06-MCP-Tools/General/managed-mcp.md#provide-servers-through-managed-settings). Requires Claude Code v2.1.259 or later |
@@ -420,3 +429,9 @@ Claude Code applies a value of `1` without showing the user the [approval dialog
 - [Managed MCP configuration](../06-MCP-Tools/General/managed-mcp.md): control which MCP servers developers can use
 - [All settings](../02-Claude-Code-CLI/settings-reference.md): every key, with whether a managed source can set it
 - [Example settings files](../02-Claude-Code-CLI/settings-example.md#an-organizations-managed-settings): a complete `managed-settings.json` showing the shape of the managed keys
+
+
+Authentication
+
+
+Server-managed settings

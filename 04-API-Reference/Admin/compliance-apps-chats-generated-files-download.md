@@ -2,7 +2,7 @@
 title: "Download a Claude-generated file - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/chats/generated_files/download"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:33:40Z"
+fetched_at: "2026-11-28T06:35:35Z"
 tags: ["api"]
 ---
 

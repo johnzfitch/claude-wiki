@@ -2,7 +2,7 @@
 title: "Courses · Claude Academy"
 source_url: "https://www.claude.com/resources/courses"
 category: "01-Getting-Started"
-fetched_at: "2026-11-18T06:26:45Z"
+fetched_at: "2026-11-29T06:22:59Z"
 tags: ["api", "getting-started"]
 ---
 
@@ -83,7 +83,7 @@ Courses on working with AI, building with Claude, and the Model Context Protocol
 
 ### The AI-native SDLC playbook
 
-·14 lessons·1 hr
+·14 lessons·1.5 hr
 
 
 ### Deploying Claude Enterprise with confidence: The five decisions that shape your rollout

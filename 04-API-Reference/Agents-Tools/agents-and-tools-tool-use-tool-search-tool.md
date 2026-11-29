@@ -2,7 +2,7 @@
 title: "Tool search tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:35:20Z"
+fetched_at: "2026-11-28T06:35:12Z"
 tags: ["api", "mcp", "prompting", "search"]
 ---
 
@@ -31,12 +31,7 @@ Feature of
 - Managed Agents Not supported
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 [Data handling](#feature-data-handling)  
 ZDRZDR eligibleHIPAANot HIPAA eligible
@@ -48,7 +43,7 @@ Loading every tool definition up front causes two problems as a tool library gro
 - **Context bloat:** A typical multiserver setup (GitHub, Slack, Sentry, Grafana, and Splunk) can consume ~55k tokens in definitions before Claude does any work. Tool search typically reduces this by over 85 percent, loading only the 3–5 tools Claude needs for a given request.
 - **Tool selection accuracy:** Claude’s ability to pick the right tool degrades once you exceed 30–50 available tools. Because tool search loads only a focused set of relevant tools on demand, selection accuracy stays high even across thousands of tools.
 
-For the models that support tool search, see [Model compatibility](#model-compatibility).
+For the models that support tool search, see [Model compatibility](#model-compatibility). For the platforms that support it, see [Availability](#feature-availability).
 
 
 
@@ -60,21 +55,34 @@ Tool search runs as a server-side tool, but you can also implement your own clie
 
 Share feedback on this feature through the [feedback form](https://forms.gle/MhcGFFwLxuwnWTkYA).
 
-
-
-On Amazon Bedrock, server-side tool search is available only through the [InvokeModel API](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-runtime_example_bedrock-runtime_InvokeModel_AnthropicClaude_section.html), not the Converse API.
-
-
-
-On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), server-side tool search works identically to the Claude API. Claude Platform on AWS uses the Anthropic Messages API directly, so there is no InvokeModel or Converse distinction.
-
 ## Model compatibility
 
 Both tool search variants are available on the following models:
 
-[TABLE]
+| Model | Tool versions |
+|----|----|
+| Claude Fable 5.2 (`claude-fable-5-2`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Mythos 5.2 (`claude-mythos-5-2`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Fable 5.1 (`claude-fable-5-1`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Mythos 5.1 (`claude-mythos-5-1`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Fable 5 (`claude-fable-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Mythos 5 (`claude-mythos-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Opus 5.5 (`claude-opus-5-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Opus 5 (`claude-opus-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Sonnet 5 (`claude-sonnet-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Haiku 5.5 (`claude-haiku-5-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Opus 4.8 (`claude-opus-4-8`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Opus 4.7 (`claude-opus-4-7`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Opus 4.6 (`claude-opus-4-6`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Sonnet 4.6 (`claude-sonnet-4-6`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Opus 4.5 (`claude-opus-4-5-20251101`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
+| Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
 
 Claude Opus 4.1 and earlier models don’t support the tool search tool.
+
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is deprecated on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
 
 ## How tool search works
 
@@ -488,6 +496,8 @@ You can include the tool search tool in the [Message Batches API](../Guides/buil
 - **Search results:** each search returns up to 5 matching tools by default; Claude can set `limit` in its search input to any integer from 1 to 10,000
 - **Pattern and query length:** maximum 200 characters for regex patterns and 500 characters for BM25 queries
 - **Model support:** see [Model compatibility](#model-compatibility)
+- **Platform support:** see [Availability](#feature-availability)
+- **[Amazon Bedrock (`bedrock-runtime`)](../Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md):** tool search works through the InvokeModel API
 
 ### When to use tool search
 
@@ -581,9 +591,19 @@ Models
 - All models
 
 Note  
-On Amazon Bedrock it is not available through the Converse API.
+Available through the InvokeModel API, not the Converse API.
 
 Claude Platform on AWS
+
+APIs  
+- Messages API
+
+- Managed Agents Not supported
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
 - Messages API

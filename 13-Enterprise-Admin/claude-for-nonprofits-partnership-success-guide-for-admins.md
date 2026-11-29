@@ -2,7 +2,7 @@
 title: "Claude for nonprofits partnership success guide for admins · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923668-claude-for-nonprofits-partnership-success-guide-for-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-18T06:27:49Z"
+fetched_at: "2026-11-24T06:26:20Z"
 tags: ["enterprise"]
 ---
 

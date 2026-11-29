@@ -2,7 +2,7 @@
 title: "Preview responses with event deltas - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/event-deltas"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-14T06:25:44Z"
+fetched_at: "2026-11-22T06:26:09Z"
 tags: ["api"]
 ---
 
@@ -116,7 +116,7 @@ A turn opens with a single `session.status_running` event. On a turn that comple
 
 On the wire, this is the previewed portion of that sequence, interleaved with the connection’s other buffered events:
 
-``` block
+```
 event_start     {"event": {"type": "agent.message", "id": "sevt_01abc..."}}
 event_delta     {"event_id": "sevt_01abc...", "delta": {"type": "content_delta", "index": 0, "content": {"type": "text", "text": "..."}}}
 ...

@@ -2,7 +2,7 @@
 title: "Upload files to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8241126"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:14Z"
+fetched_at: "2026-11-29T06:23:42Z"
 tags: ["claude-ai"]
 ---
 

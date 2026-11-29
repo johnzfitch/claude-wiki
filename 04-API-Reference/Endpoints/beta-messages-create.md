@@ -2,7 +2,7 @@
 title: "Create a Message - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/messages/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-16T06:24:54Z"
+fetched_at: "2026-11-24T06:31:51Z"
 tags: ["api"]
 ---
 
@@ -240,6 +240,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -474,6 +486,42 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
+
+
+
+billing_policy: optional [BetaBillingPolicy](platform-claude-com-http-beta-messages.md#beta_billing_policy) { type: "billing_policy", bill_to } or null
+
+⁠
+
+
+
+
+
+Declares which organization is billed for this request. `{"type": "billing_policy", "bill_to": "user_profile"}` bills the customer behind the user profile named in the `anthropic-user-profile-id` header, instead of your organization. If that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you. Omit the field, or send `"bill_to": "self"` (the default), to be billed as usual.
+
+Message Batches does not currently support billing the customer behind a user profile. In a batch, omit the field or send `"bill_to": "self"`. A request in a batch that sets `"bill_to": "user_profile"` gets an `errored` result with an `invalid_request_error`, nobody is billed for it, and the batch's other requests run as usual.
+
+type: "billing_policy"
+
+
+
+
+
+bill_to: optional [BetaBillTo](platform-claude-com-http-beta-messages.md#beta_bill_to)
+
+
+
+Who is billed. `self`, the default, bills your organization, as if `billing_policy` were omitted. `user_profile` bills the customer behind the user profile the request names; if that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you.
+
+One of the following:
+
+"self"
+
+
+
+"user_profile"
+
+
 
 
 
@@ -2274,6 +2322,158 @@ BetaRawMessageStreamEvent = [BetaRawMessageStartEvent](platform-claude-com-http-
 
 One of the following:
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. Once the stream has started, the response status is already 200, so a later error comes through the stream, with no status of its own. To identify it, use `error.details.error_code` if the error has one, and `error.type` if not.
+
+error code [available_tools_limit_exceeded](https://platform.claude.com/docs/en/api/http/messages#available_tools_limit_exceeded)HTTP status 400
+
+The tools available after a message exceed a limit on their number or their size.
+
+error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
+
+error code [claude_code_version_too_old](https://platform.claude.com/docs/en/api/http/$shared#claude_code_version_too_old)HTTP status 400
+
+The request comes from a Claude Code version older than the minimum that the requested model or the organization requires. Update Claude Code, then retry.
+
+error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
+
+error code [cmek_key_network_blocked](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_network_blocked)HTTP status 400
+
+The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
+
+error code [compaction_block_ambiguous](https://platform.claude.com/docs/en/api/http/messages#compaction_block_ambiguous)HTTP status 400
+
+`messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
+
+error code [compaction_block_misplaced](https://platform.claude.com/docs/en/api/http/messages#compaction_block_misplaced)HTTP status 400
+
+The `compaction` block is not the first block of the conversation, or is in a `system` message.
+
+error code [compaction_content_mismatch](https://platform.claude.com/docs/en/api/http/messages#compaction_content_mismatch)HTTP status 400
+
+The `compaction` block's `content` differs from the text its `signature` recorded.
+
+error code [compaction_incomplete_turn](https://platform.claude.com/docs/en/api/http/messages#compaction_incomplete_turn)HTTP status 400
+
+The compaction request ends on an `assistant` turn that is not finished.
+
+error code [compaction_nothing_to_summarize](https://platform.claude.com/docs/en/api/http/messages#compaction_nothing_to_summarize)HTTP status 400
+
+`messages` holds no `user` or `assistant` content to summarize or adopt.
+
+error code [compaction_signature_invalid](https://platform.claude.com/docs/en/api/http/messages#compaction_signature_invalid)HTTP status 400
+
+The `compaction` block's `signature` does not verify.
+
+error code [compaction_too_many_tool_references](https://platform.claude.com/docs/en/api/http/messages#compaction_too_many_tool_references)HTTP status 400
+
+The conversation references more distinct tools than a `compaction` block can record.
+
+error code [compaction_tool_changes_mismatch](https://platform.claude.com/docs/en/api/http/messages#compaction_tool_changes_mismatch)HTTP status 400
+
+The `compaction` block's `tool_changes` differs from what was returned with the block.
+
+error code [image_dimensions_too_large](https://platform.claude.com/docs/en/api/http/messages#image_dimensions_too_large)HTTP status 400
+
+The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
+
+error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
+error code [request_body_encoding_invalid](https://platform.claude.com/docs/en/api/http/$shared#request_body_encoding_invalid)HTTP status 400
+
+The request body is not valid for its `Content-Encoding`.
+
+error code [request_body_encoding_unsupported](https://platform.claude.com/docs/en/api/http/$shared#request_body_encoding_unsupported)HTTP status 400
+
+The request's `Content-Encoding` is not supported.
+
+error code [thread_already_continued](https://platform.claude.com/docs/en/api/http/messages#thread_already_continued)HTTP status 400
+
+The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
+
+error code [thread_continue_in_flight](https://platform.claude.com/docs/en/api/http/messages#thread_continue_in_flight)HTTP status 400
+
+Another request is still continuing from the same `previous_message_id`. Wait for it to complete and continue from its response `id`, or replay the full conversation with `thread: {"type": "create"}`.
+
+error code [thread_fingerprint_mismatch](https://platform.claude.com/docs/en/api/http/messages#thread_fingerprint_mismatch)HTTP status 400
+
+A field that must stay the same across a Thread's turns differs from the value stored with the Thread; the message names each such field. Send the stored values, or replay the full conversation with `thread: {"type": "create"}` to change them.
+
+error code [thread_unsupported_request](https://platform.claude.com/docs/en/api/http/messages#thread_unsupported_request)HTTP status 400
+
+The request combines `thread` with a request field or an organization setting that Threads do not support; `unsupported`, when present, names it. Send the full conversation without `thread`, or change that field.
+
+error code [tool_name_conflict](https://platform.claude.com/docs/en/api/http/messages#tool_name_conflict)HTTP status 400
+
+A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
+
+error code [tool_reference_unresolved](https://platform.claude.com/docs/en/api/http/messages#tool_reference_unresolved)HTTP status 400
+
+A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+error code [user_profile_required](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_required)HTTP status 400
+
+The request sets `billing_policy.bill_to` to `"user_profile"` but names no user profile. Name the profile to bill in the `anthropic-user-profile-id` header.
+
+error code [linked_organization_billing_unavailable](https://platform.claude.com/docs/en/api/http/$shared#linked_organization_billing_unavailable)HTTP status 402
+
+Anthropic cannot currently bill the organization linked to the request's user profile, for a reason that lies with that organization's own account. The response does not say what the reason is.
+
+error code [linked_organization_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#linked_organization_spend_limit_reached)HTTP status 402
+
+The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
+
+error code [user_profile_billing_not_authorized](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_billing_not_authorized)HTTP status 403
+
+The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
+
+error code [user_profile_not_billable](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_billable)HTTP status 403
+
+The request's user profile cannot be billed. The response gives no more specific error code and does not say what the reason is.
+
+error code [thread_not_found](https://platform.claude.com/docs/en/api/http/messages#thread_not_found)HTTP status 404
+
+No usable Thread state was found for `previous_message_id`. Replay the full conversation with `thread: {"type": "create"}` to start a new Thread.
+
+error code [skill_read_blocked_undecryptable](https://platform.claude.com/docs/en/api/http/skills#skill_read_blocked_undecryptable)HTTP status 409
+
+A custom skill the request names is stored under an encryption key state the workspace cannot currently decrypt.
+
+error code [request_body_too_large_after_decoding](https://platform.claude.com/docs/en/api/http/$shared#request_body_too_large_after_decoding)HTTP status 413
+
+The compressed request body exceeds the request size limit once decoded.
+
+error code [contract_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#contract_spend_limit_reached)HTTP status 429
+
+The organization has reached the spend limit of its contract.
+
+error code [enforced_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#enforced_spend_limit_reached)HTTP status 429
+
+The organization has crossed the monthly API usage threshold of its API tier.
+
+error code [ramp_limit_exceeded](https://platform.claude.com/docs/en/api/http/$shared#ramp_limit_exceeded)HTTP status 429
+
+The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+error code [cmek_key_unreachable](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_unreachable)HTTP status 503
+
+The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
+
+error code [compaction_unavailable](https://platform.claude.com/docs/en/api/http/messages#compaction_unavailable)HTTP status 529
+
+The compaction could not be completed for a transient server reason. Retry the request.
+
 Create a Message
 
 cURL
@@ -2324,6 +2524,10 @@ curl https://api.anthropic.com/v1/messages \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -2416,6 +2620,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

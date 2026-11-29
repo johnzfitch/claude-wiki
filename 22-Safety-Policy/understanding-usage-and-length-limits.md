@@ -2,7 +2,7 @@
 title: "How do usage and length limits work? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-18T06:27:40Z"
+fetched_at: "2026-11-29T06:23:09Z"
 tags: ["safety"]
 ---
 
@@ -39,7 +39,7 @@ The five-hour limit controls how much you can use Claude within a five-hour peri
 
 You can see how much you've used and the time remaining under Current session in **[Settings \> Usage](https://claude.ai/settings/usage)**.
 
-Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](../17-Billing-Plans/what-is-the-ultra-plan.md#h_ff4fcea367)**.
+Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**.
 
 ### How do weekly limits work?
 
@@ -55,7 +55,7 @@ There are a couple of different ways to increase your usage depending on your pl
 
 - If you're using a paid plan, including Pro, Max, Ultra, Team, or seat-based Enterprise plans, see these articles for details about purchasing usage credits:
 
-  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
+  - **[Manage usage credits for paid Claude plans](../17-Billing-Plans/12429409.md)**
 
   - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 

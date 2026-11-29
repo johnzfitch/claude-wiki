@@ -2,7 +2,7 @@
 title: "Usage and Cost API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:05Z"
+fetched_at: "2026-11-28T06:37:22Z"
 tags: ["api"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["api"]
 
 
 
-The legacy Admin API usage and cost report endpoints for Claude Console organizations. For new integrations, use the Usage and Cost Analytics API.
+The legacy Admin API usage and cost report endpoints. For new integrations, use the Usage and Cost Analytics API.
 
 Copy page
 
@@ -26,7 +26,7 @@ The legacy Admin API usage and cost report endpoints for Claude Console organiza
 
 The Usage and Cost API (`/v1/organizations/usage_report/messages` and `/v1/organizations/cost_report`) is a legacy API and remains supported. For new integrations, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which reports usage and cost with more grouping and filtering dimensions. To move an existing integration, see [Migrate from the Usage and Cost API](manage-claude-usage-cost-analytics-api.md#migrate-from-usage-cost-api).
 
-The Usage and Cost Admin API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to the information available on the [Usage](playground.md) page (`platform.claude.com/usage`) and the [Cost](playground.md) page (`platform.claude.com/cost`) in the Claude Console.
+The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. For Claude Console organizations, this data is similar to what the Claude Console shows on the [Usage](playground.md) page (`platform.claude.com/usage`) and the [Cost](playground.md) page (`platform.claude.com/cost`).
 
 This API allows you to better monitor, analyze, and optimize your Claude implementations:
 
@@ -38,9 +38,17 @@ This API allows you to better monitor, analyze, and optimize your Claude impleme
 
 
 
-**Admin API credentials required.** These endpoints are part of the Admin API. You can access them using an [Admin API key](manage-claude-admin-api-keys.md), an OAuth token with the `org:admin` scope, or a personal or service account key that isn’t scoped to a workspace; workspace API keys don’t work. See [Authentication](manage-claude-admin-api.md#authentication) for details.
+**Authentication**
 
-Claude Enterprise organizations use an Analytics API key with a different API instead; see [Which API do you need?](#which-api-do-you-need).
+These endpoints are part of the Admin API. Claude Console organizations can access them using any of these credentials:
+
+- An [Admin API key](manage-claude-admin-api-keys.md)
+- An OAuth token with the `org:admin` scope
+- A personal or service account key that isn’t scoped to a workspace
+
+Workspace API keys don’t work. See [Authentication](manage-claude-admin-api.md#authentication) for details.
+
+Claude Enterprise organizations use an Analytics API key, and the usage endpoint leaves out some of their usage; see [Claude Enterprise organizations](#claude-enterprise-organizations).
 
 
 
@@ -52,14 +60,27 @@ Claude Enterprise organizations use an Analytics API key with a different API in
 
 ## Which API do you need?
 
-The API to use depends on which Claude product your organization uses:
+The APIs you can call, and the key each one takes, depend on which Claude product your organization uses:
 
-| Your organization | API | Key type |
+| API | Claude Console (Claude Platform) | Claude Enterprise (claude.ai) |
 |----|----|----|
-| Claude Console (Claude Platform) | The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) (recommended), or the legacy Usage and Cost Admin API described on this page | Admin API key (`sk-ant-admin01-...`) or another [Admin API credential](manage-claude-admin-api.md#authentication) |
-| Claude Enterprise (claude.ai) | The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) (recommended), or the [Claude Enterprise Analytics API](../Admin/http-beta-organization-analytics.md) cost and usage endpoints (legacy) | Analytics API key |
+| [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) (recommended) | Admin API key (`sk-ant-admin01-...`) or another [Admin API credential](manage-claude-admin-api.md#authentication) | Analytics API key |
+| Usage and Cost API (legacy), which this page documents | Admin API key or another Admin API credential | Analytics API key |
+| [Claude Enterprise Analytics API](../Admin/http-beta-organization-analytics.md) cost and usage endpoints (legacy) | Not available | Analytics API key |
 
 Claude Enterprise parent organizations do not appear in Claude Console and carry no Admin API keys, so for them the Analytics API key is the only path to this data. See [Analytics APIs](manage-claude-analytics-api.md) for how to create each key type and which plans the Claude Enterprise cost data applies to.
+
+### Claude Enterprise organizations
+
+A Claude Enterprise organization uses one [Analytics API key](manage-claude-analytics-api.md#get-access-to-the-claude-enterprise-analytics-api) for all three APIs in the table. For these APIs, the key reads only the organization it was created in. Send it in the `x-api-key` header, as the examples on this page do with an Admin API key.
+
+For these organizations, the two endpoints don’t cover the same usage, so you can’t reconcile one against the other:
+
+- **[Usage endpoint](#usage-api):** It leaves out usage from some Claude products, so its totals can be lower than the organization’s usage. For example, it doesn’t count the following:
+  - Cowork
+  - Claude Code in the terminal, IDEs, and the desktop app
+  - Text chats in Claude on the web, desktop, and mobile
+- **[Cost endpoint](#cost-api):** With a `starting_at` on or after October 1, 2025, it covers usage-based charges across Claude products, including the three in the previous list. It doesn’t include seat fees or usage that a seat covers.
 
 ## Partner solutions
 
@@ -128,7 +149,7 @@ bucket_width=1d" \
 
 If you’re building an integration, set your User-Agent header to help Anthropic understand usage patterns:
 
-``` block
+```
 User-Agent: YourApp/1.0.0 (https://yourapp.com)
 ```
 

@@ -2,7 +2,7 @@
 title: "Law Enforcement Requests | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9035075-law-enforcement-requests"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-18T06:28:41Z"
+fetched_at: "2026-11-29T06:24:12Z"
 tags: ["safety"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["safety"]
 March 16, 2026
 
 
-Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b9d5d8ce94dcd7dfd6cbdadcd4dcd7cd94cbdcc8ccdccacdcaf9d8d7cdd1cbd6c9d0da97dad6d4).
+Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fc909d8bd199929a938e9f9991999288d18e998d89998f888fbc9d9288948e938c959fd29f9391).
 
 Please include the following information with your request:
 

@@ -2,7 +2,7 @@
 title: "Stop reasons and fallback - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:31Z"
+fetched_at: "2026-11-28T06:36:00Z"
 tags: ["api"]
 ---
 
@@ -418,11 +418,17 @@ if response.stop_reason == "tool_use":
             # Return result to Claude for final response
 ```
 
-A `tool_use` response can also contain a `server_tool_use` block whose `id` has no matching result block. That server tool call is not complete, and this response does not carry its result. In the common case, Claude calls a [server tool](../Agents-Tools/agents-and-tools-tool-use-server-tools.md) and one of your client tools in the same group of parallel tool calls: the API returns without running the server tool so that you can run the client tools first. There is no other marker for the state; detect it by checking each `server_tool_use` or `mcp_tool_use` block’s `id` for a matching result block.
+#### When a server tool is still waiting
+
+Claude can call a [server tool](../Agents-Tools/agents-and-tools-tool-use-server-tools.md) and a client tool (a tool that your code runs) in the same group of [parallel tool calls](../Agents-Tools/agents-and-tools-tool-use-parallel-tool-use.md). The API then returns a `tool_use` response without running the server tool so that you can run the client tools first.
+
+The waiting call is a `server_tool_use` or `mcp_tool_use` block with no result block. Nothing else in the response marks it. After a server tool runs, its result block, such as `web_search_tool_result`, holds the call’s `id` in its `tool_use_id` field.
 
 
 
 With [programmatic tool calling](../Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md), the same response shape means something different. The client `tool_use` block comes from code that is running in the `code_execution` tool rather than from Claude directly, and its `caller` field names the `code_execution` block that called it. That code has already started: it is paused waiting for your `tool_result` blocks, and sending them resumes the execution instead of starting a deferred tool. The `code_execution` block’s own result block arrives once the code completes, which can take more than one round of tool results. The follow-up user message itself is the same in both cases; with programmatic tool calling, also pass back the `id` from the response’s `container` field, as that page shows.
+
+This mixed response has a waiting server tool and a client tool call:
 
 A mixed tool_use response
 
@@ -448,7 +454,13 @@ A mixed tool_use response
 }
 ```
 
-The continuation is a user message of `tool_result` blocks, one for every `tool_use` block in the response (see [Handle tool calls](../Agents-Tools/agents-and-tools-tool-use-handle-tool-calls.md)), with two extra rules: that message must contain nothing except the `tool_result` blocks, and the request must keep the same `tools` array. A resume request that no longer defines the waiting server tool fails with a 400 whose message ends `` but no `web_search` tool was provided ``. The API attaches your results to the still-open assistant turn, runs the deferred server tool (for paused code execution, resumes it), and continues the turn. For a server tool Claude called directly, the next response’s `content` starts with the result block that answers the previous response’s `server_tool_use` `id`.
+To continue from a mixed response like this one, build a follow-up request:
+
+1.  Keep the earlier messages and add the response’s `content` unchanged as an `assistant` message.
+2.  Add a user message that holds only `tool_result` blocks, one for each client `tool_use` block. A waiting call gets none.
+3.  Send the request with the same `tools` array as before so that the waiting server tool is still defined.
+
+For the fields of a `tool_result` block, see [Handle tool calls](../Agents-Tools/agents-and-tools-tool-use-handle-tool-calls.md). The user message in the follow-up request looks like this:
 
 The follow-up user message
 
@@ -467,21 +479,39 @@ The follow-up user message
 }
 ```
 
-Adding anything after the `tool_result` blocks in that user message, such as text, ends the assistant turn; for a server tool Claude called directly, the request then fails with a 400 `invalid_request_error` that names the unresolved server tool:
+The API adds your results to Claude’s unfinished turn, runs the waiting server tool, and continues. For a server tool that Claude called directly, the next response’s `content` starts with that tool’s result block.
 
-``` block
-`web_search` tool use with id `srvtoolu_01HxbWnMRmbWyMfUtJKC45rA` was found without a corresponding `web_search_tool_result` block
-```
+A loop that follows the preceding steps for every `tool_use` response doesn’t need to detect a waiting server tool. On later requests, keep three separate messages in `messages`, in this order: the first response, your `tool_result` message, and the next response.
 
-
+Two cases need one more field in the follow-up request:
 
-Leaving out a `tool_result`, or putting one after other content, fails earlier with the standard `tool_use ids were found without tool_result blocks immediately after` error instead. To give Claude more input, send it as a separate user message after the turn completes.
+- **The response includes a `container`:** Send its ID back (see the code execution tool’s [Container reuse](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md#container-reuse) section).
+- **The waiting block is an [`mcp_tool_use` block](../Agents-Tools/agents-and-tools-mcp-connector.md#mcp-tool-use-block):** Send the same `mcp_servers` as before.
+
+Each of these mistakes in the follow-up request fails with a 400 `invalid_request_error`. The messages shown are for web search. For other server tools, the names in them differ.
+
+| Mistake | The error message includes |
+|----|----|
+| `tools` no longer defines the waiting server tool | `` but no `web_search` tool was provided `` |
+| Text or other content comes after the `tool_result` blocks | `` was found without a corresponding `web_search_tool_result` block `` |
+| With programmatic tool calling, text or other content comes after the `tool_result` blocks | `only tool_result blocks are allowed` |
+| Text or other content comes before the `tool_result` blocks | `` `tool_use` ids were found without `tool_result` blocks immediately after `` |
+| A `tool_result` block is missing | `` `tool_use` ids were found without `tool_result` blocks immediately after `` |
+
+Content after the `tool_result` blocks fails because it ends Claude’s turn while the server tool is still waiting. To give Claude more input, continue until a response’s `stop_reason` is neither `tool_use` nor `pause_turn`. Then, send the input as a new user message in the same `messages` list.
 
 ### pause_turn
 
 Returned when the server-side sampling loop reaches its iteration limit while running [server tools](../Agents-Tools/agents-and-tools-tool-use-server-tools.md) such as web search. The default limit is 10 iterations for each request.
 
-When this occurs, the response might contain a `server_tool_use` block without a corresponding result block. To let Claude finish processing, continue the conversation by sending the response back as-is. A response that leaves a client `tool_use` block waiting on you never has a `stop_reason` of `pause_turn`: when Claude stops to call your tools, `stop_reason` is [`tool_use`](#tool-use), and you continue it by sending the client `tool_result` blocks instead of the response itself.
+When Claude stops to call a tool that you run, the stop reason is [`tool_use`](#tool-use), never `pause_turn`.
+
+To let Claude complete a paused turn, build a new request:
+
+1.  Keep the earlier messages and add the response’s `content` unchanged as an `assistant` message, including any `server_tool_use` block that has no result block.
+2.  Send the request with the same `tools` as before and no user message after the `assistant` message.
+
+If the response includes a `container`, also send its ID back so that the turn keeps its files. For details, see the code execution tool’s [Container reuse](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md#container-reuse) section. The following examples use web search and send no container ID:
 
 cURL
 
@@ -527,9 +557,7 @@ if response.stop_reason == "pause_turn":
     )
 ```
 
-
-
-Your application should handle `pause_turn` in any agent loop that uses server tools. Add the assistant’s response to your messages array and make another API request to let Claude continue.
+Your application should handle `pause_turn` in any agent loop that uses server tools. For a loop that handles repeated pauses and sends the container ID back, see [Implement retry logic for pause_turn](#implement-retry-logic-for-pause-turn).
 
 ### refusal
 
@@ -571,21 +599,17 @@ if response.stop_reason == "refusal":
     # Consider rephrasing or modifying the request
 ```
 
-
-
-If you encounter `refusal` stop reasons frequently while using Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) or Claude Opus 4.1 (the latter [retired, except on Claude Models on Google Cloud (Google managed) and Amazon Bedrock](../../20-Models/about-claude-model-deprecations.md)), you can try updating your API calls to use Claude Haiku 4.5 (`claude-haiku-4-5-20251001`), which has different usage restrictions. Learn more about [understanding Sonnet 4.5’s API safety filters](https://support.claude.com/en/articles/12449294-understanding-sonnet-4-5-s-api-safety-filters).
-
 On a refusal, the [`stop_details`](../Endpoints/messages-create.md#message.stop_details)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. object identifies the policy category that triggered it. The categories and the full refusal response shape are covered in [What a refusal looks like](build-with-claude-refusals-and-fallback.md#refusal-response). `stop_details` is `null` for all stop reasons other than `refusal`.
 
 You can usually get a response to a refused request by retrying it on another Claude model. This works for Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5. [Refusals and fallback](build-with-claude-refusals-and-fallback.md) shows how to set up that retry, server-side or in your client. Claude Haiku 5.5 has no server-side fallback, so set up its retry with [client-side fallback](build-with-claude-refusals-and-fallback.md#client-side-fallback). If you build the retry yourself from any of these models except Claude Haiku 5.5, [Fallback credit](build-with-claude-fallback-credit.md) covers how to avoid paying the prompt-cache cost twice.
+
+A `reasoning_extraction` refusal is an exception: change the prompt instead of retrying on another model, as [Keep reasoning in thinking blocks](build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) says.
 
 ### model_context_window_exceeded
 
 Claude stopped because it reached the model’s context window limit. This lets you request the maximum possible tokens without knowing the exact input size.
 
-
-
-This stop reason is currently typed only in the SDK’s `beta` namespace, so the following examples call `client.beta.messages` and use the `Beta`-prefixed types. On Sonnet 4.5 (deprecated) and newer models, the API returns this value without a beta header. For earlier models, add the `model-context-window-exceeded-2025-08-26` beta header to enable it.
+On Claude 4.5 and later models, the API can return this value. On earlier models, add the `model-context-window-exceeded-2025-08-26` [beta header](../Endpoints/beta-headers.md) to enable it.
 
 cURL
 

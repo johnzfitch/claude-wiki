@@ -2,8 +2,8 @@
 title: "Host and maintain a marketplace - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/host-marketplace"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-18T06:27:00Z"
-last_modified: "Wed, 18 Nov 2026 02:19:29 GMT"
+fetched_at: "2026-11-25T06:24:45Z"
+last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -58,7 +58,7 @@ Hosting a marketplace means putting your `marketplace.json` catalog where other 
 These cases are covered on other pages:
 
 - **You haven’t written the catalog file yet**: start with [Create a marketplace](plugins-create-marketplace.md)
-- **You’re an admin requiring, restricting, or pre-installing marketplaces across your organization’s machines**: read [Manage plugins for your organization](plugins-org.md)
+- **You want to require, restrict, or pre-install marketplaces across an organization’s machines**: read [Manage plugins for your organization](plugins-org.md)
 
 Start with [Host your marketplace](#host-your-marketplace) to pick a host and the command your users run. Read [Keep users up to date](#keep-users-up-to-date) before your first release. Read [Rename or remove a plugin](#rename-or-remove-a-plugin) before you change a plugin’s `name`.
 
@@ -73,7 +73,7 @@ You can host the marketplace on GitHub, on another git host, as a hosted `market
 | A hosted `marketplace.json` URL | `/plugin marketplace add https://plugins.example.com/marketplace.json` | HTTPS access to the URL. Users don’t need `git` for the catalog itself |
 | A directory on a shared filesystem | `/plugin marketplace add /Volumes/shared/claude-plugins` | Read access to the path |
 
-To pin a branch or tag of a GitHub or git-URL marketplace, tell users to append `#<ref>`, as in `your-org/your-marketplace#stable`. The [plugin commands reference](plugins-cli-reference.md#plugin-marketplace-add) lists every form the command accepts. A successful add prints `Successfully added marketplace: your-marketplace`. Claude Code takes that name from the `name` field in your `marketplace.json`, not from the repository name. Users then install a plugin by its entry’s `name` and the marketplace’s `name`, as in `/plugin install code-formatter@your-marketplace`.
+To pin a branch or tag of a GitHub or git-URL marketplace, tell users to append `#<ref>`, as in `your-org/your-marketplace#stable`. The [plugin commands reference](plugins-cli-reference.md#plugin-marketplace-add) lists every form the command accepts. Users install a plugin by its entry’s `name` and the top-level `name` in your `marketplace.json`, as in `/plugin install code-formatter@your-marketplace`.
 
 ### [](#register-the-marketplace-for-everyone-in-a-repository)Register the marketplace for everyone in a repository
 
@@ -144,7 +144,7 @@ Tell users what each protocol needs on their machine:
 - **SSH**: the key must work without a passphrase prompt, for example because it’s loaded in `ssh-agent`. The host must already be in `known_hosts`.
 - **HTTPS**: Claude Code leaves the user’s git credential helper enabled but forbids it from prompting, and doesn’t run askpass programs such as one set in `GIT_ASKPASS`. A credential the helper already stores works; one it would have to ask for fails. On GitHub, `gh auth login` followed by `gh auth setup-git` stores one.
 
-For a GitHub Enterprise Server host, users need git access to that host from their machine. See [Plugin marketplaces on GHES](../02-Claude-Code-CLI/github-enterprise-server.md#plugin-marketplaces-on-ghes) for what each Claude Code surface needs to reach a GHES-hosted marketplace. If you distribute through **Organization settings \> Plugins & skills** on claude.ai instead, your users’ git credentials aren’t involved. See [Distribute through organization settings](#distribute-through-organization-settings).
+For a GitHub Enterprise Server host, users need git access to that host from their machine. See [Plugin marketplaces on GHES](../02-Claude-Code-CLI/github-enterprise-server.md#plugin-marketplaces-on-ghes) for what each Claude Code surface needs to reach a GHES-hosted marketplace. If you distribute through [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) on claude.ai instead, your users’ git credentials aren’t involved. See [Distribute through organization settings](#distribute-through-organization-settings).
 
 ### [](#serve-users-who-have-no-git-host-account)Serve users who have no git-host account
 
@@ -199,7 +199,7 @@ Your changes reach users through background auto-update, once it’s turned on f
 
 Background auto-update is off for your marketplace by default, and `marketplace.json` has no field to turn it on. A user or an admin turns it on:
 
-- **Tell users to turn it on**: each user goes to **Marketplaces** in `/plugin`, selects your marketplace, and selects **Enable auto-update**.
+- **Tell users to turn it on**: each user goes to **Marketplaces** in `/plugin`, selects your marketplace, and turns on auto-update.
 - **Ask an admin to set it**: if an admin sets `"autoUpdate": true` on your marketplace’s `extraKnownMarketplaces` entry in managed settings, it’s on for everyone who receives those settings. See [Set update policy](plugins-org.md#set-update-policy).
 
 Without auto-update, users receive your changes when they run `/plugin marketplace update <name>` in a session or `claude plugin update <plugin>@<name>` in the shell. For what users see when an update reaches them, see [When auto-update runs](plugins-loading.md#when-auto-update-runs).
@@ -294,7 +294,7 @@ To uninstall a removed plugin from users’ machines rather than leave a copy be
 
 1.  Compares what users installed from your marketplace against the entries and the `renames` map, and treats any plugin that is neither listed nor renamed as removed.
 2.  Uninstalls each removed plugin from the user, project, and local scopes. Plugins that only managed settings installed stay in place.
-3.  Lists each removed plugin under a **Flagged** heading in `/plugin` with the status `Removed from marketplace`.
+3.  Lists each uninstalled plugin under **Needs attention** on the **Installed** tab in `/plugin`.
 
 ## [](#authenticate-archive-downloads)Authenticate archive downloads
 
@@ -413,3 +413,9 @@ Some things owners ask for have no field in `marketplace.json`. Here is the near
 - [Manage plugins for your organization](plugins-org.md): require, restrict, or seed your marketplace across your organization’s machines
 - [Plugin dependencies](plugins-dependencies.md): tag releases so plugins that depend on yours can resolve versions
 - [Troubleshoot plugins](plugins-troubleshooting.md): the errors your users see when adding or updating from your marketplace
+
+
+Create a marketplace
+
+
+Recommend plugins

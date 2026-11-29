@@ -2,7 +2,7 @@
 title: "Supplementary info available at www.anthropic.com/rsp-updates"
 source_url: "https://www-cdn.anthropic.com/f3b282f157017d08e36636bda1bf3bd4d9f23ee7.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:32Z"
+fetched_at: "2026-11-29T06:23:58Z"
 tags: ["news-research"]
 ---
 

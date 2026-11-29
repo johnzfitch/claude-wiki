@@ -1,8 +1,8 @@
 ---
 title: "Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/17444462"
+source_url: "https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-18T06:28:08Z"
+fetched_at: "2026-11-29T06:23:58Z"
 tags: ["enterprise"]
 ---
 
@@ -27,7 +27,7 @@ The new unified Claude experience is available on Enterprise plans, where it app
 
 4.  **Work moves across devices.** Members can start a task on the desktop app and pick it up on web or mobile.
 
-5.  **Local access stays optional.** Through the Claude desktop app, members can link their computers so Claude can work with local folders, local MCP servers, and applications. Your Remote control and device policies govern this.
+5.  **Local access stays optional.** Through the Claude desktop app, members can link their computers so Claude can work with local folders, local MCP servers, and applications. Your Computer access and device policies govern this.
 
 ------------------------------------------------------------------------
 
@@ -40,6 +40,10 @@ The new unified Claude experience requires two capabilities to be on for your or
 2.  **Cloud code execution and file creation**, since agentic work runs remotely.
 
 It doesn't require Cowork or Cowork in the cloud to be on. It is meant to replace both over time.
+
+If members have earlier Cowork tasks that ran on their computers, keep **Cowork** on for their roles and your organization while they still need those tasks. These tasks don't need **Cowork in the cloud**. When Cowork is off for a member's role or your organization, those tasks open read-only, and scheduled tasks on that member's computer stop. Before you turn Cowork off, ask members to type /export in each task they want to keep. This saves the task's transcript as a zip file for reference only. It can't be reopened as a task.
+
+Earlier cloud tasks don't need **Cowork** or **Cowork in the cloud**. They keep working with **Chat and Cowork unified** as long as the role has **Chat** and **Code execution and file creation**, plus **Scheduled tasks** for scheduled ones.
 
 [TABLE]
 
@@ -63,7 +67,7 @@ The new unified Claude experience isn't available yet for organizations that use
 
 This turns on the new unified Claude experience for members with the User, Admin, Owner or Primary Owner role. Members on a custom role get it only if their role also includes Chat and Cowork unified.
 
-Scheduled tasks and session history will continue working after the change. You don’t need to update or recreate anything.
+Scheduled tasks and session history will continue working after the change. You don’t need to update or recreate anything. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
 
 ### If you haven't changed this setting
 
@@ -71,13 +75,13 @@ On November 16, 2026, **Chat and Cowork unified** turns on by default if no admi
 
 If **Chat** or **Cloud code execution and file creation** is off, nothing turns on. After November 16, the new experience turns on as soon as both are on.
 
-**Custom roles on December 1, 2026:** If your organization is still on by default, the new unified Claude experience turns on for custom roles that have both Chat and code execution selected, even if an admin turned it off for that role. Admins can turn it off again by role after that. If an admin has turned it on or off for your organization, this change doesn’t apply.
+**Custom roles on December 8, 2026:** If your organization is still on by default, the new unified Claude experience turns on for custom roles that have both Chat and code execution selected, even if an admin turned it off for that role. Admins can turn it off again by role after that. If an admin has turned it on or off for your organization, this change doesn’t apply.
 
 ### For specific members, using roles
 
 The organization setting above must also be on. Once it is, everyone with the User, Admin, Owner or Primary Owner role has access. Before you turn it on, move anyone who shouldn’t have it to a custom role with Chat and Cowork unified turned off. New roles start with All capabilities, which includes it.
 
-When you turn it on for your organization, clear that role in the list that opens, because every eligible role starts selected. If your organization is still on by default instead, it turns on for eligible roles on December 1, 2026, even if you turned it off for them.
+When you turn it on for your organization, clear that role in the list that opens, because every eligible role starts selected. If your organization is still on by default instead, it turns on for eligible roles on December 8, 2026, even if you turned it off for them.
 
 If your organization uses custom roles, you can grant the new unified Claude experience to specific roles:
 
@@ -101,7 +105,7 @@ To learn how to create a role, see **[Set up role-based permissions on Enterpris
 
 3.  Start in your sandbox organization, if you have one, or with a pilot group through a role. If you pilot through a role, clear every other role you can in the list when you turn on the organization setting. Built-in roles and roles on "All capabilities" or "All generally available" can’t be cleared, so users with those roles get it too unless you move them first.
 
-4.  Review your network egress, connector, sharing, and remote control settings before you turn the experience on.
+4.  Review your network egress, connector, sharing, and Computer access settings before you turn the experience on.
 
 5.  Monitor usage and gather feedback for two to four weeks, then expand in waves.
 

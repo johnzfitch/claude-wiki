@@ -2,7 +2,7 @@
 title: "Claude Platform OAuth - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-18T06:27:32Z"
+fetched_at: "2026-11-26T06:26:22Z"
 tags: ["api", "oauth"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["api", "oauth"]
 
 
 
-Let your customers pay for the Claude usage in your product from their own Claude organization.
+Where to start with Claude Platform OAuth and Linked billing, and how a customer’s approval reaches your back end.
 
 Copy page
 
@@ -22,53 +22,58 @@ Let your customers pay for the Claude usage in your product from their own Claud
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-Claude Platform OAuth lets your users bill their Claude organization for usage within your app.
+Claude Platform OAuth is how a customer approves your product to use their Claude organization. It powers [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md), which lets your customers pay for the Claude usage in your product through their own Claude organization. To call Claude for your own product with your organization’s credentials, you don’t need an OAuth app: see [Authentication](manage-claude-authentication.md).
 
-## What you can build
-
-### Let customers pay for their own Claude usage
-
-When your product calls Claude, the usage can be billed to your customers’ own Claude organization. Your users click a **Link your Claude organization** button, sign in to Claude, and approve your app. For Linked billing, the user must have the Admin or Billing role in their Claude organization.
-
-After that:
-
-- You choose on each Claude API request whether the customer pays or you pay.
-- If a request you mark for the customer can’t be billed to them, the Claude API rejects it rather than billing you.
-- The customer can unlink your app at any time.
-- You may bill a customer only for the requests they direct you to make, never for your own usage.
-
-You support your customers: Anthropic provides the approval page and the Claude Console page where they set a spend cap or unlink your app, and all other questions about your app come to you.
-
-Linked billing works for customers whose Claude organization pays Anthropic directly for its API usage. It doesn’t work for organizations billed through a cloud marketplace. See [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md).
+To offer Linked billing, you need an OAuth app and an [identity provider](#no-client-secret) that issues tokens to your back end. Your customers need a Claude organization that pays Anthropic directly: see [Eligible customers](manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers).
 
 ## How it works
 
-Linked billing follows a short round trip. The person leaves your product for Claude’s approval page once, approves your app there, and comes back:
+A customer approves your app once. That creates a connection, which ties their Claude organization to your app until they or you end it.
 
-The approval page shows your app’s name and what your app is asking for, so the person knows what they’re approving.
+A user at your customer’s company clicks the [Link your Claude organization button](manage-claude-oauth-apps-branding-samples.md) in your product. Your back end sends them to Claude’s approval page on `auth.claude.com`. If they have the Admin or Billing role in the customer’s organization, they approve your app, and the browser comes back with a one-time code. Your back end exchanges the code for the connection’s ID and OAuth tokens. After that, Anthropic can bill the customer’s organization for requests that your back end makes for them.
 
-
+Someone without either role can’t approve: see [What your customers see](manage-claude-oauth-apps-linked-billing-what-your-customers-see.md#approving-the-link). If you know OAuth, this is the authorization code flow with PKCE.
 
-If you’ve worked with OAuth before: Claude Platform OAuth uses the OAuth 2.0 authorization code flow with PKCE, with Anthropic as the authorization server.
+### Your OAuth app
 
-## One-time OAuth app setup
+Your OAuth app is your product’s registration with Anthropic. An Admin of your Claude organization creates it in the Claude Console, and it gives your product a client ID. On the approval page, customers see its name, its logo, and what it asks for.
 
-Linked billing starts with these one-time setup steps in the Claude Console. The [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md#setup-process) guide walks you through them.
+### An identity provider instead of a client secret
 
-1.  **Create the app.** A member of your Claude organization with the Admin role creates an OAuth app in the Claude Console and copies its client ID. The app holds the name that people see on the approval page, and the address in your product that they return to.
-2.  **Set up client authentication.** Instead of a client secret, your back end proves that a request comes from your app with a short-lived token from your own identity provider, such as AWS, Google Cloud, Microsoft Entra ID, or Kubernetes. You select the identity provider, and which of its tokens to accept, on the app’s **Client authentication** tab.
-3.  **Set up your back end’s identity.** Create a service account and a second federation rule with [Workload Identity Federation](manage-claude-workload-identity-federation.md), and select the service account as the app’s operator service account.
+Every request that your back end sends to `auth.claude.com` carries a token from your identity provider, through [Workload Identity Federation](manage-claude-workload-identity-federation.md). Anthropic doesn’t issue client secrets for OAuth apps. Any OpenID Connect issuer works, and there are [guides for common identity providers](manage-claude-workload-identity-federation.md#identity-providers).
 
-## Next steps
+## Choose your path
 
-The Linked billing guide walks you through setup and your first linked customer.
+Start with the task you have now. To build an integration, [set up your app](manage-claude-oauth-apps-linked-billing-set-up-your-app.md), [link and bill a test customer](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md), and then [test and publish your app](manage-claude-oauth-apps-linked-billing-test-and-publish.md). Until your app is live, only its test users can link it, so first [add your test customer’s approver](manage-claude-oauth-apps-linked-billing-test-and-publish.md#add-test-users).
 
 [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
 
-Let your customers pay for the Claude usage in your product from their own Claude organization
+Decide whether Linked billing fits your product and your customers
+
+
+
+[Set up your app for Linked billing](manage-claude-oauth-apps-linked-billing-set-up-your-app.md)
+
+Register your app, then go on to link and bill a customer
+
+
+
+[Manage linked customers](manage-claude-oauth-apps-linked-billing-manage-customers.md)
+
+Support a linked customer, check whether they’re still linked, or link them again
+
+
+
+[Linked billing errors](manage-claude-oauth-apps-linked-billing-errors.md)
+
+Fix an error that linking or billing returns
+
+[What your customers see](manage-claude-oauth-apps-linked-billing-what-your-customers-see.md)
+
+For product and support teams: the approval page, spend caps, and emails that your customers see
 
 
 
-[OAuth reference](manage-claude-oauth-apps-oauth-reference.md)
+[OAuth endpoints and parameters](manage-claude-oauth-apps-endpoints-and-parameters.md)
 
-Endpoints, parameters, token responses, lifetimes, and errors
+Look up an exact endpoint, parameter, scope, OAuth token field, or error

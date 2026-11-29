@@ -2,7 +2,7 @@
 title: "Get file metadata - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:34:33Z"
+fetched_at: "2026-11-28T06:36:06Z"
 tags: ["api"]
 ---
 
@@ -126,6 +126,10 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/files/$CLAUDE_FILE_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -148,6 +152,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

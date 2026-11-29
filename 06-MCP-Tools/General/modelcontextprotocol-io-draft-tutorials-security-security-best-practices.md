@@ -2,8 +2,8 @@
 title: "Security Best Practices - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/draft/tutorials/security/security_best_practices"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-16T06:24:26Z"
-last_modified: "Mon, 16 Nov 2026 04:15:39 GMT"
+fetched_at: "2026-11-25T06:24:50Z"
+last_modified: "Wed, 25 Nov 2026 01:28:02 GMT"
 tags: ["mcp", "security"]
 ---
 
@@ -71,7 +71,7 @@ Copy pageCopy page
 
 ### [](#purpose-and-scope)Purpose and Scope
 
-This document provides security considerations for the Model Context Protocol (MCP), complementing the [MCP Authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization) specification. This document identifies security risks, attack vectors, and best practices specific to MCP implementations. The primary audience for this document includes developers implementing MCP authorization flows, MCP server operators, and security professionals evaluating MCP-based systems. This document should be read alongside the MCP Authorization specification and [OAuth 2.0 security best practices](https://datatracker.ietf.org/doc/html/rfc9700).
+This document provides security considerations for the Model Context Protocol (MCP), complementing the [MCP Authorization](../Spec/draft-basic-authorization.md) specification. This document identifies security risks, attack vectors, and best practices specific to MCP implementations. The primary audience for this document includes developers implementing MCP authorization flows, MCP server operators, and security professionals evaluating MCP-based systems. This document should be read alongside the MCP Authorization specification and [OAuth 2.0 security best practices](https://datatracker.ietf.org/doc/html/rfc9700).
 
 ## [](#attacks-and-mitigations)Attacks and Mitigations
 
@@ -111,7 +111,7 @@ When an MCP proxy server uses a static client ID to authenticate with a third-pa
 3.  An attacker later sends the user a malicious link containing a crafted authorization request which contains a malicious redirect URI along with a new dynamically registered client ID
 4.  When the user clicks the link, their browser still has the consent cookie from the previous legitimate request
 5.  The third-party authorization server detects the cookie and skips the consent screen
-6.  The MCP authorization code is redirected to the attacker’s server (specified in the malicious `redirect_uri` parameter during [dynamic client registration](https://modelcontextprotocol.io/specification/latest/basic/authorization/client-registration#dynamic-client-registration))
+6.  The MCP authorization code is redirected to the attacker’s server (specified in the malicious `redirect_uri` parameter during [dynamic client registration](../Spec/draft-basic-authorization-client-registration.md#dynamic-client-registration))
 7.  The attacker exchanges the stolen authorization code for access tokens for the MCP server without the user’s explicit approval
 8.  The attacker now has access to the third-party API as the compromised user
 
@@ -172,7 +172,7 @@ The consent cookie or session containing the `state` value **MUST NOT** be set u
 
 #### [](#risks)Risks
 
-Token passthrough is explicitly forbidden in the [authorization specification](https://modelcontextprotocol.io/specification/latest/basic/authorization) as it introduces a number of security risks, that include:
+Token passthrough is explicitly forbidden in the [authorization specification](../Spec/draft-basic-authorization.md) as it introduces a number of security risks, that include:
 
 - **Security Control Circumvention**
   - The MCP Server or downstream APIs might implement important security controls like rate limiting, request validation, or traffic monitoring, that depend on the token audience or other credential constraints. If clients can obtain and use tokens directly with the downstream APIs without the MCP server validating them properly or ensuring that the tokens are issued for the right service, they bypass these controls.
@@ -332,7 +332,7 @@ The MCP client **SHOULD** implement additional checks and guardrails to mitigate
 - Use platform-appropriate sandboxing technologies (containers, chroot, application sandboxes, etc.)
 - Keep sandboxing solutions up-to-date to account for emerging vulnerabilities
 
-MCP servers intending for their servers to be run locally **SHOULD** implement measures to prevent unauthorized usage from malicious processes:
+MCP server developers intending for their servers to be run locally **SHOULD** implement measures to prevent unauthorized usage from malicious processes:
 
 - Use the `stdio` transport to limit access to just the MCP client
 - Restrict access if using an HTTP transport, such as:

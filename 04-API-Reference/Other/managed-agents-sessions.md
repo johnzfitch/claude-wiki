@@ -2,7 +2,7 @@
 title: "Start a session - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/sessions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:56Z"
+fetched_at: "2026-11-28T06:35:49Z"
 tags: ["api", "authentication", "mcp"]
 ---
 

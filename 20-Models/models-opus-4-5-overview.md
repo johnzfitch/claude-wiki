@@ -2,17 +2,17 @@
 title: "Claude Opus 4.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/opus-4-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:35:13Z"
+fetched_at: "2026-11-28T06:36:27Z"
 tags: ["models"]
 ---
 
-Although Claude Opus 4.5 is still available, you should consider migrating to Claude Opus 5.5.
+Claude Opus 4.5 is deprecated: it is still functional but no longer recommended, and retires on January 22, 2027. Recommended replacement: Claude Opus 5.5.
 
 [See Claude Opus 5.5](models-opus-5-5-overview.md)
 
 [Models & pricing](about-claude-models-overview.md)Legacy models
 
-# Claude Opus 4.5Legacy
+# Claude Opus 4.5Deprecated
 
 Copy page
 
@@ -49,25 +49,25 @@ Output pricing
 ### Model IDs
 
 Claude API  
-claude-opus-4-5-20251101
+`claude-opus-4-5-20251101`
 
 Claude API alias  
-claude-opus-4-5
+`claude-opus-4-5`
 
 [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-global.anthropic.claude-opus-4-5-20251101-v1:0
+`global.anthropic.claude-opus-4-5-20251101-v1:0`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-opus-4-5@20251101
+`claude-opus-4-5@20251101`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-opus-4-5
+`claude-opus-4-5`
 
 [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-claude-opus-4-5
+`claude-opus-4-5`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-opus-4-5-20251101
+`claude-opus-4-5-20251101`
 
 ### Pricing
 
@@ -117,13 +117,16 @@ Aug 2025
 ### Availability
 
 [Status](about-claude-model-deprecations.md)  
-Active (legacy)
+Deprecated
 
 Released  
 November 24, 2025
 
-Retirement  
-Not sooner than November 24, 2026
+Deprecated  
+November 23, 2026
+
+Retires  
+January 22, 2027
 
 Platforms  
 Claude API[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)

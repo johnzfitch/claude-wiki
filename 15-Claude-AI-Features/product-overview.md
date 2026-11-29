@@ -2,7 +2,7 @@
 title: "Claude | The AI assistant for work"
 source_url: "https://www.claude.com/product/overview"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:29:35Z"
+fetched_at: "2026-11-29T06:25:24Z"
 tags: ["claude-ai"]
 ---
 
@@ -248,9 +248,9 @@ Learn more
 - [Parallel tasks](product-cowork.md) — Run several tasks with Claude at the same time.
 - Frontier intelligence — Access to Claude’s latest models for reasoning, coding, and writing.
 - [Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) — Set up work Claude runs again on a schedule you choose.
-- [Voice](https://support.claude.com/en/articles/11101966-use-voice-mode) — Talk to Claude instead of typing.
+- [Voice](use-voice-mode.md) — Talk to Claude instead of typing.
 - [Finished, editable work](create-and-edit-files-with-claude.md) — Get editable, polished files, ready for your review.
-- [Artifacts](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
+- [Artifacts](what-are-artifacts-and-how-do-i-use-them.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
 - [Interactive visuals](visual-responses-and-interactive-widgets.md) — Build charts, diagrams, and interactive visuals right in the conversation.
 
 ### Access tools
@@ -259,7 +259,7 @@ Learn more
 - [Connectors](https://claude.com/marketplace/connectors-plugins) — Connect the apps you already use, including interactive MCP apps.
 - [Files and folders](https://academy.claude.com/use-cases/organize-files-by-whats-in-them) — Work with the files and folders already on your desktop.
 - [Browser use](https://claude.com/claude-in-chrome) — Browse and act on the web through Claude in Chrome and the built-in browser.
-- [Computer use](let-claude-use-your-computer-in-cowork.md) — See and use your screen (beta).
+- [Computer use](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) — See and use your screen (beta).
 
 ### Make it yours
 
@@ -285,7 +285,7 @@ Learn more
 
 - [Memory](https://claude.com/import-memory) — Remember context from past conversations.
 - [Projects](https://support.claude.com/en/articles/9517075-what-are-projects) — Keep context, instructions, and files organized by project.
-- [Instructions for Claude](understanding-claude-s-personalization-features.md) — Set preferences that apply across every conversation.
+- [Instructions for Claude](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) — Set preferences that apply across every conversation.
 
 ## I'm in Marketing and I need to make the Campaign readout.
 

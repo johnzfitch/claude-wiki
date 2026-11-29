@@ -2,7 +2,7 @@
 title: "Sessions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:52Z"
+fetched_at: "2026-11-28T06:36:20Z"
 tags: ["api"]
 ---
 
@@ -231,7 +231,7 @@ ephemeral_1h_input_tokens: optional number
 
 Tokens used to create 1-hour ephemeral cache entries.
 
-formatint32
+formatint64
 
 
 
@@ -241,7 +241,7 @@ ephemeral_5m_input_tokens: optional number
 
 Tokens used to create 5-minute ephemeral cache entries.
 
-formatint32
+formatint64
 
 
 
@@ -481,7 +481,7 @@ BetaManagedAgentsMultiagentCoordinatorParams object{ type: "coordinator", agents
 
 
 
-A coordinator topology: the session's primary thread orchestrates work by spawning session threads, each running an agent drawn from the `agents` roster.
+Recommendation: use `multiagent_20261001` instead of `coordinator`. A coordinator topology: the session's primary thread orchestrates work by spawning session threads, each running an agent drawn from the `agents` roster.
 
 
 

@@ -1,10 +1,10 @@
 ---
 title: "Prompts - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/specification/draft/server/prompts"
+source_url: "https://modelcontextprotocol.io/specification/2026-07-28/server/prompts"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:32:03Z"
-last_modified: "Mon, 09 Nov 2026 23:43:11 GMT"
-tags: ["mcp", "mcp-spec", "prompting"]
+fetched_at: "2026-11-25T06:24:53Z"
+last_modified: "Tue, 24 Nov 2026 21:52:04 GMT"
+tags: ["mcp", "mcp-spec", "prompting", "security"]
 ---
 
 ## On this page
@@ -40,23 +40,17 @@ Copy pageCopy page
 
 The Model Context Protocol (MCP) provides a standardized way for servers to expose prompt templates to clients. Prompts allow servers to provide structured messages and instructions for interacting with language models. Clients can discover available prompts, retrieve their contents, and provide arguments to customize them.
 
-For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#meta).
+For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/2026-07-28/basic/index#_meta).
 
-
-[​](#user-interaction-model)
-
-User Interaction Model
+## [](#user-interaction-model)User Interaction Model
 
 Prompts are designed to be **user-controlled**, meaning they are exposed from servers to clients with the intention of the user being able to explicitly select them for use. This refers to who decides when the prompt is used, not who authors its content. Prompt content is defined by the server. Typically, prompts would be triggered through user-initiated commands in the user interface, which allows users to naturally discover and invoke available prompts. For example, as slash commands:
 
 However, implementors are free to expose prompts through any interface pattern that suits their needs—the protocol itself does not mandate any specific user interaction model.
 
+## [](#capabilities)Capabilities
 
-[​](#capabilities)
-
-Capabilities
-
-Servers that support prompts **MUST** declare the `prompts` capability in their [`DiscoverResult`](draft-schema.md#discoverresult):
+Servers that support prompts **MUST** declare the `prompts` capability in their [`DiscoverResult`](2026-07-28-schema.md#discoverresult):
 
 ```python
 {
@@ -70,15 +64,9 @@ Servers that support prompts **MUST** declare the `prompts` capability in their 
 
 `listChanged` indicates whether the server will emit notifications when the list of available prompts changes. Servers that declare the `prompts` capability **MUST** respond to `prompts/list` requests with the set of prompts currently available to the requesting client. This set **MAY** be empty and **MAY** change over time (see [List Changed Notification](#list-changed-notification)), but **MUST NOT** vary per-connection or as a side effect of other requests on the connection. The set **MAY** vary by the authorization presented on the request — for example, returning only the prompts the caller’s granted scopes permit — since credentials are per-request input, not connection state.
 
+## [](#protocol-messages)Protocol Messages
 
-[​](#protocol-messages)
-
-Protocol Messages
-
-
-[​](#listing-prompts)
-
-Listing Prompts
+### [](#listing-prompts)Listing Prompts
 
 To retrieve available prompts, clients send a `prompts/list` request. This operation supports [pagination](draft-server-utilities-pagination.md) and [caching](2026-07-28-server-utilities-caching.md). **Request:**
 
@@ -129,10 +117,7 @@ To retrieve available prompts, clients send a `prompts/list` request. This opera
 }
 ```
 
-
-[​](#getting-a-prompt)
-
-Getting a Prompt
+### [](#getting-a-prompt)Getting a Prompt
 
 To retrieve a specific prompt, clients send a `prompts/get` request. Arguments may be auto-completed through [the completion API](draft-server-utilities-completion.md). **Request:**
 
@@ -174,34 +159,27 @@ To retrieve a specific prompt, clients send a `prompts/get` request. Arguments m
 
 Servers **MAY** also respond to `prompts/get` with an [`InputRequiredResult`](draft-basic-patterns-mrtr.md#inputrequiredresult) to indicate that additional input is needed before the prompt can be resolved. This follows the [multi round-trip requests](draft-basic-patterns-mrtr.md#multi-round-trip-requests) mechanism. When retrying the request, clients include `inputResponses` and, if provided by the server, `requestState` in the request parameters.
 
-
-[​](#list-changed-notification)
-
-List Changed Notification
+### [](#list-changed-notification)List Changed Notification
 
 When the list of available prompts changes, servers that declared the `listChanged` capability **SHOULD** send a notification to clients that have opened a [`subscriptions/listen`](2026-07-28-basic-patterns-subscriptions.md) stream with `promptsListChanged: true`:
 
 ```python
 {
   "jsonrpc": "2.0",
-  "method": "notifications/prompts/list_changed"
+  "method": "notifications/prompts/list_changed",
+  "params": {
+    "_meta": {
+      "io.modelcontextprotocol/subscriptionId": "listen-1"
+    }
+  }
 }
 ```
 
+## [](#message-flow)Message Flow
 
-[​](#message-flow)
+## [](#data-types)Data Types
 
-Message Flow
-
-
-[​](#data-types)
-
-Data Types
-
-
-[​](#prompt)
-
-Prompt
+### [](#prompt)Prompt
 
 A prompt definition includes:
 
@@ -211,10 +189,7 @@ A prompt definition includes:
 - `icons`: Optional array of icons for display in user interfaces
 - `arguments`: Optional list of arguments for customization
 
-
-[​](#promptmessage)
-
-PromptMessage
+### [](#promptmessage)PromptMessage
 
 Messages in a prompt can contain:
 
@@ -223,10 +198,7 @@ Messages in a prompt can contain:
 
 All content types in prompt messages support optional [annotations](2026-07-28-server-resources.md#annotations) for metadata about audience, priority, and modification times.
 
-
-[​](#text-content)
-
-Text Content
+#### [](#text-content)Text Content
 
 Text content represents plain text messages:
 
@@ -239,10 +211,7 @@ Text content represents plain text messages:
 
 This is the most common content type used for natural language interactions.
 
-
-[​](#image-content)
-
-Image Content
+#### [](#image-content)Image Content
 
 Image content allows including visual information in messages:
 
@@ -256,10 +225,7 @@ Image content allows including visual information in messages:
 
 The image data **MUST** be base64-encoded and include a valid MIME type. This enables multi-modal interactions where visual context is important.
 
-
-[​](#audio-content)
-
-Audio Content
+#### [](#audio-content)Audio Content
 
 Audio content allows including audio information in messages:
 
@@ -273,10 +239,7 @@ Audio content allows including audio information in messages:
 
 The audio data MUST be base64-encoded and include a valid MIME type. This enables multi-modal interactions where audio context is important.
 
-
-[​](#resource-links)
-
-Resource Links
+#### [](#resource-links)Resource Links
 
 Prompt messages **MAY** include links to [Resources](2026-07-28-server-resources.md), to provide additional context or data without embedding the resource contents directly. In this case, the prompt message returns a URI that can be fetched by the client:
 
@@ -292,10 +255,7 @@ Prompt messages **MAY** include links to [Resources](2026-07-28-server-resources
 
 Resource links support the same [Resource annotations](2026-07-28-server-resources.md#annotations) as regular resources to help clients understand how to use them.
 
-
-[​](#embedded-resources)
-
-Embedded Resources
+#### [](#embedded-resources)Embedded Resources
 
 Embedded resources allow referencing server-side resources directly in messages:
 
@@ -318,10 +278,7 @@ Resources can contain either text or binary (blob) data and **MUST** include:
 
 Embedded resources enable prompts to seamlessly incorporate server-managed content like documentation, code samples, or other reference materials directly into the conversation flow.
 
-
-[​](#error-handling)
-
-Error Handling
+## [](#error-handling)Error Handling
 
 Servers **SHOULD** return standard JSON-RPC errors for common failure cases:
 
@@ -329,18 +286,12 @@ Servers **SHOULD** return standard JSON-RPC errors for common failure cases:
 - Missing required arguments: `-32602` (Invalid params)
 - Internal errors: `-32603` (Internal error)
 
-
-[​](#implementation-considerations)
-
-Implementation Considerations
+## [](#implementation-considerations)Implementation Considerations
 
 1.  Servers **SHOULD** validate prompt arguments before processing
 2.  Clients **SHOULD** handle pagination for large prompt lists
 3.  Both parties **SHOULD** respect capability negotiation
 
-
-[​](#security)
-
-Security
+## [](#security)Security
 
 Implementations **MUST** carefully validate all prompt inputs and outputs to prevent injection attacks or unauthorized access to resources.

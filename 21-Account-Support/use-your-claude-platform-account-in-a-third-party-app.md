@@ -2,13 +2,11 @@
 title: "Use your Claude Platform account in a third-party app | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app"
 category: "21-Account-Support"
-fetched_at: "2026-11-18T06:28:22Z"
+fetched_at: "2026-11-29T06:24:01Z"
 tags: ["account", "billing"]
 ---
 
 # Use your Claude Platform account in a third-party app
-
-Updated today
 
 
 This article explains linked billing, which lets an administrator (Admin or Billing member) link your Claude Console organization to an app. You pay Anthropic directly for your usage in that app, and you never share an API key.
@@ -101,7 +99,7 @@ Linked usage is billed to your organization's prepaid balance or invoice. Some p
 
 - Sign-up credits limited to specific products
 
-- Credits from Anthropic's partner, venture capital, and startup programs (we're still rolling this out)
+- Credits from Anthropic's partner, venture capital, and startup programs
 
 ### What to expect
 

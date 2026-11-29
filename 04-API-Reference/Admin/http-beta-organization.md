@@ -2,7 +2,7 @@
 title: "Organization - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:24:37Z"
+fetched_at: "2026-11-22T06:25:51Z"
 tags: ["api"]
 ---
 
@@ -853,7 +853,7 @@ Retrieve a Plugin by ID.
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
-Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
+Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
 
 ##### [List Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/list)
 
@@ -1109,6 +1109,76 @@ Delete an organization webhook endpoint.
 
 Replace an organization webhook endpoint's signing secret. The old secret stops working immediately. The new secret is returned only in this response.
 
+#### OrganizationClaude CodeManaged Settings[Configuration](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/configuration)
+
+##### [Get Claude Code Managed Settings Configuration](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/configuration/retrieve)
+
+GET/v1/organizations/claude_code/managed_settings/configuration
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve the organization's Claude Code managed settings mode and RBAC Group order.
+
+##### [Update Claude Code Managed Settings Configuration](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/configuration/update)
+
+POST/v1/organizations/claude_code/managed_settings/configuration
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Change the organization's Claude Code managed settings mode, the RBAC Group order, or both, in one atomic write.
+
+#### OrganizationClaude CodeManaged Settings[RBAC Groups](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups)
+
+##### [List RBAC Group Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups/list)
+
+GET/v1/organizations/claude_code/managed_settings/rbac_groups
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List the RBAC Groups that have Claude Code managed settings, highest precedence first.
+
+##### [Get RBAC Group Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups/retrieve)
+
+GET/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve an RBAC Group's Claude Code managed settings.
+
+##### [Set RBAC Group Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups/set)
+
+POST/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Create or replace an RBAC Group's Claude Code managed settings.
+
+##### [Delete RBAC Group Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups/delete)
+
+DELETE/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Delete an RBAC Group's Claude Code managed settings and remove the group from `rbac_group_order`.
+
+#### OrganizationClaude CodeManaged Settings[RBAC Group Default](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_group_default)
+
+##### [Get RBAC Group Default Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_group_default/retrieve)
+
+GET/v1/organizations/claude_code/managed_settings/rbac_group_default
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve the default Claude Code managed settings, which members who belong to no RBAC Group in `rbac_group_order` receive in `rbac_groups` mode.
+
+##### [Update RBAC Group Default Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_group_default/update)
+
+POST/v1/organizations/claude_code/managed_settings/rbac_group_default
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Set or replace the default Claude Code managed settings, or clear them with `null`.
+
 #### OrganizationClaude Tag[Slack Channels](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/slack_channels)
 
 ##### [Set Up Slack Channel](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/slack_channels/create)
@@ -1194,6 +1264,14 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+
+##### [Update Bundle](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### OrganizationClaude TagBundles[Targets](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/targets)
 

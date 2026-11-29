@@ -2,11 +2,13 @@
 title: "Cost and usage reporting in the Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9534590-cost-and-usage-reporting-in-the-claude-console"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-18T06:28:28Z"
+fetched_at: "2026-11-29T06:24:09Z"
 tags: ["safety"]
 ---
 
 # Cost and usage reporting in the Claude Console
+
+October 19, 2026
 
 
 The Claude Console provides detailed cost and usage reporting to help you effectively manage your API usage and associated costs. This guide walks you through these features and how to use them.

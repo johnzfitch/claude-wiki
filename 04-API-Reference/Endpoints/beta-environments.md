@@ -2,7 +2,7 @@
 title: "Environments - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/environments"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:04Z"
+fetched_at: "2026-11-28T06:34:21Z"
 tags: ["api"]
 ---
 
@@ -91,8 +91,6 @@ BetaEnvironmentArchivedErrorDetails object{ error_code }
 
 
 
-The environment is archived, so it cannot be updated.
-
 error_code: "environment_archived"
 
 
@@ -102,8 +100,6 @@ error_code: "environment_archived"
 BetaEnvironmentCreateDisabledErrorDetails object{ error_code }
 
 
-
-Anthropic has turned off creating environments for this organization. Existing environments still work.
 
 error_code: "environment_create_disabled"
 
@@ -139,8 +135,6 @@ BetaEnvironmentNotFoundErrorDetails object{ error_code }
 
 
 
-`settings.environment_id` names no Environment within the organization's reach.
-
 error_code: "environment_not_found"
 
 
@@ -150,8 +144,6 @@ error_code: "environment_not_found"
 BetaEnvironmentUpdateDisabledErrorDetails object{ error_code }
 
 
-
-Anthropic has turned off updating environments for this organization. Existing environments still work as they are.
 
 error_code: "environment_update_disabled"
 
@@ -163,8 +155,6 @@ BetaInvalidConfigTypeChangeErrorDetails object{ error_code }
 
 
 
-`config.type` differs from the environment's stored type, which cannot change after creation.
-
 error_code: "invalid_config_type_change"
 
 
@@ -174,8 +164,6 @@ error_code: "invalid_config_type_change"
 BetaInvalidMetadataErrorDetails object{ error_code }
 
 
-
-`metadata` has too many keys, a key or value that is too long, or a reserved key. The message names each problem.
 
 error_code: "invalid_metadata"
 
@@ -355,13 +343,123 @@ type: "unrestricted"
 
 Network policy type
 
+##### Errors
+
+
+
+"environment_archived"⁠HTTP status 400
+
+
+
+The environment is archived, so it cannot be updated.
+
+
+
+details: [BetaEnvironmentArchivedErrorDetails](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_archived_error_details) { error_code }
+
+
+
+error_code: "environment_archived"
+
+
+
+
+
+"invalid_config_type_change"⁠HTTP status 400
+
+
+
+`config.type` differs from the environment's stored type, which cannot change after creation.
+
+
+
+details: [BetaInvalidConfigTypeChangeErrorDetails](https://platform.claude.com/docs/en/api/http/beta/environments#beta_invalid_config_type_change_error_details) { error_code }
+
+
+
+error_code: "invalid_config_type_change"
+
+
+
+
+
+"invalid_metadata"⁠HTTP status 400
+
+
+
+`metadata` has too many keys, a key or value that is too long, or a reserved key. The message names each problem.
+
+
+
+details: [BetaInvalidMetadataErrorDetails](https://platform.claude.com/docs/en/api/http/beta/environments#beta_invalid_metadata_error_details) { error_code }
+
+
+
+error_code: "invalid_metadata"
+
+
+
+
+
+"environment_create_disabled"⁠HTTP status 403
+
+
+
+Anthropic has turned off creating environments for this organization. Existing environments still work.
+
+
+
+details: [BetaEnvironmentCreateDisabledErrorDetails](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_create_disabled_error_details) { error_code }
+
+
+
+error_code: "environment_create_disabled"
+
+
+
+
+
+"environment_update_disabled"⁠HTTP status 403
+
+
+
+Anthropic has turned off updating environments for this organization. Existing environments still work as they are.
+
+
+
+details: [BetaEnvironmentUpdateDisabledErrorDetails](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_update_disabled_error_details) { error_code }
+
+
+
+error_code: "environment_update_disabled"
+
+
+
+
+
+"environment_not_found"⁠HTTP status 404
+
+
+
+`settings.environment_id` names no Environment within the organization's reach.
+
+
+
+details: [BetaEnvironmentNotFoundErrorDetails](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_not_found_error_details) { error_code }
+
+
+
+error_code: "environment_not_found"
+
+
+
 #### Environments[Work](https://platform.claude.com/docs/en/api/http/beta/environments/work)
 
 ##### [Get Work Item](https://platform.claude.com/docs/en/api/http/beta/environments/work/retrieve)
 
 GET/v1/environments/{environment_id}/work/{work_id}
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+Retrieve detailed information about a specific work item.
 
 ##### [Poll for Work](https://platform.claude.com/docs/en/api/http/beta/environments/work/poll)
 
@@ -385,19 +483,19 @@ Note: these endpoints are called automatically by the pre-built environment work
 
 POST/v1/environments/{environment_id}/work/{work_id}/stop
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+Stop a work item, initiating graceful or forced shutdown.
 
 ##### [List Work Items](https://platform.claude.com/docs/en/api/http/beta/environments/work/list)
 
 GET/v1/environments/{environment_id}/work
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+List work items in an environment.
 
 ##### [Update Work Item](https://platform.claude.com/docs/en/api/http/beta/environments/work/update)
 
 POST/v1/environments/{environment_id}/work/{work_id}
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+Update work item metadata with merge semantics.
 
 ##### [Get Queue Statistics](https://platform.claude.com/docs/en/api/http/beta/environments/work/stats)
 

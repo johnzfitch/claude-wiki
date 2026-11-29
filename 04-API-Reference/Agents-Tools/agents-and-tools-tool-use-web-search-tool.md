@@ -2,7 +2,7 @@
 title: "Web search tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:35:21Z"
+fetched_at: "2026-11-28T06:35:13Z"
 tags: ["api", "prompting", "search"]
 ---
 
@@ -480,7 +480,7 @@ Web search usage is charged in addition to token usage:
 
 
 
-Web search is available on the Claude API for **\$10 USD per 1,000 searches**, plus standard token costs for search-generated content. Web search results retrieved throughout a conversation are counted as input tokens, in search iterations run during a single turn and in subsequent conversation turns.
+On the Claude API, web search costs **\$10 USD per 1,000 searches**, plus standard token costs for search-generated content. Search results count as input tokens, both while Claude keeps searching within a turn and in later conversation turns.
 
 Each web search counts as one use, regardless of the number of results returned. A web search that fails with an error is not billed.
 
@@ -532,8 +532,9 @@ Models
 
 Claude Models on Google Cloud (Anthropic managed)
 
-API  
+APIs  
 - Messages API
+- Managed Agents
 
 Models  
 - All models

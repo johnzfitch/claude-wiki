@@ -2,7 +2,7 @@
 title: "Delete project document - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/projects/documents/delete"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:34:35Z"
+fetched_at: "2026-11-28T06:36:08Z"
 tags: ["api"]
 ---
 
@@ -93,6 +93,8 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/documents/$DOCUMENT_I
 
 Response 200
 
+
+
 
 
 ```python
@@ -105,6 +107,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 

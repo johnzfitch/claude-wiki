@@ -2,8 +2,8 @@
 title: "Code intelligence plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/code-intelligence"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-13T06:35:00Z"
-last_modified: "Fri, 13 Nov 2026 06:21:51 GMT"
+fetched_at: "2026-11-29T06:22:56Z"
+last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -38,12 +38,9 @@ Code intelligence plugins work in terminal sessions. In [cloud sessions](../02-C
 
 To get started, find your language in the table under [Install a code intelligence plugin](#install-a-code-intelligence-plugin). The plugins in that table come from Anthropic’s [official plugin marketplace](plugins-anthropic-marketplaces.md). If you already saw an **LSP plugin recommendation** dialog, see [Accept or dismiss the recommendation dialog](#accept-or-dismiss-the-recommendation-dialog) for what each choice does.
 
+## [](#install-a-code-intelligence-plugin)Install a code intelligence plugin
 
-[​](#install-a-code-intelligence-plugin)
-
-Install a code intelligence plugin
-
-A code intelligence plugin tells Claude Code which command starts the language server and which file extensions it handles. It doesn’t include the language server. Install the language server binary first, then the plugin, then confirm the server starts.
+A code intelligence plugin tells Claude Code which command starts the language server and which file extensions it handles. Install the language server binary first, then the plugin, then confirm the server starts.
 
 1
 
@@ -54,18 +51,18 @@ Find your language in the table below and install the binary in its row. If your
 | Language | Plugin | Binary |
 |:---|:---|:---|
 | C/C++ | [`clangd-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/clangd-lsp) | `clangd` |
-| C# | [`csharp-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/csharp-lsp) | `csharp-ls` |
-| Go | [`gopls-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/gopls-lsp) | `gopls` |
-| Java | [`jdtls-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/jdtls-lsp) | `jdtls` |
-| Kotlin | [`kotlin-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/kotlin-lsp) | `kotlin-lsp` |
+| C# | [`csharp-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/csharp-lsp) | `csharp-ls`, a .NET tool |
+| Go | [`gopls-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/gopls-lsp) | `gopls`, installed with `go install` |
+| Java | [`jdtls-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/jdtls-lsp) | `jdtls`, from Eclipse JDT.LS |
+| Kotlin | [`kotlin-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/kotlin-lsp) | `kotlin-lsp`, from JetBrains’ Homebrew tap |
 | Liquid | [`liquid-lsp`](https://github.com/Shopify/liquid-skills/tree/main/plugins/liquid-lsp) | `shopify`, from the Shopify CLI |
-| Lua | [`lua-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/lua-lsp) | `lua-language-server` |
-| PHP | [`php-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/php-lsp) | `intelephense` |
-| Python | [`pyright-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pyright-lsp) | `pyright-langserver` |
-| Ruby | [`ruby-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ruby-lsp) | `ruby-lsp` |
-| Rust | [`rust-analyzer-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/rust-analyzer-lsp) | `rust-analyzer` |
-| Swift | [`swift-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/swift-lsp) | `sourcekit-lsp` |
-| TypeScript and JavaScript | [`typescript-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/typescript-lsp) | `typescript-language-server` |
+| Lua | [`lua-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/lua-lsp) | `lua-language-server`, from Homebrew, a Linux package manager or its releases page |
+| PHP | [`php-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/php-lsp) | `intelephense`, installed with npm |
+| Python | [`pyright-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pyright-lsp) | `pyright-langserver`, from the `pyright` package |
+| Ruby | [`ruby-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ruby-lsp) | `ruby-lsp`, a gem |
+| Rust | [`rust-analyzer-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/rust-analyzer-lsp) | `rust-analyzer`, a rustup component |
+| Swift | [`swift-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/swift-lsp) | `sourcekit-lsp`, included with the Swift toolchain |
+| TypeScript and JavaScript | [`typescript-lsp`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/typescript-lsp) | `typescript-language-server`, installed with npm |
 
 Anthropic maintains every plugin in the table except `liquid-lsp`, which Shopify maintains and the official marketplace lists.To find the command that installs the binary, follow the plugin’s link in the table to its README. For TypeScript, that command is `npm install -g typescript-language-server typescript`.After you install the binary, confirm it’s on the `PATH` of the shell you start `claude` from, for example with `which typescript-language-server`, or `Get-Command typescript-language-server` in PowerShell.
 
@@ -92,34 +89,22 @@ The language server starts the first time Claude edits a file with one of the pl
 
 After you install a missing binary, Claude Code tries again the next time Claude edits a matching file. If you installed the binary into a directory that isn’t on the `PATH` of the shell you started `claude` from, start a new session from a shell where it is.
 
-
-[​](#see-what-claude-gains)
-
-See what Claude gains
+## [](#see-what-claude-gains)See what Claude gains
 
 With a language server running, Claude gains diagnostics and code navigation:
 
 - **Diagnostics after edits**: each time Claude edits or writes a file the server handles, Claude gets the errors and warnings the server reports. It sees a type error, missing import, or syntax error it introduced without running a compiler.
 - **Code navigation**: Claude gets an `LSP` tool that looks up symbols through the server instead of searching text for them. The tool is read-only. For what Claude can look up with the tool and how permissions apply to it, see [LSP tool behavior](../02-Claude-Code-CLI/tools-reference.md#lsp-tool-behavior).
 
-
-[​](#read-the-diagnostics-yourself)
-
-Read the diagnostics yourself
+### [](#read-the-diagnostics-yourself)Read the diagnostics yourself
 
 After Claude edits a file the server handles, the conversation shows only the `Found N new diagnostic issues` summary. To read the issues themselves, press **Ctrl+O**.
 
-
-[​](#accept-or-dismiss-the-recommendation-dialog)
-
-Accept or dismiss the recommendation dialog
+## [](#accept-or-dismiss-the-recommendation-dialog)Accept or dismiss the recommendation dialog
 
 If a language server binary is already on your `PATH` and the plugin that uses it isn’t installed, Claude Code offers to install the plugin for you in a dialog titled **LSP plugin recommendation**.
 
-
-[​](#when-the-recommendation-dialog-appears)
-
-When the recommendation dialog appears
+### [](#when-the-recommendation-dialog-appears)When the recommendation dialog appears
 
 The **LSP plugin recommendation** dialog can appear after Claude edits a file. These conditions decide whether it appears and which plugin it offers:
 
@@ -128,34 +113,25 @@ The **LSP plugin recommendation** dialog can appear after Claude edits a file. T
 - **Once per session**: the dialog appears at most once in a session, for the first matching file Claude edits.
 - **Not for cloud sessions**: the dialog never appears when your terminal is attached to a cloud session, such as one you started with [`claude --cloud`](../02-Claude-Code-CLI/claude-code-on-the-web.md#from-terminal-to-cloud).
 
-
-[​](#respond-to-the-recommendation-dialog)
-
-Respond to the recommendation dialog
+### [](#respond-to-the-recommendation-dialog)Respond to the recommendation dialog
 
 The **LSP plugin recommendation** dialog names the plugin and offers these choices:
 
 - **Yes, install**: Claude Code installs the plugin for your user account and prints `<plugin> installed · restart to apply`. Start a new session to load the server.
-- **No, not now**: the dialog closes, and a later session can offer the plugin again. Pressing **Esc** does the same.
-- **Never for this plugin**: the dialog stops appearing for that plugin and still appears for others.
+- **Not now**: the dialog closes, and a later session can offer the plugin again. Pressing **Esc** does the same.
+- **Never for this plugin**: the dialog stops appearing for that plugin.
 - **Disable all LSP recommendations**: the dialog stops appearing for every language.
 
 If you don’t choose an option, Claude Code closes it after 30 seconds and counts that as ignored. The count is kept across sessions. After five ignored dialogs, Claude Code stops recommending plugins, the same as if you’d chosen **Disable all LSP recommendations**.
 
-
-[​](#turn-recommendations-back-on)
-
-Turn recommendations back on
+### [](#turn-recommendations-back-on)Turn recommendations back on
 
 The **LSP plugin recommendation** dialog stops appearing after you choose **Disable all LSP recommendations** or ignore it five times.
 
 - **Disabled or ignored five times**: to turn it back on in either case, remove the `lspRecommendationDisabled` and `lspRecommendationIgnoredCount` keys from `~/.claude.json`, Claude Code’s own configuration file.
 - **Never for this plugin**: if you chose **Never for this plugin** and want that plugin offered again, remove its `name@marketplace` id from the `lspRecommendationNeverPlugins` list in the same file.
 
-
-[​](#troubleshoot-code-intelligence)
-
-Troubleshoot code intelligence
+## [](#troubleshoot-code-intelligence)Troubleshoot code intelligence
 
 The plugins troubleshooting page covers the symptoms specific to code intelligence plugins under [Language server doesn’t start, uses too much memory, or reports wrong diagnostics](plugins-troubleshooting.md#language-server-doesnt-start):
 
@@ -163,10 +139,7 @@ The plugins troubleshooting page covers the symptoms specific to code intelligen
 - **High memory use**: memory use increases while the server indexes the project.
 - **False positive diagnostics in a monorepo**: diagnostics report imports as unresolved when they aren’t.
 
-
-[​](#add-a-language-without-an-official-plugin)
-
-Add a language without an official plugin
+## [](#add-a-language-without-an-official-plugin)Add a language without an official plugin
 
 If your language isn’t in the [table of official plugins](#install-a-code-intelligence-plugin), you can still connect a language server.
 
@@ -175,12 +148,15 @@ If your language isn’t in the [table of official plugins](#install-a-code-inte
 
 For the file’s fields and a worked example, see [LSP servers in plugin components](plugins-components.md#lsp-servers).
 
-
-[​](#next-steps)
-
-Next steps
+## [](#next-steps)Next steps
 
 - [LSP servers in plugin components](plugins-components.md#lsp-servers): write the `.lsp.json` for a language server that has no official plugin
 - [Install and manage plugins](discover-plugins.md): scopes, updates, and uninstalling
 - [Troubleshoot plugins](plugins-troubleshooting.md): load errors beyond the language-server ones on this page
 - [Find plugins in the official marketplace](plugins-anthropic-marketplaces.md#find-plugins-in-the-official-marketplace): where to browse the rest of the official marketplace
+
+
+Anthropic's marketplaces
+
+
+Security and trust

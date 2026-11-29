@@ -2,7 +2,7 @@
 title: "Fallback credit - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/fallback-credit"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:33:55Z"
+fetched_at: "2026-11-28T06:35:25Z"
 tags: ["api"]
 ---
 
@@ -39,6 +39,7 @@ Feature of
 - Claude API
 - Amazon Bedrock
 - Claude Platform on AWS
+- Claude Models on Google CloudAnthropic managed
 - Claude Models on Google CloudGoogle managed
 - Microsoft Foundry
 
@@ -74,7 +75,7 @@ You need this page only when you build the retry yourself: over raw HTTP or with
 
     ### Build the retry
 
-    Start from the refused request body. Set `model` to the fallback model and add the token as the top-level `fallback_credit_token` parameter. Pick the body shape from the following table.
+    Start from the refused request body. Set `model` to the fallback model and add the token as the top-level `fallback_credit_token` parameter. If the request used fast mode, delete `speed` (see [With a manual retry](build-with-claude-refusals-and-fallback.md#with-a-manual-retry)). Pick the body shape from the following table.
 
 4.  4
 
@@ -86,8 +87,8 @@ The `fallback_has_prefill_claim` field tells you whether the retry can continue 
 
 | `fallback_has_prefill_claim` | Retry body |
 |:---|:---|
-| `true` | The refused request body, unchanged, plus one appended assistant message whose `content` echoes the refused response’s `content`. The retry model continues the response from where the refused model stopped, and completed server tool calls are not run again. |
-| `false` | The refused request body, unchanged. |
+| `true` | The body you built, plus one appended assistant message whose `content` echoes the refused response’s `content`. The retry model continues the response from where the refused model stopped, and completed server tool calls are not run again. |
+| `false` | The body you built. |
 
 ## Example
 
@@ -172,13 +173,17 @@ print(json.dumps({"stop_reason": response.stop_reason, "model": response.model})
 
 ## Where it works
 
-Fallback credit is in beta on the Claude API, Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (Google managed), and Microsoft Foundry. Refusals in [Message Batches](build-with-claude-batch-processing.md) don’t mint credit tokens, and redemption applies only to direct Messages API requests: a token passed on a batch request is accepted but ignored. A Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays the full cost of writing the fallback model’s prompt cache.
+Fallback credit is in beta on the Claude API and on some cloud platforms. For the models on each platform, see [Availability](#feature-availability).
+
+A Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays the full cost of writing the fallback model’s prompt cache.
+
+Refusals in [batch processing](build-with-claude-batch-processing.md) don’t carry a credit token. Batch requests can’t redeem one either: only direct Messages API requests can. The API accepts a token on a batch request but ignores it.
 
 The retry model must be one of the refused model’s permitted fallback targets. For Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, and Claude Opus 5.5, those are Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 5 (`claude-opus-5`). For Claude Opus 5, it is Claude Opus 4.8. For Claude Sonnet 5.5, it is Claude Sonnet 5 (`claude-sonnet-5`).
 
 ### Looking up permitted fallback targets programmatically
 
-On the Claude API and Claude Platform on AWS, the target list is published as `allowed_fallback_models` on each model’s entry in the [Models API](../Endpoints/http-beta-models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. when the `server-side-fallback-2026-07-01` beta header is set. The list is not yet visible under the `fallback-credit-*` header alone. It is not exposed on Amazon Bedrock, Claude Models on Google Cloud (Google managed), or Microsoft Foundry.
+On the Claude API and Claude Platform on AWS, the [Models API](../Endpoints/http-beta-models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. lists each model’s permitted targets in the `allowed_fallback_models` field. To get this field, send the `server-side-fallback-2026-07-01` beta header on the Models API request. With only a `fallback-credit-*` header, the response leaves the field out.
 
 ## Checking that the credit applied
 
@@ -190,9 +195,9 @@ Most retries redeem on the first attempt. When one does not, the API returns a 4
 
 1.  1
 
-    ### Continuation rejected: resend the unchanged body
+    ### Continuation rejected: remove the assistant message
 
-    If the retry that appends the assistant message is rejected with a 400 error, resend the refused request body unchanged, still with the token.
+    If the retry that appends the assistant message is rejected with a 400 error, resend it without that message, still with the token. The rest of this page calls this the unchanged body.
 
 2.  2
 
@@ -220,6 +225,7 @@ Redemption compares the retry against the refused request. Every field that shap
 |:---|:---|
 | Must match exactly | `system`, `messages`, `tools`, `tool_choice`, `thinking`, and `cache_control`, plus `output_config`, `mcp_servers`, `context_management`, and `container` when you use them |
 | May change on the retry | `model`, `max_tokens`, `stop_sequences`, `stream`, `metadata`, and `service_tier` |
+| May be deleted, not added | `speed`: delete it to run at standard speed. `"fast"` can stay only where the retry model has fast mode. [With the SDK middleware](build-with-claude-refusals-and-fallback.md#with-the-sdk-middleware), set `speed` to null on each fallback entry instead. |
 
 The continuation shape (`fallback_has_prefill_claim: true`) is the one exception to the `messages` match: it adds exactly one assistant message at the end of `messages`.
 
@@ -227,12 +233,13 @@ Do not strip `thinking` or `redacted_thinking` blocks from earlier turns on the 
 
 ### Beta headers must match too
 
-Send the same `anthropic-beta` headers on the retry as on the refused request. A beta header present on one of the two requests but not the other can fail the match even when the bodies are identical. The resulting 400 error carries the same `request body ... does not match` message as a body difference, so a header difference is easy to misread as a body problem. In particular, do not add or drop beta headers based on which model the request targets.
+Send the same `anthropic-beta` headers on the retry as on the refused request. A beta header present on one of the two requests but not the other can fail the match even when the bodies are identical. The resulting 400 error carries the same `request body ... does not match` message as a body difference. A header difference is therefore easy to misread as a body problem. Apart from the three kinds that follow, do not add or drop beta headers based on which model the request targets.
 
-Two header families are exempt from the match, for the retry’s sake:
+Three kinds of header are exempt from the match:
 
 - **`server-side-fallback-*`:** a retry must drop the `fallbacks` parameter, and dropping this header along with it does not cause a mismatch.
 - **`fallback-credit-*`:** keep this header on both requests. The retry needs it to redeem the token.
+- **`fast-mode-2026-02-01`:** on the Claude API, a retry can add or drop this header. On Claude Models on Google Cloud (Google managed), a retry must leave it out.
 
 
 
@@ -357,7 +364,7 @@ Models
 - Claude Sonnet 5.5
 
 Note  
-On Amazon Bedrock and Google Cloud the token is bound to your caller identity (there are no workspaces), and `allowed_fallback_models` is not exposed.
+On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
 
 Claude Platform on AWS
 
@@ -387,6 +394,35 @@ Models
 - Claude Opus 5.5, Opus 5
 - Claude Sonnet 5.5
 
+Claude Models on Google Cloud (Anthropic managed)
+
+Status  
+Beta
+
+APIs  
+- Messages API
+
+- Managed Agents Not supported
+
+Beta headers  
+Requires either
+
+fallback-credit-2026-07-01
+
+,
+
+server-side-fallback-2026-07-01
+
+, or
+
+fallback-credit-2026-06-01
+
+Models  
+- Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Mythos 5.2, Mythos 5.1
+- Claude Opus 5.5, Opus 5
+- Claude Sonnet 5.5
+
 Claude Models on Google Cloud (Google managed)
 
 Status  
@@ -411,7 +447,7 @@ Models
 - Claude Sonnet 5.5
 
 Note  
-On Amazon Bedrock and Google Cloud the token is bound to your caller identity (there are no workspaces), and `allowed_fallback_models` is not exposed.
+On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
 
 Microsoft Foundry (hosted on Azure)
 

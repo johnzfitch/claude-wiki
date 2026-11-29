@@ -2,8 +2,8 @@
 title: "Test self-hosted environments end to end - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-testing"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-17T06:24:54Z"
-last_modified: "Tue, 17 Nov 2026 03:13:49 GMT"
+fetched_at: "2026-11-20T06:25:44Z"
+last_modified: "Fri, 20 Nov 2026 06:24:54 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -222,7 +222,7 @@ Both `claude -p ... --environment` and `claude -p ... --cloud` authenticate with
 
 ### [](#long-lived-ci-host)Long-lived CI host
 
-Run `claude auth login` once interactively on the machine that executes the script, using a dedicated user account for automation. Claude Code stores the token in the OS keychain on macOS, or in `~/.claude/.credentials.json` on Linux and Windows. On a macOS host whose Keychain can’t be written, as is typical in an SSH session where the login Keychain stays locked, Claude Code stores the token in `~/.claude/.credentials.json` there too. See [Credential management](../02-Claude-Code-CLI/authentication.md#credential-management). The CLI refreshes the short-lived access token automatically on each invocation, but the underlying refresh-token grant is capped at 30 days from the initial login, so re-run `claude auth login` interactively on that host every 30 days.
+Run `claude auth login` once interactively on the machine that executes the script, using a dedicated user account for automation. Claude Code stores the token in the OS keychain on macOS, or in `~/.claude/.credentials.json` on Linux and Windows. On a macOS host whose Keychain can’t be written, as is typical in an SSH session where the login Keychain stays locked, Claude Code stores the token in `~/.claude/.credentials.json` there too. See [Credential management](../02-Claude-Code-CLI/authentication.md#credential-management). The CLI refreshes the short-lived access token automatically, but the underlying refresh-token grant is capped at 30 days from the initial login. Re-run `claude auth login` interactively on that host before the login’s [earliest end date](../02-Claude-Code-CLI/authentication.md#check-when-a-stored-login-ends).
 
 ### [](#ephemeral-ci-runners)Ephemeral CI runners
 

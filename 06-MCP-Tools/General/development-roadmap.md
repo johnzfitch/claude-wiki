@@ -2,12 +2,16 @@
 title: "Roadmap - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/development/roadmap"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-10-24T06:25:43Z"
+fetched_at: "2026-11-28T06:35:03Z"
+last_modified: "Fri, 27 Nov 2026 22:24:20 GMT"
 tags: ["mcp"]
 ---
 
 ## On this page
 
+Back to top
+
+- [Next Release](#next-release)
 - [SEP Prioritization](#sep-prioritization)
 - [Priority Areas](#priority-areas)
   - [1. Agentic Messaging Primitives](#1-agentic-messaging-primitives)
@@ -17,7 +21,7 @@ tags: ["mcp"]
   - [5. Improved SDK Developer Experience](#5-improved-sdk-developer-experience)
 - [Get Involved](#get-involved)
 
-Shaping the Protocol
+Roadmap
 
 # Roadmap
 
@@ -27,28 +31,23 @@ The Model Context Protocol roadmap, covering the priority areas Core Maintainers
 
 Copy pageCopy page
 
-Last updated: **2026-08-22**
+Last updated: **2026-11-16**
 
-This page outlines the Core Maintainers’ vision for the protocol over the coming six to twelve months, highlighting objectives targeted for the next specification update and beyond. It describes our primary strategic goals and the expected deliverables from [Working and Interest Groups](../Community/community-working-interest-groups.md).
+This page outlines the Core Maintainers’ vision for the protocol over the coming six to twelve months, highlighting objectives targeted for the next specification update and beyond. It describes our primary strategic goals and the expected deliverables from [Working and Interest Groups](../Community/community-working-interest-groups.md). For when specification releases ship and how SEPs are scheduled into them, see the [release cycle](../Community/community-release-cycle.md).
 
 This roadmap reflects current thinking rather than firm commitments. Priorities may shift, some items may be delivered differently than described or deferred, and work not listed here may still be included in the release.
 
+## [](#next-release)Next Release
 
-[​](#sep-prioritization)
+The next specification release is targeted for **March 30, 2027**. This replaces the earlier December 2026 target. It is the first release on the six-month [release cycle](../Community/community-release-cycle.md), and it uses the planning completed in August 2026. Its Core Maintainer review window closes at the soft freeze date, **2.5 months** before the release. The [2027-03-30 release page](https://voting.modelcontextprotocol.io/p/releases/2027-03-30) lists the exact milestone dates and the SEPs targeted for the release, and the [review agenda](https://voting.modelcontextprotocol.io/p/agenda) lists the scheduled review meetings. Planning for the September 2027 release begins in late January 2027, and planning for the March 2028 release begins in late July 2027. SEP pull requests that were opened before the release cycle took effect remain valid. They keep their numbers, discussions, and completed decisions, and authors do not need to close and recreate them. Before its next formal review, each of these proposals needs [sponsorship](../Community/community-sep-guidelines.md#sponsors) from a working group or the Core Maintainer group and an entry in the [SEP review queue](../Community/community-release-cycle.md#sep-review-queue). Proposals that were already accepted remain accepted and must be Final and merged by the soft freeze date to be included in the release.
 
-SEP Prioritization
+## [](#sep-prioritization)SEP Prioritization
 
 **[Specification Enhancement Proposals](../Community/community-sep-guidelines.md) (SEPs) that fall within the priority areas below get expedited review and have the best chance of acceptance.** SEPs outside them aren’t rejected automatically, but expect a longer queue and a higher bar for justification. Maintainer review time is scarce. We spend it here first. If you’re considering writing a SEP, start by identifying which priority area it belongs to and raising it with the relevant Working Group, then bring that group’s support with the proposal. SEPs with a Working Group behind them and a clear line to this roadmap move fastest. See the [SEP guidelines](../Community/community-sep-guidelines.md) for the full process. Each priority area names the Core Maintainers responsible for it, who can be reached on [Discord](../Community/community-communication.md#discord) by anyone interested in contributing. The items listed under each area are the deliverables prioritized for this roadmap period. The remainder of each area is open scope, and Working Groups are expected to define and contribute further work within it.
 
+## [](#priority-areas)Priority Areas
 
-[​](#priority-areas)
-
-Priority Areas
-
-
-[​](#1-agentic-messaging-primitives)
-
-1. Agentic Messaging Primitives
+### [](#1-agentic-messaging-primitives)1. Agentic Messaging Primitives
 
 Core Maintainers: [**Caitie McCaffrey**](https://github.com/CaitieM20), [**Clare Liguori**](https://github.com/clareliguori), [**Peter Alexander**](https://github.com/poita) Agentic workloads need [messaging patterns](../Spec/2026-07-28-basic-patterns.md) beyond request and response: work that runs for minutes, servers that push, results that stream, and a way to steer work mid-flight. MCP has grown a set of concepts for this, including [Tasks](../Extensions/extensions-tasks-overview.md), [`subscriptions/listen`](../Spec/2026-07-28-basic-patterns-subscriptions.md), and [progress notifications](../Spec/draft-basic-patterns-progress.md), spread across multiple Working Groups. The risk is three answers to “the server isn’t done yet” that don’t share a lifecycle, a cancellation model, or an error surface. We want them to compose. **This roadmap period:**
 
@@ -57,10 +56,7 @@ Core Maintainers: [**Caitie McCaffrey**](https://github.com/CaitieM20), [**Clare
 
 Beyond these, we expect continued work on Tasks ([SEP-2663](../SEPs/seps-2663-tasks-extension.md)) toward eventual inclusion of the extension in the core protocol.
 
-
-[​](#2-http-native-transport-unification-and-hardening)
-
-2. HTTP-Native Transport Unification and Hardening
+### [](#2-http-native-transport-unification-and-hardening)2. HTTP-Native Transport Unification and Hardening
 
 Core Maintainers: [**Kurtis Van Gent**](https://github.com/kurtisvg), [**Nick Cooper**](https://github.com/nickcoai) The [2026-07-28 release](../Spec/2026-07-28-changelog.md) made a remote MCP server a normal HTTP workload, and we increasingly rely on HTTP specifics such as headers and status codes to carry transport-level information. Every HTTP-native feature needs a second stdio-specific design or doesn’t work locally. SDKs maintain two transport pipelines, and protocol metadata is now duplicated across HTTP headers and message fields that servers have to cross-validate. We want one transport model, with standard HTTP practice on top of it. **This roadmap period:**
 
@@ -69,10 +65,7 @@ Core Maintainers: [**Kurtis Van Gent**](https://github.com/kurtisvg), [**Nick Co
 
 Beyond these, we want to look at standardized error handling across all surfaces, capability scoping for tool lists after [SEP-2575](../SEPs/seps-2575-stateless-mcp.md), and providing servers with configuration options in a secure way.
 
-
-[​](#3-agent-identity-and-enterprise-ready-security)
-
-3. Agent Identity and Enterprise-Ready Security
+### [](#3-agent-identity-and-enterprise-ready-security)3. Agent Identity and Enterprise-Ready Security
 
 Core Maintainers: [**Paul Carleton**](https://github.com/pcarleton), [**Den Delimarsky**](https://github.com/localden) MCP authorization assumes a person with a browser at consent time. Increasingly the caller is an agent: a cloud workload with its own identity, acting for a user who isn’t present, or spawning sub-agents that should get narrower authority than their parent. Existing MCP servers lean on pasted API keys and long-lived refresh tokens. We need a standardized way for MCP servers to handle agent identities, and we will continue improving security by adopting existing standards. **This roadmap period:**
 
@@ -81,10 +74,7 @@ Core Maintainers: [**Paul Carleton**](https://github.com/pcarleton), [**Den Deli
 
 Beyond these, several other topics are under discussion and may come into scope as the Working Group forms, including human-presence attestation for distinguishing interactive clients from headless agents and other agent identity concerns.
 
-
-[​](#4-improved-primitives)
-
-4. Improved Primitives
+### [](#4-improved-primitives)4. Improved Primitives
 
 Core Maintainers: [**Kurtis Van Gent**](https://github.com/kurtisvg), [**Peter Alexander**](https://github.com/poita), [**Den Delimarsky**](https://github.com/localden) MCP’s tool calling interface has served well. However, `tools/call` allows returning both `content` and `structuredContent` at the same time, which has confused server and client authors alike and produced diverging implementations. We want to spend this roadmap period improving the shape of the `tools/call` interface for more consistent semantics. We also hear repeatedly from the community that servers need more options to guide clients through large sets of tools, resources, and other primitives, so we’re starting a dedicated effort around **progressive discovery** to define what an experimental server-side discovery mechanism would look like. **This roadmap period:**
 
@@ -94,10 +84,7 @@ Core Maintainers: [**Kurtis Van Gent**](https://github.com/kurtisvg), [**Peter A
 
 In addition, the [File Uploads WG](../Community/community-working-groups-file-uploads.md) continues on scoped file operations and filesystem-like resource semantics (range reads, hierarchical listing).
 
-
-[​](#5-improved-sdk-developer-experience)
-
-5. Improved SDK Developer Experience
+### [](#5-improved-sdk-developer-experience)5. Improved SDK Developer Experience
 
 Core Maintainers: [**Den Delimarsky**](https://github.com/localden), [**David Soria Parra**](https://github.com/dsp-ant) Our SDKs, reference servers, and quickstarts are maintained by hand. While this works, we believe the specification and a human-reviewed conformance test suite can serve as the source of truth from which more of these artifacts are derived, so that both SDKs and examples are regenerated and revalidated as part of each release rather than repaired after it. **This roadmap period:**
 
@@ -106,10 +93,7 @@ Core Maintainers: [**Den Delimarsky**](https://github.com/localden), [**David So
 
 Beyond these, we want to revisit ownership and freshness expectations for the reference servers and quickstart repositories, and treat spec clarity issues surfaced by generation failures as documentation bugs.
 
-
-[​](#get-involved)
-
-Get Involved
+## [](#get-involved)Get Involved
 
 Every priority area above has a Working Group behind it or forming around it, and all of them have room for more contributors. There are several ways to participate:
 

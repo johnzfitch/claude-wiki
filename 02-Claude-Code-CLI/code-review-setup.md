@@ -2,8 +2,8 @@
 title: "Set up Code Review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:34:53Z"
-last_modified: "Fri, 13 Nov 2026 06:21:50 GMT"
+fetched_at: "2026-11-29T06:22:54Z"
+last_modified: "Sun, 29 Nov 2026 01:28:11 GMT"
 tags: ["claude-code"]
 ---
 
@@ -34,12 +34,9 @@ Turn on Code Review for your Claude organization: connect GitHub, install the Cl
 
 Copy pageCopy page
 
-As an Owner of your Claude organization, you turn on Code Review in [**Admin settings \> Claude Code**](https://claude.ai/admin-settings/claude-code#code-review) on claude.ai. Reviews run on Anthropic infrastructure, so you don’t add workflow files to your repositories. After setup, you choose how thorough reviews are and when they run in each repository. You spend more at a higher review level and when reviews run more often. See [Code Review costs](code-review-costs.md#pricing).
+An Owner of your Claude organization turns on Code Review in [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review) on claude.ai. Reviews run on Anthropic infrastructure, so you don’t add workflow files to your repositories. After setup, an Owner chooses how thorough reviews are and when they run in each repository. You spend more at a higher review level and when reviews run more often. See [Code Review costs](code-review-costs.md#pricing).
 
-
-[​](#what-you-need-to-turn-on-code-review)
-
-What you need to turn on Code Review
+## [](#what-you-need-to-turn-on-code-review)What you need to turn on Code Review
 
 First check that your organization [qualifies for Code Review](code-review.md#availability). Then make sure you have this access, or someone who does:
 
@@ -49,16 +46,13 @@ First check that your organization [qualifies for Code Review](code-review.md#av
 | Owner of the GitHub organization | Installing the Claude GitHub App and [linking it to your Claude organization](../13-Enterprise-Admin/admin-setup.md#connected-github-accounts). If you aren’t an owner, have one install and link the app before you start |
 | Write access to each repository you add, from the GitHub account you connect to Claude | Adding the repository |
 
-
-[​](#turn-on-code-review)
-
-Turn on Code Review
+## [](#turn-on-code-review)Turn on Code Review
 
 1
 
-Click the Allow code review switch
+Turn on the switch under Review
 
-Go to the **Code review** section of [**Admin settings \> Claude Code**](https://claude.ai/admin-settings/claude-code#code-review) and click the **Allow code review** switch.If Code Review turns on right away with no dialog, your organization already has the Claude GitHub App linked or repositories added. Go to [Add more repositories](#add-more-repositories), then come back for the last step.
+Go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review) and turn on the switch under **Review**. In the **Turn on Code review** dialog, click **Turn on**.If your organization already has the Claude GitHub App linked or repositories added, no other dialog follows and Code Review is on. Go to [Add more repositories](#add-more-repositories), then come back for the last step.
 
 2
 
@@ -83,13 +77,13 @@ If the repositories you want are listed in the **Add a repository** dialog, or y
 
 Choose repositories
 
-Select the repositories you want reviewed, then click **Continue**. Adding a repository needs write access to it from the GitHub account you connected. You can [add more repositories](#add-more-repositories) later.
+Select the repositories you want reviewed, then click the button that adds them, which reads **Add 2 repositories** when you’ve selected two. Adding a repository needs write access to it from the GitHub account you connected. You can [add more repositories](#add-more-repositories) later.
 
 5
 
-Click Finish
+Click Turn on
 
-A **Code review is set up** dialog follows. Click **Finish** to turn Code Review on. If you close the dialog any other way, your repositories stay added but **Allow code review** stays off, and you turn it on from the switch.Each repository starts set to review after every push, which runs the most reviews. To run fewer, [set when reviews run](#set-when-reviews-run).
+In the **Choose what Claude does on these repositories** dialog, leave **Code review** selected. If **Steward** is selected and you can change it, clear it unless you also want [PR Steward](pr-steward.md) on these repositories. Then click **Turn on**, which is the click that turns Code Review on.If you close the dialog any other way, your repositories stay added and nothing is turned on. To turn Code Review on then, use the switch under **Review** again.Each repository starts set to review after every push, which runs the most reviews. To run fewer, [set when reviews run](#set-when-reviews-run).
 
 6
 
@@ -97,17 +91,11 @@ Verify with a test pull request
 
 Open a test pull request in one of the repositories you added, and don’t mark it as a draft. A check run named **Claude Code Review** appears within a few minutes. If you already set the repository to **Manual (@claude review)**, comment `@claude review` on the pull request to start the first review.If no check run appears, see [No check run appears on the test pull request](code-review-troubleshooting.md#no-check-run-appears-on-the-test-pull-request).Once the review arrives, send your developers [Read and request reviews on a pull request](code-review-pull-requests.md), which covers the severity levels, the comment commands, and how to respond to findings.
 
+## [](#set-defaults-for-your-organization)Set defaults for your organization
 
-[​](#set-defaults-for-your-organization)
+An Owner decides how thorough reviews are and how often they run. Set both in [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review): the default review level for your Claude organization, and when reviews run for each repository or for [a whole GitHub organization](#cover-a-whole-github-organization).
 
-Set defaults for your organization
-
-As an Owner, you decide how thorough reviews are and how often they run. Both are in the **Code review** section of [**Admin settings \> Claude Code**](https://claude.ai/admin-settings/claude-code#code-review).
-
-
-[​](#set-the-default-review-level)
-
-Set the default review level
+### [](#set-the-default-review-level)Set the default review level
 
 The review level sets how thorough each review is, and a more thorough review costs more. You set one default for the organization and can override it for individual repositories.
 
@@ -122,10 +110,7 @@ The review level sets how thorough each review is, and a more thorough review co
 
 A new level applies to reviews that start after the change. For what else drives the cost of each review, see [Code Review costs and usage](code-review-costs.md).
 
-
-[​](#set-when-reviews-run)
-
-Set when reviews run
+### [](#set-when-reviews-run)Set when reviews run
 
 Each repository has its own **Review runs** setting, which decides when its pull requests get reviewed.
 
@@ -133,15 +118,15 @@ Each repository has its own **Review runs** setting, which decides when its pull
 - **After every push**: a review runs on pushes to the pull request branch, catching new issues as the pull request evolves and auto-resolving threads when you fix flagged issues
 - **Manual (@claude review)**: opening or pushing to a pull request doesn’t start a review. Comment [`@claude review`](code-review-pull-requests.md#comment-commands) to request one, or `@claude review always` to also subscribe the pull request to reviews on subsequent pushes.
 
-Manual is useful for high-traffic repositories where you want to opt specific pull requests into review, or to start reviewing pull requests only once they’re ready. To compare what each option does to spend, see [How often reviews run](code-review-costs.md#how-often-reviews-run). To change the setting, click **Edit** on the repository’s row in the **Repositories** table and select a **Review runs** option. The choice saves as soon as you select it, and the table’s **Review runs** column shows it shortened to Once per PR, Every push, or Manual.
+Manual is useful for high-traffic repositories where you want to opt specific pull requests into review, or to start reviewing pull requests only once they’re ready. To compare what each option does to spend, see [How often reviews run](code-review-costs.md#how-often-reviews-run). To change the setting on the [**Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review) page, click **Edit** on the repository’s row in the **Repositories** table and select a **Review runs** option:
+
+Your choice saves as soon as you select it. The **Repositories** table’s **Code review** column shows it shortened to Once per PR, Every push, or Manual.
 
 - **Drafts and pull requests from forks**: whichever option you choose, [automatic reviews skip both](code-review-pull-requests.md#review-drafts-and-pull-requests-from-forks)
 - **New repositories**: a repository you add from the **Add a repository** dialog starts at **After every push**. If its GitHub organization is [covered as a whole](#cover-a-whole-github-organization), it takes that organization row’s setting instead.
+- **A [Claude Approvals](approvals.md) policy file**: in a repository that has one, [reviews can start](approvals-setup.md#what-approvals-costs) that this setting wouldn’t start, and [automatic ones can stop](approvals-policy.md#advisory)
 
-
-[​](#turn-tip-comments-on-or-off)
-
-Turn tip comments on or off
+### [](#turn-tip-comments-on-or-off)Turn tip comments on or off
 
 A tip comment is a short comment Claude posts on a pull request when no review starts, saying why and what to do next. **Show tips on pull requests** is on by default. With it on, Claude posts a tip in each of these cases, explaining:
 
@@ -152,12 +137,9 @@ A tip comment is a short comment Claude posts on a pull request when no review s
 
 Turn the setting off to stop these comments.
 
+### [](#what-developers-can-change)What developers can change
 
-[​](#what-developers-can-change)
-
-What developers can change
-
-Developers come to you to change the review level, the **Review runs** setting, or which repositories get reviews. From GitHub, without the Owner role, they can do these:
+Developers ask an Owner to change the review level, the **Review runs** setting, or which repositories get reviews. From GitHub, without the Owner role, they can do these:
 
 - **Request a review**: comment [`@claude review`](code-review-pull-requests.md#comment-commands) on a pull request. This needs write access to the repository, and it works on [drafts and pull requests from forks](code-review-pull-requests.md#review-drafts-and-pull-requests-from-forks), which automatic reviews skip.
 - **Subscribe one pull request to a review on each push**: comment `@claude review always` on a pull request that isn’t [a draft or from a fork](code-review-pull-requests.md#review-drafts-and-pull-requests-from-forks), such as in a repository set to Manual
@@ -165,27 +147,20 @@ Developers come to you to change the review level, the **Review runs** setting, 
 
 Reviews that developers request are [billed to your organization](code-review-costs.md#pricing). To limit what Code Review spends in a month, see [Limit your spend](code-review-costs.md#limit-your-spend).
 
-
-[​](#manage-repositories)
-
-Manage repositories
+## [](#manage-repositories)Manage repositories
 
 You can add repositories one at a time or cover a whole GitHub organization at once, and stop reviews wherever you don’t want them.
 
+### [](#add-more-repositories)Add more repositories
 
-[​](#add-more-repositories)
+To add repositories after setup, click **Add** above the **Repositories** table in [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review). The **Add a repository** dialog opens. Select repositories and click the button that adds them, which reads **Add 2 repositories** when you’ve selected two.
 
-Add more repositories
-
-To add repositories after setup, click **Add** above the **Repositories** table in the **Code review** section. The **Add a repository** dialog opens. Select repositories and click **Continue**.
-
+- **A Connect GitHub dialog opens first**: follow the step [Connect your GitHub account](#turn-on-code-review), which ends with **Add a repository** open
 - **A repository isn’t listed**: see [A repository isn’t listed in Add a repository](code-review-troubleshooting.md#a-repository-isn%E2%80%99t-listed-in-add-a-repository).
 - **You want every repository in a GitHub organization**: [cover the organization](#cover-a-whole-github-organization) instead of selecting repositories one at a time
+- **These are your organization’s first repositories**: the **Choose what Claude does on these repositories** dialog follows. Set its checkboxes as in the step [Click Turn on](#turn-on-code-review), then click its button, which reads **Turn on** or **Done**. Either way, Code Review is on afterward.
 
-
-[​](#cover-a-whole-github-organization)
-
-Cover a whole GitHub organization
+### [](#cover-a-whole-github-organization)Cover a whole GitHub organization
 
 To turn on Code Review for every repository in a GitHub organization, set **Review runs** on the organization’s row in the **Repositories** table. That covers every repository there that the Claude GitHub App can access, including repositories added later. This can raise spend significantly. It requires all of these:
 
@@ -195,29 +170,31 @@ To turn on Code Review for every repository in a GitHub organization, set **Revi
 
 To cover the organization, click **Edit** on its row, select a **Review runs** option, and confirm. The options are the three from [Set when reviews run](#set-when-reviews-run) plus **Off**. After you confirm, these changes take effect:
 
-- **Coverage**: each repository is covered from its next pull request. If the Claude GitHub App was installed on selected repositories rather than all of them, Claude reviews those repositories; change the app’s repository access on GitHub to cover the rest.
+- **Selected repositories**: if the Claude GitHub App was installed on selected repositories rather than all of them, Claude reviews those repositories; change the app’s repository access on GitHub to cover the rest.
 - **Existing settings**: every repository in that GitHub organization takes the option you select, including repositories you had set individually. Setting the row again does the same. Repositories you turned off on their own rows stay off.
 - **Individual changes afterward**: a repository you later set differently from its organization is marked **Custom** in the table.
 - **Review level**: an organization row has no review level of its own.
 
+### [](#turn-off-code-review-or-remove-a-repository)Turn off Code Review or remove a repository
 
-[​](#turn-off-code-review-or-remove-a-repository)
-
-Turn off Code Review or remove a repository
-
-In the **Code review** section of [**Admin settings \> Claude Code**](https://claude.ai/admin-settings/claude-code#code-review), pick the control that matches what you want to stop:
+In [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review), pick the control that matches what you want to stop:
 
 - **One repository, keeping it in the list**: click **Edit** on its row and turn off **Code review**. The table shows the repository as Off.
-- **One repository, removing it**: click **Edit** on its row, then **Remove repository** at the bottom of the dialog. Reviews stop there, and another Claude organization can then set that repository up. While the repository’s GitHub organization is covered as a whole, you can’t remove it; turn off its **Code review** switch instead.
+- **One repository, removing it**: click **Edit** on its row, then **Remove repository** at the bottom of the dialog. Another Claude organization can then set that repository up. While the repository’s GitHub organization is covered as a whole, you can’t remove it; turn off its **Code review** switch instead.
 - **A whole GitHub organization**: click **Edit** on the organization’s row and select **Off**. This also turns off repositories in that organization that you added one at a time.
-- **Everything**: turn off **Allow code review**. No new reviews start in any repository, and your repository list stays so you can turn it back on later.
+- **Everything**: turn off the switch under **Review**. Your repository list stays so you can turn the switch back on later.
 
+With a repository’s **Code review** switch off, or with the switch under **Review** off, a [Claude Approvals](approvals-setup.md#what-approvals-costs) policy can start billed reviews. To stop those, change the policy or [turn off Approvals](approvals-setup.md#turn-off-approvals). Code Review’s spend limit applies to them.
 
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Code Review costs and usage](code-review-costs.md): how the review level and when reviews run affect spend, how to set a spend limit, and where to see usage
 - [Read and request reviews on a pull request](code-review-pull-requests.md): what developers see on a pull request and the comment commands
 - [Customize Code Review](code-review-customize.md): tune what Claude flags with `REVIEW.md` and `CLAUDE.md`
 - [GitHub Enterprise Server](github-enterprise-server.md): connect a self-hosted GitHub instance before setup
+
+
+Overview
+
+
+Customize reviews

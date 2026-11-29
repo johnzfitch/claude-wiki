@@ -2,8 +2,8 @@
 title: "Use Claude for Excel - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/12650343-using-claude-in-excel"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:58Z"
-last_modified: "Wed, 18 Nov 2026 02:56:16 GMT"
+fetched_at: "2026-11-29T06:23:36Z"
+last_modified: "Sat, 28 Nov 2026 19:06:47 GMT"
 tags: ["claude-ai", "connectors", "prompting", "skills"]
 ---
 
@@ -29,6 +29,7 @@ Back to top
 - [Context and session management](#context-and-session-management)
 - [Models available](#models-available)
 - [Data handling](#data-handling)
+- [Sensitivity labels](#sensitivity-labels)
 - [Current limitations](#current-limitations)
   - [Unsupported versions](#unsupported-versions)
 - [Prompt injection risk](#prompt-injection-risk)
@@ -187,7 +188,11 @@ Claude for M365 offers a curated subset of the Claude models: the ones that work
 
 ## [](#data-handling)Data handling
 
-Inputs and outputs are deleted on the backend within 30 days of receipt or generation, except in cases outlined in [How long do you store my organization’s data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data). Data is cached for a number of hours after deletion so users can access context in recently closed workbooks. Chat history is stored locally in your browser using IndexedDB. It is not synced across devices and can be cleared from Settings at any time. Reinstalling the add-in or switching between Claude add-ins does not remove it. When you open the Claude pane in a workbook you have used it in before, it reopens your most recent conversation in that workbook and shows a notice saying so; select New chat to start a fresh one. In a copy of the workbook, or the same workbook under another name or folder, the pane offers that conversation instead; select Continue to reopen it. See [Data storage and retention](https://support.claude.com/docs/office-agents/data-storage) for where it sits on disk and how long it is kept. When you sign in with a Claude account, the add-in sends your conversations to Anthropic, including the content Claude reads from your workbook and any files you attach. Clearing chat history removes only the copy in your browser. It does not delete the messages or attached files that Anthropic keeps. Claude for Excel does not inherit custom data retention settings your organization might have set. Activity is not included in Enterprise audit logs. For Enterprise organizations with the [Compliance API](../04-API-Reference/Other/manage-claude-compliance-api.md) enabled, Claude for Excel sessions are included in the Compliance API. This coverage requires no additional setup: the same Compliance Access Keys apply.
+Inputs and outputs are deleted on the backend within 30 days of receipt or generation, except in cases outlined in [How long do you store my organization’s data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data). Data is cached for a number of hours after deletion so users can access context in recently closed workbooks. Chat history is stored locally in your browser using IndexedDB. It is not synced across devices and can be cleared from Settings at any time. Reinstalling the add-in or switching between Claude add-ins does not remove it. When you open the Claude pane in a workbook you have used it in before, it reopens your most recent conversation in that workbook and shows a notice saying so; select New chat to start a fresh one. In a copy of the workbook, or the same workbook under another name or folder, the pane offers that conversation instead; select Continue to reopen it. See [Data storage and retention](https://support.claude.com/docs/office-agents/data-storage) for where it sits on disk and how long it is kept. When you sign in with a Claude account and connect directly to Anthropic, the add-in sends your conversations to Anthropic, including the content Claude reads from your workbook and any files you attach. Clearing chat history removes only the copy in your browser. It does not delete the messages or attached files that Anthropic keeps. Claude for Excel does not inherit custom data retention settings your organization might have set. Activity is not included in Enterprise audit logs. For Enterprise organizations with the [Compliance API](../04-API-Reference/Other/manage-claude-compliance-api.md) enabled, Claude for Excel sessions are included in the Compliance API. This coverage requires no additional setup: the same Compliance Access Keys apply.
+
+## [](#sensitivity-labels)Sensitivity labels
+
+Your organization can block Microsoft Purview sensitivity labels in Claude. This feature is in beta on Enterprise plans. With blocking on, Claude does not work with a workbook that has a blocked label, and does not upload an attached file that has one. If Claude cannot read a workbook’s label, it does not work with the workbook either. See [Block documents and email by sensitivity label](https://support.claude.com/docs/office-agents/sensitivity-labels).
 
 ## [](#current-limitations)Current limitations
 
@@ -225,3 +230,9 @@ Follow these guidelines to use Claude for Excel safely and effectively.
 - Start with a trusted copy of the workbook before asking Claude to edit widely.
 - Be specific about what you want changed.
 - Verify that outputs match your organization’s standards and your own judgment.
+
+
+Overview
+
+
+Use Claude for PowerPoint

@@ -2,7 +2,7 @@
 title: "List Dreams - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/dreams/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:11Z"
+fetched_at: "2026-11-28T06:35:51Z"
 tags: ["api"]
 ---
 
@@ -348,6 +348,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -492,7 +504,7 @@ formatdate-time
 
 
 
-error: [BetaDreamError](https://platform.claude.com/docs/en/api/http/beta/dreams#beta_dream_error) { type, message } or null
+error: [BetaDreamErrorObject](https://platform.claude.com/docs/en/api/http/beta/dreams#beta_dream_error_object) { type, message } or null
 
 
 
@@ -841,6 +853,10 @@ curl https://api.anthropic.com/v1/dreams \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -893,6 +909,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

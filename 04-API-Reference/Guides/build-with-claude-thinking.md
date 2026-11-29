@@ -2,7 +2,7 @@
 title: "Thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:56Z"
+fetched_at: "2026-11-28T06:37:11Z"
 tags: ["api", "prompting"]
 ---
 
@@ -160,7 +160,7 @@ Output
 
 
 
-``` block
+```
 Thinking: Use Euclidean algorithm.
 1071 = 2*462 + 147
 462 = 3*147 + 21
@@ -284,7 +284,7 @@ Keep the following in mind when working with summarized thinking:
 
 In rare cases where you need access to full thinking output, [contact Anthropic sales](mailto:sales@anthropic.com).
 
-To see the model’s reasoning, read the `thinking` blocks rather than prompting for reasoning in the response text. On Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Fable 5, a request that attempts to elicit the model’s internal reasoning as part of the response text might be refused with `stop_details.category: "reasoning_extraction"`. See [What a refusal looks like](build-with-claude-refusals-and-fallback.md#refusal-response) for the field reference and [Keep reasoning in thinking blocks](build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) for what to ask for instead.
+To see a summary of the model’s reasoning, read the `thinking` blocks with `display` set to `"summarized"`, rather than prompting for reasoning in the response text. Some models might refuse a request that asks for their internal reasoning as part of the response text. The refusal has `stop_details.category: "reasoning_extraction"`. For the list of these models and what to ask for instead, see [Keep reasoning in thinking blocks](build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks). For the field reference, see [What a refusal looks like](build-with-claude-refusals-and-fallback.md#refusal-response).
 
 ### Streaming thinking
 
@@ -466,7 +466,7 @@ Thinking works alongside [tool use](../Agents-Tools/agents-and-tools-tool-use-ov
 
 **A tool-use loop is one assistant turn.** From the model’s perspective, an assistant turn ends only when Claude completes its full response, which might include multiple tool calls and results. This whole sequence is a single assistant turn:
 
-``` block
+```
 User: "What's the weather in Paris?"
 Assistant: [thinking] + [tool_use: get_weather]
 User: [tool_result: "20°C, sunny"]
@@ -481,7 +481,7 @@ The entire turn runs in a single thinking mode: you can’t toggle thinking in t
 
 **Toggle between turns, not within them.** Plan your thinking strategy at the start of each turn. Complete the assistant turn, then change the thinking configuration for the next one:
 
-``` block
+```
 User: "What's the weather?"
 Assistant: [tool_use] (thinking disabled)
 User: [tool_result]
@@ -529,7 +529,22 @@ Interleaved thinking lets Claude think between tool calls, reasoning about each 
 
 Consecutive tool calls do not require interleaved thinking. Claude can chain tool calls with or without interleaved thinking. Interleaving changes where thinking blocks appear between tool calls, not whether tool calls can chain.
 
-With adaptive thinking, interleaved thinking is automatic on every model that supports adaptive thinking. On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Opus 4.8, and Claude Opus 4.7, reasoning between tool calls always appears in thinking blocks. Claude Haiku 4.5 does not support interleaved thinking. On models using manual extended thinking, interleaving requires a beta header and changes how the thinking budget is counted. [Interleaved thinking in manual mode](build-with-claude-extended-thinking.md#interleaved-thinking) covers the per-model rules and platform-specific header behavior.
+With adaptive thinking, interleaved thinking is automatic on [every model that supports adaptive thinking](#configuring-thinking). On the following models, reasoning between tool calls always appears in thinking blocks:
+
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Fable 5.1
+- Claude Mythos 5.1
+- Claude Fable 5
+- Claude Mythos 5
+- Claude Mythos Preview
+- Claude Opus 5.5
+- Claude Opus 5
+- Claude Sonnet 5.5
+- Claude Opus 4.8
+- Claude Opus 4.7
+
+On models using manual extended thinking, interleaving requires a beta header and changes how the thinking budget is counted. [Interleaved thinking in manual mode](build-with-claude-extended-thinking.md#interleaved-thinking) covers the per-model rules and platform-specific header behavior.
 
 With interleaved thinking, the thinking allocation can span the entire assistant turn rather than a single response. Interleaved thinking is only supported for [tools used through the Messages API](../Agents-Tools/agents-and-tools-tool-use-overview.md).
 
@@ -549,7 +564,7 @@ What a progress-update block contains depends on [`display`](#controlling-thinki
 
 On Claude Sonnet 5.5, the lowest thinking setting is `thinking: {type: "between_tools"}`. It turns off up-front thinking, and each progress update comes back with its summary text, as it would under `display: "updates"`. `between_tools` is accepted only at [effort](build-with-claude-effort.md) `high` or below. At `xhigh` or `max`, a request with it returns a 400 error. `between_tools` takes no other field: `display`, `budget_tokens`, or `block_binding` sent with it returns a 400 error. The setting works on every platform that offers Claude Sonnet 5.5. Pass the blocks back unchanged: a progress-update block you send back gives the model the full note it wrote, not the summary.
 
-Use `display: "updates"` for an agent interface that keeps reasoning hidden and shows the user a status line at each step. Under it, any `thinking` block with non-empty text is a progress update, so render those and nothing else. It’s in beta and requires the beta header `thinking-display-updates-2026-08-18` (to send it on Amazon Bedrock, Claude Models on Google Cloud (Google managed), or Microsoft Foundry, see [Beta features on other platforms](../Endpoints/beta-headers.md#beta-features-on-other-platforms)). Without it, the value is rejected with the same 400 `invalid_request_error` as an unknown `display` value.
+Use `display: "updates"` for an agent interface that keeps reasoning hidden and shows the user a status line at each step. Under it, any `thinking` block with non-empty text is a progress update, so render those and nothing else. It’s in beta and requires the beta header `thinking-display-updates-2026-08-18`. To send the header on a cloud platform, see [Beta features on other platforms](../Endpoints/beta-headers.md#beta-features-on-other-platforms). Without the header, the API rejects the value with the same 400 `invalid_request_error` as an unknown `display` value.
 
 ```python
 {
@@ -669,7 +684,7 @@ A thinking block the API drops under any [preserved-thinking condition](#preserv
 
 **Whether prior blocks are in context at all is per-model.** The [preservation default](#thinking-block-preservation-by-model) governs this. On keep-all models, previous turns’ thinking blocks stay cached and in context. On last-turn-only models, once you send a user message that isn’t a tool result, all previous thinking blocks are stripped from context. On those models, a conversation like this:
 
-``` block
+```
 User: ["What's the weather in Paris?"],
 Assistant: [thinking_block_1] + [tool_use block 1],
 User: [tool_result_1, cache=True],
@@ -681,7 +696,7 @@ User: [Text response, cache=True]
 
 is processed as if the thinking blocks were never there:
 
-``` block
+```
 User: ["What's the weather in Paris?"],
 Assistant: [tool_use block 1],
 User: [tool_result_1, cache=True],
@@ -730,7 +745,8 @@ Keep the following in mind when working with signatures:
 - When [streaming responses](#streaming-thinking), the signature arrives as a `signature_delta` inside a `content_block_delta` event just before the `content_block_stop` event.
 - `signature` values are significantly longer in Claude 4 and later models than in previous models.
 - The `signature` field is opaque: don’t interpret or parse it.
-- `signature` values are compatible across platforms, including the Claude API, [Amazon Bedrock (`bedrock-mantle`)](build-with-claude-claude-in-amazon-bedrock.md), and [Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md). Values generated on one platform work on another, except that thinking blocks from Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2, and Claude Mythos 5.2 work only in the account that produced them or in an account linked to it. See [Accounts and cloud platforms](build-with-claude-preserved-thinking.md#account-bound-thinking).
+- `signature` values are compatible across platforms: a value generated on one platform works on another.
+- Thinking blocks from some models are an exception. They work only in the account that produced them or in an account linked to it. For those models, see [Accounts and cloud platforms](build-with-claude-preserved-thinking.md#account-bound-thinking).
 
 ## Redacted thinking blocks
 

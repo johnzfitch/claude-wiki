@@ -2,8 +2,8 @@
 title: "Publish and distribute a plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/publish"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-18T06:27:15Z"
-last_modified: "Wed, 18 Nov 2026 02:19:29 GMT"
+fetched_at: "2026-11-25T06:24:43Z"
+last_modified: "Wed, 25 Nov 2026 06:23:38 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -171,7 +171,7 @@ Users receive a release when they ask for it or when auto-update is on for your 
 
 Confirm you can submit
 
-Submitting requires a paid claude.ai plan. On Pro, Max, and Ultra you submit from your own account. On Team and Enterprise, an Owner can submit, and on Enterprise an Owner can also grant the **Directory** permission to other members through a custom role under **Organization settings \> Roles**. See [Confirm you can submit to the directory](https://claude.com/docs/directory/publish#confirm-you-can-submit-to-the-directory).
+Submitting requires a paid claude.ai plan. On Pro, Max, and Ultra you submit from your own account. On Team and Enterprise, an Owner can submit, and on Enterprise an Owner can also grant the **Directory** permission to other members through a custom role under [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles). See [Confirm you can submit to the directory](https://claude.com/docs/directory/publish#confirm-you-can-submit-to-the-directory).
 
 2
 
@@ -226,3 +226,9 @@ If your plugin needs another plugin from the same marketplace to be enabled, lis
 - [Plugin dependencies](plugins-dependencies.md): declare and version the plugins yours relies on
 - [Recommend your plugin from your CLI](plugins-cli-hints.md): prompt Claude Code users of your CLI to install the plugin
 - [Measure plugin cost and usage](plugins-measure.md): see what your plugin costs in context and whether people use it
+
+
+Test plugins with evals
+
+
+Measure cost and usage

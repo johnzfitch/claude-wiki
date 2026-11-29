@@ -2,7 +2,7 @@
 title: "Embeddings - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/embeddings"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:50Z"
+fetched_at: "2026-11-28T06:37:03Z"
 tags: ["api"]
 ---
 
@@ -136,7 +136,7 @@ print(result.embeddings[1])
 
 `result.embeddings` is a list of two embedding vectors, each containing 1024 floating-point numbers. After running the preceding code, the two embeddings are printed on the screen:
 
-``` inline-block
+```
 [-0.013131560757756233, 0.019828535616397858, ...]   # embedding for "Sample text 1"
 [-0.0069352793507277966, 0.020878976210951805, ...]  # embedding for "Sample text 2"
 ```
@@ -263,7 +263,7 @@ Note that `input_type="document"` and `input_type="query"` are used for embeddin
 
 The output is the fifth document, which is indeed the most relevant to the query:
 
-``` block
+```
 Apple's conference call to discuss fourth fiscal quarter results and business updates is scheduled for Thursday, November 2, 2023 at 2:00 p.m. PT / 5:00 p.m. ET.
 ```
 

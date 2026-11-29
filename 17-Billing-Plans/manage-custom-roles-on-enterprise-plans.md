@@ -2,7 +2,7 @@
 title: "Manage custom roles on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-18T06:28:07Z"
+fetched_at: "2026-11-29T06:23:31Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -71,7 +71,7 @@ Instead of toggling capabilities individually, you can grant a role every capabi
 
 - **All generally available:** Grants the role every generally available capability.
 
-Roles set to either option pick up new capabilities automatically as they launch. Roles set to “Only selected” only include the capabilities you select.
+Roles set to either option pick up new capabilities automatically as they launch. Roles set to “Only selected” only include the capabilities you select. Roles set to “All capabilities” include computer use. Roles set to “All generally available” don't include it, unless they're left selected when you turn computer use on.
 
 ------------------------------------------------------------------------
 
@@ -221,6 +221,8 @@ The following remain available only to Owners and Primary Owners, even for membe
 
 - **Compliance and security keys.** Compliance API settings and security-key administration remain Owner-only.
 
+- **Sensitivity labels.** Connecting a Microsoft Entra tenant and choosing labels to block remain Owner-only. The Privacy permission doesn't cover them.
+
 - **Organization-level capability settings.** Which capabilities are enabled at the organization level is governed separately and isn't part of admin permissions.
 
 ### What members see when admin permissions are restricted
@@ -293,7 +295,7 @@ Custom roles also control which Claude models a role can use and the maximum eff
 
 The organization-level model setting is the ceiling. A role can't grant a model that's disabled at the organization level. Across a member's roles, model access is additive and effort limits take the highest cap any role allows. Haiku models are always available and can't be disabled.
 
-For setup steps and what members see, see **[Manage model access for your organization](https://support.claude.com/en/articles/15694740)**. For default model behavior, see **[Set a default model for your organization](https://support.claude.com/en/articles/15330088)**.
+For setup steps and what members see, see **[Manage model access for your organization](https://support.claude.com/en/articles/15694740)**. For default model behavior, see **[Set a default model for your organization](../13-Enterprise-Admin/set-a-default-model-for-your-organization-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

@@ -2,8 +2,8 @@
 title: "Common workflows - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/common-workflows"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:10Z"
-last_modified: "Wed, 18 Nov 2026 02:19:34 GMT"
+fetched_at: "2026-11-20T06:23:56Z"
+last_modified: "Fri, 20 Nov 2026 03:18:44 GMT"
 tags: ["agents", "claude-code", "git", "prompting", "search", "subagents"]
 ---
 
@@ -439,10 +439,10 @@ Suppose you want Claude to handle a task automatically on a recurring basis, lik
 
 | Option | Where it runs | Best for |
 |:---|:---|:---|
-| [Cloud scheduled tasks](web-scheduled-tasks.md) | Cloud, Anthropic-managed by default | Tasks that should run even when your computer is off. Can also trigger on API calls or GitHub events in addition to a schedule. Configure at [claude.ai/code/routines](https://claude.ai/code/routines). |
+| [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) | Cloud, Anthropic-managed by default | Tasks that should run even when your computer is off. Can also trigger on API calls or GitHub events in addition to a schedule. Configure at [claude.ai/code/routines](https://claude.ai/code/routines). |
 | [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) | Your machine, via the desktop app | Tasks that need direct access to local files, tools, or uncommitted changes. |
 | [GitHub Actions](github-actions.md) | Your CI pipeline | Tasks tied to repo events like opened PRs, or cron schedules that should live alongside your workflow config. |
-| [`/loop`](scheduled-tasks.md) | The current CLI session | Quick polling while a session is open. `--resume` and `--continue` restore unexpired fixed-interval loops. |
+| [`/loop`](scheduled-tasks.md) | The current CLI session | Quick polling while a session is open. |
 
 When writing prompts for scheduled tasks, be explicit about what success looks like and what to do with results. The task runs autonomously, so it can’t ask clarifying questions. For example: “Review open PRs labeled `needs-review`, leave inline comments on any issues, and post a summary in the `#eng-reviews` Slack channel.”
 

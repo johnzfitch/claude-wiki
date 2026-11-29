@@ -2,8 +2,8 @@
 title: "Claude apps gateway configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-17T06:24:30Z"
-last_modified: "Tue, 17 Nov 2026 06:23:41 GMT"
+fetched_at: "2026-11-25T06:24:24Z"
+last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
 tags: ["claude-code", "cli", "enterprise"]
 ---
 
@@ -563,10 +563,10 @@ The table below lists the fields specific to a `mantle` upstream.
 | `region` | Yes | AWS region. The gateway derives the endpoint from it as `https://bedrock-mantle.<region>.api.aws/anthropic`. |
 | `models` | Yes | The models your AWS account has been granted on Mantle, named as clients send them, such as `claude-haiku-4-5`. Only these go to this upstream, and every other model skips to the next one. |
 | `auth` | No | Takes the same keys as the [Amazon Bedrock](#amazon-bedrock) upstream’s `auth` block, under the same rules. |
-| `assume_role` | No | The role that this upstream’s requests go through, with the same keys as [on a `bedrock` upstream](#bedrock-in-another-aws-account), including `session_name` for [per-developer attribution](#per-developer-aws-cost-attribution). Give the role Mantle’s IAM actions. Requires a gateway running Claude Code v2.1.318 or later. An earlier gateway exits at startup with `Unrecognized key(s) in object: 'assume_role'`. |
+| `assume_role` | No | The role that this upstream’s requests go through, with the same keys as [on a `bedrock` upstream](#bedrock-in-another-aws-account), including `session_name` for [per-developer attribution](#per-developer-aws-cost-attribution). Requires a gateway running Claude Code v2.1.318 or later. An earlier gateway exits at startup with `Unrecognized key(s) in object: 'assume_role'`. |
 | `base_url` | No | Override the derived endpoint. Keep the `/anthropic` path at the end. |
 
-Grant the upstream’s AWS identity Mantle’s own IAM actions for inference and token counting, which [Use the Mantle endpoint](../02-Claude-Code-CLI/amazon-bedrock.md#use-the-mantle-endpoint) lists. For a Mantle model ID that the gateway doesn’t know, add an entry to the top-level [`models:`](#models) block whose `upstream_model` maps this upstream’s name to that ID. Then put that entry’s `id` in this upstream’s `models` field too. A `bedrock` upstream’s `guardrail` and `assume_role` settings don’t extend to the requests Mantle serves:
+Grant [Mantle’s IAM actions](../02-Claude-Code-CLI/amazon-bedrock.md#use-the-mantle-endpoint) to the `assume_role` role if you set one, otherwise to the upstream’s AWS identity. For a Mantle model ID that the gateway doesn’t know, add an entry to the top-level [`models:`](#models) block whose `upstream_model` maps this upstream’s name to that ID. Then put that entry’s `id` in this upstream’s `models` field too. A `bedrock` upstream’s `guardrail` and `assume_role` settings don’t extend to the requests Mantle serves:
 
 - **`guardrail`**: the gateway applies no [Bedrock guardrail](#apply-an-amazon-bedrock-guardrail) to requests it sends to Mantle, so it refuses to start when a `mantle` upstream is listed while any `bedrock` upstream sets `guardrail`.
 - **`assume_role`**: set it on the `mantle` upstream itself. Without it, requests that Mantle serves are sent with the `mantle` upstream’s own `auth` credentials.
@@ -1330,10 +1330,10 @@ If you serve [Claude Desktop](#claude-desktop-overlay) from the gateway, its mod
 
 To change what the picker offers, use one of these:
 
-- **Start users on the 1M option**: set `modelPrefer1mContext: true` in the policy’s `desktop` block. Users who haven’t yet chosen a model start on the 1M option when the first listed model has one. Users who already chose a model keep their choice.
+- **Show only the 1M option**: set [`modelPrefer1mContext`](https://claude.com/docs/third-party/claude-desktop/configuration#modelprefer1mcontext) to `true` in the policy’s `desktop` block. You need Claude Desktop 2.31226.0 or later on members’ machines.
 - **Offer the option by hand**: do this if your gateway server runs a version older than v2.1.284, or an entry names no Claude model. List the model twice in `models`, once with its plain ID and once with `[1m]` appended, both with the same `upstream_model` map. Claude Desktop shows the pair as one model with a 1M option. The gateway serves a `[1m]` entry without checking it, so add one only for a model your upstreams serve at 1M.
 
-This example offers the option by hand for a custom alias routed to an application inference profile, and starts new users on it:
+This example lists a custom alias and its `[1m]` variant, both routed to an application inference profile, and sets `modelPrefer1mContext`:
 
 ```python
 models:
@@ -1487,10 +1487,16 @@ Four optional top-level blocks, `access_control`, `limits`, `timeouts`, and `rat
 | `rate_limits` | `device_authorization.max` / `.window_seconds` | 30 / 600 | Per-IP rate limit on the unauthenticated device-authorization endpoint. Raise for a large org behind a shared egress IP or NAT. [Large rollouts](claude-apps-gateway-deploy.md#large-rollouts) shows how to size it. These limits apply only to the device-grant sign-in flow, not to `/v1/messages` inference. See [User-code brute-force resistance](claude-apps-gateway-deploy.md#user-code-brute-force-resistance). |
 | `rate_limits` | `device_verify.max` / `.window_seconds` | 10 / 600 | Per-IP rate limit on `user_code` submissions at `/device`. It is what stops someone from guessing another developer’s code. [Large rollouts](claude-apps-gateway-deploy.md#large-rollouts) shows how far to raise it. |
 
-If you leave both `access_control` lists empty, which is the default, the gateway serves any client address, so only your network restricts who can reach it. That matters because a gateway can push [managed settings](#managed) that run commands on developer machines. While `allow_cidrs` is empty, the gateway warns in two places, without changing how it answers any request:
+If you leave both `access_control` lists empty, which is the default, the gateway serves any client address, so only your network restricts who can reach it. That matters because a gateway can push [managed settings](#managed) that run commands on developer machines. To refuse clients from outside your network, set `allow_cidrs` to these private ranges, plus any other internal ranges your developers connect from:
 
-- **At boot**: a warning in the operational log recommends allowing only the private ranges `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`, `127.0.0.0/8`, `::1/128`, and `fc00::/7`, plus any other internal ranges your developers connect from. If you bind the gateway to a loopback address and set neither `trusted_proxies` nor `public_url`, as in local development, the warning doesn’t appear.
-- **At runtime**: the first time a request arrives from an address outside those private ranges, the gateway logs a warning and emits an [`access.public_client` audit event](claude-apps-gateway-deploy.md#logs) carrying the client IP. Both fire once per process. Link-local addresses, `169.254.0.0/16` and `fe80::/10`, don’t count as public. The gateway answers `/healthz` and `/readyz` before this check runs, so health probes from public ranges don’t trigger it.
+- **IPv4**: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`, and `127.0.0.0/8`
+- **IPv6**: `::1/128` and `fc00::/7`
+
+While `allow_cidrs` is empty, the gateway watches for requests from outside the private ranges above, without changing how it answers them:
+
+- **Once per process**: when it serves such a request, the gateway logs a warning and emits an [`access.public_client` audit event](claude-apps-gateway-deploy.md#logs) carrying the client IP.
+- **Not counted as public**: link-local addresses, `169.254.0.0/16` and `fe80::/10`.
+- **Not checked**: health probes to `/healthz` and `/readyz`, which the gateway answers before this check runs.
 
 Both signals use the client address as the gateway resolves it. If a load balancer, port-forward, or tunnel relays traffic and isn’t listed in `listen.trusted_proxies`, the gateway sees the relay’s address, which is usually private, so neither the runtime warning nor a private allow list catches traffic relayed through it. If the relay [belongs in `listen.trusted_proxies`](#listen), list it there. Keep the gateway and everything in front of it unreachable from the public internet regardless.
 
@@ -1703,3 +1709,9 @@ Everything above configures the gateway server. You point developer machines at 
 - [Claude apps gateway overview](claude-apps-gateway.md): quickstart and developer connection
 - [Deployment guide](claude-apps-gateway-deploy.md): IdP setup, container image, Kubernetes and Cloud Run, and operations
 - [Spend limits](claude-apps-gateway-spend-limits.md): per-developer caps and the Admin API
+
+
+Claude apps gateway
+
+
+Spend limits

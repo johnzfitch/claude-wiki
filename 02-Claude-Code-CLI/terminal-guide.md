@@ -2,8 +2,8 @@
 title: "Terminal guide for new users - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-guide"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:07Z"
-last_modified: "Wed, 18 Nov 2026 02:19:25 GMT"
+fetched_at: "2026-11-29T06:23:01Z"
+last_modified: "Sun, 29 Nov 2026 01:28:07 GMT"
 tags: ["claude-code"]
 ---
 
@@ -31,12 +31,12 @@ A step-by-step guide to installing Claude Code for first-time terminal users on 
 
 Copy pageCopy page
 
-You can use Claude Code even if you’ve never used a terminal before. This guide walks you through opening a terminal, installing Claude Code, and your first interactions.
+This guide walks you through opening a terminal, installing Claude Code, and your first interactions.
 
 - [macOS and Linux](#macos-and-linux)
 - [Windows](#windows)
 
-Don’t want to use the terminal? The Claude Code desktop app lets you skip the terminal entirely. Download it for [macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect?utm_source=claude_code&utm_medium=docs) or [Windows](https://claude.com/download?utm_source=claude_code&utm_medium=docs), then see the [Desktop quickstart](../16-Mobile-Desktop/desktop-quickstart.md) to get started. On Linux, install the app with apt by following the [Linux install instructions](../16-Mobile-Desktop/desktop-linux.md).
+Don’t want to use the terminal? The Claude Code desktop app lets you skip the terminal entirely. Download it for [macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=docs) or [Windows](https://claude.ai/claude-code/desktop-download?platform=win&utm_source=claude_code&utm_medium=docs), then see the [Desktop quickstart](../16-Mobile-Desktop/desktop-quickstart.md) to get started. On Linux, install the app with apt by following the [Linux install instructions](../16-Mobile-Desktop/desktop-linux.md).
 
 ## [](#install-claude-code-on-macos-or-linux)Install Claude Code on macOS or Linux
 
@@ -93,20 +93,20 @@ Follow these steps to optionally install Git for Windows, set up PowerShell, and
 
 Install Git for Windows (optional)
 
-Git for Windows provides Git Bash, which enables the Bash tool. Without it, Claude Code uses PowerShell instead. You won’t need to learn Git yourself.If you don’t already have it:
+Git for Windows provides Git Bash, which enables the Bash tool. Without it, Claude Code uses PowerShell instead.If you don’t already have it:
 
 1.  Go to [git-scm.com/downloads/win](https://git-scm.com/downloads/win) and download the installer
-2.  Run the installer. Click Next on each screen to accept the defaults. The installer has many screens, but you don’t need to change anything.
+2.  Run the installer. Click Next on each screen to accept the defaults.
 3.  If it asks you to choose an editor, keep the default and click Next.
 4.  When you see “Adjusting your PATH environment,” keep the recommended option selected.
 
-Already have Git? You can skip this step. If you’re not sure, install it anyway. Reinstalling won’t cause problems.
+Already have Git? You can skip this step. If you’re not sure, install it anyway.
 
 2
 
 Open PowerShell
 
-PowerShell is Windows’ built-in terminal for typing commands. It comes pre-installed on every Windows computer.Press `Win + X` and select **Windows PowerShell** (or **Terminal**) from the menu. A window with a blinking cursor will appear. This is where you’ll type commands.
+PowerShell is Windows’ built-in terminal for typing commands.Press `Win + X` and select **Windows PowerShell** (or **Terminal**) from the menu. A window with a blinking cursor will appear. This is where you’ll type commands.
 
 Windows has two command-line programs: PowerShell and CMD. They look similar but use different commands. Make sure you’re in PowerShell for the next step.How to tell which one you’re in:
 
@@ -158,7 +158,7 @@ Once logged in, you can start asking Claude questions about your code or anythin
 
 ## [](#what’s-next)What’s next?
 
-Once you see the Claude Code welcome screen, you’re ready to go. You don’t need to know how to code. Describe what you want in plain English, and Claude writes the code for you.
+Once you see the Claude Code welcome screen, you’re ready to go. Describe what you want in plain English, and Claude writes the code for you.
 
 ### [](#build-something)Build something
 
@@ -193,7 +193,7 @@ If you don’t have a project yet, that’s fine. Claude can help you start a ne
 You don’t have to use the terminal. Claude Code is also available in:
 
 - [VS Code](../03-IDE-Integrations/vs-code.md) and [JetBrains IDEs](../03-IDE-Integrations/jetbrains.md) as editor extensions
-- The [desktop app](../16-Mobile-Desktop/desktop-quickstart.md), with no terminal required
+- The [desktop app](../16-Mobile-Desktop/desktop-quickstart.md)
 - The [web](claude-code-on-the-web.md) at claude.ai/code for cloud sessions
 - [GitHub Actions](github-actions.md) and [GitLab CI/CD](gitlab-ci-cd.md) for automation
 

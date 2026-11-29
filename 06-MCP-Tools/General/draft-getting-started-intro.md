@@ -1,9 +1,9 @@
 ---
 title: "What is the Model Context Protocol (MCP)? - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"
+source_url: "https://modelcontextprotocol.io/docs/2025-11-25/getting-started/intro"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-10T06:31:52Z"
-last_modified: "Mon, 09 Nov 2026 22:42:54 GMT"
+fetched_at: "2026-11-10T06:31:51Z"
+last_modified: "Tue, 10 Nov 2026 00:48:23 GMT"
 tags: ["cli", "mcp", "security"]
 ---
 

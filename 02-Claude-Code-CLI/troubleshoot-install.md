@@ -2,8 +2,8 @@
 title: "Troubleshoot installation and login - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshoot-install"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:38Z"
-last_modified: "Tue, 17 Nov 2026 03:16:18 GMT"
+fetched_at: "2026-11-25T06:24:46Z"
+last_modified: "Wed, 25 Nov 2026 06:19:29 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -54,7 +54,7 @@ Back to top
   - [npm ENOTEMPTY error during update or reinstall](#npm-enotempty-during-update-or-reinstall)
 - [Login and authentication](#login-and-authentication)
   - [Reset your login](#reset-your-login)
-  - [OAuth error: Invalid code](#oauth-error-invalid-code)
+  - [That doesn’t look like the full code](#oauth-error-invalid-code)
   - [403 Forbidden after login](#403-forbidden-after-login)
   - [Claude Code access has not been granted for this account](#claude-code-access-has-not-been-granted-for-this-account)
   - [This organization has been disabled with an active subscription](#this-organization-has-been-disabled-with-an-active-subscription)
@@ -124,8 +124,9 @@ Match the error message or symptom you’re seeing to a fix:
 | On Windows, the install command prints script text and nothing installs | [Run the complete install command](#wrong-install-command-on-windows) |
 | `App unavailable in region` | Claude Code is not available in your country. See [supported countries](https://www.anthropic.com/supported-countries). |
 | `unable to get local issuer certificate` | [Configure corporate CA certificates](#tls-or-ssl-connection-errors) |
-| `OAuth error` or `403 Forbidden` | [Fix authentication](#login-and-authentication) |
+| `OAuth error`, `That doesn't look like the full code`, or `403 Forbidden` | [Fix authentication](#login-and-authentication) |
 | `Claude Code access has not been granted for this account` | [Get a role that includes Claude Code](#claude-code-access-has-not-been-granted-for-this-account) |
+| `That code wasn't accepted` | Sign in again and paste the new code |
 | `Unable to connect to Anthropic services` during setup | See [Unable to connect to Anthropic services](errors.md#unable-to-connect-to-anthropic-services) in the Error reference |
 | `Could not load the default credentials` or `Could not load credentials from any providers` | [Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry credentials](#bedrock-agent-platform-or-foundry-credentials-not-loading) |
 | `ChainedTokenCredential authentication failed` or `CredentialUnavailableError` | [Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry credentials](#bedrock-agent-platform-or-foundry-credentials-not-loading) |
@@ -133,7 +134,7 @@ Match the error message or symptom you’re seeing to a fix:
 
 If your issue isn’t listed, work through the diagnostic checks below to narrow down the cause.
 
-If you’d rather skip the terminal entirely, the [Claude Code Desktop app](../16-Mobile-Desktop/desktop-quickstart.md) lets you install and use Claude Code through a graphical interface. Download it for [macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect?utm_source=claude_code&utm_medium=docs) or [Windows](https://claude.com/download?utm_source=claude_code&utm_medium=docs) and start coding without any command-line setup. On Linux, install the app with apt by following the [Linux install instructions](../16-Mobile-Desktop/desktop-linux.md).
+If you’d rather skip the terminal entirely, the [Claude Code Desktop app](../16-Mobile-Desktop/desktop-quickstart.md) lets you install and use Claude Code through a graphical interface. Download it for [macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=docs) or [Windows](https://claude.ai/claude-code/desktop-download?platform=win&utm_source=claude_code&utm_medium=docs) and start coding without any command-line setup. On Linux, install the app with apt by following the [Linux install instructions](../16-Mobile-Desktop/desktop-linux.md).
 
 ## [](#run-diagnostic-checks)Run diagnostic checks
 
@@ -322,7 +323,7 @@ If this prints `claude not found`, a `no claude in` line, or nothing, no `claude
 ls -la ~/.local/bin/claude
 ```
 
-A native install shows a symlink into `~/.local/share/claude/versions/`. A script or a symlink you created yourself at this path is a custom launcher, which [auto-update leaves in place](../01-Getting-Started/setup.md#auto-updates).If either `ls` command prints `No such file or directory`, that’s not an error. It means nothing is installed at that location, so move on to the next check.
+A native install shows a symlink into `~/.local/share/claude/versions/`. If you put your own launcher at this path, see [Custom launchers](../01-Getting-Started/setup.md#custom-launchers).If either `ls` command prints `No such file or directory`, that’s not an error. It means nothing is installed at that location, so move on to the next check.
 
 ```python
 ls -la ~/.claude/local/
@@ -796,9 +797,9 @@ For any other fatal signal, and for exit code 137 on macOS, the script prints `I
 
 ### [](#install-hangs-in-docker)Install hangs in Docker
 
-When installing Claude Code in a Docker container, installing as root into `/` can cause hangs. **Solutions:**
+**Solutions:**
 
-1.  **Set a working directory** before running the installer. When run from `/`, the installer scans the entire filesystem, which causes excessive memory usage. Setting `WORKDIR` limits the scan to a small directory:
+1.  **Set a working directory** before running the installer:
 
     ``` shiki
     WORKDIR /tmp
@@ -1070,9 +1071,9 @@ When login fails and the cause isn’t clear, a clean re-authentication resolves
 
 If the browser doesn’t open automatically during login, press `c` to copy the OAuth URL to your clipboard, then paste it into a browser manually. This also works when the URL wraps across lines in a narrow or SSH terminal and can’t be clicked directly.
 
-### [](#oauth-error-invalid-code)OAuth error: Invalid code
+### [](#oauth-error-invalid-code)That doesn’t look like the full code
 
-If you see `OAuth error: Invalid code. Please make sure the full code was copied`, the login code expired or was truncated during copy-paste. **Solutions:**
+If you see `That doesn't look like the full code`, copy the whole login code from the browser, including the `#` in the middle, and paste it again. If you see `OAuth error: Invalid code. Please make sure the full code was copied`, the login code expired or was truncated during copy-paste. **Solutions:**
 
 - Press Enter to retry and complete the login quickly after the browser opens
 - Type `c` to copy the full URL if the browser doesn’t open automatically
@@ -1156,7 +1157,11 @@ If Claude Code prompts you to log in again after a session, your OAuth token may
 
 Check Keychain access
 
-Run `claude doctor` to check Keychain access. When the Keychain rejects writes, the report lists a warning that starts with `macOS Keychain is not writable`, followed by a suggested fix. When the report lists no Keychain warning, the Keychain is writable and you can skip to the last step.
+In the shell you run Claude Code from, run `claude doctor` and look for a warning that starts with `macOS Keychain is not writable`. What the report shows decides your next step:
+
+- **No such warning**: skip to the last step
+- **A warning whose fix says `Unlocking the Keychain won't help`**: follow that fix. If that shell is sandboxed, restart these steps outside the sandbox to move your login back
+- **A warning with another fix**: go on to the next step
 
 2
 
@@ -1228,3 +1233,9 @@ If none of the above resolves your issue:
 2.  If `claude --version` works but something else is wrong, run `claude doctor` for an automated diagnostic report
 3.  If you can start a session, use `/feedback` inside Claude Code to report the problem
 4.  If the problem is with your account rather than the install, such as a login loop, a subscription that isn’t recognized, or a disabled organization, contact Anthropic support: sign in at [claude.ai](https://claude.ai) (Console users: [platform.claude.com](../04-API-Reference/Other/playground.md)), click your initials in the lower left, and select **Get help**. See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the full flow.
+
+
+Monorepos and large repos
+
+
+Troubleshoot performance and stability

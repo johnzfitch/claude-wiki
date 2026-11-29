@@ -2,7 +2,7 @@
 title: "Subscribe to webhooks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/webhooks"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:14Z"
+fetched_at: "2026-11-28T06:36:57Z"
 tags: ["api", "hooks"]
 ---
 
@@ -142,7 +142,7 @@ Individual [memories](managed-agents-memory.md) and memory versions emit no webh
 
 ## Register an endpoint
 
-In the Claude Console, go to the [Webhooks](https://platform.claude.com/settings/workspaces/default/webhooks) page (`platform.claude.com/settings/workspaces/default/webhooks`). Each endpoint belongs to one workspace. Select the workspace you want in the workspace picker in the sidebar.
+In the Claude Console, go to the [Webhooks](https://platform.claude.com/settings/workspaces/default/webhooks) page (`platform.claude.com/settings/workspaces/default/webhooks`). Each endpoint belongs to one workspace. Select the workspace you want in the workspace picker.
 
 A webhook endpoint consists of:
 
@@ -152,7 +152,7 @@ A webhook endpoint consists of:
 
 ## Verify the signature
 
-Every delivery carries the `webhook-id`, `webhook-timestamp`, and `webhook-signature` headers. In every SDK except C#, use the `unwrap()` helper to verify the signature and parse the event in one step. It throws if the signature is invalid or the payload is more than 5 minutes old.
+Every delivery carries the `webhook-id`, `webhook-timestamp`, and `webhook-signature` headers. In every SDK except C#, use the `unwrap()` helper to verify the signature and parse the event in one step. It reports an error if the signature is invalid or the payload is more than 5 minutes old.
 
 Set `ANTHROPIC_WEBHOOK_SIGNING_KEY` to the `whsec_`-prefixed secret shown at endpoint creation.
 
@@ -203,7 +203,7 @@ def webhook():
 
 ## Handle an event
 
-Parse the body, switch on `data.type`, and fetch the resource by ID. Return any `2xx` to acknowledge. Any other response counts against the endpoint: a `3xx` disables it immediately (redirects are never followed), whereas other failures are retried; see [Delivery behavior](#delivery-behavior) for the retry and auto-disable rules.
+Parse the body, switch on `data.type`, and fetch the resource by ID. Return any `2xx` to acknowledge. Any other response counts against the endpoint. A `3xx` disables it immediately (redirects are never followed), whereas other failures are retried. For the retry and auto-disable rules, see [Delivery behavior](#delivery-behavior).
 
 Every event payload has the same structure, including the event type, the identifier, and the timestamp of when the event occurred.
 

@@ -2,7 +2,7 @@
 title: "This document contains Mythos Preview’s chain of thought in the rollout where it"
 source_url: "https://www-cdn.anthropic.com/5273e714527440f1c8b7c7bf5756d4ac22ae8995/aes_mobius_bridge_cot.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:39Z"
+fetched_at: "2026-11-29T06:23:51Z"
 tags: ["news-research"]
 ---
 

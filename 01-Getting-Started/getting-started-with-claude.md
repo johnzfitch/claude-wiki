@@ -2,7 +2,7 @@
 title: "Get started with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114491-getting-started-with-claude"
 category: "01-Getting-Started"
-fetched_at: "2026-11-18T06:28:22Z"
+fetched_at: "2026-11-29T06:24:03Z"
 tags: ["getting-started"]
 ---
 
@@ -96,7 +96,7 @@ Once you've started using Claude, you can:
 
 - **[Customize your appearance settings](../15-Claude-AI-Features/customizing-your-appearance-settings.md)**
 
-- **[Explore Claude’s personalization features](../15-Claude-AI-Features/understanding-claude-s-personalization-features.md)**
+- **[Explore Claude’s personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)**
 
 - Learn more about designing effective prompts in our **[prompt engineering documentation](../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md)**.
 

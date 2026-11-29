@@ -2,9 +2,9 @@
 title: "Tools - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/draft/server/tools"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:28:03Z"
-last_modified: "Mon, 09 Nov 2026 22:44:32 GMT"
-tags: ["mcp", "mcp-spec"]
+fetched_at: "2026-11-25T06:25:28Z"
+last_modified: "Tue, 24 Nov 2026 22:41:40 GMT"
+tags: ["mcp", "mcp-spec", "security"]
 ---
 
 ## On this page
@@ -49,12 +49,9 @@ Copy pageCopy page
 
 The Model Context Protocol (MCP) allows servers to expose tools that can be invoked by language models. Tools enable models to interact with external systems, such as querying databases, calling APIs, or performing computations. Each tool is uniquely identified by a name and includes metadata describing its schema.
 
-For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#meta).
+For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#_meta).
 
-
-[​](#user-interaction-model)
-
-User Interaction Model
+## [](#user-interaction-model)User Interaction Model
 
 Tools in MCP are designed to be **model-controlled**, meaning that the language model can discover and invoke tools automatically based on its contextual understanding and the user’s prompts. However, implementations are free to expose tools through any interface pattern that suits their needs—the protocol itself does not mandate any specific user interaction model.
 
@@ -64,10 +61,7 @@ For trust & safety and security, there **SHOULD** always be a human in the loop 
 - Insert clear visual indicators when tools are invoked
 - Present confirmation prompts to the user for operations, to ensure a human is in the loop
 
-
-[​](#capabilities)
-
-Capabilities
+## [](#capabilities)Capabilities
 
 Servers that support tools **MUST** declare the `tools` capability:
 
@@ -83,15 +77,9 @@ Servers that support tools **MUST** declare the `tools` capability:
 
 `listChanged` indicates whether the server will emit notifications when the list of available tools changes. Servers that declare the `tools` capability **MUST** respond to `tools/list` requests with the set of tools currently available to the requesting client. This set **MAY** be empty and **MAY** change over time (see [List Changed Notification](#list-changed-notification)), but **MUST NOT** vary per-connection or as a side effect of other requests on the connection. The set **MAY** vary by the authorization presented on the request — for example, returning only the tools the caller’s granted scopes permit — since credentials are per-request input, not connection state. Servers **SHOULD** return tools in a deterministic order (i.e., the same ordering across requests when the underlying set of tools has not changed). Deterministic ordering enables clients to reliably cache the tool list and improves LLM prompt cache hit rates when tools are included in model context.
 
+## [](#protocol-messages)Protocol Messages
 
-[​](#protocol-messages)
-
-Protocol Messages
-
-
-[​](#listing-tools)
-
-Listing Tools
+### [](#listing-tools)Listing Tools
 
 To discover available tools, clients send a `tools/list` request. This operation supports [pagination](draft-server-utilities-pagination.md) and [caching](2026-07-28-server-utilities-caching.md). **Request:**
 
@@ -145,10 +133,7 @@ To discover available tools, clients send a `tools/list` request. This operation
 }
 ```
 
-
-[​](#calling-tools)
-
-Calling Tools
+### [](#calling-tools)Calling Tools
 
 To invoke a tool, clients send a `tools/call` request: **Request:**
 
@@ -185,10 +170,7 @@ To invoke a tool, clients send a `tools/call` request: **Request:**
 }
 ```
 
-
-[​](#input-required-tool-results)
-
-Input Required Tool Results
+### [](#input-required-tool-results)Input Required Tool Results
 
 Servers **MAY** respond to `tools/call` with an [`InputRequiredResult`](draft-basic-patterns-mrtr.md#inputrequiredresult) to indicate that additional input is needed before the tool call can be completed. This follows the [multi round-trip requests](draft-basic-patterns-mrtr.md#multi-round-trip-requests) mechanism. When retrying the request with input responses, clients include `inputResponses` and, if provided by the server, `requestState` in the request parameters: **Input Required Response:**
 
@@ -246,40 +228,33 @@ Servers **MAY** respond to `tools/call` with an [`InputRequiredResult`](draft-ba
 
 Note that the JSON-RPC `id` **MUST** be different between the initial request and the retry.
 
-
-[​](#list-changed-notification)
-
-List Changed Notification
+### [](#list-changed-notification)List Changed Notification
 
 When the list of available tools changes, servers that declared the `listChanged` capability **SHOULD** send a notification to clients that have opened a [`subscriptions/listen`](2026-07-28-basic-patterns-subscriptions.md) stream with `toolsListChanged: true`:
 
 ```python
 {
   "jsonrpc": "2.0",
-  "method": "notifications/tools/list_changed"
+  "method": "notifications/tools/list_changed",
+  "params": {
+    "_meta": {
+      "io.modelcontextprotocol/subscriptionId": "listen-1"
+    }
+  }
 }
 ```
 
+## [](#message-flow)Message Flow
 
-[​](#message-flow)
+## [](#data-types)Data Types
 
-Message Flow
-
-
-[​](#data-types)
-
-Data Types
-
-
-[​](#tool)
-
-Tool
+### [](#tool)Tool
 
 A tool definition includes:
 
 - `name`: Unique identifier for the tool
 - `title`: Optional human-readable name of the tool for display purposes.
-- `description`: Human-readable description of functionality
+- `description`: Optional human-readable description of functionality
 - `icons`: Optional array of icons for display in user interfaces
 - `inputSchema`: JSON Schema defining expected parameters
   - Follows the [JSON Schema usage guidelines](draft-basic.md#json-schema-usage)
@@ -296,10 +271,7 @@ A tool definition includes:
 
 For trust & safety and security, clients **MUST** consider tool annotations to be untrusted unless they come from trusted servers.
 
-
-[​](#tool-names)
-
-Tool Names
+#### [](#tool-names)Tool Names
 
 - Tool names **SHOULD** be between 1 and 128 characters in length (inclusive).
 - Tool names **SHOULD** be considered case-sensitive.
@@ -313,10 +285,7 @@ Tool Names
 
 Tool name uniqueness is scoped to a single server. Clients or proxies that aggregate tools from multiple servers **MAY** encounter naming collisions (for example, two servers each exposing a `search` tool) and **SHOULD** implement a disambiguation strategy such as prefixing tool names with a server identifier.The server `name` (from `serverInfo`) is not guaranteed to be unique across servers and **SHOULD NOT** be relied upon for disambiguation.
 
-
-[​](#x-mcp-header)
-
-x-mcp-header
+#### [](#x-mcp-header)x-mcp-header
 
 The `x-mcp-header` extension property allows servers to designate specific tool parameters to be mirrored into HTTP headers when using the [Streamable HTTP transport](draft-basic-transports-streamable-http.md#custom-headers-from-tool-parameters). This enables network intermediaries (load balancers, proxies, WAFs) to route and process requests based on parameter values without parsing the request body. The `x-mcp-header` property is placed directly within the JSON Schema of the property to be mirrored. Its value specifies the name portion of the resulting `Mcp-Param-{name}` HTTP header. **Constraints on `x-mcp-header` values:**
 
@@ -355,19 +324,13 @@ In this example, when the tool is called with `"region": "us-west1"`, the client
 
 Server developers **SHOULD NOT** mark sensitive parameters (passwords, API keys, tokens, PII) with `x-mcp-header`, as header values are visible to network intermediaries.
 
-
-[​](#tool-result)
-
-Tool Result
+### [](#tool-result)Tool Result
 
 Tool results may contain [**structured**](#structured-content) or **unstructured** content. **Unstructured** content is returned in the `content` field of a result, and can contain multiple content items of different types:
 
 All content types (text, image, audio, resource links, and embedded resources) support optional [annotations](2026-07-28-server-resources.md#annotations) that provide metadata about audience, priority, and modification times. This is the same annotation format used by resources and prompts.
 
-
-[​](#text-content)
-
-Text Content
+#### [](#text-content)Text Content
 
 ```python
 {
@@ -376,10 +339,7 @@ Text Content
 }
 ```
 
-
-[​](#image-content)
-
-Image Content
+#### [](#image-content)Image Content
 
 ```python
 {
@@ -393,10 +353,7 @@ Image Content
 }
 ```
 
-
-[​](#audio-content)
-
-Audio Content
+#### [](#audio-content)Audio Content
 
 ```python
 {
@@ -406,10 +363,7 @@ Audio Content
 }
 ```
 
-
-[​](#resource-links)
-
-Resource Links
+#### [](#resource-links)Resource Links
 
 A tool **MAY** return links to [Resources](2026-07-28-server-resources.md), to provide additional context or data. In this case, the tool will return a URI that can be subscribed to or fetched by the client:
 
@@ -427,10 +381,7 @@ Resource links support the same [Resource annotations](2026-07-28-server-resourc
 
 Resource links returned by tools are not guaranteed to appear in the results of a `resources/list` request.
 
-
-[​](#embedded-resources)
-
-Embedded Resources
+#### [](#embedded-resources)Embedded Resources
 
 [Resources](2026-07-28-server-resources.md) **MAY** be embedded to provide additional context or data using a suitable [URI scheme](2026-07-28-server-resources.md#common-uri-schemes). Servers that use embedded resources **SHOULD** implement the `resources` capability:
 
@@ -452,19 +403,13 @@ Embedded Resources
 
 Embedded resources support the same [Resource annotations](2026-07-28-server-resources.md#annotations) as regular resources to help clients understand how to use them.
 
-
-[​](#structured-content)
-
-Structured Content
+#### [](#structured-content)Structured Content
 
 **Structured** content is returned as a JSON value in the `structuredContent` field of a result. This can be any JSON value (object, array, string, number, boolean, or null) that conforms to the tool’s `outputSchema` if one is defined. For backwards compatibility, a tool that returns structured content SHOULD also return the serialized JSON in a TextContent block.
 
 `structuredContent` is server-produced result data and is unrelated to LLM “structured outputs” (schema-constrained model generation).
 
-
-[​](#output-schema)
-
-Output Schema
+#### [](#output-schema)Output Schema
 
 Tools may also provide an output schema for validation of structured results. If an output schema is provided:
 
@@ -587,15 +532,9 @@ Providing an output schema helps clients and LLMs understand and properly handle
 - Guiding clients and LLMs to properly parse and utilize the returned data
 - Supporting better documentation and developer experience
 
+### [](#schema-examples)Schema Examples
 
-[​](#schema-examples)
-
-Schema Examples
-
-
-[​](#tool-with-default-2020-12-schema)
-
-Tool with default 2020-12 schema:
+#### [](#tool-with-default-2020-12-schema)Tool with default 2020-12 schema:
 
 ```python
 {
@@ -612,10 +551,7 @@ Tool with default 2020-12 schema:
 }
 ```
 
-
-[​](#tool-with-explicit-draft-07-schema)
-
-Tool with explicit draft-07 schema:
+#### [](#tool-with-explicit-draft-07-schema)Tool with explicit draft-07 schema:
 
 ```python
 {
@@ -633,10 +569,7 @@ Tool with explicit draft-07 schema:
 }
 ```
 
-
-[​](#tool-with-no-parameters)
-
-Tool with no parameters:
+#### [](#tool-with-no-parameters)Tool with no parameters:
 
 ```python
 {
@@ -649,10 +582,7 @@ Tool with no parameters:
 }
 ```
 
-
-[​](#stateful-tools)
-
-Stateful Tools
+## [](#stateful-tools)Stateful Tools
 
 This section is non-normative guidance for tool design. The protocol has no concept of a state handle; from the wire’s perspective a handle is an ordinary string in a tool result and an ordinary argument to subsequent tool calls.
 
@@ -682,10 +612,7 @@ The model is responsible for carrying `basket_id` forward; the server stores the
 - **Lifetime.** Because handles outlive any single connection, the server’s retention policy should be stated in the creation tool’s description (e.g., “baskets expire after 24 hours of inactivity”) so the model can see it when deciding to create state.
 - **Expiry errors.** A call against an expired or unknown handle should return a tool execution error that says so, so the model can recover by creating a new one.
 
-
-[​](#error-handling)
-
-Error Handling
+## [](#error-handling)Error Handling
 
 Tools use two error reporting mechanisms:
 
@@ -732,10 +659,7 @@ Tools use two error reporting mechanisms:
 
 Clients **MAY** provide protocol errors to language models, though these are less likely to result in successful recovery. Clients **SHOULD** provide tool execution errors to language models to enable self-correction.
 
-
-[​](#security-considerations)
-
-Security Considerations
+## [](#security-considerations)Security Considerations
 
 1.  Servers **MUST**:
     - Validate all tool inputs
@@ -746,6 +670,6 @@ Security Considerations
     - Prompt for user confirmation on sensitive operations
     - Show tool inputs to the user before calling the server, to avoid malicious or accidental data exfiltration
     - Validate tool results before passing to LLM
-    - Follow the [`$ref` resolution requirements](https://modelcontextprotocol.io/specification/draft/basic/index#ref-resolution) when validating tool inputs and outputs against `inputSchema` and `outputSchema`
+    - Follow the [`$ref` resolution requirements](https://modelcontextprotocol.io/specification/draft/basic/index#$ref-resolution) when validating tool inputs and outputs against `inputSchema` and `outputSchema`
     - Implement timeouts for tool calls
     - Log tool usage for audit purposes

@@ -2,7 +2,7 @@
 title: "RBAC Roles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/rbac_roles"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:36:22Z"
+fetched_at: "2026-11-28T06:35:51Z"
 tags: ["api"]
 ---
 

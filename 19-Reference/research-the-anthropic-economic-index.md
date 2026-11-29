@@ -2,9 +2,11 @@
 title: "Introducing the Anthropic Economic Index \\ Anthropic"
 source_url: "https://www.anthropic.com/research/the-anthropic-economic-index"
 category: "19-Reference"
-fetched_at: "2026-10-24T06:26:21Z"
+fetched_at: "2026-11-19T06:24:27Z"
 tags: ["news-research", "search"]
 ---
+
+### 01Mapping AI usage across the labor market
 
 # The Anthropic Economic Index
 
@@ -15,23 +17,20 @@ tags: ["news-research", "search"]
 - [03Conclusions and future research](#conclusions-and-future-research)
 - [04Open data and call for input](#open-data-and-call-for-input)
 
-- Published
+Published  
+Feb 10, 2025
 
-  Feb 10, 2025
+Team  
+[Societal Impacts](team-societal-impacts.md)
 
-- Team
+Topics  
+- [Economic Index](https://www.anthropic.com/search?topic=economic-index)
+- [Labor market](https://www.anthropic.com/search?topic=labor-market)
+- [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
+- [Open source](https://www.anthropic.com/search?topic=open-source)
+- [Productivity](https://www.anthropic.com/search?topic=productivity)
 
-  [Economics](team-economics.md)
-
-- Topics
-
-  - [Economic Index](https://www.anthropic.com/search?topic=economic-index)
-  - [Labor market](https://www.anthropic.com/search?topic=labor-market)
-  - [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
-  - [Open source](https://www.anthropic.com/search?topic=open-source)
-  - [Productivity](https://www.anthropic.com/search?topic=productivity)
-
-  See more...
+See more...
 
 Related articles
 
@@ -69,7 +68,7 @@ Certain tasks lend themselves better to being automated or augmented by a new te
 
 ### Using Clio to match AI use to tasks
 
-This research was made possible by Claude insights and observations, or "[Clio](clio.md)", an automated analysis tool that allows us to analyze conversations with Claude while preserving user privacy^([1](#footnote-1)). We used Clio on a dataset of approximately one million conversations with Claude (specifically, Free and Pro conversations on [Claude.ai](http://claude.ai)), and used it to organize the conversations by occupational task.
+This research was made possible by Claude insights and observations, or "[Clio](clio.md)", an automated analysis tool that allows us to analyze conversations with Claude while preserving user privacy^([^1]). We used Clio on a dataset of approximately one million conversations with Claude (specifically, Free and Pro conversations on [Claude.ai](http://claude.ai)), and used it to organize the conversations by occupational task.
 
 We chose tasks according to the classification made by the U.S. Department of Labor, which maintains a database of around 20,000 specific work-related tasks called the Occupational Information Network, or [O\*NET](https://www.onetonline.org/). Clio matched each conversation with the O\*NET task that best represented the role of the AI in the conversation (the process is summarized in the figure below). We then followed the O\*NET scheme for grouping the tasks into the occupations they best represented, and the occupations into a small set of overall categories: *education and library,* *business and financial,* and so on.
 
@@ -139,3 +138,5 @@ We appreciate the productive comments and discussion on early findings and draft
 ### Acknowledgements
 
 We appreciate the productive comments and discussion on early findings and drafts of the paper from Jonathon Hazell, Anders Humlum, Molly Kinder, Anton Korinek, Benjamin Krause, Michael Kremer, John List, Ethan Mollick, Lilach Mollick, Arjun Ramani, Will Rinehart, Robert Seamans, Michael Webb, and Chenzi Xu.
+
+[^1]:

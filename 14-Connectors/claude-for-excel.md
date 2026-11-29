@@ -2,7 +2,7 @@
 title: "Claude for Microsoft 365 | Claude by Anthropic"
 source_url: "https://www.claude.com/claude-for-powerpoint"
 category: "14-Connectors"
-fetched_at: "2026-11-18T06:27:25Z"
+fetched_at: "2026-11-29T06:23:01Z"
 tags: ["connectors"]
 ---
 

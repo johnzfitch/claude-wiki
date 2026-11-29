@@ -2,7 +2,7 @@
 title: "Plugin Marketplaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:44Z"
+fetched_at: "2026-11-26T06:25:01Z"
 tags: ["api"]
 ---
 
@@ -72,7 +72,7 @@ BetaPluginMarketplace object{ type: "plugin_marketplace", id, created_at, 7 more
 
 
 
-BetaPluginMarketplaceValidationPluginError object{ error, error_code, name }
+BetaPluginMarketplaceValidationPluginErrorObject object{ error, error_code, name }
 
 
 

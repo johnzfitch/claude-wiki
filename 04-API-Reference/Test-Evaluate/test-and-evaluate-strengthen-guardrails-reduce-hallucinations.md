@@ -2,7 +2,7 @@
 title: "Reduce hallucinations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-11-13T06:37:04Z"
+fetched_at: "2026-11-28T06:35:58Z"
 tags: ["api"]
 ---
 
@@ -30,7 +30,7 @@ User
 
 
 
-``` block
+```
 As our M&A advisor, analyze this report on the potential acquisition of AcmeCo by ExampleCorp.
 
 <report>
@@ -48,7 +48,7 @@ User
 
 
 
-``` block
+```
 As our Data Protection Officer, review this updated privacy policy for GDPR and CCPA compliance.
 <policy>
 {{POLICY}}
@@ -67,7 +67,7 @@ User
 
 
 
-``` block
+```
 Draft a press release for our new cybersecurity product, AcmeSecurity Pro, using only information from these product briefs and market reports.
 <documents>
 {{DOCUMENTS}}

@@ -1,12 +1,14 @@
 ---
 title: "Use Claude Code (local mode) and Claude Cowork (local mode) on a HIPAA-ready Enterprise plan | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/17318731-use-claude-code-local-mode-and-claude-cowork-local-mode-on-a-hipaa-ready-enterprise-plan"
+source_url: "https://support.claude.com/en/articles/17318731"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-18T06:28:08Z"
+fetched_at: "2026-11-29T06:23:38Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # Use Claude Code (local mode) and Claude Cowork (local mode) on a HIPAA-ready Enterprise plan
+
+October 20, 2026
 
 
 The HIPAA configuration is an organization setting on Enterprise plans. It brings local Claude Code and Claude Cowork sessions under your Business Associate Agreement (BAA) with Anthropic. Cloud sessions, including Claude Code sessions in the cloud and Cowork in the cloud, aren't covered. This article calls them Claude Code (local mode) and Cowork (local mode). They run in one of these places:

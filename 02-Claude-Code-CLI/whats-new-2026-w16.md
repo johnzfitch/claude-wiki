@@ -43,7 +43,7 @@ Claude Code
 > /schedule daily PR review at 9am
 ```
 
-[Routines guide](web-scheduled-tasks.md)
+[Routines guide](code-claude-com-web-scheduled-tasks.md)
 
 /usage breakdownCLI
 

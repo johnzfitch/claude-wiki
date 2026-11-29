@@ -2,7 +2,7 @@
 title: "Query compliance activities - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/activities/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:26:08Z"
+fetched_at: "2026-11-24T06:26:08Z"
 tags: ["api"]
 ---
 
@@ -38,7 +38,7 @@ The tenant is the caller's parent organization, or — for an organization with 
 
 
 
-activity_types: optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 589 more
+activity_types: optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 637 more
 
 
 
@@ -134,6 +134,12 @@ This activity type is retired: this feed no longer records age verifications. Ac
 
 Anonymous mobile login was attempted.
 
+"anthropic_access"
+
+
+
+An Anthropic employee accessed customer data under a permitted access reason.
+
 "api_key_created"
 
 
@@ -151,6 +157,12 @@ Audit log export file was accessed/downloaded via signed URL.
 
 
 Audit log export was initiated.
+
+"billing_detail_updated"
+
+
+
+A member changed one of the organization's billing details from Billing settings (set or removed a value, or accepted or declined a change Anthropic proposed); the value itself is not included.
 
 "billing_emails_updated"
 
@@ -362,6 +374,18 @@ A Claude Code session was created. A session is one coding interaction with Clau
 
 A Claude Code session was deleted.
 
+"ccr_session_feedback_submitted"
+
+
+
+A user sent feedback on a Claude Code session to Anthropic with part of the session's transcript, or with the ID of a model response in it; not every such report produces this activity.
+
+"ccr_session_file_added"
+
+
+
+A user added a file to a Claude Code session; not every file added to a session produces this activity.
+
 "ccr_session_updated"
 
 
@@ -391,6 +415,18 @@ Comment activity on a published artifact: a comment was added, a thread's resolv
 
 
 An artifact's comments were viewed.
+
+"claude_artifact_connector_share_created"
+
+
+
+A member turned on Live sharing for one of their connectors on an artifact. The calls they approved run with their access when other people view the artifact, as the organization's sharing settings allow. Results can be saved in the artifact.
+
+"claude_artifact_connector_share_revoked"
+
+
+
+A member's share of a connector (MCP server) on an artifact was revoked, so the artifact no longer runs that connector's calls with the member's access; the actor is whoever revoked it, or the system when the sharing member was found to have view access only. A share can also stop working, for a time or for good, with no such record: for example when the artifact is deleted (see claude_published_artifact_deleted), when the member removes the connector or their account is removed, when the sharing member has not opened the artifact for a long time, when the sharing member no longer has direct access to the artifact, or when an administrator turns Live sharing off.
 
 "claude_artifact_created"
 
@@ -794,6 +830,24 @@ Command was deleted.
 
 Command was replaced.
 
+"claude_directory_domain_added"
+
+
+
+An organization added a domain name it intends to prove it controls; this is separate from the organization's email domains.
+
+"claude_directory_domain_checked"
+
+
+
+A check was made of whether an organization controls a domain name it added; this is separate from the organization's email domains.
+
+"claude_directory_domain_removed"
+
+
+
+An organization removed a domain name it had added; this is separate from the organization's email domains. Also recorded when an organization adds again a domain name that it did not prove in the time allowed: the name is removed and added anew, so a `claude_directory_domain_added` record for the same name is created just after this one.
+
 "claude_enterprise_upgrade_credit_updated"
 
 
@@ -907,6 +961,24 @@ A Smart Report was renamed, by an organization admin or by the delegate who ran 
 
 
 An organization admin, or the delegate who ran the report (a member the organization allowed to run reports on a limited scope), changed who a Smart Report is shared with: the organization members who may open the report by link, and whether they may open the rendering that attributes findings to individual members.
+
+"claude_insights_report_template_created"
+
+
+
+An organization admin saved a new Smart Reports template that reports can be started from.
+
+"claude_insights_report_template_deleted"
+
+
+
+An organization admin permanently deleted one of the organization's Smart Reports templates; reports already started from it are kept.
+
+"claude_insights_report_template_updated"
+
+
+
+An organization admin saved changes to one of the organization's Smart Reports templates.
 
 "claude_insights_report_triggered"
 
@@ -1488,6 +1560,42 @@ Domain capture claim initiated over personal accounts on verified domains.
 
 Non-admin member submitted an invite request for a new org member.
 
+"environment_archived"
+
+
+
+An environment was archived.
+
+"environment_created"
+
+
+
+An environment was created.
+
+"environment_deleted"
+
+
+
+An environment was deleted.
+
+"environment_token_minted"
+
+
+
+An environment access token, which the Claude Console calls an environment key, was generated.
+
+"environment_token_revoked"
+
+
+
+An environment access token, which the Claude Console calls an environment key, was revoked.
+
+"environment_updated"
+
+
+
+An environment was updated.
+
 "extra_usage_billing_enabled"
 
 
@@ -1684,7 +1792,7 @@ An RBAC group's visibility policy was updated.
 
 
 
-The organization's Inference hooks circuit breaker tripped automatically: calls to the organization's Inference hooks endpoint crossed a failure threshold, and inspection was suspended to protect live traffic. While tripped, requests are handled according to the organization's failure handling setting — allowed through uninspected (fail open) or rejected (fail closed) — and no per-request Inference hooks activities are recorded. Inspection turns back on by itself once the organization's Inference hooks endpoint returns a valid allow or deny answer to Anthropic's test request again, at least 10 minutes after the trip. An administrator can also end the tripped state by re-enabling Inference hooks inspection. If an administrator saves the Inference hooks settings after the trip (even without changing anything) or generates a new signing secret, inspection no longer turns back on by itself and stays off until an administrator re-enables it.
+The organization's Inference hooks circuit breaker tripped automatically: calls to the organization's Inference hooks endpoint crossed a failure threshold, and inspection was suspended to protect live traffic. While tripped, requests are handled according to the organization's failure handling setting — allowed through uninspected (fail open) or rejected (fail closed) — and no per-request Inference hooks activities are recorded. Inspection turns back on by itself once the organization's Inference hooks endpoint returns a valid allow or deny answer to Anthropic's test request again, at least 3 minutes after the trip. An administrator can also end the tripped state by re-enabling Inference hooks inspection. If an administrator saves the Inference hooks settings after the trip (even without changing anything) or generates a new signing secret, inspection no longer turns back on by itself and stays off until an administrator re-enables it.
 
 "inference_hooks_config_deleted"
 
@@ -1812,11 +1920,29 @@ Admin removed the GitHub push webhook for a marketplace.
 
 Admin provisioned a GitHub push webhook for a marketplace.
 
+"mcp_directory_server_created"
+
+
+
+The organization created a draft MCP directory listing.
+
+"mcp_directory_server_deleted"
+
+
+
+The organization deleted its MCP directory listing.
+
 "mcp_directory_server_published"
 
 
 
 The organization published its approved MCP directory listing.
+
+"mcp_directory_server_updated"
+
+
+
+The organization changed its MCP directory listing.
 
 "mcp_server_created"
 
@@ -1829,6 +1955,12 @@ An MCP server was added to the organization.
 
 
 An MCP server was removed from the organization.
+
+"mcp_server_managed_auth_issuer_registered"
+
+
+
+An administrator asked an MCP server's authorization server to trust an identity issuer for the organization's enterprise managed authorization (auto-connect); the event is recorded whether the server accepted the request, refused it or gave no clear answer. Most attempts that ended before Claude tried to send the request, for example because the administrator declined at the authorization server's sign-in page, are not recorded, and rarely an attempt that got further may also go unrecorded.
 
 "mcp_server_managed_auth_token_exchanged"
 
@@ -1859,6 +1991,12 @@ The permission restriction for an MCP tool was set or cleared.
 
 
 Organization analytics_api capability was enabled or disabled.
+
+"org_ban_appeal_submitted"
+
+
+
+A member asked Anthropic to review a ban on the organization.
 
 "org_bulk_delete_initiated"
 
@@ -2172,6 +2310,36 @@ A CMEK external key config was updated.
 
 A CMEK external key config was validated against the customer's KMS.
 
+"org_external_storage_activated"
+
+
+
+An organization activated its External Storage after the storage passed verification.
+
+"org_external_storage_created"
+
+
+
+An organization registered a storage bucket it owns as External Storage.
+
+"org_external_storage_deleted"
+
+
+
+An organization deleted its External Storage.
+
+"org_external_storage_draining"
+
+
+
+External Storage began draining: the workspace update or archive that detached it left no workspace using it. Once that detach takes effect, no new data goes to the storage's bucket; the data already in the bucket is kept until it expires.
+
+"org_external_storage_updated"
+
+
+
+An organization updated its External Storage.
+
 "org_hipaa_artifacts_terms_accepted"
 
 
@@ -2351,6 +2519,12 @@ Organization members list was exported as CSV.
 
 
 An organization or role default model setting was changed by an administrator.
+
+"org_model_low_agentic_mode_updated"
+
+
+
+An administrator turned efficient mode for unified Chat and Cowork on or off for an organization or a role.
 
 "org_parent_join_proposal_created"
 
@@ -2598,6 +2772,12 @@ A parent-organization admin role was granted or changed for a user.
 
 Parent organization settings were updated.
 
+"payment_method_removed"
+
+
+
+A saved payment method was removed from the organization.
+
 "payment_method_updated"
 
 
@@ -2765,6 +2945,18 @@ An attested mobile device attempted to exchange an Apple App Attest assertion fo
 
 
 The organization's API billing was upgraded to the prepaid plan.
+
+"platform_clearance_workspace_grant_request_cleared"
+
+
+
+A workspace's clearance grant request was removed.
+
+"platform_clearance_workspace_grant_request_set"
+
+
+
+A workspace's clearance grant request was created or updated.
 
 "platform_clearance_workspace_program_request_cleared"
 
@@ -2964,6 +3156,12 @@ A plugin directory submission was deleted on the API platform.
 
 A plugin directory submission was updated on the API platform.
 
+"platform_prepaid_credits_purchased"
+
+
+
+Prepaid credits were purchased for the organization.
+
 "platform_service_account_archived"
 
 
@@ -3058,7 +3256,7 @@ An org-level spend limit was removed.
 
 
 
-An org-level spend limit snooze/ignore state was changed.
+The amount of an org-level spend limit was changed, or the limit was snoozed or its snooze was removed.
 
 "platform_telemetry_destination_auto_disabled"
 
@@ -3108,6 +3306,78 @@ The Claude Code usage report was viewed.
 
 The messages usage report was viewed.
 
+"platform_vault_archived"
+
+
+
+A vault was archived on the API platform. Credentials stored in the vault were archived with it.
+
+"platform_vault_created"
+
+
+
+A vault was created on the API platform. Vaults are workspace-scoped containers that store credentials that agents use to access external tools.
+
+"platform_vault_credential_archived"
+
+
+
+A vault credential was archived on the API platform.
+
+"platform_vault_credential_created"
+
+
+
+A credential was added to a vault on the API platform.
+
+"platform_vault_credential_deleted"
+
+
+
+A vault credential was permanently deleted on the API platform.
+
+"platform_vault_credential_updated"
+
+
+
+A vault credential's settings were updated on the API platform.
+
+"platform_vault_deleted"
+
+
+
+A vault was permanently deleted on the API platform. Credentials stored in the vault were deleted with it.
+
+"platform_vault_updated"
+
+
+
+A vault's settings were updated on the API platform.
+
+"platform_webhook_endpoint_created"
+
+
+
+A webhook endpoint was created.
+
+"platform_webhook_endpoint_deleted"
+
+
+
+A webhook endpoint was deleted.
+
+"platform_webhook_endpoint_secret_updated"
+
+
+
+A webhook endpoint's signing secret was rotated. The previous secret was invalidated immediately.
+
+"platform_webhook_endpoint_updated"
+
+
+
+A webhook endpoint's configuration was updated.
+
 "platform_workspace_archived"
 
 
@@ -3119,6 +3389,18 @@ A workspace was archived.
 
 
 A workspace was created.
+
+"platform_workspace_external_storage_attached"
+
+
+
+External Storage was attached to a workspace. Once the attach takes effect, the prompts and completions Anthropic retains from the workspace go to the storage's bucket.
+
+"platform_workspace_external_storage_detached"
+
+
+
+External Storage was detached from a workspace, by an update that cleared or changed the workspace's storage, or by archiving the workspace.
 
 "platform_workspace_inference_data_retention_disabled"
 
@@ -3622,6 +3904,12 @@ A workspace-level API spend limit was created.
 
 A workspace-level API spend limit was deleted.
 
+"workspace_spend_limit_updated"
+
+
+
+The amount of a workspace-level API spend limit was changed.
+
 actor_ids: optional array of string
 
 
@@ -3688,7 +3976,7 @@ formatdate-time
 
 
 
-exclude_activity_types: optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 589 more
+exclude_activity_types: optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 637 more
 
 
 
@@ -3784,6 +4072,12 @@ This activity type is retired: this feed no longer records age verifications. Ac
 
 Anonymous mobile login was attempted.
 
+"anthropic_access"
+
+
+
+An Anthropic employee accessed customer data under a permitted access reason.
+
 "api_key_created"
 
 
@@ -3801,6 +4095,12 @@ Audit log export file was accessed/downloaded via signed URL.
 
 
 Audit log export was initiated.
+
+"billing_detail_updated"
+
+
+
+A member changed one of the organization's billing details from Billing settings (set or removed a value, or accepted or declined a change Anthropic proposed); the value itself is not included.
 
 "billing_emails_updated"
 
@@ -4012,6 +4312,18 @@ A Claude Code session was created. A session is one coding interaction with Clau
 
 A Claude Code session was deleted.
 
+"ccr_session_feedback_submitted"
+
+
+
+A user sent feedback on a Claude Code session to Anthropic with part of the session's transcript, or with the ID of a model response in it; not every such report produces this activity.
+
+"ccr_session_file_added"
+
+
+
+A user added a file to a Claude Code session; not every file added to a session produces this activity.
+
 "ccr_session_updated"
 
 
@@ -4041,6 +4353,18 @@ Comment activity on a published artifact: a comment was added, a thread's resolv
 
 
 An artifact's comments were viewed.
+
+"claude_artifact_connector_share_created"
+
+
+
+A member turned on Live sharing for one of their connectors on an artifact. The calls they approved run with their access when other people view the artifact, as the organization's sharing settings allow. Results can be saved in the artifact.
+
+"claude_artifact_connector_share_revoked"
+
+
+
+A member's share of a connector (MCP server) on an artifact was revoked, so the artifact no longer runs that connector's calls with the member's access; the actor is whoever revoked it, or the system when the sharing member was found to have view access only. A share can also stop working, for a time or for good, with no such record: for example when the artifact is deleted (see claude_published_artifact_deleted), when the member removes the connector or their account is removed, when the sharing member has not opened the artifact for a long time, when the sharing member no longer has direct access to the artifact, or when an administrator turns Live sharing off.
 
 "claude_artifact_created"
 
@@ -4444,6 +4768,24 @@ Command was deleted.
 
 Command was replaced.
 
+"claude_directory_domain_added"
+
+
+
+An organization added a domain name it intends to prove it controls; this is separate from the organization's email domains.
+
+"claude_directory_domain_checked"
+
+
+
+A check was made of whether an organization controls a domain name it added; this is separate from the organization's email domains.
+
+"claude_directory_domain_removed"
+
+
+
+An organization removed a domain name it had added; this is separate from the organization's email domains. Also recorded when an organization adds again a domain name that it did not prove in the time allowed: the name is removed and added anew, so a `claude_directory_domain_added` record for the same name is created just after this one.
+
 "claude_enterprise_upgrade_credit_updated"
 
 
@@ -4557,6 +4899,24 @@ A Smart Report was renamed, by an organization admin or by the delegate who ran 
 
 
 An organization admin, or the delegate who ran the report (a member the organization allowed to run reports on a limited scope), changed who a Smart Report is shared with: the organization members who may open the report by link, and whether they may open the rendering that attributes findings to individual members.
+
+"claude_insights_report_template_created"
+
+
+
+An organization admin saved a new Smart Reports template that reports can be started from.
+
+"claude_insights_report_template_deleted"
+
+
+
+An organization admin permanently deleted one of the organization's Smart Reports templates; reports already started from it are kept.
+
+"claude_insights_report_template_updated"
+
+
+
+An organization admin saved changes to one of the organization's Smart Reports templates.
 
 "claude_insights_report_triggered"
 
@@ -5138,6 +5498,42 @@ Domain capture claim initiated over personal accounts on verified domains.
 
 Non-admin member submitted an invite request for a new org member.
 
+"environment_archived"
+
+
+
+An environment was archived.
+
+"environment_created"
+
+
+
+An environment was created.
+
+"environment_deleted"
+
+
+
+An environment was deleted.
+
+"environment_token_minted"
+
+
+
+An environment access token, which the Claude Console calls an environment key, was generated.
+
+"environment_token_revoked"
+
+
+
+An environment access token, which the Claude Console calls an environment key, was revoked.
+
+"environment_updated"
+
+
+
+An environment was updated.
+
 "extra_usage_billing_enabled"
 
 
@@ -5334,7 +5730,7 @@ An RBAC group's visibility policy was updated.
 
 
 
-The organization's Inference hooks circuit breaker tripped automatically: calls to the organization's Inference hooks endpoint crossed a failure threshold, and inspection was suspended to protect live traffic. While tripped, requests are handled according to the organization's failure handling setting — allowed through uninspected (fail open) or rejected (fail closed) — and no per-request Inference hooks activities are recorded. Inspection turns back on by itself once the organization's Inference hooks endpoint returns a valid allow or deny answer to Anthropic's test request again, at least 10 minutes after the trip. An administrator can also end the tripped state by re-enabling Inference hooks inspection. If an administrator saves the Inference hooks settings after the trip (even without changing anything) or generates a new signing secret, inspection no longer turns back on by itself and stays off until an administrator re-enables it.
+The organization's Inference hooks circuit breaker tripped automatically: calls to the organization's Inference hooks endpoint crossed a failure threshold, and inspection was suspended to protect live traffic. While tripped, requests are handled according to the organization's failure handling setting — allowed through uninspected (fail open) or rejected (fail closed) — and no per-request Inference hooks activities are recorded. Inspection turns back on by itself once the organization's Inference hooks endpoint returns a valid allow or deny answer to Anthropic's test request again, at least 3 minutes after the trip. An administrator can also end the tripped state by re-enabling Inference hooks inspection. If an administrator saves the Inference hooks settings after the trip (even without changing anything) or generates a new signing secret, inspection no longer turns back on by itself and stays off until an administrator re-enables it.
 
 "inference_hooks_config_deleted"
 
@@ -5462,11 +5858,29 @@ Admin removed the GitHub push webhook for a marketplace.
 
 Admin provisioned a GitHub push webhook for a marketplace.
 
+"mcp_directory_server_created"
+
+
+
+The organization created a draft MCP directory listing.
+
+"mcp_directory_server_deleted"
+
+
+
+The organization deleted its MCP directory listing.
+
 "mcp_directory_server_published"
 
 
 
 The organization published its approved MCP directory listing.
+
+"mcp_directory_server_updated"
+
+
+
+The organization changed its MCP directory listing.
 
 "mcp_server_created"
 
@@ -5479,6 +5893,12 @@ An MCP server was added to the organization.
 
 
 An MCP server was removed from the organization.
+
+"mcp_server_managed_auth_issuer_registered"
+
+
+
+An administrator asked an MCP server's authorization server to trust an identity issuer for the organization's enterprise managed authorization (auto-connect); the event is recorded whether the server accepted the request, refused it or gave no clear answer. Most attempts that ended before Claude tried to send the request, for example because the administrator declined at the authorization server's sign-in page, are not recorded, and rarely an attempt that got further may also go unrecorded.
 
 "mcp_server_managed_auth_token_exchanged"
 
@@ -5509,6 +5929,12 @@ The permission restriction for an MCP tool was set or cleared.
 
 
 Organization analytics_api capability was enabled or disabled.
+
+"org_ban_appeal_submitted"
+
+
+
+A member asked Anthropic to review a ban on the organization.
 
 "org_bulk_delete_initiated"
 
@@ -5822,6 +6248,36 @@ A CMEK external key config was updated.
 
 A CMEK external key config was validated against the customer's KMS.
 
+"org_external_storage_activated"
+
+
+
+An organization activated its External Storage after the storage passed verification.
+
+"org_external_storage_created"
+
+
+
+An organization registered a storage bucket it owns as External Storage.
+
+"org_external_storage_deleted"
+
+
+
+An organization deleted its External Storage.
+
+"org_external_storage_draining"
+
+
+
+External Storage began draining: the workspace update or archive that detached it left no workspace using it. Once that detach takes effect, no new data goes to the storage's bucket; the data already in the bucket is kept until it expires.
+
+"org_external_storage_updated"
+
+
+
+An organization updated its External Storage.
+
 "org_hipaa_artifacts_terms_accepted"
 
 
@@ -6001,6 +6457,12 @@ Organization members list was exported as CSV.
 
 
 An organization or role default model setting was changed by an administrator.
+
+"org_model_low_agentic_mode_updated"
+
+
+
+An administrator turned efficient mode for unified Chat and Cowork on or off for an organization or a role.
 
 "org_parent_join_proposal_created"
 
@@ -6248,6 +6710,12 @@ A parent-organization admin role was granted or changed for a user.
 
 Parent organization settings were updated.
 
+"payment_method_removed"
+
+
+
+A saved payment method was removed from the organization.
+
 "payment_method_updated"
 
 
@@ -6415,6 +6883,18 @@ An attested mobile device attempted to exchange an Apple App Attest assertion fo
 
 
 The organization's API billing was upgraded to the prepaid plan.
+
+"platform_clearance_workspace_grant_request_cleared"
+
+
+
+A workspace's clearance grant request was removed.
+
+"platform_clearance_workspace_grant_request_set"
+
+
+
+A workspace's clearance grant request was created or updated.
 
 "platform_clearance_workspace_program_request_cleared"
 
@@ -6614,6 +7094,12 @@ A plugin directory submission was deleted on the API platform.
 
 A plugin directory submission was updated on the API platform.
 
+"platform_prepaid_credits_purchased"
+
+
+
+Prepaid credits were purchased for the organization.
+
 "platform_service_account_archived"
 
 
@@ -6708,7 +7194,7 @@ An org-level spend limit was removed.
 
 
 
-An org-level spend limit snooze/ignore state was changed.
+The amount of an org-level spend limit was changed, or the limit was snoozed or its snooze was removed.
 
 "platform_telemetry_destination_auto_disabled"
 
@@ -6758,6 +7244,78 @@ The Claude Code usage report was viewed.
 
 The messages usage report was viewed.
 
+"platform_vault_archived"
+
+
+
+A vault was archived on the API platform. Credentials stored in the vault were archived with it.
+
+"platform_vault_created"
+
+
+
+A vault was created on the API platform. Vaults are workspace-scoped containers that store credentials that agents use to access external tools.
+
+"platform_vault_credential_archived"
+
+
+
+A vault credential was archived on the API platform.
+
+"platform_vault_credential_created"
+
+
+
+A credential was added to a vault on the API platform.
+
+"platform_vault_credential_deleted"
+
+
+
+A vault credential was permanently deleted on the API platform.
+
+"platform_vault_credential_updated"
+
+
+
+A vault credential's settings were updated on the API platform.
+
+"platform_vault_deleted"
+
+
+
+A vault was permanently deleted on the API platform. Credentials stored in the vault were deleted with it.
+
+"platform_vault_updated"
+
+
+
+A vault's settings were updated on the API platform.
+
+"platform_webhook_endpoint_created"
+
+
+
+A webhook endpoint was created.
+
+"platform_webhook_endpoint_deleted"
+
+
+
+A webhook endpoint was deleted.
+
+"platform_webhook_endpoint_secret_updated"
+
+
+
+A webhook endpoint's signing secret was rotated. The previous secret was invalidated immediately.
+
+"platform_webhook_endpoint_updated"
+
+
+
+A webhook endpoint's configuration was updated.
+
 "platform_workspace_archived"
 
 
@@ -6769,6 +7327,18 @@ A workspace was archived.
 
 
 A workspace was created.
+
+"platform_workspace_external_storage_attached"
+
+
+
+External Storage was attached to a workspace. Once the attach takes effect, the prompts and completions Anthropic retains from the workspace go to the storage's bucket.
+
+"platform_workspace_external_storage_detached"
+
+
+
+External Storage was detached from a workspace, by an update that cleared or changed the workspace's storage, or by archiving the workspace.
 
 "platform_workspace_inference_data_retention_disabled"
 
@@ -7272,6 +7842,12 @@ A workspace-level API spend limit was created.
 
 A workspace-level API spend limit was deleted.
 
+"workspace_spend_limit_updated"
+
+
+
+The amount of a workspace-level API spend limit was changed.
+
 
 
 limit: optional number
@@ -7338,7 +7914,7 @@ See [API versions](../Endpoints/versioning.md) for the available versions.
 
 
 
-data: optional array of AbuseDecisionReceived or AccountDeleted or AccountMigrationCompleted or 589 more
+data: optional array of AbuseDecisionReceived or AccountDeleted or AccountMigrationCompleted or 637 more
 
 
 
@@ -7462,6 +8038,14 @@ Anonymous mobile login was attempted.
 
 
 
+AnthropicAccess object{ type: "anthropic_access", actor, reason_code, 11 more }
+
+
+
+An Anthropic employee accessed customer data under a permitted access reason.
+
+
+
 APIKeyCreated object{ type: "api_key_created", actor, api_key_id, 6 more }
 
 
@@ -7547,6 +8131,14 @@ AuditLogExportStarted object{ type: "audit_log_export_started", actor, id, 5 mor
 
 
 Audit log export was initiated.
+
+
+
+BillingDetailUpdated object{ type: "billing_detail_updated", action, actor, 5 more }
+
+
+
+A member changed one of the organization's billing details from Billing settings (set or removed a value, or accepted or declined a change Anthropic proposed); the value itself is not included.
 
 
 
@@ -7830,6 +8422,22 @@ A Claude Code session was deleted.
 
 
 
+CcrSessionFeedbackSubmitted object{ type: "ccr_session_feedback_submitted", actor, session_id, 4 more }
+
+
+
+A user sent feedback on a Claude Code session to Anthropic with part of the session's transcript, or with the ID of a model response in it; not every such report produces this activity.
+
+
+
+CcrSessionFileAdded object{ type: "ccr_session_file_added", actor, session_id, 6 more }
+
+
+
+A user added a file to a Claude Code session; not every file added to a session produces this activity.
+
+
+
 CcrSessionUpdated object{ type: "ccr_session_updated", actor, session_id, 5 more }
 
 
@@ -7875,6 +8483,22 @@ ClaudeChatSnapshotViewed object{ type: "claude_chat_snapshot_viewed", actor, cla
 
 
 User viewed a chat snapshot (authenticated or public/unauthenticated).
+
+
+
+ClaudeArtifactConnectorShareCreated object{ type: "claude_artifact_connector_share_created", action, actor, 7 more }
+
+
+
+A member turned on Live sharing for one of their connectors on an artifact. The calls they approved run with their access when other people view the artifact, as the organization's sharing settings allow. Results can be saved in the artifact.
+
+
+
+ClaudeArtifactConnectorShareRevoked object{ type: "claude_artifact_connector_share_revoked", actor, claude_artifact_id, 7 more }
+
+
+
+A member's share of a connector (MCP server) on an artifact was revoked, so the artifact no longer runs that connector's calls with the member's access; the actor is whoever revoked it, or the system when the sharing member was found to have view access only. A share can also stop working, for a time or for good, with no such record: for example when the artifact is deleted (see claude_published_artifact_deleted), when the member removes the connector or their account is removed, when the sharing member has not opened the artifact for a long time, when the sharing member no longer has direct access to the artifact, or when an administrator turns Live sharing off.
 
 
 
@@ -8326,6 +8950,30 @@ A user's synced Claude Code settings were updated or deleted on Anthropic server
 
 
 
+ClaudeDirectoryDomainAdded object{ type: "claude_directory_domain_added", actor, domain, 4 more }
+
+
+
+An organization added a domain name it intends to prove it controls; this is separate from the organization's email domains.
+
+
+
+ClaudeDirectoryDomainChecked object{ type: "claude_directory_domain_checked", actor, domain, 7 more }
+
+
+
+A check was made of whether an organization controls a domain name it added; this is separate from the organization's email domains.
+
+
+
+ClaudeDirectoryDomainRemoved object{ type: "claude_directory_domain_removed", actor, domain, 4 more }
+
+
+
+An organization removed a domain name it had added; this is separate from the organization's email domains. Also recorded when an organization adds again a domain name that it did not prove in the time allowed: the name is removed and added anew, so a `claude_directory_domain_added` record for the same name is created just after this one.
+
+
+
 ClaudeEnterpriseUpgradeCreditUpdated object{ type: "claude_enterprise_upgrade_credit_updated", action, actor, 4 more }
 
 
@@ -8411,6 +9059,30 @@ ClaudeInsightsReportSharingUpdated object{ type: "claude_insights_report_sharing
 
 
 An organization admin, or the delegate who ran the report (a member the organization allowed to run reports on a limited scope), changed who a Smart Report is shared with: the organization members who may open the report by link, and whether they may open the rendering that attributes findings to individual members.
+
+
+
+ClaudeInsightsReportTemplateCreated object{ type: "claude_insights_report_template_created", actor, template_id, 4 more }
+
+
+
+An organization admin saved a new Smart Reports template that reports can be started from.
+
+
+
+ClaudeInsightsReportTemplateDeleted object{ type: "claude_insights_report_template_deleted", actor, template_id, 4 more }
+
+
+
+An organization admin permanently deleted one of the organization's Smart Reports templates; reports already started from it are kept.
+
+
+
+ClaudeInsightsReportTemplateUpdated object{ type: "claude_insights_report_template_updated", actor, template_id, 5 more }
+
+
+
+An organization admin saved changes to one of the organization's Smart Reports templates.
 
 
 
@@ -8944,6 +9616,54 @@ Non-admin member submitted an invite request for a new org member.
 
 
 
+EnvironmentArchived object{ type: "environment_archived", actor, environment_id, 4 more }
+
+
+
+An environment was archived.
+
+
+
+EnvironmentCreated object{ type: "environment_created", actor, config, 5 more }
+
+
+
+An environment was created.
+
+
+
+EnvironmentDeleted object{ type: "environment_deleted", actor, config, 5 more }
+
+
+
+An environment was deleted.
+
+
+
+EnvironmentTokenMinted object{ type: "environment_token_minted", actor, environment_id, 7 more }
+
+
+
+An environment access token, which the Claude Console calls an environment key, was generated.
+
+
+
+EnvironmentTokenRevoked object{ type: "environment_token_revoked", actor, environment_id, 6 more }
+
+
+
+An environment access token, which the Claude Console calls an environment key, was revoked.
+
+
+
+EnvironmentUpdated object{ type: "environment_updated", actor, environment_id, 5 more }
+
+
+
+An environment was updated.
+
+
+
 ExtraUsageBillingEnabled object{ type: "extra_usage_billing_enabled", actor, id, 3 more }
 
 
@@ -9265,7 +9985,7 @@ InferenceHooksCircuitBreakerTripped object{ type: "inference_hooks_circuit_break
 
 
 
-The organization's Inference hooks circuit breaker tripped automatically: calls to the organization's Inference hooks endpoint crossed a failure threshold, and inspection was suspended to protect live traffic. While tripped, requests are handled according to the organization's failure handling setting — allowed through uninspected (fail open) or rejected (fail closed) — and no per-request Inference hooks activities are recorded. Inspection turns back on by itself once the organization's Inference hooks endpoint returns a valid allow or deny answer to Anthropic's test request again, at least 10 minutes after the trip. An administrator can also end the tripped state by re-enabling Inference hooks inspection. If an administrator saves the Inference hooks settings after the trip (even without changing anything) or generates a new signing secret, inspection no longer turns back on by itself and stays off until an administrator re-enables it.
+The organization's Inference hooks circuit breaker tripped automatically: calls to the organization's Inference hooks endpoint crossed a failure threshold, and inspection was suspended to protect live traffic. While tripped, requests are handled according to the organization's failure handling setting — allowed through uninspected (fail open) or rejected (fail closed) — and no per-request Inference hooks activities are recorded. Inspection turns back on by itself once the organization's Inference hooks endpoint returns a valid allow or deny answer to Anthropic's test request again, at least 3 minutes after the trip. An administrator can also end the tripped state by re-enabling Inference hooks inspection. If an administrator saves the Inference hooks settings after the trip (even without changing anything) or generates a new signing secret, inspection no longer turns back on by itself and stays off until an administrator re-enables it.
 
 
 
@@ -9421,11 +10141,35 @@ Admin provisioned a GitHub push webhook for a marketplace.
 
 
 
+McpDirectoryServerCreated object{ type: "mcp_directory_server_created", actor, mcp_directory_server_id, 4 more }
+
+
+
+The organization created a draft MCP directory listing.
+
+
+
+McpDirectoryServerDeleted object{ type: "mcp_directory_server_deleted", actor, mcp_directory_server_id, 4 more }
+
+
+
+The organization deleted its MCP directory listing.
+
+
+
 McpDirectoryServerPublished object{ type: "mcp_directory_server_published", actor, mcp_directory_server_id, 5 more }
 
 
 
 The organization published its approved MCP directory listing.
+
+
+
+McpDirectoryServerUpdated object{ type: "mcp_directory_server_updated", action, actor, 5 more }
+
+
+
+The organization changed its MCP directory listing.
 
 
 
@@ -9442,6 +10186,14 @@ McpServerDeleted object{ type: "mcp_server_deleted", actor, mcp_server_id, 5 mor
 
 
 An MCP server was removed from the organization.
+
+
+
+McpServerManagedAuthIssuerRegistered object{ type: "mcp_server_managed_auth_issuer_registered", actor, managed_auth_mode, 10 more }
+
+
+
+An administrator asked an MCP server's authorization server to trust an identity issuer for the organization's enterprise managed authorization (auto-connect); the event is recorded whether the server accepted the request, refused it or gave no clear answer. Most attempts that ended before Claude tried to send the request, for example because the administrator declined at the authorization server's sign-in page, are not recorded, and rarely an attempt that got further may also go unrecorded.
 
 
 
@@ -9482,6 +10234,14 @@ OrgAnalyticsAPICapabilityUpdated object{ type: "org_analytics_api_capability_upd
 
 
 Organization analytics_api capability was enabled or disabled.
+
+
+
+OrgBanAppealSubmitted object{ type: "org_ban_appeal_submitted", actor, id, 3 more }
+
+
+
+A member asked Anthropic to review a ban on the organization.
 
 
 
@@ -9901,6 +10661,46 @@ A CMEK external key config was validated against the customer's KMS.
 
 
 
+OrgExternalStorageActivated object{ type: "org_external_storage_activated", actor, external_storage_id, 4 more }
+
+
+
+An organization activated its External Storage after the storage passed verification.
+
+
+
+OrgExternalStorageCreated object{ type: "org_external_storage_created", actor, external_storage_id, 7 more }
+
+
+
+An organization registered a storage bucket it owns as External Storage.
+
+
+
+OrgExternalStorageDeleted object{ type: "org_external_storage_deleted", actor, external_storage_id, 4 more }
+
+
+
+An organization deleted its External Storage.
+
+
+
+OrgExternalStorageDraining object{ type: "org_external_storage_draining", actor, external_storage_id, 4 more }
+
+
+
+External Storage began draining: the workspace update or archive that detached it left no workspace using it. Once that detach takes effect, no new data goes to the storage's bucket; the data already in the bucket is kept until it expires.
+
+
+
+OrgExternalStorageUpdated object{ type: "org_external_storage_updated", actor, external_storage_id, 5 more }
+
+
+
+An organization updated its External Storage.
+
+
+
 OrgHipaaArtifactsTermsAccepted object{ type: "org_hipaa_artifacts_terms_accepted", actor, terms_content_hash, 5 more }
 
 
@@ -9949,7 +10749,7 @@ Organization IP restriction was deleted.
 
 
 
-OrgIPRestrictionUpdated object{ type: "org_ip_restriction_updated", actor, id, 7 more }
+OrgIPRestrictionUpdated object{ type: "org_ip_restriction_updated", actor, id, 8 more }
 
 
 
@@ -10138,6 +10938,14 @@ OrgModelDefaultUpdated object{ type: "org_model_default_updated", action, actor,
 
 
 An organization or role default model setting was changed by an administrator.
+
+
+
+OrgModelLowAgenticModeUpdated object{ type: "org_model_low_agentic_mode_updated", actor, enabled, 6 more }
+
+
+
+An administrator turned efficient mode for unified Chat and Cowork on or off for an organization or a role.
 
 
 
@@ -10477,6 +11285,14 @@ Parent organization settings were updated.
 
 
 
+PaymentMethodRemoved object{ type: "payment_method_removed", actor, id, 3 more }
+
+
+
+A saved payment method was removed from the organization.
+
+
+
 PaymentMethodUpdated object{ type: "payment_method_updated", actor, id, 3 more }
 
 
@@ -10698,6 +11514,22 @@ PlatformBillingUpgradedToPrepaid object{ type: "platform_billing_upgraded_to_pre
 
 
 The organization's API billing was upgraded to the prepaid plan.
+
+
+
+PlatformClearanceWorkspaceGrantRequestCleared object{ type: "platform_clearance_workspace_grant_request_cleared", actor, grant_type, 5 more }
+
+
+
+A workspace's clearance grant request was removed.
+
+
+
+PlatformClearanceWorkspaceGrantRequestSet object{ type: "platform_clearance_workspace_grant_request_set", actor, grant_type, 6 more }
+
+
+
+A workspace's clearance grant request was created or updated.
 
 
 
@@ -10965,6 +11797,14 @@ A plugin directory submission was updated on the API platform.
 
 
 
+PlatformPrepaidCreditsPurchased object{ type: "platform_prepaid_credits_purchased", actor, amount_minor_units, 8 more }
+
+
+
+Prepaid credits were purchased for the organization.
+
+
+
 PlatformServiceAccountArchived object{ type: "platform_service_account_archived", actor, service_account_id, 4 more }
 
 
@@ -11069,7 +11909,7 @@ Spend limit alert email addresses and role targets were updated for an org.
 
 
 
-PlatformSpendLimitCreated object{ type: "platform_spend_limit_created", actor, id, 5 more }
+PlatformSpendLimitCreated object{ type: "platform_spend_limit_created", actor, id, 7 more }
 
 
 
@@ -11077,7 +11917,7 @@ An org-level fixed-dollar spend limit was created.
 
 
 
-PlatformSpendLimitDeleted object{ type: "platform_spend_limit_deleted", actor, id, 4 more }
+PlatformSpendLimitDeleted object{ type: "platform_spend_limit_deleted", actor, id, 6 more }
 
 
 
@@ -11085,11 +11925,11 @@ An org-level spend limit was removed.
 
 
 
-PlatformSpendLimitUpdated object{ type: "platform_spend_limit_updated", actor, id, 5 more }
+PlatformSpendLimitUpdated object{ type: "platform_spend_limit_updated", actor, id, 10 more }
 
 
 
-An org-level spend limit snooze/ignore state was changed.
+The amount of an org-level spend limit was changed, or the limit was snoozed or its snooze was removed.
 
 
 
@@ -11157,6 +11997,102 @@ The messages usage report was viewed.
 
 
 
+PlatformVaultArchived object{ type: "platform_vault_archived", actor, vault_id, 5 more }
+
+
+
+A vault was archived on the API platform. Credentials stored in the vault were archived with it.
+
+
+
+PlatformVaultCreated object{ type: "platform_vault_created", actor, vault_id, 5 more }
+
+
+
+A vault was created on the API platform. Vaults are workspace-scoped containers that store credentials that agents use to access external tools.
+
+
+
+PlatformVaultCredentialArchived object{ type: "platform_vault_credential_archived", actor, credential_id, 6 more }
+
+
+
+A vault credential was archived on the API platform.
+
+
+
+PlatformVaultCredentialCreated object{ type: "platform_vault_credential_created", actor, credential_id, 6 more }
+
+
+
+A credential was added to a vault on the API platform.
+
+
+
+PlatformVaultCredentialDeleted object{ type: "platform_vault_credential_deleted", actor, credential_id, 6 more }
+
+
+
+A vault credential was permanently deleted on the API platform.
+
+
+
+PlatformVaultCredentialUpdated object{ type: "platform_vault_credential_updated", actor, credential_id, 7 more }
+
+
+
+A vault credential's settings were updated on the API platform.
+
+
+
+PlatformVaultDeleted object{ type: "platform_vault_deleted", actor, vault_id, 5 more }
+
+
+
+A vault was permanently deleted on the API platform. Credentials stored in the vault were deleted with it.
+
+
+
+PlatformVaultUpdated object{ type: "platform_vault_updated", actor, vault_id, 6 more }
+
+
+
+A vault's settings were updated on the API platform.
+
+
+
+PlatformWebhookEndpointCreated object{ type: "platform_webhook_endpoint_created", actor, url, 6 more }
+
+
+
+A webhook endpoint was created.
+
+
+
+PlatformWebhookEndpointDeleted object{ type: "platform_webhook_endpoint_deleted", actor, webhook_endpoint_id, 5 more }
+
+
+
+A webhook endpoint was deleted.
+
+
+
+PlatformWebhookEndpointSecretUpdated object{ type: "platform_webhook_endpoint_secret_updated", actor, webhook_endpoint_id, 5 more }
+
+
+
+A webhook endpoint's signing secret was rotated. The previous secret was invalidated immediately.
+
+
+
+PlatformWebhookEndpointUpdated object{ type: "platform_webhook_endpoint_updated", actor, webhook_endpoint_id, 5 more }
+
+
+
+A webhook endpoint's configuration was updated.
+
+
+
 PlatformWorkspaceArchived object{ type: "platform_workspace_archived", actor, workspace_id, 4 more }
 
 
@@ -11165,11 +12101,27 @@ A workspace was archived.
 
 
 
-PlatformWorkspaceCreated object{ type: "platform_workspace_created", actor, workspace_id, 10 more }
+PlatformWorkspaceCreated object{ type: "platform_workspace_created", actor, workspace_id, 11 more }
 
 
 
 A workspace was created.
+
+
+
+PlatformWorkspaceExternalStorageAttached object{ type: "platform_workspace_external_storage_attached", actor, external_storage_id, 5 more }
+
+
+
+External Storage was attached to a workspace. Once the attach takes effect, the prompts and completions Anthropic retains from the workspace go to the storage's bucket.
+
+
+
+PlatformWorkspaceExternalStorageDetached object{ type: "platform_workspace_external_storage_detached", actor, external_storage_id, 5 more }
+
+
+
+External Storage was detached from a workspace, by an update that cleared or changed the workspace's storage, or by archiving the workspace.
 
 
 
@@ -11189,7 +12141,7 @@ The zero data retention override was enabled for a workspace.
 
 
 
-PlatformWorkspaceMemberAdded object{ type: "platform_workspace_member_added", actor, user_id, 5 more }
+PlatformWorkspaceMemberAdded object{ type: "platform_workspace_member_added", actor, user_id, 6 more }
 
 
 
@@ -11293,7 +12245,7 @@ User enabled a plugin for their account.
 
 
 
-PluginInstallationPreferenceUpdated object{ type: "plugin_installation_preference_updated", actor, marketplace_id, 11 more }
+PluginInstallationPreferenceUpdated object{ type: "plugin_installation_preference_updated", actor, marketplace_id, 12 more }
 
 
 
@@ -12077,7 +13029,7 @@ Spend limit alert email recipients were updated for a workspace.
 
 
 
-WorkspaceSpendLimitCreated object{ type: "workspace_spend_limit_created", actor, id, 6 more }
+WorkspaceSpendLimitCreated object{ type: "workspace_spend_limit_created", actor, id, 8 more }
 
 
 
@@ -12085,11 +13037,19 @@ A workspace-level API spend limit was created.
 
 
 
-WorkspaceSpendLimitDeleted object{ type: "workspace_spend_limit_deleted", actor, id, 5 more }
+WorkspaceSpendLimitDeleted object{ type: "workspace_spend_limit_deleted", actor, id, 7 more }
 
 
 
 A workspace-level API spend limit was deleted.
+
+
+
+WorkspaceSpendLimitUpdated object{ type: "workspace_spend_limit_updated", actor, id, 9 more }
+
+
+
+The amount of a workspace-level API spend limit was changed.
 
 first_id: optional string or null
 
@@ -12121,6 +13081,10 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -12151,6 +13115,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

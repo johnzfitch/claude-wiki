@@ -2,17 +2,21 @@
 title: "Governance and Stewardship - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/community/governance"
 category: "06-MCP-Tools/Community"
-fetched_at: "2026-08-06T07:06:47Z"
+fetched_at: "2026-11-27T06:22:12Z"
+last_modified: "Thu, 26 Nov 2026 21:46:41 GMT"
 tags: ["mcp", "mcp-community"]
 ---
 
 ## On this page
+
+Back to top
 
 - [General Project Policies](#general-project-policies)
 - [Technical Governance](#technical-governance)
   - [Communication Channels](#communication-channels)
   - [Roles](#roles)
   - [Decision Process](#decision-process)
+  - [Amendments](#amendments)
 - [Processes](#processes)
   - [Working Groups and Interest Groups](#working-groups-and-interest-groups)
   - [Specification Enhancement Proposals (SEPs)](#specification-enhancement-proposals-seps)
@@ -38,17 +42,11 @@ Copy pageCopy page
 
 The Model Context Protocol (MCP) follows a formal governance model to ensure transparent decision-making and community participation. This document outlines how the project is organized and how decisions are made.
 
-
-[​](#general-project-policies)
-
-General Project Policies
+## [](#general-project-policies)General Project Policies
 
 Model Context Protocol has been established as **Model Context Protocol a Series of LF Projects, LLC**. Policies applicable to Model Context Protocol and participants in Model Context Protocol, including guidelines on the usage of trademarks, are located at [https://www.lfprojects.org/policies/](https://www.lfprojects.org/policies/). Governance changes approved as per the provisions of this governance document must also be approved by LF Projects, LLC. Model Context Protocol participants acknowledge that the copyright in all new contributions will be retained by the copyright holder as independent works of authorship and that no contributor or copyright holder will be required to assign copyrights to the project. Except as described below, all code and specification contributions to the project must be made using the Apache License, Version 2.0 (available here: [https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0)) (the “Project License”). All outbound code and specifications will be made available under the Project License. The Core Maintainers may approve the use of an alternative open license or licenses for inbound or outbound contributions on an exception basis. All documentation (excluding specifications) will be made available under Creative Commons Attribution 4.0 International license, available at: [https://creativecommons.org/licenses/by/4.0](https://creativecommons.org/licenses/by/4.0).
 
-
-[​](#technical-governance)
-
-Technical Governance
+## [](#technical-governance)Technical Governance
 
 The MCP project adopts a hierarchical structure, similar to Python, PyTorch, and other open source projects:
 
@@ -66,38 +64,34 @@ The MCP project adopts a hierarchical structure, similar to Python, PyTorch, and
 
 Together, Maintainers, Core Maintainers, and Lead Maintainers form the **MCP Steering Group**. All maintainers are expected to have a strong bias towards MCP’s design philosophy. Membership in the technical governance process is for individuals, not companies. That is, there are no seats reserved for specific companies, and membership is associated with the person rather than the company employing that person.
 
+### [](#communication-channels)Communication Channels
 
-[​](#communication-channels)
+Technical governance is facilitated through a shared [Discord server](https://discord.gg/modelcontextprotocol) for all maintainers. Each maintainer group can choose additional communication channels, but all decisions and their supporting discussions must be recorded and made transparently available on the Discord server.
 
-Communication Channels
-
-Technical governance is facilitated through a shared [Discord server](https://discord.gg/6CSzBmMkjX) for all maintainers. Each maintainer group can choose additional communication channels, but all decisions and their supporting discussions must be recorded and made transparently available on the Discord server.
-
-
-[​](#roles)
-
-Roles
+### [](#roles)Roles
 
 The [Contributor Ladder](community-contributor-ladder.md) is the canonical definition of each role — its requirements, responsibilities, privileges, advancement process, and inactivity policy. This section gives a conceptual overview of how the roles relate to governance. **Maintainers** steward specific areas such as SDKs, documentation, or [Working Groups](community-working-interest-groups.md). They make decisions for their area independently and escalate to Core Maintainers when needed. Maintainers have write access to their respective repositories. **Core Maintainers** steer the MCP specification and overall project direction. They can veto Maintainer decisions by majority vote, resolve disputes, and appoint or remove Maintainers. Core Maintainers have admin access to all MCP repositories but use the same pull-request workflow as outside contributors. **Lead Maintainers** hold final authority and can veto any decision by Core Maintainers or Maintainers — the role commonly known as Benevolent Dictator for Life (BDFL). Lead Maintainers appoint and remove Core Maintainers, and are administrators on all project infrastructure. They are part of the Core Maintainer group and are expected to publicly articulate their reasoning. The [Contributor Ladder](community-contributor-ladder.md) also defines the **Member** and **Community Moderator** roles, which sit outside the Steering Group.
 
-
-[​](#decision-process)
-
-Decision Process
+### [](#decision-process)Decision Process
 
 The Core Maintainer group meets every two weeks to discuss and vote on proposals, as well as discuss any topics needed. The shared Discord server can be used to discuss and vote on smaller proposals if needed. The Lead Maintainer, Core Maintainer, and Maintainer group should attempt to meet in person every three to six months.
 
+### [](#amendments)Amendments
 
-[​](#processes)
+Only Lead Maintainers can propose amendments to this governance structure. An amendment takes effect when two-thirds of all Core Maintainers approve it. An amendment proposal must:
 
-Processes
+1.  Be submitted in writing, with a clear rationale for the change.
+2.  Include the specific language that modifies the existing governance provisions.
+3.  Allow a comment period of at least five days before the vote.
+4.  Be decided by a recorded vote of the Core Maintainers.
+
+Approved amendments also need the approval of LF Projects, LLC, as described in [General Project Policies](#general-project-policies).
+
+## [](#processes)Processes
 
 Core Maintainers and Lead Maintainers are responsible for all aspects of Model Context Protocol, including documentation, issues, suggestions for content, and all other parts under the [MCP project](https://github.com/modelcontextprotocol). Maintainers are responsible for documentation, issues, and suggestions of content for their area of the MCP project, but are encouraged to partake in general maintenance of the MCP projects. Maintainers, Core Maintainers, and Lead Maintainers should use the same contribution process as external contributors, rather than making direct changes to repos. This provides insight into intent and opportunity for discussion.
 
-
-[​](#working-groups-and-interest-groups)
-
-Working Groups and Interest Groups
+### [](#working-groups-and-interest-groups)Working Groups and Interest Groups
 
 MCP collaboration and contributions are organized around two structures: [Working Groups and Interest Groups](community-working-interest-groups.md).
 
@@ -106,58 +100,34 @@ MCP collaboration and contributions are organized around two structures: [Workin
 
 For details on how to create, participate in, and facilitate these groups, see the [Working and Interest Groups](community-working-interest-groups.md) documentation.
 
-
-[​](#specification-enhancement-proposals-seps)
-
-Specification Enhancement Proposals (SEPs)
+### [](#specification-enhancement-proposals-seps)Specification Enhancement Proposals (SEPs)
 
 Proposed changes to the specification must be submitted as [Specification Enhancement Proposals (SEPs)](community-sep-guidelines.md). SEPs are the primary mechanism for proposing major new features, collecting community input, and documenting design decisions. For the complete SEP process, format requirements, and status workflow, see the [SEP Guidelines](community-sep-guidelines.md).
 
-
-[​](#maintenance-responsibilities)
-
-Maintenance Responsibilities
+### [](#maintenance-responsibilities)Maintenance Responsibilities
 
 Components without dedicated maintainers (such as documentation) fall under Core Maintainer responsibility. These follow standard contribution guidelines through pull requests, with maintainers handling reviews and escalating to Core Maintainer review for any significant changes. Core Maintainers and Maintainers are encouraged to improve any part of the MCP project, regardless of formal maintenance assignments.
 
+## [](#communication)Communication
 
-[​](#communication)
-
-Communication
-
-
-[​](#core-maintainer-meetings)
-
-Core Maintainer Meetings
+### [](#core-maintainer-meetings)Core Maintainer Meetings
 
 The Core Maintainer group meets on a bi-weekly basis to discuss proposals and the project. Notes on proposals should be made public. The Core Maintainer group will strive to meet in person every 3-6 months.
 
+### [](#public-chat)Public Chat
 
-[​](#public-chat)
+The MCP project maintains a [public Discord server](https://discord.gg/modelcontextprotocol) with open chats for interest groups. The MCP project may have private channels for certain communications.
 
-Public Chat
-
-The MCP project maintains a [public Discord server](https://discord.gg/6CSzBmMkjX) with open chats for interest groups. The MCP project may have private channels for certain communications.
-
-
-[​](#nominating-confirming-and-removing-maintainers)
-
-Nominating, Confirming, and Removing Maintainers
+## [](#nominating-confirming-and-removing-maintainers)Nominating, Confirming, and Removing Maintainers
 
 Membership in maintainer groups is given to **individuals** on a merit basis after demonstrated expertise and alignment with MCP’s direction. Membership is associated with the person, not their employer, and has no term limit. The nomination process, sponsorship requirements, review timeline, and inactivity criteria for each role are defined in the [Contributor Ladder’s Advancement Process](community-contributor-ladder.md#advancement-process).
 
-
-[​](#current-lead-maintainers)
-
-Current Lead Maintainers
+## [](#current-lead-maintainers)Current Lead Maintainers
 
 - David Soria Parra
 - Den Delimarsky
 
-
-[​](#current-core-maintainers)
-
-Current Core Maintainers
+## [](#current-core-maintainers)Current Core Maintainers
 
 - Peter Alexander
 - Caitie McCaffrey
@@ -166,19 +136,13 @@ Current Core Maintainers
 - Paul Carleton
 - Nick Cooper
 
-
-[​](#emeritus)
-
-Emeritus
+## [](#emeritus)Emeritus
 
 - Justin Spahr-Summers (Co-Inventor, Lead Maintainer Emeritus)
 - Basil Hosmer (Core Maintainer Emeritus)
 - Che Liu (Core Maintainer Emeritus)
 - Nick Aldridge (Core Maintainer Emeritus)
 
-
-[​](#current-maintainers-and-working-groups)
-
-Current Maintainers and Working Groups
+## [](#current-maintainers-and-working-groups)Current Maintainers and Working Groups
 
 Refer to [the maintainer list](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/MAINTAINERS.md).

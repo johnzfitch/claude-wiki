@@ -2,7 +2,7 @@
 title: "List Workspace Rate Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/workspaces/rate_limits/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:25:29Z"
+fetched_at: "2026-11-22T06:26:01Z"
 tags: ["api"]
 ---
 
@@ -298,7 +298,7 @@ type: string
 
 
 
-The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
+The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute_cache_aware`).
 
 org_limit: number or null
 
@@ -392,6 +392,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/rate_li
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -428,6 +432,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

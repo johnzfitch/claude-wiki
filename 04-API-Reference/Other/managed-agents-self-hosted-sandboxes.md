@@ -2,8 +2,8 @@
 title: "Self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:52Z"
-tags: ["api", "mcp"]
+fetched_at: "2026-11-28T06:36:22Z"
+tags: ["api", "authentication", "mcp"]
 ---
 
 # Self-hosted sandboxes
@@ -65,16 +65,12 @@ This quickstart runs one always-on worker with the `ant` CLI, sends it a session
 
 ### Prerequisites
 
+These steps use the Claude API and the `ant` worker. For what changes on a cloud platform, see [Worker authentication on cloud platforms](#worker-authentication-on-cloud-platforms).
+
 - **An agent:** If you don’t have one, complete [Get started with Claude Managed Agents](managed-agents-quickstart.md) first and note the agent ID.
 - **A Linux or macOS host:** The host needs `/bin/bash` at that exact path. The worker needs only outbound HTTPS.
 - **A Claude API key:** You use it from your own machine to create sessions and read queue stats. Keep it off the worker host, where agent tool calls could read it.
 - **The `ant` CLI or the SDK on your own machine:** The stats and session steps in this quickstart run there, not on the worker host. Install the CLI the same way that you install it on the worker host in [Run your first session](#run-your-first-session), or install the SDK as [SDKs, CLI, and libraries](cli-sdks-libraries-overview.md) describes.
-
-
-
-On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), the worker authenticates with AWS IAM (SigV4) or an [API key generated in the AWS Console](../Guides/build-with-claude-claude-platform-on-aws.md#api-key-authentication), not an environment key. Attach the [`AnthropicSelfHostedEnvironmentAccess`](../Endpoints/claude-platform-on-aws-iam-actions.md#managed-policies) managed policy to the IAM principal your worker runs as. Environment keys generated in the Claude Console don’t work with the Claude Platform on AWS endpoint.
-
-On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), the worker authenticates with [Google Cloud credentials](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#authentication), not an environment key. Grant the Google Cloud identity your worker uses `roles/claude.user` or `roles/claude.admin` on the project. Both roles include [`environments.processWork`](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#environments), which the worker needs to poll for and manage work items. They also include the session and skill permissions that the worker needs to run a session. Environment keys generated in the Claude Console don’t work with the Claude Models on Google Cloud (Anthropic managed) endpoint. Instead of a prebuilt worker, implement your own worker that calls the [Environments Work endpoints](../Endpoints/beta-environments-work.md) directly. See [Features not supported](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#features-not-supported).
 
 
 
@@ -157,7 +153,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
     For Linux environments, download the release binary directly.
 
     ``` shiki
-    VERSION=2.9.0
+    VERSION=2.14.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -208,7 +204,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     Linux
 
-    Pass `/workspace` to match the system default.
+    Use `/workspace`, where Anthropic’s cloud sandboxes keep skills and repositories.
 
     ``` shiki
     sudo mkdir -p /workspace && sudo chown "$USER" /workspace
@@ -330,9 +326,33 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     The file describes your own host’s kernel, so the agent’s tool calls ran there. To follow the agent’s work in real time, see [Session event stream](managed-agents-events-and-streaming.md).
 
+## Worker authentication on cloud platforms
+
+If you use Managed Agents through one of the following cloud platforms, your worker authenticates with that platform’s credentials. Environment keys generated in the Claude Console don’t work there. The calls you make from your own machine also use the platform’s credentials instead of a Claude API key. For how those calls change, see [Making requests on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests) or [Making requests on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#making-requests).
+
+### Claude Platform on AWS
+
+On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), the worker authenticates with AWS IAM (SigV4) or an [API key generated in the AWS Console](../Guides/build-with-claude-claude-platform-on-aws.md#api-key-authentication).
+
+Attach the [`AnthropicSelfHostedEnvironmentAccess`](../Endpoints/claude-platform-on-aws-iam-actions.md#managed-policies) managed policy to the IAM principal your worker runs as. That principal also needs two AWS Security Token Service (AWS STS) actions: `sts:GetWebIdentityToken` and `sts:TagGetWebIdentityToken`. Grant both in a policy of your own, as shown in [IAM policies](../Guides/build-with-claude-claude-platform-on-aws.md#iam-policies).
+
+### Claude Models on Google Cloud (Anthropic managed)
+
+On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), you write your own worker instead of running a prebuilt one. Your worker calls the [Environments Work endpoints](../Endpoints/beta-environments-work.md) directly and authenticates with [Google Cloud credentials](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#authentication).
+
+Grant the worker’s Google Cloud identity `roles/claude.user` on the project. That role includes every permission that a worker needs. For the permission that each call needs, see [IAM permissions for environments](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#environments). Keep the worker’s credentials out of reach of tool calls, as [Worker credentials on cloud platforms](managed-agents-self-hosted-sandboxes-security.md#worker-credentials-on-cloud-platforms) describes.
+
+To follow [Run your first session](#run-your-first-session) with your own worker, make these changes:
+
+- Skip “Generate an environment key,” “Install the ant CLI,” and “Start the worker.” Start your own worker instead, and give it the environment ID.
+- Give your worker an ID that no other worker uses. Have it send that same ID in the `Anthropic-Worker-ID` header each time it [polls for work](../Endpoints/beta-environments-work-poll.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. The step “Verify the worker is connected” counts only workers that send this header.
+- In the last step, look for the file in your worker’s working directory.
+
+You still need the `ant` CLI or the SDK on your own machine, as [Prerequisites](#prerequisites) describes.
+
 ## Session resources
 
-Self-hosted sandboxes support `memory_store` resources only. A session on a self-hosted environment that includes a `file` or `github_repository` resource is rejected with a 400 error:
+Self-hosted sandboxes support `memory_store` resources only. If a session on a self-hosted environment includes a `file` or `github_repository` resource, the API rejects it with a 400 error. The message refers to `resources` in general and doesn’t name the type:
 
 ```python
 Environment env_... is a self-hosted environment. `resources` are not supported with self-hosted environments.
@@ -340,7 +360,7 @@ Environment env_... is a self-hosted environment. `resources` are not supported 
 
 
 
-[Deployments](managed-agents-scheduled-deployments.md) that target a self-hosted environment follow the same rule. To give a session its own input files, see [Stage files for a session](managed-agents-self-hosted-sandboxes-workers.md#stage-files-for-a-session).
+[Scheduled deployments](managed-agents-scheduled-deployments.md) that target a self-hosted environment follow the same rule. To give a session its own input files, see [Stage files for a session](managed-agents-self-hosted-sandboxes-per-session.md#stage-files-for-a-session).
 
 ## Self-hosted sandboxes and MCP tunnels
 
@@ -353,7 +373,7 @@ Use both when you want execution and tool access to stay inside your boundary. T
 
 ## Platform guides
 
-The self-hosted sandboxes pages describe how to build a worker on any sandboxing platform. These providers also publish guides for their own platforms:
+The self-hosted sandboxes pages describe how to build a worker on any sandboxing platform. For Kubernetes, use the Helm chart in [Run sandboxes on Kubernetes](managed-agents-self-hosted-sandboxes-per-session.md#run-sandboxes-on-kubernetes). These providers also publish guides for their own platforms:
 
 - [AWS Lambda MicroVMs](https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations-claude-managed-agents.html)
 - [Blaxel](https://docs.blaxel.ai/Tutorials/Claude-Managed-Agents)
@@ -371,9 +391,15 @@ The self-hosted sandboxes pages describe how to build a worker on any sandboxing
 
 
 
-[Deploy workers](managed-agents-self-hosted-sandboxes-workers.md)
+[Deploy self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
 
-Run the SDK worker, trigger workers from webhooks, or give each session its own sandbox.
+Choose a deployment pattern, run an always-on worker, or trigger workers from webhooks.
+
+
+
+[Run one sandbox per session](managed-agents-self-hosted-sandboxes-per-session.md)
+
+Launch sandboxes with the Helm chart on Kubernetes, a spawn script, or the SDK poller.
 
 
 
@@ -383,19 +409,19 @@ Prepare the host, configure sync, and handle read-only stores and conflicts.
 
 
 
-[Custom tools and MCP servers](managed-agents-self-hosted-sandboxes-custom-tools.md)
+[Custom tools in self-hosted sandboxes](managed-agents-self-hosted-sandboxes-custom-tools.md)
 
 Serve your own tools from the worker, including tools from an MCP server inside your network.
 
 
 
-[Monitor and troubleshoot](managed-agents-self-hosted-sandboxes-operations.md)
+[Monitor and troubleshoot self-hosted workers](managed-agents-self-hosted-sandboxes-operations.md)
 
 Read queue depth, stop sessions and workers cleanly, and fix common failures.
 
 
 
-[Worker reference](managed-agents-self-hosted-sandboxes-reference.md)
+[Self-hosted worker reference](managed-agents-self-hosted-sandboxes-reference.md)
 
 CLI flags, environment variables, filesystem paths, and SDK helper options.
 
@@ -412,8 +438,6 @@ Self-hosted sandboxes
 Cloud platform
 
 Cloud platform: Claude API
-
-Availability requirements for Self-hosted sandboxes are the same across all supported platforms.
 
 Claude API
 
@@ -462,6 +486,9 @@ managed-agents-2026-04-01
 
 Models  
 - All models
+
+Note  
+You write your own worker, which calls the Environments Work endpoints.
 
 ### Data handling
 

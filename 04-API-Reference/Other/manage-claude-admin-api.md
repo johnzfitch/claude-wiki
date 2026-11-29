@@ -2,7 +2,7 @@
 title: "Admin API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/admin-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:04Z"
+fetched_at: "2026-11-28T06:35:35Z"
 tags: ["api", "authentication", "claude-code", "hooks"]
 ---
 
@@ -24,23 +24,22 @@ The [Admin API](../Endpoints/organization.md) lets you manage your organization�
 
 The Admin API is available to Claude Console and Claude Enterprise organizations. It isn’t available to organizations on the claude.ai Team plan or to individual Console accounts. An individual Console account must first set up an organization on the [Organization](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console. See [Create an Admin API key](manage-claude-admin-api-keys.md) for where each organization type creates its key.
 
-Claude Enterprise (claude.ai) organizations call the Admin API with a scoped API key created in claude.ai. From this page, only the members and invites endpoints apply to them. They can also call the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which is in beta and takes a key with the `read:analytics` scope. They also get Enterprise-only endpoints: group and custom-role reads, and [spend limits](manage-claude-spend-limits-api.md). The [Plugins API](manage-claude-plugins-api.md), also Enterprise-only, is in beta. So is the [Claude Tag API](manage-claude-claude-tag-api.md). See [User management](manage-claude-user-management.md).
+Claude Enterprise (claude.ai) organizations call the Admin API with a scoped API key created in claude.ai. From this page, only the members, invites, and [organization info](#accessing-organization-info) endpoints apply to them. Outside this page, they can also call the following APIs and endpoints:
 
-On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), only these Admin API endpoints are available:
+- The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which is in beta and takes a key with the `read:analytics` scope.
+- Enterprise-only endpoints: groups, custom-role reads, and the [Spend Limits API](manage-claude-spend-limits-api.md).
+- The [Plugins API](manage-claude-plugins-api.md) and the [Claude Tag API](manage-claude-claude-tag-api.md), which are Enterprise-only and in beta.
 
-- The workspace endpoints: create, get, list, update, and archive on `/v1/organizations/workspaces`.
-- The external key endpoints, for [CMEK](manage-claude-cmek-claude-platform-on-aws.md): register, get, list, update, and delete on `/v1/organizations/external_keys`. There is no validate endpoint, because keys are validated when attached to a workspace.
-- The [telemetry destination endpoints](../Endpoints/claude-platform-on-aws-iam-actions.md#telemetry-destinations).
-- The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) endpoints: `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`.
+For members, invites, groups, and custom roles, see [User management](manage-claude-user-management.md).
 
-Organization members, workspace members, invites, API keys, the legacy [Usage and Cost API](manage-claude-usage-cost-api.md), and the rate limit reports aren’t available on Claude Platform on AWS.
+[Cloud platforms](#cloud-platforms) lists the endpoints you can call on Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS.
 
 ## Authentication
 
 The Admin API accepts any of these three credentials:
 
 - An **Admin API key** (starting with `sk-ant-admin...`) sent in the `x-api-key` header. Only organization members with the admin role can provision one. See [Create an Admin API key](manage-claude-admin-api-keys.md).
-- An **OAuth bearer token** with the `org:admin` scope sent in the `authorization: Bearer` header. Only members with the admin, owner, or primary owner role can obtain one. See [Obtain an OAuth bearer token](#oauth-bearer-token).
+- An **OAuth bearer token** with the `org:admin` scope sent in the `authorization: Bearer` header. Only users and service accounts with the admin role can obtain one. See [Obtain an OAuth bearer token](#oauth-bearer-token).
 - A **personal key** or **service account key** that isn’t scoped to a specific workspace, sent in the `x-api-key` header. The key has the same permissions as the linked account. See [Key types](manage-claude-authentication.md#key-types).
 
 An Admin API key covers most endpoints. The service-account, federation-issuer, and federation-rule endpoints accept only an `org:admin` OAuth token. Send a personal key or service account key in the `x-api-key` header, as you would an Admin API key. The following examples call the [organization info endpoint](#accessing-organization-info) with an OAuth token and with an Admin API key.
@@ -150,17 +149,17 @@ Common uses include automating onboarding and offboarding, managing workspace ac
 
 ## Organization roles and permissions
 
-There are five organization-level roles. For details, see [API Console roles and permissions](https://support.claude.com/en/articles/10186004-api-console-roles-and-permissions).
+Claude Console organizations have five organization-level roles. For details, see [API Console roles and permissions](https://support.claude.com/en/articles/10186004-api-console-roles-and-permissions).
 
 | Role | Permissions |
 |----|----|
 | user | Can use playground |
-| claude_code_user | Can use playground and [Claude Code](../../01-Getting-Started/overview.md) |
+| claude_code_user | Can use playground and [Claude Code](../../02-Claude-Code-CLI/code-home.md) |
 | developer | Can use playground and manage API keys |
 | billing | Can use playground and manage billing details |
 | admin | Can do all of the preceding, plus manage users |
 
-Organization owners and primary owners have all admin permissions and can also manage admins. All references to the admin role on this page also apply to owners and primary owners.
+Claude Enterprise organizations have a different set of roles, including owners and a primary owner. See [Organization roles](manage-claude-user-management.md#organization-roles).
 
 ## Key concepts
 
@@ -675,11 +674,33 @@ Read the rate limits configured for your organization and its workspaces, and se
 
 ## Compliance API
 
-Retrieve audit and activity data for your organization with the [Compliance API](manage-claude-compliance-api.md). Admin API keys can read only the Activity Feed. For full access, see [Set up the Compliance API](manage-claude-compliance-api-access.md).
+Retrieve audit and activity data for your organization with the [Compliance API](manage-claude-compliance-api.md). Admin API keys can read only the Activity Feed. The exception is the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access): an Admin API key that you create while that API is available to your organization also reaches it. Through that API, the key can read flagged messages and respond to Safety Cases. For full access, see [Set up the Compliance API](manage-claude-compliance-api-access.md).
 
 ## Organization webhooks
 
 Register webhook endpoints for events about enforcement actions on your organization’s user profiles with [organization webhooks](manage-claude-organization-webhooks.md).
+
+## Cloud platforms
+
+On the following cloud platforms, send requests to the platform’s base URL. Use the platform’s credentials instead of the ones under [Authentication](#authentication).
+
+On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), only these Admin API endpoints are available:
+
+- The workspace endpoints: create, get, list, update, and archive on `/v1/organizations/workspaces`.
+- The external key endpoints, for [customer-managed encryption keys (CMEK)](manage-claude-cmek-claude-platform-on-aws.md): register, get, list, update, and delete on `/v1/organizations/external_keys`. Attaching a key to a workspace validates it.
+- The [telemetry destination endpoints](../Endpoints/claude-platform-on-aws-iam-actions.md#telemetry-destinations).
+- The compliance settings endpoints, to read and change the [Compliance API](manage-claude-compliance-api.md) setting: get and update on `/v1/organizations/compliance_settings`.
+- The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) endpoints, which are in beta: `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`.
+
+For the base URL and credentials, see [Making requests on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#making-requests).
+
+On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), use the organization-level base URL that [Making requests on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests) describes. You can call these Admin API endpoints:
+
+- The workspace endpoints: create, get, list, update, and archive on `/v1/organizations/workspaces`.
+- The [external key endpoints](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#encryption-keys), for CMEK: create, get, list, update, and delete on `/v1/organizations/external_keys`. To verify and attach a key, follow [Set up CMEK with Google Cloud KMS](manage-claude-cmek-google-cloud-kms.md#register-the-key-with-anthropic).
+- The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) endpoints, which are in beta: `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`.
+- The usage endpoint of the legacy [Usage and Cost API](manage-claude-usage-cost-api.md): `/v1/organizations/usage_report/messages`.
+- The [Rate Limits API](manage-claude-rate-limits-api.md) endpoints that read limits: `GET /v1/organizations/rate_limits` and `GET /v1/organizations/workspaces/{workspace_id}/rate_limits`.
 
 ## Best practices
 
@@ -693,7 +714,7 @@ Register webhook endpoints for events about enforcement actions on your organiza
 
 ### What permissions are needed to use the Admin API?
 
-The Admin API accepts an Admin API key (starting with `sk-ant-admin`), an OAuth bearer token with the `org:admin` scope, or a personal key or service account key that isn’t scoped to a specific workspace. Only organization members with the admin role can provision Admin API keys, and only members with the admin, owner, or primary owner role can obtain `org:admin` tokens. A personal key or service account key has the same permissions as the linked account. See [Authentication](#authentication).
+The Admin API accepts an Admin API key (starting with `sk-ant-admin`), an OAuth bearer token with the `org:admin` scope, or a personal key or service account key that isn’t scoped to a specific workspace. Only organization members with the admin role can provision Admin API keys. Only users and service accounts with the admin role can obtain `org:admin` tokens. A personal key or service account key has the same permissions as the linked account. See [Authentication](#authentication).
 
 ### Can the Admin API create API keys?
 

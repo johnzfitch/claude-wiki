@@ -2,7 +2,7 @@
 title: "Bundles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:24:38Z"
+fetched_at: "2026-11-24T06:31:52Z"
 tags: ["api"]
 ---
 
@@ -39,15 +39,23 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
 Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
 
+##### [Update Bundle](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
 ##### Models
 
 
 
-BetaClaudeTagBundle object{ type: "bundle", id, created_at, 3 more }
+BetaClaudeTagBundle object{ type: "bundle", id, created_at, 4 more }
 
 
 
-A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai.
+A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
 
 type: "bundle"
 
@@ -80,6 +88,12 @@ display_name: string
 
 
 The Bundle's name. Always set. Read-only.
+
+instructions: string or null
+
+
+
+Instructions for Claude, added to the instructions of every session that can use the Bundle. Null when it has none.
 
 
 

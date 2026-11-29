@@ -2,7 +2,7 @@
 title: "Get Chat Project Usage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics/apps/chat/projects/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:41Z"
+fetched_at: "2026-11-28T06:36:50Z"
 tags: ["api"]
 ---
 
@@ -267,6 +267,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/apps/chat/projects \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -296,6 +300,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

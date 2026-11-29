@@ -2,7 +2,7 @@
 title: "Prompting Claude Opus 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-11-16T06:26:16Z"
+fetched_at: "2026-11-24T06:26:17Z"
 tags: ["agents", "prompting"]
 ---
 

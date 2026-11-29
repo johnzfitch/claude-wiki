@@ -2,7 +2,7 @@
 title: "Compaction at a token threshold - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-16T06:26:15Z"
+fetched_at: "2026-11-24T06:26:16Z"
 tags: ["api"]
 ---
 
@@ -32,12 +32,7 @@ Beta
 - Managed Agents
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 [Beta header](#feature-availability)  
 - Varies; see details
@@ -960,6 +955,26 @@ APIs
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Haiku 5.5, Haiku 4.5
+
+Claude Models on Google Cloud (Anthropic managed)
+
+Status  
+Beta
+
+APIs  
+- 
+  Messages API
+  requires
+  compact-2026-01-12
+  Only with Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5
+- Managed Agents
+
+Models  
+- Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
 - Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 - Claude Haiku 5.5, Haiku 4.5

@@ -2,7 +2,7 @@
 title: "Inspect sessions and track usage - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/session-observability"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-14T06:25:46Z"
+fetched_at: "2026-11-22T06:26:45Z"
 tags: ["api"]
 ---
 

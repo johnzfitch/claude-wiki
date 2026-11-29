@@ -2,7 +2,7 @@
 title: "Claude Sonnet 4.6 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-4-6/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:34:15Z"
+fetched_at: "2026-11-28T06:36:58Z"
 tags: ["models"]
 ---
 
@@ -49,22 +49,22 @@ Output pricing
 ### Model IDs
 
 Claude API  
-claude-sonnet-4-6
+`claude-sonnet-4-6`
 
 [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-global.anthropic.claude-sonnet-4-6
+`global.anthropic.claude-sonnet-4-6`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-sonnet-4-6
+`claude-sonnet-4-6`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-sonnet-4-6
+`claude-sonnet-4-6`
 
 [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-claude-sonnet-4-6
+`claude-sonnet-4-6`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-sonnet-4-6
+`claude-sonnet-4-6`
 
 ### Pricing
 

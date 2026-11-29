@@ -2,7 +2,7 @@
 title: "Using PitchBook for investment research · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12621857-using-pitchbook-for-investment-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:48Z"
+fetched_at: "2026-11-24T06:26:18Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -16,7 +16,7 @@ Set up and use PitchBook Premium's integration with Claude for accessing private
 
 The PitchBook Premium integration gives Claude access to proprietary private capital market data and analytical metrics. This article outlines the steps to set up and use PitchBook data for financial research, including financial analysis, competitive benchmarking, network relationship mapping, and investor portfolio analysis.
 
-The PitchBook integration relies on Claude’s ability to use [remote connectors(opens in new tab)](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
+The PitchBook integration relies on Claude’s ability to use [remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What This Integration Provides[](#what-this-integration-provides)
 
@@ -52,25 +52,19 @@ Claude accesses PitchBook data to help build your analyses. Here are several exa
 
 ## Setting Up PitchBook Integration[](#setting-up-pitchbook-integration)
 
-For technical details of the PitchBook integration, see the [PitchBook Premium Integration MCP Service Documentation(opens in new tab)](https://help.pitchbook.com/s/article/PitchBook-Premium-for-Claude-by-Anthropic). Users must possess Single Sign-On (SSO) credentials and a seat-based, unlimited, or trial PitchBook license.
+For technical details of the PitchBook integration, see PitchBook’s help article, [PitchBook Premium Connector for Claude by Anthropic(opens in new tab)](https://pitchbook.com/help/pitchbook-premium-connector-for-claude-by-anthropic). Users must possess Single Sign-On (SSO) credentials and a seat-based, unlimited, or trial PitchBook license.
 
-If your account does not have access to the MCP service, please contact your account representative.
+If your account does not have access to the connector, please contact your account representative.
 
 ### For Organization Owners[](#for-organization-owners)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
 
-2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
-
-3.  Access the MCP URL via SSO here: [https://premium.mcp.pitchbook.com/mcp(opens in new tab)](https://premium.mcp.pitchbook.com/mcp)
-
-4.  Name the connector (e.g. "PitchBook Premium")
-
-5.  Click “Add”
+2.  Use the Add button to browse all available connectors, then find **PitchBook Premium** and add it for your team.
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Open [PitchBook Premium in the connectors directory(opens in new tab)](https://claude.ai/directory/pitchbook), connect it to Claude, and sign in when asked. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 

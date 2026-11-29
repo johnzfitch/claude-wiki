@@ -2,7 +2,7 @@
 title: "Update Deployment - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/deployments/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:26Z"
+fetched_at: "2026-11-28T06:35:19Z"
 tags: ["api"]
 ---
 
@@ -243,6 +243,18 @@ string
 
 
 "experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
 
 
 
@@ -695,6 +707,10 @@ curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -722,20 +738,8 @@ Response 200
   ],
   "metadata": {},
   "name": "Daily order report",
-  "paused_reason": {
-    "type": "manual"
-  },
-  "resources": [
-    {
-      "type": "github_repository",
-      "url": "url",
-      "checkout": {
-        "name": "main",
-        "type": "branch"
-      },
-      "mount_path": "mount_path"
-    }
-  ],
+  "paused_reason": null,
+  "resources": [],
   "schedule": {
     "expression": "0 9 * * 1-5",
     "timezone": "America/Los_Angeles",
@@ -766,6 +770,10 @@ Response 200
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -793,20 +801,8 @@ Response 200
   ],
   "metadata": {},
   "name": "Daily order report",
-  "paused_reason": {
-    "type": "manual"
-  },
-  "resources": [
-    {
-      "type": "github_repository",
-      "url": "url",
-      "checkout": {
-        "name": "main",
-        "type": "branch"
-      },
-      "mount_path": "mount_path"
-    }
-  ],
+  "paused_reason": null,
+  "resources": [],
   "schedule": {
     "expression": "0 9 * * 1-5",
     "timezone": "America/Los_Angeles",

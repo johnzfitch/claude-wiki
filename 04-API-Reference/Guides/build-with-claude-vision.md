@@ -2,7 +2,7 @@
 title: "Vision - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/vision"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:38Z"
+fetched_at: "2026-11-28T06:36:07Z"
 tags: ["api"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["api"]
 
 
 
-Claude’s vision capabilities allow it to process and analyze images, opening up exciting possibilities for multimodal interaction.
+Send images to Claude through the API and learn which limits and costs apply.
 
 Copy page
 
@@ -163,6 +163,8 @@ For images you’ll use repeatedly or when you want to avoid encoding overhead, 
 
 
 In multi-turn conversations and agentic workflows, each request resends the full conversation history. If images are base64-encoded, the full image bytes are included in the payload on every turn, which can significantly increase request size and latency as the conversation grows. Uploading images to the Files API and referencing them by `file_id` keeps request payloads small regardless of how many images accumulate in the conversation history.
+
+To follow the examples with the image that they use, first download the [sample image](https://platform.claude.com/docs/images/vision-example.jpg) to your working directory. Each example uploads that file, `vision-example.jpg`, and then references it by the `file_id` that the upload returns:
 
 cURL
 
@@ -389,7 +391,7 @@ Yes. Use the `url` source type instead of `base64` in the `image` content block.
 
 ### Is there a limit to the image file size I can upload?
 
-Yes. See [Request limits](#request-limits) for per-image and overall request size limits across the Claude API, Amazon Bedrock, Claude Models on Google Cloud (Google managed), and claude.ai.
+Yes. See [Request limits](#request-limits) for the size limits on each image and on the whole request.
 
 ### How many images can I include in one request?
 

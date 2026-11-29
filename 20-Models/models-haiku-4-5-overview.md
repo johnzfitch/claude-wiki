@@ -2,7 +2,7 @@
 title: "Claude Haiku 4.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-4-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:36:57Z"
+fetched_at: "2026-11-28T06:35:51Z"
 tags: ["models"]
 ---
 
@@ -49,28 +49,28 @@ Output pricing
 ### Model IDs
 
 Claude API  
-claude-haiku-4-5-20251001
+`claude-haiku-4-5-20251001`
 
 Claude API alias  
-claude-haiku-4-5
+`claude-haiku-4-5`
 
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-anthropic.claude-haiku-4-5
+`anthropic.claude-haiku-4-5`
 
 [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-global.anthropic.claude-haiku-4-5-20251001-v1:0
+`global.anthropic.claude-haiku-4-5-20251001-v1:0`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-haiku-4-5@20251001
+`claude-haiku-4-5@20251001`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-haiku-4-5
+`claude-haiku-4-5`
 
 [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-claude-haiku-4-5
+`claude-haiku-4-5`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-haiku-4-5-20251001
+`claude-haiku-4-5-20251001`
 
 ### Pricing
 

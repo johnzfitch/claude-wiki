@@ -2,7 +2,7 @@
 title: "PDF support - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:26Z"
+fetched_at: "2026-11-28T06:36:32Z"
 tags: ["api"]
 ---
 
@@ -72,19 +72,15 @@ Plain text files such as .txt, .csv, or .md can be used directly in document blo
 
 ### Send your first PDF request
 
-Start with a simple example using the Messages API. You can provide PDFs to Claude in three ways:
+Start with an example that uses the Messages API. To give Claude a PDF, send it in a [`document` content block](../Endpoints/messages.md#document_block_param)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with one of three kinds of source. Your platform determines which kinds you can use (see [Availability](#feature-availability)). Among those kinds, choose by where the PDF is, how large it is, and how often you use it:
 
-1.  As a URL reference to a PDF hosted online
-2.  As a base64-encoded PDF in `document` content blocks
-3.  By a `file_id` from the [Files API](build-with-claude-files.md)
-
-
-
-On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, only base64-encoded sources are available. On Microsoft Foundry, the Files API is not supported for deployments hosted on Azure.
+1.  **A PDF hosted online:** Reference it by its URL ([Option 1: URL-based PDF document](#option-1-url-based-pdf-document)).
+2.  **A PDF on your local system or without a URL:** Send it as base64-encoded data ([Option 2: Base64-encoded PDF document](#option-2-base64-encoded-pdf-document)).
+3.  **A large PDF or one that you’ll use repeatedly:** Upload it with the [Files API](build-with-claude-files.md) and reference it by its `file_id` ([Option 3: Files API](#option-3-files-api)).
 
 #### Option 1: URL-based PDF document
 
-The simplest approach is to reference a PDF directly from a URL:
+Reference the PDF by its URL:
 
 cURL
 
@@ -161,7 +157,7 @@ Output
 
 #### Option 2: Base64-encoded PDF document
 
-If you need to send PDFs from your local system or when a URL isn’t available:
+Send the PDF as base64-encoded data in the request itself. Most of the following examples download a sample PDF and encode it, so they need no local file. To send a local file in those examples, replace the lines that download and encode the PDF with the commented-out lines:
 
 cURL
 
@@ -288,35 +284,37 @@ When you send a PDF to Claude, the following steps occur:
     ### The system extracts the contents of the document.
 
     - The system converts each page of the document into an image.
-    - The text from each page is extracted and provided alongside each page’s image.
+    - The system extracts the text from each page and provides it alongside that page’s image.
 
 2.  2
 
     ### Claude analyzes both the text and images.
 
-    - Documents are provided as a combination of text and images for analysis.
-    - This allows users to ask for insights on visual elements of a PDF, such as charts, diagrams, and other non-textual content.
+    - Claude receives each document as a combination of text and images.
+    - Because Claude receives an image of each page, you can ask for insights on visual elements of a PDF, such as charts, diagrams, and other non-textual content.
 
 3.  3
 
-    ### Claude responds, referencing the PDF’s contents if relevant.
+    ### Claude uses the PDF’s contents in its response if relevant.
 
-    Claude can reference both textual and visual content when it responds. You can further improve performance by integrating PDF support with:
-
-    - [Use prompt caching](#use-prompt-caching): To improve performance for repeated analysis.
-    - [Process document batches](#process-document-batches): To process documents at high volume.
-    - [Tool use](../Agents-Tools/agents-and-tools-tool-use-overview.md): To extract specific information from documents for use as tool inputs.
+    Claude can draw on both textual and visual content in its response.
 
 ### Estimate your costs
 
 The token count of a PDF file depends on the total text extracted from the document and the number of pages:
 
 - Text token costs: Each page typically uses 1,500–3,000 tokens depending on content density. Standard API pricing applies with no additional PDF fees.
-- Image token costs: Because each page is converted into an image, the same [image-based cost calculations](build-with-claude-vision.md#evaluate-image-size) are applied.
+- Image token costs: Each page’s image uses at most 1,568 visual tokens on every model because the API fits page images within the Standard resolution tier’s limits. For how to count an image’s visual tokens, see [Resolution and token cost](build-with-claude-vision.md#evaluate-image-size).
 
 You can use [token counting](build-with-claude-token-counting.md) to estimate costs for your specific PDFs.
 
 ## Optimize PDF processing
+
+You can combine PDF support with other features:
+
+- [Use prompt caching](#use-prompt-caching) to improve performance for repeated analysis.
+- [Process document batches](#process-document-batches) to handle documents at high volume.
+- [Use tools](../Agents-Tools/agents-and-tools-tool-use-overview.md) to have Claude extract specific information from documents for use as tool inputs.
 
 ### Improve performance
 
@@ -506,7 +504,7 @@ Batches process asynchronously. To check progress and retrieve results once proc
 
 [Vision](build-with-claude-vision.md)
 
-Claude’s vision capabilities allow it to process and analyze images, opening up exciting possibilities for multimodal interaction.
+Learn how to count an image’s visual tokens and which limitations PDFs share with other vision tasks.
 
 
 

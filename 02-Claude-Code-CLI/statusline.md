@@ -2,8 +2,8 @@
 title: "Customize your status line - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/statusline"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:44Z"
-last_modified: "Tue, 17 Nov 2026 03:45:05 GMT"
+fetched_at: "2026-11-29T06:23:17Z"
+last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
 tags: ["claude-code"]
 ---
 
@@ -198,7 +198,13 @@ Your script can print more than a single line of plain text:
 
 ### [](#size-output-to-the-terminal)Size output to the terminal
 
-Claude Code captures your script’s output instead of connecting it directly to the terminal, so `tput cols` and language-level width detection cannot read the terminal size from inside the script. Read the `COLUMNS` and `LINES` environment variables instead. Claude Code sets these to the current terminal dimensions before running your script.
+To fit your status line to the terminal, read the size that Claude Code passes to your script. Claude Code puts the width in the `COLUMNS` environment variable and the height in `LINES`, and updates both each time it [runs your script](#when-the-status-line-updates). Calls that ask the terminal directly, such as `stty size`, can fail because your script isn’t connected to the terminal. To keep a line from being cut off with `…`, make it at least four columns narrower than the terminal. Those four columns leave room for the spacing Claude Code adds on each side. This Bash example calculates the widest your output can be:
+
+```python
+max_width=$((COLUMNS - 4))
+```
+
+In an 80-column terminal, `max_width` is 76. If you set [`padding`](#manually-configure-a-status-line), also subtract twice its value from `max_width`. When you measure a line, count an emoji such as 📁 as two columns.
 
 ## [](#available-data)Available data
 
@@ -240,7 +246,7 @@ Claude Code sends the following JSON fields to your script via stdin:
 | `agent.name` | Agent name when running with the `--agent` flag or agent settings configured |
 | `pr.number`, `pr.url` | Open pull request for the current branch. Mirrors the PR badge in the footer. In a repository with a GitLab remote, Claude Code fills these fields from the branch’s open [merge request](interactive-mode.md#gitlab-merge-requests) instead, so `pr.number` is the merge request number. Merge request data requires Claude Code v2.1.234 or later. Absent when not in a git repository, until a pull request or merge request is found, or once it merges or closes |
 | `pr.review_state` | Review status of the open PR: `approved`, `pending`, `changes_requested`, or `draft`. May be independently absent even when `pr` is present |
-| `pr.kind` | `mr` when `pr` describes a [GitLab merge request](interactive-mode.md#gitlab-merge-requests). Absent for GitHub pull requests, so scripts written before this field keep working. For a merge request, Claude Code sets `review_state` to `approved` when GitLab reports it mergeable, `pending` for any other open state, and `draft` for a draft. Requires Claude Code v2.1.234 or later |
+| `pr.kind` | `mr` when `pr` describes a [GitLab merge request](interactive-mode.md#gitlab-merge-requests). Absent for GitHub pull requests. For a merge request, Claude Code sets `review_state` to `approved` when GitLab reports it mergeable, `pending` for any other open state, and `draft` for a draft. Requires Claude Code v2.1.234 or later |
 | `worktree.name` | Name of the active worktree. Present only while the session is in a [worktree session](worktrees.md) |
 | `worktree.path` | Absolute path to the worktree directory |
 | `worktree.branch` | Git branch name for the worktree (for example, `"worktree-my-feature"`). Absent for hook-based worktrees |
@@ -381,7 +387,7 @@ Your status line command receives this JSON structure via stdin:
 
 **Fields that may be `null`**:
 
-- `context_window.current_usage`: `null` before the first API call in a session, and again after `/compact` until the next API call repopulates it
+- `context_window.current_usage`: see [context window fields](#context-window-fields)
 - `context_window.used_percentage`, `context_window.remaining_percentage`: may be `null` early in the session
 
 Handle missing fields with conditional access and null values with fallback defaults in your scripts.
@@ -391,7 +397,7 @@ Handle missing fields with conditional access and null values with fallback defa
 The `context_window` object describes the live context window from the most recent API response.
 
 - **Combined totals** (`total_input_tokens`, `total_output_tokens`): tokens currently in the context window. `total_input_tokens` is the sum of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`; `total_output_tokens` is the output tokens from the most recent response. Both are `0` before the first API response.
-- **Per-component usage** (`current_usage`): the same token counts broken out by category. Use this when you need cache hits separate from fresh input.
+- **Per-component usage** (`current_usage`): the same token counts broken out by category. Use this when you need cache hits separate from fresh input. `current_usage` is `null` until the conversation has an API response, and `null` or all zeros after `/compact` until the next API call. Treat both as empty.
 
 The `current_usage` object contains:
 
@@ -400,7 +406,7 @@ The `current_usage` object contains:
 - `cache_creation_input_tokens`: tokens written to cache
 - `cache_read_input_tokens`: tokens read from cache
 
-For what the cache fields mean and how they’re billed, see [check cache performance](prompt-caching.md#check-cache-performance). The `used_percentage` field is calculated from input tokens only: `input_tokens + cache_creation_input_tokens + cache_read_input_tokens`. It does not include `output_tokens`. If you calculate context percentage manually from `current_usage`, use the same input-only formula to match `used_percentage`. The `current_usage` object is `null` before the first API call in a session, and again immediately after `/compact` until the next API call repopulates it.
+For what the cache fields mean and how they’re billed, see [check cache performance](prompt-caching.md#check-cache-performance). The `used_percentage` field is calculated from input tokens only: `input_tokens + cache_creation_input_tokens + cache_read_input_tokens`. If you calculate context percentage manually from `current_usage`, use the same input-only formula to match `used_percentage`.
 
 ### [](#spend-limit-fields)Spend limit fields
 
@@ -425,7 +431,7 @@ The `prompt_cache` object summarizes how the session’s main conversation is us
 | `misses` | Requests that re-processed content the cache already held: more than 5% and at least 2,000 tokens of what the request could have read from cache, with no compaction or tool-result clearing to explain the shortfall in cache reads |
 | `expected_rebuilds` | Cache rebuilds that followed a compaction or a clearing of old tool results |
 | `hit_ratio` | Cache read tokens as a fraction of all input tokens this session, from 0 to 1. The denominator counts cache reads, cache writes, and uncached input. `null` while those counts are all zero |
-| `cache_write_tokens` | All tokens written to the cache this session, the first request’s initial write included |
+| `cache_write_tokens` | All tokens written to the cache this session |
 | `miss_recache_tokens` | Tokens written to the cache by the requests counted as misses |
 | `last_miss_at` | When the last miss happened, in epoch seconds. `null` while the session has no misses |
 | `last_miss_cause` | What Claude Code identified as the likely cause of the last miss, described under [Last miss cause](#last-miss-cause). Requires Claude Code v2.1.260 or later |
@@ -449,7 +455,7 @@ These examples show common status line patterns. To use any example:
 2.  Make it executable: `chmod +x ~/.claude/statusline.sh`
 3.  Add the path to your [settings](#manually-configure-a-status-line)
 
-The Bash examples use [`jq`](https://jqlang.org/) to parse JSON. Python and Node.js have built-in JSON parsing.
+The Bash examples use [`jq`](https://jqlang.org/) to parse JSON.
 
 ### [](#context-window-usage)Context window usage
 
@@ -1212,4 +1218,10 @@ Outside [fullscreen rendering](fullscreen.md), Claude Code shows notifications o
 
 - System notifications like MCP server errors and auto-updates display on the right side of the row. Transient notifications such as the context-low warning also cycle through this area.
 - Enabling verbose mode adds a token counter to this area, showing the size of your context as the last API response reported it, not the [per-turn count beside the spinner](../17-Billing-Plans/costs.md#read-the-token-count-beside-the-spinner)
-- On narrow terminals, these notifications may truncate your status line output
+- When a notification doesn’t fit beside your status line, the notification moves to a row below
+
+
+Voice dictation
+
+
+Customize keyboard shortcuts

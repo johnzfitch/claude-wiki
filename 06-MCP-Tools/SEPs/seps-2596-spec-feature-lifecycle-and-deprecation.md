@@ -73,7 +73,7 @@ Motivation
 The specification has already retired or signaled retirement of several features, but each case has been handled ad hoc:
 
 - The HTTP+SSE transport is described as “deprecated” in the [Streamable HTTP backwards-compatibility guidance](../Spec/draft-basic-transports.md#backwards-compatibility), with no stated removal date.
-- The `includeContext` values `"thisServer"` and `"allServers"` are labeled “soft-deprecated” in [`sampling/createMessage`](../Spec/2026-07-28-client-sampling.md) and in `schema.ts`, with the note that they “may be removed in future spec releases.”
+- The `includeContext` values `"thisServer"` and `"allServers"` are labeled “soft-deprecated” in [`sampling/createMessage`](../Spec/draft-client-sampling.md) and in `schema.ts`, with the note that they “may be removed in future spec releases.”
 - JSON-RPC batching was added in revision `2025-03-26` and removed in `2025-06-18`, a single release later, with no deprecation period.
 - Open proposals such as consolidating `Resource` and `ResourceTemplate` ([\#1540](https://github.com/modelcontextprotocol/modelcontextprotocol/issues/1540)) and deprecating roots, sampling, and logging ([SEP-2577](seps-2577-deprecate-roots-sampling-and-logging.md)) would each retire existing surface area but have no process to follow.
 

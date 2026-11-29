@@ -2,7 +2,7 @@
 title: "Set up and manage the new unified Claude experience for your Team organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-18T06:28:11Z"
+fetched_at: "2026-11-29T06:23:39Z"
 tags: ["enterprise"]
 ---
 
@@ -87,7 +87,7 @@ Deletion finishes in the background. We may retain content flagged by our trust 
 
 ## Manage usage
 
-Tasks that run code or work with files can use more of a member’s seat allowance than a quick chat. If your organization has turned on **[usage credits](../17-Billing-Plans/manage-usage-credits-for-team-and-seat-based-enterprise-plans.md)**, work beyond that allowance is billed at standard rates, up to any organization-wide spend limit you set in **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**. Per-member limits are also available for some organizations.
+Tasks that run code or work with files can use more of a member’s seat allowance than a quick chat. If your organization has turned on **[usage credits](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans)**, work beyond that allowance is billed at standard rates, up to any organization-wide spend limit you set in **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**. Per-member limits are also available for some organizations.
 
 ------------------------------------------------------------------------
 

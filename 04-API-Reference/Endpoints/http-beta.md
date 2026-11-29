@@ -2,7 +2,7 @@
 title: "Beta - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:00Z"
+fetched_at: "2026-11-28T06:34:16Z"
 tags: ["api"]
 ---
 
@@ -24,7 +24,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 53 more
+AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 56 more
 
 
 
@@ -36,7 +36,7 @@ One of the following:
 
 
 
-BetaAPIError object{ type: "api_error", message }
+BetaAPIErrorObject object{ type: "api_error", message }
 
 
 
@@ -62,7 +62,7 @@ defaultInternal server error
 
 
 
-BetaAuthenticationError object{ type: "authentication_error", message }
+BetaAuthenticationErrorObject object{ type: "authentication_error", message }
 
 
 
@@ -88,7 +88,7 @@ defaultAuthentication error
 
 
 
-BetaBillingError object{ type: "billing_error", message }
+BetaBillingErrorObject object{ type: "billing_error", message }
 
 
 
@@ -118,7 +118,7 @@ BetaCurrency = "USD"
 
 
 
-BetaError = [BetaInvalidRequestError](platform-claude-com-http-beta.md#beta_invalid_request_error) or [BetaAuthenticationError](platform-claude-com-http-beta.md#beta_authentication_error) or [BetaBillingError](platform-claude-com-http-beta.md#beta_billing_error) or 6 more
+BetaErrorObject = [BetaInvalidRequestErrorObject](platform-claude-com-http-beta.md#beta_invalid_request_error_object) or [BetaAuthenticationErrorObject](platform-claude-com-http-beta.md#beta_authentication_error_object) or [BetaBillingErrorObject](platform-claude-com-http-beta.md#beta_billing_error_object) or 6 more
 
 
 
@@ -140,7 +140,7 @@ defaulterror
 
 
 
-error: [BetaError](platform-claude-com-http-beta.md#beta_error)
+error: [BetaErrorObject](platform-claude-com-http-beta.md#beta_error_object)
 
 
 
@@ -152,7 +152,7 @@ request_id: string or null
 
 
 
-BetaGatewayTimeoutError object{ type: "timeout_error", message }
+BetaGatewayTimeoutErrorObject object{ type: "timeout_error", message }
 
 
 
@@ -178,7 +178,7 @@ defaultRequest timeout
 
 
 
-BetaInvalidRequestError object{ type: "invalid_request_error", message }
+BetaInvalidRequestErrorObject object{ type: "invalid_request_error", message }
 
 
 
@@ -228,7 +228,7 @@ Uppercase ISO-4217 currency code. `USD` is the only currency currently supported
 
 
 
-BetaNotFoundError object{ type: "not_found_error", message }
+BetaNotFoundErrorObject object{ type: "not_found_error", message }
 
 
 
@@ -258,15 +258,13 @@ BetaOrganizationNotEnrolledInBetaErrorDetails object{ error_code }
 
 
 
-The beta that the endpoint requires is not enabled for the organization. The message names the beta value.
-
 error_code: "organization_not_enrolled_in_beta"
 
 
 
 
 
-BetaOverloadedError object{ type: "overloaded_error", message }
+BetaOverloadedErrorObject object{ type: "overloaded_error", message }
 
 
 
@@ -292,7 +290,7 @@ defaultOverloaded
 
 
 
-BetaPermissionError object{ type: "permission_error", message }
+BetaPermissionErrorObject object{ type: "permission_error", message }
 
 
 
@@ -318,7 +316,7 @@ defaultPermission denied
 
 
 
-BetaRateLimitError object{ type: "rate_limit_error", message }
+BetaRateLimitErrorObject object{ type: "rate_limit_error", message }
 
 
 
@@ -344,11 +342,75 @@ defaultRate limited
 
 
 
+BetaRequestBodyTimeoutErrorDetails object{ error_code }
+
+
+
+error_code: "request_body_timeout"
+
+
+
+
+
 BetaUnsupportedCharsetErrorDetails object{ error_code }
 
 
 
+error_code: "unsupported_charset"
+
+
+
+##### Errors
+
+
+
+"organization_not_enrolled_in_beta"⁠HTTP status 400
+
+
+
+The beta that the endpoint requires is not enabled for the organization. The message names the beta value.
+
+
+
+details: [BetaOrganizationNotEnrolledInBetaErrorDetails](platform-claude-com-http-beta.md#beta_organization_not_enrolled_in_beta_error_details) { error_code }
+
+
+
+error_code: "organization_not_enrolled_in_beta"
+
+
+
+
+
+"request_body_timeout"⁠HTTP status 400
+
+
+
+The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection.
+
+
+
+details: [BetaRequestBodyTimeoutErrorDetails](platform-claude-com-http-beta.md#beta_request_body_timeout_error_details) { error_code }
+
+
+
+error_code: "request_body_timeout"
+
+
+
+
+
+"unsupported_charset"⁠HTTP status 400
+
+
+
 The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
+
+
+
+details: [BetaUnsupportedCharsetErrorDetails](platform-claude-com-http-beta.md#beta_unsupported_charset_error_details) { error_code }
+
+
 
 error_code: "unsupported_charset"
 
@@ -502,7 +564,7 @@ Archive an environment by ID. Archived environments cannot be used to create new
 
 GET/v1/environments/{environment_id}/work/{work_id}
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+Retrieve detailed information about a specific work item.
 
 ##### [Poll for Work](https://platform.claude.com/docs/en/api/http/beta/environments/work/poll)
 
@@ -526,19 +588,19 @@ Note: these endpoints are called automatically by the pre-built environment work
 
 POST/v1/environments/{environment_id}/work/{work_id}/stop
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+Stop a work item, initiating graceful or forced shutdown.
 
 ##### [List Work Items](https://platform.claude.com/docs/en/api/http/beta/environments/work/list)
 
 GET/v1/environments/{environment_id}/work
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+List work items in an environment.
 
 ##### [Update Work Item](https://platform.claude.com/docs/en/api/http/beta/environments/work/update)
 
 POST/v1/environments/{environment_id}/work/{work_id}
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+Update work item metadata with merge semantics.
 
 ##### [Get Queue Statistics](https://platform.claude.com/docs/en/api/http/beta/environments/work/stats)
 
@@ -972,35 +1034,51 @@ Download a skill version's content as a zip archive.
 
 #### Beta[User Profiles](platform-claude-com-http-beta-user-profiles.md)
 
+Register the end customers that your platform serves, so each request can name who it's for. To get started, see the [User profiles guide](../Other/manage-claude-user-profiles.md).
+
 ##### [Create User Profile](platform-claude-com-http-beta-user-profiles-create.md)
 
 POST/v1/user_profiles
+
+Register one of your end customers and get the ID to send on the requests you make for them.
 
 ##### [List User Profiles](platform-claude-com-http-beta-user-profiles-list.md)
 
 GET/v1/user_profiles
 
+List the user profiles in your organization, newest first by default.
+
 ##### [Get User Profile](platform-claude-com-http-beta-user-profiles-retrieve.md)
 
 GET/v1/user_profiles/{user_profile_id}
+
+Get a user profile by ID to check the details stored for it.
 
 ##### [Update User Profile](platform-claude-com-http-beta-user-profiles-update.md)
 
 POST/v1/user_profiles/{user_profile_id}
 
+Change the details of a user profile, leaving the fields that you don't send as they are.
+
 ##### [Delete User Profile](https://platform.claude.com/docs/en/api/http/beta/user_profiles/delete)
 
 DELETE/v1/user_profiles/{user_profile_id}
 
+Delete a user profile, for example when the end customer closes their account.
+
 ##### [Create Enrollment URL](platform-claude-com-http-beta-user-profiles-create-enrollment-url.md)
 
 POST/v1/user_profiles/{user_profile_id}/enrollment_url
+
+Create a link that sends the profile's end customer to the Verification Portal from Claude Platform on AWS.
 
 #### BetaUser Profiles[Action URLs](https://platform.claude.com/docs/en/api/http/beta/user_profiles/action_urls)
 
 ##### [Create Action URL](https://platform.claude.com/docs/en/api/http/beta/user_profiles/action_urls/create)
 
 POST/v1/user_profiles/{user_profile_id}/action_urls
+
+Create a link that sends the profile's end customer to the Verification Portal.
 
 #### Beta[Dreams](https://platform.claude.com/docs/en/api/http/beta/dreams)
 
@@ -1351,6 +1429,56 @@ Delete a pending invite.
 DELETE/v1/organizations/service_accounts/{service_account_id}/workspaces/{workspace_id}
 
 **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](../Other/manage-claude-wif-admin-api.md).
+
+#### BetaOrganization[External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage)
+
+##### [Create External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/create)
+
+POST/v1/organizations/external_storage
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](beta-headers.md).
+
+Register a bucket in the organization's own cloud account. It is saved as `pending_configuration` and verified when activated.
+
+##### [List External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/list)
+
+GET/v1/organizations/external_storage
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](beta-headers.md).
+
+List the organization's External Storage, newest first.
+
+##### [Get External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/retrieve)
+
+GET/v1/organizations/external_storage/{external_storage_id}
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](beta-headers.md).
+
+Get one External Storage in the organization.
+
+##### [Update External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/update)
+
+POST/v1/organizations/external_storage/{external_storage_id}
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](beta-headers.md).
+
+Rename External Storage or clear its name, in any status.
+
+##### [Delete External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/delete)
+
+DELETE/v1/organizations/external_storage/{external_storage_id}
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](beta-headers.md).
+
+Delete External Storage. Storage that is pending configuration, available, or active but never attached is deleted at once, unless an Enterprise Frontier Safeguards workspace policy lists it. Other storage gets a 400 that says what to do next. On `draining` storage that 400 can mean this delete started a removal that can't be undone. To check, get the storage: if `status.removal_started` is true, delete it again later to finish.
+
+##### [Activate External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/activate)
+
+POST/v1/organizations/external_storage/{external_storage_id}/activate
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](beta-headers.md).
+
+Verify pending External Storage and make it available. Storage that is already available, active or draining comes back unchanged, without any check.
 
 #### BetaOrganization[Users](https://platform.claude.com/docs/en/api/http/beta/organization/users)
 
@@ -1882,7 +2010,7 @@ Retrieve a Plugin by ID.
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
 
-Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
+Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
 
 ##### [List Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/list)
 
@@ -1932,7 +2060,7 @@ Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
 
-Download one version's `.zip` archive, exactly as stored. Each download of a Plugin from a member's personal plugin marketplace is recorded on the Compliance API activity feed.
+Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed.
 
 #### BetaOrganizationPlugins[Installation Settings](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/installation_settings)
 
@@ -2138,6 +2266,76 @@ Delete an organization webhook endpoint.
 
 Replace an organization webhook endpoint's signing secret. The old secret stops working immediately. The new secret is returned only in this response.
 
+#### BetaOrganizationClaude CodeManaged Settings[Configuration](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/configuration)
+
+##### [Get Claude Code Managed Settings Configuration](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/configuration/retrieve)
+
+GET/v1/organizations/claude_code/managed_settings/configuration
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve the organization's Claude Code managed settings mode and RBAC Group order.
+
+##### [Update Claude Code Managed Settings Configuration](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/configuration/update)
+
+POST/v1/organizations/claude_code/managed_settings/configuration
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](beta-headers.md).
+
+Change the organization's Claude Code managed settings mode, the RBAC Group order, or both, in one atomic write.
+
+#### BetaOrganizationClaude CodeManaged Settings[RBAC Groups](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups)
+
+##### [List RBAC Group Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups/list)
+
+GET/v1/organizations/claude_code/managed_settings/rbac_groups
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](beta-headers.md).
+
+List the RBAC Groups that have Claude Code managed settings, highest precedence first.
+
+##### [Get RBAC Group Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups/retrieve)
+
+GET/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve an RBAC Group's Claude Code managed settings.
+
+##### [Set RBAC Group Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups/set)
+
+POST/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](beta-headers.md).
+
+Create or replace an RBAC Group's Claude Code managed settings.
+
+##### [Delete RBAC Group Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_groups/delete)
+
+DELETE/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](beta-headers.md).
+
+Delete an RBAC Group's Claude Code managed settings and remove the group from `rbac_group_order`.
+
+#### BetaOrganizationClaude CodeManaged Settings[RBAC Group Default](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_group_default)
+
+##### [Get RBAC Group Default Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_group_default/retrieve)
+
+GET/v1/organizations/claude_code/managed_settings/rbac_group_default
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve the default Claude Code managed settings, which members who belong to no RBAC Group in `rbac_group_order` receive in `rbac_groups` mode.
+
+##### [Update RBAC Group Default Claude Code Managed Settings](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/rbac_group_default/update)
+
+POST/v1/organizations/claude_code/managed_settings/rbac_group_default
+
+Requires `anthropic-beta: ``ce-claude-code-managed-settings-2026-10-06`. Learn [how to send beta headers](beta-headers.md).
+
+Set or replace the default Claude Code managed settings, or clear them with `null`.
+
 #### BetaOrganizationClaude Tag[Slack Channels](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/slack_channels)
 
 ##### [Set Up Slack Channel](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/slack_channels/create)
@@ -2223,6 +2421,14 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
 
 Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+
+##### [Update Bundle](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
+
+Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### BetaOrganizationClaude TagBundles[Targets](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/targets)
 

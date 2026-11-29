@@ -1,8 +1,8 @@
 ---
-title: "Claude Opus 4 8 System Card E3783Fada3"
-source_url: "https://www.anthropic.com/claude-opus-4-8-system-card"
+title: "●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in"
+source_url: "https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude-Opus-4.8-System-Card.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:37Z"
+fetched_at: "2026-11-29T06:24:19Z"
 tags: ["news-research"]
 ---
 

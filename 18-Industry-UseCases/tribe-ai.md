@@ -2,7 +2,7 @@
 title: "Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tribe-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:29Z"
+fetched_at: "2026-11-29T06:24:26Z"
 tags: ["case-studies"]
 ---
 
@@ -71,6 +71,9 @@ One of the largest privately held companies in America has a deeply codified set
 ## Related stories
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
@@ -78,6 +81,3 @@ One of the largest privately held companies in America has a deeply codified set
 
 
 ### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
-
-
-### Rocket Money on building agents that fix their own code

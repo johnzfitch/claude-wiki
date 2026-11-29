@@ -1,6 +1,6 @@
 # Industry Use Cases
 
-323 pages. The full text of every page is in [llms.txt](llms.txt).
+325 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [A conversation with IRC on frontline health data | Claude by Anthropic](irc-qa.md) — health facilities across 40 countries
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](adalat-ai.md) — 50–200% productivity gains
@@ -46,6 +46,7 @@
 - [Brand.ai Claude Platform (API) case study | Claude by Anthropic](brand-ai.md) — annual brand compliance cost reduction
 - [Brex Claude Platform (API) case study | Claude by Anthropic](brex.md) — in annual salary savings across customers
 - [Brian Impact Foundation Claude Platform (API) case study | Claude by Anthropic](brian-impact-foundation.md) — Professional servicesBeneficial Deployments
+- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](bristol-myers-squibb.md) — - 30,000+: Employees with Claude access (all)
 - [Bubble Claude Platform (API) case study | Claude by Anthropic](bubble.md) — ~30% increase in user satisfaction
 - [Build commerce agents with Claude | Claude by Anthropic](commerce.md) — Claude helps retail, travel, telecom, and entertainment companies build and deploy consumer and merchant AI agents in your app, connected to your systems, in…
 - [bunq Claude Code case study | Claude by Anthropic](bunq.md) — ~80% automated support resolution
@@ -253,6 +254,7 @@
 - [Rocket Money Claude case study | Claude by Anthropic](rocket-money.md) — 11x increase in code commits
 - [Rocket Money Q&A | Claude Platform (API) | Claude by Anthropic](rocket-money-qa.md) — Read how Rocket Money built its personal finance agent with Claude.
 - [Rogo Claude Platform (API) case study | Claude by Anthropic](rogo.md) — across research, analysis, and artifact generation
+- [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](salesforce.md) — - +151%: Effective output per developer year over year
 - [Satispay Claude Code case study | Claude by Anthropic](satispay.md) — 75%+ of code committed each month
 - [Scribd Claude Platform (API) case study | Claude by Anthropic](scribd.md) — improved with AI-generated metadata
 - [Section Claude Platform (API) case study | Claude by Anthropic](section.md) — of team members use Claude vs 5% workforce benchmark

@@ -2,7 +2,7 @@
 title: "Claude Mythos 5.2 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/mythos-5-2/overview"
 category: "20-Models"
-fetched_at: "2026-11-18T06:27:43Z"
+fetched_at: "2026-11-26T06:26:24Z"
 tags: ["models"]
 ---
 
@@ -51,19 +51,19 @@ Claude Mythos 5.2 is available only to organizations verified through Anthropicâ
 ### Model IDs
 
 Claude API  
-claude-mythos-5-2
+`claude-mythos-5-2`
 
 [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-global.anthropic.claude-mythos-5-2
+`global.anthropic.claude-mythos-5-2`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-mythos-5-2
+`claude-mythos-5-2`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-mythos-5-2
+`claude-mythos-5-2`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-mythos-5-2
+`claude-mythos-5-2`
 
 ### Pricing
 

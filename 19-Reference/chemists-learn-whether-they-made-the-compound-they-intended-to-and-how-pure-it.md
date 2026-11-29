@@ -2,8 +2,7 @@
 title: "Chemists learn whether they made the compound they intended to, and how pure it…"
 source_url: "https://www-cdn.anthropic.com/9f08da5189ac269b3242ca760de9823805c3f5f6.pdf"
 category: "19-Reference"
-fetched_at: "2026-10-28T06:40:36Z"
-last_modified: "Tue, 18 Aug 2026 14:39:01 GMT"
+fetched_at: "2026-11-20T06:25:21Z"
 tags: ["news-research"]
 ---
 

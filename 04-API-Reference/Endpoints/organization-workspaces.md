@@ -2,7 +2,7 @@
 title: "Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:28:00Z"
+fetched_at: "2026-11-26T06:25:51Z"
 tags: ["api"]
 ---
 
@@ -243,8 +243,6 @@ KeyProfileMismatchErrorDetails object{ error_code }
 
 
 
-After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
-
 error_code: "key_profile_mismatch"
 
 
@@ -275,9 +273,51 @@ One of the following:
 
 
 
+StorageAttachedDuringArchiveErrorDetails object{ error_code }
+
+
+
+error_code: "storage_attached_during_archive"
+
+
+
+
+
+StorageProfileMismatchErrorDetails object{ error_code, field }
+
+
+
+error_code: "storage_profile_mismatch"
+
+
+
+field: string
+
+
+
+The storage setting that doesn't match the Workspace's user profile.
+
+
+
 Workspace object{ type: "workspace", id, archived_at, 8 more }
 
 
+
+
+
+WorkspaceCreatedIncompleteErrorDetails object{ error_code, workspace_id }
+
+
+
+error_code: "workspace_created_incomplete"
+
+
+
+workspace_id: string
+
+
+
+ID of the Workspace the request created.
 
 
 
@@ -345,8 +385,6 @@ WorkspaceMemberLimitExceededErrorDetails object{ error_code }
 
 
 
-The workspace has reached the member limit that Anthropic set for it.
-
 error_code: "workspace_member_limit_exceeded"
 
 
@@ -361,8 +399,6 @@ WorkspacePolicyViolationErrorDetails object{ error_code, field }
 
 
 
-The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
-
 error_code: "workspace_policy_violation"
 
 
@@ -371,7 +407,7 @@ field: [WorkspacePolicyField](https://platform.claude.com/docs/en/api/http/organ
 
 
 
-The request field the broken rule applies to.
+The request field the broken rule applies to. Other values may be returned.
 
 
 
@@ -400,6 +436,134 @@ One of the following:
 "workspace_user"
 
 
+
+##### Errors
+
+
+
+"key_profile_mismatch"⁠HTTP status 400
+
+
+
+After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+
+
+details: [KeyProfileMismatchErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch_error_details) { error_code }
+
+
+
+error_code: "key_profile_mismatch"
+
+
+
+
+
+"storage_profile_mismatch"⁠HTTP status 400
+
+
+
+The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
+
+
+
+details: [StorageProfileMismatchErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_profile_mismatch_error_details) { error_code, field }
+
+
+
+error_code: "storage_profile_mismatch"
+
+
+
+field: string
+
+
+
+The storage setting that doesn't match the Workspace's user profile.
+
+
+
+"workspace_member_limit_exceeded"⁠HTTP status 400
+
+
+
+The workspace has reached the member limit that Anthropic set for it.
+
+
+
+details: [WorkspaceMemberLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_member_limit_exceeded_error_details) { error_code }
+
+
+
+error_code: "workspace_member_limit_exceeded"
+
+
+
+
+
+"workspace_policy_violation"⁠HTTP status 400
+
+
+
+The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
+
+
+
+details: [WorkspacePolicyViolationErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_policy_violation_error_details) { error_code, field }
+
+
+
+error_code: "workspace_policy_violation"
+
+
+
+field: [WorkspacePolicyField](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_policy_field)
+
+
+
+The request field the broken rule applies to. Other values may be returned.
+
+
+
+"storage_attached_during_archive"⁠HTTP status 409
+
+
+
+The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+
+
+
+details: [StorageAttachedDuringArchiveErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_attached_during_archive_error_details) { error_code }
+
+
+
+error_code: "storage_attached_during_archive"
+
+
+
+
+
+"workspace_created_incomplete"⁠HTTP status 503
+
+
+
+The Workspace was created, but some of what the request asked for did not take effect, or may not have. Don't send the create again. The error's `message` says what to do with the Workspace at `workspace_id`.
+
+
+
+details: [WorkspaceCreatedIncompleteErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_created_incomplete_error_details) { error_code, workspace_id }
+
+
+
+error_code: "workspace_created_incomplete"
+
+
+
+workspace_id: string
+
+
+
+ID of the Workspace the request created.
 
 #### Workspaces[Rate Limits](https://platform.claude.com/docs/en/api/http/organization/workspaces/rate_limits)
 

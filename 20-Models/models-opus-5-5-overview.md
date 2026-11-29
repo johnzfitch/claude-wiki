@@ -2,7 +2,7 @@
 title: "Claude Opus 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/opus-5-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-15T06:24:23Z"
+fetched_at: "2026-11-23T06:25:49Z"
 tags: ["models"]
 ---
 
@@ -49,22 +49,22 @@ Claude Opus 5.5 is built for long-running agentic coding and knowledge work. Typ
 ### Model IDs
 
 Claude API  
-claude-opus-5-5
+`claude-opus-5-5`
 
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-anthropic.claude-opus-5-5
+`anthropic.claude-opus-5-5`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-opus-5-5
+`claude-opus-5-5`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-opus-5-5
+`claude-opus-5-5`
 
 [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-claude-opus-5-5
+`claude-opus-5-5`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-opus-5-5
+`claude-opus-5-5`
 
 ### Pricing
 
@@ -162,7 +162,7 @@ How adaptive thinking works and how thinking blocks are preserved.
 
 [Fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md)
 
-Lower-latency Claude Opus 5.5 on the Claude API, priced separately.
+Faster output from Claude Opus 5.5 at premium pricing.
 
 ## Reference
 

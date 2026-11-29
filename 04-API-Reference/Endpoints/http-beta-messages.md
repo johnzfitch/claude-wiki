@@ -2,7 +2,7 @@
 title: "Messages - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/messages"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:38Z"
+fetched_at: "2026-11-28T06:35:02Z"
 tags: ["api"]
 ---
 
@@ -151,7 +151,7 @@ BetaAdvisorToolResultBlockParam object{ type: "advisor_tool_result", content, to
 
 
 
-BetaAdvisorToolResultError object{ type: "advisor_tool_result_error", error_code }
+BetaAdvisorToolResultErrorObject object{ type: "advisor_tool_result_error", error_code }
 
 
 
@@ -463,7 +463,7 @@ BetaBashCodeExecutionToolResultBlockParam object{ type: "bash_code_execution_too
 
 
 
-BetaBashCodeExecutionToolResultError object{ type: "bash_code_execution_tool_result_error", error_code }
+BetaBashCodeExecutionToolResultErrorObject object{ type: "bash_code_execution_tool_result_error", error_code }
 
 
 
@@ -538,6 +538,54 @@ One of the following:
 
 
 "output_file_too_large"
+
+
+
+
+
+BetaBillTo = "self" or "user_profile"
+
+
+
+Who is billed for a request.
+
+One of the following:
+
+"self"
+
+
+
+"user_profile"
+
+
+
+
+
+BetaBillingPolicy object{ type: "billing_policy", bill_to }
+
+
+
+Declares which organization is billed for the request.
+
+type: "billing_policy"
+
+
+
+
+
+bill_to: optional [BetaBillTo](platform-claude-com-http-beta-messages.md#beta_bill_to)
+
+
+
+Who is billed. `self`, the default, bills your organization, as if `billing_policy` were omitted. `user_profile` bills the customer behind the user profile the request names; if that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you.
+
+One of the following:
+
+"self"
+
+
+
+"user_profile"
 
 
 
@@ -3580,7 +3628,7 @@ pattern^srvtoolu\_\[a-zA-Z0-9\_\]+\$
 
 
 
-BetaCodeExecutionToolResultBlockContent = [BetaCodeExecutionToolResultError](platform-claude-com-http-beta-messages.md#beta_code_execution_tool_result_error) or [BetaCodeExecutionResultBlock](platform-claude-com-http-beta-messages.md#beta_code_execution_result_block) or [BetaEncryptedCodeExecutionResultBlock](platform-claude-com-http-beta-messages.md#beta_encrypted_code_execution_result_block)
+BetaCodeExecutionToolResultBlockContent = [BetaCodeExecutionToolResultErrorObject](platform-claude-com-http-beta-messages.md#beta_code_execution_tool_result_error_object) or [BetaCodeExecutionResultBlock](platform-claude-com-http-beta-messages.md#beta_code_execution_result_block) or [BetaEncryptedCodeExecutionResultBlock](platform-claude-com-http-beta-messages.md#beta_encrypted_code_execution_result_block)
 
 
 
@@ -3659,21 +3707,7 @@ One of the following:
 
 
 
-BetaCodeExecutionToolResultError object{ type: "code_execution_tool_result_error", error_code }
-
-
-
-
-
-type: "code_execution_tool_result_error"
-
-
-
-defaultcode_execution_tool_result_error
-
-
-
-error_code: [BetaCodeExecutionToolResultErrorCode](platform-claude-com-http-beta-messages.md#beta_code_execution_tool_result_error_code)
+BetaCodeExecutionToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or "execution_time_exceeded"
 
 
 
@@ -3697,7 +3731,21 @@ One of the following:
 
 
 
-BetaCodeExecutionToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or "execution_time_exceeded"
+BetaCodeExecutionToolResultErrorObject object{ type: "code_execution_tool_result_error", error_code }
+
+
+
+
+
+type: "code_execution_tool_result_error"
+
+
+
+defaultcode_execution_tool_result_error
+
+
+
+error_code: [BetaCodeExecutionToolResultErrorCode](platform-claude-com-http-beta-messages.md#beta_code_execution_tool_result_error_code)
 
 
 
@@ -7223,7 +7271,7 @@ BetaTextEditorCodeExecutionToolResultBlockParam object{ type: "text_editor_code_
 
 
 
-BetaTextEditorCodeExecutionToolResultError object{ type: "text_editor_code_execution_tool_result_error", error_code, error_message }
+BetaTextEditorCodeExecutionToolResultErrorObject object{ type: "text_editor_code_execution_tool_result_error", error_code, error_message }
 
 
 
@@ -8170,7 +8218,7 @@ BetaToolSearchToolResultBlockParam object{ type: "tool_search_tool_result", cont
 
 
 
-BetaToolSearchToolResultError object{ type: "tool_search_tool_result_error", error_code, error_message }
+BetaToolSearchToolResultErrorObject object{ type: "tool_search_tool_result_error", error_code, error_message }
 
 
 
@@ -8996,7 +9044,7 @@ BetaWebSearchTool20260318 object{ type: "web_search_20260318", name, allowed_cal
 
 
 
-BetaWebSearchToolRequestError object{ type: "web_search_tool_result_error", error_code }
+BetaWebSearchToolRequestErrorObject object{ type: "web_search_tool_result_error", error_code }
 
 
 
@@ -9044,7 +9092,7 @@ BetaWebSearchToolResultBlock object{ type: "web_search_tool_result", content, to
 
 
 
-BetaWebSearchToolResultBlockContent = [BetaWebSearchToolResultError](platform-claude-com-http-beta-messages.md#beta_web_search_tool_result_error) or array of [BetaWebSearchResultBlock](platform-claude-com-http-beta-messages.md#beta_web_search_result_block)
+BetaWebSearchToolResultBlockContent = [BetaWebSearchToolResultErrorObject](platform-claude-com-http-beta-messages.md#beta_web_search_tool_result_error_object) or array of [BetaWebSearchResultBlock](platform-claude-com-http-beta-messages.md#beta_web_search_result_block)
 
 
 
@@ -9058,7 +9106,7 @@ BetaWebSearchToolResultBlockParam object{ type: "web_search_tool_result", conten
 
 
 
-BetaWebSearchToolResultBlockParamContent = array of [BetaWebSearchResultBlockParam](platform-claude-com-http-beta-messages.md#beta_web_search_result_block_param) or [BetaWebSearchToolRequestError](platform-claude-com-http-beta-messages.md#beta_web_search_tool_request_error)
+BetaWebSearchToolResultBlockParamContent = array of [BetaWebSearchResultBlockParam](platform-claude-com-http-beta-messages.md#beta_web_search_result_block_param) or [BetaWebSearchToolRequestErrorObject](platform-claude-com-http-beta-messages.md#beta_web_search_tool_request_error_object)
 
 
 
@@ -9066,21 +9114,7 @@ One of the following:
 
 
 
-BetaWebSearchToolResultError object{ type: "web_search_tool_result_error", error_code }
-
-
-
-
-
-type: "web_search_tool_result_error"
-
-
-
-defaultweb_search_tool_result_error
-
-
-
-error_code: [BetaWebSearchToolResultErrorCode](platform-claude-com-http-beta-messages.md#beta_web_search_tool_result_error_code)
+BetaWebSearchToolResultErrorCode = "invalid_tool_input" or "unavailable" or "max_uses_exceeded" or 3 more
 
 
 
@@ -9112,7 +9146,21 @@ One of the following:
 
 
 
-BetaWebSearchToolResultErrorCode = "invalid_tool_input" or "unavailable" or "max_uses_exceeded" or 3 more
+BetaWebSearchToolResultErrorObject object{ type: "web_search_tool_result_error", error_code }
+
+
+
+
+
+type: "web_search_tool_result_error"
+
+
+
+defaultweb_search_tool_result_error
+
+
+
+error_code: [BetaWebSearchToolResultErrorCode](platform-claude-com-http-beta-messages.md#beta_web_search_tool_result_error_code)
 
 
 

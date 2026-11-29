@@ -2,7 +2,7 @@
 title: "Using Moody's for financial analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12651668-using-moody-s-for-financial-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:49Z"
+fetched_at: "2026-11-29T06:23:26Z"
 tags: ["claude-ai"]
 ---
 
@@ -46,27 +46,19 @@ Claude applies Moody’s capabilities to support comprehensive financial analysi
 
 ## Setting up the Moody’s Connector[](#setting-up-the-moodys-connector)
 
-The Moody’s MCP server uses remote access via a simple URL endpoint and is compatible with any LLM that supports the MCP Standard Protocol.
+The Moody’s MCP server is compatible with any LLM that supports the MCP Standard Protocol.
 
 - Authentication: The Moody’s connector implements OAuth authentication. When connecting, you’ll be redirected to a Moody’s authentication page where you’ll enter your authorized credentials. After successful authentication, you’ll be redirected back to Claude.
 
-- Server URL: [https://api.moodys.com/genai-ready-data/m1/mcp(opens in new tab)](https://api.moodys.com/genai-ready-data/m1/mcp)
-
 ### Adding the Connector as an Organization Owner[](#adding-the-connector-as-an-organization-owner)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
 
-2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
-
-3.  Enter the Moody’s MCP server URL: [https://api.moodys.com/genai-ready-data/m1/mcp(opens in new tab)](https://api.moodys.com/genai-ready-data/m1/mcp)
-
-4.  Name the integration (e.g., “Moody’s Credit Intelligence”)
-
-5.  Click “Add”
+2.  Use the Add button to browse all available connectors, then find **Moody’s Credit MCP** and add it for your team.
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Open [Moody’s Credit MCP in the connectors directory(opens in new tab)](https://claude.ai/directory/moodys-analytics), connect it to Claude, and sign in when asked. If an owner added it earlier by URL, connect it from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 

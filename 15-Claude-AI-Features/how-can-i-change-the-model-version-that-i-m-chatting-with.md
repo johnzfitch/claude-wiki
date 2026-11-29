@@ -2,7 +2,7 @@
 title: "Change the model, effort, and thinking settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8664678-how-can-i-change-the-model-version-that-i-m-chatting-with"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:15Z"
+fetched_at: "2026-11-29T06:23:43Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Coordinates and bounding boxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:00Z"
+fetched_at: "2026-11-28T06:35:31Z"
 tags: ["api"]
 ---
 
@@ -159,7 +159,7 @@ Pre-resizing only protects your coordinates while your pipeline keeps producing 
 
 A request whose marked image (any block that sets `"oversized_image": "error"`) would be resized is rejected with a 400 `invalid_request_error` naming the image’s dimensions and the largest dimensions that fit. Whether an image triggers the rejection depends on the [limits of every model the request names](#how-claude-resizes-and-pads-images): the following 1920×1080 example is rejected by a standard-tier model but fits within the high-resolution tier:
 
-``` block
+```
 messages.0.content.0: image dimensions 1920x1080 exceed the maximum image size of a model named on this request and would be downsized to 1456x819; scale the image to at most 1456x819 or set the image's oversized_image setting to "downsize"
 ```
 

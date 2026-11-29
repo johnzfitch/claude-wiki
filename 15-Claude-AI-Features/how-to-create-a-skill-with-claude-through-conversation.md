@@ -2,7 +2,7 @@
 title: "How to create a skill with Claude through conversation · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12599426-how-to-create-a-skill-with-claude-through-conversation"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:48Z"
+fetched_at: "2026-11-24T06:26:17Z"
 tags: ["claude-ai", "skills"]
 ---
 

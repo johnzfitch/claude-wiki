@@ -2,7 +2,7 @@
 title: "Using Research · Claude Academy"
 source_url: "https://support.claude.com/en/articles/11106443-using-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:40Z"
+fetched_at: "2026-11-24T06:25:54Z"
 tags: ["claude-ai", "search"]
 ---
 

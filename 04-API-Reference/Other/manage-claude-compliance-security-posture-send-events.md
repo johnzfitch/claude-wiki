@@ -2,7 +2,7 @@
 title: "Send Security posture events to your SIEM - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/send-events"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-11T06:25:30Z"
+fetched_at: "2026-11-27T06:22:30Z"
 tags: ["api", "security"]
 ---
 
@@ -58,7 +58,7 @@ Each element of the response’s `data` array is an activity like this one.
   "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
   "actor": {
     "type": "user_actor",
-    "email_address": "jane.doe@example.com",
+    "email_address": "priya@example.com",
     "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
     "ip_address": "192.0.2.34",
     "user_agent": "Mozilla/5.0..."
@@ -89,7 +89,7 @@ Check that the organization [has these activities](manage-claude-compliance-secu
 
 Any of these activities can become queryable later than the Activity Feed’s usual 1-minute [indexing lag](manage-claude-compliance-integration-patterns.md#window-polling), with a `created_at` that is already in the past. So an integration that only moves forward, from a cursor or an advancing `created_at.gte`, never sees such an activity. Re-read a fixed look-back window of 4 hours on every run and drop the activities you already stored:
 
-``` inline-block
+```
 query = activity_types[]=org_security_control_attestation_updated
       & created_at.gte={now - 4 hours}
       & order=asc

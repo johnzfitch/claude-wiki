@@ -1,10 +1,10 @@
 ---
 title: "Completion - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/specification/draft/server/utilities/completion"
+source_url: "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/completion"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:32:03Z"
-last_modified: "Tue, 10 Nov 2026 03:58:08 GMT"
-tags: ["mcp", "mcp-spec"]
+fetched_at: "2026-11-25T06:24:53Z"
+last_modified: "Tue, 24 Nov 2026 22:14:05 GMT"
+tags: ["mcp", "mcp-spec", "security"]
 ---
 
 ## On this page
@@ -35,19 +35,13 @@ Copy pageCopy page
 
 The Model Context Protocol (MCP) provides a standardized way for servers to offer autocompletion suggestions for the arguments of prompts and resource templates. When users are filling in argument values for a specific prompt (identified by name) or resource template (identified by URI), servers can provide contextual suggestions.
 
-For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#meta).
+For brevity, the request examples on this page omit the `_meta` request metadata (`io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo`, and `io.modelcontextprotocol/clientCapabilities`). Every request **MUST** include the required `_meta` fields; see [`_meta`](https://modelcontextprotocol.io/specification/2026-07-28/basic/index#_meta).
 
-
-[​](#user-interaction-model)
-
-User Interaction Model
+## [](#user-interaction-model)User Interaction Model
 
 Completion in MCP is designed to support interactive user experiences similar to IDE code completion. For example, applications may show completion suggestions in a dropdown or popup menu as users type, with the ability to filter and select from available options. However, implementations are free to expose completion through any interface pattern that suits their needs—the protocol itself does not mandate any specific user interaction model.
 
-
-[​](#capabilities)
-
-Capabilities
+## [](#capabilities)Capabilities
 
 Servers that support completions **MUST** declare the `completions` capability:
 
@@ -59,15 +53,9 @@ Servers that support completions **MUST** declare the `completions` capability:
 }
 ```
 
+## [](#protocol-messages)Protocol Messages
 
-[​](#protocol-messages)
-
-Protocol Messages
-
-
-[​](#requesting-completions)
-
-Requesting Completions
+### [](#requesting-completions)Requesting Completions
 
 To get completion suggestions, clients send a `completion/complete` request specifying what is being completed through a reference type: **Request:**
 
@@ -148,10 +136,7 @@ For prompts or URI templates with multiple arguments, clients should include pre
 }
 ```
 
-
-[​](#reference-types)
-
-Reference Types
+### [](#reference-types)Reference Types
 
 The protocol supports two types of completion references:
 
@@ -160,10 +145,7 @@ The protocol supports two types of completion references:
 | `ref/prompt` | References a prompt by name | `{"type": "ref/prompt", "name": "code_review"}` |
 | `ref/resource` | References a resource URI or URI template | `{"type": "ref/resource", "uri": "file:///{path}"}` |
 
-
-[​](#completion-results)
-
-Completion Results
+### [](#completion-results)Completion Results
 
 Servers return an array of completion values ranked by relevance, with:
 
@@ -171,42 +153,27 @@ Servers return an array of completion values ranked by relevance, with:
 - Optional total number of available matches
 - Boolean indicating if additional results exist
 
+## [](#message-flow)Message Flow
 
-[​](#message-flow)
+## [](#data-types)Data Types
 
-Message Flow
-
-
-[​](#data-types)
-
-Data Types
-
-
-[​](#completerequest)
-
-CompleteRequest
+### [](#completerequest)CompleteRequest
 
 - `ref`: A `PromptReference` or `ResourceTemplateReference`. For `ResourceTemplateReference`, `uri` is a URI or URI template.
 - `argument`: Object containing:
   - `name`: Argument name
   - `value`: Current value
-- `context`: Object containing:
-  - `arguments`: A mapping of already-resolved argument names to their values.
+- `context`: Optional object containing:
+  - `arguments`: Optional mapping of already-resolved argument names to their values.
 
-
-[​](#completeresult)
-
-CompleteResult
+### [](#completeresult)CompleteResult
 
 - `completion`: Object containing:
   - `values`: Array of suggestions (max 100)
   - `total`: Optional total matches
-  - `hasMore`: Additional results flag
+  - `hasMore`: Optional additional results flag
 
-
-[​](#error-handling)
-
-Error Handling
+## [](#error-handling)Error Handling
 
 Servers **SHOULD** return standard JSON-RPC errors for common failure cases:
 
@@ -215,10 +182,7 @@ Servers **SHOULD** return standard JSON-RPC errors for common failure cases:
 - Missing required arguments: `-32602` (Invalid params)
 - Internal errors: `-32603` (Internal error)
 
-
-[​](#implementation-considerations)
-
-Implementation Considerations
+## [](#implementation-considerations)Implementation Considerations
 
 1.  Servers **SHOULD**:
     - Return suggestions sorted by relevance
@@ -230,10 +194,7 @@ Implementation Considerations
     - Cache completion results where appropriate
     - Handle missing or partial results gracefully
 
-
-[​](#security)
-
-Security
+## [](#security)Security
 
 Implementations **MUST**:
 

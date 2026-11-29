@@ -2,7 +2,7 @@
 title: "Work - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/environments/work"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:27Z"
+fetched_at: "2026-11-28T06:34:49Z"
 tags: ["api"]
 ---
 
@@ -26,7 +26,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/environments/{environment_id}/work/{work_id}
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+Retrieve detailed information about a specific work item.
 
 ##### [Poll for Work](https://platform.claude.com/docs/en/api/http/beta/environments/work/poll)
 
@@ -50,19 +50,19 @@ Note: these endpoints are called automatically by the pre-built environment work
 
 POST/v1/environments/{environment_id}/work/{work_id}/stop
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+Stop a work item, initiating graceful or forced shutdown.
 
 ##### [List Work Items](https://platform.claude.com/docs/en/api/http/beta/environments/work/list)
 
 GET/v1/environments/{environment_id}/work
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+List work items in an environment.
 
 ##### [Update Work Item](https://platform.claude.com/docs/en/api/http/beta/environments/work/update)
 
 POST/v1/environments/{environment_id}/work/{work_id}
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.
+Update work item metadata with merge semantics.
 
 ##### [Get Queue Statistics](https://platform.claude.com/docs/en/api/http/beta/environments/work/stats)
 
@@ -77,8 +77,6 @@ Get statistics about the work queue for an environment.
 BetaHeartbeatPreconditionFailedErrorDetails object{ current_state, error_code }
 
 
-
-`expected_last_heartbeat` does not match the stored heartbeat, so another worker may hold the lease.
 
 
 
@@ -351,3 +349,105 @@ state: "queued" or "starting" or "active" or 2 more
 
 
 Current state of the work item
+
+One of the following:
+
+"queued"
+
+
+
+"starting"
+
+
+
+"active"
+
+
+
+"stopping"
+
+
+
+"stopped"
+
+
+
+ttl_seconds: number
+
+
+
+TTL of the lease
+
+##### Errors
+
+
+
+"heartbeat_precondition_failed"⁠HTTP status 412
+
+
+
+`expected_last_heartbeat` does not match the stored heartbeat, so another worker may hold the lease.
+
+
+
+details: [BetaHeartbeatPreconditionFailedErrorDetails](https://platform.claude.com/docs/en/api/http/beta/environments/work#beta_heartbeat_precondition_failed_error_details) { current_state, error_code }
+
+
+
+
+
+current_state: [BetaWorkLeaseState](https://platform.claude.com/docs/en/api/http/beta/environments/work#beta_work_lease_state) { last_heartbeat, lease_extended, state, ttl_seconds }
+
+
+
+The lease as the server holds it.
+
+last_heartbeat: string or null
+
+
+
+RFC 3339 timestamp of the stored heartbeat, or null if there has been none
+
+lease_extended: boolean
+
+
+
+Always false: a refused heartbeat does not extend the lease
+
+
+
+state: "queued" or "starting" or "active" or 2 more
+
+
+
+Current state of the work item
+
+One of the following:
+
+"queued"
+
+
+
+"starting"
+
+
+
+"active"
+
+
+
+"stopping"
+
+
+
+"stopped"
+
+
+
+ttl_seconds: number
+
+
+
+TTL of the lease
+
+error_code: "heartbeat_precondition_failed"

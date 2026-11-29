@@ -2,7 +2,7 @@
 title: "Claude and Slack | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/claude-and-slack"
 category: "14-Connectors"
-fetched_at: "2026-11-18T06:26:55Z"
+fetched_at: "2026-11-29T06:23:00Z"
 tags: ["connectors", "slack"]
 ---
 
@@ -82,31 +82,33 @@ Get started with Claude and Slack.
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleNov 17, 2026
+ArticleNov 24, 2026
 
-### Linked billing on the Claude Platform
+### Turn artifacts into Mac and Windows apps
+
+Open the artifacts you use every day like any other app, and let them do more on your computer
+
+Claude apps
+
+
+ArticleNov 24, 2026
+
+### MCP servers can now ship skills, run tasks, and more with Claude
+
+Claude appsClaude Platform
+
+
+ArticleNov 23, 2026
+
+### Zero data retention with Enterprise Frontier Safeguards is now in beta
 
 Claude Platform
 
 
-ArticleNov 12, 2026
+ArticleNov 23, 2026
 
-### Operate Claude Managed Agents inside your security perimeter
+### Introducing Claude Ship
 
-Introducing self-hosted Claude Managed Agents. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise. You host the agents, credentials, and session history, and choose where requests to Claude are sent.
+Open a pull request and get back to building. Claude can now review pull requests, fix them, and approve the ones that a team's policy allows.
 
-Claude PlatformClaude Managed Agents
-
-
-ArticleNov 12, 2026
-
-### Introducing Claude for Manufacturing
-
-A new plugin with 17 skills and four connectors helps manufacturers draft quotes, quality reports, and supplier requests from the systems they already run.
-
-
-ArticleNov 12, 2026
-
-### Introducing Claude Meetings
-
-Add Claude to your video call and get the work started while you talk
+Claude Ship

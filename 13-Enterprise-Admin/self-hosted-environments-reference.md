@@ -2,9 +2,9 @@
 title: "Self-hosted environments reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-reference"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-13T06:33:44Z"
-last_modified: "Fri, 13 Nov 2026 06:21:52 GMT"
-tags: ["claude-code", "enterprise"]
+fetched_at: "2026-11-24T06:31:47Z"
+last_modified: "Tue, 24 Nov 2026 06:29:08 GMT"
+tags: ["claude-code", "cli", "enterprise"]
 ---
 
 ## On this page
@@ -36,18 +36,15 @@ Self-hosted environments
 
 Copy pageCopy page
 
-Complete reference for the self-hosted runner and orchestrator: CLI flags, environment variables, and Prometheus metrics.
+Reference for the self-hosted runner and orchestrator: CLI flags, environment variables, and Prometheus metrics.
 
 Copy pageCopy page
 
 Self-hosted environments are in public beta on Team and Enterprise plans; an [Owner](../02-Claude-Code-CLI/cloud-environments.md#organization-shared-environments) enables them by turning on **Allow self-hosted environments** on the [**Cloud environments** admin page](https://claude.ai/admin-settings/cloud-environments). This page is the flag and metric reference; see the [quickstart](self-hosted-environments-quickstart.md) for setup and [Deploy to production](self-hosted-environments-deploy.md) for the fleet recipes.
 
-This page is the reference for the two processes you run in a [self-hosted environment](self-hosted-environments.md): the runner, which executes Claude Code [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) on your hosts, and the optional autoscaling orchestrator, which starts runners as sessions queue. Each has its own flag table. Both run on Linux or macOS hosts, which the defaults such as `/workspace` and `~/.claude` assume. Run `claude self-hosted-runner --help` for the authoritative list on your installed version. Metric series and a few API fields still use `pool` for what these pages call an environment; both terms name the same thing. The environment ID is the `pool_id` field, with the form `ccpool_...`: wherever these pages show a `pool` identifier, it names the environment. CLI flags and environment variables spell it `environment`, such as `--environment-secret-file`; the deprecated `pool` spellings still work, as the [`--environment-secret-file` row](#runner-cli-flags) describes.
+This page is the reference for the two processes you run in a [self-hosted environment](self-hosted-environments.md): the runner, which executes Claude Code [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) on your hosts, and the optional autoscaling orchestrator, which starts runners as sessions queue. Each has its own flag table. Both run on Linux or macOS hosts, which the defaults such as `/workspace` and `~/.claude` assume. Run `claude self-hosted-runner --help` for the authoritative list on your installed version. Metric series and a few API fields still use `pool` for what these pages call an environment. The environment ID is the `pool_id` field, with the form `ccpool_...`: wherever these pages show a `pool` identifier, it names the environment. CLI flags and environment variables spell it `environment`, such as `--environment-secret-file`; the deprecated `pool` spellings still work, as the [`--environment-secret-file` row](#runner-cli-flags) describes.
 
-
-[​](#runner-cli-flags)
-
-Runner CLI flags
+## [](#runner-cli-flags)Runner CLI flags
 
 Most flags have a corresponding environment variable. When both are set, the flag takes precedence. Duration flags take minutes or seconds on the CLI, but the paired environment variable is always in milliseconds, indicated by the `_MS` suffix, and the Default column shows the flag’s unit: `--exit-if-unused-min 10` is equivalent to `SELF_HOSTED_RUNNER_IDLE_SHUTDOWN_MS=600000`, and a Helm value like `SELF_HOSTED_RUNNER_STARTUP_TIMEOUT_MS: "15"` means 15 milliseconds, not the 15-minute default.
 
@@ -84,6 +81,7 @@ Most flags have a corresponding environment variable. When both are set, the fla
 | `--push-outcome-on-release` | `SELF_HOSTED_RUNNER_PUSH_OUTCOME_ON_RELEASE` | off | On a runner-initiated session end such as a drain or idle release, the runner pushes primary session branches with new commits to `origin` before deleting the workspace. Best-effort; adds 30 seconds to the shutdown budget. Requires git 2.29 or later to resume from them. Restrict push access to `claude/*` refs; see [Resumed sessions lose unpushed work](self-hosted-environments-deploy.md#resumed-sessions-lose-unpushed-work). A `checkout` hook’s repositories aren’t pushed; snapshot those from the [`post-session` hook](self-hosted-environments-configuration.md#post-session). |
 | `--release-idle-session-min <n>` | `SELF_HOSTED_RUNNER_SESSION_IDLE_MS` | `0` | Release a session slot after N minutes of inactivity once a turn finishes or the session waits for the user’s action. [Some sessions don’t count as idle](self-hosted-environments-deploy.md#some-sessions-don%E2%80%99t-count-as-idle), so pair with `--kill-session-after-min`. A finished background task keeps the session busy for at most the [`SELF_HOSTED_RUNNER_BG_RESULT_GRACE_MS`](#environment-variable-only-settings) window. To delay a release, set [`--hold-idle-file`](self-hosted-environments-deploy.md#keep-an-idle-session-while-its-processes-run). `0` disables. |
 | `--remove-session-state [bool]` | `SELF_HOSTED_RUNNER_REMOVE_SESSION_STATE` | off | Remove a session’s per-session directories under `<base-dir>/_sessions/` when the session ends on this runner, whatever the outcome. [Reuse a pre-warmed checkout](self-hosted-environments-deploy.md#reuse-a-pre-warmed-checkout) describes what they hold and who can read them when they stay. The removal is best-effort: the per-session directories stay in place when the runner is killed or reaches its drain deadline before cleanup runs. With the flag on, a failed or interrupted session’s debug log isn’t kept on disk. Requires Claude Code v2.1.268 or later. |
+| `--repository-folder <owner>/<repo>=<folder>` | `SELF_HOSTED_RUNNER_REPOSITORY_FOLDER` | unset | At `--capacity 1`, use `<folder>` as the clone of a repository that no `checkout` hook prepares. Repeatable; comma-separated in the variable. See [Reuse a pre-warmed checkout](self-hosted-environments-deploy.md#reuse-a-pre-warmed-checkout). Requires Claude Code v2.1.328 or later. |
 | `--retire-at <epoch-seconds>` | `SELF_HOSTED_RUNNER_RETIRE_AT` | unset | Retire the runner at an absolute Unix timestamp in seconds, for infrastructure that kills the runner at a known time; [Runner lifecycle](self-hosted-environments.md#runner-lifecycle) describes the release sequence and how to size the margin. Values before 2001 or after the year 5138 are rejected by the flag and ignored by the environment variable. |
 | `--server-auto-mode-lists <mode>` | `SELF_HOSTED_RUNNER_SERVER_AUTO_MODE_LISTS` | `no-allow` | Which of the [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) classifier rule lists that the control plane sends with a session may reach that session: `all`, `no-allow`, or `none`. See [Auto mode rule lists](#auto-mode-rule-lists) for what each value applies. An invalid value stops the runner at startup. Requires Claude Code v2.1.295 or later. |
 | `--session-stop-grace-sec <n>` | `SELF_HOSTED_RUNNER_SESSION_STOP_GRACE_MS` | `5` | How long to wait for the Claude process to exit cleanly after a session ends, before force-killing it. Raise the value if the child’s own `SessionEnd` hooks need more time. |
@@ -96,17 +94,11 @@ Most duration flags have a maximum, chosen to keep each timeout inside the runti
 - **Flag**: startup fails with an error.
 - **Environment variable**: the runner clamps the value to the timer ceiling rather than rejecting it.
 
-
-[​](#session-startup-timeout)
-
-Session startup timeout
+### [](#session-startup-timeout)Session startup timeout
 
 If a session lost its slot during a turn such as `/code-review`, update the runner and the child binary to v2.1.309 or later. From v2.1.299 through v2.1.308, the runner released a session, even mid-turn, once the startup timeout passed without a `user` or `assistant` message. With `--startup-timeout-min <n>`, the runner releases a session’s slot when its child hasn’t initialized within `<n>` minutes after cloning. During a turn that begins before the child initializes, the session keeps its slot until `<n>` minutes pass with no line on the child’s [activity channel](self-hosted-environments-configuration.md#keep-stdin-and-file-descriptor-3-attached). Once the child initializes, the runner clears that count and `--release-idle-session-min` governs release. To limit a session whose child is alive but stuck, set `--kill-session-after-min`.
 
-
-[​](#auto-mode-rule-lists)
-
-Auto mode rule lists
+### [](#auto-mode-rule-lists)Auto mode rule lists
 
 `--server-auto-mode-lists` lets you decide which [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) classifier rules from outside the runner reach the sessions on your runners. Anthropic’s control plane can send rule lists with a session and ask the runner to apply them. Some entries may be rules an admin of your organization wrote. The lists are `environment`, `soft_deny`, and `allow`:
 
@@ -122,10 +114,7 @@ The flag’s value picks which lists the runner applies:
 
 No runner setting makes the control plane ask the runner to apply the lists. When it doesn’t ask, sessions receive no list whatever you set. To see which happened, start the runner with `--log-level debug`. For each session the runner then logs a line containing `the server asked this runner to apply`, or one containing `the server did not ask this runner to apply the auto mode lists it sends`.
 
-
-[​](#orchestrator-cli-flags)
-
-Orchestrator CLI flags
+## [](#orchestrator-cli-flags)Orchestrator CLI flags
 
 The `self-hosted-runner orchestrator` subcommand, which spawns [on-demand runners](self-hosted-environments-configuration.md#on-demand-runners), accepts `--api-url`, `--environment-secret-file`, `--hooks-dir`, `--health-port`, and `--log-level` with the same defaults as the runner and, where the runner’s flag has one, the same environment variable, except that `--hooks-dir` is required and must contain a `spawn-runner` hook. It also takes its own flags:
 
@@ -133,15 +122,13 @@ The `self-hosted-runner orchestrator` subcommand, which spawns [on-demand runner
 |:---|:---|:---|
 | `--hook-concurrency <n>` | `4` | Maximum `spawn-runner` hooks running in parallel. Also caps how many spawn requests are claimed per poll. The orchestrator checks for new spawn requests only after every hook it started has finished, so one slow hook delays that orchestrator’s next hooks. |
 | `--hook-timeout <sec>` | `60` | Terminate the hook’s process tree after this many seconds. The timeout plus its 5-second kill grace must stay below `--expected-spawn-seconds`; the orchestrator enforces this at startup. |
+| `--hook-label <label>=<values>` | unset | Pass a session’s [`--metadata`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) label to the hook as `CLAUDE_RUNNER_META_<LABEL>`. List allowed values as `size=small,large` or `cpus=1..64`. A spawn request with another value [blocks the session from spawning](self-hosted-environments-configuration.md#the-spawn-runner-hook). Fixed-fleet runners ignore labels and can take the session. Repeat per label, identically on every replica. Requires `--min-idle 0` and Claude Code v2.1.328 or later. |
 | `--expected-spawn-seconds <sec>` | `120` | Expected p99 time from when the orchestrator receives a spawn request to when the runner registers, including any wait for capacity on your platform. The server enforces a range of 10 to 3600. Sent on every poll as the server-side lease: if no runner registers before it elapses, the session is re-offered with a fresh order ID. All replicas must share this value. |
 | `--min-idle <n>` | `0` | Keep at least N idle session slots free by spawning standby runners proactively. `0` disables pre-warming. Pair with the runner’s `--exit-if-unused-min` so surplus standby runners reclaim themselves. |
 | `--shutdown-drain-sec <n>` | `0` | On `SIGTERM`, stop polling for spawn requests and give running `spawn-runner` hooks and any unanswered poll up to this many seconds to finish before stopping what’s left. At `0`, stop immediately. Maximum `3600`, which the orchestrator enforces at startup. To choose a value, see [Size `--shutdown-drain-sec` and the orchestrator’s stop timeout](self-hosted-environments-configuration.md#size-shutdown-drain-sec-and-the-supervisors-stop-timeout-for-the-orchestrator). Requires Claude Code v2.1.299 or later. |
 | `--debug-dir <path>` | unset | Write each spawn request’s work order and hook stderr to disk. Debug only; never set in production. |
 
-
-[​](#scm-connector-flags)
-
-SCM connector flags
+### [](#scm-connector-flags)SCM connector flags
 
 The SCM connector isn’t available, so leave the flags in this section unset. If you set `--scm-connector-host`, the connection doesn’t open, and the orchestrator keeps retrying it. Runners still start as sessions queue. The connector is a standing WebSocket connection from the orchestrator to Anthropic’s control plane. It’s designed to let hosted pre-session flows, such as the repository picker and the branch or ref resolver, reach a GitHub Enterprise Server host that’s only routable from inside your network. See [Network requirements](../02-Claude-Code-CLI/github-enterprise-server.md#network-requirements) on the GitHub Enterprise Server page for what those flows need.
 
@@ -155,10 +142,7 @@ The SCM connector isn’t available, so leave the flags in this section unset. I
 
 On each connection attempt the orchestrator sends its existing environment secret, and it retries automatically with exponential backoff, capped at 30 seconds plus jitter.
 
-
-[​](#environment-variable-only-settings)
-
-Environment-variable-only settings
+## [](#environment-variable-only-settings)Environment-variable-only settings
 
 These runner settings are read from the environment only and cover behavior most deployments leave at the default:
 
@@ -176,17 +160,11 @@ These runner settings are read from the environment only and cover behavior most
 | `FORCE_AUTOUPDATE_PLUGINS` | unset | When `1`, let plugin marketplaces auto-update even though the binary is pinned |
 | `CLAUDE_CODE_DISABLE_ARTIFACT` | unset | When `1`, disable the Artifact tool in sessions regardless of the organization’s admin setting, and drop the `*.frame.claudeusercontent.com` egress requirement |
 
-
-[​](#telemetry)
-
-Telemetry
+## [](#telemetry)Telemetry
 
 Session children send operational telemetry to Anthropic unless you turn it off. No code or repository content is sent. Set telemetry variables on the runner process; the runner re-asserts them after applying server-provided environment variables, so the operator’s setting always takes precedence. One control is specific to self-hosted environments: `CLAUDE_CODE_BYOC_ENABLE_DATADOG=1` opts in to Datadog operational metrics, which are off by default in self-hosted environments. The general Claude Code telemetry controls, `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, `DISABLE_ERROR_REPORTING`, and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, apply to session children as documented in the [environment variable reference](../02-Claude-Code-CLI/env-vars.md). [`CLAUDE_CODE_DISABLE_FEATURE_FLAGS`](../02-Claude-Code-CLI/env-vars.md#variables) is related but different: setting `CLAUDE_CODE_DISABLE_FEATURE_FLAGS=1` disables feature-flag fetching, and telemetry stays on unless `DISABLE_TELEMETRY` is also set. `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` requires Claude Code v2.1.319 or later. `CLAUDE_CODE_ENABLE_TELEMETRY` is unrelated: it enables OpenTelemetry export to your own collector, as described in [Monitoring](monitoring-usage.md), and doesn’t control Anthropic’s analytics.
 
-
-[​](#health-endpoint)
-
-Health endpoint
+## [](#health-endpoint)Health endpoint
 
 The runner serves `GET /healthz` on the configured health port once it has registered and finished its startup checks. From then on, the response is `200 OK` whenever the process is alive, whatever state the poll loop is in, so an HTTP probe on this endpoint detects a dead process only. The JSON body describes current state:
 
@@ -202,10 +180,7 @@ The runner serves `GET /healthz` on the configured health port once it has regis
 
 Alert on `last_poll_age_ms`, but don’t use it in a liveness probe; keep that probe on the HTTP status code. The value is the time since the last successful poll, so it also rises while the runner can’t reach Anthropic. Both `last_poll_at` and `last_poll_age_ms` are `null` until the first poll succeeds. To catch polls that fail from the start, also alert on `claude_code_self_hosted_runner_poll_errors_total`, listed under [Prometheus metrics](#prometheus-metrics). The orchestrator’s own `/healthz`, on its health port, always returns `200`. The body carries a `connected` field reporting whether the most recent poll succeeded, plus per-state spawn-queue counts in `queue_counts`. To see why `connected` is `false`, read the top-level `last_error` field, which each successful poll resets to `null`. Gate readiness and alerting on `connected` rather than the status code. When the [SCM connector](#scm-connector-flags) is configured, the orchestrator’s `/healthz` body also carries `scm_connector_connected` and a `scm_connector` object with `connected`, `last_connected_at`, `last_error`, `reconnects`, and `requests_forwarded`. Both fields are `null` when `--scm-connector-host` isn’t set.
 
-
-[​](#prometheus-metrics)
-
-Prometheus metrics
+## [](#prometheus-metrics)Prometheus metrics
 
 Each runner serves Prometheus metrics at `GET /metrics` on the same port as `/healthz`. Key series:
 
@@ -238,12 +213,14 @@ The orchestrator serves its own series at `GET /metrics` on the same port as its
 | `claude_code_self_hosted_orchestrator_queue_pending_sessions` | Spawn requests claimable right now |
 | `claude_code_self_hosted_orchestrator_queue_backing_off_sessions` | Spawn requests in retry backoff after a retryable hook failure |
 | `claude_code_self_hosted_orchestrator_queue_circuit_broken_sessions` | Sessions blocked from spawning. Each stays blocked until a user sends it a new message or an Owner retries it from the environment’s **Activity** tab. The count can stay above zero after you fix the cause. Alert if above zero. |
+| `claude_code_self_hosted_orchestrator_sessions_given_up_total{cause}` | Times Anthropic gave up starting a runner for a session, by cause: `lease_expiry`, `retries_exhausted`, or `hook_declined`. Use `SUM` across instances. Requires Claude Code v2.1.328 or later. |
 | `claude_code_self_hosted_orchestrator_pool_pending_sessions` | Total sessions waiting on a runner for this environment. Environment-wide aggregate, identical on every orchestrator instance: use `MAX` rather than `SUM` across instances. |
 | `claude_code_self_hosted_orchestrator_pool_active_sessions` | Sessions currently assigned to an alive runner in this environment. Environment-wide aggregate, identical on every orchestrator instance: use `MAX` rather than `SUM` across instances. |
 | `claude_code_self_hosted_orchestrator_spawn_hooks_total{result}` | Cumulative `spawn-runner` hook outcomes: `ok`, `retryable`, `non_retryable`. Counts orchestrator hook invocations, not session children the runners spawn: not comparable to `sessions_started_total`, since capacity above one, warm pools, and runners spawned again for the same session all diverge the two. |
 | `claude_code_self_hosted_orchestrator_spawn_hook_duration_seconds` | Histogram of hook durations |
 | `claude_code_self_hosted_orchestrator_warm_hints_dispatched_total` | Standby spawn requests dispatched since process start |
 | `claude_code_self_hosted_orchestrator_session_queue_wait_seconds` | Histogram of seconds each session waited in the queue before the orchestrator claimed it for spawn, recorded from the queue-wait timestamp the control plane sends with each session’s spawn request. Use for p50/p99 queue-time alerting. Pre-warming spawns aren’t sampled. |
+| `claude_code_self_hosted_orchestrator_session_queue_wait_by_reason_seconds{reason}` | Histogram of queue waits by [spawn reason](self-hosted-environments-configuration.md#find-out-why-a-spawn-request-was-sent), such as `resumed`. Requires Claude Code v2.1.328 or later. |
 | `claude_code_self_hosted_orchestrator_clock_skew_seconds` | Local-minus-server clock skew; diagnostic, present once measured |
 | `claude_code_self_hosted_orchestrator_scm_connector_connected` | `1` when the [SCM connector](#scm-connector-flags)’s WebSocket is open; `0` while dialing or backing off. Absent when `--scm-connector-host` isn’t set. |
 | `claude_code_self_hosted_orchestrator_scm_connector_requests_forwarded_total` | Cumulative HTTP requests proxied to the configured SCM host since process start. Absent when `--scm-connector-host` isn’t set. |
@@ -284,10 +261,7 @@ spec:
       interval: 30s
 ```
 
-
-[​](#sample-alert-rules)
-
-Sample alert rules
+### [](#sample-alert-rules)Sample alert rules
 
 These sample alert rules are a starting point; tune the thresholds for your fleet size:
 
@@ -362,20 +336,14 @@ groups:
           summary: "Orchestrator {{ $labels.pod }}: >3 spawn-runner hook failures in 5m"
 ```
 
-
-[​](#alert-on-lost-runners-and-waiting-sessions)
-
-Alert on lost runners and waiting sessions
+### [](#alert-on-lost-runners-and-waiting-sessions)Alert on lost runners and waiting sessions
 
 To be alerted when runners are lost, sessions wait, or the orchestrator is down, load these Prometheus alert rules beside the [sample alert rules](#sample-alert-rules):
 
 - **[Fixed fleet](self-hosted-environments-deploy.md#scale-the-fleet)**: `ClaudeRunnersBelowFloor`
 - **[On-demand runners](self-hosted-environments-configuration.md#on-demand-runners)**: `ClaudeOrchestratorSessionsWaiting`, `ClaudeOrchestratorQueueWaitHigh`, and `ClaudeOrchestratorAbsent`
 
-
-[​](#alert-when-a-fixed-fleet-loses-runners)
-
-Alert when a fixed fleet loses runners
+#### [](#alert-when-a-fixed-fleet-loses-runners)Alert when a fixed fleet loses runners
 
 `ClaudeRunnersBelowFloor` fires when fewer registered, scraped runners than the floor are left for 10 minutes:
 
@@ -397,10 +365,7 @@ groups:
 - **Namespace**: replace `claude-runners` in the matcher and in `labels`, and copy the alert for each further namespace. If your targets have no `namespace` label, remove the matcher and the label, or the alert reads 0 and fires.
 - **`ClaudeRunnerPollStale` and `ClaudeRunnerPollErrors`**: keep them loaded from the [sample alert rules](#sample-alert-rules), because `ClaudeRunnersBelowFloor` still counts a runner that can’t poll
 
-
-[​](#alert-when-sessions-wait-for-on-demand-runners)
-
-Alert when sessions wait for on-demand runners
+#### [](#alert-when-sessions-wait-for-on-demand-runners)Alert when sessions wait for on-demand runners
 
 `ClaudeOrchestratorSessionsWaiting` fires when the number of sessions waiting for a runner stays above 0 for 10 minutes. `ClaudeOrchestratorQueueWaitHigh` fires when over 1% of queue waits in the last 10 minutes exceeded 160 seconds, and that holds for 5 minutes:
 
@@ -434,10 +399,7 @@ groups:
 - **Threshold**: if some session is always waiting, raise the `> 0` in `ClaudeOrchestratorSessionsWaiting` above the number you usually see
 - **`ClaudeOrchestratorDisconnected`**: keep it loaded from the [sample alert rules](#sample-alert-rules), because `ClaudeOrchestratorSessionsWaiting` stops firing about 2 minutes after the last orchestrator in the namespace disconnects
 
-
-[​](#alert-when-the-orchestrator-is-down)
-
-Alert when the orchestrator is down
+#### [](#alert-when-the-orchestrator-is-down)Alert when the orchestrator is down
 
 To learn that the [orchestrator](self-hosted-environments-configuration.md#on-demand-runners) itself is down, load `ClaudeOrchestratorAbsent`. It fires when no orchestrator in the namespace has been scraped for 5 minutes:
 
@@ -458,17 +420,11 @@ groups:
 - **Prometheus servers that don’t scrape the orchestrator**: leave the alert out of their rule files, because on such a server it fires after 5 minutes and stays on
 - **Don’t rely on the orchestrator’s other alerts**: they read metrics that the orchestrator itself serves. `ClaudeOrchestratorSessionsWaiting`, `ClaudeOrchestratorQueueWaitHigh`, and the orchestrator’s [sample alert rules](#sample-alert-rules) all stop firing within about 10 minutes of the orchestrator going down.
 
-
-[​](#pass-through-session-child-metrics)
-
-Pass through session-child metrics
+### [](#pass-through-session-child-metrics)Pass through session-child metrics
 
 Each session runs in its own child process with its own OpenTelemetry metrics; at `--capacity` above one, the runner rewrites how those child metrics are exposed. Setting `OTEL_METRICS_EXPORTER=prometheus` on the runner host and `CLAUDE_CODE_ENABLE_TELEMETRY=1` in the session’s environment, for example from your [wrapper script](self-hosted-environments-configuration.md#wrapper-scripts) or the runner’s own environment, which sessions inherit, re-exposes each child’s counter and gauge instruments on the runner’s own `/metrics` endpoint, alongside the runner’s series. The runner rewrites the child’s exporter to push over OTLP to a loopback-only receiver on the health port, tags each series with `session_id` and `client_platform` labels, and evicts a session’s series when that session ends. Histograms don’t pass through, and a child metric whose name would collide with the runner’s own prefix is dropped. At the default `--capacity 1`, the rewrite doesn’t apply: the session’s child binds its own Prometheus endpoint on port 9464 as usual.
 
-
-[​](#join-a-session’s-metrics-to-the-runner’s)
-
-Join a session’s metrics to the runner’s
+#### [](#join-a-session’s-metrics-to-the-runner’s)Join a session’s metrics to the runner’s
 
 To see what idle sessions have cost, join the runner’s `claude_code_self_hosted_runner_session_idle_seconds` to Claude Code’s cost metric on `ccr_session_id`. The runner’s metric doesn’t carry that label, so give it one with `label_replace`, as in this query:
 
@@ -486,10 +442,7 @@ The query returns one result per session idle for over ten minutes: the cost in 
 - **`session_id`**: on port 9464, that label on Claude Code metrics holds Claude Code’s own [`session.id`](monitoring-usage.md#standard-attributes), which matches no runner series. A join on it returns nothing, so join on `ccr_session_id`.
 - **Claude Code metrics have no `ccr_session_id`**: check that [`OTEL_METRICS_INCLUDE_SESSION_ID`](monitoring-usage.md#metrics-cardinality-control) isn’t set to `false`
 
-
-[​](#session-lifecycle-counter-semantics)
-
-Session lifecycle counter semantics
+### [](#session-lifecycle-counter-semantics)Session lifecycle counter semantics
 
 The `sessions_started_total`, `sessions_completed_total`, `sessions_failed_total`, and `sessions_interrupted_total` counters classify each session by how it ended. Every spawned session child increments `sessions_started_total` at spawn time, and exactly one of the other three increments at exit, so `sessions_started_total` minus the sum of the other three equals the number of session children currently running.
 
@@ -508,11 +461,14 @@ Before v2.1.260, the runner terminated every session that reached its `--kill-se
 
 The `orchestrator_*` rows exist only on environments running the [on-demand orchestrator](self-hosted-environments-configuration.md#on-demand-runners). On a fixed fleet whose runners outlive their sessions, with `--drain-grace-sec` above `0`, use `sum(rate(claude_code_self_hosted_runner_sessions_started_total[5m]))` for throughput; on a one-shot fleet that series has the same scrape-window problem as the terminal counters, so rely on the queued-sessions count instead. Check backlog on the environment’s **Activity** tab, on the [**Cloud environments** admin page](https://claude.ai/admin-settings/cloud-environments): the runners don’t export a queue-depth series. For per-session outcome reporting, use the [`post-session` hook](self-hosted-environments-configuration.md#post-session) instead: it fires at every session end where a child process was spawned, apart from abrupt runner termination such as a VM preemption, per the [hook’s own contract](self-hosted-environments-configuration.md#post-session).
 
-
-[​](#what’s-next)
-
-What’s next
+## [](#what’s-next)What’s next
 
 - [Self-hosted environments](self-hosted-environments.md): the environment, runner, and session model; the [quickstart](self-hosted-environments-quickstart.md) and [Deploy to production](self-hosted-environments-deploy.md) hold setup and operations
 - [Customize sessions](self-hosted-environments-configuration.md): wrapper scripts, lifecycle hooks, and on-demand runners
 - [Verify session identity](self-hosted-environments-identity.md): the session token, its claims, and how to verify it
+
+
+Test end to end
+
+
+Session identity

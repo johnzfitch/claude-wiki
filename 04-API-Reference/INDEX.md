@@ -1,6 +1,6 @@
 # API Reference
 
-2139 pages. The full text of every page is in [llms.txt](llms.txt).
+2184 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -13,10 +13,11 @@
 - [Glossary - Claude Platform Docs](About/about-claude-glossary.md) — These concepts are not unique to Claude. This page presents a brief summary of key terms.
 - [Guides to common use cases - Claude Platform Docs](About/about-claude-use-case-guides-overview.md) — Explore production guides for building common Claude use cases: ticket routing, customer support agents, content moderation, legal summarization, and commerce…
 - [Legal summarization - Claude Platform Docs](About/about-claude-use-case-guides-legal-summarization.md) — This guide walks through how to use Claude’s advanced natural language processing capabilities to efficiently summarize legal documents, extracting key…
-- [Ticket routing - Claude Platform Docs](About/about-claude-use-case-guides-ticket-routing.md) — This guide walks through how to use Claude’s advanced natural language understanding capabilities to classify customer support tickets at scale based on…
+- [Ticket routing - Claude Platform Docs](About/about-claude-use-case-guides-ticket-routing.md) — Classify customer support tickets by intent, urgency, and other criteria with Claude, then evaluate and improve the routing.
 
 ## Admin
 
+- [Activate External Storage - Claude API Reference](Admin/beta-organization-external-storage-activate.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Activities - Claude API Reference](Admin/compliance-activities.md) — To enable the Compliance API, see the setup guide.
 - [Add a Telemetry Destination Workspace - Claude API Reference](Admin/beta-organization-telemetry-destinations-workspaces-add.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Add Federation Rule Workspace - Claude API Reference](Admin/admin-federation-rules-workspaces-create.md) — Count tokens in a Message
@@ -61,12 +62,14 @@
 - [Chat Projects - Claude API Reference](Admin/http-admin-analytics-chat-projects.md) — Count tokens in a Message
 - [Chat Projects - Claude API Reference](Admin/http-beta-organization-analytics-chat-projects.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Chats - Claude API Reference](Admin/compliance-apps-chats.md) — To enable the Compliance API, see the setup guide.
+- [Claude Code - Claude API Reference](Admin/beta-organization-claude-code.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Claude Tag - Claude API Reference](Admin/beta-organization-claude-tag.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Code - Claude API Reference](Admin/compliance-apps-code.md) — To enable the Compliance API, see the setup guide.
 - [Code - Claude API Reference](Admin/compliance-code.md) — Count tokens in a Message
 - [Collaborators - Claude API Reference](Admin/compliance-apps-projects-collaborators.md) — To enable the Compliance API, see the setup guide.
 - [Compliance API - Claude API Reference](Admin/compliance.md) — To enable the Compliance API, see the setup guide.
 - [Compliance Settings - Claude API Reference](Admin/beta-organization-compliance-settings.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Configuration - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-configuration.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Connectors - Claude API Reference](Admin/beta-organization-analytics-connectors.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Connectors - Claude API Reference](Admin/http-admin-analytics-connectors.md) — Count tokens in a Message
 - [Connectors - Claude API Reference](Admin/http-beta-organization-analytics-connectors.md) — Include beta APIsThe API you’re viewing is only available in beta
@@ -80,6 +83,7 @@
 - [Create a Telemetry Destination - Claude API Reference](Admin/beta-organization-telemetry-destinations-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create External Key - Claude API Reference](Admin/admin-external-keys-create.md) — Count tokens in a Message
 - [Create External Key - Claude API Reference](Admin/beta-organization-external-keys-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Create External Storage - Claude API Reference](Admin/beta-organization-external-storage-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Federation Issuer - Claude API Reference](Admin/admin-federation-issuers-create.md) — Count tokens in a Message
 - [Create Federation Issuer - Claude API Reference](Admin/beta-organization-federation-issuers-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Federation Rule - Claude API Reference](Admin/admin-federation-rules-create.md) — Count tokens in a Message
@@ -107,6 +111,7 @@
 - [Delete Code Artifact - Claude API Reference](Admin/compliance-code-artifacts-delete.md) — Count tokens in a Message
 - [Delete External Key - Claude API Reference](Admin/admin-external-keys-delete.md) — Count tokens in a Message
 - [Delete External Key - Claude API Reference](Admin/beta-organization-external-keys-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Delete External Storage - Claude API Reference](Admin/beta-organization-external-storage-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete file - Claude API Reference](Admin/compliance-apps-chats-files-delete.md) — To enable the Compliance API, see the setup guide.
 - [Delete Invite - Claude API Reference](Admin/beta-organization-invites-delete.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Delete Invite - Claude API Reference](Admin/platform-claude-com-beta-organization-invites-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -116,6 +121,7 @@
 - [Delete project document - Claude API Reference](Admin/compliance-apps-projects-documents-delete.md) — To enable the Compliance API, see the setup guide.
 - [Delete RBAC Group - Claude API Reference](Admin/admin-rbac-groups-delete.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Delete RBAC Group - Claude API Reference](Admin/beta-organization-rbac-groups-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Delete RBAC Group Claude Code Managed Settings - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-groups-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete Service Account Workspace Member - Claude API Reference](Admin/admin-workspaces-service-accounts-delete.md) — Count tokens in a Message
 - [Delete Service Account Workspace Member - Claude API Reference](Admin/beta-organization-workspaces-service-accounts-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete Spend Limit - Claude API Reference](Admin/admin-spend-limits-delete.md) — Count tokens in a Message
@@ -136,6 +142,7 @@
 - [Effective - Claude API Reference](Admin/beta-organization-spend-limits-effective.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [External Keys - Claude API Reference](Admin/admin-external-keys.md) — Count tokens in a Message
 - [External Keys - Claude API Reference](Admin/beta-organization-external-keys.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [External Storage - Claude API Reference](Admin/beta-organization-external-storage.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Federation - Claude API Reference](Admin/beta-organization-federation.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Federation Issuers - Claude API Reference](Admin/admin-federation-issuers.md) — Count tokens in a Message
 - [Federation Rules - Claude API Reference](Admin/admin-federation-rules.md) — Count tokens in a Message
@@ -157,6 +164,7 @@
 - [Get Chat Project Usage - Claude API Reference](Admin/http-admin-analytics-chat-projects-list.md) — Count tokens in a Message
 - [Get Chat Project Usage - Claude API Reference](Admin/http-beta-organization-analytics-apps-chat-projects-list.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Get Chat Project Usage - Claude API Reference](Admin/http-beta-organization-analytics-chat-projects-list.md) — Include beta APIsThe API you’re viewing is only available in beta
+- [Get Claude Code Managed Settings Configuration - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-configuration-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Claude Code Usage Report - Claude API Reference](Admin/admin-usage-report-retrieve-claude-code.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Get Claude Code Usage Report - Claude API Reference](Admin/beta-organization-usage-report-retrieve-claude-code.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Claude-generated file metadata - Claude API Reference](Admin/compliance-apps-chats-generated-files-retrieve.md) — To enable the Compliance API, see the setup guide.
@@ -179,6 +187,7 @@
 - [Get effective organization settings - Claude API Reference](Admin/compliance-organizations-settings-retrieve.md) — To enable the Compliance API, see the setup guide.
 - [Get External Key - Claude API Reference](Admin/admin-external-keys-retrieve.md) — Count tokens in a Message
 - [Get External Key - Claude API Reference](Admin/beta-organization-external-keys-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get External Storage - Claude API Reference](Admin/beta-organization-external-storage-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Federation Issuer - Claude API Reference](Admin/admin-federation-issuers-retrieve.md) — Count tokens in a Message
 - [Get Federation Issuer - Claude API Reference](Admin/beta-organization-federation-issuers-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Federation Rule - Claude API Reference](Admin/admin-federation-rules-retrieve.md) — Count tokens in a Message
@@ -207,6 +216,8 @@
 - [Get project document metadata - Claude API Reference](Admin/compliance-apps-projects-documents-metadata.md) — To enable the Compliance API, see the setup guide.
 - [Get RBAC Group - Claude API Reference](Admin/admin-rbac-groups-retrieve.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Get RBAC Group - Claude API Reference](Admin/beta-organization-rbac-groups-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get RBAC Group Claude Code Managed Settings - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-groups-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get RBAC Group Default Claude Code Managed Settings - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-group-default-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get RBAC Role - Claude API Reference](Admin/admin-rbac-roles-retrieve.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Get RBAC Role - Claude API Reference](Admin/beta-organization-rbac-roles-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Service Account - Claude API Reference](Admin/admin-service-accounts-retrieve.md) — Count tokens in a Message
@@ -259,6 +270,7 @@
 - [List Effective Spend Limits - Claude API Reference](Admin/beta-organization-spend-limits-list-effective.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [List External Keys - Claude API Reference](Admin/admin-external-keys-list.md) — Count tokens in a Message
 - [List External Keys - Claude API Reference](Admin/beta-organization-external-keys-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List External Storage - Claude API Reference](Admin/beta-organization-external-storage-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Federation Issuers - Claude API Reference](Admin/admin-federation-issuers-list.md) — Count tokens in a Message
 - [List Federation Issuers - Claude API Reference](Admin/beta-organization-federation-issuers-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Federation Rule Workspaces - Claude API Reference](Admin/admin-federation-rules-workspaces-list.md) — Count tokens in a Message
@@ -282,6 +294,7 @@
 - [List project attachments - Claude API Reference](Admin/compliance-apps-projects-attachments-list.md) — To enable the Compliance API, see the setup guide.
 - [List project collaborators - Claude API Reference](Admin/compliance-apps-projects-collaborators-list.md) — To enable the Compliance API, see the setup guide.
 - [List projects - Claude API Reference](Admin/compliance-apps-projects-list.md) — To enable the Compliance API, see the setup guide.
+- [List RBAC Group Claude Code Managed Settings - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-groups-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List RBAC Group Members - Claude API Reference](Admin/admin-rbac-groups-members-list.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [List RBAC Group Members - Claude API Reference](Admin/beta-organization-rbac-groups-members-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List RBAC Groups - Claude API Reference](Admin/admin-rbac-groups-list.md) — Include beta APIsThe API you’re viewing is only available in beta
@@ -320,6 +333,7 @@
 - [List Workspaces For Service Account - Claude API Reference](Admin/admin-service-accounts-workspaces-list.md) — Count tokens in a Message
 - [List Workspaces For Service Account - Claude API Reference](Admin/beta-organization-service-accounts-workspaces-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Local - Claude API Reference](Admin/compliance-apps-sessions-local.md) — To enable the Compliance API, see the setup guide.
+- [Managed Settings - Claude API Reference](Admin/beta-organization-claude-code-managed-settings.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [MCP Tunnels - Claude API Reference](Admin/admin-mcp-tunnels.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [MCP Tunnels - Claude API Reference](Admin/beta-organization-mcp-tunnels.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Members - Claude API Reference](Admin/admin-rbac-groups-members.md) — Count tokens in a Message
@@ -351,7 +365,9 @@
 - [Rate Limits - Claude API Reference](Admin/admin-workspaces-rate-limits.md) — Count tokens in a Message
 - [Rate Limits - Claude API Reference](Admin/beta-organization-rate-limits.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Rate Limits - Claude API Reference](Admin/beta-organization-workspaces-rate-limits.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [RBAC Group Default - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-group-default.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [RBAC Groups - Claude API Reference](Admin/admin-rbac-groups.md) — Count tokens in a Message
+- [RBAC Groups - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-groups.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [RBAC Groups - Claude API Reference](Admin/beta-organization-rbac-groups.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [RBAC Roles - Claude API Reference](Admin/admin-rbac-roles.md) — Count tokens in a Message
 - [RBAC Roles - Claude API Reference](Admin/beta-organization-rbac-roles.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -388,6 +404,7 @@
 - [Service Accounts - Claude API Reference](Admin/beta-organization-workspaces-service-accounts.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Sessions - Claude API Reference](Admin/compliance-apps-sessions.md) — To enable the Compliance API, see the setup guide.
 - [Set Plugin Installation Setting - Claude API Reference](Admin/beta-organization-plugins-installation-settings-set.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Set RBAC Group Claude Code Managed Settings - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-groups-set.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Set Spend Limit - Claude API Reference](Admin/admin-spend-limits-create.md) — Count tokens in a Message
 - [Set Spend Limit - Claude API Reference](Admin/beta-organization-spend-limits-create.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Set Spend Limit - Claude API Reference](Admin/beta-organization-spend-limits-set.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -414,9 +431,11 @@
 - [Update API Key - Claude API Reference](Admin/admin-api-keys-update.md) — Count tokens in a Message
 - [Update API Key - Claude API Reference](Admin/beta-organization-api-keys-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Bundle - Claude API Reference](Admin/beta-organization-claude-tag-bundles-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Update Claude Code Managed Settings Configuration - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-configuration-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Compliance Settings - Claude API Reference](Admin/beta-organization-compliance-settings-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update External Key - Claude API Reference](Admin/admin-external-keys-update.md) — Count tokens in a Message
 - [Update External Key - Claude API Reference](Admin/beta-organization-external-keys-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Update External Storage - Claude API Reference](Admin/beta-organization-external-storage-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Federation Issuer - Claude API Reference](Admin/admin-federation-issuers-update.md) — Count tokens in a Message
 - [Update Federation Issuer - Claude API Reference](Admin/beta-organization-federation-issuers-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Federation Rule - Claude API Reference](Admin/admin-federation-rules-update.md) — Count tokens in a Message
@@ -426,6 +445,7 @@
 - [Update Plugin Marketplace - Claude API Reference](Admin/beta-organization-plugin-marketplaces-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update RBAC Group - Claude API Reference](Admin/admin-rbac-groups-update.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Update RBAC Group - Claude API Reference](Admin/beta-organization-rbac-groups-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Update RBAC Group Default Claude Code Managed Settings - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-group-default-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Service Account - Claude API Reference](Admin/admin-service-accounts-update.md) — Count tokens in a Message
 - [Update Service Account - Claude API Reference](Admin/beta-organization-service-accounts-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Service Account Workspace Member - Claude API Reference](Admin/admin-workspaces-service-accounts-update.md) — Count tokens in a Message
@@ -1611,6 +1631,7 @@
 - [Get Workspace Member - Claude API Reference](Endpoints/admin-api-workspace-members-get-workspace-member.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Get Workspace Member - Claude API Reference](Endpoints/organization-workspaces-members-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Go SDK](Endpoints/sdks-go.md) — Install and configure the Anthropic Go SDK with context-based cancellation and functional options
+- [Handle errors - Claude Platform Docs](Endpoints/handle-errors.md) — Use the SDK to catch Claude API errors by error code, HTTP status, or connection failure and to handle an error that arrives in a stream.
 - [HTTP API reference - Claude API Reference](Endpoints/http.md) — Count tokens in a Message
 - [IAM actions for Claude Platform on AWS - Claude Platform Docs](Endpoints/claude-platform-on-aws-iam-actions.md) — IAM action reference for controlling access to Claude Platform on AWS through AWS policies.
 - [IAM permissions for Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md) — Look up Google Cloud IAM permissions, predefined roles, and audit log types for Claude Models on Google Cloud (Anthropic managed).
@@ -1900,7 +1921,7 @@
 - [Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs](Guides/build-with-claude-claude-in-amazon-bedrock.md) — Call Claude through the Messages API on Amazon Bedrock’s bedrock-mantle endpoint, with AWS-native authentication, billing, and security boundaries.
 - [Claude in Microsoft Foundry - Claude Platform Docs](Guides/build-with-claude-claude-in-microsoft-foundry.md) — Access Claude models through Microsoft Foundry with Azure-native endpoints and authentication.
 - [Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) — Claude Models on Google Cloud (Anthropic managed) is the Claude API, run by Anthropic and reached through your Google Cloud project.
-- [Claude Models on Google Cloud (Google managed) - Claude Platform Docs](Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) — Google operates Claude Models on Google Cloud (Google managed) as part of Google Cloud’s Agent Platform. You can call Claude with Anthropic’s client SDKs.
+- [Claude Models on Google Cloud (Google managed) - Claude Platform Docs](Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) — Set up Claude Models on Google Cloud (Google managed), which Google operates as part of Google Cloud’s Agent Platform. Then, call Claude with the Anthropic SDK…
 - [Claude Models on Google Cloud - Claude Platform Docs](Guides/build-with-claude-claude-models-on-google-cloud-overview.md) — Compare Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed), and find out which one you use.
 - [Claude on Amazon Bedrock (bedrock-runtime) - Claude Platform Docs](Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) — Use Claude models on Amazon Bedrock’s bedrock-runtime endpoint, through the InvokeModel and Converse APIs.
 - [Claude on Amazon Bedrock - Claude API Docs](Guides/build-with-claude-claude-on-amazon-bedrock.md) — Anthropic's Claude models are now generally available through Amazon Bedrock.
@@ -1947,7 +1968,7 @@
 - [Usage and Cost API - Claude Platform Docs](Guides/build-with-claude-usage-cost-api.md) — Programmatically access your organization's API usage and cost data with the Usage & Cost Admin API.
 - [Using Agent Skills with the API - Claude Platform Docs](Guides/build-with-claude-skills-guide.md) — Learn how to use Agent Skills to extend Claude’s capabilities through the API.
 - [Using the Messages API - Claude Platform Docs](Guides/build-with-claude-working-with-messages.md) — Practical patterns and examples for using the Messages API effectively
-- [Vision - Claude Platform Docs](Guides/build-with-claude-vision.md) — Claude’s vision capabilities allow it to process and analyze images, opening up exciting possibilities for multimodal interaction.
+- [Vision - Claude Platform Docs](Guides/build-with-claude-vision.md) — Send images to Claude through the API and learn which limits and costs apply.
 - [Workspaces - Claude Platform Docs](Guides/build-with-claude-workspaces.md) — Organize API keys, manage team access, and control costs with workspaces.
 
 ## Other
@@ -1967,9 +1988,8 @@
 - [App testing and review - Claude Platform Docs](Other/manage-claude-oauth-apps-app-review.md) — How a new Linked billing app moves out of testing and opens to your customers, and what happens when you change a live app.
 - [Apple Foundation Models - Claude Platform Docs](Other/cli-sdks-libraries-libraries-apple-foundation-models.md) — Use Claude on Apple platforms through the Foundation Models framework with the Claude for Foundation Models Swift package.
 - [Authenticate with vaults - Claude Platform Docs](Other/managed-agents-vaults.md) — Register per-user credentials when creating sessions.
-- [Authentication - Claude Platform Docs](Other/manage-claude-authentication.md) — Authenticate to the Claude API with API keys, Workload Identity Federation, or App Attest.
+- [Authentication - Claude Platform Docs](Other/manage-claude-authentication.md) — Choose how your code proves who it is to the Claude API: CLI sign-in, Workload Identity Federation, App Attest, or an API key.
 - [Batch Processing with Message Batches API](Other/claude-cookbooks-misc-batch-processing.md) — Message Batches allow you to process large volumes of Messages requests
-- [Branding samples - Claude Platform Docs](Other/manage-claude-oauth-apps-branding-samples.md) — A Link your Claude organization button for Linked billing: its HTML and CSS, colors, and the Claude logo.
 - [Build in Console - Claude Platform Docs](Other/managed-agents-onboarding.md) — Create, test, and iterate on agents visually in the Claude Console, then run them from your code with the API.
 - [C# SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-csharp.md) — Install and configure the Anthropic C# SDK for .NET applications with IChatClient integration
 - [Call the API on a self-hosted server - Claude Platform Docs](Other/managed-agents-self-hosted-call-the-api.md) — Point the official SDK, cURL, or the ant CLI at your self-hosted Claude Managed Agents server, start a session, and read the agent’s reply. Then connect…
@@ -1981,7 +2001,7 @@
 - [Claude Managed Agents overview - Claude Platform Docs](Other/managed-agents-overview.md) — Pre-built, configurable agent harness that runs in managed infrastructure. Best for long-running tasks and asynchronous work.
 - [Claude on AWS | Claude by Anthropic](Other/partners-claude-on-aws.md) — Give your team a thinking partner, build agents, and ship AI products to customers in your AWS environment.
 - [Claude Partner Network Directory](Other/partners-services.md) — Find a Claude certified consulting partner or system integrator to help you build your AI strategy and successfully implement Claude.
-- [Claude Platform OAuth - Claude Platform Docs](Other/manage-claude-oauth-apps-overview.md) — Let your customers pay for the Claude usage in your product from their own Claude organization.
+- [Claude Platform OAuth - Claude Platform Docs](Other/manage-claude-oauth-apps-overview.md) — Where to start with Claude Platform OAuth and Linked billing, and how a customer’s approval reaches your back end.
 - [Claude Tag API - Claude Platform Docs](Other/manage-claude-claude-tag-api.md) — Manage Claude Tag in Slack for your Claude Enterprise organization from your own systems: read and change settings on Slack channels and workspaces, see which…
 - [CLI authentication options - Claude Platform Docs](Other/cli-sdks-libraries-cli-authentication.md) — Authenticate the ant CLI with interactive login, API keys, named profiles, and Workload Identity Federation.
 - [CLI quickstart - Claude Platform Docs](Other/cli-sdks-libraries-cli-quickstart.md) — Install the ant command-line tool, authenticate, and send your first request to the Claude API.
@@ -1997,22 +2017,27 @@
 - [Connectors and plugins | Claude Marketplace | Claude by Anthropic](Other/partners-mcp.md) — Bring the tools you already use into every Claude conversation.
 - [Container reference](Other/managed-agents-cloud-containers.md) — Pre-installed packages, databases, and utilities available in cloud containers.
 - [Create an Admin API key - Claude Platform Docs](Other/manage-claude-admin-api-keys.md) — Create an Admin API key for your Claude Console or Claude Enterprise organization.
-- [Credential vaults | Claude Platform](Other/playground.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Custom tools in self-hosted sandboxes - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-custom-tools.md) — Serve custom tools from a self-hosted sandbox worker, and wrap an MCP server inside your network as custom tools without running a tunnel.
 - [Customer-managed encryption keys - Claude Platform Docs](Other/manage-claude-cmek.md) — Use a key you hold in your own cloud to encrypt data that Claude stores.
+- [Customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) — Keep data in a bucket in your own cloud account.
 - [Data and access in self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-data-and-access.md) — What self-hosted Claude Managed Agents sends outside your network, where its log, traces, and metrics go, how long data is kept, who can reach the server, and…
+- [Data privacy | Claude Platform](Other/playground.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Data residency - Claude Platform Docs](Other/manage-claude-data-residency.md) — Manage where model inference runs and where data is stored with geographic controls.
 - [Define outcomes](Other/managed-agents-output-patterns.md) — Tell the agent what 'done' looks like, and let it iterate until it gets there.
 - [Define outcomes - Claude Platform Docs](Other/managed-agents-define-outcomes.md) — Tell the agent what ‘done’ looks like, and let it iterate until it gets there.
 - [Define your agent - Claude Platform Docs](Other/managed-agents-agent-setup.md) — Create a reusable, versioned agent configuration.
 - [Deploy on Kubernetes - Claude Platform Docs](Other/managed-agents-self-hosted-kubernetes.md) — Install the self-hosted Claude Managed Agents server and its sandboxes on a Kubernetes cluster with the two Helm charts in the release archive, then run a…
-- [Deploy self-hosted workers - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-workers.md) — Choose how self-hosted sandbox workers claim work and where sessions run: always-on or webhook-triggered, in one process or one sandbox per session.
+- [Deploy self-hosted workers - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-workers.md) — Choose how self-hosted sandbox workers claim work and where sessions run, then run an always-on worker or trigger workers from webhooks.
 - [Design your compliance integration - Claude Platform Docs](Other/manage-claude-compliance-integration-patterns.md) — Choose between polling and cursor-driven Activity Feed consumption, correlate Compliance API events with your SIEM, and plan retention.
 - [Detect changes in Security posture - Claude Platform Docs](Other/manage-claude-compliance-security-posture-detect-changes.md) — Start from sample detection rules for Security posture activities in your SIEM: accepted risks, controls attested as Failed, unexpected editors, bursts of…
 - [Develop an Inference hooks integration - Claude Platform Docs](Other/manage-claude-inference-hooks-endpoint.md) — Build the AI security server that receives signed Inference hooks requests, verifies them, and returns allow or deny verdicts.
 - [Differences from the hosted service - Claude Platform Docs](Other/managed-agents-self-hosted-differences.md) — See which features only self-hosted Claude Managed Agents has, which hosted features it doesn’t have, which behave differently, and which need a server setting…
 - [Documentation - Claude Platform Docs](Other/home.md) — Everything you need to integrate Claude into your applications. From first API call to production.
 - [Dreams - Claude Platform Docs](Other/managed-agents-dreams.md) — Let Claude review past sessions to curate an agent’s memory and surface new insights.
+- [Enterprise Frontier Safeguards - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-overview.md) — Zero Data Retention (ZDR) for eligible organizations that use Claude’s most capable models, with Sealed Safety Data in your own cloud account.
+- [Enterprise Frontier Safeguards FAQ - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-faq.md) — Short answers to common questions about Enterprise Frontier Safeguards, with links to the details.
+- [Enterprise Frontier Safeguards on Amazon Bedrock - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-setup-amazon-bedrock.md) — Find AWS’s setup guide for Enterprise Frontier Safeguards on Amazon Bedrock.
+- [Enterprise Frontier Safeguards on Google Cloud's Agent Platform - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-setup-google-cloud-agent-platform.md) — Get access to Enterprise Frontier Safeguards on Google Cloud’s Agent Platform.
 - [Get started with Claude Managed Agents - Claude Platform Docs](Other/managed-agents-quickstart.md) — Create your first autonomous agent.
 - [Get started with self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-quickstart.md) — Start self-hosted Claude Managed Agents on one machine with Docker Compose and run a first session in a sandbox container.
 - [Get your Claude API key - Claude Platform Docs](Other/get-api-key.md) — Find, create, and manage your API keys for the Claude API in the Claude Console.
@@ -2021,10 +2046,11 @@
 - [Handle Compliance API errors - Claude Platform Docs](Other/manage-claude-compliance-errors.md) — Compliance API error responses by HTTP status code, with the cause and fix for each.
 - [How can I access the Claude API? | Claude Help Center](Other/how-can-i-access-the-claude-api.md) — Organizations interested in building with the Claude API can create a Claude Console account. The Claude Console is where you can create API keys, add users to…
 - [How can I check connectivity to the Claude API? | Claude Help Center](Other/how-can-i-check-connectivity-to-the-claude-api.md) — You can programmatically verify your connection to the Claude API by following these steps:
-- [How can I get higher rate limits on the Claude API? | Claude Help Center](Other/how-can-i-advance-my-claude-api-usage-to-tier-2.md) — Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
+- [How can I get higher rate limits on the Claude API? | Claude Help Center](Other/how-can-i-get-higher-rate-limits-on-the-claude-api.md) — Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
 - [How CMEK works - Claude Platform Docs](Other/manage-claude-cmek-how-it-works.md) — How your key protects stored data, what one key covers, when it takes effect, and what you can see.
 - [How do I get access to Claude in Amazon Bedrock? | Claude Help Center](Other/how-do-i-get-access-to-claude-in-amazon-bedrock.md) — Get started with Claude in Amazon Bedrock by visiting the Amazon Bedrock console. For a step-by-step walkthrough on how to request Claude model access in the…
 - [How will I be billed for Claude API use? | Anthropic Help Center](Other/how-will-i-be-billed-for-claude-api-use.md) — Note: If you have received access to the Claude Console on or after 2/13/24, you will pay via our prepaid billing process. Refer to this article for more…
+- [Human Review and Access Transparency - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md) — Turn off Anthropic Human Review and check your record of Anthropic’s access to your data.
 - [I created a Claude Console organization - how do I start using the Claude API? | Claude Help Center](Other/i-created-a-claude-console-organization-how-do-i-start-using-the-claude-api.md) — To use the Claude API and the playground, add usage credits to your organization's balance. You’ll need to fill out some additional information about your…
 - [I use Claude in Amazon Bedrock. Who do I contact for customer support inquiries? | Claude Help Center](Other/i-use-claude-in-amazon-bedrock-who-do-i-contact-for-customer-support-inquiries.md) — If you're using Claude through AWS Bedrock, your usage is non-refundable. If you are a customer with a private offer and direct contract with Anthropic for…
 - [I'm getting an API connection error. How can I fix it? | Claude Help Center](Other/i-m-getting-an-api-connection-error-how-can-i-fix-it.md) — This error usually indicates an issue on your end, potentially related to your firewall, network, or VPN. Try these steps:
@@ -2032,13 +2058,18 @@
 - [Inference provider - Claude Platform Docs](Other/managed-agents-self-hosted-inference-provider.md) — Send model calls from your self-hosted Claude Managed Agents server to Amazon Bedrock, Claude Models on Google Cloud (Google managed), Microsoft Foundry, or a…
 - [Inspect sessions and track usage - Claude Platform Docs](Other/managed-agents-session-observability.md) — Inspect a session in the Claude Console, read its token usage and list cost, and debug unexpected agent behavior.
 - [Intro to Claude - Claude Platform Docs](Other/welcome.md) — Claude on cloud platforms
-- [Invite members to the Claude Console | Claude Help Center](Other/inviting-members-to-the-claude-console.md) — The instructions in this article apply to your overall Console organization. If you are working within a specific Console Workspace, see this article: Create…
+- [Invite members to the Claude Console | Claude Help Center](Other/invite-members-to-the-claude-console.md) — The instructions in this article apply to your overall Console organization. If you are working within a specific Console Workspace, see this article: Create…
 - [IP allowlisting - Claude Platform Docs](Other/manage-claude-ip-allowlist.md) — Secure your organization by limiting access to specific IP addresses that you trust.
 - [Java SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-java.md) — Install and configure the Anthropic Java SDK with builder patterns and async support
 - [Legal summarization](Other/build-use-case-legal-summarization.md) — This guide walks through how to leverage Claude's advanced natural language processing capabilities to efficiently summarize legal documents, extracting key…
 - [Limit an AWS KMS key to specific workspaces - Claude Platform Docs](Other/manage-claude-cmek-aws-kms-workspaces.md) — Add a key policy condition that names the workspaces allowed to use your AWS KMS key.
-- [Linked billing - Claude Platform Docs](Other/manage-claude-oauth-apps-organization-billing-connections.md) — Let your customers link their Claude Platform organization to your app with OAuth, and bill Claude usage to the customer’s organization.
+- [Link and bill a customer - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md) — Send a customer to approve your OAuth app, save the connection, and bill Claude API requests to their Claude organization.
+- [Link your Claude organization button - Claude Platform Docs](Other/manage-claude-oauth-apps-branding-samples.md) — Add the button that sends a customer from your product to Claude’s approval page to start Linked billing.
+- [Linked billing - Claude Platform Docs](Other/manage-claude-oauth-apps-organization-billing-connections.md) — Learn who pays, which customers are eligible, and whose terms apply so that you can decide whether Linked billing fits your business.
+- [Linked billing errors - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-errors.md) — Find what to do about each error that linking or billing a customer can return, with its causes in the order to check them.
 - [List organizations, users, roles, groups, and settings - Claude Platform Docs](Other/manage-claude-compliance-org-data.md) — Enumerate organizations under your parent organization (their users, roles, and groups) and read each organization’s effective settings through the Compliance…
+- [Manage customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-external-storage-manage.md) — Check your bucket’s status, fix the bucket if it stops working, and change or stop using it.
+- [Manage linked customers - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-manage-customers.md) — Check and manage linked customers: see their usage, unlink them or link them again, and move them to another organization or off their API key.
 - [Manage resources as code with ant apply - Claude Platform Docs](Other/cli-sdks-libraries-cli-apply.md) — Declare agents, environments, skills, memory stores, deployments, and vaults as files in your repository and keep the API’s resources in sync with them using…
 - [Manage WIF with the Admin API - Claude Platform Docs](Other/manage-claude-wif-admin-api.md) — Create and manage Workload Identity Federation service accounts, issuers, and rules programmatically for infrastructure-as-code and CI workflows.
 - [Map Security posture events to OCSF - Claude Platform Docs](Other/manage-claude-compliance-security-posture-ocsf-mapping.md) — Map each Security posture activity in the Compliance API to its Open Cybersecurity Schema Framework (OCSF) class and attributes before you store it.
@@ -2054,10 +2085,11 @@
 - [Multiagent sessions](Other/managed-agents-multi-agent.md) — Coordinate multiple agents within a single session.
 - [Not Found - Claude Platform Docs](Other/features-adaptive-thinking.md) — The requested page could not be found. These pages are close:
 - [Not Found - Claude Platform Docs](Other/features-api-fast-mode.md) — The requested page could not be found. These pages are close:
+- [OAuth endpoints and parameters - Claude Platform Docs](Other/manage-claude-oauth-apps-endpoints-and-parameters.md) — The endpoints, parameters, scopes, OAuth tokens, lifetimes, and errors of Claude Platform OAuth, in the order a request uses them.
 - [OAuth reference - Claude Platform Docs](Other/manage-claude-oauth-apps-oauth-reference.md) — Endpoints, client authentication, request parameters, scopes, token responses, revocation, lifetimes, redirect URI rules, and errors.
 - [OpenAI SDK compatibility - Claude Platform Docs](Other/cli-sdks-libraries-libraries-openai-sdk.md) — Anthropic provides a compatibility layer that lets you use the OpenAI SDK to test the Claude API. With a few code changes, you can evaluate Anthropic model…
 - [OpenTelemetry tracing for the Claude API - Claude Platform Docs](Other/manage-claude-opentelemetry.md) — Trace your Messages API requests, tool uses, and Managed Agents sessions with OpenTelemetry spans from the Anthropic SDK and the Claude API.
-- [Organization webhooks - Claude Platform Docs](Other/manage-claude-organization-webhooks.md) — Register webhook endpoints for events about enforcement actions on your organization’s user profiles.
+- [Organization webhooks - Claude Platform Docs](Other/manage-claude-organization-webhooks.md) — Register webhook endpoints for events about your organization’s user profiles and customer-managed encryption keys, and respond to each event.
 - [Partners | Claude by Anthropic](Other/partners.md) — Build the enterprise AI practice your customers are asking for — with the training, technical support, and co-investment to back it up.
 - [Permission policies - Claude Platform Docs](Other/managed-agents-permission-policies.md) — Control when agent and MCP tools run.
 - [PHP SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-php.md) — Install and configure the Anthropic PHP SDK with value objects and builder patterns
@@ -2076,7 +2108,11 @@
 - [Retrieve and delete chats, files, and projects - Claude Platform Docs](Other/manage-claude-compliance-content-data.md) — Access chat content, file attachments, and projects for claude.ai organizations through the Compliance API.
 - [Retrieve session transcripts - Claude Platform Docs](Other/manage-claude-compliance-sessions.md) — List the sessions your users run in Claude apps and agents, such as Claude Cowork and Claude Code, and retrieve their transcripts through the Compliance API.
 - [Review and monitor agent sessions - Claude Platform Docs](Other/managed-agents-secure-deployment-monitoring.md) — Optionally review each session’s events with an offline job. Watch webhooks for sessions that need attention, and see what Managed Agents keeps and for how…
+- [Review Safety Cases - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-flagged-cases.md) — How your team receives, investigates, and responds to the Safety Cases that Anthropic sends, and where to get help.
 - [Ruby SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-ruby.md) — Install and configure the Anthropic Ruby SDK with Sorbet types, streaming helpers, and connection pooling
+- [Run one sandbox per session - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-per-session.md) — Give each session its own self-hosted sandbox with the Helm chart on Kubernetes, a spawn script, or the SDK poller.
+- [Safety Case files - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-safety-case-files.md) — The files that Anthropic writes to your Case bucket and the response file that your team writes back.
+- [Safety Cases API - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md) — List, read, and respond to Safety Cases over HTTP with the Compliance API.
 - [Scheduled deployments - Claude Platform Docs](Other/managed-agents-scheduled-deployments.md) — Create and manage deployments with the Claude API: run an agent on a recurring cron schedule and inspect its run history.
 - [SDK middleware - Claude Platform Docs](Other/cli-sdks-libraries-middleware.md) — Intercept and modify the SDK’s requests and responses.
 - [SDKs, CLI, and libraries - Claude Platform Docs](Other/cli-sdks-libraries-overview.md) — Official tools for building with the Claude API: client SDKs in seven languages, the ant CLI, and framework-specific libraries.
@@ -2100,15 +2136,21 @@
 - [Set up CMEK on Claude Platform on AWS - Claude Platform Docs](Other/manage-claude-cmek-claude-platform-on-aws.md) — Create an AWS KMS key in your AWS account and attach it to a workspace on Claude Platform on AWS.
 - [Set up CMEK with AWS KMS - Claude Platform Docs](Other/manage-claude-cmek-aws-kms.md) — Create an AWS KMS key, give Anthropic access to it, and put it to use in Claude Platform or Claude Enterprise.
 - [Set up CMEK with Azure Key Vault - Claude Platform Docs](Other/manage-claude-cmek-azure-key-vault.md) — Create an Azure Key Vault key, give Anthropic access to it, and put it to use in Claude Platform or Claude Enterprise.
-- [Set up CMEK with Google Cloud KMS - Claude Platform Docs](Other/manage-claude-cmek-google-cloud-kms.md) — Create a Google Cloud KMS key, give Anthropic access to it, and put it to use in Claude Platform or Claude Enterprise.
+- [Set up CMEK with Google Cloud KMS - Claude Platform Docs](Other/manage-claude-cmek-google-cloud-kms.md) — Create a Google Cloud KMS key, give Anthropic access to it, and put it to use in Claude Platform, Claude Enterprise, or Claude Models on Google Cloud…
+- [Set up customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-external-storage.md) — Create a bucket in your own cloud account, connect it in the Claude Console, and confirm that your Sealed Safety Data arrives in it.
+- [Set up Enterprise Frontier Safeguards on Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md) — Turn on Enterprise Frontier Safeguards for a workspace on Claude Models on Google Cloud (Anthropic managed), and choose its storage and key.
+- [Set up Enterprise Frontier Safeguards on Claude Platform - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-setup-console.md) — Turn on Enterprise Frontier Safeguards for a Claude Platform workspace and choose its storage and key.
+- [Set up Enterprise Frontier Safeguards on Claude Platform on AWS - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md) — Turn on Enterprise Frontier Safeguards for a Claude Platform on AWS workspace and choose its storage and key.
 - [Set up OpenTelemetry with the Anthropic SDK - Claude Platform Docs](Other/manage-claude-opentelemetry-sdk.md) — Trace the Anthropic SDK’s requests and tool uses in Python, TypeScript, C#, Go, Java, PHP, or Ruby, and send the spans to your observability platform.
 - [Set up OpenTelemetry with the Claude API - Claude Platform Docs](Other/manage-claude-opentelemetry-api.md) — Add a destination in the Claude Console to send OpenTelemetry traces of your Messages API requests and Managed Agents sessions to your observability platform.
 - [Set up the Compliance API - Claude Platform Docs](Other/manage-claude-compliance-api-access.md) — Enable the Compliance API for your organization, then create a Compliance Access Key (with scoped permissions) or an Admin API key, and learn which to use.
+- [Set up your app for Linked billing - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-set-up-your-app.md) — Register your product as an OAuth app in the Claude Console and give your back end an identity that can bill your customers with Linked billing.
 - [Single sign-on - Claude Platform Docs](Other/managed-agents-self-hosted-configure.md) — Let people and services call your self-hosted Claude Managed Agents server with tokens from your identity provider.
 - [Skills - Claude Platform Docs](Other/managed-agents-skills.md) — Attach pre-built or custom skills to an agent in Claude Managed Agents to give it reusable, filesystem-based expertise for domain-specific workflows.
 - [Spend Limits API - Claude Platform Docs](Other/manage-claude-spend-limits-api.md) — Set a spend limit on each Claude Enterprise member, see where each member’s spend limit is inherited from, and review or act on members’ requests for a higher…
 - [Start a session - Claude Platform Docs](Other/managed-agents-sessions.md) — Create a session to run your agent and start running tasks.
 - [Subscribe to webhooks - Claude Platform Docs](Other/managed-agents-webhooks.md) — Get notified when major events occur without polling.
+- [Test and publish your app - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-test-and-publish.md) — Add test users, publish your Linked billing app so that any eligible customer can link it, and change the app once customers depend on it.
 - [Tools](Other/managed-agents-tool-use.md) — Configure tools available to your agent.
 - [Tools - Claude Platform Docs](Other/managed-agents-tools.md) — Configure tools available to your agent.
 - [Troubleshoot CMEK - Claude Platform Docs](Other/manage-claude-cmek-troubleshooting.md) — Find the cause and fix for a CMEK error message, a failed verification, or an unexpected log entry.
@@ -2118,7 +2160,9 @@
 - [Uploading" PDFs to Claude Via the API](Other/claude-cookbooks-misc-pdf-upload-summarization.md) — ::: {.cell .markdown id="pOwrbbrDBmn"}
 - [Usage & Cost Admin API Cookbook](Other/claude-cookbooks-observability-usage-cost-api.md) — ::: {#9610be80 .cell .markdown id="9610be80"}
 - [Usage and Cost Analytics API - Claude Platform Docs](Other/manage-claude-usage-cost-analytics-api.md) — Query token usage and cost for your Claude Console or Claude Enterprise organization by model, workspace, API key, actor, and more.
-- [Usage and Cost API - Claude Platform Docs](Other/manage-claude-usage-cost-api.md) — The legacy Admin API usage and cost report endpoints for Claude Console organizations. For new integrations, use the Usage and Cost Analytics API.
+- [Usage and Cost API - Claude Platform Docs](Other/manage-claude-usage-cost-api.md) — The legacy Admin API usage and cost report endpoints. For new integrations, use the Usage and Cost Analytics API.
+- [Use a customer-managed key - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md) — Encrypt your data using a key you hold in your own key management service.
+- [Use a separate credential for each customer - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-credential-for-each-customer.md) — Call Claude with each customer’s own OAuth access token, so that code you don’t fully control can bill only that customer.
 - [Use the console on your server - Claude Platform Docs](Other/managed-agents-self-hosted-console.md) — Set up sign-in for the console on your self-hosted Claude Managed Agents server, then create agents and run sessions in a browser.
 - [Use WIF with AWS - Claude Platform Docs](Other/manage-claude-wif-providers-aws.md) — Authenticate AWS workloads on Lambda, EC2, ECS, or EKS to the Claude API with Workload Identity Federation and STS-issued identity tokens.
 - [Use WIF with GitHub Actions - Claude Platform Docs](Other/manage-claude-wif-providers-github-actions.md) — Authenticate GitHub Actions workflows to the Claude API with short-lived identity tokens instead of long-lived API keys.
@@ -2138,6 +2182,7 @@
 - [What happens when you rotate, disable, or delete your encryption key - Claude Platform Docs](Other/manage-claude-cmek-key-lifecycle.md) — What each action on your key does to your data, how soon, and whether you can undo it.
 - [What is Amazon Bedrock? | Claude Help Center](Other/what-is-amazon-bedrock.md) — Amazon Bedrock is a fully managed service that offers a choice of high-performing
 - [What should I do if I suspect my API key has been compromised? | Claude Help Center](Other/what-should-i-do-if-i-suspect-my-api-key-has-been-compromised.md) — If you suspect that your API key may be compromised, we recommend revoking the key immediately. You can do so by logging into your Claude Console account…
+- [What your customers see - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-what-your-customers-see.md) — Explain Linked billing to your customers: the approval page, their spend cap for your app, how a connection ends, and the emails they get.
 - [Where can I find full receipts and invoices for my Claude API and Console payments? | Anthropic Help Center](Other/where-can-i-find-full-receipts-and-invoices-for-my-claude-api-and-console-payments.md) — Invoices are visible to Console Billing and Admin roles.
 - [Where can I find your API documentation? | Claude Help Center](Other/where-can-i-find-your-api-documentation.md) — You can access our API documentation by visiting our Claude Docs: https://docs.claude.com/en/api/overview.
 - [Where can I go for Claude API support and assistance? | Claude Help Center](Other/where-can-i-go-for-claude-api-support-and-assistance.md) — For our API users, we currently maintain three main resources:

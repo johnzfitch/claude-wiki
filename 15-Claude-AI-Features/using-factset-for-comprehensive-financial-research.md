@@ -2,7 +2,7 @@
 title: "Using FactSet for comprehensive financial research · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220212-using-factset-for-comprehensive-financial-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:45Z"
+fetched_at: "2026-11-29T06:23:33Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -47,15 +47,12 @@ Claude applies FactSet's data to support comprehensive analysis:
 
 ### For Organization Owners[](#for-organization-owners)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
-2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
-3.  Enter the FactSet integration URL (provided by your FactSet representative)
-4.  Name the integration (e.g., "FactSet")
-5.  Click "Add"
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+2.  Use the Add button to browse all available connectors, then find **FactSet AI-Ready Data** and add it for your team.
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Open [FactSet AI-Ready Data in the connectors directory(opens in new tab)](https://claude.ai/directory/factset), connect it to Claude, and sign in when asked. If an owner added it earlier by URL, connect it from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 

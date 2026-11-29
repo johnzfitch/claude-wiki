@@ -2,7 +2,7 @@
 title: "Compaction and preserved thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-15T06:24:20Z"
+fetched_at: "2026-11-23T06:25:40Z"
 tags: ["api", "prompting"]
 ---
 

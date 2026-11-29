@@ -2,7 +2,7 @@
 title: "Usage limit best practices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797557"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-18T06:28:19Z"
+fetched_at: "2026-11-29T06:23:45Z"
 tags: ["billing", "prompting", "search"]
 ---
 
@@ -81,11 +81,11 @@ Planning helps reduce the number of back-and-forth messages needed.
 
 - Users with paid plans (Pro, Max, Ultra, Team, and Enterprise) can prompt Claude to search through previous conversations and reference relevant information in new chats. Giving Claude access to additional context prevents you from needing to provide the same information repeatedly.
 
-  - Learn more here: **[Searching past chats with Claude](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_89b670b004)**
+  - Learn more here: **[Searching past chats with Claude](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context#h_89b670b004)**
 
 - Users with paid plans (Pro, Max, Ultra, Team, and Enterprise) can use Claude's memory and project summaries to build context across conversations.
 
-  - Learn more here: **[What is Claude's memory?](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_c1c0b33879)**
+  - Learn more here: **[What is Claude's memory?](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c1c0b33879)**
 
 ## 4. Batch similar requests in one message
 
@@ -117,7 +117,7 @@ Projects offer significant caching benefits:
 
 - If you're using a Pro, Max, Ultra, Team, or seat-based Enterprise plan, you can navigate to **[Settings \> Usage](https://claude.ai/settings/usage)** to view progress bars showing how much of your five-hour session and weekly usage limits you’ve consumed.
 
-  - On the Ultra plan, verified accounts won’t see a five-hour session limit. **[Learn more](what-is-the-ultra-plan.md#h_ff4fcea367)**.
+  - On the Ultra plan, verified accounts won’t see a five-hour session limit. **[Learn more](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**.
 
 - The **Plan usage limits** section at the top shows your progress towards both your session limit and weekly limits.
 
@@ -127,7 +127,7 @@ Projects offer significant caching benefits:
 
 - **Usage credits:** If you are using a Pro, Max, Ultra, Team, or seat-based Enterprise plan, your usage settings page will also show how much of your plan's limit you've used. Refer to these articles for more information about enabling usage credits depending on your plan:
 
-  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
+  - **[Manage usage credits for paid Claude plans](12429409.md)**
 
   - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 

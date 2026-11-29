@@ -1,9 +1,9 @@
 ---
 title: "Architecture overview - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/draft/learn/architecture"
+source_url: "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-16T06:24:37Z"
-last_modified: "Mon, 16 Nov 2026 06:23:07 GMT"
+fetched_at: "2026-11-25T06:24:50Z"
+last_modified: "Tue, 24 Nov 2026 21:57:36 GMT"
 tags: ["mcp"]
 ---
 
@@ -113,7 +113,7 @@ stateless protocol
 
 capabilities
 
-relevant to that request in its `_meta` field, so the server can process each request on its own. Clients should also identify themselves in the same field unless configured not to. Servers advertise their supported versions and capabilities through the mandatory [`server/discover`](../Spec/2026-07-28-server-discover.md) request, which clients may send before any other request. Detailed information can be found in the [specification](https://modelcontextprotocol.io/specification/draft/basic/index#statelessness), and the [example](#example) showcases the per-request metadata and the discovery sequence.
+relevant to that request in its `_meta` field, so the server can process each request on its own. Clients should also identify themselves in the same field unless configured not to. Servers advertise their supported versions and capabilities through the mandatory [`server/discover`](../Spec/2026-07-28-server-discover.md) request, which clients may send before any other request. Detailed information can be found in the [specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/index#statelessness), and the [example](#example) showcases the per-request metadata and the discovery sequence.
 
 #### [](#primitives)Primitives
 
@@ -206,7 +206,7 @@ The `_meta` fields and the discovery response together serve several purposes:
 
 1.  **Protocol Version Selection**: The `io.modelcontextprotocol/protocolVersion` field declares the version the client is speaking on this request, and `supportedVersions` in the response lists the versions the server accepts. If a server does not support the requested version, it rejects the request with an `UnsupportedProtocolVersionError` listing the versions it does support, and the client retries with a mutually supported version.
 2.  **Capability Discovery**: The client declares its capabilities in `io.modelcontextprotocol/clientCapabilities` on every request, and the server returns its own `capabilities` object from `server/discover`. This tells each party which [primitives](#primitives) the other can handle (tools, resources, prompts) and whether change [notifications](#notifications) are available, so unsupported operations are never attempted.
-3.  **Identity Exchange**: The `io.modelcontextprotocol/clientInfo` field in the request’s `_meta` and the `io.modelcontextprotocol/serverInfo` field in the result’s `_meta` provide identification and versioning information for debugging and compatibility purposes.
+3.  **Identity Exchange**: The `io.modelcontextprotocol/clientInfo` field in the request’s `_meta` and the `io.modelcontextprotocol/serverInfo` field in the result’s `_meta` provide identification and versioning information for display, logging, and debugging.
 
 In this example, the exchange demonstrates how MCP capabilities are declared:**Client Capabilities**:
 

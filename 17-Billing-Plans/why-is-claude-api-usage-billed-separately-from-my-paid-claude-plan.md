@@ -2,7 +2,7 @@
 title: "Why is Claude API usage billed separately from my paid Claude plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9876003-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-18T06:28:29Z"
+fetched_at: "2026-11-29T06:24:10Z"
 tags: ["api", "billing"]
 ---
 

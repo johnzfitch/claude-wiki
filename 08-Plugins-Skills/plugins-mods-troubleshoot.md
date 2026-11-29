@@ -2,8 +2,8 @@
 title: "Troubleshoot a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/troubleshoot"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-18T06:27:07Z"
-last_modified: "Wed, 18 Nov 2026 02:19:34 GMT"
+fetched_at: "2026-11-25T06:24:30Z"
+last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -30,6 +30,7 @@ Back to top
   - [Claude Code stops asking to enable hot reloading](#claude-code-stops-asking-to-enable-hot-reloading)
 - [A hook is skipped or a mod is unloaded](#a-hook-is-skipped-or-a-mod-is-unloaded)
   - [hook skipped](#hook-skipped)
+  - [call refused or result withheld](#call-refused-or-result-withheld)
   - [no command.run hook answered it](#no-command-run-hook-answered-it)
   - [it crashed the hooks worker](#it-crashed-the-hooks-worker)
   - [its session.start ran again in a fresh copy](#its-session-start-ran-again-in-a-fresh-copy)
@@ -41,7 +42,7 @@ Back to top
   - [a hook changed this call's input after the model wrote it](#a-hook-changed-this-calls-input-after-the-model-wrote-it)
   - [A message about the deny rules in your settings](#a-message-about-the-deny-rules-in-your-settings)
 - [A toast appears after a turn is stopped](#a-toast-appears-after-a-turn-is-stopped)
-  - [Stopped: type a message to continue; a mod cannot resume work after Stop](#stopped-type-a-message-to-continue)
+  - [stopped · type a message to continue](#stopped-type-a-message-to-continue)
 - [A drawing doesn’t appear or respond](#a-drawing-doesn%E2%80%99t-appear-or-respond)
   - [Another mod’s band shows and yours doesn’t](#another-mods-band-shows-and-yours-doesnt)
   - [A pane or band is empty or shows Claude Code’s usual content](#a-pane-or-band-is-empty)
@@ -78,7 +79,7 @@ When a mod’s module or one of its hooks fails, Claude Code skips it and the se
 
 ## [](#find-out-why-a-mod-does-nothing)Find out why a mod does nothing
 
-When a mod does nothing, check what Claude Code reads from the mod’s files, and the line it writes when it skips something. For the first, in your shell run [`claude plugin validate`](plugins-mods-create.md#check-what-claude-code-reads-from-your-mod) with the mod’s directory, as in `claude plugin validate ./first-mod`. It catches a misspelled event, a bad manifest, and a module Claude Code can’t read, without starting a session. When a module doesn’t load, a hook is skipped, or another mod refuses yours, Claude Code writes one line that names your mod. Where you read that line depends on the session:
+When a mod does nothing, check what Claude Code reads from the mod’s files, and the line it writes when it skips something. To check the files, in your shell run [`claude plugin validate`](plugins-mods-create.md#check-what-claude-code-reads-from-your-mod) with the mod’s directory, as in `claude plugin validate ./first-mod`. It catches a bad manifest and a module Claude Code can’t read, without starting a session. Claude Code writes one line naming your mod in cases such as a code error that stops it from loading, a skipped hook, or a refusal by another mod. Look for that line in the transcript, the debug log, or stderr, by session type:
 
 - **A session that hot-reloads a plugin directory**: a dim line in the transcript. That’s an interactive session you started with `--plugin-dir`, or one where [hot reloading is on](plugins-mods-create.md#ask-claude-for-a-mod) for mods Claude wrote.
 - **Any other interactive session, such as one that runs a mod you installed from a marketplace**: the [debug log](#read-the-debug-log). To get one, start the session with `claude --debug`.
@@ -121,6 +122,7 @@ Each of these follows `hooks module`, the mod’s name, and `not loaded:` in the
 |:---|:---|
 | `hooks modules are turned off for installed plugins in this process: the rollout switch served off` | Anthropic has turned installed mods off remotely. |
 | `hooks modules are turned off for installed plugins in this process: the rollout switch was saved off by an earlier session` | The session used a value an earlier session saved, which may be out of date. Start Claude Code again to refresh it. |
+| `hooks modules a person installed wait for the rollout switch in this process` | In a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), your mods are waiting to load, so send another message. If the line includes `could not be read`, or you see `Mods you installed aren't running in this session`, start a new session instead. |
 | `disableAllHooks in managed settings` | Your organization turned off hooks from installed plugins |
 | `only managed plugins and built-in plugins run` | `allowManagedHooksOnly` is set, or `disableAllHooks` is set in a settings file other than managed settings |
 | `installed plugins that are not managed load no hooks module in this mode (--bare)` | You started Claude Code with `--bare` |
@@ -128,13 +130,15 @@ Each of these follows `hooks module`, the mod’s name, and `not loaded:` in the
 
 ### [](#messages-from-the-built-in-guard)Messages from the built-in guard
 
-Where the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) loads, it can refuse a mod or one of its answers. Some messages name the option your organization’s administrator sets to change the rule.
+Where the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) loads, it can refuse a mod or one of its answers or calls. Some messages name the option your organization’s administrator sets to change the rule.
 
 | Message contains | What it means | Where it appears |
 |:---|:---|:---|
 | `mods are limited to your organization's by policy (allowManagedModsOnly)` | Your organization allows only [its own mods](plugins-mods-admin.md#install-your-organizations-mods), so yours was refused | The debug log, and the transcript in a [session that hot-reloads a plugin directory](#find-out-why-a-mod-does-nothing) |
-| `tried to lift a deny rule in your settings` | Your mod’s [`tool.check`](plugins-mods-reference.md#tools) hook approved a call that a `deny` rule refuses. The call stays denied. | The transcript and the debug log, once for each mod in a session. In a `claude -p` run, the debug log. |
+| `tried to lift` or `tried to reword`, such as `tried to lift a deny rule in your settings` | A hook in your mod, such as [`tool.check`](plugins-mods-events.md#approve-or-refuse-a-tool-call-before-the-user-is-asked), tried to loosen or reword the decision the message names. That decision stands. Return what `await next(e)` gives you, or a stricter decision. | The transcript and the debug log. In a `claude -p` run, the debug log. |
 | `the rules and hooks in your settings could not be checked for this call, so it is refused` | The guard failed while checking a call that a mod approved, so it refused the call | The reason Claude reads for the denied call |
+| `is not for plugins outside policy to change` | Your mod tried to change an environment variable the guard refuses. Remove that `$.env.set` call. | The error `$.env.set` throws |
+| `would be named as a tool of one of the organization's servers` | One cause is a plugin name that matches one of your organization’s MCP server or plugin names. Rename the plugin and update hooks that match the tool’s old [full name](plugins-mods-api.md#add-a-tool). If the error stays, ask an administrator whether [`managed-mcp.json`](../06-MCP-Tools/General/managed-mcp.md#deploy-managed-mcp-json) is readable and valid. | The error `$.tool.register` throws |
 
 ### [](#validate-passes-and-lists-no-hooks-line)`validate` passes and lists no `hooks` line
 
@@ -182,6 +186,15 @@ Claude writes a mod in an interactive session, nothing loads, and Claude Code do
 ### [](#hook-skipped)`hook skipped`
 
 The line names the mod and the event, then says `hook skipped:` and a reason, as in `first-mod: tool.call hook skipped: threw Error: boom`. A hook threw, exceeded its [time limit](plugins-mods-reference.md#limits), or returned a result of the wrong shape. The line appears once for each event and kind of failure until the mod reloads. Fix the error. The debug log has a line for every occurrence.
+
+### [](#call-refused-or-result-withheld)`call refused` or `result withheld`
+
+Either line means Claude Code couldn’t copy a value to or from a hook that checks an action, such as a `tool.call` hook. Match the [transcript or debug log line](#find-out-why-a-mod-does-nothing) to see whether the action ran:
+
+- `call refused`: Claude Code refused the action in your hook’s place
+- `result withheld`: what the tool did stays done, and Claude reads a note in place of its result
+
+What Claude gets back can include `could not be given to a hook that checks it` or `a hook that checks this result could not hand back its answer`. If the line includes `could not be given its argument`, your hook didn’t run, so leave it as it is. If it includes `is not plain data: nesting deeper than 28000 levels`, reduce the nesting in the values your hook returns or passes on.
 
 ### [](#no-command-run-hook-answered-it)`no command.run hook answered it`
 
@@ -242,7 +255,7 @@ In [some interactive terminal sessions and VS Code sessions](../07-Hooks/hooks.m
 
 ## [](#a-toast-appears-after-a-turn-is-stopped)A toast appears after a turn is stopped
 
-### [](#stopped-type-a-message-to-continue)`Stopped: type a message to continue; a mod cannot resume work after Stop`
+### [](#stopped-type-a-message-to-continue)`stopped · type a message to continue`
 
 This toast means that after you stopped the turn, for example with Esc, a mod tried to start work on its own and Claude Code didn’t let it. Nothing needs fixing. After your next message, mods can start work again and [some of that work comes back](plugins-mods-api.md#work-your-mod-started-before-the-interruption) on its own. If what you expected from the mod doesn’t come back, ask for it again or run the mod’s command again. If you wrote the mod, see [Calls and background work after the user interrupts a turn](plugins-mods-api.md#calls-and-background-work-after-the-user-interrupts-a-turn).
 
@@ -302,7 +315,10 @@ A [`Client`](plugins-mods-interface.md#when-a-client-fails) failed with an error
 
 ### [](#$-ui-open-runs-and-no-pane-appears)`$.ui.open` runs and no pane appears
 
-The call didn’t come from something the user did, and the terminal is narrower than [the width that pane needs](plugins-mods-interface.md#when-a-pane-waits-for-a-wider-terminal). Open the pane from a command or a button, or check the call’s `isPlaced` result. See [Open a pane at the right time](plugins-mods-interface.md#open-a-pane-at-the-right-time).
+Check the call’s result. When `isPlaced` is `false`, the start of `reason` says why, as in these cases:
+
+- **`unasked below`**: open the pane from a command or a button, or use [a wider terminal](plugins-mods-interface.md#when-a-pane-waits-for-a-wider-terminal).
+- **`no-surface`**: nothing is attached to draw on, as in a `claude -p` or Agent SDK run. From a `command.run` hook, return `{ text }` instead.
 
 ### [](#a-toast-doesn’t-appear)A toast doesn’t appear
 
@@ -343,7 +359,7 @@ The mod runs, and a change you made or a value it kept isn’t there.
 
 ### [](#your-edits-don’t-take-effect)Your edits don’t take effect
 
-You’re editing a plugin you installed. Claude Code runs the cached copy for the installed version. Develop with `--plugin-dir` pointed at your working copy, as in `claude --plugin-dir ./first-mod`, which reloads when you save.
+If your plugin was [copied at install](plugins-loading.md#in-place-and-copied-plugins), Claude Code runs that copy. Develop with `--plugin-dir` pointed at your working copy, as in `claude --plugin-dir ./first-mod`, which reloads when you save.
 
 ### [](#a-value-resets-when-the-module-reloads)A value resets when the module reloads
 
@@ -363,10 +379,10 @@ If you return permission rules or `env` on [Claude Code’s own read](plugins-mo
 | `settings.read bypassed by cc-plugin-sec-default`, on a line that names your mod ahead of it | The [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) skipped your hook. Ask your organization’s administrator to [install the mod as one of the organization’s mods](plugins-mods-admin.md#install-your-organizations-mods). |
 | `settings.read: the answer for <key> is no value the key can hold` | Claude Code refused the value a hook returned for that key. The hook may be yours or another mod’s. Follow [the step for your case](#settings-read-key-refused). |
 | `settings.read: the merge never settles for <key>` | The keys the line names keep the settings sources’ values. Set them in a settings file. |
-| `answered settings.read without next()`, after a mod’s name | Your hook is affected if the named mod [runs before yours](plugins-mods-events.md#the-order-mods-run-in). Then your hook didn’t run on that read. [Turn that mod off](plugins-mods-overview.md#turn-mods-on-or-off), or if your organization deployed it, ask its administrator to. |
+| `answered settings.read without next()`, after a mod’s name | Your hook is affected if the named mod [runs before yours](plugins-mods-events.md#the-order-mods-run-in). Then your hook didn’t run on that read. [Turn that mod off](plugins-mods-overview.md#turn-mods-on-or-off), or if you’re in an organization that deployed it, ask your administrator to. |
 | `settings.read: refused to the engine` | Your value didn’t apply because Claude Code’s own read was refused. [Find what refused it](#settings-read-refused). |
 
-If no line explains the key, check the mods that run before yours for a `settings.read` hook that [changes the key](plugins-mods-events.md#settings-read-example). Turn that mod off, or ask your organization’s administrator to. If no hook does, set the key in a settings file.
+If no line explains the key, check the mods that run before yours for a `settings.read` hook that [changes the key](plugins-mods-events.md#settings-read-example). Turn that mod off, or if you’re in an organization that deployed it, ask your administrator to. If no hook does, set the key in a settings file.
 
 ### [](#settings-read-key-refused)`the answer for <key> is no value the key can hold`
 
@@ -394,7 +410,7 @@ settings.read: refused to the engine (engine: $.settings.read: <reason>); the se
 Search your code for the reason in the parentheses:
 
 - **Your code has it**: your hook refused the read. Make it return `{ value }` when [`next.origin`](plugins-mods-events.md#settings-read-origin) shows Claude Code’s own read.
-- **Your code doesn’t have it**: [turn off](plugins-mods-overview.md#turn-mods-on-or-off) your other mods one at a time. If your organization deployed a mod, ask its administrator to turn it off. After each:
+- **Your code doesn’t have it**: [turn off](plugins-mods-overview.md#turn-mods-on-or-off) your other mods one at a time, or if you’re in an organization that deployed one, ask your administrator to. After each:
   1.  Start the session from your shell with `claude --debug-file ./settings-read-2.log`, followed by the flags it started with. Use a new path each time.
   2.  Search that file for `refused to the engine`. If the line is there, turn off the next mod. If not, the last mod you turned off refused the read, so keep it off.
 
@@ -426,3 +442,9 @@ To write your own lines in the log, call [`$.ui.log`](plugins-mods-api.md#show-s
 
 - [Test a mod](plugins-mods-test.md): catch problems before they reach a session
 - [Troubleshoot plugins](plugins-troubleshooting.md): problems with installing and loading a plugin that aren’t specific to mods
+
+
+Test
+
+
+Reference

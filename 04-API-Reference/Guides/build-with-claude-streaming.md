@@ -2,7 +2,7 @@
 title: "Streaming messages - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/streaming"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:55Z"
+fetched_at: "2026-11-28T06:37:10Z"
 tags: ["api", "sdk"]
 ---
 
@@ -139,6 +139,8 @@ Example error
 event: error
 data: {"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}}
 ```
+
+If you use the SDK, your code doesn’t receive this event. The SDK ends the stream, and the code that reads the stream gets an error instead. To handle it, see [Handle an error in a stream](../Endpoints/handle-errors.md#handle-an-error-in-a-stream).
 
 ### Other events
 
@@ -686,7 +688,7 @@ For Claude 4.6 and later models, the same capture-and-resume strategy applies, b
 
     
 
-    ``` block
+    ```
     Your previous response was interrupted and ended with [previous_response]. Continue from where you left off.
     ```
 3.  **Resume streaming:** Continue receiving the rest of the response from where it was interrupted.
@@ -715,12 +717,6 @@ Stream tool input JSON without server-side buffering for lower latency.
 [Thinking](build-with-claude-thinking.md)
 
 Stream thinking output with `thinking_delta` and `signature_delta` events.
-
-
-
-[Client SDKs](../Other/cli-sdks-libraries-overview.md)
-
-Use the official SDKs, which handle streaming, accumulation, and reconnection for you.
 
 
 

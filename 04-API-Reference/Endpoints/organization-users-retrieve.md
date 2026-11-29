@@ -2,7 +2,7 @@
 title: "Get User - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/users/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:27Z"
+fetched_at: "2026-11-26T06:25:52Z"
 tags: ["api"]
 ---
 
@@ -158,6 +158,8 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 
 Response 200
 
+
+
 
 
 ```python
@@ -174,6 +176,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 

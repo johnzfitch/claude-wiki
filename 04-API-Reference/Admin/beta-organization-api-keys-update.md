@@ -2,7 +2,7 @@
 title: "Update API Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/api_keys/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:24:44Z"
+fetched_at: "2026-11-22T06:25:49Z"
 tags: ["api"]
 ---
 
@@ -95,6 +95,24 @@ BetaAPIKey object{ type: "api_key", id, created_at, 7 more }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [org_api_key_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization/api_keys#org_api_key_limit_exceeded)HTTP status 400
+
+The organization has reached its limit of active API keys.
+
+error code [workspace_api_key_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization/api_keys#workspace_api_key_limit_exceeded)HTTP status 400
+
+The workspace has reached its limit of active API keys.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update API Key
 
 cURL
@@ -110,6 +128,10 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -140,6 +162,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

@@ -2,7 +2,7 @@
 title: "User management - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-management"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:46Z"
+fetched_at: "2026-11-28T06:36:16Z"
 tags: ["api"]
 ---
 
@@ -404,7 +404,7 @@ The request doesn’t end any of the following:
 
 - **API keys:** They keep working, including Admin API keys that the person created. To stop an Admin API key, delete it in the **Keys** section of [claude.ai \> Organization settings \> API](https://claude.ai/admin-settings/api-access).
 - **OAuth tokens for other organizations:** To end them, send the request in each organization with that organization’s key. The person has the same `id` in every organization. OAuth tokens issued to the person’s account and not to an organization also keep working, and this request can’t end them.
-- **Claude Code cloud sessions and routines:** Sessions that run on Anthropic’s infrastructure, such as Claude Code on the web, or in one of your [self-hosted environments](../../13-Enterprise-Admin/self-hosted-environments.md) keep running. Work in progress when you send the request, or started soon after, can fail. The session then gets new credentials without the person signing in again, and continues. The person’s [routines](../../02-Claude-Code-CLI/web-scheduled-tasks.md) that run on a schedule or on GitHub events keep starting new sessions. The **Sign out everywhere** action leaves these running too.
+- **Claude Code cloud sessions and routines:** Sessions that run on Anthropic’s infrastructure, such as Claude Code on the web, or in one of your [self-hosted environments](../../13-Enterprise-Admin/self-hosted-environments.md) keep running. Work in progress when you send the request, or started soon after, can fail. The session then gets new credentials without the person signing in again, and continues. The person’s [routines](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) that run on a schedule or on GitHub events keep starting new sessions. The **Sign out everywhere** action leaves these running too.
 - **Computers linked to Cowork:** They stay linked.
 - **A sign-in that is in progress:** One that’s already under way can finish during the request, or up to 5 minutes after it. If the [audit log export](manage-claude-compliance-api.md#export-audit-logs) or [Activity Feed](manage-claude-compliance-activity-feed.md) shows the person signing in after the request, send it again. Sign-ins to apps such as Claude Code aren’t recorded there, so if the person was signing in to one, send it again after 5 minutes.
 

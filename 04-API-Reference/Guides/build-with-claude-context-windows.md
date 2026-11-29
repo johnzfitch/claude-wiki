@@ -1,8 +1,8 @@
 ---
 title: "Context windows - Claude Platform Docs"
-source_url: "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+source_url: "https://platform.claude.com/en/docs/build-with-claude/context-windows"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:49Z"
+fetched_at: "2026-11-28T06:37:03Z"
 tags: ["api"]
 ---
 
@@ -42,13 +42,23 @@ Everything in the request counts toward the context window: the system prompt, e
 
 ## Context window sizes by model
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, and [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md) have a 1M-token context window. A single request to any of them can generate up to 128k output tokens (`max_tokens`). Other Claude models, including Claude Sonnet 4.5 (deprecated), have a 200k-token context window.
+These models have a 1M-token context window:
+
+- Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
+- Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, and [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md)
+- Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, and Claude Opus 4.6
+- Claude Sonnet 5.5, Claude Sonnet 5, and Claude Sonnet 4.6
+- Claude Haiku 5.5
+
+Other Claude models have a 200k-token context window.
+
+A single Messages API request to a model with a 1M-token context window can generate up to 128k output tokens (`max_tokens`).
 
 For every model with a 1M-token context window, 1M is the default: you don’t need a beta header, and long-context requests are billed at [standard pricing](../../17-Billing-Plans/about-claude-pricing.md#long-context-pricing), except on Claude Haiku 5.5, where prompts over 100,000 tokens cost more.
 
 A single request can include up to 600 images or PDF pages (100 for models with a 200k-token context window). If you send many images or large documents, you might reach [request size limits](../Endpoints/overview.md#request-size-limits) before the token limit.
 
-See the [All models](../../20-Models/about-claude-models-overview.md#all-models) table for a list of context window sizes by model.
+See the [All models](../../20-Models/about-claude-models-overview.md#all-models) table for context window sizes and output limits by model.
 
 ## The context window with thinking
 
@@ -111,7 +121,7 @@ The following diagram illustrates how tokens are managed when you combine thinki
 
 
 
-Most current Claude models support [interleaved thinking](build-with-claude-thinking.md#interleaved-thinking), which lets Claude think between tool calls, including after it receives tool results. It is automatic on models with adaptive thinking; Claude Opus 4.5, Claude Sonnet 4.5 (deprecated), and earlier Claude 4 models require the `interleaved-thinking-2025-05-14` beta header, and Claude Haiku 4.5 does not support it.
+[Interleaved thinking](build-with-claude-thinking.md#interleaved-thinking) lets Claude think between tool calls, including after it receives tool results. It is automatic when a request uses adaptive thinking. With manual extended thinking, support depends on the model: see [Interleaved thinking in manual mode](build-with-claude-extended-thinking.md#interleaved-thinking).
 
 For more information about using tools with thinking, see [Thinking with tool use](build-with-claude-thinking.md#thinking-with-tool-use).
 
@@ -119,7 +129,11 @@ To reduce the context consumed by the tool definitions themselves, see [Manage t
 
 ## Context awareness
 
-Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5 (deprecated), and Claude Haiku 4.5 have **context awareness:** these models track their remaining context window (their “token budget”) throughout a conversation. This lets the model manage long-running tasks against the space that remains rather than guess how many tokens are left. Context awareness is automatic: there is nothing for you to enable, and you never send the tags shown in this section yourself. The API injects them.
+Only Claude Sonnet 4.5 and Claude Haiku 4.5 have **context awareness:** these models track their remaining context window throughout a conversation. This lets the model manage long-running tasks against the space that remains rather than guess how many tokens are left. Context awareness is automatic: there is nothing for you to enable, and you never send the tags shown in this section yourself. The API injects them.
+
+No other model receives these tags. To give a model an explicit budget, use [task budgets](build-with-claude-task-budgets.md) on a [model that supports them](build-with-claude-task-budgets.md#feature-support). Task budgets are in beta.
+
+Claude Sonnet 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). For its retirement date and recommended replacement, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md#2026-09-30-claude-sonnet-4-5-model). [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
 
 ### How it works
 
@@ -131,7 +145,7 @@ In the system prompt of every request, the API gives Claude its total context wi
 
 
 
-The budget matches the context window available to your request: 1M tokens for Claude Sonnet 5 and Claude Sonnet 4.6, and 200k tokens for Claude Sonnet 4.5 (deprecated) and Claude Haiku 4.5. The examples in this section show a model with a 200k-token context window.
+This token budget matches the context window available to your request: 200k tokens on both models.
 
 After each tool call, the API gives Claude an update on its remaining capacity:
 
@@ -142,8 +156,6 @@ After each tool call, the API gives Claude an update on its remaining capacity:
 
 
 Image tokens are included in these budgets.
-
-Claude Opus 4.7 and later Opus models, Claude Sonnet 5.5, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, and Claude Haiku 5.5 don’t receive these injected tags. On these models, you can give the model an explicit budget with [task budgets](build-with-claude-task-budgets.md), which are in beta.
 
 
 

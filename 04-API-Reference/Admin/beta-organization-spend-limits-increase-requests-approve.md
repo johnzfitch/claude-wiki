@@ -2,7 +2,7 @@
 title: "Approve Spend Limit Increase Request - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/approve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:33:25Z"
+fetched_at: "2026-11-28T06:35:16Z"
 tags: ["api"]
 ---
 
@@ -188,6 +188,16 @@ One of the following:
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Approve Spend Limit Increase Request
 
 cURL
@@ -206,6 +216,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -273,6 +287,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

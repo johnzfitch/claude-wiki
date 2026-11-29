@@ -2,7 +2,7 @@
 title: "IAM permissions for Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-16T06:25:59Z"
+fetched_at: "2026-11-24T06:25:59Z"
 tags: ["api"]
 ---
 
@@ -114,11 +114,9 @@ Other session operations need the following permissions:
 
 This permission is separate from `environments.update`. Reading the work queue and its statistics needs only `environments.get`.
 
-Besides `environments.processWork`, a worker needs other permissions to run a session, such as `sessions.get` to read the session and its events, `sessions.update` to send tool results, and `skills.get` to download the agent’s skills.
+Besides `environments.processWork`, a worker needs other permissions to run a session. For example, it needs `sessions.get` to read the session and its events, `sessions.update` to send tool results, and `skills.get` to download the agent’s skills.
 
 ### Vaults
-
-Google Cloud records these routes in Admin Activity audit logs, except the route for `vaults.verify`, whose audit log type is Data Access.
 
 [TABLE]
 

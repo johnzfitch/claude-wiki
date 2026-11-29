@@ -2,7 +2,7 @@
 title: "Get Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/workspaces/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:24:56Z"
+fetched_at: "2026-11-22T06:26:15Z"
 tags: ["api"]
 ---
 
@@ -69,6 +69,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -97,6 +101,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

@@ -2,7 +2,7 @@
 title: "Using the 10x Genomics Extension in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614803-using-the-10x-genomics-extension-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:57Z"
+fetched_at: "2026-11-24T06:32:29Z"
 tags: ["claude-ai"]
 ---
 
@@ -20,7 +20,7 @@ The 10x Genomics integration is available as a desktop extension in the Claude D
 
 ## What this integration provides[](#what-this-integration-provides)
 
-The 10x Genomics integration enables researchers to create and manage single cell genomics analysis workflows in conversation with Claude. Users can upload data, configure and launch Cell Ranger pipelines, monitor analysis status, and download results using natural language prompts instead of command-line tools or web interfaces. The integration translates conversational requests into actions on the 10x Cloud Analysis platform, streamlining workflows for gene expression, cell multiplexing, and CRISPR screening analyses.
+The 10x Genomics integration enables researchers to create and manage single cell genomics analysis workflows in conversation with Claude. Users can upload data, configure and launch Cell Ranger pipelines, monitor analysis status, and download results using natural language prompts instead of command-line tools or web interfaces. The integration translates conversational requests into actions on the 10x Genomics Cloud platform, streamlining workflows for gene expression, cell multiplexing, and CRISPR screening analyses.
 
 ## Who should use the 10x Genomics integration[](#who-should-use-the-10x-genomics-integration)
 
@@ -34,7 +34,7 @@ The 10x Genomics integration enables researchers to create and manage single cel
 
 ## Who can access the 10x Genomics integration[](#who-can-access-the-10x-genomics-integration)
 
-Any user with a 10x Cloud Analysis account ([create a free account here(opens in new tab)](https://www.10xgenomics.com/products/cloud-analysis))
+Any user with a 10x Cloud account ([create a free account here(opens in new tab)](https://www.10xgenomics.com/products/cloud-analysis))
 
 More details on accessing the integration can be found in the [10x Genomics MCP Server Documentation(opens in new tab)](https://www.10xgenomics.com/support/software/cloud-analysis/latest/tutorials/cloud-mcp-server).
 
@@ -44,30 +44,22 @@ The 10x Genomics integration is available as a desktop extension in the Claude D
 
 **For Organization Owners (Team and Enterprise)**
 
-*If your organization uses the Desktop Extension Allowlist (i.e., restricts which Desktop Extensions users can access)…*
+1.  Open Organization settings, search for “Desktop extension allowlist” and click the result
+2.  Check whether the switch that limits which desktop extensions your team can install is on or off. Leave it as it is, because changing it affects which extensions your whole team can install
+3.  If the switch is **on**, add **10x Genomics Cloud** to the allowed extensions
+4.  If the switch is **off**, there is nothing to add. Your team can install desktop extensions unless your organization blocks them (see below)
+5.  Instruct your team to download the [Claude Desktop App(opens in new tab)](https://claude.ai/download) to access the integration by following the instructions below for Individual Claude Users
 
-1.  Go to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
-2.  Confirm that “Limit the desktop extensions that your team can install on their desktop” is toggled **on**
-3.  Click “Add desktop extensions”
-4.  In the search field, type “**10x Genomics**”
-5.  Click on 10x Genomics
-6.  Click “Add to your team”
-7.  Instruct your team to download the [Claude Desktop App(opens in new tab)](https://claude.ai/download) to access the integration by following the instructions below for Individual Claude Users
-
-*If your organization does not use the Desktop Extension Allowlist (i.e., does not restrict which Desktop Extensions users can access)…*
-
-1.  Go to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
-2.  Confirm that “Limit the desktop extensions that your team can install on their desktop” is toggled **off**
-3.  If it is toggled off, all users in your organization will already be able to access the Desktop Extension directory using the instructions below for Individual Claude Users
+If your organization blocks desktop extensions, for example with the Enterprise option to block all desktop extensions or with rules your IT team sets on work computers, your team can't install the extension until that changes. Learn about [enabling and using the desktop extension allowlist(opens in new tab)](../16-Mobile-Desktop/enabling-and-using-the-desktop-extension-allowlist.md).
 
 **For Individual Claude Users**
 
 1.  Download the [Claude Desktop App(opens in new tab)](https://claude.ai/download)
-2.  In the Claude Desktop App, navigate to Settings \> Desktop app and select “Manage” next to Extensions (or Settings \> Extensions in the older Settings layout)
+2.  In the Claude Desktop App, open Settings, search for “Extensions” and click it in the results
 3.  Click “Browse extensions”
-4.  Click “**10x Genomics**”
+4.  Click “**10x Genomics Cloud**”
 5.  Click “Install”
-6.  Follow the instructions to authenticate with your 10x Cloud Analysis account
+6.  Follow the instructions to authenticate with your 10x Cloud account
 
 Learn about [installing desktop extensions from the directory(opens in new tab)](../16-Mobile-Desktop/getting-started-with-local-mcp-servers-on-claude-desktop.md).
 
@@ -87,7 +79,7 @@ Sample prompts and prompting best practices can be found in the [10x Genomics MC
 
 ## More resources from 10x Genomics[](#more-resources-from-10x-genomics)
 
-- [10x Cloud Analysis support(opens in new tab)](https://www.10xgenomics.com/support/software/cloud-analysis/latest)
+- [Pipeline Runner support(opens in new tab)](https://www.10xgenomics.com/support/software/cloud-analysis/latest)
 
 - [Cell Ranger documentation(opens in new tab)](https://www.10xgenomics.com/support/software/cell-ranger/latest)
 

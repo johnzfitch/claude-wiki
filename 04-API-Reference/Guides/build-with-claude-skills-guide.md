@@ -2,7 +2,7 @@
 title: "Using Agent Skills with the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:30Z"
+fetched_at: "2026-11-28T06:36:36Z"
 tags: ["agents", "api", "skills"]
 ---
 
@@ -18,7 +18,25 @@ Learn how to use Agent Skills to extend Claude’s capabilities through the API.
 
 
 
-Agent Skills extend Claude’s capabilities through organized folders of instructions, scripts, and resources. This guide shows you how to use both pre-built and custom Skills with the Claude API.
+[Agent Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md)
+
+[Models](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)  
+- All models
+
+[APIs](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)  
+- Messages API
+- Managed Agents
+
+[Cloud platforms](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)  
+- Claude API
+- Claude Platform on AWS
+- Claude Models on Google CloudAnthropic managed
+- Microsoft FoundryHosted on Anthropic
+
+[Data handling](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-data-handling)  
+ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+
+Agent Skills extend Claude’s capabilities through organized folders of instructions, scripts, and resources. This guide shows you how to use pre-built and custom Skills through the API and how to create and manage custom Skills.
 
 
 
@@ -26,10 +44,6 @@ For complete API reference including request/response schemas and all parameters
 
 - [Skill management API reference](../Endpoints/skills-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. - CRUD operations for Skills
 - [Skill versions API reference](../Endpoints/skills-versions-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. - Version management
-
-
-
-To learn how zero data retention (ZDR) applies to this feature, see [API and data retention](../Other/manage-claude-api-and-data-retention.md).
 
 ## Quick links
 
@@ -71,8 +85,8 @@ Both skill sources are returned by the [List Skills endpoint](../Endpoints/skill
 
 To use Skills, you need:
 
-1.  **Claude API key** from the [Claude Console](../Other/playground.md)
-2.  **[Code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md)** enabled in your requests
+1.  **Credentials** for the Claude API (see [Authentication](../Other/manage-claude-authentication.md)) or for a [cloud platform that offers Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability).
+2.  **[Code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md)** in your request’s `tools` array.
 
 Skills require the code execution tool, so use a model listed in its [API support section](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md#availability-feature-support).
 
@@ -448,7 +462,14 @@ response = client.messages.create(
 
 **Custom Skills are accessible to your entire workspace, not scoped to an end user, conversation, or session.** Any API key with access to a workspace can read, use, and delete every custom Skill uploaded to that workspace. Every service account, and every user whose organization role allows API access, can use the Default Workspace in addition to any workspace you add them to. For that reason, keep Skills that must stay separate in their own workspace and access them only with [keys scoped to that workspace](../Other/manage-claude-workspaces.md#api-keys-and-resource-scoping).
 
-If you are building a multitenant platform on the Skills API, create a separate [workspace](../Other/manage-claude-workspaces.md) for each tenant. The workspace is the isolation boundary for custom Skills, so a workspace for each tenant gives that tenant’s Skills hard isolation from every other tenant. Each organization can have up to 100 workspaces by default (see [How workspaces work](../Other/manage-claude-workspaces.md#how-workspaces-work)); if you need more for tenant isolation, contact your account team.
+If you are building a multitenant platform on the Skills API, create a separate [workspace](../Other/manage-claude-workspaces.md) for each tenant. The workspace is the isolation boundary for custom Skills, so a workspace for each tenant gives that tenant’s Skills hard isolation from every other tenant. Each organization can have up to 1,000 workspaces by default (see [How workspaces work](../Other/manage-claude-workspaces.md#how-workspaces-work)). If you need more for tenant isolation, contact your account team.
+
+On the following platforms, your cloud provider’s IAM controls access to workspaces:
+
+- **Claude Platform on AWS:** An IAM policy can name a workspace to grant or deny access to it.
+- **Claude Models on Google Cloud (Anthropic managed):** An IAM role applies to every workspace in the Google Cloud project. Workspaces in one project don’t limit who can read, use, or manage their resources.
+
+Before you rely on workspaces to separate tenants on these platforms, read [Access on cloud platforms](../Other/manage-claude-workspaces.md#access-on-cloud-platforms).
 
 ### Creating a Skill
 
@@ -1092,6 +1113,11 @@ For ZDR eligibility across all features, see [API and data retention](../Other/m
 ## Audit logging
 
 If your organization has the [Compliance API](../Other/manage-claude-compliance-api.md) enabled, its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) records the creation and deletion of Skills and Skill versions made with a Claude API key or from the Claude Console. Operations that occur while the Compliance API is off are not recorded and cannot be recovered later, so [set up the Compliance API](../Other/manage-claude-compliance-api-access.md) before you rely on this audit trail.
+
+On the following platforms, turn on the cloud provider’s logs to audit Skills API requests:
+
+- **[Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md#monitoring-and-logging):** AWS CloudTrail data events.
+- **[Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#monitoring-and-logging):** Data Access logs in Cloud Audit Logs. These logs can miss actions in the Claude Console. For those, turn on the Compliance API and use its Activity Feed.
 
 ## Next steps
 

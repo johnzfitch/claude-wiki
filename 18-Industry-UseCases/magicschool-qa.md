@@ -2,7 +2,7 @@
 title: "MagicSchool Q&A | Claude Platform (API) | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/magicschool-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:00Z"
+fetched_at: "2026-11-29T06:24:53Z"
 tags: ["api", "case-studies", "claude-code"]
 ---
 

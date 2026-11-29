@@ -2,7 +2,7 @@
 title: "List Deployment Runs - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/deployment_runs/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:22Z"
+fetched_at: "2026-11-28T06:34:44Z"
 tags: ["api"]
 ---
 
@@ -330,6 +330,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -482,7 +494,7 @@ ID of the deployment that produced this run.
 
 
 
-error: [BetaManagedAgentsEnvironmentArchivedRunError](https://platform.claude.com/docs/en/api/http/beta/deployment_runs#beta_managed_agents_environment_archived_run_error) or [BetaManagedAgentsAgentArchivedRunError](https://platform.claude.com/docs/en/api/http/beta/deployment_runs#beta_managed_agents_agent_archived_run_error) or [BetaManagedAgentsEnvironmentNotFoundRunError](https://platform.claude.com/docs/en/api/http/beta/deployment_runs#beta_managed_agents_environment_not_found_run_error) or 13 more or null
+error: [BetaManagedAgentsEnvironmentArchivedRunErrorObject](https://platform.claude.com/docs/en/api/http/beta/deployment_runs#beta_managed_agents_environment_archived_run_error_object) or [BetaManagedAgentsAgentArchivedRunErrorObject](https://platform.claude.com/docs/en/api/http/beta/deployment_runs#beta_managed_agents_agent_archived_run_error_object) or [BetaManagedAgentsEnvironmentNotFoundRunErrorObject](https://platform.claude.com/docs/en/api/http/beta/deployment_runs#beta_managed_agents_environment_not_found_run_error_object) or 13 more or null
 
 
 
@@ -492,7 +504,7 @@ One of the following:
 
 
 
-BetaManagedAgentsEnvironmentArchivedRunError object{ type: "environment_archived_error", message }
+BetaManagedAgentsEnvironmentArchivedRunErrorObject object{ type: "environment_archived_error", message }
 
 
 
@@ -510,7 +522,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsAgentArchivedRunError object{ type: "agent_archived_error", message }
+BetaManagedAgentsAgentArchivedRunErrorObject object{ type: "agent_archived_error", message }
 
 
 
@@ -528,7 +540,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsEnvironmentNotFoundRunError object{ type: "environment_not_found_error", message }
+BetaManagedAgentsEnvironmentNotFoundRunErrorObject object{ type: "environment_not_found_error", message }
 
 
 
@@ -546,7 +558,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsVaultNotFoundRunError object{ type: "vault_not_found_error", message }
+BetaManagedAgentsVaultNotFoundRunErrorObject object{ type: "vault_not_found_error", message }
 
 
 
@@ -564,7 +576,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsVaultArchivedRunError object{ type: "vault_archived_error", message }
+BetaManagedAgentsVaultArchivedRunErrorObject object{ type: "vault_archived_error", message }
 
 
 
@@ -582,7 +594,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsFileNotFoundRunError object{ type: "file_not_found_error", message }
+BetaManagedAgentsFileNotFoundRunErrorObject object{ type: "file_not_found_error", message }
 
 
 
@@ -600,7 +612,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsMemoryStoreArchivedRunError object{ type: "memory_store_archived_error", message }
+BetaManagedAgentsMemoryStoreArchivedRunErrorObject object{ type: "memory_store_archived_error", message }
 
 
 
@@ -618,7 +630,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsSkillNotFoundRunError object{ type: "skill_not_found_error", message }
+BetaManagedAgentsSkillNotFoundRunErrorObject object{ type: "skill_not_found_error", message }
 
 
 
@@ -636,7 +648,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsSessionResourceNotFoundRunError object{ type: "session_resource_not_found_error", message }
+BetaManagedAgentsSessionResourceNotFoundRunErrorObject object{ type: "session_resource_not_found_error", message }
 
 
 
@@ -654,7 +666,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsWorkspaceArchivedRunError object{ type: "workspace_archived_error", message }
+BetaManagedAgentsWorkspaceArchivedRunErrorObject object{ type: "workspace_archived_error", message }
 
 
 
@@ -672,7 +684,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsOrganizationDisabledRunError object{ type: "organization_disabled_error", message }
+BetaManagedAgentsOrganizationDisabledRunErrorObject object{ type: "organization_disabled_error", message }
 
 
 
@@ -690,7 +702,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsSessionRateLimitedRunError object{ type: "session_rate_limited_error", message }
+BetaManagedAgentsSessionRateLimitedRunErrorObject object{ type: "session_rate_limited_error", message }
 
 
 
@@ -708,7 +720,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsSessionCreationRejectedRunError object{ type: "session_creation_rejected_error", message }
+BetaManagedAgentsSessionCreationRejectedRunErrorObject object{ type: "session_creation_rejected_error", message }
 
 
 
@@ -726,7 +738,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsUnknownRunError object{ type: "unknown_error", message }
+BetaManagedAgentsUnknownRunErrorObject object{ type: "unknown_error", message }
 
 
 
@@ -744,7 +756,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsSelfHostedResourcesUnsupportedRunError object{ type: "self_hosted_resources_unsupported_error", message }
+BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject object{ type: "self_hosted_resources_unsupported_error", message }
 
 
 
@@ -762,7 +774,7 @@ Human-readable error description.
 
 
 
-BetaManagedAgentsMCPEgressBlockedRunError object{ type: "mcp_egress_blocked_error", message }
+BetaManagedAgentsMCPEgressBlockedRunErrorObject object{ type: "mcp_egress_blocked_error", message }
 
 
 
@@ -849,6 +861,10 @@ curl https://api.anthropic.com/v1/deployment_runs \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -882,6 +898,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

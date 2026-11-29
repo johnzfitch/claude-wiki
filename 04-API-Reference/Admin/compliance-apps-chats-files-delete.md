@@ -2,7 +2,7 @@
 title: "Delete file - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:33:39Z"
+fetched_at: "2026-11-28T06:35:34Z"
 tags: ["api"]
 ---
 

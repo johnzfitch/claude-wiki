@@ -2,7 +2,7 @@
 title: "Zingage Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zingage"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:14Z"
+fetched_at: "2026-11-29T06:24:38Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -109,6 +109,9 @@ in after-hours labor costs at one Medicaid agency
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -116,6 +119,3 @@ in after-hours labor costs at one Medicaid agency
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### A conversation with Seth Hain about Epic’s internal AI adoption

@@ -2,8 +2,8 @@
 title: "Working Groups and Interest Groups - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/community/working-interest-groups"
 category: "06-MCP-Tools/Community"
-fetched_at: "2026-11-13T06:33:48Z"
-last_modified: "Fri, 13 Nov 2026 02:39:13 GMT"
+fetched_at: "2026-11-24T06:31:49Z"
+last_modified: "Tue, 24 Nov 2026 00:14:31 GMT"
 tags: ["mcp", "mcp-community"]
 ---
 
@@ -37,10 +37,7 @@ Copy pageCopy page
 
 This page lists the project’s working groups and interest groups, explains how to join or start one, and sets the operating rules every group follows. The rules were adopted by [SEP-2149](https://modelcontextprotocol.io/seps/2149), a Specification Enhancement Proposal (SEP). A group’s charter cannot override them, and changing them requires a Process SEP. Group membership is not required to take part in a group’s work, though a [SEP](community-sep-guidelines.md) needs [prior discussion](community-sep-guidelines.md#before-you-write) with the relevant working group and its agreement to sponsor before the pull request is [marked ready for review](community-sep-guidelines.md#workflow). You may take part in as many groups as your time allows.
 
-
-[​](#working-groups-and-interest-groups)
-
-Working groups and interest groups
+## [](#working-groups-and-interest-groups)Working groups and interest groups
 
 |  | Working group | Interest group |
 |----|----|----|
@@ -53,14 +50,12 @@ Working groups and interest groups
 
 In the usual path an interest group frames a problem, and a working group solves it. That can be an existing working group or a new one the interest group starts through the [forming a group](#forming-a-group) process, and the working group sponsors any resulting SEP.
 
-
-[​](#current-groups)
-
-Current groups
+## [](#current-groups)Current groups
 
 Working groups:
 
 - [MCP Apps](community-working-groups-apps.md)
+- [Core Primitives](community-working-groups-core-primitives.md)
 - [File Uploads](community-working-groups-file-uploads.md)
 - [Filesystems](community-working-groups-filesystems.md)
 - [Governance](community-working-groups-governance.md)
@@ -85,17 +80,11 @@ Interest groups:
 - [Security](community-interest-groups-security.md)
 - [Tool Annotations](community-interest-groups-tool-annotations.md)
 
-
-[​](#joining-a-group)
-
-Joining a group
+## [](#joining-a-group)Joining a group
 
 Join the group’s Discord channel, which the charter names ([Communication](community-communication.md#discord) gives the naming convention). Attend the group’s call, listed on [meet.modelcontextprotocol.io](https://meet.modelcontextprotocol.io), and follow its agenda and notes thread (see [Meetings and channels](#meetings-and-channels)). Offering to take notes, prepare an agenda or facilitate a call is the fastest way in. Share your use cases in SEP discussions and take on working group deliverables when you are ready. To be listed as a Participant, ask a Lead. WG Member status follows the nomination process under [Participation levels](#participation-levels). Member lists live in the [access repository](https://github.com/modelcontextprotocol/access), which drives GitHub team membership and Discord roles. The [Antitrust Policy](community-antitrust.md) applies in every group meeting.
 
-
-[​](#leadership)
-
-Leadership
+## [](#leadership)Leadership
 
 Each group has one or more Leads, called Facilitators in an interest group. A Lead or Facilitator must hold at least [Member](community-contributor-ladder.md#member) status and show sustained engagement with the group’s scope. They must be able to facilitate across organizations, represent several perspectives fairly, and commit to running the group’s operations; for a WG Lead that means 2 to 3 hours a week. The group and its leadership must be sponsored by at least two Core Maintainers or one Lead Maintainer. Every Lead and Facilitator must:
 
@@ -117,10 +106,7 @@ A WG Lead must also:
 
 Leading a group does not require Maintainer status, and it counts toward advancement to [Maintainer](community-contributor-ladder.md#maintainer). A Lead or Facilitator who is not a Maintainer works with one for merge decisions. Lead authority covers group operations, not specification approval. A WG Lead may [sponsor SEPs](community-sep-guidelines.md#sponsors) within the group’s scope.
 
-
-[​](#participation-levels)
-
-Participation levels
+## [](#participation-levels)Participation levels
 
 | Level | Description | Privileges |
 |----|----|----|
@@ -131,10 +117,7 @@ Participation levels
 
 WG Member is a group-level tier distinct from the project-wide [Member](community-contributor-ladder.md#member) role: a person may be a WG Member without holding Member status, and the reverse. Interest groups primarily operate with Observers, Participants and Facilitators, and may adopt the WG Member tier if their work warrants formal decision-making. In a working group, or an interest group that has adopted the tier, becoming a WG Member requires three things: sustained participation over 3 months with contributions of code, specification text, reviews or documentation; nomination by an existing WG Member or Lead; and no objection from the Leads, Core Maintainers or Lead Maintainers within 7 days. WG Members keep their name, organization and Discord handle current in the group’s member list. A WG Member who does not participate for 3 consecutive months is moved to emeritus status and may return by demonstrating renewed participation.
 
-
-[​](#making-decisions)
-
-Making decisions
+## [](#making-decisions)Making decisions
 
 Working groups make binding decisions within their scope through three steps, each attempted before the next.
 
@@ -144,17 +127,11 @@ Working groups make binding decisions within their scope through three steps, ea
 
 Interest groups operate by rough consensus and their output is non-binding. An interest group that has adopted the WG Member tier may use these steps for internal decisions. Each working group’s charter records, in its Authority and Decision Rights table, the decisions the group takes at each level. That table is approved with the charter and changed under [Amending or retiring a group](#amending-or-retiring-a-group).
 
-
-[​](#escalation)
-
-Escalation
+## [](#escalation)Escalation
 
 The generic escalation procedure and response-time matrix are defined in the [Contributor Ladder](community-contributor-ladder.md#escalation). Technical and design disagreements within a group’s scope are resolved in the group before Core Maintainers are involved: a working group uses [Making decisions](#making-decisions), and an interest group’s Facilitator seeks rough consensus. Scope disputes (whether a topic falls within the charter), authority disputes (whether the group may decide a matter), cross-group conflicts, Code of Conduct or behavioral concerns, and membership or participation disputes should be escalated directly to Core Maintainers. When a Lead escalates, the Core Maintainer group designates one of its members, who should not share organizational affiliation with the parties involved, to resolve the issue and report back to the group. That Core Maintainer provides binding guidance, requests more information, or recommends that the full Core Maintainer group deliberate. An escalation should receive an initial response within 5 business days.
 
-
-[​](#meetings-and-channels)
-
-Meetings and channels
+## [](#meetings-and-channels)Meetings and channels
 
 Leads set each group’s meeting frequency, format and duration; there is no fixed cadence. Every group meeting must:
 
@@ -168,35 +145,20 @@ Leads set each group’s meeting frequency, format and duration; there is no fix
 
 Leads should involve WG Members and Participants in preparing agendas, taking notes and facilitating. Each group has a Discord channel (naming at [Communication](community-communication.md#discord)) for quick questions and coordination; responses there are best effort. Long-form technical discussion goes to [GitHub Discussions](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/), which are triaged weekly, and a group may have its own Discussions category on request. Leads are granted the roles needed to manage and moderate both.
 
-
-[​](#reporting)
-
-Reporting
+## [](#reporting)Reporting
 
 Each working group posts a quarterly update at the end of January, April, July and October as a document in its GitHub Discussions category, covering progress against deliverables, blocked items and escalations, membership changes, upcoming priorities, and resource needs. Core Maintainers may take it up at their meeting. Interest groups have no reporting requirement but should keep their charter and member list current.
 
+## [](#forming-a-group)Forming a group
 
-[​](#forming-a-group)
-
-Forming a group
-
-
-[​](#working-group)
-
-Working group
+### [](#working-group)Working group
 
 A working group is formed when a widely acknowledged problem needs coordinated work. Prior discussion in an interest group helps but is not required. With a clear deliverable you may propose a working group directly. The group and its Leads need the sponsorship set out under [Leadership](#leadership); ask in the Discord channel closest to the topic or in `#wg-ig-group-creation`. Once sponsored, the proposers submit a charter as described in [Submitting a charter](community-charter-template.md#submitting-a-charter). The WG Lead approves the initial member list.
 
+### [](#interest-group)Interest group
 
-[​](#interest-group)
+Fill out the creation template in the `#wg-ig-group-creation` channel on [Discord](https://discord.gg/modelcontextprotocol). A Core Maintainer reviews the proposal, and the group and its Facilitators need the same sponsorship. Once sponsored, the Facilitators organize the group and submit a charter the same way, with the file under `docs/community/interest-groups/`.
 
-Interest group
-
-Fill out the creation template in the `#wg-ig-group-creation` channel on [Discord](https://discord.gg/6CSzBmMkjX). A Core Maintainer reviews the proposal, and the group and its Facilitators need the same sponsorship. Once sponsored, the Facilitators organize the group and submit a charter the same way, with the file under `docs/community/interest-groups/`.
-
-
-[​](#amending-or-retiring-a-group)
-
-Amending or retiring a group
+## [](#amending-or-retiring-a-group)Amending or retiring a group
 
 A change to a group’s charter is proposed by a Lead, a Facilitator or a Core Maintainer, approved by Core Maintainers, and recorded in the charter’s Changelog. A working group is retired when its Lead or a Core Maintainer proposes retirement with rationale and a Core Maintainer or Lead Maintainer approves. It is also retired when it has completed all planned deliverables or has had no active work for a sustained period. Core Maintainers or Lead Maintainers may retire an interest group that is no longer active or needed. In both cases the group’s documentation is archived and its channels are marked inactive.

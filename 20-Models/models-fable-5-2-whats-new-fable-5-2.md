@@ -2,7 +2,7 @@
 title: "What's new in Claude Fable 5.2 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2"
 category: "20-Models"
-fetched_at: "2026-11-18T06:27:35Z"
+fetched_at: "2026-11-26T06:26:01Z"
 tags: ["billing", "models"]
 ---
 
@@ -31,8 +31,8 @@ Four changes from Claude Fable 5.1 can break your code:
 
 | Model | Claude API ID | Description | Availability |
 |:---|:---|:---|:---|
-| Claude Fable 5.2 | claude-fable-5-2 | For demanding reasoning and long-horizon agentic work | All customers on the Claude API (for other platforms, see [Availability](#availability)) |
-| Claude Mythos 5.2 | claude-mythos-5-2 | Same capabilities as Claude Fable 5.2 | Organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842) |
+| Claude Fable 5.2 | `claude-fable-5-2` | For demanding reasoning and long-horizon agentic work | All customers on the Claude API (for other platforms, see [Availability](#availability)) |
+| Claude Mythos 5.2 | `claude-mythos-5-2` | Same capabilities as Claude Fable 5.2 | Organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842) |
 
 Claude Fable 5.2 and Claude Mythos 5.2 share these specs:
 
@@ -107,7 +107,7 @@ Compaction on demand and mid-conversation tool changes help you keep the history
 
 [Fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) is available for Claude Fable 5.2 in Messages API requests on the Claude API, [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md). On Claude in Microsoft Foundry, it’s available for deployments hosted on Anthropic, with its own model ID, `claude-fable-5-2-fast`.
 
-Fast mode is also available for Claude Mythos 5.2 in Messages API requests on the Claude API. [Availability of fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md#feature-availability) lists every platform where Claude Mythos 5.2 has fast mode.
+Fast mode is also available for Claude Mythos 5.2 in Messages API requests. [Availability of fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md#feature-availability) lists every platform where Claude Mythos 5.2 has fast mode.
 
 ### Thinking blocks stay with the account that produced them
 
@@ -161,7 +161,7 @@ Claude Mythos 5.2 is available only to organizations verified through Anthropic�
 
 To request access, apply to the program that covers your use case, or contact your account team.
 
-Claude Fable 5.2 and Claude Mythos 5.2 require 30-day data retention and aren’t available under zero data retention unless expressly authorized by Anthropic. Both are [Covered Models](https://support.claude.com/en/articles/15425695). See [Model-specific data retention requirements](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements).
+Claude Fable 5.2 and Claude Mythos 5.2 require 30-day data retention and aren’t available under legacy zero data retention (Legacy ZDR) unless expressly authorized by Anthropic. Both are [Covered Models](https://support.claude.com/en/articles/15425695). See [Model-specific data retention requirements](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements).
 
 ## Migrate from Claude Fable 5.1
 
@@ -200,7 +200,7 @@ Then review these items:
 2.  **Check model switches.** If a router or fallback moves conversations between models, expect every model except Claude Mythos 5.2 to drop Claude Fable 5.2’s thinking blocks, Claude Fable 5.1 and Claude Opus 5.5 included. See [Only Claude Fable 5.2 and Claude Mythos 5.2 read Claude Fable 5.2 thinking blocks](#thinking-blocks-are-tied-to-the-model-that-produced-them).
 3.  **Move computer use to the toolset.** If you use the `computer_20251124` tool anywhere except Amazon Bedrock, Claude Fable 5.2 returns a 400 error for that tool. Declare `computer_toolset_20260801` instead. For the change itself, see [Use the computer use toolset instead of `computer_20251124`](#computer-20251124-is-not-supported).
 4.  **Update the advisor.** If you use the advisor tool with Claude Fable 5.2 as the executor, set the advisor’s `model` to `claude-fable-5-2` or `claude-mythos-5-2`. See [A Claude Fable 5.2 executor needs a Claude Fable 5.2 or Claude Mythos 5.2 advisor](#advisor-tool-pairs).
-5.  **Re-run your evals.** Include an effort sweep that starts at the default, `high`. See [Recommended effort levels for Claude Fable 5.2](../04-API-Reference/Guides/build-with-claude-effort.md#recommended-effort-levels-for-claude-fable-5-2).
+5.  **Rerun your evals.** Include an effort sweep that starts at the default, `high`. See [Recommended effort levels for Claude Fable 5.2](../04-API-Reference/Guides/build-with-claude-effort.md#recommended-effort-levels-for-claude-fable-5-2).
 
 See the [Claude Fable 5.2 and Claude Mythos 5.2 migration guide](models-fable-5-2-migration-guide.md) for step-by-step instructions, including from Claude Mythos 5.1 and from Claude Opus models. For model-specific prompting patterns, see [Prompting Claude Fable 5.2](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md).
 

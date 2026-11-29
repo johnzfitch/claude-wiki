@@ -2,7 +2,7 @@
 title: "Get Federation Rule - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/federation/rules/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:54Z"
+fetched_at: "2026-11-26T06:25:45Z"
 tags: ["api"]
 ---
 
@@ -79,6 +79,10 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -124,6 +128,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

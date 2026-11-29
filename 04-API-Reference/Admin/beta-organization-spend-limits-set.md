@@ -2,7 +2,7 @@
 title: "Set Spend Limit - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/spend_limits/set"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:18Z"
+fetched_at: "2026-11-26T06:26:05Z"
 tags: ["api"]
 ---
 
@@ -239,6 +239,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -433,6 +441,20 @@ BetaSpendLimit object{ type: "spend_limit", id, amount, 6 more }
 
 A configured spend limit: a cap on metered spend for one scope and period.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+error code [spend_limits_admin_api_writes_not_enabled](https://platform.claude.com/docs/en/api/http/beta/organization/spend_limits#beta_spend_limits_admin_api_writes_not_enabled)HTTP status 403
+
+The organization cannot retrieve, set or delete spend limits with an Admin API credential.
+
 Set Spend Limit
 
 cURL
@@ -456,6 +478,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limits \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -478,6 +504,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

@@ -2,7 +2,7 @@
 title: "Model cards - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/resources/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:17Z"
+fetched_at: "2026-11-28T06:36:32Z"
 tags: ["api"]
 ---
 
@@ -110,7 +110,7 @@ Detailed documentation of Claude Haiku 4.5.
 
 
 
-[Claude Sonnet 4.5 System Card](../../19-Reference/updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md)
+[Claude Sonnet 4.5 System Card](../../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md)
 
 Detailed documentation of Claude Sonnet 4.5.
 

@@ -2,8 +2,8 @@
 title: "Working Groups Overview - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/community/working-groups/overview"
 category: "06-MCP-Tools/Community"
-fetched_at: "2026-11-13T06:33:48Z"
-last_modified: "Fri, 13 Nov 2026 04:13:39 GMT"
+fetched_at: "2026-11-24T06:31:49Z"
+last_modified: "Tue, 24 Nov 2026 06:29:08 GMT"
 tags: ["mcp", "mcp-community"]
 ---
 
@@ -20,7 +20,7 @@ Working groups deliver concrete outcomes such as SEPs, extensions, and code. Eac
 | Working group | Leads | Discord | Focus |
 |----|----|----|----|
 | [Apps](community-working-groups-apps.md) | [Ido Salomon](https://github.com/idosal), [Liad Yosef](https://github.com/liady), [Olivier Chafik](https://github.com/ochafik) | `#mcp-apps-wg` | Official extension for interactive user interfaces over MCP |
-| [Core Primitives](https://github.com/modelcontextprotocol/core-primitives-wg) | [Kurtis Van Gent](https://github.com/kurtisvg), [David Soria Parra](https://github.com/dsp-ant) | `#core-primitives-wg` | Tool result shape, stability, and audience under the roadmap’s Improved Primitives area |
+| [Core Primitives](community-working-groups-core-primitives.md) | [Kurtis Van Gent](https://github.com/kurtisvg), [David Soria Parra](https://github.com/dsp-ant) | `#core-primitives-wg` | Tool result shape, stability, and audience under the roadmap’s Improved Primitives area |
 | [File Uploads](community-working-groups-file-uploads.md) | [Den Delimarsky](https://github.com/localden) | `#file-uploads-wg` | Declaring file inputs for tools and elicitation so hosts can offer native file pickers |
 | [Filesystems](community-working-groups-filesystems.md) | [Sambhav Kothari](https://github.com/sambhav), [Ola Hungerford](https://github.com/olaservo), [Daniel Temesgen](https://github.com/DanielTemesgen) | `#filesystems-wg` | Aligning MCP Resources with general filesystem semantics |
 | [Governance](community-working-groups-governance.md) | [Sarah Novotny](https://github.com/sarahnovotny) | `#governance-wg` | Refining, documenting, and stewarding MCP governance processes and community values |

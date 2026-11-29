@@ -2,11 +2,13 @@
 title: "Your first day in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14552382-your-first-day-in-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:28:09Z"
+fetched_at: "2026-11-29T06:23:33Z"
 tags: ["claude-code"]
 ---
 
 # Your first day in Claude Code
+
+October 27, 2026
 
 
 **Goal:** In about 15 minutes, you’ll open Claude Code, sign in, and complete your first AI-assisted change. This guide covers only what you need on day one; links to deeper material appear at the end.

@@ -2,7 +2,7 @@
 title: "Get project document content - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/projects/documents/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:33:42Z"
+fetched_at: "2026-11-28T06:35:38Z"
 tags: ["api"]
 ---
 
@@ -122,6 +122,10 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/documents/$DOCUMENT_I
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -140,6 +144,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

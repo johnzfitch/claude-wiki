@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:04Z"
-last_modified: "Wed, 18 Nov 2026 02:19:25 GMT"
+fetched_at: "2026-11-29T06:22:55Z"
+last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
 tags: ["claude-code"]
 ---
 
@@ -97,7 +97,7 @@ This glossary defines Claude Code terminology. Each entry links to the page wher
 
 ### [](#agents-md)AGENTS.md
 
-A markdown file of project instructions you write for AI coding agents. If your repository has one and no [CLAUDE.md](#claude-md), Claude reads it as your project instructions without you adding a second file. You can change the **Project instructions** setting in `/config` to have Claude read both files or only `CLAUDE.md`. Reading `AGENTS.md` directly requires Claude Code v2.1.277 or later. In some sessions Claude [can’t read `AGENTS.md`](memory.md#when-agents-md-support-is-unavailable), so [import it from a `CLAUDE.md`](memory.md#share-one-file-with-other-coding-tools) there instead. Learn more: [AGENTS.md](memory.md#agents-md)
+A markdown file of project instructions you write for AI coding agents. If your repository has one and no [CLAUDE.md](#claude-md), Claude reads it as your project instructions. You can change the **Project instructions** setting in `/config` to have Claude read both files or only `CLAUDE.md`. Reading `AGENTS.md` directly requires Claude Code v2.1.277 or later. In some sessions Claude [can’t read `AGENTS.md`](memory.md#when-agents-md-support-is-unavailable), so [import it from a `CLAUDE.md`](memory.md#share-one-file-with-other-coding-tools) there instead. Learn more: [AGENTS.md](memory.md#agents-md)
 
 ### [](#agent-teams)Agent teams
 
@@ -121,7 +121,7 @@ A live, interactive web page Claude Code publishes from your session to a privat
 
 ### [](#auto-memory)Auto memory
 
-Notes Claude writes for itself based on your corrections and preferences, stored per git repository under `~/.claude/projects/`. All worktrees of the same repository share one auto memory directory. The first 200 lines or 25 KB of the `MEMORY.md` index loads at the start of every session. Auto memory is the Claude-written counterpart to [CLAUDE.md](#claude-md), which you write. Learn more: [Auto memory](memory.md#auto-memory)
+Notes Claude writes for itself based on your corrections and preferences, stored per git repository under `~/.claude/projects/`. All worktrees of the same repository share one auto memory directory. The first 200 lines or 25 KB of the `MEMORY.md` index loads at session start while auto memory is on. Auto memory is the Claude-written counterpart to [CLAUDE.md](#claude-md), which you write. Learn more: [Auto memory](memory.md#auto-memory)
 
 ### [](#auto-mode)Auto mode
 
@@ -136,7 +136,7 @@ Learn more: [Eliminate prompts with auto mode](permission-modes.md#eliminate-pro
 
 ### [](#bare-mode)Bare mode
 
-With `--bare`, Claude Code starts without loading hooks, skills, custom commands, subagents, installed plugins, MCP servers, auto memory, or CLAUDE.md, apart from skills in a directory you pass with `--add-dir`. Recommended for CI and scripted calls where you need the same result on every machine. Learn more: [Start faster with bare mode](headless.md#start-faster-with-bare-mode)
+With `--bare`, Claude Code starts without your hooks, skills, custom commands, subagents, installed plugins, MCP servers, auto memory, or CLAUDE.md, apart from skills in a directory you pass with `--add-dir`. Recommended for CI and scripted calls. Learn more: [Start faster with bare mode](headless.md#start-faster-with-bare-mode)
 
 ### [](#bundled-skills)Bundled skills
 
@@ -150,7 +150,7 @@ An [MCP server](#mcp-model-context-protocol) that pushes events into your runnin
 
 ### [](#checkpoint)Checkpoint
 
-A restore point created at each prompt you send that starts a turn. Claude Code snapshots files before every edit so a checkpoint can revert them. Press `Esc` twice or run `/rewind` to restore code, conversation, or both to an earlier point, or to summarize part of the conversation from a selected message. Checkpoints are saved with the conversation, so a resumed session can still `/rewind` to them. Rewinding doesn’t undo a Bash command’s changes to a file unless Claude had already used its file editing tools on that file in your conversation. Learn more: [Checkpointing](checkpointing.md)
+A restore point created at each prompt you send that starts a turn. Claude Code snapshots the files Claude edits so you can restore those files. Press `Esc` twice or run `/rewind` to restore code, conversation, or both to an earlier point, or to summarize part of the conversation from a selected message. Checkpoints are saved with the conversation, so a resumed session can still `/rewind` to them. Rewinding doesn’t undo a Bash command’s changes to a file unless Claude had already used its file editing tools on that file in your conversation. Learn more: [Checkpointing](checkpointing.md)
 
 ### [](#claude-directory)`.claude` directory
 
@@ -162,7 +162,7 @@ A markdown file of persistent instructions you write for Claude, loaded at the s
 
 ### [](#cloud-session)Cloud session
 
-A Claude Code session that keeps running after you close your laptop, because it runs on cloud infrastructure instead of your machine. That infrastructure is Anthropic-managed by default, or a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) your organization operates. You start one from claude.ai/code, the Claude mobile app, the Desktop app with **Cloud** selected, `claude --cloud`, or a [cloud scheduled task](web-scheduled-tasks.md). A session in your terminal, IDE, or the Desktop app with **Local** selected is a local session; to reach a local session from another device, use [Remote Control](#remote-control). Learn more: [Use Claude Code in the cloud](claude-code-on-the-web.md)
+A Claude Code session that keeps running after you close your laptop, because it runs on cloud infrastructure instead of your machine. That infrastructure is Anthropic-managed by default, or a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) your organization operates. You start one from claude.ai/code, the Claude mobile app, the Desktop app with **Cloud** selected, `claude --cloud`, or a [cloud scheduled task](code-claude-com-web-scheduled-tasks.md). A session in your terminal, IDE, or the Desktop app with **Local** selected is a local session; to reach a local session from another device, use [Remote Control](#remote-control). Learn more: [Use Claude Code in the cloud](claude-code-on-the-web.md)
 
 ### [](#command)Command
 
@@ -184,7 +184,7 @@ The working memory for a session, holding conversation history, file contents, c
 
 ### [](#dispatch)Dispatch
 
-A phone-initiated task router that spawns a Claude Code session in the Desktop app when you send a coding task from the Claude mobile app. Your prompt routes to the right tool automatically. Available on Pro, Max, and Ultra plans. Learn more: [Sessions from Dispatch](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)
+A phone-initiated task router that spawns a Claude Code session in the Desktop app when you send a coding task from the Claude mobile app. Your prompt routes to the right tool automatically. Not available to new users. Learn more: [Sessions from Dispatch](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)
 
 ## [](#e)E
 
@@ -260,7 +260,7 @@ A [permission mode](#permission-mode) where Claude researches and proposes chang
 
 ### [](#plugin)Plugin
 
-A bundle of skills, hooks, subagents, and MCP servers packaged as a single installable unit. Plugin skills are namespaced as `plugin-name:skill-name` so multiple plugins coexist. Distribute plugins across teams via a [marketplace](../08-Plugins-Skills/plugins-overview.md). Learn more: [Plugins](../08-Plugins-Skills/plugins-overview.md)
+A bundle of skills, hooks, subagents, and MCP servers packaged as a single installable unit. Plugin skills are namespaced as `plugin-name:skill-name` so multiple plugins coexist. Distribute plugins across teams via a [marketplace](../08-Plugins-Skills/plugins.md). Learn more: [Plugins](../08-Plugins-Skills/plugins.md)
 
 ### [](#project-trust)Project trust
 
@@ -327,7 +327,7 @@ In a logged API request, a system reminder appears wrapped in `<system-reminder>
 
 ### [](#teleport)Teleport
 
-A command, `/teleport`, that pulls a cloud Claude Code session into your local terminal. Claude fetches the branch, loads the conversation history, and resumes from the cloud session’s last state. The reverse direction is `--cloud`, which sends a local task to run in the cloud. Learn more: [Continue a cloud session in your terminal](claude-code-on-the-web.md#from-cloud-to-terminal)
+A command, `/teleport`, that pulls a cloud Claude Code session into your local terminal. The reverse direction is `--cloud`, which sends a local task to run in the cloud. Learn more: [Continue a cloud session in your terminal](claude-code-on-the-web.md#from-cloud-to-terminal)
 
 ### [](#tool)Tool
 
@@ -365,3 +365,6 @@ These terms appear in older docs, blog posts, and community content. Use the cur
 | Web session; “Claude Code on the web” as the name for any cloud session | [Cloud session](#cloud-session) | ”Claude Code on the web” now names only the browser surface at claude.ai/code |
 | Custom commands | [Skills](#skill) | `.claude/commands/` files still work |
 | Slash commands | Commands | ”Slash” dropped from product copy |
+
+
+Channels reference

@@ -2,11 +2,13 @@
 title: "Claude Haiku 4.5 was removed from the model selector | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17444146-claude-haiku-4-5-was-removed-from-the-model-selector"
 category: "20-Models"
-fetched_at: "2026-11-18T06:28:06Z"
+fetched_at: "2026-11-29T06:23:38Z"
 tags: ["models"]
 ---
 
 # Claude Haiku 4.5 was removed from the model selector
+
+October 29, 2026
 
 
 On October 29, 2026, we removed Claude Haiku 4.5 from the model selector in chat, Claude Cowork, and Claude Design on the Free, Pro, and Max plans, including in Claude Desktop and Claude Mobile. Claude Haiku 5.5 replaced it. This article explains what changed, where Haiku 4.5 is still available, and what happened to your existing chats.

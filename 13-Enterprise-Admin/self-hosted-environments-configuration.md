@@ -2,9 +2,9 @@
 title: "Customize sessions in self-hosted environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-configuration"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-13T06:33:43Z"
-last_modified: "Fri, 13 Nov 2026 06:21:52 GMT"
-tags: ["claude-code", "enterprise"]
+fetched_at: "2026-11-29T06:23:01Z"
+last_modified: "Sun, 29 Nov 2026 01:28:08 GMT"
+tags: ["agents", "bedrock", "claude-code", "enterprise", "hooks", "mcp", "prompting"]
 ---
 
 ## On this page
@@ -68,10 +68,7 @@ Self-hosted environments are in public beta on Team and Enterprise plans; an [Ow
 
 A [self-hosted environment](self-hosted-environments.md) runs Claude Code [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) on your own infrastructure, executed by a runner process you deploy. With no configuration, that runner clones the session’s repository, spawns Claude Code, and cleans up. This page is for the platform engineer operating the runners: it covers the extension points for when those defaults don’t fit, from per-session credential provisioning to replacing checkout entirely. Wrappers and hooks run as executable files on the runner host, which is Linux or macOS, and the examples on this page assume a POSIX shell. A few hook environment variables on this page still use `pool`, such as `CLAUDE_RUNNER_POOL_ID`; the CLI flag and env var names use `environment`, such as `--environment-secret-file`.
 
-
-[​](#wrapper-scripts)
-
-Wrapper scripts
+## [](#wrapper-scripts)Wrapper scripts
 
 Use a wrapper script when each session needs setup the runner can’t do on its own:
 
@@ -108,17 +105,11 @@ The runner sets the following in the wrapper’s environment:
 
 The wrapper also inherits the rest of the child’s managed environment, including any server-provided environment variables. `exec` propagates all of it automatically; if your wrapper spawns the child another way, forward the full environment. You can read the `CLAUDE_CODE_REMOTE_SLACK_*` variables in your wrapper or [`command` hook](#command), and in what the session runs, such as shell commands, git hooks, and Claude Code hooks. The `checkout`, `post-session`, and `spawn-runner` hooks don’t receive them.
 
-
-[​](#give-a-default-to-variables-that-can-be-unset)
-
-Give a default to variables that can be unset
+### [](#give-a-default-to-variables-that-can-be-unset)Give a default to variables that can be unset
 
 If your script uses `set -u`, expand `CCR_SESSION_ACCOUNT_EMAIL`, `CLAUDE_RUNNER_CLIENT_PLATFORM`, `CLAUDE_CODE_REMOTE_SLACK_THREAD_URL`, `CLAUDE_CODE_REMOTE_SLACK_THREAD_TS`, and `CLAUDE_CODE_REMOTE_SLACK_CHANNEL_ID` with a default, such as `"${CCR_SESSION_ACCOUNT_EMAIL:-}"`. Each can be unset, and under `set -u` Bash stops with `unbound variable` when it expands an unset one.
 
-
-[​](#quote-the-arguments-and-variables-your-script-expands)
-
-Quote the arguments and variables your script expands
+### [](#quote-the-arguments-and-variables-your-script-expands)Quote the arguments and variables your script expands
 
 Quote every argument and variable that the runner passes to your wrapper or [`command` hook](#command). Some values contain characters a shell acts on, because they hold JSON, whole sentences, or a [permission rule](../02-Claude-Code-CLI/permissions.md#permission-rule-syntax) such as `Bash(npm run test *)`.
 
@@ -126,10 +117,7 @@ Quote every argument and variable that the runner passes to your wrapper or [`co
 - **Variables**: quote each one, as in `"${CLAUDE_CODE_REMOTE_SLACK_THREAD_URL:-}"`. The Slack thread link, for example, can contain `?` and `&`.
 - **`eval` and `sh -c` strings**: don’t substitute a value into a string that `eval` or `sh -c` runs, even inside quotes. Have that string reference the variable instead.
 
-
-[​](#keep-stdin-and-file-descriptor-3-attached)
-
-Keep stdin and file descriptor 3 attached
+### [](#keep-stdin-and-file-descriptor-3-attached)Keep stdin and file descriptor 3 attached
 
 The child’s stdin is the runner’s control channel. Token rotations and session-end signals arrive on it. The runner also opens a pipe on file descriptor 3 and reads the child’s activity signals from it to drive idle and startup timeouts. A plain `exec "$CLAUDE_RUNNER_CLAUDE_BIN" "$@"` preserves both automatically. If your wrapper backgrounds the child with a bare `&`, it severs the child’s stdin. The session looks healthy until the initial OAuth token’s roughly 30-minute lifetime expires, and then every API call that uses the token fails with `401 authentication_error`. If your wrapper must background the child, for example to keep a teardown trap alive, save stdin on file descriptor 9 and re-attach it explicitly:
 
@@ -147,20 +135,14 @@ You can redirect the child’s stdout. Keep file descriptor 3 and stderr attache
 - **File descriptors 4 and 5**: runners on Claude Code v2.1.309 or later reserve them for the child. Don’t close or reuse them in the wrapper. If your wrapper uses either, for example to save stdin, move that use to a descriptor from 6 to 9, which earlier versions leave free too.
 - **stderr**: when the wrapper or the child exits non-zero, the runner posts the last lines of stderr to the session and prints them in its own log. The session’s user sees those lines, so don’t print secrets to stderr, and remove `set -x` before you deploy the wrapper. If you redirect stderr, sessions still run, but the runner reports a failure with the exit code alone.
 
-
-[​](#pass-the-system-prompt-flags-through)
-
-Pass the system prompt flags through
+### [](#pass-the-system-prompt-flags-through)Pass the system prompt flags through
 
 The system prompt and appended system prompt that Anthropic’s control plane sends for a session reach your wrapper as file paths, not as inline text. The runner writes each prompt to a file in the session’s config directory, `CLAUDE_CONFIG_DIR`, and passes its path in the arguments your wrapper receives, as [`--system-prompt-file <path>` or `--append-system-prompt-file <path>`](../02-Claude-Code-CLI/cli-reference.md#system-prompt-flags). Runners on Claude Code v2.1.281 or later deliver the prompts as files. Before v2.1.281, the runner passed them as `--system-prompt <text>` and `--append-system-prompt <text>`. In your wrapper script or [`command` hook](#command), handle these flags as follows:
 
 - **Pass them through**: end the wrapper with `exec "$CLAUDE_RUNNER_CLAUDE_BIN" "$@"`, which forwards the file flags along with every other argument. Don’t drop or rewrite them. If a session loses a prompt file flag, it runs without the instructions the control plane sent for it.
 - **On a runner at v2.1.281 or later, a file flag you append replaces the server’s, never adds to it**: each prompt file flag takes a single value and Claude Code keeps the last occurrence, so if you append `--append-system-prompt-file <path>` after `"$@"`, your file’s contents replace the server’s appended instructions. To add instructions on top of the server’s, put them in the runner image’s `CLAUDE.md`, which the runner [seeds into every session’s user-level config](#how-each-session%E2%80%99s-config-is-assembled).
 
-
-[​](#fix-argument-list-too-long-at-session-start)
-
-Fix `Argument list too long` at session start
+#### [](#fix-argument-list-too-long-at-session-start)Fix `Argument list too long` at session start
 
 On Linux, if you join the control plane’s prompt and your own text into one `--append-system-prompt` argument, the runner logs a line like this once the argument reaches 128 KB:
 
@@ -176,10 +158,7 @@ exec "$CLAUDE_RUNNER_CLAUDE_BIN" "$@" --append-system-prompt "$(cat /opt/team-in
 
 On Linux, if your own text reaches 128 KB, move it to the runner image’s `CLAUDE.md`, because it’s still one argument. On v2.1.281 or v2.1.282, that command exits with `Cannot use both --append-system-prompt and --append-system-prompt-file`. On earlier versions, your text replaces the control plane’s prompt with no error. On any of them, update first, or move your own text to `CLAUDE.md`.
 
-
-[​](#provision-credentials-scoped-to-the-session-creator)
-
-Provision credentials scoped to the session creator
+### [](#provision-credentials-scoped-to-the-session-creator)Provision credentials scoped to the session creator
 
 Use the `decode-token` subcommand to read claims from the session JWT. It reads the token from an argument, from `CLAUDE_CODE_SESSION_ACCESS_TOKEN`, or from stdin, in that order; see [Verify the token inside the session](self-hosted-environments-identity.md#verify-the-token-inside-the-session) for what it checks. The example below decodes the creator identity, exchanges it for short-lived AWS credentials, and execs into Claude Code:
 
@@ -199,17 +178,11 @@ exec "$CLAUDE_RUNNER_CLAUDE_BIN" "$@"
 
 Use `jq -re` rather than `jq -r` when the extracted claim gates an auth decision, so an absent claim exits non-zero instead of passing the literal string `null` downstream. Sessions created by an organization service identity, such as bot and agent sessions, carry an `agent:` subject rather than `user:`, so this example refuses them; if your environment serves those sessions, decide explicitly whether the wrapper falls back to a default credential for them instead of exiting. When your credential exchange needs the email instead, read `.act.email` and handle its absence: the token carries it only when the creating surface recorded it, and a [CLI-dispatched session](self-hosted-environments-testing.md#run-the-test-loop) can lack it. For the full claim reference and verification from services outside the runner, see [Verify session identity](self-hosted-environments-identity.md).
 
-
-[​](#lifecycle-hooks)
-
-Lifecycle hooks
+## [](#lifecycle-hooks)Lifecycle hooks
 
 Lifecycle hooks replace stages of the runner’s per-session pipeline with your own scripts. Point the runner at a directory of hooks with `--hooks-dir <path>`, or `SELF_HOSTED_RUNNER_HOOKS_DIR`. The runner looks for executable files with well-known names; any hook that isn’t present falls through to the built-in behavior, so you only write the ones you need. Hooks run with the runner’s own privileges, and session children share that UID, so mount the hooks directory read-only, or bake it into the image, so session code can’t modify it; see the [hardening section](self-hosted-environments-deploy.md#harden-your-deployment). These hooks are distinct from [Claude Code hooks](../07-Hooks/hooks.md), which run inside the session; lifecycle hooks run on the runner, around the session.
 
-
-[​](#checkout)
-
-checkout
+### [](#checkout)checkout
 
 Runs for each repository each time the runner starts a session, including when the session resumes or is requeued, in place of the runner’s built-in clone and fetch. Use the hook to clone from a read-through mirror that you reach over HTTPS or SSH, seed a working tree from an archive, or apply per-session git auth. The runner sets these variables, and may set other `CLAUDE_RUNNER_` variables that the table doesn’t list:
 
@@ -227,27 +200,18 @@ Runs for each repository each time the runner starts a session, including when t
 
 The script must leave a working tree at `CLAUDE_RUNNER_CHECKOUT_PATH` checked out at the requested revision. A detached HEAD works, because the runner creates the session’s working branch on top. After your hook returns, the runner verifies that `CLAUDE_RUNNER_CHECKOUT_PATH` contains a `.git`. If your hook materializes a non-git source such as Perforce or an unpacked tarball, set `CLAUDE_RUNNER_SKIP_GIT_VERIFY=1` in the runner’s environment to skip that check. Git-based flows such as working-branch creation and pushing results require a git checkout, so export outcomes from non-git trees with a [`post-session` hook](#post-session).
 
-
-[​](#checkout-folder-names)
-
-Checkout folder names
+#### [](#checkout-folder-names)Checkout folder names
 
 `CLAUDE_RUNNER_CHECKOUT_PATH` ends in a folder named `<repo-owner>-<repo>`, such as `acme-api`. Two repositories in a session can’t share a folder, even when their names differ only in case. For example, if a session lists `acme/api` and then `Acme/API`, the first gets `acme-api` and the second gets `Acme-API-2`.
 
-
-[​](#get-git-credentials-in-the-hook)
-
-Get git credentials in the hook
+#### [](#get-git-credentials-in-the-hook)Get git credentials in the hook
 
 The runner doesn’t pass a git credential to the hook. The `decode-token` subcommand isn’t available here either, because `CLAUDE_RUNNER_CLAUDE_BIN` isn’t set in the checkout-hook environment. Mint a per-session clone credential from the session’s identity instead, or fall back to the host’s own git authentication:
 
 - **Per-session clone credential**: verify `CLAUDE_CODE_SESSION_ACCESS_TOKEN` with a standard JWT library against the JWKS endpoint under `CLAUDE_RUNNER_API_BASE_URL`, as described in [Verify the token from your service](self-hosted-environments-identity.md#verify-the-token-from-your-service). Then have your credential service issue a short-lived clone credential for the identity in the token’s `act` claim. Key that credential on `act.sub`, and don’t require `act.email`.
 - **Host git authentication**: use whatever git authentication the host already has, such as an SSH agent, credential helper, or `.netrc`.
 
-
-[​](#when-the-hook-fails)
-
-When the hook fails
+#### [](#when-the-hook-fails)When the hook fails
 
 The hook fails when it exits non-zero, or exits 0 without leaving a usable checkout behind:
 
@@ -256,10 +220,7 @@ The hook fails when it exits non-zero, or exits 0 without leaving a usable check
 
 When the hook succeeds, the runner removes the checkout path after the session ends.
 
-
-[​](#post-session)
-
-post-session
+### [](#post-session)post-session
 
 Runs after the Claude Code child has exited and before the runner tears the workspace down. This hook is your only chance to save uncommitted work, because uncommitted tracked changes don’t survive on either path:
 
@@ -322,10 +283,7 @@ exit "$rc"
 
 The `GIT_ALLOW_PROTOCOL` line in the script limits git to HTTPS, HTTP, and SSH remotes. If the runner’s environment already sets a non-empty `GIT_ALLOW_PROTOCOL` list of its own, the script keeps that list. The hook pushes with whatever git credentials are available in its own environment on the runner host. Under the [no-credentials-in-the-image posture](self-hosted-environments-deploy.md#configure-git), including when the built-in clone goes through the Anthropic git proxy, there are none, so mint a short-lived push credential inside the hook before pushing: exchange the session token the hook receives in `CLAUDE_CODE_SESSION_ACCESS_TOKEN` with your own token service, verifying it as [Verify session identity](self-hosted-environments-identity.md) describes. Treat any credential your hook gives git as one a session can obtain, and mint it so that it can do no more than this push. Git in your hook reads configuration files that a session can write, and a credential helper or filter driver named in one of them runs with your hook’s privileges. Settings in those files can also change where a push goes, whatever remote you name. For the git settings the runner fixes in your hook and the ones it leaves to those files, see [Git configuration inside lifecycle hooks](#git-configuration-inside-lifecycle-hooks).
 
-
-[​](#hook-timing-when-the-runner-releases-a-session)
-
-Hook timing when the runner releases a session
+#### [](#hook-timing-when-the-runner-releases-a-session)Hook timing when the runner releases a session
 
 A released session can resume on another runner. On a runner on v2.1.236 or later, what the session was doing at release decides whether it can resume before this hook finishes:
 
@@ -334,10 +292,7 @@ A released session can resume on another runner. On a runner on v2.1.236 or late
 
 This applies whenever the runner releases a session: at the idle timeout, at the [`--retire-at`](self-hosted-environments-reference.md#runner-cli-flags) time, and, on a runner on v2.1.260 or later, at a session’s [`--kill-session-after-min`](self-hosted-environments-reference.md#runner-cli-flags) limit. A session whose turn has ended and that holds only background tasks counts as idle here. Before v2.1.236, the runner released the session first and then ran this hook in both cases. During a `SIGTERM` drain, the runner holds the session lease until the hook finishes; see [Shutdown timing](self-hosted-environments-deploy.md#shutdown-timing).
 
-
-[​](#git-configuration-inside-lifecycle-hooks)
-
-Git configuration inside lifecycle hooks
+### [](#git-configuration-inside-lifecycle-hooks)Git configuration inside lifecycle hooks
 
 The `checkout` and `post-session` hooks run with the session’s access token in their environment, and the git they run reads configuration files that sessions can write, such as `~/.gitconfig` and a checkout’s `.git/config`. Before either hook runs, the runner sets git settings in the hook’s environment, including the ones below, as `GIT_CONFIG_COUNT`/`GIT_CONFIG_KEY_n`/`GIT_CONFIG_VALUE_n` pairs and git environment variables. Git ranks those above every configuration file, and they apply only to the git your hooks run, not to the session’s own git. At startup, the runner prints a `[runner:git] lifecycle hooks:` line that shows the hooks path, allowed protocols, gpg programs, and signing mode in effect. Requires Claude Code v2.1.280 or later.
 
@@ -356,17 +311,11 @@ To change one of these settings, use the runner’s environment or a `git -c` op
 
 Git in your hook still reads every setting the runner doesn’t set, such as credential helpers, `url.*.insteadOf` rewrites, and filter drivers, from every configuration file, including the ones sessions can write. A credential helper or filter driver named in one of those files runs as a program with your hook’s privileges, and configuration in those files can still change where a push from your hook goes, including a push to a URL you pass on the command line. Before v2.1.280, the runner set none of these settings, and under `--configure-git` a commit made from a hook failed unless the hook passed `-c commit.gpgsign=false`.
 
-
-[​](#command)
-
-command
+### [](#command)command
 
 Runs after checkout each time a session starts or resumes, in place of the built-in child spawn. The hook receives the same environment as a [wrapper script](#wrapper-scripts) and should `exec` into `"$CLAUDE_RUNNER_CLAUDE_BIN"` the same way. Use the `command` hook to keep all customization in one hooks directory; use `--exec-path` when the wrapper lives elsewhere. If `--exec-path` is also set, the flag takes precedence and the `command` hook is ignored. Always `exec` the runner’s own binary rather than a PATH-resolved `claude`; otherwise you defeat [version pinning](self-hosted-environments-deploy.md#pin-the-version).
 
-
-[​](#on-demand-runners)
-
-On-demand runners
+## [](#on-demand-runners)On-demand runners
 
 Instead of running a fixed fleet, you can boot one runner per session. The orchestrator is a separate, stateless subcommand that polls Anthropic for spawn requests, one per session that’s queued with no runner available, and runs your `spawn-runner` hook for each. Your hook submits a workload to your platform: a Kubernetes Job, an EC2 instance, a Nomad dispatch. On-demand runners improve credential hygiene. On a fixed fleet, the environment secret lives on every runner host, which is the same host that runs user sessions. With the orchestrator, the environment secret stays only on the orchestrator host, which never runs user code; each spawned runner receives a single-use work order that registers exactly one runner and then expires. To start the orchestrator, pass the environment secret and a hooks directory containing an executable `spawn-runner` script:
 
@@ -378,10 +327,7 @@ claude self-hosted-runner orchestrator \
 
 The orchestrator keeps no state between polls, so you can run two or more replicas against the same environment for availability. Each spawn request is claimed server-side by exactly one replica. All replicas must use the same `--expected-spawn-seconds` value; see the [hook contract](#the-spawn-runner-hook).
 
-
-[​](#the-spawn-runner-hook)
-
-The spawn-runner hook
+### [](#the-spawn-runner-hook)The spawn-runner hook
 
 The orchestrator runs `${hooks-dir}/spawn-runner` once per spawn request. The hook must submit work asynchronously, without waiting for the runner to boot, and return within `--hook-timeout`, 60 seconds by default. The hook receives:
 
@@ -389,7 +335,7 @@ The orchestrator runs `${hooks-dir}/spawn-runner` once per spawn request. The ho
 |:---|:---|
 | `CLAUDE_RUNNER_WORK_ORDER_FILE` | Path to a temp file containing the signed work-order JWT the new runner registers with. Deleted after the hook exits. Don’t log the file’s contents. |
 | `CLAUDE_RUNNER_ORDER_ID` | Opaque idempotency key, unique per spawn request and safe for Kubernetes resource names. Use only the order ID as your provisioner’s dedup key. |
-| `CLAUDE_RUNNER_SESSION_ID` | The session this request is for, as the `session_...` ID in the session’s URL. It repeats on every re-request for the session, so use it for logging and routing, not as a dedup key. Empty for pre-warming requests, which boot a standby runner ahead of any specific session when [`--min-idle`](self-hosted-environments-reference.md#orchestrator-cli-flags) is set, so don’t assume the variable is set. |
+| `CLAUDE_RUNNER_SESSION_ID` | The session this request is for, as the `session_...` ID in the session’s URL. It repeats on every re-request for the session, so use it for logging and routing, not as a dedup key. Empty for pre-warming requests, which boot a standby runner ahead of any specific session when [`--min-idle`](self-hosted-environments-reference.md#orchestrator-cli-flags) is set. |
 | `CLAUDE_RUNNER_SESSION_UUID` | The same session ID in canonical UUID form. Empty for pre-warming requests. |
 | `CLAUDE_RUNNER_ATTEMPT` | A per-session counter to use for logging. It isn’t a retry count or a request count. `0` for pre-warming requests, though a request for a session can carry `0` too. |
 | `CLAUDE_RUNNER_ORDER_SERVER_TIME` | Server time from the poll response’s HTTP `Date` header. When the hook verifies the work-order JWT’s `exp`, compare against this value instead of the local clock to tolerate skew. Empty when the gateway omitted the header. |
@@ -400,6 +346,7 @@ The orchestrator runs `${hooks-dir}/spawn-runner` once per spawn request. The ho
 | `CLAUDE_RUNNER_PRIMARY_REPO_REVISION` | Revision of the session’s first git source: branch, SHA, tag, or full reference name. Empty when unspecified. |
 | `CLAUDE_RUNNER_REPO_SOURCES` | JSON array of `{url, revision}` for all the session’s git sources, for hooks that route on a secondary repository. Empty when there are no sources. |
 | `CLAUDE_RUNNER_CORRELATION_ID` | The correlation ID supplied at session create, echoed back so the hook can map this work order to the request that created the session. Empty when the session has none. |
+| `CLAUDE_RUNNER_META_<LABEL>` | The session’s value for a label you named with [`--hook-label`](self-hosted-environments-reference.md#orchestrator-cli-flags). Can be unset. Read label `size` as `"${CLAUDE_RUNNER_META_SIZE:-}"`. |
 | `CLAUDE_RUNNER_CLIENT_PLATFORM` | The client surface that created the session, such as `web_claude_ai`, `desktop_app`, `ios`, or `scheduled_trigger`, for adoption analytics. Unset when the session has no recorded or recognized surface, and for pre-warming requests; check it with `[ -n "${CLAUDE_RUNNER_CLIENT_PLATFORM:-}" ]`, which stays safe under `set -u`. |
 | `CLAUDE_RUNNER_SPAWN_REASON` | [Why Anthropic sent this spawn request](#find-out-why-a-spawn-request-was-sent), such as `runner_lost` or `resumed`. Unset when the request carries no well-formed reason, so read it as `"${CLAUDE_RUNNER_SPAWN_REASON:-}"`. Requires Claude Code v2.1.318 or later on the orchestrator |
 
@@ -422,12 +369,9 @@ The contract has four rules, whichever platform your hook provisions on:
     While a session backs off, it shows **Queued** in the **Activity** tab with no spawn error, so read the hook’s output in the orchestrator’s log. Once blocked, the session shows **Failed**. Expand it to read the spawn error, taken from the last 512 characters of the hook’s stderr. Write an actionable error to stderr, and no secrets. In a shell hook, [keep transient failures retryable](#keep-transient-failures-retryable-in-a-shell-hook). A pre-warming request has no session to fail: the orchestrator logs a non-zero exit locally only, and the server re-requests the spawn after the `--expected-spawn-seconds` lease expires.
 4.  **Set `--expected-spawn-seconds` to at least your p99 time from spawn request to runner registration.** Measure from when the orchestrator receives the spawn request, and include any wait for capacity on your platform as well as boot time. This value is the server-side lease, and the work order expires with it, so a runner whose workload takes longer can’t register. All orchestrator replicas must use the same value.
 
-Everything the hook writes to stdout or stderr appears in the orchestrator’s log with credentials automatically redacted. If sessions stay queued, check the orchestrator’s `/healthz` body for queue counts, then open your environment’s **Activity** tab on the [**Cloud environments** admin page](https://claude.ai/admin-settings/cloud-environments): expand a failed session there for its spawn error, and select **Retry** to re-request it.
+The hook’s stdout and stderr appear in the orchestrator’s log, so keep secrets out of them. If sessions stay queued, check the orchestrator’s `/healthz` body for queue counts, then open your environment’s **Activity** tab on the [**Cloud environments** admin page](https://claude.ai/admin-settings/cloud-environments). Expand a failed session there for its spawn error, and select **Retry** to re-request it.
 
-
-[​](#recognize-a-hook-keyed-on-the-session-id)
-
-Fix re-opened sessions that stay Queued or show Failed
+#### [](#recognize-a-hook-keyed-on-the-session-id)Fix re-opened sessions that stay Queued or show Failed
 
 If re-opened sessions stay **Queued** or show **Failed**, or your hook times out on them, one cause is a hook that names or deduplicates workloads by the session ID. A session is re-opened when its user sends it a message after its runner has exited. For example, take a hook that builds each workload’s name like this:
 
@@ -461,10 +405,7 @@ If your hook waits, also make it exit once it has submitted the workload, becaus
 - **Queued**: the session gets its next spawn request on its own
 - **Failed**: select **Retry** on it as an Owner, or have its user send it a new message
 
-
-[​](#make-on-demand-runners-exit-when-idle)
-
-Make on-demand runners exit when idle
+#### [](#make-on-demand-runners-exit-when-idle)Make on-demand runners exit when idle
 
 By default, a runner your hook starts doesn’t exit when its session’s turn finishes, so the workload you submitted keeps running. To make runners exit, have your hook pass these [runner flags](self-hosted-environments-reference.md#runner-cli-flags):
 
@@ -476,10 +417,7 @@ By default, a runner your hook starts doesn’t exit when its session’s turn f
 
 Remove the workload when the runner exits, for example by setting `ttlSecondsAfterFinished` on a Kubernetes Job or by having the VM’s start script delete the VM afterwards.
 
-
-[​](#send-a-background-process’s-output-to-a-file)
-
-Send a background process’s output to a file
+#### [](#send-a-background-process’s-output-to-a-file)Send a background process’s output to a file
 
 If your `spawn-runner` hook leaves a process running in the background, send that process’s output to a file that the hook’s user can create. For example, append `>> "$HOME/claude-runner.log" 2>&1` to the command that starts the process, ahead of any `&`. This hook line shows where the redirect goes, with `your-background-command` standing in for the command your hook backgrounds:
 
@@ -497,20 +435,14 @@ A runner your hook starts itself runs sessions on the orchestrator host, which h
 - **Activity tab**, in a failed session’s spawn error: `spawn-runner hook timed out after 60000ms`, or the last lines on the hook’s stderr.
 - **Orchestrator log**: `timed out after 60000ms, sending SIGTERM to process tree`.
 
-
-[​](#exit-the-hook-without-waiting-for-the-runner)
-
-Exit the hook without waiting for the runner
+#### [](#exit-the-hook-without-waiting-for-the-runner)Exit the hook without waiting for the runner
 
 If every on-demand runner stops about 60 seconds after its hook starts, and your hook runs again for the same session, check whether the hook waits for the runner. The 60 seconds are the default [`--hook-timeout`](self-hosted-environments-reference.md#orchestrator-cli-flags), so if you set your own, runners stop that long after the hook starts. A hook that starts `claude self-hosted-runner` on the orchestrator’s host and waits for it, in the foreground or with `wait`, is still running when `--hook-timeout` ends. The orchestrator then stops the hook and the processes running under it, including that runner and the session’s Claude process, so a turn that’s still running is cut off.
 
 - **To confirm that the timeout is what stops your runners**: look in the orchestrator’s log for `timed out after 60000ms, sending SIGTERM to process tree` on every spawn request. The `60000` is your `--hook-timeout` in milliseconds.
 - **To fix it**: have the hook submit the runner to your platform and exit 0. If you raise `--hook-timeout` instead, the runner only stops later.
 
-
-[​](#keep-transient-failures-retryable-in-a-shell-hook)
-
-Keep transient failures retryable in a shell hook
+#### [](#keep-transient-failures-retryable-in-a-shell-hook)Keep transient failures retryable in a shell hook
 
 In a shell hook that uses `set -e`, a failure that a retry could have cleared can block the session. The hook stops at the failing command and exits with that command’s own status, and the orchestrator applies the exit-code contract to that status. Many failures return a status of 2 or higher, such as `127` when a command isn’t installed and `22` from `curl --fail` on an HTTP error, so they block the session at its first failure. A session the hook has already blocked stays blocked until a user sends it a new message or an [Owner](../02-Claude-Code-CLI/cloud-environments.md#organization-shared-environments) selects **Retry** on it in the environment’s **Activity** tab. To turn such a failure into exit 1 instead, put these lines directly below the hook’s `#!` line, above anything that can fail:
 
@@ -545,10 +477,7 @@ These lines change how the rest of the hook behaves, so check it for each of the
 
 To confirm the trap works, add a line directly below the `trap` line that calls a command that doesn’t exist, such as `no-such-command`. Run the hook file from your shell and check that `echo $?` prints `1`, then remove the line.
 
-
-[​](#find-out-why-a-spawn-request-was-sent)
-
-Find out why a spawn request was sent
+#### [](#find-out-why-a-spawn-request-was-sent)Find out why a spawn request was sent
 
 Your hook receives the reason for each spawn request in `CLAUDE_RUNNER_SPAWN_REASON`, so you can log why the hook ran, together with `CLAUDE_RUNNER_SESSION_UUID`. Requires Claude Code v2.1.318 or later on the orchestrator. Read it as `"${CLAUDE_RUNNER_SPAWN_REASON:-}"`, because it can be unset, and start the runner whatever the value is. If your hook branches on it, keep a default branch, because Anthropic can add values. To find the reason for earlier requests, search the log of every orchestrator replica for `session=` and the session’s `CLAUDE_RUNNER_SESSION_UUID`, not its `session_...` ID. The `ok session=` and `nack session=` lines show the value of `CLAUDE_RUNNER_SPAWN_REASON` after `reason=`, or `reason=-` if it was unset:
 
@@ -569,10 +498,7 @@ Each value gives only the last cause that Anthropic recorded for the session, no
 | `server_retry` | Anthropic gave up on the previous request or on starting the session on its runner, and is retrying. Your hook didn’t fail. | Nothing for a single request. If the value keeps appearing, on one session or across many, report it to [your Anthropic account team](self-hosted-environments-deploy.md#report-an-issue). |
 | `prewarm` | This is a pre-warming request, with no session yet | Nothing |
 
-
-[​](#stop-or-restart-the-orchestrator)
-
-Stop or restart the orchestrator
+### [](#stop-or-restart-the-orchestrator)Stop or restart the orchestrator
 
 To stop or restart the orchestrator without cutting off running `spawn-runner` hooks, start it with [`--shutdown-drain-sec`](self-hosted-environments-reference.md#orchestrator-cli-flags). On `SIGTERM` it then gives running hooks up to the number of seconds you set to finish. To choose the value and set up your process supervisor to match, see [Size `--shutdown-drain-sec` and the orchestrator’s stop timeout](#size-shutdown-drain-sec-and-the-supervisors-stop-timeout-for-the-orchestrator). This start command allows 70 seconds:
 
@@ -587,10 +513,7 @@ The orchestrator exits once the poll already sent and every hook have finished. 
 
 `--shutdown-drain-sec` requires Claude Code v2.1.299 or later. An older version exits at startup with `error: unknown flag --shutdown-drain-sec`.
 
-
-[​](#size-shutdown-drain-sec-and-the-supervisors-stop-timeout-for-the-orchestrator)
-
-Size `--shutdown-drain-sec` and the orchestrator’s stop timeout
+#### [](#size-shutdown-drain-sec-and-the-supervisors-stop-timeout-for-the-orchestrator)Size `--shutdown-drain-sec` and the orchestrator’s stop timeout
 
 At default settings, use [`--shutdown-drain-sec 70`](self-hosted-environments-reference.md#orchestrator-cli-flags) with a stop timeout of 85 seconds, meaning `terminationGracePeriodSeconds: 85` on Kubernetes or `TimeoutStopSec=85` under systemd. If you changed `--hook-timeout`, scale both:
 
@@ -602,10 +525,7 @@ Have your process supervisor send a single `SIGTERM`, to the orchestrator proces
 - **If your hook submits its workload to a platform and exits**: run the orchestrator as the unit’s main process and set `KillMode=mixed`, which sends `SIGTERM` to that process alone.
 - **If your hook starts runners as processes in the orchestrator’s own unit**: `KillMode=mixed` sends those runners no `SIGTERM`. Instead systemd later sends them `SIGKILL`, so they exit without draining their sessions or running their `post-session` hook.
 
-
-[​](#send-model-requests-to-bedrock-or-agent-platform)
-
-Send model requests to Bedrock or Agent Platform
+## [](#send-model-requests-to-bedrock-or-agent-platform)Send model requests to Bedrock or Agent Platform
 
 If your organization needs model requests to go through its own AWS or Google Cloud account, configure the runner for [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md) or [Google Cloud’s Agent Platform, formerly Vertex AI](../02-Claude-Code-CLI/google-vertex-ai.md). Every session that runner starts then calls the model in your cloud account, with your cloud credentials. Without this configuration, sessions send model requests to the Anthropic API. The runner still polls Anthropic for sessions, and each session still sends its event stream to `api.anthropic.com`. The event stream carries prompts, responses, and tool results. The plan requirement and the Zero Data Retention exclusion in [Availability and limitations](self-hosted-environments.md#availability-and-limitations) still apply. Sessions are routed to an environment, not to a runner, and a requeued or resumed session can run on a different runner. Configure every runner in the environment the same way. Before you start, read [what differs on these providers](#what-differs-from-sessions-on-the-anthropic-api).
 
@@ -674,15 +594,12 @@ env | grep -E 'CLAUDE_CODE_USE_(BEDROCK|VERTEX)'
 
 A line that sets `CLAUDE_CODE_USE_BEDROCK` or `CLAUDE_CODE_USE_VERTEX` to `1` means the variable reached the session. If both appear, Claude Code uses Amazon Bedrock. No output means neither reached it.The command shows configuration, not traffic. To confirm the requests themselves, look for them in your cloud account’s own metrics or request logs. If the first message fails instead, see troubleshooting for [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md#troubleshooting) or [Agent Platform](../02-Claude-Code-CLI/google-vertex-ai.md#troubleshooting).
 
-
-[​](#what-differs-from-sessions-on-the-anthropic-api)
-
-What differs from sessions on the Anthropic API
+### [](#what-differs-from-sessions-on-the-anthropic-api)What differs from sessions on the Anthropic API
 
 A session that sends model requests to Amazon Bedrock or Google Cloud’s Agent Platform differs from a session on the Anthropic API in these ways:
 
 - **Policy from claude.ai**: [server-managed settings](server-managed-settings.md) don’t reach these sessions. Neither do the organization policies an Owner sets in Claude Code admin settings, so Claude Code doesn’t enforce them inside the session. Put the rules you rely on in the runner image’s [managed settings file](managed-settings.md#delivery-mechanisms).
-- **Account skills**: these sessions don’t download the skills enabled for a person’s claude.ai account. See [How each session’s config is assembled](#how-each-session%E2%80%99s-config-is-assembled).
+- **Account skills and plugins**: these sessions don’t download the skills or plugins enabled for a person’s claude.ai account. See [How each session’s config is assembled](#how-each-session%E2%80%99s-config-is-assembled).
 - **Files**: files that people attach to a session in claude.ai or the mobile or desktop app don’t reach it, and Claude can’t send files back with the [`SendUserFile` tool](../02-Claude-Code-CLI/tools-reference.md). Put input files in the repository or on the runner instead.
 - **Model selection**: Anthropic’s control plane sends each session’s model, and when a session starts without one, Claude Code uses its default for the provider. You can’t choose the model with `ANTHROPIC_MODEL` or `ANTHROPIC_DEFAULT_MODEL` in the runner’s environment, but you can pin what an alias resolves to:
   - **`ANTHROPIC_MODEL` and `ANTHROPIC_DEFAULT_MODEL`**: the runner removes them from the environment it passes to sessions, even though the provider pages’ examples set `ANTHROPIC_MODEL`.
@@ -690,10 +607,7 @@ A session that sends model requests to Amazon Bedrock or Google Cloud’s Agent 
 - **Models your account doesn’t serve**: a session can fail on a message with an error that names the model. Enable the models your developers can choose, the background model described in Pin model versions, and the classifier model that [auto mode](../02-Claude-Code-CLI/permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry) uses. On Amazon Bedrock, allow each of them in your policy.
 - **Web search and fast mode**: [web search](../02-Claude-Code-CLI/tools-reference.md#websearch-tool-behavior) isn’t available on Amazon Bedrock, and [fast mode](../02-Claude-Code-CLI/fast-mode.md) isn’t available on either provider. For other capabilities that differ by provider, see [CLI capabilities that vary by provider](../02-Claude-Code-CLI/feature-availability.md#cli-capabilities-that-vary-by-provider).
 
-
-[​](#mcp-servers)
-
-MCP servers
+## [](#mcp-servers)MCP servers
 
 To make [MCP servers](../06-MCP-Tools/General/mcp.md) available in every session, add them at image build time with the same `claude mcp add` command used on a desktop install. If your runner is a bare process rather than a container, run the same command as the runner’s user on the host, then restart the runner: it reads host config once at startup. The `--scope user` flag is required; the default local scope writes under a per-directory key that the runner doesn’t seed into sessions. For example, in your Dockerfile:
 
@@ -715,10 +629,7 @@ In a session that received a connector, a server of the same name from the host�
 
 `settings.json` doesn’t carry MCP server definitions, and there is no top-level `mcpServers` field in the settings schema. In managed settings, provide servers with the [`managedMcpServers`](../02-Claude-Code-CLI/settings-reference.md#managedmcpservers) key instead. Sessions inherit the runner’s environment, so set [`ENABLE_TOOL_SEARCH`](../06-MCP-Tools/General/mcp.md#scale-with-mcp-tool-search) there to control MCP tool search for every session a runner spawns; the MCP page covers the values.
 
-
-[​](#wait-for-mcp-servers-before-the-first-turn)
-
-Wait for MCP servers before the first turn
+### [](#wait-for-mcp-servers-before-the-first-turn)Wait for MCP servers before the first turn
 
 A self-hosted session waits briefly for MCP servers that are still connecting, at two separate points. A server that misses a wait has its tools missing when the first turn starts, and they become available later with no action on your part. The two waits are:
 
@@ -733,12 +644,9 @@ RUN claude mcp add-json core '{"type":"http","url":"https://mcp.example.com/mcp"
 
 If a server’s tools don’t appear on later turns either, check whether the server reached the session at all, as [MCP servers](#mcp-servers) describes.
 
+### [](#turn-off-built-in-session-tools)Turn off built-in session tools
 
-[​](#turn-off-built-in-session-tools)
-
-Turn off built-in session tools
-
-Anthropic’s control plane attaches its own MCP server, named Claude Code Remote, to cloud sessions. Claude uses the server’s tools to create [cloud scheduled tasks](../02-Claude-Code-CLI/web-scheduled-tasks.md), start and steer other cloud sessions, attach more repositories, and follow pull request activity. To turn off the whole server, add a [server-level deny rule](../02-Claude-Code-CLI/permissions.md#mcp) to your settings. The control plane registers the server under one of three names, depending on how the session was created. Claude Code matches the name in a rule exactly, including case, so write the rule once per name as shown:
+Anthropic’s control plane attaches its own MCP server, named Claude Code Remote, to cloud sessions. Claude uses the server’s tools to create [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), start and steer other cloud sessions, attach more repositories, and follow pull request activity. To turn off the whole server, add a [server-level deny rule](../02-Claude-Code-CLI/permissions.md#mcp) to your settings. The control plane registers the server under one of three names, depending on how the session was created. Claude Code matches the name in a rule exactly, including case, so write the rule once per name as shown:
 
 ```python
 {
@@ -754,10 +662,7 @@ Anthropic’s control plane attaches its own MCP server, named Claude Code Remot
 
 A rule that names the whole server covers tools the server gains later too. To turn off one tool and keep the rest, append two more underscores and the tool name to each rule, as in `mcp__Claude_Code_Remote__add_repo`. To block the server from connecting at all rather than removing its tools, add the three names without the `mcp__` prefix as `serverName` entries under [`deniedMcpServers`](../06-MCP-Tools/General/managed-mcp.md#policy-based-control-with-allowlists-and-denylists) instead. Put the rules in [server-managed settings](server-managed-settings.md) to reach sessions with no change to the runner, or in `~/.claude/settings.json` on the runner. On a runner that [sends model requests to Bedrock or Agent Platform](#send-model-requests-to-bedrock-or-agent-platform), use that file, because server-managed settings don’t reach those sessions. [Permissions and tool approval](#permissions-and-tool-approval) explains how settings on the runner reach sessions. To confirm the rules took effect, start a session on the environment and ask Claude to list its MCP tools. Claude Code removes a denied tool from Claude’s context, so the denied tools are absent from its answer.
 
-
-[​](#prompt-sessions-to-push-their-work)
-
-Prompt sessions to push their work
+## [](#prompt-sessions-to-push-their-work)Prompt sessions to push their work
 
 Anthropic-hosted sessions run a [`Stop` hook](../07-Hooks/hooks.md#stop), the Claude Code hook that runs when Claude finishes responding, that prompts Claude to commit and push its work. The runner doesn’t install one. Without it, a session that ends with uncommitted changes leaves that work only on the runner’s disk, and the **Create PR** button in claude.ai/code stays inactive until the branch exists on the remote. The reference implementation below has two parts. Merge the settings block into `~/.claude/settings.json` on the runner host, which the runner seeds into every session, and save the script as `~/.claude/hooks/stop-hook-nudge.sh` on the runner host and make it executable:
 
@@ -842,19 +747,14 @@ fi
 # shellcheck disable=SC2086  # $base is either "" or "FETCH_HEAD", intentional word-split
 unpushed=$(git -C "$d" rev-list HEAD --not $base --remotes=origin --count 2>/dev/null) || unpushed=0
 if [ "$unpushed" -gt 0 ]; then
-  branch=$(git -C "$d" symbolic-ref --short -q HEAD)
-  if [ -n "$branch" ]; then
-    # $branch is attacker-influenced — git-check-ref-format(1) allows `"`
-    # in ref names. `\` is forbidden (rule 10) but escaped anyway as cheap
-    # defense-in-depth.
-    # Escape JSON metacharacters before interpolating into the hand-built
-    # payload so a branch like x","continue":false can't inject keys into
-    # the hook-output JSON the harness parses. $unpushed is safe — the
-    # -gt guard above rejects anything that isn't a plain integer.
-    branch_esc=$(printf '%s' "$branch" | sed 's/\\/\\\\/g; s/"/\\"/g')
-    printf '{"decision":"block","reason":"There are %s unpushed commit(s) on branch '\''%s'\''. Please push these changes to the remote repository."}' "$unpushed" "$branch_esc"
-  else
+  # The branch name is not trusted text, so the message leaves it out.
+  # $unpushed is a count from git rev-list, or 0.
+  # With -q, symbolic-ref exits 1 on a detached HEAD.
+  git -C "$d" symbolic-ref -q HEAD >/dev/null 2>&1
+  if [ $? -eq 1 ]; then
     printf '{"decision":"block","reason":"There are %s unpushed commit(s) on a detached HEAD. Please create a branch and push it to the remote repository."}' "$unpushed"
+  else
+    printf '{"decision":"block","reason":"There are %s unpushed commit(s) on the branch checked out in the project directory. Please push these changes to the remote repository."}' "$unpushed"
   fi
   exit 0
 fi
@@ -870,10 +770,7 @@ The hook prompts Claude to commit and push before the session ends, and stays si
 
 The Stop hook prompts at most once per turn. If the commit or push fails, the turn still ends. Look for git’s error in the session and fix what it names. On a large checkout, raise `timeout` in the Stop hook settings and restart the runners. The script’s `git status` skips `core.fsmonitor`, so it can take longer than the 10 seconds set there. A hook that times out ends the turn with no prompt.
 
-
-[​](#submodules-and-the-stop-hook)
-
-Submodules and the Stop hook
+### [](#submodules-and-the-stop-hook)Submodules and the Stop hook
 
 The Stop hook checks which commit each submodule is on, not the files inside it:
 
@@ -881,29 +778,17 @@ The Stop hook checks which commit each submodule is on, not the files inside it:
 - **Uncommitted files in a submodule**: Claude isn’t prompted, so that work stays only on the runner’s disk
 - **Unpushed commits in a submodule**: the Stop hook doesn’t check whether they’re pushed, so the parent can point at a commit that nobody else can fetch
 
+### [](#replace-an-earlier-copy-of-the-stop-hook-script)Replace an earlier copy of the Stop hook script
 
-[​](#replace-an-earlier-copy-of-the-stop-hook-script)
+Search your copy of `stop-hook-nudge.sh` for the text `checked out in the project directory`. If the text is missing, replace that earlier copy now with the [current script](#prompt-sessions-to-push-their-work) wherever you installed it, then restart the runners. Keep your Stop hook settings, except to raise `timeout` on a large checkout. If your checkouts have submodules, check [how the current script treats them](#submodules-and-the-stop-hook). Any prompt about uncommitted files in a submodule stops after you replace the script.
 
-Replace an earlier copy of the Stop hook script
+Hooks run outside the [Bash sandbox](../02-Claude-Code-CLI/sandboxing.md), so the current script’s git calls skip some git features that can start a program named in the checkout’s git settings. They don’t skip them all. Don’t count on the sandbox alone, and isolate sessions as [Harden your deployment](self-hosted-environments-deploy.md#harden-your-deployment) describes.
 
-Search your copy of `stop-hook-nudge.sh` for `GIT_OPTIONAL_LOCKS`. If it’s missing, you have an earlier copy. Replace it with the [current script](#prompt-sessions-to-push-their-work) wherever you installed it, then restart the runners. Keep your Stop hook settings, except to raise `timeout` on a large checkout.
-
-- **When**: if your sessions run with the [Bash sandbox](../02-Claude-Code-CLI/sandboxing.md) on, replace it now. Otherwise, replace it at your next image build or runner restart.
-- **What changes**: uncommitted files in a submodule no longer prompt Claude. A new commit in a submodule that `.gitmodules` marks `ignore = all` now does.
-
-Hooks run outside the Bash sandbox, so the current script’s git calls skip some git features that can start a program named in the checkout’s git settings. They don’t skip them all. Don’t count on the sandbox alone, and isolate sessions as [Harden your deployment](self-hosted-environments-deploy.md#harden-your-deployment) describes.
-
-
-[​](#permissions-and-tool-approval)
-
-Permissions and tool approval
+## [](#permissions-and-tool-approval)Permissions and tool approval
 
 A self-hosted session has no terminal attached, so an unanswered permission prompt stalls the turn until the user responds in the UI. Anthropic’s control plane sends each session’s tool list and permission rules with the work payload; the default configuration pre-approves routine tool calls, including `Bash`, and cloud sessions [pre-approve file edits regardless of mode](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes). A call that nothing pre-approves prompts through the session UI.
 
-
-[​](#pin-a-permission-mode-from-your-wrapper)
-
-Pin a permission mode from your wrapper
+### [](#pin-a-permission-mode-from-your-wrapper)Pin a permission mode from your wrapper
 
 Only pin auto mode on an environment whose session containers run with [default-deny network egress](self-hosted-environments-deploy.md#default-deny-egress) and the rest of the [hardening section](self-hosted-environments-deploy.md#harden-your-deployment) in place. Routine tool calls, including `Bash` network requests, run without a human in the loop on both the default pre-approved tool set and in auto mode, so the network boundary is what limits where those calls can reach.
 
@@ -916,35 +801,30 @@ exec "$CLAUDE_RUNNER_CLAUDE_BIN" "$@" --permission-mode auto
 
 Once a client sets a mode, your appended mode no longer applies, even after the session restarts on the runner. claude.ai/code, for example, sets one with the session’s first message when its mode dropdown shows Auto, or when someone picked a mode there. In auto mode, a separate classifier model reviews actions before they run and blocks the ones it rejects. An explicit ask rule still forces a prompt. A call that a [deny rule](../02-Claude-Code-CLI/permissions.md#manage-permissions) blocks stays blocked in every mode.
 
-
-[​](#pre-approve-specific-tools)
-
-Pre-approve specific tools
+### [](#pre-approve-specific-tools)Pre-approve specific tools
 
 To pre-approve specific tools, append `--allowed-tools` with your rules after `"$@"` in your wrapper script, for example `--allowed-tools "Bash(bazel *) Bash(yarn *) mcp__internal__*"`. List flags such as `--allowed-tools` and `--disallowed-tools` accumulate across occurrences rather than overriding, so your rules apply on top of any rules the control plane sends. To narrow, append `--disallowed-tools`, which denies tools even if another rule allows them.
 
+### [](#how-each-session’s-config-is-assembled)How each session’s config is assembled
 
-[​](#how-each-session’s-config-is-assembled)
-
-How each session’s config is assembled
-
-The runner gives each session its own config directory, seeded from a snapshot of the host’s `~/.claude/` that the runner captures once at startup: `settings.json`, `CLAUDE.md`, hooks, agents, commands, and skills in your runner image apply to every session as the user-level baseline. If you change config on a running host, the change takes effect only after you restart the runner. Set `SELF_HOSTED_RUNNER_HOST_CONFIG_DIR` to seed from a different path, or point it at an empty directory to disable seeding. Sessions also read these settings files:
+A self-hosted runner gives each session its own config directory, seeded from a snapshot of the host’s `~/.claude/` that the runner captures once at startup. The `settings.json`, `CLAUDE.md`, hooks, agents, commands, and skills in your runner image apply to sessions as the user-level baseline. If you change config on a running host, the change takes effect only after you restart the runner. Set `SELF_HOSTED_RUNNER_HOST_CONFIG_DIR` to seed from a different path, or point it at an empty directory to disable seeding. Sessions also read these settings files:
 
 - **Project settings**: outside a [project](../02-Claude-Code-CLI/claude-projects.md#what-threads-pick-up-from-your-repositories) thread, a repository-committed `.claude/settings.json` layers on top of the user-level baseline. In a session with several repositories, [at most one repository’s file takes effect](#repository-settings-in-sessions-with-several-repositories).
 - **Managed settings**: sessions read [`managed-settings.json`](../02-Claude-Code-CLI/settings.md#where-settings-live) from the standard system path in your runner image. For whether its keys apply alongside [server-managed settings](server-managed-settings.md), see [how Claude Code combines managed sources](managed-settings.md#how-claude-code-combines-managed-sources).
 
-For the order these sources apply in, see [settings precedence](../02-Claude-Code-CLI/settings.md#settings-precedence). When Anthropic’s control plane supplies a session with [Claude Code hooks](../07-Hooks/hooks.md), the runner installs them alongside, not over, your own configuration. Requires Claude Code v2.1.229 or later; older runners ignore supplied hooks. The supplied hooks run `python3`, so install `python3` in your [runner image](self-hosted-environments-deploy.md#build-the-runner-image).
+For the order these sources apply in, see [settings precedence](../02-Claude-Code-CLI/settings.md#settings-precedence).
+
+In a [PR Steward](../02-Claude-Code-CLI/pr-steward-setup.md#choose-the-environment-pr-steward-runs-in) session, Claude Code loads no `CLAUDE.md` or rules file from the runner. That covers your runner image and the repository’s checkout. PR Steward reads the repository’s instruction files [from its default branch](../02-Claude-Code-CLI/pr-steward-pull-requests.md#save-pr-steward-instructions-for-everyone-in-a-repository), so put what it should follow there.
+
+When Anthropic’s control plane supplies a session with [Claude Code hooks](../07-Hooks/hooks.md), the runner installs them alongside, not over, your own configuration. Requires Claude Code v2.1.229 or later; older runners ignore supplied hooks. The supplied hooks run `python3`, so install `python3` in your [runner image](self-hosted-environments-deploy.md#build-the-runner-image).
 
 - **Where they land**: the runner writes each supplied hook script to a reserved `hooks/.ccr-launcher/` subdirectory of the session’s config directory and registers the scripts in a separate settings file it passes to the session with `--settings`, leaving the seeded `settings.json` and your own scripts at `hooks/<name>` untouched. The runner recreates the reserved subdirectory for each session and doesn’t seed host content at `~/.claude/hooks/.ccr-launcher/` into sessions.
 - **Who authors them**: the control plane populates the scripts from fixed constants in its own deployment, never from per-session or third-party input.
-- **What still governs them**: hooks delivered through `--settings` enter the ordinary merged hook configuration, not the managed tier, so your managed settings still apply. `disableAllHooks` disables them, and they are not among the categories [`allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedhooksonly) keeps loaded.
+- **What still governs them**: the [managed settings Claude Code applies](managed-settings.md#how-claude-code-combines-managed-sources). If you set [`disableAllHooks`](../02-Claude-Code-CLI/settings-reference.md#disableallhooks) there, the supplied hooks don’t run. They aren’t among the categories [`allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedhooksonly) keeps loaded.
 
-When a person starts their own session, Claude Code downloads the [skills enabled for their claude.ai account](../08-Plugins-Skills/skills.md#skills-in-cowork-and-cloud-sessions) into that session’s config directory. A [cloud scheduled task](../02-Claude-Code-CLI/web-scheduled-tasks.md) run doesn’t get its owner’s skills, and a session that [sends model requests to Bedrock or Agent Platform](#send-model-requests-to-bedrock-or-agent-platform) doesn’t download any. For a skill those sessions need, add it to your runner image or, outside a [project](../02-Claude-Code-CLI/claude-projects.md#what-threads-pick-up-from-your-repositories) thread, commit it to the repository’s `.claude/skills/`. Outside [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions, a session in a self-hosted environment runs with [auto memory](../02-Claude-Code-CLI/memory.md#auto-memory) off by default. For instructions that should carry across sessions, use the `CLAUDE.md` in your runner image or in the repository. The runner’s snapshot of the host’s `~/.claude/` leaves out the `projects/` directory. Auto memory’s default storage location is under that directory. If you put memory files there, the runner doesn’t seed them into sessions, and they don’t turn auto memory on.
+When a person starts their own session, Claude Code downloads the [skills enabled for their claude.ai account](../08-Plugins-Skills/skills.md#skills-in-cowork-and-cloud-sessions) into that session’s config directory. A [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) run doesn’t get its owner’s skills, and a session that [sends model requests to Bedrock or Agent Platform](#send-model-requests-to-bedrock-or-agent-platform) doesn’t download any. For a skill those sessions need, add it to your runner image or, outside a [project](../02-Claude-Code-CLI/claude-projects.md#what-threads-pick-up-from-your-repositories) thread, commit it to the repository’s `.claude/skills/`. Outside [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions, a session in a self-hosted environment runs with [auto memory](../02-Claude-Code-CLI/memory.md#auto-memory) off by default. For instructions that should carry across sessions, use the `CLAUDE.md` in your runner image or in the repository. The runner’s snapshot of the host’s `~/.claude/` leaves out the `projects/` directory. Auto memory’s default storage location is under that directory. If you put memory files there, the runner doesn’t seed them into sessions, and they don’t turn auto memory on.
 
-
-[​](#stop-sessions-that-fail-to-fetch-server-managed-settings)
-
-Stop sessions that fail to fetch server-managed settings
+### [](#stop-sessions-that-fail-to-fetch-server-managed-settings)Stop sessions that fail to fetch server-managed settings
 
 To keep a session that fetches [server-managed settings](server-managed-settings.md) from starting when that fetch fails, set [`forceRemoteSettingsRefresh`](../02-Claude-Code-CLI/settings-reference.md#forceremotesettingsrefresh) to `true` in the [`managed-settings.json`](../02-Claude-Code-CLI/settings.md#where-settings-live) in your runner image. A reply from Anthropic’s API that your organization has no server-managed settings counts as a successful fetch. Before you add the key, check whether the environment runs Claude Tag channel sessions or sends model requests to Bedrock or Agent Platform:
 
@@ -963,29 +843,26 @@ managed-settings.json
 
 Set the key in that file even if you also set it in the claude.ai admin console. A new session has no [cached copy](server-managed-settings.md#fetch-and-caching-behavior) of your server-managed settings, so if you set the key only in the console, the session doesn’t have it yet. If its fetch then fails, the session runs without those settings until a later fetch succeeds. To confirm that a failed settings fetch is why a session didn’t start, look at [Claude Code’s last output](#keep-stdin-and-file-descriptor-3-attached) in the session or the runner’s log. It includes `Your organization requires remote managed settings to load, but they could not be loaded.`
 
-
-[​](#repository-settings-in-sessions-with-several-repositories)
-
-Repository settings in sessions with several repositories
+### [](#repository-settings-in-sessions-with-several-repositories)Repository settings in sessions with several repositories
 
 In a thread in a [project](../02-Claude-Code-CLI/claude-projects.md#what-threads-pick-up-from-your-repositories), no repository’s `.claude/settings.json` takes effect as project settings and no repository’s `.mcp.json` or skills load, wherever the thread starts. To give those threads a skill, add it to your runner image. In any other session with several repositories, Claude Code reads project settings from the directory the session starts in, so at most one repository’s `.claude/settings.json` takes effect as project settings. A hook defined in another repository’s file doesn’t run, a deny rule in it doesn’t apply, and its `env` isn’t set.
 
 - **`--capacity 1`, the default, with the built-in checkout**: the session starts in the first repository in its list of repositories. That repository’s `.claude/settings.json` takes effect as project settings and its [`.mcp.json`](#mcp-servers) loads, and the other repositories’ don’t.
 - **A `--capacity` above one, or a [`checkout` hook](#checkout)**: the session starts in a per-session directory that contains the checkouts. No repository’s `.claude/settings.json` takes effect as project settings, no repository’s `.mcp.json` loads, and [`$CLAUDE_PROJECT_DIR`](../07-Hooks/hooks.md#reference-scripts-by-path) in a hook command is that directory, not a checkout.
 
-Each repository’s `CLAUDE.md` loads wherever the session starts. Outside a project thread, its skills load too. The runner passes every repository to Claude Code as an [additional directory](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration), so Claude Code also reads the `enabledPlugins` and `extraKnownMarketplaces` keys from each repository’s `.claude/settings.json`. To run a hook or apply a permission rule in every session, put it in `~/.claude/settings.json` on the runner host. The runner [seeds the host file into every session](#how-each-session%E2%80%99s-config-is-assembled), wherever the session starts. Write a path in a `Read` or `Edit` rule as a `//` absolute or `~/` home-relative [pattern](../02-Claude-Code-CLI/permissions.md#read-and-edit), because other patterns anchor at the settings source or the current directory.
+Each repository’s `CLAUDE.md` loads wherever the session starts. Outside a project thread, its skills load too. The runner passes every repository to Claude Code as an [additional directory](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration). Outside a project thread, the `enabledPlugins` and `extraKnownMarketplaces` keys can also come from each repository’s `.claude/settings.json`. If you start the runner with [`--trust-workspace false`](self-hosted-environments-reference.md#runner-cli-flags), Claude Code skips both keys. Skipping `enabledPlugins` requires Claude Code v2.1.323 or later. To run a hook or apply a permission rule in every session, put it in `~/.claude/settings.json` on the runner host. The runner [seeds the host file into every session](#how-each-session%E2%80%99s-config-is-assembled), wherever the session starts. Write a path in a `Read` or `Edit` rule as a `//` absolute or `~/` home-relative [pattern](../02-Claude-Code-CLI/permissions.md#read-and-edit), because other patterns anchor at the settings source or the current directory.
 
-
-[​](#repository-committed-permission-rules)
-
-Repository-committed permission rules
+### [](#repository-committed-permission-rules)Repository-committed permission rules
 
 Don’t put a bare `"Edit"`, `"Write"`, or `"NotebookEdit"` entry in a repository-committed `permissions.allow`. A bare file-tool rule matches the tool regardless of path, granting writes anywhere on the host rather than only the workspace, so the runner’s write-scope confine guard flags the session; with [`--confine-repo-settings enforce`](self-hosted-environments-reference.md#runner-cli-flags) it refuses to spawn the session instead of logging and continuing. See the [hardening section](self-hosted-environments-deploy.md#harden-your-deployment). A repository needs no file-tool rule at all: cloud sessions [pre-approve file edits regardless of mode](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes). If you do commit a rule, scope it to the workspace, such as `"Edit(/**)"`; a single leading slash is relative to the project root, which is the session’s workspace. Bare file-tool rules are fine in the operator’s host-level `settings.json`, since that file isn’t repository-committed. A `defaultMode` of `auto` is only honored from the image-wide or user-level settings file, so a checked-out repository can’t grant itself auto mode. For which modes cloud sessions accept and the full rule syntax, see [permission modes](../02-Claude-Code-CLI/permission-modes.md).
 
-
-[​](#what’s-next)
-
-What’s next
+## [](#what’s-next)What’s next
 
 - [Reference](self-hosted-environments-reference.md): every CLI flag, environment variable, and metric
 - [Verify session identity](self-hosted-environments-identity.md): validate the session token from services outside the runner
+
+
+Deploy to production
+
+
+Test end to end

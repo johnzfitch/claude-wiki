@@ -2,7 +2,7 @@
 title: "Choosing an agent environment - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-16T06:24:42Z"
+fetched_at: "2026-11-24T06:25:50Z"
 tags: ["agents", "api"]
 ---
 
@@ -46,7 +46,7 @@ The agent definition is the same whichever you choose. You set the model, prompt
 
 ## Start with a cloud environment
 
-If you’re not sure which to choose, or you’re new to Claude Managed Agents, start with a [cloud environment](managed-agents-environments.md), as the [quickstart](managed-agents-quickstart.md) does. Anthropic runs an isolated container for each session, with common languages and tools already installed, so there is nothing for you to host. Choose a self-hosted sandbox only if tools must run on infrastructure you control.
+If you’re not sure which to choose or you’re new to Claude Managed Agents, start with a [cloud environment](managed-agents-environments.md). The quickstart, [Get started with Claude Managed Agents](managed-agents-quickstart.md), uses a cloud environment. Anthropic runs an isolated container for each session, with common languages and tools already installed, so there is nothing for you to host. Choose a self-hosted sandbox only if tools must run on infrastructure you control.
 
 ## Compare the options
 
@@ -85,14 +85,14 @@ A self-hosted sandbox makes you the operator of the worker hosts. You harden the
 
 You also give up these cloud environment features:
 
-- [`file` and `github_repository` session resources](managed-agents-self-hosted-sandboxes.md#session-resources). You [stage input files yourself](managed-agents-self-hosted-sandboxes-workers.md#stage-files-for-a-session), and you are responsible for mounting your own GitHub repository too.
+- [`file` and `github_repository` session resources](managed-agents-self-hosted-sandboxes.md#session-resources). You [stage input files yourself](managed-agents-self-hosted-sandboxes-per-session.md#stage-files-for-a-session), and you are responsible for mounting your own GitHub repository too.
 - [Repository skill discovery](managed-agents-skills.md#load-skills-from-a-github-repository).
 - [Environment variable credentials](managed-agents-vaults.md#add-a-credential) in vaults.
 - The [preinstalled runtimes and packages](managed-agents-cloud-sandboxes-reference.md) of a cloud sandbox. A self-hosted sandbox has whatever your worker provides.
 
 ## Differences on Claude Platform on AWS
 
-If you use Claude Managed Agents through Claude Platform on AWS, Anthropic still operates the service. There, a self-hosted sandbox can’t use memory stores, workers don’t use an environment key, and MCP tunnels aren’t available. See [Claude Managed Agents on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#claude-managed-agents) and [Features not supported](../Guides/build-with-claude-claude-platform-on-aws.md#features-not-supported).
+If you use Claude Managed Agents through Claude Platform on AWS, Anthropic still operates the service. There, memory stores aren’t available in a self-hosted sandbox, workers don’t use an environment key, and MCP tunnels aren’t available. See [Claude Managed Agents on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#claude-managed-agents) and [Features not supported](../Guides/build-with-claude-claude-platform-on-aws.md#features-not-supported).
 
 ## Differences on Claude Models on Google Cloud (Anthropic managed)
 

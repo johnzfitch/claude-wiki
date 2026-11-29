@@ -2,7 +2,7 @@
 title: "Features overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/overview"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:33:56Z"
+fetched_at: "2026-11-28T06:35:25Z"
 tags: ["agents", "api"]
 ---
 
@@ -98,7 +98,9 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | [Bash tool](../Agents-Tools/agents-and-tools-tool-use-bash-tool.md) | Lets Claude request shell commands, which run in a bash session that keeps its state between commands. |
 | [Code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) | Lets Claude run Python and Bash code in a sandboxed container. |
 | [Context editing](build-with-claude-context-editing.md) | Clears selected content, such as old tool results or old thinking blocks, from the conversation history as it grows. |
+| [Enterprise Frontier Safeguards](../Other/manage-claude-enterprise-frontier-safeguards-overview.md) | Zero Data Retention (ZDR) for eligible organizations that use Claude’s most capable models. Sealed Safety Data, the encrypted copies of your prompts and responses, is written to storage that you own. Anthropic Human Review is always off, so your own team reviews flagged cases that automated safety monitoring finds. |
 | [Forced tool use](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use) | Makes Claude call a tool, or one specific tool, instead of answering directly. |
+| [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) | Lets your customers pay for the Claude usage in your product through their own Claude organization. |
 | [Memory tool](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md) | Lets Claude store and read information across conversations in a directory of memory files. |
 | Part of Memory tool: [Memory tool helpers](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md#implement-the-memory-handler) | SDK helpers that handle the memory tool’s interface and tool-use loop, so your code supplies only the storage. |
 | [Message streaming](build-with-claude-streaming.md) | Receiving a Messages API response incrementally, as server-sent events, while it is generated. |
@@ -134,7 +136,8 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | [Scheduled deployments](../Other/managed-agents-scheduled-deployments.md) | Runs an agent on a cron schedule, so that the agent starts sessions by itself. |
 | [Self-hosted Claude Managed Agents](../Other/managed-agents-self-hosted.md) | The whole Managed Agents service on your own infrastructure: you host the API, the agent loop, the storage, and the sandboxes. |
 | [Self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes.md) | Sandboxes on your own infrastructure that run the agent’s tool calls, while Claude still runs on Anthropic’s side. |
-| Part of Self-hosted sandboxes: [Self-hosted workers](../Other/managed-agents-self-hosted-sandboxes-workers.md) | A process that you run on your own infrastructure to claim sessions from a self-hosted environment’s queue and run their tool calls. |
+| Part of Self-hosted sandboxes: [Memory stores in self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes-memory.md) | Memory stores that your worker downloads into a self-hosted sandbox and syncs back to the store. |
+| Part of Self-hosted sandboxes: [Prebuilt self-hosted workers](../Other/managed-agents-self-hosted-sandboxes-workers.md) | Workers in the `ant` CLI and the Python, TypeScript, and Go SDKs that claim sessions from a self-hosted environment and run their tool calls. |
 | [Session viewer](../Other/managed-agents-session-observability.md) | A session viewer in the Claude Console and per-session usage totals, to see what an agent did and what it used. |
 | [Vaults](../Other/managed-agents-vaults.md) | Stores of per-user credentials for third-party services that you register once and reference by ID when you create a session. |
 | [Webhooks](../Other/managed-agents-webhooks.md) | Notifications to your HTTPS endpoint when events happen in your Managed Agents resources, such as a change in a session’s status. |

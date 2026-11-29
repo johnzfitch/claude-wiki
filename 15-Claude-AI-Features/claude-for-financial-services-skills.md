@@ -2,7 +2,7 @@
 title: "Six skills for financial service professionals · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12663107-claude-for-financial-services-skills"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:49Z"
+fetched_at: "2026-11-24T06:26:35Z"
 tags: ["claude-ai", "rag", "search", "skills"]
 ---
 

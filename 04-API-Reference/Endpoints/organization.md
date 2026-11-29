@@ -2,7 +2,7 @@
 title: "Organization - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:26Z"
+fetched_at: "2026-11-26T06:26:07Z"
 tags: ["api"]
 ---
 
@@ -34,11 +34,19 @@ Retrieve information about the organization associated with the authenticated AP
 
 
 
-ConcurrentMembershipChangeErrorDetails object{ error_code }
+ChangeOutcomeUnknownErrorDetails object{ error_code }
 
 
 
-Another change to the organization's members is in progress. Retry the request once it completes.
+error_code: "change_outcome_unknown"
+
+
+
+
+
+ConcurrentMembershipChangeErrorDetails object{ error_code }
+
+
 
 error_code: "concurrent_membership_change"
 
@@ -49,8 +57,6 @@ error_code: "concurrent_membership_change"
 OrgMemberLimitExceededErrorDetails object{ error_code }
 
 
-
-The organization has reached the member limit that Anthropic set for it. Pending invites count toward the limit.
 
 error_code: "org_member_limit_exceeded"
 
@@ -140,9 +146,81 @@ RBACRoleNotFoundErrorDetails object{ error_code }
 
 
 
+error_code: "rbac_role_not_found"
+
+
+
+##### Errors
+
+
+
+"org_member_limit_exceeded"⁠HTTP status 400
+
+
+
+The organization has reached the member limit that Anthropic set for it. Pending invites count toward the limit.
+
+
+
+details: [OrgMemberLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/organization#org_member_limit_exceeded_error_details) { error_code }
+
+
+
+error_code: "org_member_limit_exceeded"
+
+
+
+
+
+"rbac_role_not_found"⁠HTTP status 404
+
+
+
 No RBAC Role with this ID was found.
 
+
+
+details: [RBACRoleNotFoundErrorDetails](https://platform.claude.com/docs/en/api/http/organization#rbac_role_not_found_error_details) { error_code }
+
+
+
 error_code: "rbac_role_not_found"
+
+
+
+
+
+"concurrent_membership_change"⁠HTTP status 409
+
+
+
+Another change to the organization's members is in progress. Retry the request once it completes.
+
+
+
+details: [ConcurrentMembershipChangeErrorDetails](https://platform.claude.com/docs/en/api/http/organization#concurrent_membership_change_error_details) { error_code }
+
+
+
+error_code: "concurrent_membership_change"
+
+
+
+
+
+"change_outcome_unknown"⁠HTTP status 503
+
+
+
+Some of the request's changes may have been saved and others not. Send the same request again to finish it; changes already saved aren't repeated.
+
+
+
+details: [ChangeOutcomeUnknownErrorDetails](https://platform.claude.com/docs/en/api/http/organization#change_outcome_unknown_error_details) { error_code }
+
+
+
+error_code: "change_outcome_unknown"
 
 
 

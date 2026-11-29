@@ -2,8 +2,8 @@
 title: "Interface gallery for mods - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/gallery"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-14T06:24:29Z"
-last_modified: "Sat, 14 Nov 2026 06:04:27 GMT"
+fetched_at: "2026-11-24T06:25:43Z"
+last_modified: "Mon, 23 Nov 2026 23:03:25 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -303,7 +303,7 @@ Input({
 })
 ```
 
-The terminal and the Desktop app draw the rows. In the VS Code extension, the field holds one line. `rows` requires Claude Code v2.1.301 or later. On earlier versions the field holds one line. The field takes up the number of rows you set, even when it’s empty, up to the height of the pane or band it’s drawn in. While the field has focus, longer text scrolls inside it.
+The terminal and the Desktop app draw the rows. In the VS Code extension, the field holds one line. `rows` requires Claude Code v2.1.301 or later. On earlier versions the field holds one line. The field takes up the number of rows you set, up to the height of the pane or band it’s drawn in. While the field has focus, longer text scrolls inside it.
 
 - In the terminal, Enter still submits. There, the user starts a new line by typing a backslash and then pressing Enter, or by pressing Shift+Enter where [the terminal emulator supports it](../02-Claude-Code-CLI/terminal-config.md#enter-multiline-prompts). Those are the same keys as in the prompt.
 - In the terminal, Up and Down move between the field’s rows. From its first and last row they move to the control before or after.
@@ -425,3 +425,9 @@ The samples all draw in a pane. A mod can also draw in other places, and call Cl
 - [Draw in the interface](plugins-mods-interface.md): build a pane with tabs, step by step
 - [Test a drawing](plugins-mods-test.md#test-a-drawing): press your buttons from a test
 - [Elements reference](plugins-mods-reference.md#elements): each element’s main props and the apps that draw it
+
+
+Draw in the interface
+
+
+React to events

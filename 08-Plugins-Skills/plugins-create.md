@@ -2,8 +2,8 @@
 title: "Create a Claude Code plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/create"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-15T06:23:15Z"
-last_modified: "Sat, 14 Nov 2026 19:11:46 GMT"
+fetched_at: "2026-11-29T06:23:18Z"
+last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -45,12 +45,12 @@ Build your first Claude Code plugin from an empty directory, test it without a m
 
 Copy pageCopy page
 
-A plugin is a directory of skills, agents, hooks, and MCP servers, plus a `plugin.json` file, called the manifest, that names the plugin. Claude Code loads the directory as one unit, so you can share it with teammates, install it in several projects, or publish it to a marketplace. This page is for people writing their own plugins.
+A plugin is a directory of skills, agents, hooks, and MCP servers, plus a `plugin.json` file, called the manifest, that names the plugin. Claude Code loads the directory as one unit, so you can share it with others, install it in several projects, or publish it to a marketplace. This page is for people writing their own plugins.
 
 These cases are covered on other pages:
 
 - **Installing someone else’s plugin**: see [Install plugins](discover-plugins.md)
-- **Not sure you need a plugin**: see [Decide whether you need a plugin](plugins-overview.md#decide-whether-you-need-a-plugin) on the overview
+- **Not sure you need a plugin**: see [Decide whether you need a plugin](plugins.md#decide-whether-you-need-a-plugin) on the overview
 - **Your plugin’s users are on claude.ai or in Cowork**: the same folder installs there with a different subset of components. See [Plugin structure and testing](https://claude.com/docs/plugins/build) and the [component support table](https://claude.com/docs/plugins/platform-support#compare-component-support-by-app)
 
 Start from the section that matches what you already have:
@@ -60,7 +60,7 @@ Start from the section that matches what you already have:
 
 ## [](#decide-when-to-use-a-plugin)Decide when to use a plugin
 
-Skills, agents, hooks, and MCP servers all work standalone in your project or home directory. Keep that standalone setup while it serves one project or only you. Make a plugin when you want to share the setup with teammates, install it in several projects, or publish versioned releases. When you move standalone skills, agents, hooks, and MCP config into a plugin, their location and names change:
+Skills, agents, hooks, and MCP servers all work standalone in your project or home directory. Keep that standalone setup while it serves one project or only you. Make a plugin when you want to share the setup with others, install it in several projects, or publish versioned releases. When you move standalone skills, agents, hooks, and MCP config into a plugin, their location and names change:
 
 - **Where the files go**: under the plugin’s own directory, called the plugin root, as `skills/`, `agents/`, `hooks/hooks.json`, and `.mcp.json`.
 - **How they’re named**: plugin skills and agents get the plugin name as a prefix, such as `/my-plugin:hello`, so two plugins can each provide a `hello` skill without colliding.
@@ -192,7 +192,7 @@ Only `plugin.json` goes inside `.claude-plugin/`. Components saved there don’t
 
 ## [](#develop-without-a-marketplace)Develop without a marketplace
 
-You don’t need a [marketplace](plugins-overview.md#get-plugins-from-a-marketplace) to run a plugin you’re writing. Load it directly from disk or a URL instead:
+You don’t need a [marketplace](plugins.md#get-plugins-from-a-marketplace) to run a plugin you’re writing. Load it directly from disk or a URL instead:
 
 - [`--plugin-dir`](#load-a-directory-or-archive-for-one-session): loads a directory or `.zip` archive for one session.
 - [`--plugin-url`](#fetch-an-archive-from-a-url-for-one-session): fetches a `.zip` archive from a URL for one session.
@@ -220,9 +220,9 @@ claude --plugin-dir ./my-first-plugin --plugin-dir ./other-plugin.zip
 
 #### [](#load-a-folder-of-plugins)Load a folder of plugins
 
-To load several plugins from one place, pass a folder that holds them, such as `--plugin-dir ./plugins`. Loading a folder of plugins requires Claude Code v2.1.265 or later. If the folder has no `.claude-plugin/` directory and no plugin components at its top level, Claude Code treats it as a folder of plugins. Each immediate subfolder that has a `.claude-plugin/plugin.json` manifest then loads as a separate plugin. Everything else in the folder is skipped without an error, including a subfolder that has no manifest. If a plugin in the folder doesn’t load, check that its subfolder has a `.claude-plugin/plugin.json`. You can also pass a folder that keeps a `.claude-plugin/marketplace.json` beside its plugin folders. As long as that `.claude-plugin/` directory holds no `plugin.json`, the plugin folders still load. Nothing is installed or enabled from the marketplace file, because Claude Code doesn’t read it. Loading plugins from such a folder requires Claude Code v2.1.281 or later. In an interactive session, you can also add and remove plugins in the folder after startup:
+To load several plugins from one place, pass a folder that holds them, such as `--plugin-dir ./plugins`. Loading a folder of plugins requires Claude Code v2.1.265 or later. If the folder has no `.claude-plugin/` directory and no plugin components at its top level, Claude Code treats it as a folder of plugins. Each immediate subfolder that has a `.claude-plugin/plugin.json` manifest and no leading `.` in its name then loads as a separate plugin. Everything else in the folder is skipped without an error. If a plugin doesn’t load, check its subfolder’s name and manifest. You can also pass a folder that keeps a `.claude-plugin/marketplace.json` beside its plugin folders. As long as that `.claude-plugin/` directory holds no `plugin.json`, the plugin folders still load. Nothing is installed or enabled from the marketplace file, because Claude Code doesn’t read it. Loading plugins from such a folder requires Claude Code v2.1.281 or later. In an interactive session, you can also add and remove plugins in the folder after startup:
 
-- A subfolder you add loads as a new plugin once its manifest exists.
+- A subfolder you add loads as a new plugin once its manifest exists, unless its name starts with `.`.
 - When you remove a subfolder, its plugin unloads.
 
 A message appears in the session for each of these changes. If loading or unloading a plugin mid-conversation would [invalidate the prompt cache](../02-Claude-Code-CLI/prompt-caching.md#enabling-or-disabling-a-plugin), the change is held instead, and the message tells you to run `/reload-plugins` to apply it.
@@ -392,7 +392,7 @@ If something is missing, work through [Test and debug](#test-and-debug).
 
 While the originals are still under `.claude/`, they stay loaded alongside the plugin’s copies:
 
-- **Skills and agents**: the two sets don’t collide, because the plugin’s skills and agents carry the `my-plugin:` prefix. `/deploy` and `/my-plugin:deploy` both work, and Claude sees `reviewer` and `my-plugin:reviewer` as two subagents.
+- **Skills and agents**: the plugin’s skills and agents carry the `my-plugin:` prefix. `/deploy` and `/my-plugin:deploy` both work, and Claude sees `reviewer` and `my-plugin:reviewer` as two subagents.
 - **Hooks**: hooks have no prefix, so a hook that is in both your settings file and `hooks/hooks.json` runs twice each time its event fires.
 
 After you’ve confirmed the plugin works, delete the originals from `.claude/` and remove the `hooks` object from your settings file.
@@ -406,3 +406,9 @@ After you’ve confirmed the plugin works, delete the originals from `.claude/` 
 - [Plugin manifest reference](plugins-reference.md): every `plugin.json` field, path rule, and directory
 - [Skills](skills.md): write the skills your plugin provides
 - [Anthropic’s plugins in the claude-plugins-official repository](https://github.com/anthropics/claude-plugins-official/tree/main/plugins): complete worked examples of the layout on this page, such as `feature-dev` and `code-review`
+
+
+Security and trust
+
+
+Add components

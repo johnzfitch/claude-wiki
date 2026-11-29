@@ -2,9 +2,9 @@
 title: "Recipes - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/recipes"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-01T06:24:22Z"
-last_modified: "Sat, 31 Oct 2026 23:55:13 GMT"
-tags: ["mcp"]
+fetched_at: "2026-11-19T06:23:40Z"
+last_modified: "Thu, 19 Nov 2026 06:22:42 GMT"
+tags: ["cli", "docker", "mcp"]
 ---
 
 ## On this page
@@ -33,15 +33,9 @@ Practical guides for transports, importing configs, reviewing MCP Apps, Docker, 
 
 Copy pageCopy page
 
+## [](#connecting-stdio-vs-http-servers)Connecting stdio vs. HTTP servers
 
-[​](#connecting-stdio-vs-http-servers)
-
-Connecting stdio vs. HTTP servers
-
-
-[​](#stdio)
-
-stdio
+### [](#stdio)stdio
 
 A stdio server is a process the Inspector spawns. Everything positional is the command line:
 
@@ -58,22 +52,16 @@ mcp-inspector -e API_KEY=abc123 -e REGION=us-east-1 --cwd ~/projects/my-server \
 
 The server’s `stderr` lands in the **Console** tab (web) or the Console tab (`o`, TUI), which is where most stdio servers put their diagnostics, so check there first when a connection fails for no visible reason.
 
-
-[​](#http-and-sse)
-
-HTTP and SSE
+### [](#http-and-sse)HTTP and SSE
 
 ```python
 mcp-inspector --server-url https://api.example.com/mcp --transport http \
   --header "X-Tenant: acme"
 ```
 
-`--transport` accepts `http` (Streamable HTTP) and `sse`. If the server is protected, see [Authorization](2026-07-28-tools-inspector-authorization.md): no setup is needed in advance, because when the server answers `401` the Inspector runs the OAuth flow described there and retries the connection. For an HTTP server, also decide its [protocol era](2026-07-28-tools-inspector-protocol-eras.md). The default is `legacy`; set `modern` or `auto` in Server Settings (or `protocolEra` in the catalog file) to exercise the 2026-07-28 behavior. For an ad-hoc target, pass it at launch with `--protocol-era legacy|auto|modern`.
+`--transport` accepts `http` (Streamable HTTP) and `sse`. If the server is protected, see [Authorization](draft-tools-inspector-authorization.md): no setup is needed in advance, because when the server answers `401` the Inspector runs the OAuth flow described there and retries the connection. For an HTTP server, also decide its [protocol era](2026-07-28-tools-inspector-protocol-eras.md). The default is `legacy`; set `modern` or `auto` in Server Settings (or `protocolEra` in the catalog file) to exercise the 2026-07-28 behavior. For an ad-hoc target, pass it at launch with `--protocol-era legacy|auto|modern`.
 
-
-[​](#importing-an-existing-client-config)
-
-Importing an existing client config
+## [](#importing-an-existing-client-config)Importing an existing client config
 
 On the Servers screen, **Add Servers** can import MCP servers you have already configured elsewhere instead of retyping them. It parses Claude Desktop, Cursor, Cline, and VS Code client configs directly, and it also reads a server’s own [MCP Registry](../Registry/registry-about.md) `server.json`. Import merges into the active [catalog](draft-tools-inspector-configuration.md#choosing-servers) (the Inspector’s writable server list). When an imported server’s id is already taken, you choose whether to overwrite, skip or rename it. If you’d rather not touch your catalog at all, launch against the foreign file read-only instead:
 
@@ -83,10 +71,7 @@ mcp-inspector --config ~/Library/Application\ Support/Claude/claude_desktop_conf
 
 `--config` guarantees the file is served as-is and never written, seeded, or migrated.
 
-
-[​](#reviewing-an-mcp-app)
-
-Reviewing an MCP App
+## [](#reviewing-an-mcp-app)Reviewing an MCP App
 
 [MCP Apps](../Extensions/extensions-apps-overview.md) are tools that carry a UI widget. For an automated reviewer (CI or an agent), use the CLI for every check that returns JSON, and open a browser only to inspect the rendered widget.
 
@@ -159,10 +144,7 @@ The Apps screen exposes a stable automation contract. Poll these attributes inst
 | `[data-testid="connection-status"]` | `data-status` | `disconnected`, `connecting`, then `connected` or `error` (`data-error-message` has the detail) |
 | `[data-testid="connection-status"]` | `data-deeplink` | `parsed`, `rejected`, or `none` (`none` means no deep link was given, `rejected` means one was refused) |
 
-
-[​](#docker)
-
-Docker
+## [](#docker)Docker
 
 A container image is published to GitHub Container Registry for `linux/amd64` and `linux/arm64`:
 
@@ -181,10 +163,7 @@ docker run --rm -p 127.0.0.1:6274:6274 -p 127.0.0.1:6275:6275 \
   ghcr.io/modelcontextprotocol/inspector
 ```
 
-
-[​](#keeping-your-servers-and-secrets)
-
-Keeping your servers and secrets
+### [](#keeping-your-servers-and-secrets)Keeping your servers and secrets
 
 The server list, OAuth state and secrets live under `/home/node/.mcp-inspector`, in the container’s writable layer, so `--rm` discards them and every run starts empty. Mount a volume there to keep them:
 
@@ -244,10 +223,7 @@ volumes:
 
 Without Swarm, Compose secrets are bind mounts that keep the host file’s owner and mode, so the `0600` key file must be owned by uid `1000`. On a Linux host where your uid is different, run `sudo chown 1000 ~/.config/mcp-inspector/secret-key` rather than loosening its mode. Supply the **same** key on every run. If the key file is missing, unreadable or empty, or both key variables are set, the Inspector **refuses to read or write the secrets file** rather than falling back to plaintext, and says why in the log and in the settings dialogs’ footer. Everything else about the store (selection order, location, permissions) is under [Where secrets are stored](draft-tools-inspector-configuration.md#where-secrets-are-stored).
 
-
-[​](#health-checks-and-other-modes)
-
-Health checks and other modes
+### [](#health-checks-and-other-modes)Health checks and other modes
 
 The image’s `HEALTHCHECK` probes the web UI at the address `HOST` binds. `--cli` and `--tui` have no web server, so the probe detects those modes from the container’s arguments and reports healthy while they run. An external orchestrator (a Kubernetes probe, a Compose `healthcheck`) can call `GET /healthz` on the web port, which needs no token and returns only `{"status":"ok"}`. `<target>` below is an [ad-hoc target](draft-tools-inspector-configuration.md#ad-hoc-targets): a positional stdio command, or `--server-url <url> --transport http`.
 
@@ -257,10 +233,7 @@ docker run --rm ghcr.io/modelcontextprotocol/inspector --cli <target> --method t
 
 **If you remap the published port, set `ALLOWED_ORIGINS`.** With `-p 127.0.0.1:8080:6274` the browser’s origin becomes `http://localhost:8080`, which no longer matches the in-container port, and connects will `403`. Either run `-e CLIENT_PORT=8080 -p 127.0.0.1:8080:8080`, or set `-e ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080`.
 
-
-[​](#hosting-on-a-network)
-
-Hosting on a network
+## [](#hosting-on-a-network)Hosting on a network
 
 The Inspector binds `127.0.0.1` by default and its backend spawns processes, so treat exposing it to a network as a deliberate decision. The Inspector refuses to bind the **wildcard** all-interfaces addresses (`0.0.0.0`, `::`, and every equivalent spelling) unless you set `DANGEROUSLY_BIND_ALL_INTERFACES=true`. Binding a **specific** address is allowed with no opt-in, because that’s one deliberate exposure rather than every interface at once, which is the shape DNS-rebinding attacks target.
 
@@ -278,7 +251,7 @@ ALLOWED_ORIGINS=http://localhost:6274,http://127.0.0.1:6274,http://192.168.1.50:
 
 Each entry must include the scheme; a scheme-less value is dropped with a warning. A blank value does **not** disable the check; it falls back to the default. There is no knob to turn origin validation off.
 
-Two further caveats when going off loopback:
+Three further caveats when going off loopback:
 
 - **MCP Apps need their sandbox port reachable too.** It’s a separate listener (`6275` by default, set with `MCP_SANDBOX_PORT`), so expose or forward it alongside the web port.
 - **Behind TLS or a reverse proxy, give MCP Apps their public addresses.** By default the sandbox is advertised as `http://<bind host>:6275`, which an `https://` page blocks as mixed content. Set `MCP_SANDBOX_FULL_ADDRESS` (for example `https://inspector-sandbox.example.com/sandbox`) and, for apps that declare `_meta.ui.domain`, `MCP_APP_ORIGIN_FULL_ADDRESS` (for example `https://inspector-apps.example.com`). Each needs its own hostname or port; an address that shares the Inspector’s origin is refused.
@@ -286,10 +259,7 @@ Two further caveats when going off loopback:
 
 Whatever the shape: keep authentication on. Do not set `DANGEROUSLY_OMIT_AUTH` on anything reachable by anyone but you. The reasoning is under [Security](2026-07-28-tools-inspector-security.md#the-web-backend-and-its-api-token).
 
-
-[​](#keeping-a-connection-open-with-mcpdo)
-
-Keeping a connection open with mcpdo
+## [](#keeping-a-connection-open-with-mcpdo)Keeping a connection open with mcpdo
 
 When an exploration spans many calls (a multi-step flow over one session, a log you watch, an agent using a server’s tools mid-session), reconnecting for every `--cli` invocation gets in the way. [mcpdo](draft-tools-inspector-mcpdo.md) holds the connection for you:
 
@@ -303,10 +273,7 @@ mcpdo disconnect my-server
 
 A connection runs one call at a time, so commands against the same connection from other shells wait their turn. The daemon that holds the connection starts automatically and exits about a minute after the last connection closes. Read [The mcpdo connection daemon](2026-07-28-tools-inspector-security.md#the-mcpdo-connection-daemon) before using it on a shared machine.
 
-
-[​](#development-workflow)
-
-Development workflow
+## [](#development-workflow)Development workflow
 
 A loop that works well in practice:
 

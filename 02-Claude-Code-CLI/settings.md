@@ -2,8 +2,8 @@
 title: "Settings files and precedence - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:33:44Z"
-last_modified: "Fri, 13 Nov 2026 06:17:41 GMT"
+fetched_at: "2026-11-25T06:24:32Z"
+last_modified: "Wed, 25 Nov 2026 06:19:59 GMT"
 tags: ["claude-code"]
 ---
 
@@ -25,6 +25,7 @@ Back to top
   - [When edits take effect](#when-edits-take-effect)
   - [Confirm what loaded](#confirm-what-loaded)
   - [Fix a broken settings file](#fix-a-broken-settings-file)
+  - [Broken settings in a -p run](#broken-settings-in-a-p-run)
 - [Settings precedence](#settings-precedence)
   - [Lists merge instead of overriding](#lists-merge-instead-of-overriding)
   - [Precedence examples](#precedence-examples)
@@ -60,10 +61,7 @@ Claude Code reads settings from JSON settings files such as `~/.claude/settings.
 
 This page covers Claude Code running on your machine: the terminal, the [VS Code](../03-IDE-Integrations/vs-code.md) and [JetBrains](../03-IDE-Integrations/jetbrains.md) extensions, and the [desktop app](../16-Mobile-Desktop/desktop.md), which all read the same settings files. A [cloud session](claude-code-on-the-web.md) runs on a different machine and reads only some of them; see [Settings in cloud sessions](#settings-in-cloud-sessions).
 
-
-[​](#settings-files-and-who-they-affect)
-
-Settings files and who they affect
+## [](#settings-files-and-who-they-affect)Settings files and who they affect
 
 Claude Code reads settings from four files, and an organization can also deliver managed settings from the claude.ai console. Each source has a scope: the set of people and projects a setting saved in it applies to, whether that’s only you, everyone in a project, or everyone in your organization.
 
@@ -76,10 +74,7 @@ Claude Code reads settings from four files, and an organization can also deliver
 
 In the File column, `~/.claude` is the `.claude` folder in your home directory, and a bare `.claude` is the `.claude` folder inside your project.
 
-
-[​](#compare-the-scope-of-each-settings-file)
-
-Compare the scope of each settings file
+### [](#compare-the-scope-of-each-settings-file)Compare the scope of each settings file
 
 Suppose you have three projects on your machine, `website/`, `api/`, and `acme-app/`, a teammate has their own clone of `acme-app/`, and you start a [cloud session](#settings-in-cloud-sessions) on `acme-app/`. The graphic below shows which of those folders a setting applies in when you start Claude Code from them. Click a settings file to see the folders it reaches.
 
@@ -88,43 +83,31 @@ Suppose you have three projects on your machine, `website/`, `api/`, and `acme-a
 - **`acme-app/.claude/settings.local.json`**: your `acme-app/` only. Claude Code adds it to your global git excludes the first time it writes the file, so it stays out of your commits; if you create the file by hand, [add it to `.gitignore` yourself](#keep-personal-settings-out-of-a-repository)
 - **Managed settings**, whether a `managed-settings.json` file, an MDM policy, or [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) from the claude.ai console: every project on every machine your organization deploys it to, or that you sign in to with your organization account. Only server-managed settings reach the cloud session
 
-
-[​](#find-or-create-your-settings-files)
-
-Find or create your settings files
+### [](#find-or-create-your-settings-files)Find or create your settings files
 
 Installing Claude Code doesn’t create any settings file. If your machine or project already has one, it came from one of these sources:
 
 - **Managed**: your organization deploys it. You don’t create or edit it.
 - **Shared project**: a project that already uses Claude Code may have one committed. If not, create it at `.claude/settings.json` in the project folder.
-- **User** and **Project local**: create them yourself, or let Claude Code create them. It writes `~/.claude/settings.json` the first time you change an option in the `/config` menu that it stores in user settings, such as the theme, and `.claude/settings.local.json` the first time you give a standing approval on a permission prompt, such as “Yes, and don’t ask again” for a Bash command. A few `/config` options, including **Show tips**, save to `.claude/settings.local.json` instead of the user file.
+- **User** and **Project local**: create them yourself, or let Claude Code create them. It writes `~/.claude/settings.json` when you save a user setting, such as the theme. It writes `.claude/settings.local.json` when you give a standing approval on a permission prompt, such as “Yes, and don’t ask again” for a Bash command.
 
 On Windows, `~/.claude` means `%USERPROFILE%\.claude`. To keep the home-directory files somewhere else, set [`CLAUDE_CONFIG_DIR`](env-vars.md); Claude Code then stores your settings, session history, and plugins there instead.
 
 Claude Code also keeps a fifth file, [`~/.claude.json`](claude-directory.md#ce-claude-json), that it writes for itself; you don’t need to edit it. It holds your account details, [MCP server](../06-MCP-Tools/General/mcp.md) configurations, per-project state such as trust decisions, and the [global config keys](settings-reference.md#global-config-settings) that `/config` writes for you.
 
-
-[​](#share-settings-with-your-team)
-
-Share settings with your team
+### [](#share-settings-with-your-team)Share settings with your team
 
 Commit `.claude/settings.json` so everyone who clones the repository gets the same permissions, hooks, and plugin settings. Each teammate can still override it for themselves in their own `.claude/settings.local.json`, so personal exceptions don’t need a commit. For a complete team file, see [a team’s shared settings](settings-example.md#a-teams-shared-settings). Some of what you commit waits until each teammate [trusts the folder](permissions.md#project-allow-rules-and-workspace-trust), and a few keys never take effect from a repository file; [Troubleshoot a setting that doesn’t apply](#common-cases) covers both.
 
+### [](#keep-personal-settings-out-of-a-repository)Keep personal settings out of a repository
 
-[​](#keep-personal-settings-out-of-a-repository)
-
-Keep personal settings out of a repository
-
-To change a setting for yourself in one project without changing it for your teammates, save it in `.claude/settings.local.json` inside the project. Claude Code applies that file over the committed `.claude/settings.json`, so if your team’s file sets `"model": "claude-sonnet-5"` and you want Opus, put `"model": "claude-opus-5-5"` in your local file and only your sessions change. Claude Code also writes to this file, keeps it out of your commits, and applies its allow rules without the trust step:
+To change a setting for yourself in one project, save it in `.claude/settings.local.json` inside the project. Claude Code applies that file over the committed `.claude/settings.json`, so if the committed file sets `"model": "claude-sonnet-5"` and you want Opus, put `"model": "claude-opus-5-5"` in your local file and only your sessions change. Claude Code also writes to this file, keeps it out of your commits, and applies its allow rules without the trust step:
 
 - **Claude Code writes it too.** When Claude asks permission to run a Bash command and you choose “Yes, and don’t ask again”, Claude Code saves that [permission approval](permissions.md#permission-system) here as an `allow` rule.
 - **You don’t need to gitignore it yourself, unless you created it by hand.** The first time Claude Code writes the file in a git repository that doesn’t already ignore it, it adds `**/.claude/settings.local.json` to your global git excludes file, so the file stays out of your commits in every repository. That file is `core.excludesFile` when your global git config sets it to an absolute or `~`-prefixed path; otherwise it’s `$XDG_CONFIG_HOME/git/ignore`, or `~/.config/git/ignore` when `XDG_CONFIG_HOME` is unset. If you created the file by hand and Claude Code hasn’t written to it yet, add it to `.gitignore` yourself.
 - **Its allow rules don’t wait for trust while the file stays untracked.** Because the file is yours and not the repository’s, Claude Code applies its `allow` rules without the [workspace trust](permissions.md#project-allow-rules-and-workspace-trust) step it requires for the committed file. If the file is tracked by git, the trust step applies to it too; see [When your local settings file needs trust](permissions.md#when-your-local-settings-file-needs-trust).
 
-
-[​](#where-claude-code-keeps-the-local-file-in-a-git-repository)
-
-Where Claude Code keeps the local file in a git repository
+#### [](#where-claude-code-keeps-the-local-file-in-a-git-repository)Where Claude Code keeps the local file in a git repository
 
 When Claude asks permission to run a Bash command and you choose “Yes, and don’t ask again”, Claude Code saves that approval as an `allow` rule in `.claude/settings.local.json`. If you start Claude Code in a subdirectory of a git repository, it reads and writes that file at the repository root and applies the approval across the whole repository. In a [worktree](worktrees.md), it uses the file at the main checkout’s root. Two rules qualify the root location:
 
@@ -133,10 +116,7 @@ When Claude asks permission to run a Bash command and you choose “Yes, and don
 
 Before v2.1.211, Claude Code kept the file in the starting directory. It still reads a file an earlier version left there alongside the root file; where both set the same key, the root’s value applies, and permission rules from both files apply. The Agent SDK’s [`resolveSettings()`](../05-Agent-SDK/agent-sdk-typescript.md#resolvesettings) helper always reads the file from the starting directory. Claude Code reads the shared `.claude/settings.json` from the session’s [primary working directory](permissions.md#working-directories), so to use a file committed at the repository root, start Claude Code there. After you [move the session with `/cd`](permissions.md#move-the-session-to-another-directory), Claude Code reads both project files from the new directory instead, placing the local file by the same rules. Reading them from the directory you moved to requires Claude Code v2.1.246 or later. For a worktree session that you start from the desktop app, see [What worktrees share with the main checkout](worktrees.md#what-worktrees-share-with-the-main-checkout).
 
-
-[​](#check-what-your-organization-enforces)
-
-Check what your organization enforces
+### [](#check-what-your-organization-enforces)Check what your organization enforces
 
 If your organization manages Claude Code, some settings are decided for you and nothing you put in your own files changes them. To see which, run `/status`: the `Setting sources` line names the managed source that applies to you. Managed settings apply wherever Claude Code runs on this machine; [What a developer can change](../13-Enterprise-Admin/managed-settings.md#what-a-developer-can-change) covers local admin rights and tools other than Claude Code. Managed settings reach you through the [delivery mechanisms](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms) on the managed settings page, most commonly:
 
@@ -146,32 +126,23 @@ If your organization manages Claude Code, some settings are decided for you and 
 
 In a [Cowork](https://claude.com/docs/cowork/overview) session that runs on your machine in the Claude Desktop app, Claude Code doesn’t fetch server-managed settings from the claude.ai admin console, and it reads policy deployed to your device unless your organization’s Claude Desktop configuration sets `requireCoworkFullVmSandbox`. [Where and when a policy applies](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies) covers Cowork and cloud sessions. If you’re the administrator, [Set up Claude Code for your organization](../13-Enterprise-Admin/admin-setup.md) walks through choosing what to enforce, and [Deploy managed settings](../13-Enterprise-Admin/managed-settings.md) covers delivery and how to confirm a policy is in force. For the warning the managed settings editor in the claude.ai admin console can show, see [Configure server-managed settings](../13-Enterprise-Admin/server-managed-settings.md#configure-server-managed-settings).
 
-
-[​](#change-a-setting)
-
-Change a setting
+## [](#change-a-setting)Change a setting
 
 You can change a setting from the `/config` menu, by editing a settings file, or for one session from the command line. Claude Code’s system prompt isn’t published. To give Claude standing instructions, use [`CLAUDE.md` files](memory.md) or the `--append-system-prompt` flag.
 
-
-[​](#use-the-/config-menu)
-
-Use the /config menu
+### [](#use-the-/config-menu)Use the /config menu
 
 Run `/config` inside Claude Code and open the **Config** tab. It lists a short set of personal options such as theme, editor mode, and verbose output, not every settings key. Select an option to change it; Claude Code saves it for you:
 
 - **Most options**: `~/.claude/settings.json`
-- **A few options, such as Show tips**: `.claude/settings.local.json`
+- **Output style**: `.claude/settings.local.json`
 - **The [global config options](settings-reference.md#global-config-settings)**: `~/.claude.json`
 
 To set one option without the menu, pass `key=value`, such as `/config verbose=true`.
 
 `/config` is part of the terminal interface. The [VS Code](../03-IDE-Integrations/vs-code.md) chat panel and the [desktop app](../16-Mobile-Desktop/desktop.md) don’t open it; change settings there by editing a settings file or through those apps’ own settings.
 
-
-[​](#edit-a-settings-file)
-
-Edit a settings file
+### [](#edit-a-settings-file)Edit a settings file
 
 Open the settings file for the scope you want in your editor and add or change a key. Settings files are strict JSON: a `//` comment or a trailing comma is a syntax error, and Claude Code reports the file as a [Settings Error](#fix-a-broken-settings-file) at the next start. For example, to let Claude Code run your lint and test commands without asking and stop it reading `.env` files, add this to `~/.claude/settings.json`:
 
@@ -195,14 +166,11 @@ Open the settings file for the scope you want in your editor and add or change a
 
 Each entry under `permissions` is a rule that names a tool and what it may do; [Configure permissions](permissions.md) explains the syntax. The `$schema` line points to the [published JSON schema](https://json.schemastore.org/claude-code-settings.json) for Claude Code settings, which gives you autocomplete and inline validation in VS Code, Cursor, and any other editor that supports JSON schema. The schema can lag behind the newest CLI releases, so a validation warning on a recently documented key doesn’t mean your configuration is invalid. After you save, run `/status` inside Claude Code to confirm the file loaded; [Confirm what loaded](#check-what-loaded) says what the `Setting sources` line shows and how a broken file is reported. For a complete personal file, team file, and organization file, each shown with a comment on every key it sets, see the [example settings files](settings-example.md).
 
+### [](#change-a-setting-for-one-session)Change a setting for one session
 
-[​](#change-a-setting-for-one-session)
+To try a value without saving it, set it when you start Claude Code. You have three ways to do it:
 
-Change a setting for one session
-
-To try a value without saving it, set it when you start Claude Code. The value applies to that session and your settings files stay as they were. You have three ways to do it:
-
-- **`--settings`**: pass a key as JSON, inline or as a path to a file. Claude Code applies it above your user, project, and local files and below managed settings. It can set any key your user settings file can set; it can’t set `Managed` or `Global config` keys.
+- **`--settings`**: pass a key as JSON, inline or as a path to a file. Claude Code applies it above your user, project, and local files and below managed settings. With `--settings`, you can’t set [`Managed` or `Global config`](settings-reference.md#scopes) keys or some user settings keys, such as [`prependPlugins`](settings-reference.md#prependplugins).
 - **A flag for that key**: some keys have their own flag, such as `--model` for `model` and `--effort` for `effortLevel` and `modelSettings`.
 - **An environment variable**: export the key’s paired variable before you run `claude`, such as `ANTHROPIC_MODEL` for `model`.
 
@@ -212,10 +180,7 @@ Each key’s entry on the [settings reference](settings-reference.md) lists its 
 claude --settings '{"model": "claude-opus-5-5"}'
 ```
 
-
-[​](#when-edits-take-effect)
-
-When edits take effect
+### [](#when-edits-take-effect)When edits take effect
 
 Claude Code watches your settings files and reloads them when they change, so it applies most edits to the running session without a restart, including edits to `permissions`, `hooks`, and credential helpers such as `apiKeyHelper`. Claude Code also loads a settings file you create mid-session if its folder existed when the session started. For the project’s `.claude/` folder, it loads the file even when you create the folder in the same session. The reload covers user, project, local, and managed settings. Claude Code runs the [`ConfigChange` hook](../07-Hooks/hooks.md#configchange) for direct edits to settings files, not for managed settings that arrive from MDM or the claude.ai console. Managed settings that arrive through MDM or from the claude.ai console reach a running session on a schedule rather than on save; the [delivery table](../13-Enterprise-Admin/managed-settings.md#choose-a-delivery-mechanism) gives it per source. Claude Code reads some keys only once, at session start, so an edit to one of them doesn’t reach the running session. Admin-side keys that also wait for a restart, such as `requiredMinimumVersion`, are listed under [where and when a policy applies](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies). The ones you’re most likely to edit mid-session:
 
@@ -224,17 +189,11 @@ Claude Code watches your settings files and reloads them when they change, so it
 
 If you remove [`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissions-blockreadsoutsideworkingdirectories) mid-session, the file tools keep the block in the running session. To lift it, remove the key from every settings file that sets it, then restart each running session.
 
-
-[​](#confirm-what-loaded)
-
-Confirm what loaded
+### [](#confirm-what-loaded)Confirm what loaded
 
 Run `/status` inside Claude Code to see which settings sources are active. The **Status** tab includes a `Setting sources` line that lists each settings file Claude Code loaded for the current session, such as `User settings` or `Project local settings`. When [managed settings](../13-Enterprise-Admin/admin-setup.md#decide-how-settings-reach-devices) are in effect, the managed settings entry shows in parentheses how they reached your machine. The line confirms which files Claude Code read; it doesn’t show which file supplied each key. To list entries Claude Code rejected, run [`claude doctor`](debug-your-config.md); for a model that project or managed settings set, the startup header names the file that set it. `/status` and `/config` open the same dialog on different tabs, and the **Config** tab isn’t a view of your `settings.json` contents.
 
-
-[​](#fix-a-broken-settings-file)
-
-Fix a broken settings file
+### [](#fix-a-broken-settings-file)Fix a broken settings file
 
 If you mistype JSON or set a key to a value Claude Code doesn’t accept, Claude Code tells you at the start of an interactive session. What it shows depends on how much of the file is affected:
 
@@ -243,27 +202,35 @@ If you mistype JSON or set a key to a value Claude Code doesn’t accept, Claude
 - **Managed settings**: Claude Code keeps enforcing the rest of the file. [Invalid entries in managed settings](../13-Enterprise-Admin/managed-settings.md#invalid-entries-in-managed-settings) says what it drops and which keys fall back to a stricter value until you fix them. For a managed settings document that isn’t valid JSON, see [Managed settings document could not be parsed](errors.md#managed-settings-document-could-not-be-parsed).
 - **Configuration error**: [`~/.claude.json`](claude-directory.md#ce-claude-json) can’t be parsed. A `claude -p` run exits. See [Configuration error in ~/.claude.json](errors.md#configuration-error-in-claude-json) to restore an earlier copy. Claude Code copies the broken file to `~/.claude/backups/.claude.json.corrupted.<timestamp>`, and in an interactive session asks whether to exit and fix it or reset to the default configuration. When the file is blank and there’s no backup to restore, Claude Code starts with default settings.
 
-After you continue, run `/status` to see the affected files and `claude doctor` for the details of each error. A `-p` run shows no dialog. Unless [a managed settings document can’t be parsed](errors.md#managed-settings-document-could-not-be-parsed), Claude Code skips a broken user, project, or local file or its broken values and continues with the rest. After a `-p` run that ignores a setting, run `claude doctor` from your terminal to see what it dropped.
+After you continue, run `/status` to see the affected files and `claude doctor` for the details of each error.
 
+#### [](#broken-settings-in-a-p-run)Broken settings in a `-p` run
 
-[​](#settings-precedence)
+A `-p` run shows no dialog. Unless [a managed settings document can’t be parsed](errors.md#managed-settings-document-could-not-be-parsed), Claude Code skips a broken user, project, or local file or its broken values and continues with the rest. With the default `text` [output format](headless.md#get-structured-output), stderr lists what didn’t load or was skipped:
 
-Settings precedence
+```python
+These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+  /home/you/.claude/settings.json (cleanupPeriodDays): Expected number, but received string
+These settings entries were skipped; the rest of each source is in effect:
+  /home/you/app/.claude/settings.json (permissions.allow): Invalid permission rule "Bash(ls) x" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing ")"; parentheses inside the content are literal
+Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+```
+
+After a `-p` run that ignores a setting, run `claude doctor` from your terminal to see what it dropped.
+
+## [](#settings-precedence)Settings precedence
 
 When the same key appears in more than one place, Claude Code uses the value from the highest level that sets it. The stack below shows the levels, highest on top; a key at a higher level overrides the same key anywhere below it. In order, highest precedence first:
 
 1.  **Managed settings**: settings your organization deploys, by a `managed-settings.json` file, an MDM policy, or [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) from the claude.ai console. Nothing in your own settings files or `--settings` overrides a managed key, and a flag such as `--model` picks only from the models your organization allows. A managed [`model`](settings-reference.md#model) is a starting default, not a lock; the locks are [`availableModels`](settings-reference.md#availablemodels) and [`deniedModels`](settings-reference.md#deniedmodels). When your organization delivers more than one managed source, the rules for [precedence within the managed tier](../13-Enterprise-Admin/managed-settings.md#precedence-within-the-managed-tier) say what Claude Code reads from each.
 2.  **Command line**: JSON you pass with `--settings <file-or-json>` when you start `claude`, for that session only; see [Change a setting for one session](#change-a-setting-for-one-session). A key you set there overrides the same key in your project and user settings files, and a key you leave out keeps its value from those files. Other flags, such as `--model`, set one thing for the session and aren’t part of this stack; a key’s entry on the [settings reference](settings-reference.md) says which flags override it.
 3.  **Project local settings** (`.claude/settings.local.json`): your personal settings for this project.
-4.  **Shared project settings** (`.claude/settings.json`): settings your team checks into source control.
+4.  **Shared project settings** (`.claude/settings.json`): settings checked into source control.
 5.  **User settings** (`~/.claude/settings.json`): your personal settings for every project.
 
 Environment variables aren’t a level in this stack. When a behavior has both a shell variable and a settings key, which one applies is decided per pair, not by level: `ANTHROPIC_MODEL` exported in your shell applies over the `model` key from any file, while `ANTHROPIC_DEFAULT_MODEL` applies only when no file sets `model`. The [environment variables reference](env-vars.md#precedence) says which keys have a pair and which one Claude Code reads first. An `env` block inside a settings file is an ordinary key and follows the levels above. For a few security-sensitive keys, Claude Code honors a stricter value from a lower level over a managed value; [Exceptions to managed settings precedence](#exceptions-to-managed-settings-precedence) lists them.
 
-
-[​](#lists-merge-instead-of-overriding)
-
-Lists merge instead of overriding
+### [](#lists-merge-instead-of-overriding)Lists merge instead of overriding
 
 When you set the same list key, such as `permissions.allow`, in more than one file, Claude Code combines the lists instead of picking one, so each file can add entries without removing another file’s. Four keys that hold model lists or per-model entries follow their own rules:
 
@@ -272,52 +239,31 @@ When you set the same list key, such as `permissions.allow`, in more than one fi
 - [`availableModels`](settings-reference.md#availablemodels): when the managed settings Claude Code applies define it, Claude Code applies that list as-is and ignores entries you add in user, project, or local settings, unless an app that embeds Claude Code supplies its own model list; see [Exceptions to managed settings precedence](#exceptions-to-managed-settings-precedence). Across managed sources the list never merges either; [how Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) says which source’s list applies. Across non-managed scopes Claude Code merges the arrays as usual.
 - [`modelSettings`](settings-reference.md#modelsettings): Claude Code resolves it one model at a time, together with [`effortLevel`](settings-reference.md#effortlevel). The `modelSettings` entry states which file’s value applies to a model.
 
-
-[​](#precedence-examples)
-
-Precedence examples
+### [](#precedence-examples)Precedence examples
 
 While Claude works, Claude Code shows a one-line tip under the spinner, such as “Use /config to change your default permission mode (including Plan Mode)”. Suppose you want those tips off, so you set [`spinnerTipsEnabled`](settings-reference.md#spinnertipsenabled) to `false` in `~/.claude/settings.json`. Each scenario below is something that can turn them back on, and what you can do about it.
 
-
-[​](#team-settings-override-personal-settings)
-
-Team settings override personal settings
+#### [](#team-settings-override-personal-settings)Team settings override personal settings
 
 Your team’s `.claude/settings.json` sets it to `true`. Claude Code uses the project value because shared project sits above user, so you see tips in that project and nowhere else. You can get your value back: add `"spinnerTipsEnabled": false` to `.claude/settings.local.json` in that project. Project local sits above shared project, so your sessions there stop showing tips and your teammates’ sessions don’t change.
 
-
-[​](#organization-settings-override-everything)
-
-Organization settings override everything
+#### [](#organization-settings-override-everything)Organization settings override everything
 
 Your organization’s managed settings set it to `true`. Nothing you put in user, project, or local settings turns tips off, and neither does `--settings`. Managed is the top level. You can’t get your value back. Run `/status` to see which managed source applies, and ask your administrator if the policy should change.
 
-
-[​](#the-command-line-overrides-your-files-for-one-session)
-
-The command line overrides your files for one session
+#### [](#the-command-line-overrides-your-files-for-one-session)The command line overrides your files for one session
 
 You started the session with `claude --settings '{"spinnerTipsEnabled": true}'`. Command line sits above every file except managed, so that session shows tips even though your files say `false`. You get your value back on the next session; `--settings` lasts one session and doesn’t write to any file.
 
-
-[​](#a-flag-or-environment-variable-sets-the-same-thing)
-
-A flag or environment variable sets the same thing
+#### [](#a-flag-or-environment-variable-sets-the-same-thing)A flag or environment variable sets the same thing
 
 Some keys have a command line flag or an environment variable that overrides the settings value regardless of which file set it: `ANTHROPIC_MODEL` overrides the [`model`](settings-reference.md#model) setting, and `--model` overrides both for a session. Whether you can get your value back depends on the key: unset the variable or drop the flag, and check the key’s entry on the [settings reference](settings-reference.md) and the variable’s row on the [environment variables reference](env-vars.md) for which one Claude Code uses.
 
-
-[​](#troubleshoot-a-setting-that-doesn’t-apply)
-
-Troubleshoot a setting that doesn’t apply
+### [](#troubleshoot-a-setting-that-doesn’t-apply)Troubleshoot a setting that doesn’t apply
 
 When you set a key and Claude Code doesn’t behave as if you had, start with `/status` to see which files it loaded, then find your symptom below. [Debug your configuration](debug-your-config.md) covers the wider checks, including a clean-configuration test.
 
-
-[​](#a-value-you-set-is-ignored)
-
-A value you set is ignored
+#### [](#a-value-you-set-is-ignored)A value you set is ignored
 
 Something else is setting the same key, the file can’t set that value, or the file didn’t load:
 
@@ -326,42 +272,27 @@ Something else is setting the same key, the file can’t set that value, or the 
 - **The file can’t set that value.** [`permissions.defaultMode`](settings-reference.md#permissions-defaultmode) values `auto` and `bypassPermissions` don’t take effect from project or local settings; set them in user or managed settings instead, or pass `--permission-mode` for one session. Before v2.1.257, `bypassPermissions` took effect from any file. A telemetry export variable in an [`env`](settings-reference.md#env) block doesn’t take effect from project or local settings either, apart from a few off values. [Variables Claude Code ignores in `env`](settings-reference.md#variables-claude-code-ignores-in-env) lists the variables and those values.
 - **The file is broken.** Invalid JSON or a rejected value makes Claude Code skip the file or the entry; see [Fix a broken settings file](#fix-a-broken-settings-file).
 
-
-[​](#a-change-you-made-in-claude-code-is-lost-in-new-sessions)
-
-A change you made in Claude Code is lost in new sessions
+#### [](#a-change-you-made-in-claude-code-is-lost-in-new-sessions)A change you made in Claude Code is lost in new sessions
 
 When you save a choice for new sessions from inside Claude Code, such as a default model with `/model`, Claude Code writes it to your user settings file, `~/.claude/settings.json`. If you can’t write to that file, for example because another tool generates it or links it to a read-only copy, the change applies to the current session and is gone in the next one. Set the key in the tool that generates the file, or replace the file with one you can write to. If you can write to the file and the change still doesn’t last, check whether the change was [for one session only](#change-a-setting-for-one-session) or [a higher level sets the same key](#a-value-you-set-is-ignored). For the `model` key, [A new session starts on a different model than you picked](model-config.md#a-new-session-starts-on-a-different-model-than-you-picked) lists more causes.
 
-
-[​](#a-managed-change-hasn’t-reached-you)
-
-A managed change hasn’t reached you
+#### [](#a-managed-change-hasn’t-reached-you)A managed change hasn’t reached you
 
 Managed sources reach a running session on the schedule in the [delivery table](../13-Enterprise-Admin/managed-settings.md#choose-a-delivery-mechanism), so restart the session first. If `/status` then names a different source than the one your administrator changed, a higher-priority source applies; [How Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) gives the order.
 
-
-[​](#a-committed-key-doesn’t-reach-teammates)
-
-A committed key doesn’t reach teammates
+#### [](#a-committed-key-doesn’t-reach-teammates)A committed key doesn’t reach teammates
 
 Two things keep a key in `.claude/settings.json` from applying for everyone who clones it:
 
 - **Claude Code ignores the key in a repository file.** Look for `User, local, or managed`, `User or managed`, `User`, `Managed`, or `Global config` in the Scope column of the [settings index](settings-reference.md#settings-index). Those keys never apply from the shared file, apart from a few that a repository file can still switch off. Each of those entries says so on its Scope line. `Global config` keys apply only from `~/.claude.json`. Inside the `env` key, the telemetry export variables never apply from the shared file either, apart from a few off values; see [Variables Claude Code ignores in `env`](settings-reference.md#variables-claude-code-ignores-in-env).
 - **The key waits for trust.** `permissions.allow` rules, `permissions.additionalDirectories`, `extraKnownMarketplaces`, and most [`env`](settings-reference.md#env) values apply only after each teammate [trusts the folder](permissions.md#project-allow-rules-and-workspace-trust). Until then they still see prompts and don’t get plugins from a marketplace the file declares. `deny` and `ask` rules apply right away.
 
-
-[​](#permission-rules-combine-differently-than-you-expected)
-
-Permission rules combine differently than you expected
+#### [](#permission-rules-combine-differently-than-you-expected)Permission rules combine differently than you expected
 
 - **You chose “Yes, and don’t ask again” on a permission prompt but still get prompted for the same tool.** That choice saved an `allow` rule to your local file, and an `allow` rule there doesn’t outrank an `ask` rule from a project or managed file; [how permission rules combine](permissions.md#settings-precedence) explains the order. In the VS Code extension the approval card lets you pick the destination file, including the project’s shared file, which changes the rule for everyone; in the CLI, Claude Code writes only to your local file.
 - **Your organization’s allow rules still apply alongside yours.** That’s expected: Claude Code merges [`permissions.allow`](settings-reference.md#permissions-allow) across scopes, unless your organization sets [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly).
 
-
-[​](#exceptions-to-managed-settings-precedence)
-
-Exceptions to managed settings precedence
+### [](#exceptions-to-managed-settings-precedence)Exceptions to managed settings precedence
 
 For a few keys whose values restrict a session, Claude Code honors a restrictive value from a scope that otherwise couldn’t override managed settings. Find the key in this table to see which value it honors and from where.
 
@@ -383,26 +314,20 @@ For a few keys whose values restrict a session, Claude Code honors a restrictive
 
 An app that runs Claude Code inside itself and sets [`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`](env-vars.md) is also an exception. Claude Code takes that app’s model configuration over the `model`, `fallbackModel`, `modelPicker`, and `modelOverrides` keys from every managed source, and over the model-selection variables in a managed `env` block, such as `ANTHROPIC_MODEL` and the `ANTHROPIC_DEFAULT_*_MODEL` family. Claude Code keeps a managed [`availableModels`](settings-reference.md#availablemodels) allowlist in force unless the app supplies its own.
 
+## [](#settings-in-cloud-sessions)Settings in cloud sessions
 
-[​](#settings-in-cloud-sessions)
-
-Settings in cloud sessions
-
-A [cloud session](claude-code-on-the-web.md) runs in a [cloud environment](cloud-environments.md) on a fresh clone of your repository, not on your machine. That changes which settings reach it:
+A [cloud session](claude-code-on-the-web.md) runs in a [cloud environment](cloud-environments.md) on a fresh clone of your repository. That changes which settings reach it:
 
 - **Cloud threads in a project**: in a cloud thread in a [project](claude-projects.md#what-threads-pick-up-from-your-repositories), none of a repository’s `.claude/settings.json` permission rules, hooks, or `env` apply, however many repositories the project has. [What threads pick up from your repositories](claude-projects.md#what-threads-pick-up-from-your-repositories) lists what to use instead.
 - **Shared project settings** (`.claude/settings.json`): read in a session with one repository outside a project’s threads, because the file is part of the clone and the session starts inside it. Commit a setting there to apply it in those sessions.
-- **Shared project settings with several repositories**: in an Anthropic-hosted environment, a session with several repositories starts above the clones and reads only the `enabledPlugins` and `extraKnownMarketplaces` keys from each repository’s `.claude/settings.json`, not permission rules, hooks, `env`, or other keys. The marketplaces and plugins those two keys declare still [don’t load in a cloud session](cloud-environments.md#what-carries-over-from-your-setup). For a self-hosted environment, see [which repository’s settings apply](../13-Enterprise-Admin/self-hosted-environments-configuration.md#repository-settings-in-sessions-with-several-repositories).
+- **Shared project settings with several repositories**: in an Anthropic-hosted environment, a session with several repositories starts above the clones and reads only the `enabledPlugins` and `extraKnownMarketplaces` keys from each repository’s `.claude/settings.json`, not permission rules, hooks, `env`, or other keys. The marketplaces a repository declares still [aren’t added in a cloud session](cloud-environments.md#what-carries-over-from-your-setup). For a self-hosted environment, see [which repository’s settings apply](../13-Enterprise-Admin/self-hosted-environments-configuration.md#repository-settings-in-sessions-with-several-repositories).
 - **User and project local settings** (`~/.claude/settings.json` and `.claude/settings.local.json`): not read. Both stay on your machine, and the local file isn’t in the clone.
 - **Managed settings**: a `managed-settings.json` file or MDM profile on your device doesn’t reach a cloud session. Your organization’s [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) do; [surface coverage](model-config.md#surface-coverage) lists which cloud sessions receive them. A [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) also reads the managed settings file in its runner image. [How Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) says when that file applies.
-- **`/config`**: in your browser at claude.ai/code, opens your claude.ai **Code** or **Claude Code** settings page instead of changing a value. To change a setting for a cloud session, set an [environment variable](cloud-environments.md#set-environment-variables) on the environment. In a session with one repository outside a project’s threads, you can instead commit the key to that repository’s `.claude/settings.json`.
+- **`/config`**: in your browser at claude.ai/code, opens **Settings \> Code** instead of changing a value. To change a setting for a cloud session, set an [environment variable](cloud-environments.md#set-environment-variables) on the environment. In a session with one repository outside a project’s threads, you can instead commit the key to that repository’s `.claude/settings.json`.
 
 [What carries over from your setup](cloud-environments.md#what-carries-over-from-your-setup) lists the rest: `CLAUDE.md`, skills, MCP servers, plugins, and credentials.
 
-
-[​](#what’s-next)
-
-What’s next
+## [](#what’s-next)What’s next
 
 - [All settings](settings-reference.md): every key, with where you set it and an example
 - [Example settings files](settings-example.md): a personal file, a team file, and an organization’s managed file
@@ -410,3 +335,6 @@ What’s next
 - [Environment variables](env-vars.md): the variables Claude Code reads and the `env` block
 - [Debug your configuration](debug-your-config.md): when a setting doesn’t apply
 - [Claude directory reference](claude-directory.md): every file Claude Code reads, including subagents, MCP servers, plugins, and `CLAUDE.md`
+
+
+All settings

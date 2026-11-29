@@ -2,7 +2,7 @@
 title: "Parallel tool use - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:35:17Z"
+fetched_at: "2026-11-28T06:35:10Z"
 tags: ["api"]
 ---
 
@@ -28,12 +28,7 @@ Parallel tool use
 - Managed Agents[\* Beta](#availability-beta-on-claude-api)
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 By default, Claude may call multiple tools in a single response. This page covers how to run those calls, how to format the message history so parallelism keeps working, and how to disable parallel tool use when you need to. For the single-call flow, see [Handle tool calls](agents-and-tools-tool-use-handle-tool-calls.md).
 
@@ -202,7 +197,7 @@ Claude 4 and later models make parallel tool calls by default when a request ben
 
 For Claude 4 and later models, add this to your system prompt:
 
-``` block
+```
 For maximum efficiency, whenever you need to perform multiple independent operations, invoke all relevant tools simultaneously rather than sequentially.
 ```
 
@@ -222,7 +217,7 @@ For maximum efficiency, whenever you perform multiple independent operations, in
 
 You can also encourage parallel tool use within specific user messages:
 
-``` block
+```
 Instead of:
 "What's the weather in Paris? Also check London."
 
@@ -498,6 +493,15 @@ Models
 - All models
 
 Claude Platform on AWS
+
+APIs  
+- Messages API
+- Managed Agents Beta
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
 - Messages API

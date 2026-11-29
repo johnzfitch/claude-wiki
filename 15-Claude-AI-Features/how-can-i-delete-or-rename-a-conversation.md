@@ -2,13 +2,11 @@
 title: "Delete or rename a conversation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:11Z"
+fetched_at: "2026-11-29T06:23:36Z"
 tags: ["claude-ai"]
 ---
 
 # Delete or rename a conversation
-
-August 10, 2026
 
 
 *This article is about our consumer products (e.g. Claude Free, Claude Pro). For our commercial products (e.g. Claude for Work, Claude API), see **[here](https://privacy.claude.com/en/articles/11117329-how-can-i-delete-or-rename-a-conversation)**.*
@@ -47,7 +45,7 @@ These steps apply to Claude for iOS, listed on the App Store as Claude by Anthro
 
 **To delete or rename an individual conversation:**
 
-1.  Open your chat list.
+1.  Open your chat list. If you don't see the conversation in the side menu, tap “View all.”
 
 2.  Touch and hold the conversation.
 

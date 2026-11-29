@@ -2,7 +2,7 @@
 title: "External Keys - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_keys"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:25:21Z"
+fetched_at: "2026-11-22T06:25:52Z"
 tags: ["api"]
 ---
 
@@ -76,7 +76,7 @@ kms_arn: string
 
 
 
-Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key in your organization's AWS account.
+Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
 
 maxLength2048
 

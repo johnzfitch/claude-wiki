@@ -2,7 +2,7 @@
 title: "Update a Telemetry Destination - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:24:42Z"
+fetched_at: "2026-11-24T06:31:57Z"
 tags: ["api"]
 ---
 
@@ -250,6 +250,18 @@ string
 
 
 "experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
 
 
 
@@ -514,6 +526,10 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -550,6 +566,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

@@ -2,7 +2,7 @@
 title: "Medgate Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/medgate"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:20Z"
+fetched_at: "2026-11-29T06:24:18Z"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -93,6 +93,9 @@ Following the pilot’s success, Medgate has decided to roll out Claude Code and
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -100,6 +103,3 @@ Following the pilot’s success, Medgate has decided to roll out Claude Code and
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude

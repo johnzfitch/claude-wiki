@@ -2,8 +2,8 @@
 title: "Debug your configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/debug-your-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-15T06:23:17Z"
-last_modified: "Sat, 14 Nov 2026 19:07:40 GMT"
+fetched_at: "2026-11-25T06:24:36Z"
+last_modified: "Wed, 25 Nov 2026 06:19:29 GMT"
 tags: ["claude-code", "hooks", "mcp"]
 ---
 
@@ -69,7 +69,7 @@ For configuration locations and scope rules, see [MCP](../06-MCP-Tools/General/m
 Run `/hooks` to list every hook registered for the current session, grouped by event. If a hook you defined doesn’t appear, Claude Code didn’t load it. Check for these causes:
 
 - The hook is defined in a standalone file. Hooks go under the `"hooks"` key in a [settings file](settings.md#settings-files).
-- The `matcher` value is an array instead of a single string. Claude Code lists the entry as an invalid setting when you start an interactive session and in `claude doctor`. If the array is under `PreToolUse` or `PermissionRequest`, none of that file’s other hooks load either.
+- The `matcher` value is an array instead of a single string. Claude Code lists the entry as an invalid setting when you start an interactive session and in `claude doctor`. If the array is under `PreToolUse`, `PermissionRequest`, or `PreSkillShellCommand`, none of that file’s other hooks load either.
 - The hook is in a skill’s frontmatter, and neither you nor Claude has invoked the skill yet in this session. Invoke it or ask Claude to, then run `/hooks` again. If the hook still doesn’t appear, check for other causes, such as [frontmatter that didn’t parse](../08-Plugins-Skills/skills.md#skill-not-triggering) or one of the [limits on skill hooks](../07-Hooks/hooks.md#limits-on-skill-hooks).
 
 If the hook appears but doesn’t fire, the matcher is the usual cause. Check it for these mistakes:
@@ -179,3 +179,9 @@ For full reference on each configuration surface, see the dedicated page:
 - **[MCP](../06-MCP-Tools/General/mcp.md)**: server configuration, approval, and `/mcp` output
 - **[Troubleshoot installation and login](troubleshoot-install.md)**: `command not found`, PATH, and authentication problems
 - **[Troubleshooting](troubleshooting.md)**: performance, hangs, and search issues
+
+
+Troubleshoot performance and stability
+
+
+Error reference

@@ -2,7 +2,7 @@
 title: "Analytics - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:40Z"
+fetched_at: "2026-11-28T06:36:49Z"
 tags: ["api"]
 ---
 

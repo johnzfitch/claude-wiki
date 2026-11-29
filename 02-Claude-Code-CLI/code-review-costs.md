@@ -2,8 +2,8 @@
 title: "Code Review costs and usage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-costs"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:48Z"
-last_modified: "Tue, 17 Nov 2026 04:09:16 GMT"
+fetched_at: "2026-11-24T06:31:40Z"
+last_modified: "Mon, 23 Nov 2026 23:27:55 GMT"
 tags: ["claude-code"]
 ---
 
@@ -52,13 +52,15 @@ Comment commands, drafts, and pull requests from forks adjust those counts:
 - **`@claude review`**: runs a single review without subscribing to future pushes
 - **Drafts and pull requests from forks**: [automatic reviews skip both](code-review-pull-requests.md#review-drafts-and-pull-requests-from-forks), so pushes to them don’t add reviews
 
+In a repository with a [Claude Approvals](approvals-setup.md#what-approvals-costs) policy file, reviews can start that the **Review runs** setting wouldn’t start, and [automatic ones can stop](approvals-policy.md#advisory).
+
 ## [](#estimate-your-spend)Estimate your spend
 
 Before a wide rollout, run a small pilot to estimate monthly spend from your own pull requests.
 
 1.  Set a [monthly spend limit](#limit-your-spend) for the pilot.
 2.  Turn on Code Review for a few representative repositories with **Review runs** set to **Once after PR creation** or **Manual (@claude review)**.
-3.  After several reviews have run, read each repository’s average cost per review in the **Average cost** column of the **Repositories** table, in the **Code review** section of [**Admin settings \> Claude Code**](https://claude.ai/admin-settings/claude-code#code-review).
+3.  After several reviews have run, go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review) and click **Edit** on each repository’s row in the **Repositories** table. Read its average cost per review under **Cost**.
 4.  Multiply that average by the number of pull requests the repository opens in a month. For **After every push**, multiply again by the typical number of pushes per pull request.
 
 A repository’s average moves with the size of its pull requests and with the review level you choose.
@@ -93,3 +95,9 @@ The Code Review cost card shows an amount only when the current month is selecte
 - [Read and request reviews on a pull request](code-review-pull-requests.md): the comment commands, pull requests from forks, and the budget message developers see when a review is skipped
 - [Code Review](code-review.md): what a review checks and what it posts
 - [Manage costs effectively](../17-Billing-Plans/costs.md): spend controls and usage tracking for the rest of Claude Code
+
+
+Read and request reviews
+
+
+Troubleshooting

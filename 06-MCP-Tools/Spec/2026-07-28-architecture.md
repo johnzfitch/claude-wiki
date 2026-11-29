@@ -1,9 +1,9 @@
 ---
 title: "Architecture - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/specification/draft/architecture"
+source_url: "https://modelcontextprotocol.io/specification/2026-07-28/architecture"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-17T06:24:56Z"
-last_modified: "Tue, 17 Nov 2026 02:36:08 GMT"
+fetched_at: "2026-11-19T06:23:09Z"
+last_modified: "Thu, 19 Nov 2026 06:22:17 GMT"
 tags: ["mcp", "mcp-spec"]
 ---
 
@@ -90,7 +90,7 @@ MCP is built on several key design principles that inform its architecture and i
 
 ## [](#capability-negotiation)Capability Negotiation
 
-The Model Context Protocol uses a capability-based negotiation system where clients and servers declare their supported features on each request. Clients include their capabilities in `_meta.io.modelcontextprotocol/clientCapabilities` on every request. Servers advertise their capabilities in response to [`server/discover`](2026-07-28-server-discover.md), which clients may call before any other request for up-front capability discovery.
+The Model Context Protocol uses a capability-based negotiation system where clients and servers declare their supported features. Clients include their capabilities in `_meta.io.modelcontextprotocol/clientCapabilities` on every request. Servers advertise their capabilities in response to [`server/discover`](2026-07-28-server-discover.md), which clients may call before any other request for up-front capability discovery.
 
 - Servers declare capabilities like tool support, resource subscriptions, and prompt templates
 - Clients declare capabilities like elicitation handling

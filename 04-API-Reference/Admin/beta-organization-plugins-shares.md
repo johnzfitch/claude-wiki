@@ -2,7 +2,7 @@
 title: "Shares - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/shares"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:14Z"
+fetched_at: "2026-11-26T06:25:41Z"
 tags: ["api"]
 ---
 
@@ -39,4 +39,4 @@ BetaPluginShare object{ type: "plugin_share", granted_at, plugin_id, target }
 
 
 
-One share the owner of a member-owned Plugin has given. Shares are read-only in this API and have no ID of their own; who gave a share is recorded on the Compliance API activity feed, not here.
+One share the owner of a member-owned Plugin has given. Shares are read-only in this API and have no ID of their own. The Plugin's `owner` is the member who gave the share.

@@ -2,7 +2,7 @@
 title: "Claude Platform release notes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:36:51Z"
+fetched_at: "2026-11-28T06:37:36Z"
 tags: ["models"]
 ---
 
@@ -30,6 +30,49 @@ For release notes on Claude Apps, see the [Release notes for Claude Apps in the 
 
 For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 
+### November 23, 2026
+
+- A fix is live for an undercount of web searches in the [List User Activity](../04-API-Reference/Admin/http-beta-organization-analytics-users-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint of the [Claude Enterprise Analytics API](../04-API-Reference/Other/manage-claude-analytics-api.md). The top-level `web_search_count` did not count every search tool that Claude uses in chats, so it left out some searches. It now includes them, so it can be higher. Most of the added searches come from [Chat and Cowork unified](../04-API-Reference/Other/manage-claude-analytics-api.md#how-metrics-are-defined).
+- The web search fix applies to data for November 17, 2026 (UTC), and later, so counts that you already pulled for those days can change. It does not recount earlier days.
+- A fix is live for an undercount in the [Get Connector Usage](../04-API-Reference/Admin/http-beta-organization-analytics-connectors-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint of the [Claude Enterprise Analytics API](../04-API-Reference/Other/manage-claude-analytics-api.md). In chats that the [session counting change](release-notes-overview.md#analytics-api-chat-session-counting) reached, `individual_auth_distinct_user_count` and `managed_auth_distinct_user_count` left out users who used a connector. For most organizations, these counts now include most of those users. They can be higher, and can show a number where they used to be `null`.
+- The connector fix applies to data for November 19, 2026 (UTC), and later, so counts that you already pulled for those days can change. It does not recount earlier days.
+- On November 24, 2026, a fix for an undercount of project activity in the [Claude Enterprise Analytics API](../04-API-Reference/Other/manage-claude-analytics-api.md) will go live. The [Get Chat Project Usage](../04-API-Reference/Admin/beta-organization-analytics-apps-chat-projects-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint leaves out some messages in project chats. One example is messages sent after a chat moves into a Cowork cloud session. After the fix, it will count most of those messages. `message_count`, `distinct_conversation_count`, and `distinct_user_count` can then be higher, and more projects can appear in the results.
+- The [List User Activity](../04-API-Reference/Admin/http-beta-organization-analytics-users-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint will change in the same way when you filter by `project_id`. `message_count` and `distinct_conversation_count` can be higher, `last_activity_date` can be later, and more users can appear. Without the filter, some of these messages count in `chat_cowork_unified_metrics.sessions.message_count`. So the chat `message_count` for a user can be higher with the filter than without it.
+- The project fix will apply to data for November 20, 2026 (UTC), and later, so counts that you already pulled for those days can change. It does not recount earlier days.
+- We announced the deprecation of the Claude Opus 4.5 model (`claude-opus-4-5-20251101` and `claude-opus-4-5`), with retirement on the Claude API scheduled for January 22, 2027. We recommend migrating to Claude Opus 5.5. See [Migrating from Claude Opus 4.5 or earlier](models-opus-5-5-migration-guide.md#migrating-from-claude-opus-45). To check which dates apply on other platforms, see [Model deprecations](about-claude-model-deprecations.md).
+- We’ve launched [Enterprise Frontier Safeguards](../04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-overview.md) (EFS) in beta on Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). EFS is Zero Data Retention (ZDR) for eligible organizations that use [Claude’s most capable models](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements). Anthropic doesn’t retain your prompts and responses. Encrypted copies of them, called Sealed Safety Data, go to a bucket in your own cloud account. A workspace on Anthropic-managed storage isn’t on EFS, because Anthropic stores that workspace’s Sealed Safety Data. To get access, see [Setup guide](../04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-console.md).
+- We’ve added two event types to [organization webhooks](../04-API-Reference/Other/manage-claude-organization-webhooks.md#customer-owned-storage-events), which are in beta. We send `external_storage.failed` when a bucket that you use as [customer-owned storage](../04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) fails our daily check, and `external_storage.recovered` when it passes again.
+
+### November 20, 2026
+
+- The [Claude Enterprise Analytics API](../04-API-Reference/Other/manage-claude-analytics-api.md) has a new rule for when a chat in [Chat and Cowork unified](../04-API-Reference/Other/manage-claude-analytics-api.md#how-metrics-are-defined) counts as a session.
+  - **New rule:** A session starts the first time on a UTC day that Claude successfully runs a Bash command, creates a file, or edits a file in the chat. It ends when that day ends.
+  - **Previous rule:** A chat counted as a session after it moved into a Cowork cloud session (a sandbox where Claude runs code), including on later days. Uploading some types of files could cause that move.
+  - **Rollout:** The change reaches chats gradually, and existing chats can change later than new ones. Until then, a chat follows the previous rule. Activity from before then is not recounted. The API does not show which rule a chat follows.
+- In [List User Activity](../04-API-Reference/Admin/http-beta-organization-analytics-users-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., these counts can change. `chat` and `sessions` are the objects in `chat_cowork_unified_metrics`.
+  - **Sessions:** `sessions.distinct_session_count` can be higher, or lower for some users.
+  - **Messages:** They count in `chat` before the session starts and in `sessions` after. `message_count` can be higher or lower in each.
+  - **Chats:** `chat.distinct_conversation_count` can be higher. A chat counts there on each day that it gets a message, even one that counts in `sessions`.
+  - **Tool actions and file edits:** They count in `sessions` during the session. `action_count` and `file_edit_count` can be higher or lower.
+  - **Connectors:** In most chats, `connectors_used_count` and `distinct_connectors_used_count` split the same way as messages. Added up across both objects, each can be higher or lower.
+  - **Skills and plugins:** Their use counts in `sessions`, even on a day with no session.
+  - **Artifacts:** Counts can move between `chat` and `sessions`.
+- For chats that the change reached, the API does not get the names of some skills and plugins that Anthropic did not make, such as your own.
+  - **List User Activity:** `distinct_skills_used_count` can leave out these skills. Added up across both objects, it can be lower.
+  - **[Get Skill Usage](../04-API-Reference/Admin/http-beta-organization-analytics-skills-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.:** Spend for these skills can leave out these chats. `estimated_overage_spend` can be lower, and `attributed_list_price` can be lower or `null`.
+  - **[Get Plugin Usage](../04-API-Reference/Admin/http-beta-organization-analytics-plugins-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.:** These plugins can appear under the `plugin_name` value `third-party`.
+- In [Get Connector Usage](../04-API-Reference/Admin/http-beta-organization-analytics-connectors-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., `individual_auth_distinct_user_count` and `managed_auth_distinct_user_count` can leave out some users of chats that the change reached, so they can be lower.
+- Other counts from the connector, skill, and plugin usage endpoints can be higher or lower.
+
+### November 17, 2026
+
+- We’ve launched [Linked billing](../04-API-Reference/Other/manage-claude-oauth-apps-organization-billing-connections.md) in beta with the `user-profiles-billing-2026-10-01` beta header. Your customers can now pay for the Claude usage in your app through their own Claude organization. Once a customer links their organization, set `billing_policy` on each `/v1/messages` or `/v1/chat/completions` request to choose who pays. In the Claude Console, customers can set a spend cap for your app or unlink your app. Linked billing works for customers whose organization pays Anthropic directly for API usage.
+
+### November 16, 2026
+
+- Text generated by Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 4.5, and Claude Haiku 4.5 carries Anthropic’s text watermark on supported platforms. [How Claude marks AI-generated content](../15-Claude-AI-Features/how-claude-marks-ai-generated-content.md) lists those platforms. If a request to one of these models sets `temperature`, `top_p`, or `top_k` to a non-default value, the text might not carry the watermark. See [Text watermark](../04-API-Reference/Guides/build-with-claude-text-watermark.md).
+- We’ve added two event types to [organization webhooks](../04-API-Reference/Other/manage-claude-organization-webhooks.md#encryption-key-events), which are in beta. We send `external_key.failed` when your key management service keeps refusing a customer-managed encryption key, and `external_key.recovered` when the key works again.
+
 ### November 12, 2026
 
 - We’ve launched [self-hosted Claude Managed Agents](../04-API-Reference/Other/managed-agents-self-hosted.md). You run the whole Managed Agents service, not only [self-hosted sandboxes](../04-API-Reference/Other/managed-agents-self-hosted-sandboxes.md), on your own infrastructure, and you store agents, sessions, and session history there. The server sends model requests to the provider that you choose, which is Anthropic by default. To request access, contact your Anthropic account team.
@@ -52,6 +95,10 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 - The [Compliance API](../04-API-Reference/Other/manage-claude-compliance-api.md) now includes Security posture data, in beta for Claude Enterprise organizations. The [Activity Feed](../04-API-Reference/Other/manage-claude-compliance-activity-feed.md) records changes to attestations on the **Security posture** page in claude.ai **Organization settings**. The `GET /v1/compliance/organizations/{organization_id}/security_posture` endpoint returns an organization’s current Security posture results. See [Security posture in the Compliance API](../04-API-Reference/Other/manage-claude-compliance-security-posture-overview.md).
 - You can now set up an IP allowlist for your organization in the Claude Console, in beta. Requests to covered services from addresses not on your list are refused, which limits where a leaked API key can be used. Add IPv4 and IPv6 addresses or CIDR ranges, up to 1,000 per organization. See [IP allowlisting](../04-API-Reference/Other/manage-claude-ip-allowlist.md) for what’s covered and how to set it up.
 - You can now sign a member of your Claude Enterprise (claude.ai) organization out of Claude everywhere with the Admin API. This capability is in beta. See the [Admin API reference](../04-API-Reference/Admin/http-beta-organization.md). The member stays in the organization and can sign in again. See [Sign a member out everywhere](../04-API-Reference/Other/manage-claude-user-management.md#sign-a-member-out-everywhere) for the beta header and what the request doesn’t end.
+
+### November 4, 2026
+
+- We’ve added [error codes](../04-API-Reference/Endpoints/errors.md#error-codes) to the SDK so you can handle one cause of an error without parsing the response body. Each API error now carries the API’s error code, message, and details, and each error code has its own exception class (in Go, a constant). To use error codes, update to the [latest version of the SDK](../04-API-Reference/Other/cli-sdks-libraries-overview.md#latest-versions). See [Handle errors](../04-API-Reference/Endpoints/handle-errors.md).
 
 ### November 3, 2026
 
@@ -390,8 +437,9 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### May 28, 2026
 
-- We’ve launched **Claude Opus 4.8** (
-  claude-opus-4-8
+- We’ve launched **Claude Opus 4.8** (`claude-opus-4-8`
+  ⁠
+  
   ), our most capable model. Claude Opus 4.8 supports a [1M token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md) by default on the Claude API, Amazon Bedrock, Google Cloud, and Microsoft Foundry, 128k max output tokens, and the same set of tools and platform features as Claude Opus 4.7. See the [migration guide](about-claude-models-migration-guide.md) for baseline settings, features, and migration guidance.
 - We’ve launched [mid-conversation system messages](../04-API-Reference/Guides/build-with-claude-mid-conversation-system-messages.md). On Claude Opus 4.8, you can send `role: "system"` messages after a user turn (subject to [placement rules](../04-API-Reference/Guides/build-with-claude-mid-conversation-system-messages.md#limitations)) in the `messages` array, preserving prompt cache hits when instructions change during a long-running session. No beta header is required.
 - The [`stop_details`](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response) field on refusal responses is now publicly documented; it returns a `category` (`cyber`, `bio`, or `null`) and a human-readable `explanation`, so your application can route different classes of refusal to the right next step. No beta header is required.
@@ -463,7 +511,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### April 23, 2026
 
-- Memory for Claude Managed Agents is now in beta under the standard `managed-agents-2026-04-01` header. See [Using agent memory](../04-API-Reference/Other/managed-agents-memory.md) for the full integration guide.
+- Memory for Claude Managed Agents is now available in beta under the standard `managed-agents-2026-04-01` header. See [Using agent memory](../04-API-Reference/Other/managed-agents-memory.md) for the full integration guide.
 
 ### April 20, 2026
 
@@ -471,7 +519,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### April 16, 2026
 
-- We’ve launched [Claude Opus 4.7](../19-Reference/claude-opus-4-7.md), our most capable model for complex reasoning and agentic coding, at the same \$5 / \$25 USD per MTok pricing as Opus 4.6. See [What’s new in Claude Opus 4.7](about-claude-models-whats-new-claude-4-7.md) for capability improvements, new features, and the updated tokenizer. Opus 4.7 includes API breaking changes versus Opus 4.6; see the [migration guide](about-claude-models-migration-guide.md) before upgrading.
+- We’ve [launched Claude Opus 4.7](../19-Reference/claude-opus-4-7.md), our most capable model for complex reasoning and agentic coding, at the same \$5 / \$25 USD per MTok pricing as Claude Opus 4.6. See [Claude Opus 4.7](models-opus-4-7-overview.md) for its specifications. Opus 4.7 includes an updated tokenizer and API breaking changes versus Opus 4.6; see [Migration guides](about-claude-models-migration-guide.md) before upgrading.
 - [Claude in Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md) is now open to all Amazon Bedrock customers. Claude Opus 4.7 and Claude Haiku 4.5 are available self-serve from the Bedrock console through the Messages API endpoint at `/anthropic/v1/messages`, in 27 AWS regions with global and regional endpoints.
 - We’ve launched [task budgets](../04-API-Reference/Guides/build-with-claude-task-budgets.md) in beta on Claude Opus 4.7. Give Claude an advisory token budget for a full agentic loop (thinking, tool calls, tool results, and output) and the model sees a running countdown, using it to prioritize work and finish gracefully as the budget is consumed. Include the `task-budgets-2026-03-13` beta header in your requests.
 - Claude Opus 4.7 supports [high-resolution image input](../04-API-Reference/Guides/build-with-claude-vision.md#high-resolution-image-support-on-claude-opus-4-7), raising the maximum image resolution from 1,568 to 2,576 pixels on the long edge for improved performance on computer use, screenshot understanding, and document analysis. High-resolution support is automatic and requires no beta header; images might use up to approximately 3x more image tokens than on prior models.
@@ -493,7 +541,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 ### April 7, 2026
 
 - We announced [Claude Mythos Preview](../22-Safety-Policy/glasswing.md) is available as a gated research preview for defensive cybersecurity work as part of [Project Glasswing](../22-Safety-Policy/glasswing.md). Access is invitation-only.
-- The [Messages API](../04-API-Reference/Endpoints/messages.md) is now available on Amazon Bedrock as a research preview. The new Claude in Amazon Bedrock endpoint at `/anthropic/v1/messages` uses the same request shape as the first-party Claude API and runs on AWS-managed infrastructure with zero operator access. Available in `us-east-1`; contact your Anthropic account executive to request access. Learn more in [Claude in Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md).
+- The [Messages API](../04-API-Reference/Endpoints/messages.md) is now available on Amazon Bedrock in research preview. The new Claude in Amazon Bedrock endpoint at `/anthropic/v1/messages` uses the same request shape as the first-party Claude API and runs on AWS-managed infrastructure with zero operator access. It’s available in `us-east-1`. Contact your Anthropic account executive to request access. Learn more in [Claude in Amazon Bedrock (`bedrock-mantle`)](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md).
 
 ### March 30, 2026
 
@@ -516,24 +564,24 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### February 19, 2026
 
-- We’ve launched **automatic caching** for the Messages API. Add a single `cache_control` field to your request body and the system automatically caches the last cacheable block, moving the cache point forward as conversations grow. No manual breakpoint management required. Works alongside existing block-level cache control for fine-grained optimization. Available on the Claude API and Microsoft Foundry (preview). Learn more in [Automatic caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#automatic-caching).
+- We’ve launched **automatic caching** for the Messages API. Add a single `cache_control` field to your request body and the system automatically caches the last cacheable block, moving the cache point forward as conversations grow. No manual breakpoint management required. Works alongside existing block-level cache control for fine-grained optimization. Available on the Claude API and Microsoft Foundry. Learn more in [Automatic caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#automatic-caching).
 - We’ve retired the Claude Sonnet 3.7 model (`claude-3-7-sonnet-20250219`) and the Claude Haiku 3.5 model (`claude-3-5-haiku-20241022`). All requests to Claude Sonnet 3.7 will now return an error. Requests to Claude Haiku 3.5 on the Claude API will now return an error; it remains available on Amazon Bedrock and Google Cloud. We recommend upgrading to [Claude Sonnet 4.6](about-claude-models-overview.md#latest-models-comparison) and [Claude Haiku 4.5](about-claude-models-overview.md#latest-models-comparison) respectively. Researchers can request ongoing access through the [External Researcher Access Program](../15-Claude-AI-Features/what-is-the-external-researcher-access-program.md).
 - We announced the deprecation of the Claude Haiku 3 model (`claude-3-haiku-20240307`), with retirement scheduled for April 20, 2026. We recommend migrating to [Claude Haiku 4.5](about-claude-models-overview.md#latest-models-comparison). Read more in [Model deprecations](about-claude-model-deprecations.md).
 
 ### February 17, 2026
 
-- We’ve [launched Claude Sonnet 4.6](../19-Reference/claude-sonnet-4-6.md), our latest balanced model combining speed and intelligence for everyday tasks. Sonnet 4.6 delivers improved agentic search performance while consuming fewer tokens. Sonnet 4.6 supports [extended thinking](../04-API-Reference/Guides/build-with-claude-extended-thinking.md) and a [1M token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md) (beta). See [Models & Pricing](about-claude-models-overview.md) for details.
+- We’ve [launched Claude Sonnet 4.6](../19-Reference/claude-sonnet-4-6.md), our latest balanced model combining speed and intelligence for everyday tasks. Sonnet 4.6 delivers improved agentic search performance while consuming fewer tokens. Sonnet 4.6 supports [extended thinking](../04-API-Reference/Guides/build-with-claude-extended-thinking.md) and a [1M token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md), which is in beta. See [Models overview](about-claude-models-overview.md) for details.
 - API [code execution](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) is now **free when used with web search or web fetch**. Sandboxed code execution improves model capability and token efficiency. See the [pricing details](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md#usage-and-pricing) for standalone usage.
 - The [web search tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-search-tool.md) and [programmatic tool calling](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md) are available with no beta header required. Web search and web fetch now support [dynamic filtering](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-search-tool.md#dynamic-filtering), which uses code execution to filter results before they reach the context window for better performance and reduced token cost.
 - The [code execution tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md), [web fetch tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md), [tool search tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md), [tool use examples](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#providing-tool-use-examples), and [memory tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-memory-tool.md) no longer require a beta header.
 
 ### February 7, 2026
 
-- We’ve launched [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) in research preview for Opus 4.6, providing significantly faster output token generation through the `speed` parameter. Fast mode is up to 2.5x as fast at premium pricing. Interested customers should join the [waitlist](https://claude.com/fast-mode).
+- We’ve launched [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) in research preview for Claude Opus 4.6, providing significantly faster output token generation through the `speed` parameter. Fast mode is up to 2.5x as fast at premium pricing. Interested customers should join the [fast mode waitlist](https://claude.com/fast-mode).
 
 ### February 5, 2026
 
-- We’ve [launched Claude Opus 4.6](../19-Reference/claude-opus-4-6.md), our most intelligent model for complex agentic tasks and long-horizon work. Opus 4.6 recommends [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) (`thinking: {type: "adaptive"}`); manual thinking (`type: "enabled"` with `budget_tokens`) is deprecated. Opus 4.6 does not support prefilling assistant messages. Learn more in [What’s new in Claude 4.6](about-claude-models-whats-new-claude-4-6.md).
+- We’ve [launched Claude Opus 4.6](../19-Reference/claude-opus-4-6.md), our most intelligent model for complex agentic tasks and long-horizon work. For Opus 4.6, we recommend [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) (`thinking: {type: "adaptive"}`); manual thinking (`type: "enabled"` with `budget_tokens`) is deprecated. Opus 4.6 does not support prefilling assistant messages. Learn more in [Claude Opus 4.6](models-opus-4-6-overview.md).
 - The [effort parameter](../04-API-Reference/Guides/build-with-claude-effort.md) no longer requires a beta header and now supports Claude Opus 4.6. Effort replaces `budget_tokens` for controlling thinking depth on new models.
 - We’ve launched the [compaction API](../04-API-Reference/Guides/build-with-claude-compaction-threshold.md) in beta, providing server-side context summarization for effectively infinite conversations. Available on Opus 4.6.
 - We’ve introduced [data residency controls](../04-API-Reference/Other/manage-claude-data-residency.md), allowing you to specify where model inference runs with the `inference_geo` parameter. US-only inference is available at 1.1x pricing for models released after February 1, 2026.
@@ -564,7 +612,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 - We’ve [launched Claude Opus 4.5](../19-Reference/claude-opus-4-5.md), our most intelligent model combining maximum capability with practical performance. Ideal for complex specialized tasks, professional software engineering, and advanced agents. Features step-change improvements in vision, coding, and computer use at a more accessible price point than previous Opus models. Learn more in [Models overview](about-claude-models-overview.md).
 - We’ve launched [programmatic tool calling](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md) in beta, allowing Claude to call tools from within code execution to reduce latency and token usage in multi-tool workflows.
-- We’ve launched the [tool search tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md) in beta, enabling Claude to dynamically discover and load tools on-demand from large tool catalogs.
+- We’ve launched the [tool search tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md) in beta, enabling Claude to dynamically discover and load tools on demand from large tool catalogs.
 - We’ve launched the [effort parameter](../04-API-Reference/Guides/build-with-claude-effort.md) in beta for Claude Opus 4.5, allowing you to control token usage by trading off between response thoroughness and efficiency.
 - We’ve added [client-side compaction](../04-API-Reference/Guides/build-with-claude-context-editing.md#client-side-compaction-sdk) to our Python and TypeScript SDKs, automatically managing conversation context through summarization when using `tool_runner`.
 
@@ -593,10 +641,10 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 ### October 16, 2025
 
 - We’ve [launched Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) (`skills-2025-10-02` beta), a new way to extend Claude’s capabilities. Skills are organized folders of instructions, scripts, and resources that Claude loads dynamically to perform specialized tasks. The initial release includes:
-  - **Anthropic-managed Skills:** Pre-built Skills for working with PowerPoint (.pptx), Excel (.xlsx), Word (.docx), and PDF files
-  - **Custom Skills:** Upload your own Skills through the Skills API (`/v1/skills` endpoints) to package domain expertise and organizational workflows
-  - Skills require the [code execution tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) to be enabled
-  - Learn more in [Agent Skills](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-overview.md) and [API reference](../04-API-Reference/Endpoints/skills-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.
+  - **Anthropic-managed Skills:** Prebuilt Skills for working with PowerPoint (.pptx), Excel (.xlsx), Word (.docx), and PDF files.
+  - **Custom Skills:** Upload your own Skills through the Skills API (`/v1/skills` endpoints) to package domain expertise and organizational workflows.
+  - Skills require the [code execution tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) to be enabled.
+  - Learn more in [Agent Skills](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-overview.md) and the [Create Skill](../04-API-Reference/Endpoints/skills-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. API reference.
 
 ### October 15, 2025
 
@@ -604,9 +652,9 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### September 29, 2025
 
-- We’ve launched [Claude Sonnet 4.5](../19-Reference/claude-sonnet-4-5.md), our best model for complex agents and coding, with the highest intelligence across most tasks. Learn more in the [models overview](about-claude-models-overview.md).
-- We’ve introduced [global endpoint pricing](../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing) for Amazon Bedrock and Vertex AI. The Claude API (1P) pricing is unaffected.
-- We’ve introduced a new stop reason `model_context_window_exceeded` that allows you to request the maximum possible tokens without calculating input size. Learn more in [Handling stop reasons](../04-API-Reference/Guides/build-with-claude-handling-stop-reasons.md).
+- We’ve launched [Claude Sonnet 4.5](../19-Reference/claude-sonnet-4-5.md), our best model for complex agents and coding, with the highest intelligence across most tasks. Learn more in [Models overview](about-claude-models-overview.md).
+- We’ve introduced [global endpoint pricing](../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing) for Amazon Bedrock and Vertex AI. Claude API pricing is unaffected.
+- We’ve introduced a new stop reason `model_context_window_exceeded` that allows you to request the maximum possible tokens without calculating input size. Learn more in [Stop reasons and fallback](../04-API-Reference/Guides/build-with-claude-handling-stop-reasons.md).
 - We’ve launched the memory tool in beta, enabling Claude to store and consult information across conversations. Learn more in [Memory tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-memory-tool.md).
 - We’ve launched context editing in beta, providing strategies to automatically manage conversation context. The initial release supports clearing older tool results and calls when approaching token limits. Learn more in [Context editing](../04-API-Reference/Guides/build-with-claude-context-editing.md).
 
@@ -617,19 +665,19 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 ### September 16, 2025
 
 - We’ve unified our developer offerings under the Claude brand. You should see updated naming and URLs across our platform and documentation, but **our developer interfaces will remain the same**. Here are some notable changes:
-  - Claude Console ([console.anthropic.com](https://console.anthropic.com)) → Claude Console ([platform.claude.com](../04-API-Reference/Other/playground.md)). The console will be available at both URLs until January 12, 2026. After that date, [console.anthropic.com](https://console.anthropic.com) will automatically redirect to [platform.claude.com](../04-API-Reference/Other/playground.md).
-  - Anthropic Docs ([docs.anthropic.com](../04-API-Reference/Other/playground.md)) → Claude Docs ([docs.claude.com](https://docs.claude.com))
-  - Anthropic Help Center ([support.anthropic.com](https://support.anthropic.com)) → Claude Help Center ([support.claude.com](https://support.claude.com))
+  - Anthropic Console ([console.anthropic.com](https://console.anthropic.com)) → Claude Console ([platform.claude.com](../04-API-Reference/Other/playground.md)). The Claude Console will be available at both URLs until January 12, 2026. After that date, [console.anthropic.com](https://console.anthropic.com) will automatically redirect to [platform.claude.com](../04-API-Reference/Other/playground.md).
+  - Anthropic Docs ([docs.anthropic.com](../04-API-Reference/Other/playground.md)) → Claude Docs ([docs.claude.com](https://docs.claude.com)).
+  - Anthropic Help Center ([support.anthropic.com](https://support.anthropic.com)) → Claude Help Center ([support.claude.com](https://support.claude.com)).
   - API endpoints, headers, environment variables, and SDKs remain the same. Your existing integrations will continue working without any changes.
 
 ### September 10, 2025
 
-- We’ve launched the web fetch tool in beta, allowing Claude to retrieve full content from specified web pages and PDF documents. Learn more in [Web fetch tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md).
+- We’ve launched the web fetch tool in beta, allowing Claude to retrieve full content from specified webpages and PDF documents. Learn more in [Web fetch tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md).
 - We’ve launched the [Claude Code Analytics API](../04-API-Reference/Other/manage-claude-claude-code-analytics-api.md), enabling organizations to programmatically access daily aggregated usage metrics for Claude Code, including productivity metrics, tool usage statistics, and cost data.
 
 ### September 8, 2025
 
-- We launched a beta version of the [C# SDK](https://github.com/anthropics/anthropic-sdk-csharp).
+- We launched the [C# SDK](https://github.com/anthropics/anthropic-sdk-csharp) in beta.
 
 ### September 5, 2025
 
@@ -641,11 +689,11 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### September 2, 2025
 
-- We’ve launched v2 of the [Code Execution Tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) in beta, replacing the original Python-only tool with Bash command execution and direct file manipulation capabilities, including writing code in other languages.
+- We’ve launched v2 of the [code execution tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) in beta, replacing the original Python-only tool with Bash command execution and direct file manipulation capabilities, including writing code in other languages.
 
 ### August 27, 2025
 
-- We launched a beta version of the [PHP SDK](https://github.com/anthropics/anthropic-sdk-php).
+- We launched the [PHP SDK](https://github.com/anthropics/anthropic-sdk-php) in beta.
 
 ### August 26, 2025
 
@@ -658,7 +706,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### August 18, 2025
 
-- We’ve released the [Usage & Cost API](../04-API-Reference/Other/manage-claude-usage-cost-api.md), allowing administrators to programmatically monitor their organization’s usage and cost data.
+- We’ve released the [Usage and Cost API](../04-API-Reference/Other/manage-claude-usage-cost-api.md), allowing administrators to programmatically monitor their organization’s usage and cost data.
 - We’ve added a new endpoint to the Admin API for retrieving organization information. For details, see the [Organization Info Admin API reference](../04-API-Reference/Admin/beta-organization-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return..
 
 ### August 13, 2025
@@ -680,7 +728,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### August 5, 2025
 
-- We’ve launched [Claude Opus 4.1](../19-Reference/claude-opus-4-1.md), an incremental update to Claude Opus 4 with enhanced capabilities and performance improvements. Opus 4.1 does not allow both `temperature` and `top_p` parameters to be specified. Use only one. Learn more in [Models overview](about-claude-models-overview.md).
+- We’ve launched [Claude Opus 4.1](../19-Reference/claude-opus-4-1.md), an incremental update to Claude Opus 4 with enhanced capabilities and performance improvements. On Opus 4.1, you can specify `temperature` or `top_p`, but not both. Learn more in [Models overview](about-claude-models-overview.md).
 
 ### July 28, 2025
 
@@ -712,7 +760,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### June 11, 2025
 
-- We’ve launched [fine-grained tool streaming](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md) in beta, a feature that enables Claude to stream tool use parameters without buffering / JSON validation. To enable fine-grained tool streaming, use the [beta header](../04-API-Reference/Endpoints/beta-headers.md) `fine-grained-tool-streaming-2025-05-14`.
+- We’ve launched [fine-grained tool streaming](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md) in beta, a feature that enables Claude to stream tool use parameters without buffering or JSON validation. To enable fine-grained tool streaming, use the [beta header](../04-API-Reference/Endpoints/beta-headers.md) `fine-grained-tool-streaming-2025-05-14`.
 
 ### May 22, 2025
 
@@ -720,7 +768,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 - The default behavior of [extended thinking](../04-API-Reference/Guides/build-with-claude-extended-thinking.md) in Claude 4 models returns a summary of Claude’s full thinking process, with the full thinking encrypted and returned in the `signature` field of `thinking` block output.
 - We’ve launched [interleaved thinking](../04-API-Reference/Guides/build-with-claude-thinking.md#interleaved-thinking) in beta, a feature that enables Claude to think in between tool calls. To enable interleaved thinking, use the [beta header](../04-API-Reference/Endpoints/beta-headers.md) `interleaved-thinking-2025-05-14`.
 - We’ve launched the [Files API](../04-API-Reference/Guides/build-with-claude-files.md) in beta, enabling you to upload files and reference them in the Messages API and code execution tool.
-- We’ve launched the [Code execution tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) in beta, a tool that enables Claude to execute Python code in a secure, sandboxed environment.
+- We’ve launched the [code execution tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) in beta, a tool that enables Claude to run Python code in a secure, sandboxed environment.
 - We’ve launched the [MCP connector](../04-API-Reference/Agents-Tools/agents-and-tools-mcp-connector.md) in beta, a feature that allows you to connect to remote MCP servers directly from the Messages API.
 - To increase answer quality and decrease tool errors, we’ve changed the default value for the `top_p` [nucleus sampling](https://en.wikipedia.org/wiki/Top-p_sampling) parameter in the Messages API from 0.999 to 0.99 for all models. To revert this change, set `top_p` to 0.999. Additionally, when extended thinking is enabled, you can now set `top_p` to values between 0.95 and 1.
 - Our [Go SDK](https://github.com/anthropics/anthropic-sdk-go) has moved from beta to its first stable release.
@@ -736,11 +784,11 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### May 1, 2025
 
-- Cache control must now be specified directly in the parent `content` block of `tool_result` and `document.source`. For backwards compatibility, if cache control is detected on the last block in `tool_result.content` or `document.source.content`, it will be automatically applied to the parent block instead. Cache control on any other blocks within `tool_result.content` and `document.source.content` will result in a validation error.
+- You must now specify cache control directly in the parent `content` block of `tool_result` and `document.source`. For backward compatibility, if the API detects cache control on the last block in `tool_result.content` or `document.source.content`, it will automatically apply that cache control to the parent block instead. Cache control on any other blocks within `tool_result.content` and `document.source.content` will result in a validation error.
 
 ### April 9, 2025
 
-- We launched a beta version of the [Ruby SDK](https://github.com/anthropics/anthropic-sdk-ruby).
+- We launched the [Ruby SDK](https://github.com/anthropics/anthropic-sdk-ruby) in beta.
 
 ### March 31, 2025
 
@@ -751,18 +799,20 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 - We’ve added URL source blocks for images and PDFs in the Messages API. You can now reference images and PDFs directly through a URL instead of having to base64-encode them. Learn more in [Vision](../04-API-Reference/Guides/build-with-claude-vision.md) and [PDF support](../04-API-Reference/Guides/build-with-claude-pdf-support.md).
 - We’ve added support for a `none` option to the `tool_choice` parameter in the Messages API that prevents Claude from calling any tools. Additionally, you’re no longer required to provide any `tools` when including `tool_use` and `tool_result` blocks.
-- We’ve launched an OpenAI-compatible API endpoint, allowing you to test Claude models by changing just your API key, base URL, and model name in existing OpenAI integrations. This compatibility layer supports core chat completions functionality. Learn more in [OpenAI SDK compatibility](../04-API-Reference/Other/cli-sdks-libraries-libraries-openai-sdk.md).
+- We’ve launched an OpenAI-compatible API endpoint, allowing you to test Claude models by changing only your API key, base URL, and model name in existing OpenAI integrations. This compatibility layer supports core chat completions functionality. Learn more in [OpenAI SDK compatibility](../04-API-Reference/Other/cli-sdks-libraries-libraries-openai-sdk.md).
 
 ### February 24, 2025
 
 - We’ve launched [Claude Sonnet 3.7](../19-Reference/claude-3-7-sonnet.md), our most intelligent model yet. Claude Sonnet 3.7 can produce near-instant responses or show its extended thinking step-by-step. One model, two ways to think. Learn more about all Claude models in [Models overview](about-claude-models-overview.md).
-- We’ve added vision support to Claude Haiku 3.5, enabling the model to analyze and understand images.
+- We’ve added vision support to Claude Haiku 3.5, enabling the model to analyze images.
 - We’ve released a token-efficient tool use implementation, improving overall performance when using tools with Claude. Learn more in [Tool use with Claude](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-overview.md).
 - We’ve changed the default temperature in the [Console](https://console.anthropic.com/workbench) for new prompts from 0 to 1 for consistency with the default temperature in the API. Existing saved prompts are unchanged.
-- We’ve released updated versions of our tools that decouple the text edit and bash tools from the computer use system prompt:
-  - `bash_20250124`: Same functionality as previous version but is independent from computer use. Does not require a beta header.
-  - `text_editor_20250124`: Same functionality as previous version but is independent from computer use. Does not require a beta header.
-  - `computer_20250124`: Updated computer use tool with new command options including `hold_key`, `left_mouse_down`, `left_mouse_up`, `scroll`, `triple_click`, and `wait`. This tool requires the `computer-use-2025-01-24` anthropic-beta header. Learn more in [Tool use with Claude](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-overview.md).
+- We’ve released updated versions of our tools that decouple the text editor and bash tools from the computer use system prompt:
+  - `bash_20250124`: Same functionality as the previous version, but independent of computer use. Does not require a beta header.
+  - `text_editor_20250124`: Same functionality as the previous version, but independent of computer use. Does not require a beta header.
+  - `computer_20250124`: Updated computer use tool with new command options including `hold_key`, `left_mouse_down`, `left_mouse_up`, `scroll`, `triple_click`, and `wait`. This tool requires the `computer-use-2025-01-24` beta header.
+
+  Learn more in [Tool use with Claude](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-overview.md).
 
 ### February 10, 2025
 
@@ -774,7 +824,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### January 23, 2025
 
-- We’ve launched citations capability in the API, allowing Claude to provide source attribution for information. Learn more in [Citations](../04-API-Reference/Guides/build-with-claude-citations.md).
+- We’ve launched the citations capability in the API, allowing Claude to provide source attribution for information. Learn more in [Citations](../04-API-Reference/Guides/build-with-claude-citations.md).
 - We’ve added support for plain text documents and custom content documents in the Messages API.
 
 ### January 21, 2025
@@ -797,10 +847,10 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 ### December 17, 2024
 
 - The following features are now available in the Claude API without a beta header:
-  - [Models API](../04-API-Reference/Endpoints/models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.: Query available models, validate model IDs, and resolve [model aliases](about-claude-models-overview.md) to their canonical model IDs.
-  - [Message Batches API](../04-API-Reference/Guides/build-with-claude-batch-processing.md): Process large batches of messages asynchronously at 50% of the standard API cost.
-  - [Token counting API](../04-API-Reference/Guides/build-with-claude-token-counting.md): Calculate token counts for Messages before sending them to Claude.
-  - [Prompt Caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md): Reduce costs by up to 90% and latency by up to 80% by caching and reusing prompt content.
+  - [Models API](../04-API-Reference/Endpoints/models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.: Query available models, validate model IDs, and resolve [model aliases](about-claude-models-model-ids-and-versions.md) to their canonical model IDs.
+  - [Message Batches API](../04-API-Reference/Guides/build-with-claude-batch-processing.md): Process large batches of messages asynchronously at 50 percent of the standard API cost.
+  - [Token counting API](../04-API-Reference/Guides/build-with-claude-token-counting.md): Calculate token counts for messages before sending them to Claude.
+  - [Prompt caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md): Reduce costs by up to 90 percent and latency by up to 80 percent by caching and reusing prompt content.
   - [PDF support](../04-API-Reference/Guides/build-with-claude-pdf-support.md): Process PDFs to analyze both text and visual content within documents.
 - We also released new official SDKs:
   - [Java SDK](https://github.com/anthropics/anthropic-sdk-java) (alpha)
@@ -844,7 +894,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### October 8, 2024
 
-- The Message Batches API is now available in beta. Process large batches of queries asynchronously in the Claude API for 50% less cost. Read more in [Batch processing](../04-API-Reference/Guides/build-with-claude-batch-processing.md).
+- The Message Batches API is now available in beta. Process large batches of queries asynchronously in the Claude API for 50 percent less cost. Read more in [Batch processing](../04-API-Reference/Guides/build-with-claude-batch-processing.md).
 - We’ve loosened restrictions on the ordering of `user`/`assistant` turns in our Messages API. Consecutive `user`/`assistant` messages will be combined into a single message instead of erroring, and we no longer require the first input message to be a `user` message.
 - We’ve deprecated the Build and Scale plans in favor of a standard feature suite (formerly referred to as Build), along with additional features that are available through sales. Read more in our [API pricing information](https://claude.com/platform/api).
 
@@ -866,11 +916,11 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### August 19, 2024
 
-- 8,192-token outputs on Claude Sonnet 3.5 are out of beta and no longer require the `max-tokens-3-5-sonnet-2024-07-15` header.
+- Outputs of 8,192 tokens on Claude Sonnet 3.5 are out of beta and no longer require the `max-tokens-3-5-sonnet-2024-07-15` header.
 
 ### August 14, 2024
 
-- [Prompt caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) is now available as a beta feature in the Claude API. Cache and re-use prompts to reduce latency by up to 80% and costs by up to 90%.
+- [Prompt caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) is now available as a beta feature in the Claude API. Cache and reuse prompts to reduce latency by up to 80 percent and costs by up to 90 percent.
 
 ### July 15, 2024
 

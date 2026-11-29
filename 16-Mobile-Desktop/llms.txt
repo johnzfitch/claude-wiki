@@ -6,8 +6,8 @@
 
 ## Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10302511-access-claude-for-ios-on-your-lock-screen-control-center-and-action-button
-Path: 16-Mobile-Desktop/access-claude-for-ios-on-your-lock-screen-control-center-and-action-button.md
+Source: https://support.claude.com/en/articles/10302511-accessing-claude-app-on-ios-lock-screen-control-center-and-action-button
+Path: 16-Mobile-Desktop/accessing-claude-app-on-ios-lock-screen-control-center-and-action-button.md
 
 # Access Claude for iOS on your Lock Screen, Control Center, and Action button
 
@@ -137,8 +137,6 @@ Path: 16-Mobile-Desktop/deploy-claude-desktop-for-windows.md
 
 # Deploy Claude Desktop for Windows
 
-Updated today
-
 
 Administrators on Team or Enterprise plans can deploy Claude Desktop automatically across their organization to manage installations and updates centrally. We offer MSIX packages for Windows deployments via Microsoft Intune, SCCM, Group Policy, or PowerShell.
 
@@ -200,7 +198,7 @@ Claude Desktop can be deployed through various enterprise software distribution 
 
 By default, Claude Desktop checks for updates approximately every four hours and applies them automatically—independent of the version your MDM has assigned. To keep the in-app updater and your MDM from conflicting, choose one of these approaches before you deploy:
 
-**Option 1: Your MDM manages versions.** Set the `disableAutoUpdates` policy to `1` and push new MSIX builds through your MDM on your own schedule. See **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)** for the policy location.
+**Option 1: Your MDM manages versions.** Set the `disableAutoUpdates` policy to `1` and push new MSIX builds through your MDM on your own schedule. See **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)** for the policy location.
 
 **Option 2: Claude Desktop manages versions.** Leave `disableAutoUpdates` unset. Deploy the MSIX once via a Win32-wrapped `Add-AppxProvisionedPackage` install, then use a custom detection script that checks `Get-AppxPackage -Name Claude` for a version greater than or equal to the one you provisioned. This keeps your MDM reporting **Installed** after the app self-updates. If no Claude policy is set on the computer, users can also switch to the Latest release channel. Learn more about **[choosing a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde)**.
 
@@ -280,6 +278,7 @@ Back to top
 - [Requirements](#requirements)
   - [Choose which Xcode the simulator pane uses](#choose-which-xcode-the-simulator-pane-uses)
 - [Run your app in the simulator](#run-your-app-in-the-simulator)
+  - [Open the simulator pane yourself](#open-the-simulator-pane-yourself)
 - [Control the simulator yourself](#control-the-simulator-yourself)
   - [Minimize or close the simulator pane](#minimize-or-close-the-simulator-pane)
 - [How sessions manage devices](#how-sessions-manage-devices)
@@ -360,7 +359,11 @@ Watch the app in the simulator pane
 
 When the app launches in a simulator, the iOS Simulator pane opens next to the conversation. The first time Claude uses a device, the desktop app asks you to allow it; see [Grant Claude access to a device](#grant-claude-access-to-a-device). Claude installs the app, taps through it, and reads the screen to verify its own changes while you watch.
 
-When your request is about seeing the app, for example “does the new screen look right?”, Claude starts a simulator before it begins the work. After Claude fixes a bug or changes a screen, ask it to verify the change. The simulator pane shows whichever device the app actually launched in. To test on a specific device, name it in your request, for example “run it on the iPhone SE simulator”, and Claude targets that device when it builds and launches. A device Claude boots also appears in Apple’s Simulator app, or in Device Hub on Xcode 27. Claude can install the app on a device you already have booted. You can also open the simulator pane yourself. Once the session has a simulator attached or Claude Code detects iOS app work, an **iOS Simulator** button appears in the session’s title bar. If the pane isn’t showing a device yet, click **Attach simulator**, or pick a specific device from the device menu next to it; picking a shut-down device boots it. If Xcode or its simulators are missing, the pane shows the setup steps instead and checks them off as you complete them.
+When your request is about seeing the app, for example “does the new screen look right?”, Claude starts a simulator before it begins the work. After Claude fixes a bug or changes a screen, ask it to verify the change. The simulator pane shows whichever device the app actually launched in. To test on a specific device, name it in your request, for example “run it on the iPhone SE simulator”, and Claude targets that device when it builds and launches. A device Claude boots also appears in Apple’s Simulator app, or in Device Hub on Xcode 27. Claude can install the app on a device you already have booted.
+
+### [](#open-the-simulator-pane-yourself)Open the simulator pane yourself
+
+Once the session has a simulator attached or Claude Code detects iOS app work, select **iOS Simulator** in the session’s title bar or [side panel](desktop.md#arrange-your-workspace). If the pane isn’t showing a device yet, click **Attach simulator**, or pick a specific device from the device menu next to it; picking a shut-down device boots it. If Xcode or its simulators are missing, the pane shows the setup steps instead and checks them off as you complete them.
 
 ## [](#control-the-simulator-yourself)Control the simulator yourself
 
@@ -380,7 +383,7 @@ If the pane shows a **Display** menu, use it to tune the video stream from the s
 You can minimize or close the simulator pane, and Claude can still use the device either way.
 
 - If you minimize the pane, the device stays in view at a small size. To minimize the pane or expand it again, see [Minimize a pane](desktop.md#minimize-a-pane).
-- If you close the full-size or minimized pane, the device stays attached and running. To show the device again, click **iOS Simulator** in the session’s title bar.
+- If you close the full-size or minimized pane, the device stays attached and running. To show the device again, [reopen the pane](#open-the-simulator-pane-yourself).
 
 ## [](#how-sessions-manage-devices)How sessions manage devices
 
@@ -388,7 +391,7 @@ If your prompt doesn’t name a simulator, Claude uses one that’s already runn
 
 ## [](#grant-claude-access-to-a-device)Grant Claude access to a device
 
-Claude asks for your consent before it controls a device, while building or launching the app or opening a URL on it follows your session’s permission mode. You or your organization can also turn Claude’s access off entirely.
+Claude asks for your consent before it controls a device, while building or launching the app or opening a URL on it follows your session’s permission mode. To remove Claude’s access entirely, [turn off simulator access](#turn-off-simulator-access).
 
 ### [](#allow-a-device-the-first-time)Allow a device the first time
 
@@ -466,6 +469,12 @@ Xcode is installed but has no iOS simulators to list. The simulator pane shows t
 - [Run a session in its own worktree](desktop.md#run-a-session-in-its-own-worktree): how sessions isolate changes
 - [Get started with Claude Code Desktop](desktop-quickstart.md)
 
+
+Scheduled tasks
+
+
+Mobile
+
 ---
 
 ## Claude Desktop on Linux (beta) - Claude Code Docs
@@ -503,22 +512,16 @@ Copy pageCopy page
 
 Linux support for the Claude desktop app is in beta.
 
-The desktop app on Linux gives you the same Chat, Cowork, and Claude Code experience as on macOS and Windows: parallel sessions, visual diff review, an integrated terminal and editor, and live app preview. See [Use Claude Code Desktop](desktop.md) for the feature reference.
+The desktop app on Linux gives you Chat, [Cowork](#cowork-requirements), and Claude Code. In the desktop app, Claude Code has parallel sessions, visual diff review, an integrated terminal and editor, and live app preview. See [Use Claude Code Desktop](desktop.md) for the feature reference.
 
-
-[​](#requirements)
-
-Requirements
+## [](#requirements)Requirements
 
 - A Debian-based distribution: Ubuntu 22.04 or later, or Debian 12 or later
 - x86_64 or arm64
 
 Other Debian-based distributions that meet these requirements may work but aren’t officially tested. On distributions that aren’t Debian-based, such as Fedora or Arch, run the [CLI](../01-Getting-Started/setup.md#system-requirements) instead. If you work on Windows with WSL 2, install the Windows desktop app and run sessions inside your distribution; see [Claude Code Desktop in WSL](desktop-wsl.md).
 
-
-[​](#cowork-requirements)
-
-Cowork requirements
+### [](#cowork-requirements)Cowork requirements
 
 Cowork is the part of the desktop app for [Dispatch and longer agentic work](https://claude.com/docs/cowork/overview). On Linux, Cowork runs those tasks in a virtual machine that the desktop app hosts with QEMU and KVM. To use Cowork, your machine needs:
 
@@ -528,10 +531,7 @@ Cowork is the part of the desktop app for [Dispatch and longer agentic work](htt
 
 The app checks these requirements once at launch: restart it after installing packages, and log out and back in after joining the group. If `/dev/vhost-vsock` is missing and your running kernel has no module directory under `/lib/modules`, Cowork reports that the kernel doesn’t include the virtualization support Cowork needs and that it can’t be added manually. This combination is common on ChromeOS and in container-based Linux environments.
 
-
-[​](#install)
-
-Install
+## [](#install)Install
 
 Install from Anthropic’s apt repository so that updates arrive through your system’s regular package updates. Open a terminal and run the commands in each step.
 
@@ -577,10 +577,7 @@ Launch and sign in
 
 Launch **Claude** from your application launcher, or run `claude-desktop` from a terminal, and sign in with your Anthropic account.The Linux app signs in the same way as on macOS and Windows: with a claude.ai subscription, or through your organization’s SSO. To use Desktop with a Claude API key, Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or an LLM gateway instead, see [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview). For proxy servers and custom certificate authorities in those deployments, see [network configuration](../13-Enterprise-Admin/network-config.md).
 
-
-[​](#install-from-a-downloaded-file)
-
-Install from a downloaded file
+### [](#install-from-a-downloaded-file)Install from a downloaded file
 
 If you can’t install through the apt repository, download the `.deb` package directly from the repository’s package pool. This command looks up the newest package for your architecture in the repository index, then downloads it to the current directory:
 
@@ -596,10 +593,7 @@ sudo apt install ./claude-desktop_*.deb
 
 If apt reports `E: Unsupported file ./claude-desktop_*.deb given on commandline`, the pattern didn’t match a `.deb` file in the current directory. Confirm the download completed, then run the command again from the directory that contains the file. The `.deb` contains Anthropic’s signing key and installs it at `/usr/share/keyrings/claude-desktop-archive-keyring.asc`, so you don’t need to download the key yourself. Unless you turned registration off with `CLAUDE_DESKTOP_ADD_REPO`, the package also registers the apt repository at `/etc/apt/sources.list.d/claude-desktop.list`, so future updates arrive with your system’s [regular package updates](#update).
 
-
-[​](#update)
-
-Update
+## [](#update)Update
 
 The desktop app doesn’t update itself on Linux. Updates arrive with your system’s regular package updates:
 
@@ -609,10 +603,7 @@ sudo apt update && sudo apt upgrade
 
 Your distribution’s graphical software updater will also pick up new versions.
 
-
-[​](#uninstall)
-
-Uninstall
+## [](#uninstall)Uninstall
 
 ```python
 sudo apt remove claude-desktop
@@ -624,15 +615,9 @@ Uninstalling the package also removes the repository entry and signing key it re
 sudo rm /etc/apt/sources.list.d/claude-desktop.list
 ```
 
+## [](#troubleshoot)Troubleshoot
 
-[​](#troubleshoot)
-
-Troubleshoot
-
-
-[​](#unable-to-locate-package-claude-desktop)
-
-Unable to locate package claude-desktop
+### [](#unable-to-locate-package-claude-desktop)Unable to locate package claude-desktop
 
 If `sudo apt install claude-desktop` fails with `E: Unable to locate package claude-desktop`, apt didn’t find the repository you added. Check the following:
 
@@ -643,27 +628,18 @@ If `sudo apt install claude-desktop` fails with `E: Unable to locate package cla
 
 If the repository is in place and reachable and the package is still not found, [install from a downloaded file](#install-from-a-downloaded-file) instead.
 
-
-[​](#unmet-dependencies)
-
-Unmet dependencies
+### [](#unmet-dependencies)Unmet dependencies
 
 If `apt` stops with `The following packages have unmet dependencies` or `Unsatisfied dependencies`, read which dependency it names:
 
 - `libc6 (>= 2.34)`: your distribution is older than the package supports. Ubuntu 20.04 ships `libc6` 2.31. Upgrade to Ubuntu 22.04 or later, or Debian 12 or later.
 - All missing dependencies show `not installable` with an `:amd64` or `:arm64` suffix: you downloaded the `.deb` for a different architecture than your machine’s. Run `dpkg --print-architecture` and download the matching `.deb`, or [install from the apt repository](#install), which selects the package for your architecture.
 
-
-[​](#running-as-root-without-no-sandbox-is-not-supported)
-
-Running as root without `--no-sandbox` is not supported
+### [](#running-as-root-without-no-sandbox-is-not-supported)Running as root without `--no-sandbox` is not supported
 
 If `claude-desktop` exits with this message, you launched it as root. Log in as a regular user and launch it from there.
 
-
-[​](#your-sign-in-won’t-be-saved-on-this-device)
-
-Your sign-in won’t be saved on this device
+### [](#your-sign-in-won’t-be-saved-on-this-device)Your sign-in won’t be saved on this device
 
 Claude Desktop saves your sign-in in your desktop’s keyring, such as GNOME Keyring or KDE Wallet. If it can’t reach an unlocked keyring, your sign-in isn’t saved and you sign in again each time you launch the app. Pick the case that matches your system:
 
@@ -673,10 +649,7 @@ Claude Desktop saves your sign-in in your desktop’s keyring, such as GNOME Key
 
 After the fix, restart the app and sign in. Then quit and launch it again to confirm the app opens with you still signed in.
 
-
-[​](#cowork-isn’t-available)
-
-Cowork isn’t available
+### [](#cowork-isn’t-available)Cowork isn’t available
 
 If Cowork shows one of these messages, fix the requirement it names, then restart the app:
 
@@ -685,17 +658,20 @@ If Cowork shows one of these messages, fix the requirement it names, then restar
 - **Claude doesn’t have permission to use virtualization (/dev/kvm)**: add your user to the [`kvm` group](#cowork-requirements), then log out and back in.
 - **Cowork requires the `vhost_vsock` kernel module**: run `sudo modprobe vhost_vsock`, then restart the app. That loads the module for the current boot only. To load it on every boot, run `echo vhost_vsock | sudo tee /etc/modules-load.d/vhost_vsock.conf`.
 
-
-[​](#what’s-not-in-the-linux-beta-yet)
-
-What’s not in the Linux beta yet
+## [](#what’s-not-in-the-linux-beta-yet)What’s not in the Linux beta yet
 
 - **Computer Use**: [app and screen control](desktop.md#let-claude-use-your-computer) isn’t available on Linux.
 - **Dictation**: voice input isn’t available in the Linux desktop app. Use [voice dictation](../02-Claude-Code-CLI/voice-dictation.md) in the CLI instead.
 - **Quick Entry global hotkey**: works on X11. On native Wayland it requires your desktop environment’s GlobalShortcuts portal.
-- **Fedora and RHEL**: only Debian-based distributions are supported today. Support for additional distributions is coming in the future.
+- **Fedora and RHEL**: only Debian-based distributions are supported today.
 
 For anything not yet available in the desktop app, the [CLI](../01-Getting-Started/quickstart.md) runs the same Claude Code engine and supports a wider range of Linux distributions; see the [system requirements](../01-Getting-Started/setup.md#system-requirements).
+
+
+Reference
+
+
+Windows (WSL)
 
 ---
 
@@ -737,7 +713,7 @@ For x64 processors
 
 apt or .deb for Ubuntu and Debian
 
-For Windows ARM64, download the [ARM64 installer](https://claude.ai/api/desktop/win32/arm64/setup/latest/redirect?utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md).
+For Windows ARM64, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64&utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md).
 
 These cases are covered on other pages:
 
@@ -746,10 +722,7 @@ These cases are covered on other pages:
 - **Using chat or Cowork**: see the [Claude Help Center](https://support.claude.com/)
 - **Need more on installing or deploying the desktop app**: see the [Claude Desktop support articles](https://support.claude.com/en/collections/16163169-claude-desktop)
 
-
-[​](#install)
-
-Install
+## [](#install)Install
 
 1
 
@@ -769,10 +742,7 @@ Click the **Code** tab at the top of the sidebar. If the tabs show only icons, h
 
 The desktop app includes Claude Code, so you don’t need to install Node.js or the CLI to use the Code tab.
 
-
-[​](#start-your-first-session)
-
-Start your first session
+## [](#start-your-first-session)Start your first session
 
 With the Code tab open, choose a project and give Claude something to do.
 
@@ -823,12 +793,9 @@ In Manual mode, you’ll see:
 2.  Buttons to approve or decline each change
 3.  Real-time updates as Claude works through your request
 
+## [](#now-what)Now what?
 
-[​](#now-what)
-
-Now what?
-
-You’ve made your first edit. For the full reference on everything Desktop can do, see [Use Claude Code Desktop](desktop.md). Here are some things to try next. **Interrupt and steer.** You can redirect Claude at any point. Click the stop button to interrupt immediately, or type a correction and press **Enter** to send it without stopping the running action. Either way, you don’t have to wait for it to finish or start over. **Give Claude more context.** Type `@filename` in the prompt box to pull a specific file into the conversation. The more context Claude has, the better the results. See [Add files and context](desktop.md#add-files-and-context-to-prompts). **Use skills for repeatable tasks.** Type `/` or click **+** → **Slash commands** to browse [built-in commands](../02-Claude-Code-CLI/commands.md), [custom skills](../08-Plugins-Skills/skills.md), and plugin skills. Skills are reusable prompts you can invoke whenever you need them, like code review checklists or deployment steps. **Review changes before committing.** After Claude edits files, a `+12 -1` indicator appears. Click it to open the [diff view](desktop.md#review-changes-with-diff-view), review modifications file by file, and comment on specific lines. Claude reads your comments and revises. To have Claude review the changes itself, enter [`/code-review`](desktop.md#review-your-code) in the prompt box. **Adjust how much control you have.** Your [permission mode](desktop.md#choose-a-permission-mode) sets how much Claude can do without asking for approval:
+You’ve made your first edit. For the full reference on everything Desktop can do, see [Use Claude Code Desktop](desktop.md). Here are some things to try next. **Interrupt and steer.** You can redirect Claude at any point. Click the stop button to interrupt immediately, or type a correction and press **Enter** to send it without stopping the running action. **Give Claude more context.** Type `@filename` in the prompt box to pull a specific file into the conversation. The more context Claude has, the better the results. See [Add files and context](desktop.md#add-files-and-context-to-prompts). **Use skills for repeatable tasks.** Type `/` or click **+** → **Slash commands** to browse [built-in commands](../02-Claude-Code-CLI/commands.md), [custom skills](../08-Plugins-Skills/skills.md), and plugin skills. Skills are reusable prompts you can invoke whenever you need them, like code review checklists or deployment steps. **Review changes before committing.** After Claude edits files, a `+12 -1` indicator appears. Click it to open the [diff view](desktop.md#review-changes-with-diff-view), review modifications file by file, and comment on specific lines. Claude reads your comments and revises. To have Claude review the changes itself, enter [`/code-review`](desktop.md#review-your-code) in the prompt box. **Adjust how much control you have.** Your [permission mode](desktop.md#choose-a-permission-mode) sets how much Claude can do without asking for approval:
 
 - **Auto**: a classifier reviews actions in the background and blocks the risky ones instead of asking you.
 - **Manual**: Claude asks before editing files or running commands.
@@ -837,16 +804,19 @@ You’ve made your first edit. For the full reference on everything Desktop can 
 
 **Add plugins for more capabilities.** Install [plugins](desktop.md#install-plugins) that add skills, agents, MCP servers, and more. **Arrange your workspace.** Drag the chat, diff, terminal, file, and browser panes into whatever layout you want. Open the terminal with **Ctrl+\`** to run commands alongside your session, or click a file path to open it. See [Arrange your workspace](desktop.md#arrange-your-workspace). **Preview your app.** When you run your dev server in the desktop, your app opens in the Browser pane, which can also [open external sites](desktop.md#browse-external-sites). Claude can view the running app, test endpoints, inspect logs, and iterate on what it sees. See [Preview your app](desktop.md#preview-your-app). **Track your pull request.** After opening a PR, Claude Code monitors CI check results and can automatically fix failures. See [Monitor pull request status](desktop.md#monitor-pull-request-status). **Put Claude on a schedule.** Set up [scheduled tasks](desktop-scheduled-tasks.md) to run Claude automatically on a recurring basis: a daily code review every morning, a weekly dependency audit, or a briefing that pulls from your connected tools. **Scale up when you’re ready.** Open [parallel sessions](desktop.md#work-in-parallel-with-sessions) from the sidebar to work on multiple tasks at once, optionally each in its own Git worktree, and open the [tasks pane](desktop.md#watch-background-tasks) to watch the subagents and background commands a session has running. Open a [side chat](desktop.md#ask-a-side-question-without-derailing-the-session) to ask a question without derailing the main thread. Send [long-running work to the cloud](desktop.md#run-long-running-tasks-in-the-cloud) so it continues even if you close the app, or [move a session you already started to the cloud](desktop.md#continue-in-another-surface) if a task takes longer than expected. [Connect external tools](desktop.md#extend-claude-code) like GitHub, Slack, and Linear to bring your workflow together.
 
-
-[​](#what’s-next)
-
-What’s next
+## [](#what’s-next)What’s next
 
 - [Use Claude Code Desktop](desktop.md): permission modes, parallel sessions, diff view, connectors, and enterprise configuration
 - [Coming from the CLI?](desktop.md#coming-from-the-cli): run Desktop and the CLI on the same project, and compare features, flag equivalents, and what’s not available in Desktop
 - [Troubleshooting](desktop.md#troubleshooting): solutions to common errors and setup issues
 - [Best practices](../02-Claude-Code-CLI/best-practices.md): tips for writing effective prompts and getting the most out of Claude Code
 - [Common workflows](../02-Claude-Code-CLI/common-workflows.md): tutorials for debugging, refactoring, testing, and more
+
+
+Projects
+
+
+Reference
 
 ---
 
@@ -881,20 +851,20 @@ Set up scheduled tasks in Claude Code Desktop to run Claude automatically on a r
 
 Copy pageCopy page
 
-Scheduled tasks start a new session automatically at a time and frequency you choose. Use them for recurring work like daily code reviews, dependency update checks, or morning briefings that pull from your calendar and inbox. The Desktop app’s **Scheduled tasks** page lists both local scheduled tasks and [cloud scheduled tasks](../02-Claude-Code-CLI/web-scheduled-tasks.md), formerly routines:
+Scheduled tasks start a new session automatically at a time and frequency you choose. Use them for recurring work like daily code reviews, dependency update checks, or morning briefings that pull from your calendar and inbox. The Desktop app’s **Scheduled tasks** page lists both local scheduled tasks and [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), formerly routines:
 
 - **Local task**: runs on your machine with direct access to your files and tools, but only fires while the app is open and your computer is awake
 - **Cloud task**: runs even when your computer is off, and can also start on API calls or GitHub events
 
-This page covers local scheduled tasks; for cloud scheduled tasks and their trigger options, see [Automate work with scheduled tasks](../02-Claude-Code-CLI/web-scheduled-tasks.md).
+This page covers local scheduled tasks; for cloud scheduled tasks and their trigger options, see [Automate work with scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md).
 
-If your app shows the feature under its [earlier name](../02-Claude-Code-CLI/web-scheduled-tasks.md#where-the-name-routines-still-appears), click **Routines** wherever this page says **Scheduled** and **New routine** where it says **New task**.
+If your app shows the feature under its [earlier name](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#where-the-name-routines-still-appears), click **Routines** wherever this page says **Scheduled** and **New routine** where it says **New task**.
 
 ## [](#compare-scheduling-options)Compare scheduling options
 
 Claude Code offers three ways to schedule recurring or one-off work:
 
-|  | [Cloud](../02-Claude-Code-CLI/web-scheduled-tasks.md) | [Desktop](desktop-scheduled-tasks.md) | [`/loop`](../02-Claude-Code-CLI/scheduled-tasks.md) |
+|  | [Cloud](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) | [Desktop](desktop-scheduled-tasks.md) | [`/loop`](../02-Claude-Code-CLI/scheduled-tasks.md) |
 |:---|:---|:---|:---|
 | Runs on | Cloud, Anthropic-managed by default | Your machine | Your machine |
 | Requires machine on | No | Yes | Yes |
@@ -902,7 +872,7 @@ Claude Code offers three ways to schedule recurring or one-off work:
 | Persistent across restarts | Yes | Yes | Restored on `--resume`, with [exceptions](../02-Claude-Code-CLI/scheduled-tasks.md#limitations) |
 | Access to local files | No (fresh clone) | Yes | Yes |
 | MCP servers | Connectors configured per task | [Config files](../06-MCP-Tools/General/mcp.md) and connectors | Inherits from session |
-| Permission prompts | [Auto mode](../02-Claude-Code-CLI/web-scheduled-tasks.md#permission-prompts-during-a-run) by default | Configurable per task | Inherits from session |
+| Permission prompts | [Auto mode](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#permission-prompts-during-a-run) by default | Configurable per task | Inherits from session |
 | Customizable schedule | Yes | Yes | Yes |
 | Minimum interval | 1 hour | 1 minute when Claude sets it, [1 hour in the forms](desktop-scheduled-tasks.md#schedule-options) | 1 minute |
 
@@ -946,7 +916,7 @@ In the box below the name, enter what Claude should do when the task runs.
 
 Turn on Only on this computer
 
-Skip past the **Trigger** card for now and expand **Advanced settings** below it. On the **General** tab, turn on **Only on this computer**. With it on, the task runs on your machine in a local folder.If the switch is unavailable, clear the repository or the GitHub event or API trigger, because those make the task a [cloud scheduled task](../02-Claude-Code-CLI/web-scheduled-tasks.md).
+Skip past the **Trigger** card for now and expand **Advanced settings** below it. On the **General** tab, turn on **Only on this computer**. With it on, the task runs on your machine in a local folder.If the switch is unavailable, clear the repository or the GitHub event or API trigger, because those make the task a [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md).
 
 6
 
@@ -1017,7 +987,9 @@ You can also ask Claude in any Desktop session to set the schedule. Claude isn�
 
 Local scheduled tasks run on your machine. Desktop checks the schedule every minute while the app is open and starts a fresh session when a task is due, independent of any manual sessions you have open. Each task gets a small delay of a few minutes after the scheduled time to stagger API traffic. The delay is deterministic: the same task always starts at the same offset. Tasks only run while the desktop app is running and your computer is awake. If your computer sleeps through a scheduled time, the run is skipped. To prevent idle-sleep, turn on **Keep computer awake** in **Settings \> Desktop app** or **Settings \> This computer \> System**. Closing the laptop lid still puts it to sleep.
 
-For tasks that need to run even when your computer is off, or that should trigger on an API call or GitHub event, create a [cloud scheduled task](../02-Claude-Code-CLI/web-scheduled-tasks.md) instead.
+For tasks that need to run even when your computer is off, or that should trigger on an API call or GitHub event, create a [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) instead.
+
+If a task’s model [requires usage credits](../02-Claude-Code-CLI/model-config.md#fable-and-usage-credits) on your plan, Desktop can skip its runs, including **Run now**. To run the task again, open its [detail page](#manage-scheduled-tasks), then switch the model or choose to continue with usage credits.
 
 ### [](#find-a-runs-session)Find a run’s session
 
@@ -1026,7 +998,7 @@ To open the session a run started, go to the task’s [detail page](#manage-sche
 - **Current layout**: open the [**Group and sort** menu](desktop.md#organize-and-find-sessions), select **Show**, then select **Scheduled**. The group starts collapsed, so click its heading to expand it.
 - **Earlier layout**: the group is in the session list with nothing to turn on
 
-In a run’s session, whichever way you reached it, you can see what Claude did, review changes, and respond to permission prompts. Claude can edit files, run commands, create commits, and open pull requests, the same as in a session you start yourself.
+In a run’s session, you can see what Claude did, review changes, and respond to permission prompts.
 
 ## [](#missed-runs)Missed runs
 
@@ -1041,7 +1013,7 @@ Each task has its own [permission mode](desktop.md#choose-a-permission-mode), wh
 In the **Code** tab, click **Scheduled** in the sidebar, then click a task in the list to open its detail page. From here you can:
 
 - **Run now**: start the task immediately without waiting for the next scheduled time
-- **Status**: toggle between Active and Paused to pause or resume scheduled runs without deleting the task
+- **Status**: toggle between Active and Paused to pause or resume scheduled runs
 - **Edit**: change the instructions, schedule, folder, or other settings
 - **Review history**: see every past run, including skipped runs. Hover a skipped entry to see why: your computer was asleep, the previous run was still in progress, or other scheduled tasks were already running. Click **Show more** to load older entries.
 - **Review allowed permissions**: see and revoke saved tool approvals for this task from the **Always allowed** panel
@@ -1057,10 +1029,16 @@ If a local one-time task that has already run isn’t on the **Scheduled tasks**
 
 ## [](#related-resources)Related resources
 
-- [Cloud scheduled tasks](../02-Claude-Code-CLI/web-scheduled-tasks.md): run tasks in the cloud on a schedule, via API call, or in response to GitHub events, even when your computer is off
+- [Cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md): run tasks in the cloud on a schedule, via API call, or in response to GitHub events, even when your computer is off
 - [Run prompts on a schedule](../02-Claude-Code-CLI/scheduled-tasks.md): session-scoped scheduling with `/loop` in the CLI
 - [Claude Code GitHub Actions](../02-Claude-Code-CLI/github-actions.md): run Claude on a schedule in CI instead of on your machine
 - [Use Claude Code Desktop](desktop.md): the full Desktop app guide
+
+
+Windows (WSL)
+
+
+iOS simulator (beta)
 
 ---
 
@@ -1258,6 +1236,9 @@ Back to top
 - [Enterprise configuration](#enterprise-configuration)
   - [Admin console controls](#admin-console-controls)
   - [Managed settings](#managed-settings)
+  - [Keys that apply from server-managed settings and managed settings on a computer](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer)
+  - [Set the model that new sessions start on](#set-the-model-that-new-sessions-start-on)
+  - [Deploy skills for all users](#deploy-skills-for-all-users)
   - [Claude Code settings that behave differently in the Code tab](#claude-code-settings-that-behave-differently-in-the-code-tab)
   - [Device management policies](#device-management-policies)
   - [Restrict sign-in to your organization](#restrict-sign-in-to-your-organization)
@@ -1316,7 +1297,7 @@ For x64 processors
 
 apt or .deb for Ubuntu and Debian
 
-For Windows ARM64, download the [ARM64 installer](https://claude.ai/api/desktop/win32/arm64/setup/latest/redirect?utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md). After installing, launch Claude, sign in, and click the **Code** tab. For a walkthrough of your first session, see the [Get started guide](desktop-quickstart.md). In the Code tab, each conversation is a **session**: it has its own chat history and project folder, independent of any other session. The sidebar lists your sessions and lets you run several in parallel. Within a session you can:
+For Windows ARM64, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64&utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md). After installing, launch Claude, sign in, and click the **Code** tab. For a walkthrough of your first session, see the [Get started guide](desktop-quickstart.md). In the Code tab, each conversation is a **session**: it has its own chat history and project folder, independent of any other session. The sidebar lists your sessions and lets you run several in parallel. Within a session you can:
 
 - [Review and comment on diffs](#review-changes-with-diff-view), then [watch the resulting PR through CI](#monitor-pull-request-status)
 - [Preview your running app](#preview-your-app) in the Browser pane while Claude verifies its own changes, and [open external sites](#browse-external-sites) alongside it
@@ -1418,7 +1399,7 @@ If you closed the notice, open the file again to bring it back.
 
 #### [](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization)Turn off scripts in SSH and WSL previews for your organization
 
-To keep [HTML previews in SSH and WSL sessions](#preview-html-files-in-ssh-and-wsl-sessions) from running scripts, set the [`disableRemotePreviewScripts` managed setting](#managed-settings) to `true`. Users can still browse external sites. Requires Claude Desktop v5.1231.0 or later.
+To keep the Browser pane’s [HTML previews in SSH and WSL sessions](#preview-html-files-in-ssh-and-wsl-sessions) from running scripts, set the [`disableRemotePreviewScripts` managed setting](#managed-settings) to `true`. Users can still browse external sites. Requires Claude Desktop v5.1231.0 or later.
 
 Earlier versions ignore `disableRemotePreviewScripts`. To stop the scripts there, update Desktop, or also set `disableBrowserExternalNavigation` to `true`. Users then [can’t browse external sites](#restrict-external-browsing-for-your-organization) on any computer that receives `disableBrowserExternalNavigation`.
 
@@ -1428,7 +1409,7 @@ If the computer that runs Desktop receives no Claude Code managed settings yet, 
 
 Then have users restart Desktop to make sure that the setting applies, and tell them what to expect:
 
-- **Files they open**: the preview doesn’t run scripts, so charts and tables that scripts draw stay empty. Its notice starts with `This preview doesn't run scripts`.
+- **SSH and WSL files they open in the Browser pane**: the preview doesn’t run scripts, so charts and tables that scripts draw stay empty
 - **Previews that are running scripts**: if Desktop picks up the setting before the restart, they close. Users see `This preview closed because scripts are turned off for previews. Open the file again to view it without scripts.`
 - **Files they export**: if a user [exports a file](#preview-html-files-in-ssh-and-wsl-sessions) and opens it in a browser, its scripts run there, with or without this setting
 
@@ -1438,14 +1419,14 @@ After the restart, open an HTML file from an SSH or WSL session on that computer
 
 ### [](#browse-external-sites)Browse external sites
 
-The Browser pane is a tabbed browser, so you can open documentation, issue trackers, or any other site next to your running app. To open the Browser, press **Cmd+Shift+B** on macOS or **Ctrl+Shift+B** on Windows, or click **Browser** in the session’s title bar. You can sign in to sites in the pane, including popup sign-in flows such as Google OAuth. The first time you click an external link in the chat, a dialog asks whether links open in the Browser pane or in your default browser. To change your choice later, use **Open links in built-in browser** in the Browser pane’s **⋮** menu. **Cmd**-click on macOS or **Ctrl**-click on Windows opens a link in your default browser directly. Claude can read and interact with external pages using the same tools it uses to [verify your app](#preview-your-app), with two additional safety checks:
+The Browser pane is a tabbed browser, so you can open documentation, issue trackers, or any other site next to your running app. To open the Browser, press **Cmd+Shift+B** on macOS or **Ctrl+Shift+B** on Windows, or [select **Browser**](#arrange-your-workspace). You can sign in to sites in the pane, including popup sign-in flows such as Google OAuth. The first time you click an external link in the chat, a dialog asks whether links open in the Browser pane or in your default browser. To change your choice later, use **Open links in built-in browser** in the Browser pane’s **⋮** menu. If it isn’t there, open **More settings** in that menu. **Cmd**-click on macOS or **Ctrl**-click on Windows opens a link in your default browser directly. Claude can read and interact with external pages using the same tools it uses to [verify your app](#preview-your-app), with two additional safety checks:
 
-- Safety classifiers review Claude’s write actions on external pages, such as clicking and typing, in every permission mode. These are the same classifiers [auto mode](#choose-a-permission-mode) uses, and when they flag an action, you get a permission prompt regardless of mode.
+- When [auto mode is available](#auto-mode-availability) for the session, its safety classifiers review Claude’s write actions on external pages, such as typing, in every permission mode. A flagged action is blocked, or prompts you after [repeated blocks](../02-Claude-Code-CLI/permission-modes.md#when-auto-mode-falls-back).
 - In permission modes other than Auto and Bypass permissions, a domain allowlist check also applies before Claude navigates to a new site.
 
 #### [](#approve-claude’s-actions-on-a-site)Approve Claude’s actions on a site
 
-The first time Claude acts on an external site, a permission card appears and Claude waits for your choice: **Allow once**, **Always allow**, or **Deny**. **Allow once** approves the action without saving anything. **Always allow** saves the approval for that site on your device, and you can revoke it in Settings. Each site needs its own approval, including subdomains. Your local dev servers and project files don’t need approval, so [auto-verify](#auto-verify-changes) keeps working without prompts. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](../15-Claude-AI-Features/using-claude-in-chrome-safely.md) for how Claude handles sensitive sites and risky actions.
+Outside Auto and Bypass permissions modes, a permission card appears before Claude uses an external site you haven’t approved. Choose **Allow once**, **Always allow**, or **Deny**. **Allow once** approves the action without saving anything. **Always allow** saves the approval for that site on your device, and you can revoke it in Settings. Each site needs its own approval. Your local dev servers and project files don’t need approval. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](../15-Claude-AI-Features/using-claude-in-chrome-safely.md) for how Claude handles sensitive sites and risky actions.
 
 #### [](#choose-between-the-browser-and-the-chrome-extension)Choose between the Browser and the Chrome extension
 
@@ -1457,7 +1438,7 @@ The Browser follows the same [site allowlist and blocklist controls](../13-Enter
 
 ### [](#review-changes-with-diff-view)Review changes with diff view
 
-After Claude makes changes to your code, the diff view lets you review modifications file by file before creating a pull request. To open the diff view, click the line counts, such as `+12 -1`, in the **Changes** card of the [session details panel](#see-session-details). You can also click **Changes** in the session’s title bar. A cloud session’s diff against the base branch can [leave out changes that aren’t pushed yet](../02-Claude-Code-CLI/claude-code-on-the-web.md#troubleshoot-a-missing-file-in-the-diff-view). To comment on specific lines, hover over a line and click the **+** that appears beside its line number to open a comment box. Type your feedback and press **Enter** to add the comment. After adding comments to multiple lines, submit all comments at once:
+After Claude makes changes to your code, the diff view lets you review modifications file by file before creating a pull request. To open the diff view, click the line counts, such as `+12 -1`, in the **Changes** card of the [session details panel](#see-session-details), or [select **Changes**](#arrange-your-workspace). A cloud session’s diff against the base branch can [leave out changes that aren’t pushed yet](../02-Claude-Code-CLI/claude-code-on-the-web.md#troubleshoot-a-missing-file-in-the-diff-view). To comment on specific lines, hover over a line and click the **+** that appears beside its line number to open a comment box. Type your feedback and press **Enter** to add the comment. After adding comments to multiple lines, submit all comments at once:
 
 - **macOS**: press **Cmd+Enter**
 - **Windows**: press **Ctrl+Enter**
@@ -1468,7 +1449,7 @@ Claude reads your comments and makes the requested changes, which appear as a ne
 
 To have Claude review your changes before you commit, enter `/code-review` in the [prompt box](#use-the-prompt-box). The findings arrive in the conversation when the review completes. In local, [SSH](#ssh-sessions), and [WSL](desktop-wsl.md) sessions, the findings appear as a **Code review** card, grouped by file. Use the card to act on them:
 
-- Click **Walk through in Changes** to open the diff view and step through the findings one at a time. A finding in the current diff appears at its line, where you can click **Fix this one** or dismiss it.
+- Click **Walk through in changes** to open the diff view and step through the findings one at a time. A finding in the current diff appears at its line, where you can click **Fix this one** or dismiss it.
 - Click **Apply fixes** to ask Claude to fix the findings that are still open.
 
 In any session, you can also ask Claude in the prompt box to fix what the review found. For what `/code-review` looks for and the arguments it takes, see [Review locally with `/code-review`](../02-Claude-Code-CLI/code-review-local.md).
@@ -1489,12 +1470,12 @@ PR monitoring requires the [GitHub CLI (`gh`)](https://cli.github.com/) to be in
 
 ## [](#arrange-your-workspace)Arrange your workspace
 
-The Code tab is built around panes you can arrange in any layout: chat, diff, browser, terminal, file, plan, tasks, and subagent, along with the [iOS Simulator](desktop-ios-simulator.md) on macOS. Drag a pane by its header to reposition it, or drag a pane edge to resize it. Press **Cmd+\\** on macOS or **Ctrl+\\** on Windows to close the focused pane. To open another pane, click its icon button in the session’s title bar. Hover to see each button’s name, such as **Terminal**, **Changes** for the diff view, **Browser**, and **Files**. If the pane you want has no button in the title bar, select it from the **⋮** menu beside the buttons:
+The Code tab is built around panes you can arrange in any layout: chat, diff, browser, terminal, file, plan, tasks, and subagent, along with the [iOS Simulator](desktop-ios-simulator.md) on macOS. Drag a pane by its tab or the handle at its top to reposition it, or drag a pane edge to resize it. Press **Cmd+\\** on macOS or **Ctrl+\\** on Windows to close the focused pane. To open another pane, hover over the icons at the top of the session to see each button’s name, such as **Terminal** or **Show side panel**. Then follow the steps for the buttons you have:
 
-- **When the window is narrow**: buttons that don’t fit move into the menu
-- **For panes with no button**: panes such as **Background tasks** and **Plan** are listed once the session has something to show in those panes
+- **Show side panel** or **Hide side panel**: show the panel if it’s hidden, then pick a pane from the panel’s list or **+** menu.
+- **Terminal**, **Changes** for the diff view, **Browser**, and **Files**: click the pane’s button. If the pane has no button, select it from the **⋮** menu beside the buttons.
 
-To work across screens, pop a pane such as the diff or terminal out into its own window, and dock it back when you’re done. Claude keeps working in the main window.
+To open **Background tasks** or **Plan**, select it from the side panel or the **⋮** menu once the session has something to show in it. To work across screens, pop a pane such as the diff or terminal out into its own window, and dock it back when you’re done. Claude keeps working in the main window.
 
 The pane layout, terminal, file editor, and view modes in this section require Claude Desktop v1.2581.0 or later. Open **Claude \> Check for Updates…** on macOS or **Help \> Check for Updates…** on Windows to update.
 
@@ -1504,7 +1485,7 @@ The session details panel is a set of cards beside the chat that show where the 
 
 #### [](#hide-or-show-the-session-details-panel)Hide or show the session details panel
 
-To hide or show the panel, click **Hide session rail** or **Show session rail** in the session’s title bar, or in the bar’s **⋮** menu. If you still don’t see the panel, [check which Code tab layout you have](#check-which-layout-you-have).
+To hide or show the panel, click **Hide session rail** or **Show session rail** in the session’s title bar, or in the bar’s **⋮** menu. If you see neither name, click **Activity panel** in the title bar. If you still don’t see the panel, [check which Code tab layout you have](#check-which-layout-you-have). If the panel disappears when a mod’s [backdrop](../08-Plugins-Skills/plugins-mods-interface.md#put-a-backdrop-behind-the-conversation) shows, click **Show session rail** or **Activity panel** to bring it back.
 
 ### [](#minimize-a-pane)Minimize a pane
 
@@ -1517,7 +1498,7 @@ To get the full pane back, click **Expand** in the minimized pane’s header. To
 
 ### [](#run-commands-in-the-terminal)Run commands in the terminal
 
-The integrated terminal lets you run commands alongside your session without switching to another app. Click **Terminal** in the session’s title bar or press **Ctrl+\`** on macOS or Windows. The terminal opens in your session’s working directory and shares the same environment as Claude, so commands like `npm test` or `git status` see the same files Claude is editing. To open a second terminal tab, click **+** in the terminal pane header or right-click a folder in the chat to choose **Open in terminal**. If a WSL session has no terminal, see [If the terminal or connectors are unavailable](desktop-wsl.md#check-for-the-terminal-and-connectors). The terminal is available in local and [SSH](#ssh-sessions) sessions, with a limit on [Windows remote machines](#windows-remote-machines).
+The integrated terminal lets you run commands alongside your session without switching to another app. To open it, [select **Terminal**](#arrange-your-workspace) or press **Ctrl+\`** on macOS or Windows. The terminal opens in your session’s working directory and shares the same environment as Claude, so commands like `npm test` or `git status` see the same files Claude is editing. To open a second terminal tab, click **+** above the terminal, then select **Terminal** if a menu opens. If a WSL session has no terminal, see [If the terminal or connectors are unavailable](desktop-wsl.md#check-for-the-terminal-and-connectors). The terminal is available in local and [SSH](#ssh-sessions) sessions, with a limit on [Windows remote machines](#windows-remote-machines).
 
 ### [](#open-and-edit-files)Open and edit files
 
@@ -1600,9 +1581,9 @@ In either layout, type `/context` in the prompt box to print a per-category brea
 
 Computer use lets Claude open your apps, control your screen, and work directly on your machine the way you would. Ask Claude to interact with a desktop tool that has no CLI, or automate something that only works through a GUI. For running and testing iOS apps, Desktop opens the dedicated [iOS Simulator pane](desktop-ios-simulator.md) instead of controlling your screen; the pane works without enabling computer use.
 
-Computer use is a research preview on macOS and Windows that requires a Pro, Max, or Ultra plan. It is not available on Team or Enterprise plans. The Claude Desktop app must be running. On macOS, computer use requires macOS 14 or later.
+Computer use in the Code tab is available on macOS and Windows and requires a Pro, Max, or Ultra plan. It is not available on Team or Enterprise plans. The Claude Desktop app must be running. On macOS, computer use requires macOS 14 or later.
 
-Computer use is off by default. [Enable it in Settings](#enable-computer-use) before Claude can control your screen. On macOS, you also need to grant Accessibility and Screen Recording permissions. On macOS, computer use can also run in the background: Claude works in the apps you’ve approved while you keep working.
+Check that computer use is [on in Settings](#enable-computer-use) before you ask Claude to control your screen. On macOS, you also need to grant Accessibility and Screen Recording permissions. On macOS, computer use can also run in the background: Claude works in the apps you’ve approved while you keep working.
 
 Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](https://support.claude.com/en/articles/14128542) for best practices.
 
@@ -1619,8 +1600,6 @@ Claude has several ways to interact with an app or service, and computer use is 
 The [per-app access tiers](#app-permissions) reinforce this: browsers are capped at view-only, and terminals and IDEs at click-only, steering Claude toward the dedicated tool even when computer use is active. Screen control is reserved for things nothing else can reach, like native apps, hardware control panels, or proprietary tools without an API.
 
 ### [](#enable-computer-use)Enable computer use
-
-Computer use is off by default. If you ask Claude to do something that needs it while it’s off, Claude tells you it could do the task if you enable computer use in Settings.
 
 1
 
@@ -1653,7 +1632,7 @@ On macOS, grant two system permissions before the toggle takes effect:
 - **Accessibility**: lets Claude click, type, and scroll
 - **Screen Recording**: lets Claude see what’s on your screen
 
-The Settings page shows the current status of each permission. If either is denied, click the badge to open the relevant System Settings pane.
+The Settings page shows the current status of each permission. If either is denied, click **Open System Settings** next to it.
 
 ### [](#app-permissions)App permissions
 
@@ -1663,9 +1642,9 @@ The first time Claude needs to use an app, a prompt appears in your session. Cli
 |:---|:---|:---|
 | View only | See the app in screenshots | Browsers, trading platforms |
 | Click only | Click and scroll, but not type or use keyboard shortcuts | Terminals, IDEs |
-| Full control | Click, type, drag, and use keyboard shortcuts | Everything else |
+| Full access | Click, type, drag, and use keyboard shortcuts | Most other apps |
 
-Apps with broad reach, like terminals, Finder or File Explorer, and System Settings or Settings, show an extra warning in the prompt so you know what approving them grants. In Settings, the **Computer use** section where you [turned computer use on](#enable-computer-use) includes these options:
+Apps with broad reach, like terminals, Finder or File Explorer, and System Settings or Settings, show an extra warning in the prompt so you know what approving them grants. In Settings, the **Computer use** section where you [turn computer use on](#enable-computer-use) includes these options:
 
 - **Denied apps**: add apps here to reject them without prompting. Claude may still affect a denied app indirectly through actions in an allowed app, but it can’t interact with the denied app directly.
 - **Unhide apps when Claude finishes**: when computer use isn’t running in the background, Claude hides your other windows while it works so it interacts with only the approved app. When Claude finishes, hidden windows are restored unless you turn this setting off.
@@ -1738,11 +1717,11 @@ The desktop app sends an OS notification when a Code session finishes a task and
 
 ### [](#ask-a-side-question-without-derailing-the-session)Ask a side question without derailing the session
 
-A side chat lets you ask Claude a question that uses your session’s context but doesn’t add anything back to the main conversation. Use it when you want to understand a piece of code, check an assumption, or explore an idea without steering the session off course. Press **Cmd+;** on macOS or **Ctrl+;** on Windows to open a side chat, or type `/btw` in the prompt box. The side chat can read everything in the main thread up to that point. When you’re done, close the side chat and continue the main session where you left off. Side chats are available in local, SSH, and WSL sessions. The desktop app doesn’t save side chats to disk, so you can’t return to one after you close the app.
+A side chat lets you ask Claude a question about your session. Claude’s answers in a side chat aren’t added to the main conversation automatically. Use a side chat to understand a piece of code, check an assumption, or explore an idea. Press **Cmd+;** on macOS or **Ctrl+;** on Windows to open a side chat, or type `/btw` in the prompt box. The side chat can read everything in the main thread up to that point. When you’re done, close the side chat and return to the main session. Side chats work in local, SSH, WSL, and cloud sessions.
 
 ### [](#watch-background-tasks)Watch background tasks
 
-The tasks pane shows the background work running inside the current session: subagents, background shell commands, and [dynamic workflows](../02-Claude-Code-CLI/workflows.md). Once the session has background work, open the pane with **Background tasks** in the title bar’s **⋮** menu. Click any entry to see its output in the subagent pane or stop it. To see what other sessions are doing, use the [sidebar](#work-in-parallel-with-sessions), or ask Claude to [check on them for you](#work-across-sessions).
+The tasks pane shows the background work running inside the current session: subagents, background shell commands, and [dynamic workflows](../02-Claude-Code-CLI/workflows.md). Once the session has background work, [open the **Background tasks** pane](#arrange-your-workspace). Click any entry to see its output in the subagent pane or stop it. To see what other sessions are doing, use the [sidebar](#work-in-parallel-with-sessions), or ask Claude to [check on them for you](#work-across-sessions).
 
 ### [](#work-across-sessions)Work across sessions
 
@@ -1776,10 +1755,10 @@ A task in an [SSH session](#ssh-sessions) can also [keep going while Desktop is 
 
 ### [](#continue-in-another-surface)Continue in another surface
 
-To continue a session somewhere else, open the session menu from the caret beside the session title or from the session’s row in the sidebar, then select **Open in**:
+To continue a session somewhere else, open the session menu from the caret beside the session title or from the session’s row in the sidebar:
 
-- Select **Cloud** to continue the session as a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), with your conversation carried over as a summary. Before you confirm, the dialog states whether your files move too and whether this session is archived once the cloud one is ready. You can’t move a session that runs over [SSH](#ssh-sessions) or in [WSL](desktop-wsl.md) this way.
-- Select an installed editor or your file manager to open the session’s folder on disk there.
+- Select **Continue in cloud** to start a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) with your conversation carried over as a summary. Before you confirm, the dialog states whether your files move too and whether this session is archived once the cloud one is ready. You can’t move a session that runs over [SSH](#ssh-sessions) or in [WSL](desktop-wsl.md) this way.
+- Select **Open in**, then an installed editor or your file manager, to open the session’s folder in that app
 
 ### [](#control-which-sessions-appear-on-your-other-devices)Control which sessions appear on your other devices
 
@@ -1803,6 +1782,8 @@ To hide a session that already appears on your other devices, archive it in Desk
 
 ### [](#sessions-from-dispatch)Sessions from Dispatch
 
+Dispatch isn’t available to new users. If it doesn’t appear in your Claude app, see [other ways to work away from your terminal](../02-Claude-Code-CLI/platforms.md#work-when-you-are-away-from-your-terminal).
+
 [Dispatch](https://support.claude.com/en/articles/13947068) is a persistent conversation with Claude that lives in [Cowork](../15-Claude-AI-Features/product-cowork.md). You message Dispatch a task, and it decides how to handle it. A task can end up as a Code session in two ways: you ask for one directly, such as “open a Claude Code session and fix the login bug”, or Dispatch decides the task is development work and spawns one on its own. Tasks that typically route to Code include fixing bugs, updating dependencies, running tests, or opening pull requests. Research, document editing, and spreadsheet work stay in Cowork.
 
 #### [](#follow-a-session-that-dispatch-started)Follow a session that Dispatch started
@@ -1818,7 +1799,7 @@ Dispatch is one of several ways to work with Claude when you’re away from your
 
 ## [](#extend-claude-code)Extend Claude Code
 
-Connect external services, add reusable workflows, customize Claude’s behavior, and configure preview servers. To manage connectors, skills, and plugins in one place, click **Customize** or **Plugins** in the sidebar. [Cowork](../15-Claude-AI-Features/product-cowork.md) in the Desktop app sources its skills, plugins, and connectors from this configuration, which syncs through your claude.ai account, not from the CLI’s `~/.claude` directory. Claude Code also loads the skills and plugins enabled for your claude.ai account in terminal sessions where you sign in with the same account. See [Skills synced from claude.ai](../08-Plugins-Skills/skills.md#how-synced-skills-behave) and [Plugins synced from claude.ai](../08-Plugins-Skills/plugins-loading.md#synced-plugins).
+Connect external services, add reusable workflows, customize Claude’s behavior, and configure preview servers. To manage connectors, skills, and plugins in one place, click **Customize** or **Plugins** in the sidebar. [Cowork](../15-Claude-AI-Features/product-cowork.md) in the Desktop app sources its skills, plugins, and connectors from this configuration, which syncs through your claude.ai account, not from the CLI’s `~/.claude` directory. To find out where else the skills and plugins enabled for your claude.ai account load, see [Skills synced from claude.ai](../08-Plugins-Skills/skills.md#how-synced-skills-behave) and [Plugins synced from claude.ai](../08-Plugins-Skills/plugins-loading.md#synced-plugins).
 
 ### [](#connect-external-tools)Connect external tools
 
@@ -1841,12 +1822,16 @@ Once connected, Claude can read your calendar, send messages, create issues, and
 
 ### [](#install-plugins)Install plugins
 
-[Plugins](../08-Plugins-Skills/plugins-overview.md) are reusable packages that add skills, agents, hooks, MCP servers, and LSP configurations to Claude Code. You can install plugins from the desktop app without using the terminal. In a local session or an [SSH session](#ssh-sessions), click **+** next to the prompt box. Open the plugin browser from the entry the menu shows:
+[Plugins](../08-Plugins-Skills/plugins.md) are reusable packages that add skills, agents, hooks, MCP servers, and LSP configurations to Claude Code. You can install plugins from the desktop app without using the terminal. In a local session or an [SSH session](#ssh-sessions), click **+** next to the prompt box. Open the plugin browser from the entry the menu shows:
 
 - **Add plugins**: select it
 - **Plugins**: select it, then **Browse plugins**. If that’s missing, select **Manage plugins**.
 
-To enable, disable, or uninstall plugins when the **+** menu shows **Plugins**, select **Plugins \> Manage plugins**. In a local session, you can also click **Customize** or **Plugins** in the sidebar. You can scope plugins to your user account, a specific project, or local-only. If your organization manages plugins centrally, those plugins are available in desktop sessions the same way they are in the CLI, except the ones the desktop app [withholds under `disableSideloadFlags`](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags). The plugin browser is not available in cloud sessions, and plugins you install from the desktop app aren’t available for cloud sessions. A cloud session also doesn’t install plugins that the repository’s `.claude/settings.json` declares, as [What carries over from your setup](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup) explains. Plugins aren’t available in WSL sessions. For the full plugin reference including creating your own plugins, see [plugins](../08-Plugins-Skills/plugins-overview.md).
+To enable, disable, or uninstall plugins when the **+** menu shows **Plugins**, select **Plugins \> Manage plugins**. In a local session, you can also click **Customize** or **Plugins** in the sidebar. You can scope plugins to your user account, a specific project, or local-only. If your organization manages plugins centrally, those plugins are available in desktop sessions the same way they are in the CLI, except the ones the desktop app [withholds under `disableSideloadFlags`](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags).
+
+Plugins you install on your computer at user or local scope aren’t available in cloud sessions. To use one there, see the **Cloud session** tab under [Install a plugin](../08-Plugins-Skills/discover-plugins.md#install-a-plugin). Plugins aren’t available in WSL sessions.
+
+For the full plugin reference including creating your own plugins, see [plugins](../08-Plugins-Skills/plugins.md).
 
 ### [](#configure-preview-servers)Configure preview servers
 
@@ -1870,7 +1855,7 @@ You can define multiple configurations to run different servers from the same pr
 
 #### [](#auto-verify-changes)Auto-verify changes
 
-When `autoVerify` is enabled, Claude automatically verifies code changes after editing files. It takes screenshots, checks for errors, and confirms changes work before completing its response. Auto-verify is on by default. Disable it per-project by adding `"autoVerify": false` to `.claude/launch.json`, or turn off **Auto-verify changes** in the Browser pane’s **⋮** menu.
+When `autoVerify` is enabled, Claude automatically verifies code changes after editing files. It takes screenshots, checks for errors, and confirms changes work before completing its response. Auto-verify is on by default. Disable it per-project by adding `"autoVerify": false` to `.claude/launch.json`, or turn off **Auto-verify changes** in the Browser pane’s **⋮** menu. If it isn’t there, open **More settings** in that menu.
 
 ```python
 {
@@ -1929,7 +1914,7 @@ By default, the preview opens `http://localhost:<port>`. Set `url` when your ser
 }
 ```
 
-Localhost addresses open directly, exactly like the default port address. This includes `localhost`, any `*.localhost` subdomain, `127.0.0.1`, and `::1`. For security, a localhost `url` must be your server’s origin alone, with no path or query. Its port must match the entry’s port. To show a specific page, ask Claude to navigate there after the preview opens. A localhost `url` with a path, query, or mismatched port is reported as a configuration error that names the url and shows the fix. For any other address, Desktop asks for your permission the first time the preview opens it, the same as when you browse to a new site in the preview. External addresses may include paths. Choose **Always allow** to skip the prompt for that site in the future. Organization policies that restrict external sites in the preview still apply. To preview a server you already run yourself, set `url` without a command. Claude attaches the preview to your running server instead of starting one:
+Localhost addresses open directly, exactly like the default port address. This includes `localhost`, any `*.localhost` subdomain, `127.0.0.1`, and `::1`. For security, a localhost `url` must be your server’s origin alone, with no path or query. Its port must match the entry’s port. To show a specific page, ask Claude to navigate there after the preview opens. A localhost `url` with a path, query, or mismatched port is reported as a configuration error that names the url and shows the fix. Any other address goes through the same [site approval](#browse-external-sites) as a new site Claude opens in the preview. External addresses may include paths. Choose **Always allow** to skip the prompt for that site in the future. Organization policies that restrict external sites in the preview still apply. To preview a server you already run yourself, set `url` without a command. Claude attaches the preview to your running server instead of starting one:
 
 ```python
 {
@@ -2208,9 +2193,14 @@ Before you start a session, open the environment selector under the prompt box a
 
 Add the connection
 
-On the **SSH** tab of the **New environment** dialog, open the **Host** list, select **Add SSH connection…**, and fill in the connection details:
+In the **New environment** dialog, select the **SSH** tab, then open the form for a new connection from **Host**:
 
-- **Name**: a friendly label for this connection.
+- **Host shows a button**: select **Add SSH connection…**
+- **Host shows a list**: open the list and select **Add SSH connection…** at the bottom
+
+Fill in the connection details:
+
+- **Name (optional)**: a friendly label for this connection. Leave empty to use the **SSH host** value as the name.
 - **SSH host**: `user@hostname` or a host defined in `~/.ssh/config`.
 - **SSH port**: defaults to 22 if left empty, or uses the port from your SSH config.
 - **SSH key (optional)**: path to your private key, such as `~/.ssh/id_ed25519`. Leave empty to use your SSH config or SSH agent.
@@ -2469,11 +2459,11 @@ Host devbox
 
 | `ConnectTimeout` | Connection | Time that you have |
 |----|----|----|
-| Not set | You start a session through a jump host or a `ProxyCommand`, with Claude Desktop v4.4212.0 or later on macOS or Linux | 30 seconds, then a second try with 90 seconds. If Desktop showed you a prompt during the first try, you have no second try. Time at a login prompt that Desktop shows for a `ProxyJump` host doesn’t count. Other waits on the route do. |
-| Not set | Desktop on Windows or an earlier version, a remote machine that sets `MaxSessions 1`, or a reconnect that Desktop starts on its own | 30 seconds. Every wait on the route counts. |
+| Not set | A connection through a jump host or a `ProxyCommand` that you start yourself, with a new session, a message, or a retry in Desktop | 30 seconds. If the 30 seconds run out, Desktop can try once more, with 90 seconds, on the versions below the table. If Desktop showed you a prompt during the first try, you have no second try. Count every wait on the route. |
+| Not set | Any other connection or reconnect, such as a reconnect that Desktop starts on its own | Plan for 30 seconds. Every wait on the route counts. |
 | Set | Every connection and reconnect | The value that you set. Every wait on the route counts. |
 
-If the remote machine itself waits for an approval on your phone, approve within 45 seconds, whatever `ConnectTimeout` you set. You can’t raise this limit, because Desktop sets `ServerAliveInterval` and `ServerAliveCountMax` itself, and `ssh` then closes a login in which the remote machine sends nothing for that long.
+The second try of 90 seconds needs a connection [through the OpenSSH client](#use-your-ssh-configuration). It also needs Claude Desktop v4.4212.0 or later for a new session, and v4.23118.0 or later for a message or a retry. If Desktop runs on Windows, or the remote machine [sets `MaxSessions 1`](#remote-machine-requirements-for-ssh-sessions), it needs v6.6395.0 or later. If the remote machine itself waits for an approval on your phone, approve within 45 seconds, whatever `ConnectTimeout` you set. You can’t raise this limit, because Desktop sets `ServerAliveInterval` and `ServerAliveCountMax` itself, and `ssh` then closes a login in which the remote machine sends nothing for that long.
 
 ##### Fix a `Match host` block that only Desktop applies
 
@@ -2519,7 +2509,7 @@ A Windows remote machine requires Claude Desktop v2.31226.0 or later. Use Micros
 - **Terminal**: the [terminal](#run-commands-in-the-terminal) doesn’t open in a session whose folder is a Windows path, such as `C:/projects/app`
 - **Sandbox**: Claude Code runs there on native Windows, where it runs commands unsandboxed. See [where the sandbox runs](../02-Claude-Code-CLI/sandboxing.md).
 - **Plugins**: Desktop doesn’t copy a plugin that holds a file or folder name Windows can’t store, such as a name with `:`. The session lists the plugins that Desktop left out.
-- **MCP servers**: on some Windows remote machines, Claude’s calls to MCP servers from `claude_desktop_config.json` go through Desktop, so Claude can’t call their tools [while Desktop is disconnected](#limits-while-desktop-is-disconnected). Before Claude Desktop v2.37337.0, this holds on every Windows remote machine.
+- **MCP servers while disconnected**: to use MCP servers from your computer’s `claude_desktop_config.json` [while Desktop is disconnected](#limits-while-desktop-is-disconnected), [connect through the OpenSSH client](#use-your-ssh-configuration) with Claude Desktop v6.6395.0 or later. Otherwise, keep Desktop connected while a task uses those servers.
 - **Worktrees**: worktrees go in `<project-root>/.claude/worktrees/`. If you [choose another folder](#choose-where-ssh-session-worktrees-go), Desktop ignores it.
 - **Earlier messages**: if the SSH server’s shell is `cmd.exe` or Windows PowerShell, you may have to connect before you see a session’s earlier messages
 - **Forks**: if the SSH server’s shell is `cmd.exe` or Windows PowerShell, you can fork a session only at its first message
@@ -2556,6 +2546,7 @@ When you come back and the task isn’t done, check for Desktop’s sign-in page
 - **Reduce requests**: choose a permission mode, rules, or hooks that [make the task wait for you less often](#handle-requests-that-arrive-while-you-are-away)
 - **Check the jump host**: if your jump host asks for a sign-in, for example a push to a phone, switch to a login that works without a prompt. Otherwise Desktop can send another push each time it tries to reconnect.
 - **Test the remote machine**: start a short task, quit Desktop while the task is still running, and open the session again well after the task should be done. If the task isn’t finished and the session shows no authentication error, check the remote machine for [what can end a task](#limits-while-desktop-is-disconnected).
+- **Test file work and workflows**: if the long task needs them, start a short task that edits a file or starts a workflow after a few minutes, and quit Desktop before then. Open the session again at least 20 minutes later. If a read, search, edit, or workflow failed, [keep Desktop connected](#limits-while-desktop-is-disconnected) during the long task.
 - **Keep commands out of Desktop’s terminal**: if the remote machine [logs out idle terminals](#limits-while-desktop-is-disconnected), run your own commands from an SSH login outside Desktop
 
 ##### Limits while Desktop is disconnected
@@ -2571,9 +2562,9 @@ A task that you leave running can end when its sign-in expires, when the remote 
 File edits and some tools can fail while Desktop is disconnected. If the task needs them, keep Desktop connected:
 
 - **Worktrees**: in a session that uses a [worktree](#run-a-session-in-its-own-worktree), Desktop checks each file edit before Claude makes it. While Desktop is disconnected, each edit waits about 30 seconds and then fails. Shell commands still run. On a Linux or macOS remote machine, [edits can keep working](#worktree-edits-while-disconnected). If you aren’t sure, start the session without a worktree.
-- **Folder restrictions**: if your organization restricts which folders sessions may use, Desktop checks each file read, search, and edit, with or without a worktree. While Desktop is disconnected, each one waits up to 10 minutes and then fails.
+- **Folder restrictions**: if your organization restricts which folders sessions may use, Desktop checks each file read, search, and edit, with or without a worktree. On a Linux or macOS remote machine, with Claude Desktop v6.6395.0 or later, all three can keep working while Desktop is disconnected. Keep the task’s files in the session’s worktree, or in the session’s folder if it has no worktree, then [test the remote machine](#prepare-a-long-task). On a Windows remote machine, or with an earlier version, keep Desktop connected: while it is disconnected, each of the three waits up to 10 minutes and then fails.
 - **Connectors**: [connectors](#connect-external-tools) and other tools that Desktop provides run through Desktop, so while it is disconnected each call fails after about 30 seconds
-- **Workflows**: Desktop checks each new [workflow](../02-Claude-Code-CLI/workflows.md) before it starts, so while Desktop is disconnected a new one waits up to 10 minutes and then fails
+- **Workflows**: Desktop checks each new [workflow](../02-Claude-Code-CLI/workflows.md) before it starts, so while Desktop is disconnected a new one waits up to 10 minutes and then fails. Under folder restrictions, behind a [corporate launcher](../13-Enterprise-Admin/corporate-launcher.md), or before Claude Desktop v5.11492.0, new workflows can’t start while Desktop is disconnected. Otherwise, approve a workflow before the long task: ask Claude for one in a session on the remote machine, and [approve it](../02-Claude-Code-CLI/workflows.md#approve-the-plan-before-it-runs) if Desktop asks. Then open a new session for the long task, because the approval takes effect only in sessions that you open afterward. In the new session, choose a [permission mode](#choose-a-permission-mode) that doesn’t ask before each workflow, such as Auto, and [test the remote machine](#prepare-a-long-task) first.
 - **MCP servers**: MCP servers that Claude Code starts on the remote machine don’t run through Desktop, so Claude can still call their tools. Servers from `claude_desktop_config.json` are among them only if Desktop doesn’t use its [built-in SSH client](#worktree-edits-while-disconnected). Otherwise, and on [some Windows remote machines](#windows-remote-machines), Claude can’t call their tools while Desktop is disconnected.
 
 When edits in a worktree keep working
@@ -2583,7 +2574,7 @@ On a Linux or macOS remote machine, edits inside the worktree can keep working w
 - **Built-in SSH client**: Desktop uses it, for example in a Microsoft Store install, or on a Windows computer without Microsoft’s OpenSSH 9.4 or later
 - **Repository location**: the repository is your home directory, a folder above it, or `~/.claude`
 - **macOS paths**: on a macOS remote machine, the repository is under `/Volumes`, or a folder name in the path of the repository or the worktree has a `~` or a non-ASCII character
-- **Folder restrictions**: your organization restricts which folders sessions may use
+- **Folder restrictions**: your organization restricts which folders sessions may use, and Claude Desktop is earlier than v6.6395.0. Update Desktop.
 - **Corporate launcher**: before Claude Desktop v2.37337.0, you sign in with a Claude account, and your organization starts Claude Code on the remote machine through a [corporate launcher](../13-Enterprise-Admin/corporate-launcher.md)
 
 A session without a worktree has no such check, unless your organization restricts which folders sessions may use.
@@ -3017,7 +3008,7 @@ An entry that you can’t select is gray. Hover over it to see the reason:
 - **A broken settings file**: while your own settings file is broken, your administrator’s entries may be gray, with a message that names the file. [Fix the file](../02-Claude-Code-CLI/settings.md#fix-a-broken-settings-file).
 - **A new host**: [**Create another**](#create-another-machine) is gray for one minute after Desktop saves a host. Select it after that minute. Before Claude Desktop v4.4212.0, **Replace Dev box’s host** is gray for 10 minutes.
 - **Hooks are off or restricted**: your own entries work only where your own hooks can run. Remove `disableAllHooks` from your settings, or ask your administrator.
-- **Settings are still loading**: every entry is gray until Desktop has loaded your organization’s [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), usually a few seconds after launch. If the entries stay gray, check your connection to claude.ai.
+- **Settings are still loading**: every entry is gray until Desktop has loaded any [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), usually a few seconds after launch. If the entries stay gray, check your connection to claude.ai.
 
 #### [](#pre-configure-ssh-connections-for-your-team)Pre-configure SSH connections for your team
 
@@ -3054,7 +3045,7 @@ Administrators can limit Desktop’s SSH sessions to an approved set of hosts by
 }
 ```
 
-If your organization delivers [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), set `sshHostAllowlist` there. By default, Desktop reads the key only from the [highest-ranked managed source that delivers a policy key](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources). If that source leaves the key unset, Desktop ignores a list in a lower-ranked MDM policy or managed settings file and treats the key as [unset](../02-Claude-Code-CLI/settings-reference.md#sshhostallowlist). Desktop shows no warning.Also keep the same list on each user’s machine, in the highest-ranked MDM policy or managed settings file there. Desktop fetches server-managed settings at launch and keeps no cached copy, so until a fetch succeeds the machine’s list is the one that applies.
+If you deliver [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), set the same `sshHostAllowlist` there and on each computer. On the computer, put it in Claude Code’s MDM policy or, without one, its managed settings file, not in the desktop app’s own [device management policy](#device-management-policies). With a list in only one place, Desktop can allow any host at times: see [Which SSH host allowlists apply](#which-ssh-host-allowlists-apply).
 
 Patterns are case-insensitive. `*` matches any host, and `*.example.com` matches `example.com` and any subdomain. Anything else is an exact match. The check runs against the hostname after `~/.ssh/config` resolution via `ssh -G`, so a `Host` alias is permitted as long as its resolved `HostName` matches. A session’s [jump hosts](#allow-jump-hosts) have to match too. `sshHostAllowlist` is read from managed settings only; values in user or project settings are ignored. Only the Claude Desktop app honors this setting; the Claude Code CLI and IDE extensions do not read it, and it does not restrict `ssh` commands run through the Bash tool. It governs which hosts the Desktop app connects to, not network egress, so pair it with your organization’s network or zero-trust controls if you need a hard boundary.
 
@@ -3126,7 +3117,7 @@ When you adapt the example, check the hostnames, the Desktop version, and the fi
 - **Version**: `disableDesktopLocalSessions` requires Claude Desktop v1.37937.0 or later
 - **File permissions**: make sure that each developer’s account on the computer can read the managed settings file. Desktop doesn’t apply the keys in a file that the account can’t read, and Claude Code [starts without them](../13-Enterprise-Admin/managed-settings.md#find-entries-claude-code-dropped) too.
 
-Put the three keys in one [managed source](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources), the highest-ranked one that you deliver. If you deliver [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), also keep a copy of the three keys in the highest-ranked MDM policy or managed settings file on each computer. Desktop fetches server-managed settings at launch, and the copy on the computer applies until a fetch succeeds. To confirm that the settings apply, check a developer’s computer:
+If you deliver [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), put the three keys [there and on each computer](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). On the computer, use Claude Code’s MDM policy or, without one, its managed settings file, not the desktop app’s own [device management policy](#device-management-policies). Without server-managed settings, use your highest-ranked [managed source](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources). To confirm that the settings apply, check a developer’s computer:
 
 1
 
@@ -3174,15 +3165,16 @@ Managed settings override project and user settings and apply to Claude Code ses
 | `permissions.disableBypassPermissionsMode` | set to `"disable"` to prevent users from enabling Bypass permissions mode. |
 | `disableAutoMode` | set to `"disable"` to remove [Auto](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) mode from the mode selector. Also accepted under `permissions`. |
 | `autoMode` | customize what the auto mode classifier trusts and blocks across your organization. See [Configure auto mode](../02-Claude-Code-CLI/auto-mode-config.md). |
+| `model` | set the model ID that [new local sessions start on](#set-the-model-that-new-sessions-start-on) |
 | `browserExternalPageTools` | set to `"disabled"` to prevent Claude from using tools to read or act on external pages in the [Browser pane](#browse-external-sites). Users can still navigate to external sites themselves, and local dev server previews are unaffected. |
 | `disableMobileSimulatorTools` | set to `true` to block Claude’s tools for controlling and capturing devices in the [iOS Simulator pane](desktop-ios-simulator.md#turn-off-simulator-access). The pane stays usable for the user’s own taps; only Claude’s access is removed. The value must be the JSON boolean `true`; the string `"true"` is ignored. |
-| `disableBrowserExternalNavigation` | set to `true` to turn off external browsing in the [Browser pane](#browse-external-sites) entirely. Neither users nor Claude can navigate to external sites, and localhost dev server previews are unaffected. HTML previews in SSH and WSL sessions [don’t run scripts](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). The value must be the JSON boolean `true`; the string `"true"` is ignored. |
-| `disableRemotePreviewScripts` | set to `true` to [turn off only the scripts in HTML previews](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) in SSH and WSL sessions. Desktop doesn’t read it from the remote machine or the WSL distribution. The value must be the JSON boolean `true`; the string `"true"` is ignored. Requires Claude Desktop v5.1231.0 or later. |
+| `disableBrowserExternalNavigation` | set to `true` to turn off external browsing in the [Browser pane](#browse-external-sites) entirely. Neither users nor Claude can go to external sites, and localhost dev server previews are unaffected. The Browser pane’s HTML previews in SSH and WSL sessions [don’t run scripts](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). The value must be the JSON boolean `true`; the string `"true"` is ignored. |
+| `disableRemotePreviewScripts` | set to `true` to [turn off scripts in the Browser pane’s HTML previews](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) in SSH and WSL sessions, without turning off external browsing. Desktop doesn’t read it from the remote machine or the WSL distribution. The value must be the JSON boolean `true`; the string `"true"` is ignored. Requires Claude Desktop v5.1231.0 or later. |
 | `sshConfigs` | pre-configure [SSH connections](#pre-configure-ssh-connections-for-your-team) that appear in the environment selector. Users can’t delete managed connections or edit anything but their own **Worktree folder**. |
 | `sshHostCommands` | give users [SSH connections whose host comes from a command](#distribute-commands-to-your-team), alongside their own. Desktop reads it from the managed settings file or MDM policy on the computer, and ignores it in [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md). Requires Claude Desktop v3.6556.0 or later on macOS or Linux, or v4.16336.0 or later on Windows, signed in with a Claude account. On Windows, Desktop also has to [connect through the OpenSSH client](#use-your-ssh-configuration). |
-| `sshHostAllowlist` | restrict [SSH sessions](#restrict-which-ssh-hosts-users-can-connect-to) to hosts whose resolved hostname matches one of these patterns. Read from managed settings only. |
-| `disableDesktopLocalSessions` | set to `true` to turn off [Code sessions that run on the device](#local-sessions-on-managed-devices), leaving SSH sessions to other hosts and cloud sessions available. The value must be the JSON boolean `true`. Read from managed settings only. Requires Claude Desktop v1.37937.0 or later. |
-| `disableSshSavedPasswords` | set to `true` to stop Desktop from offering to remember SSH passwords and from using or showing the ones it saved earlier. Turning it on doesn’t delete them. Read from managed settings only. Requires Claude Desktop v1.49585.0 or later. |
+| `sshHostAllowlist` | restrict [SSH sessions](#restrict-which-ssh-hosts-users-can-connect-to) to hosts whose resolved hostname matches one of these patterns. Read from managed settings only. With server-managed settings, [set the same list in both places](#which-ssh-host-allowlists-apply). |
+| `disableDesktopLocalSessions` | set to `true` to turn off [Code sessions that run on the device](#local-sessions-on-managed-devices), leaving SSH sessions to other hosts and cloud sessions available. Use the JSON boolean `true`. Read from managed settings only. Requires Claude Desktop v1.37937.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
+| `disableSshSavedPasswords` | set to the JSON boolean `true` to stop Desktop from offering to remember SSH passwords and from using or showing the ones it saved earlier. Turning it on doesn’t delete them. Read from managed settings only. Requires Claude Desktop v1.49585.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
 | `managedMcpServers` | push MCP server configurations to all users. Available in third-party (3P) Desktop deployments only. In each entry, set a transport of `"http"`, `"sse"`, or `"stdio"`, connection details, and optionally a `toolPolicy` map to restrict which of that server’s tools users can invoke. Deliver it through the managed settings file, MDM, or a Claude apps gateway policy’s [`desktop` block](../13-Enterprise-Admin/claude-apps-gateway-config.md#claude-desktop-overlay), since 3P deployments don’t receive admin-console settings. To deliver it through the gateway, you need Claude Code v2.1.232 or later on the gateway server. This is the desktop app’s own key; Claude Code reads a [same-named managed setting](../06-MCP-Tools/General/managed-mcp.md#provide-servers-through-managed-settings) of its own, with a different entry shape. |
 
 If you turn a feature off with one of these four keys in a computer’s [highest-ranked MDM policy or managed settings file](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources), the feature stays off there:
@@ -3194,10 +3186,61 @@ It stays off even when your [server-managed settings](../13-Enterprise-Admin/ser
 
 - **Local sessions on this machine**: a managed settings file deployed to disk applies. Managed settings pushed remotely through the admin console also reach these sessions on Anthropic’s API when the session authenticates with an [eligible login](../13-Enterprise-Admin/server-managed-settings.md#platform-availability), following the same [settings precedence](../02-Claude-Code-CLI/settings.md#settings-precedence) as the terminal CLI.
 - **[Cloud sessions](#cloud-sessions)**: receive [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md); device-deployed files don’t reach them, because they run on Anthropic-managed VMs. Sessions routed to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) also read the managed settings file in the runner image. [How Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) says when that file applies.
-- **[SSH sessions](#ssh-sessions)**: the session reads the managed settings file from the remote host. Desktop itself reads `sshConfigs`, `sshHostAllowlist`, `disableSshSavedPasswords`, and `disableDesktopLocalSessions` on the local machine. If you deliver more than one managed source, it reads them from [one by default](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources). If you set `permissions.disableBypassPermissionsMode` or `disableAutoMode` in the managed settings in force on the local machine, an SSH session’s mode selector doesn’t offer that mode, whatever the remote host sets.
+- **[SSH sessions](#ssh-sessions)**: the session reads the managed settings file from the remote host. Desktop itself reads `sshConfigs`, `sshHostAllowlist`, `disableSshSavedPasswords`, and `disableDesktopLocalSessions` on the local machine. If you deliver more than one managed source, see [`sshConfigs`](../02-Claude-Code-CLI/settings-reference.md#sshconfigs) for that key and [Keys that apply from server-managed settings and managed settings on a computer](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer) for the other three.
 - **[Cowork](https://claude.com/docs/cowork/overview) sessions**: in a Cowork session on this machine, Claude Code never fetches admin-console settings, even when the user signs in with a Team or Enterprise account, and reads policy deployed to the machine unless your Claude Desktop configuration sets `requireCoworkFullVmSandbox`. Remote Cowork sessions receive neither. See [where and when a policy applies](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies) for which device files reach Cowork, and [MCP permission rules](../02-Claude-Code-CLI/permissions.md#mcp) for how `Bash` and `WebFetch` rules apply to Cowork’s tools.
 
-In local and SSH sessions, the desktop app delivers each user’s connected claude.ai connectors to Claude Code directly. No MCP setting or `managed-mcp.json` reaches those connectors, whichever settings source or file location you use. To block a connector’s tools in these sessions, use your organization’s [connector tool controls](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools). [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code) shows which settings govern connectors in each kind of session. `permissions.disableBypassPermissionsMode` and `disableAutoMode` also work in user and project settings, but placing them in managed settings prevents users from overriding them. For the permission, plugin, and delivery keys only a managed source can set, see [Keys only managed settings can set](../13-Enterprise-Admin/managed-settings.md#managed-only-settings).
+In local and SSH sessions, the desktop app delivers each user’s connected claude.ai connectors to Claude Code directly. No MCP setting or `managed-mcp.json` reaches those connectors, whichever settings source or file location you use. To block a connector’s tools in these sessions, use your organization’s [connector tool controls](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools). [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code) shows which settings govern connectors in each kind of session. To keep users from overriding `permissions.disableBypassPermissionsMode` or `disableAutoMode`, set it in managed settings. If you set `permissions.disableBypassPermissionsMode` or `disableAutoMode` in the managed settings in force on the local machine, an SSH session’s mode selector doesn’t offer that mode, whatever the remote host sets. For the permission, plugin, and delivery keys only a managed source can set, see [Keys only managed settings can set](../13-Enterprise-Admin/managed-settings.md#managed-only-settings).
+
+#### [](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer)Keys that apply from server-managed settings and managed settings on a computer
+
+Claude Desktop v3.1623.0 or later reads the keys below from both [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) and Claude Code’s [MDM policy or managed settings file](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy) on the computer. If you use an MDM policy, set them in Claude Code’s, the `com.anthropic.claudecode` domain on macOS or `HKLM\SOFTWARE\Policies\ClaudeCode` on Windows, not in Desktop’s own [device management policy](#device-management-policies). For users on a [third-party provider](../02-Claude-Code-CLI/third-party-integrations.md), who don’t sign in with a Claude account, see [SSH remote sessions in Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions).
+
+| Key | What applies | To loosen it |
+|----|----|----|
+| `sshHostAllowlist` | a host must match each list that you set, with the exceptions under [Which SSH host allowlists apply](#which-ssh-host-allowlists-apply) | add the host to each list that you set |
+| `disableDesktopLocalSessions` | `true` on the computer, or in server-managed settings once Desktop has fetched them, turns off local sessions, even when the other says `false` | remove `true` wherever you set it |
+| `disableSshSavedPasswords` | `true` on the computer, or in server-managed settings once Desktop has fetched them, turns off saved passwords, even when the other says `false` | remove `true` wherever you set it |
+
+- **An MDM policy for Claude Code and a managed settings file on one computer**: set these keys in the policy. Where the policy sets any policy key, Desktop [by default](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior) [ignores these keys in the file](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources).
+- **Versions before v3.1623.0**: set each key in server-managed settings too. [By default](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior), once Desktop has fetched them, these keys apply from there alone.
+- **The two `disable` keys**: set `true` in server-managed settings and on each computer, so that the key still applies while Desktop has only one source.
+
+##### Which SSH host allowlists apply
+
+Set the same list in server-managed settings and on each computer, because users aren’t held to both lists in cases such as these:
+
+- **After each launch, until Desktop has fetched server-managed settings**: keep a list on the computer, because without one Desktop can allow any host. Claude Desktop v4.16336.0 or later also checks hosts against a copy of the server-managed list from an earlier fetch, if it has one under 30 days old. Don’t rely on that copy, because users can delete or edit it.
+- **A user signs in to another organization or a personal account**: keep a list on the computer, because Desktop doesn’t get your server-managed list then.
+- **You set [`managedSourcesBehavior`](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior) to `"merge"` in your [highest-ranked source](../13-Enterprise-Admin/managed-settings.md#compose-every-managed-source)**: give every source the same list. Desktop [combines the server-managed list with the computer’s](../02-Claude-Code-CLI/settings-reference.md#sshhostallowlist) and can allow a host that only one of them has.
+
+An empty array counts as a list that no host matches, unlike an unset key, which restricts nothing. To turn SSH sessions off, set an empty array in every source.
+
+#### [](#set-the-model-that-new-sessions-start-on)Set the model that new sessions start on
+
+**Set by admin** next to a model in the model picker means that your managed settings set it as [`model`](../02-Claude-Code-CLI/model-config.md#control-the-model-users-run-on). If the label shows, that model comes ahead of the user’s last pick when a new local session starts, if they can select it. Users can still pick another model for a session. To stop setting the starting model:
+
+1.  Open **Settings \> Code** or **Settings \> Claude Code** on a user’s computer and look under **Starting values from your organization** to see which managed source applies.
+2.  Remove `model` from each managed source that sets it, and have users restart Desktop.
+3.  Have each user pick a model before they send a session’s first message, in each folder they use. Until then, new sessions can still start on the model you removed.
+
+If your [organization default model](../02-Claude-Code-CLI/model-config.md#organization-default-model) overrides user selection, these sessions start on that default when the user can select it, even though your `model` takes precedence in the terminal. To let users choose, also turn off **Always start with the default model and effort level** in [**Organization settings \> Models**](https://claude.ai/admin-settings/models) and in each custom role with its own default.
+
+#### [](#deploy-skills-for-all-users)Deploy skills for all users
+
+To give every user the same skills in local and SSH sessions, deploy them as [enterprise skills](../08-Plugins-Skills/skills.md#where-skills-live), which you install once on a machine for all of its users. Install them on the machine where the session runs:
+
+- **Local sessions**: each user’s computer
+- **SSH sessions**: each remote host
+
+Install each skill at the path for that machine’s platform:
+
+| Platform | Path |
+|:---|:---|
+| macOS | `/Library/Application Support/ClaudeCode/.claude/skills/<skill-name>/SKILL.md` |
+| Linux | `/etc/claude-code/.claude/skills/<skill-name>/SKILL.md` |
+| Windows | `C:\Program Files\ClaudeCode\.claude\skills\<skill-name>\SKILL.md` |
+
+To confirm that your skills load, test with a skill whose [frontmatter](../08-Plugins-Skills/skills.md#frontmatter-reference) sets only `name` and `description`. Start a new session and send a message, then type `/` and the first letters of the skill’s name in the prompt box. The skill appears in the list.
 
 #### [](#claude-code-settings-that-behave-differently-in-the-code-tab)Claude Code settings that behave differently in the Code tab
 
@@ -3294,7 +3337,7 @@ If your organization has [IP allowlisting](../13-Enterprise-Admin/restrict-acces
 
 ### [](#authentication-and-sso)Authentication and SSO
 
-Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
+Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](../21-Account-Support/setting-up-single-sign-on-sso.md) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
 
 ### [](#data-handling)Data handling
 
@@ -3352,11 +3395,11 @@ Desktop and CLI read the same configuration files, so your setup carries over:
 - **[MCP servers](../06-MCP-Tools/General/mcp.md)** configured in `~/.claude.json` or `.mcp.json` work in both
 - **[Hooks](../07-Hooks/hooks.md)** and **[skills](../08-Plugins-Skills/skills.md)** defined in settings apply to both
 - **[Settings](../02-Claude-Code-CLI/settings.md)** in `~/.claude.json` and `~/.claude/settings.json` are shared. Permission rules, allowed tools, and other settings in `settings.json` apply to Desktop sessions. Some keys [behave differently in the Code tab](#claude-code-settings-that-behave-differently-in-the-code-tab).
-- **Models**: the same [models](../02-Claude-Code-CLI/model-config.md#available-models) are available in both. In Desktop, select the model from the model picker in the row under the prompt box. You can change the model mid-session from the same picker.
+- **Models**: in Desktop, select the model from the model picker in the row under the prompt box. You can change the model mid-session from the same picker.
 
 #### [](#mcp-servers-from-the-claude-desktop-chat-app)MCP servers from the Claude Desktop chat app
 
-The Desktop app loads MCP servers from `claude_desktop_config.json` into local Code tab sessions, alongside servers from `~/.claude.json` and `.mcp.json`. A server you define in `claude_desktop_config.json` is available in both the Desktop chat surface and local Code tab sessions.
+The Desktop app loads MCP servers from `claude_desktop_config.json` into local Code tab sessions, alongside servers from `~/.claude.json` and `.mcp.json`. The servers from `claude_desktop_config.json` also load in a [WSL session](desktop-wsl.md), unless the session [lacks connectors](desktop-wsl.md#check-for-the-terminal-and-connectors). In a WSL session, those servers run on Windows.
 
 The standalone CLI does not read `claude_desktop_config.json`. On macOS and WSL, run `claude mcp add-from-claude-desktop` to copy those servers into `~/.claude.json`. See [Import MCP servers from Claude Desktop](../06-MCP-Tools/General/mcp.md#import-mcp-servers-from-claude-desktop) for the import flow and scope options.
 
@@ -3369,7 +3412,7 @@ This table compares core capabilities between the CLI and Desktop. For a full li
 | Permission modes | All modes including `dontAsk` | Manual, Accept edits, Plan, and Auto. Bypass permissions appears in the mode selector once enabled: through the Settings toggle on Pro, Max, and Ultra plans, or through organization policy on Team and Enterprise plans |
 | [Third-party providers](../02-Claude-Code-CLI/third-party-integrations.md) | Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry | Anthropic’s API by default. For gateway routing, see [connect the desktop app to a gateway](../13-Enterprise-Admin/llm-gateway-connect.md#desktop-app). To run the Code tab on Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or a self-hosted LLM gateway, see [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview). |
 | [MCP servers](../06-MCP-Tools/General/mcp.md) | Configure in settings files | Connectors UI for local and SSH sessions, or settings files |
-| [Plugins](../08-Plugins-Skills/plugins-overview.md) | `/plugin` command | Plugin manager UI |
+| [Plugins](../08-Plugins-Skills/plugins.md) | `/plugin` command | Plugin manager UI |
 | @mention files | Text-based | With autocomplete, except for a cloud session’s first message |
 | File attachments | Not available | Images, PDFs |
 | Session isolation | [`--worktree`](../02-Claude-Code-CLI/cli-reference.md) flag | [Run a session in its own worktree](#run-a-session-in-its-own-worktree) |
@@ -3388,6 +3431,7 @@ The following features aren’t available in Desktop, except where noted:
 - **Linux (beta)**: Computer Use isn’t yet available in the Linux desktop app. See [Claude Desktop on Linux](desktop-linux.md).
 - **Inline code suggestions**: Desktop doesn’t offer autocomplete-style code completions. It works through conversational prompts and explicit code changes, and can [suggest your next prompt](#accept-a-suggested-prompt) after Claude replies.
 - **Agent teams**: coordinated teams, where Claude as the team lead assigns tasks to teammates from a shared task list, are available in the [CLI](../09-Agents-Patterns/agent-teams.md), not in Desktop. For multi-agent work inside one session, use [dynamic workflows](../02-Claude-Code-CLI/workflows.md), which run in Desktop; Claude can also [message and manage your other sessions](#work-across-sessions) directly.
+- **Code Mode**: Desktop sessions start without the experimental [Code Mode](../02-Claude-Code-CLI/code-mode.md), even if you turn it on in your settings. To use it, run the CLI in a terminal.
 - **Terminal-dialog commands**: built-in commands that open an interactive panel in the terminal behave differently in the Code tab. Edit [settings files](../02-Claude-Code-CLI/settings.md) directly to manage permission rules and configuration, or run the commands from the standalone CLI.
   - Commands with no argument form, such as `/permissions`, reply with `isn't available in this environment`.
   - `/config` opens **Settings \> Code** or **Settings \> Claude Code**.
@@ -3403,7 +3447,7 @@ To see which version of the desktop app you’re running:
 - **macOS**: click **Claude** in the menu bar, then **About Claude**
 - **Windows**: click **Help**, then **About Claude**
 
-Click the version number to copy it to your clipboard.
+Click the version number to copy it to your clipboard. To get new versions sooner on Claude Desktop v4.29.0 or later, set **Release channel** to **Latest**. Go to **Settings \> This computer \> System**, or to **Settings \> Desktop app** if the menu doesn’t list **This computer**. For where the setting is available and what to expect when you switch back to **Stable**, see [Choose a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde).
 
 #### [](#claude-code-version-in-the-code-tab)Claude Code version in the Code tab
 
@@ -3421,7 +3465,7 @@ In the earlier layout, choose the environment and any project folder or reposito
 
 ### [](#403-or-authentication-errors-in-the-code-tab)403 or authentication errors in the Code tab
 
-If you see `Error 403: Forbidden` or other authentication failures when using the Code tab:
+For a card that says `For security, Claude Code needs a recent sign-in.`, see [Claude Code needs a recent sign-in](../02-Claude-Code-CLI/errors.md#claude-code-needs-a-recent-sign-in). If you see `Error 403: Forbidden` or other authentication failures when using the Code tab:
 
 1.  Sign out and back in from the app menu. This is the most common fix.
 2.  Verify you have an active paid subscription: Pro, Max, Ultra, Team, or Enterprise.
@@ -3553,6 +3597,12 @@ git checkout <branch-name>
 
 When reporting a problem, include your desktop app version, your operating system, the exact error message, and relevant logs. On macOS, check Console.app. On Windows, check Event Viewer → Windows Logs → Application. Review log excerpts before posting them to a public issue; they can include file paths and other details from your environment.
 
+
+Get started
+
+
+Linux (beta)
+
 ---
 
 ## Enabling and using the desktop extension allowlist | Claude Help Center
@@ -3587,7 +3637,7 @@ The desktop extension allowlist is disabled by default, so an organization Owner
 5.  Toggle **Allowlist** on:
 
 
-On the Enterprise plan, you can also choose "Block all desktop extensions" under the allowlist switch, which turns off installed extensions, even those on your list, and stops new installs. Learn more in **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**.
+On the Enterprise plan, you can also choose "Block all desktop extensions" under the allowlist switch, which turns off installed extensions, even those on your list, and stops new installs. Learn more in **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
 
 ## What happens after enabling the allowlist?
 
@@ -3653,6 +3703,8 @@ Source: https://support.claude.com/en/articles/10949351-getting-started-with-loc
 Path: 16-Mobile-Desktop/getting-started-with-local-mcp-servers-on-claude-desktop.md
 
 # Getting Started with Local MCP Servers on Claude Desktop
+
+October 23, 2026
 
 
 The Model Context Protocol (MCP) is an open protocol that enables seamless integration between LLM applications and external data sources and tools. With the introduction of desktop extensions, installing and managing local MCP servers has become significantly easier.
@@ -3893,8 +3945,6 @@ Path: 16-Mobile-Desktop/installing-claude-desktop.md
 
 # Install Claude Desktop
 
-Updated today
-
 
 The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.
 
@@ -4060,7 +4110,7 @@ With Cowork, Claude can:
 
 Cowork runs code in an isolated virtual machine on your computer. File reads and writes are limited to folders you connect, and network access follows your egress settings.
 
-To learn more, see **[Get started with Cowork](../15-Claude-AI-Features/get-started-with-cowork.md)**.
+To learn more, see **[Get started with Cowork](https://support.claude.com/en/articles/13345190-get-started-with-cowork)**.
 
 **Setup requirements for Claude Cowork on Linux**
 
@@ -4153,10 +4203,7 @@ The Claude app for [iOS](https://apps.apple.com/us/app/claude-by-anthropic/id647
 
 Claude Code doesn’t have a separate mobile app: cloud sessions and Remote Control both live in the **Code** tab in the Claude app, and Dispatch is a task you message in the app.
 
-
-[​](#get-the-app)
-
-Get the app
+## [](#get-the-app)Get the app
 
 1
 
@@ -4170,7 +4217,7 @@ Run `/mobile` in a Claude Code session to show a QR code for [claude.ai/mobile](
 
 Sign in
 
-Sign in with the same claude.ai account and organization you use for Claude Code. Cloud sessions and Remote Control require a claude.ai account, so they aren’t reachable with an Anthropic Console API key or from a third-party provider such as Amazon Bedrock.
+Sign in with the same claude.ai account you use for Claude Code, and the same organization if you belong to one. Cloud sessions and Remote Control require a claude.ai account, so they aren’t reachable with an Anthropic Console API key or from a third-party provider such as Amazon Bedrock.
 
 3
 
@@ -4178,10 +4225,7 @@ Open the Code tab
 
 Tap **Code** in the app’s navigation to reach your sessions, or open [claude.ai/code/new](https://claude.ai/code/new) on your phone to start a new Code session in the app. If you don’t see the Code tab, your plan or organization may not include these features; see [availability by subscription plan](../02-Claude-Code-CLI/feature-availability.md#availability-by-subscription-plan).
 
-
-[​](#work-from-your-phone)
-
-Work from your phone
+## [](#work-from-your-phone)Work from your phone
 
 From the app you can start cloud sessions, open a project, drive a Claude Code session running on your computer, or message Dispatch a task. The app is the same for each; they differ in where the work happens.
 
@@ -4190,21 +4234,15 @@ From the app you can start cloud sessions, open a project, drive a Claude Code s
 | [Cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) | A session on cloud infrastructure, Anthropic-managed by default | Your repository is on GitHub and the task should keep running after you put your phone away. See the [cloud quickstart](../02-Claude-Code-CLI/web-quickstart.md) to set up. |
 | [Projects](../02-Claude-Code-CLI/claude-projects.md) | A conversation where Claude coordinates parallel threads of work and reports back | You have a stream of related work rather than one task and want to see which threads finished or need you. |
 | [Remote Control](../02-Claude-Code-CLI/remote-control.md) | A Claude Code session running on your computer | The work needs your local filesystem, tools, or MCP servers. |
-| [Dispatch](desktop.md#sessions-from-dispatch) | The Desktop app on your computer | You want to message a task and let Dispatch decide how to run it. Requires a Pro, Max, or Ultra plan. |
+| [Dispatch](desktop.md#sessions-from-dispatch) | The Desktop app on your computer | You want to message a task and let Dispatch decide how to run it. Not available to new users. Requires a Pro, Max, or Ultra plan. |
 
 If your computer will be off, use cloud sessions or a project, which run in the cloud and continue with your laptop closed. Remote Control and Dispatch drive your own machine, so it needs to stay on with Claude Code or the Desktop app running. If your machine sleeps during a Remote Control session, Claude Code reconnects when the machine comes back online. For a fuller comparison, see [work when you are away from your terminal](../02-Claude-Code-CLI/platforms.md#work-when-you-are-away-from-your-terminal). Cloud sessions and Remote Control run from the **Code** tab. For Dispatch, which you message as a task in the app, see [sessions from Dispatch](desktop.md#sessions-from-dispatch).
 
-
-[​](#start-and-monitor-cloud-sessions)
-
-Start and monitor cloud sessions
+### [](#start-and-monitor-cloud-sessions)Start and monitor cloud sessions
 
 Cloud sessions run tasks on cloud infrastructure, Anthropic-managed by default, so a session continues after you put your phone away. From the Code tab, select a repository and branch, describe the task, and submit it. Sessions persist across devices: a task you start on your laptop is ready to review from your phone, and one you start from your phone is waiting when you’re back at your desk. Open a session in the app to check progress, answer Claude’s questions, or steer it in a new direction. You can also tell Claude to [watch a pull request](../02-Claude-Code-CLI/claude-code-on-the-web.md#auto-fix-pull-requests) and fix CI failures or review comments as they arrive. To connect GitHub and set up your environment, follow the [cloud quickstart](../02-Claude-Code-CLI/web-quickstart.md), and see [Use Claude Code in the cloud](../02-Claude-Code-CLI/claude-code-on-the-web.md) for everything cloud sessions can do.
 
-
-[​](#continue-a-local-session-with-remote-control)
-
-Continue a local session with Remote Control
+### [](#continue-a-local-session-with-remote-control)Continue a local session with Remote Control
 
 Remote Control connects the Claude app to a Claude Code session running on your machine, so code execution and filesystem access stay local while you drive the session from your phone. Start the session on your computer with `claude remote-control`, or run `/remote-control` in a session that’s already open. Then scan the QR code the terminal can display, or open the Claude app, tap **Code**, and pick the session from the list. See [connect from another device](../02-Claude-Code-CLI/remote-control.md#connect-from-another-device) for each option. When you add an attachment in the Claude app, it reaches the local session too:
 
@@ -4213,17 +4251,11 @@ Remote Control connects the Claude app to a Claude Code session running on your 
 
 For requirements, invocation modes, and troubleshooting, see the [Remote Control overview](../02-Claude-Code-CLI/remote-control.md).
 
-
-[​](#get-push-notifications)
-
-Get push notifications
+### [](#get-push-notifications)Get push notifications
 
 When Remote Control is active, Claude can send push notifications to your phone when a long-running task finishes or when it needs a decision from you. You can also ask for one in your prompt, such as `notify me when the tests finish`. See [mobile push notifications](../02-Claude-Code-CLI/remote-control.md#mobile-push-notifications) for the two `/config` toggles and delivery troubleshooting. Dispatch sends its own notification when a Code session it spawned finishes or needs your approval, described in [sessions from Dispatch](desktop.md#sessions-from-dispatch).
 
-
-[​](#limitations)
-
-Limitations
+## [](#limitations)Limitations
 
 The mobile client covers most of what a session needs, with a few limitations:
 
@@ -4231,10 +4263,7 @@ The mobile client covers most of what a session needs, with a few limitations:
 - **Permission modes**: cloud sessions offer Accept edits, Plan, and Auto, and Remote Control sessions offer Manual, Accept edits, Plan, and Auto. You can’t select Bypass permissions from the app in either case. See [switch permission modes](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes) for when Auto is available.
 - **Dispatch plans**: Dispatch requires a Pro, Max, or Ultra plan and isn’t available on Team or Enterprise.
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Platforms and integrations](../02-Claude-Code-CLI/platforms.md): compare every surface Claude Code runs on
 - [Use Claude Code in the cloud](../02-Claude-Code-CLI/claude-code-on-the-web.md): how cloud sessions run and how to move work to and from your terminal
@@ -4242,7 +4271,12 @@ Related resources
 - [Remote Control](../02-Claude-Code-CLI/remote-control.md): continue a local session from any device
 - [Sessions from Dispatch](desktop.md#sessions-from-dispatch): how Dispatch tasks become Code sessions in the Desktop app
 - [Channels](../02-Claude-Code-CLI/channels.md): ask Claude something from your phone via Telegram, Discord, or iMessage while the work runs on your machine
-- [Claude Code in Slack](../14-Connectors/slack.md): delegate coding tasks from your Slack workspace by mentioning `@Claude`
+
+
+iOS simulator (beta)
+
+
+Chrome extension
 
 ---
 
@@ -4493,13 +4527,13 @@ A task in Claude, on the web or the desktop app, can also work in your own Chrom
 
 Some pages carry hidden text meant to mislead an AI, and safety checks reduce that risk without removing it. Start with sites you trust, and handle anything sensitive yourself, like bank accounts or health records. See [Use Claude in Chrome safely(opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) and [Use the built-in browser(opens in new tab)](https://support.claude.com/en/articles/16607400).
 
-### Your screen, through computer use (beta)[](#your-screen-through-computer-use-beta)
+### Your screen, through computer use[](#your-screen-through-computer-use-beta)
 
 For work that isn't in your files, connected tools, or on the web, computer use lets Claude work in other apps and programs by using your screen, mouse, and keyboard. Claude usually tries a connector first, then the built-in browser, and turns to computer use when neither fits, because clicking through one step at a time is the slowest of the three.
 
 Computer use suits installed software with no connector, like an accounting program, a design tool, or an internal company app, and work that moves between apps, such as taking figures from one program into another.
 
-Once it's turned on in Settings, Claude uses computer use on its own when a task needs it, or when you ask for it directly. While it works, Claude is moving the cursor and typing.
+If your plan includes computer use and it isn't on yet, turn it on in Settings. Claude then uses it when a task needs it, or when you ask for it directly. Depending on your computer, your settings, and the task, Claude either works in background windows, so you can keep using your computer, or takes over the cursor and keyboard.
 
 Things to ask:
 
@@ -4509,7 +4543,7 @@ Things to ask:
 
 
 
-By default, Claude asks before using an app, and you can stop Claude at any time. Claude can see what's on your screen while it works, so close anything sensitive first. See [Let Claude use your computer(opens in new tab)](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md).
+By default, Claude asks before it uses an app. Once you approve, it can keep using that app in the same session without asking again, and you can stop Claude at any time. Through the apps you approve, Claude can open, change, or delete files outside the folders you've connected, and it may delete a file without asking you first. Claude can see what's on your screen while it works, so close anything sensitive first. See [Let Claude use your computer(opens in new tab)](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork).
 
 ### Record a skill[](#record-a-skill)
 
@@ -4536,8 +4570,8 @@ Good to know
 Working in your folders, the built-in browser, computer use, and Record a skill need a paid plan:
 
 - Folders come with every paid plan.
-- The built-in browser is on Pro, Max, Ultra, Team, and Enterprise. On Team and Enterprise plans, your organization's owner controls whether it's available.
-- Computer use is in beta on Mac and Windows, for Pro, Max, and Ultra.
+- The built-in browser is on Pro, Max, Ultra, Team, and Enterprise. On Team and Enterprise plans, your admin controls whether it's available.
+- Computer use is on Mac and Windows. Check [Let Claude use your computer(opens in new tab)](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) to see whether your plan includes it. On Team and Enterprise plans, it's in beta, and your admin decides whether to turn it on.
 - Record a skill is on Pro, Max, Ultra, and Team, on Mac.
 
 On Team and Enterprise plans, your admin can limit which extensions are allowed. See [Install Claude Desktop(opens in new tab)](https://support.claude.com/en/articles/10065433-install-claude-desktop).
@@ -4577,10 +4611,162 @@ Loading
 
 ---
 
+## Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center
+
+Source: https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios
+Path: 16-Mobile-Desktop/use-claude-app-intents-shortcuts-and-widgets-on-ios.md
+
+# Use Claude app intents, shortcuts, and widgets on iOS
+
+July 9, 2026
+
+
+The features described in this guide are available on iOS 18 and above.
+
+Claude for iOS supports multiple powerful features: the Claude widget, the "Analyze Photo with Claude" control, the "Ask Claude" App Intent, and the ability to use this intent within iOS Shortcuts. This guide will explain these features and show you how to make the most of them.
+
+## Ask Claude intent
+
+The "Ask Claude" intent is a standalone feature that lets you interact with Claude directly from:
+
+- Spotlight search
+
+- Siri
+
+- The Share menu
+
+- Any app that supports iOS intents
+
+You can use this intent on its own to quickly ask Claude questions or give it tasks without opening the Claude app. For example, you can:
+
+- Select text and use the Share menu to send it directly to Claude
+
+- Ask Siri to "Ask Claude” and it will prompt you for a message
+
+- Type "Ask Claude" in Spotlight search to quickly send a query
+
+## Use Ask Claude with shortcuts
+
+While the "Ask Claude" intent is powerful on its own, you can also use it as a building block within the Shortcuts app to create more complex workflows. Shortcuts allow you to:
+
+- Chain multiple "Ask Claude" actions together
+
+- Combine Claude's capabilities with other apps and actions
+
+- Create automated workflows
+
+- Process Claude's responses in various ways
+
+## Create your first Claude shortcut
+
+There are many customizable workflows you can set up within the Shortcuts app. Let's look at an example of a brief but useful shortcut that helps you summarize text:
+
+1.  Open the Shortcuts app on your iOS device
+
+2.  Tap the "+" button to create a new shortcut
+
+3.  Add the "Share" action and select your preferred input type
+
+4.  Add the "Ask Claude" action
+
+5.  In the "Ask Claude" action, create a prompt like: "Please summarize the following text: \[Shortcut Input\]"
+
+6.  Name your shortcut (e.g., "Summarize with Claude")
+
+7.  Optional: Add the shortcut to your Share Sheet for easy access
+
+Now you can select text anywhere in iOS, tap the Share button, and choose your "Summarize with Claude" shortcut to get an instant summary.
+
+When using "Ask Claude" intent and in shortcuts, the default model you see when opening the Claude app will be used.
+
+More information on setting up shortcuts on your iOS device can be found [here](https://support.apple.com/guide/shortcuts/welcome/ios).
+
+**Note:** When using the "Ask Claude" intent, messages to Claude will count towards your overall usage limit.
+
+## Add the Claude Widget
+
+The Claude widget provides quick access to chat and voice features directly from your Home Screen or Today View. The widget includes buttons for:
+
+- Starting a new chat
+
+- Instantly opening the app in dictation mode
+
+- Taking a photo to share with Claude
+
+### Add the Claude widget to your Home Screen
+
+1.  From the Home Screen, touch and hold a widget or an empty area until the apps jiggle
+
+2.  Tap Edit in the upper-left corner
+
+3.  Tap Add Widget
+
+4.  Search for and select Claude
+
+5.  Tap Add Widget
+
+6.  Tap Done
+
+### Add the Claude widget to your Today View
+
+Swipe right from the Home Screen or Lock Screen, then follow the same steps as adding to the Home Screen.
+
+### Use the widget
+
+- Tap the chat button to start a new conversation with Claude.
+
+- Tap the microphone button to instantly open the app in dictation mode, allowing you to start speaking to Claude right away.
+
+- Tap the camera button to take a photo and share it with Claude for analysis.
+
+**Note:** Like the "Ask Claude" intent, interactions started through the widget will count toward your usage limit.
+
+## The Analyze Photo with Claude control
+
+The "Analyze Photo with Claude" control lets you quickly send images to Claude for analysis directly from Control Center or your Lock Screen.
+
+### Add to Control Center
+
+1.  Open Control Center (swipe down from the top-right corner on iPhones with Face ID, or swipe up from the bottom on iPhones with a Home button)
+
+2.  Tap the Add button (plus sign) at the top left of Control Center to begin editing
+
+3.  Tap "Add a Control" at the bottom of the screen to open the controls gallery
+
+4.  Find and tap "Analyze Photo with Claude" to add it to Control Center
+
+5.  You can rearrange its position by dragging it to your preferred location
+
+6.  When finished, close Control Center by swiping up from the bottom center of the screen
+
+Once added, you can quickly access it from Control Center by swiping down from the top-right corner of the screen.
+
+More information on using and setting up controls via Control Center can be found [here](https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios).
+
+### Add to your lock screen
+
+1.  On your Lock Screen, touch and hold until the customization screen appears
+
+2.  Tap "Customize"
+
+3.  Select the lock screen you want to modify
+
+4.  Remove one of the controls at the bottom of the screen using the Remove button (minus sign), then tap the Add button (plus sign) to open the controls gallery
+
+5.  From the available controls menu, scroll or search for "Analyze Photo with Claude"
+
+6.  Tap to select it
+
+7.  Tap "Done" to save your changes
+
+You can now quickly access the "Analyze Photo with Claude" control without needing to unlock your device or open the Claude app first.
+
+---
+
 ## Use Claude Cowork on web, desktop, and mobile | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile
-Path: 16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md
+Source: https://support.claude.com/en/articles/15520349
+Path: 16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md
 
 # Use Claude Cowork on web, desktop, and mobile
 
@@ -4597,7 +4783,7 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-for-chrome-admin-controls.md#h_bdb63199e1)**.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -4673,9 +4859,9 @@ Here's what you can use on each surface:
 
 A few notes on the table:
 
-- \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer and the session was started on desktop or is a scheduled task. If the app is closed, the session keeps running but can't reach your local files.
+- \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
 
-- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](../15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork-claude-help-center.md)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
 - Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
@@ -4683,7 +4869,7 @@ A few notes on the table:
 
 - Scheduled tasks run in the cloud, so they no longer need your computer to be awake. For more information, see **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
 
-- Computer use is in beta for Pro, Max, and Ultra plans. For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
+- Computer use is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, computer use is in beta and rolling out to organizations gradually. It doesn't work in tasks started with the "Cowork" option. It works in the new Claude experience once an owner turns it on. For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
 
 ## What requires the desktop app
 
@@ -4710,374 +4896,6 @@ When using Cowork in the cloud, sessions follow your account, so you can switch 
 For example, start a task in the Chrome side panel while you're looking at a dashboard, then pick it up on desktop to work with the downloaded files.
 
 When Claude finishes a task or needs your input, you'll get a notification on your phone. To get started, see **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190)**.
-
----
-
-## Use Claude with iOS apps | Claude Help Center
-
-Source: https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps
-Path: 16-Mobile-Desktop/use-claude-with-ios-apps.md
-
-# Use Claude with iOS apps
-
-
-Claude can now connect with your iOS device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft messages, emails, or calendar events, find locations, manage reminders, and analyze your health and fitness data — all seamlessly integrated with your mobile apps.
-
-This feature is supported on all Claude plans and works with iOS system apps (Messages, Mail, Calendar, Maps, Reminders, and Location Services), as well as compatible third-party apps. Health features are currently in beta, require a Pro, Max, or Ultra plan, and are available in the US only.
-
-## What can Claude do with iOS apps?
-
-Claude can help you:
-
-- **Draft and send messages** through the Messages app or any messaging platform like WhatsApp, Slack, or Messenger.
-
-- **Compose emails** that open directly in the Mail app or any other email platform like Gmail or Outlook with the subject and content pre-filled.
-
-- **Access your location** to provide contextual suggestions for nearby places and services.
-
-- **Display locations on maps** and help you navigate to restaurants, stores, and other destinations.
-
-- **Read and manage your calendar** to check availability, create events, and schedule meetings.
-
-- **Create and manage reminders** to help you stay organized with tasks and lists.
-
-- **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
-
-### Limitations
-
-- **Location:** Members of Team or Enterprise plans can’t access the location tool at this time.
-
-- **Calendar:** Ability to edit events depends on your ownership of the event.
-
-- **Reminders:** Claude cannot create or edit reminder lists themselves, only items within existing lists.
-
-- **Contacts:** Claude does not have direct access to your contacts.
-
-- **Health:** Available in beta on Pro, Max, and Ultra plans only. Currently limited to users in the US. Claude can read health data but cannot write or modify entries in Apple Health.
-
-------------------------------------------------------------------------
-
-## How Claude helps you take action
-
-When Claude determines that using one of these features would be helpful, it will automatically suggest it. You'll see a card or prompt within your conversation that lets you review and take action with Claude’s help.
-
-### Send texts and emails with Messages and Mail
-
-1.  Ask Claude to help draft a message or email (for example: "Help me write a text to my team about tomorrow's meeting").
-
-2.  Claude will prepare the message and show you a preview.
-
-3.  Tap the message card to open your Messages app or Mail app.
-
-    1.  Third-party apps (WhatsApp, Messenger, Signal) are also supported.
-
-4.  Review the pre-filled content and make any changes if needed.
-
-5.  Send the message as you normally would.
-
-**Example:** "Draft an email to my manager explaining that I'll be late to the morning meeting due to a doctor's appointment."
-
-### Use location for contextual suggestions
-
-1.  Ask Claude for location-based recommendations (for example: "What's nearby for dinner?").
-
-2.  Claude will request access to your location if not already granted.
-
-3.  Based on your location, Claude provides relevant suggestions.
-
-4.  You can view locations on a map and get navigation directions.
-
-**Example:** "Find good restaurants near me that are open now."
-
-### Display locations with Maps
-
-1.  When Claude suggests locations, they can be displayed on an interactive map.
-
-2.  Tap on any location to see more details.
-
-3.  Select a location to open it in Apple Maps for navigation.
-
-4.  Get turn-by-turn directions directly from the map.
-
-**Example:** "Show me coffee shops within walking distance on a map."
-
-### Manage your calendar
-
-1.  Ask Claude to check your schedule or create events.
-
-2.  Claude will request calendar access if not already granted.
-
-3.  For checking availability: Claude reads your calendar and identifies free slots.
-
-4.  For creating events: Claude prepares event details and adds them to your calendar.
-
-5.  You can edit or delete events as needed.
-
-**Examples:**
-
-- "When am I free this week for a 30-minute meeting?"
-
-- "Schedule a dentist appointment for next Friday at 10 AM."
-
-- "Add a weekly team standup every Monday at 9 AM."
-
-### Create and manage reminders
-
-1.  Ask Claude to create reminders or add items to lists.
-
-2.  Claude will request Reminders access if not already granted.
-
-3.  Claude can add items to existing lists or create new reminders.
-
-4.  Set due dates, priorities, and notes for reminders.
-
-5.  Manage recurring reminders for regular tasks.
-
-**Examples:**
-
-- "Add milk and eggs to my grocery list."
-
-- "Remind me to call the dentist tomorrow at 2 PM."
-
-- "Create a packing list for my trip next week."
-
-Note that when Claude uses tools to take these actions, their use is preserved in the conversation history in the same way as any tool.
-
-------------------------------------------------------------------------
-
-## Access and analyze your health data
-
-**Note:** Health features are available in beta on Pro, Max, and Ultra plans only, and currently limited to users in the US.
-
-Claude can read your health and fitness data from Apple Health to help you understand patterns, track progress, and make informed decisions about your wellbeing. When you ask Claude about your health data, it can display insights using native charts that feel integrated with iOS.
-
-**Important:** We are not a medical device and cannot provide medical guidance. Always consult a licensed professional.
-
-### What health data can Claude access?
-
-With your permission, Claude can read the following types of data from Apple Health:
-
-- **Activity metrics:** Steps, distance, flights climbed, active calories, exercise minutes, move and stand hours.
-
-- **Workouts:** Type (running, cycling, strength, yoga, etc.), duration, distance, heart rate data, and calories burned.
-
-- **Vitals:** Heart rate, resting heart rate, heart rate variability (HRV), blood pressure, respiratory rate, and blood oxygen.
-
-- **Body measurements:** Weight, height, body mass index, and body fat percentage.
-
-- **Sleep:** Total sleep time, sleep stages, time in bed, and sleep efficiency.
-
-- **Nutrition:** Calories consumed, macronutrients, water intake, and micronutrients (if tracked).
-
-**Note:** By default, Claude doesn't save health information to memory. If you turn on **Include sensitive topics in memory**, Claude may remember health-related context from your conversations. Learn more about **[sensitive topics in memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_6fe1d0e66f)**.
-
-### How to use health features
-
-1.  Ask Claude a question about your health or fitness data (for example: "How have my runs been trending this month?" or "Show me my sleep patterns over the past two weeks").
-
-2.  Claude will request access to your health data if not already granted.
-
-3.  Review the permission prompt and select your preferred option.
-
-4.  Claude analyzes your data and provides insights, often with visual charts to help you understand trends.
-
-### Example prompts
-
-- "Help me create a training plan for my upcoming half-marathon based on my recent running data."
-
-- "Why have I been feeling tired lately? Can you look at my sleep and activity data?"
-
-- "Show me how my resting heart rate has changed over the past three months."
-
-- "Compare my workout consistency this month versus last month."
-
-- "What patterns do you see in my step count throughout the week?"
-
-### Understanding health visualizations
-
-Claude displays health insights using native iOS charts that appear directly in your conversation. These charts can show:
-
-- **Bar charts** for comparing activity across days or weeks.
-
-- **Line charts** for tracking trends over time (pace, heart rate, weight)
-
-- **Progress indicators** for goals and milestones
-
-Tap on chart elements to see more details about specific data points.
-
-## Usage guidelines for optimal results
-
-To get the best results, be specific about what you want, include relevant details like dates, times, and locations in your requests, and review content before sending or saving. Claude understands natural language, so you can make requests conversationally.
-
-------------------------------------------------------------------------
-
-## What data can Claude access?
-
-Claude only accesses the data necessary for each specific request:
-
-- **Location:** Current location only when relevant to your request.
-
-- **Calendar:** Event details to check availability and create/modify events.
-
-- **Messages/Email:** Claude does not read existing messages or emails, only creates new content.
-
-- **Reminders:** Existing lists and items to add/manage tasks.
-
-- **Health:** Activity, workout, vital signs, body measurements, sleep, and nutrition data — only when you ask a question that requires this information and have granted permission.
-
-Claude's connection to your iOS apps works through your device's built-in sharing and permission systems—the same secure methods you use with any iPhone app.
-
-## Do I need to grant permission to Claude for iOS?
-
-Permission requirements vary by feature:
-
-- **Messages and Email:** No permissions required (uses your device’s built-in sharing system).
-
-- **Calendar Events:** Permission required for reading calendar; writing can use system UI without permission.
-
-- **Location and Maps:** Permission required when Claude needs to access your location.
-
-- **Reminders:** Prompted when Claude needs to access reminder lists.
-
-- **Health:** Permission required. Claude will request access to specific health data categories when needed.
-
-For features requiring permissions (like location or calendar access), Claude will request permission contextually with clear explanations of why the access is needed. You’ll be prompted to approve the action with three options: Allow once, Always allow, or Don't allow.
-
-These permissions can be managed at any time in your device settings by going to Settings \> Claude. You'll see all available permissions like Location, Calendar, and Reminders and can tap on each permission to adjust access levels. You can toggle between "While Using App” and “Ask next time” to change Claude’s access, or remove permissions by choosing “Never.”
-
-Health permissions work differently from other app permissions. When Claude requests health access, you'll see the standard iOS Health permissions screen where you can choose exactly which data types to share. You can modify these permissions at any time by going to Settings \> Health \> Data Access & Devices \> Claude.
-
-Claude will only request permissions if needed for specific features, and you can always choose to decline while still using other capabilities.
-
-------------------------------------------------------------------------
-
-## Troubleshooting
-
-### Claude isn't offering to use my apps
-
-- Make sure you're using the latest version of the Claude iOS app. For instructions, see **[How to update Claude for iOS](https://support.claude.com/en/articles/11825384-).**
-
-- Try being more specific in your request (refer to the examples listed above).
-
-- Restart Claude for iOS and try again.
-
-### Permission prompts don't appear
-
-- Check that the app for which Claude needs permissions is installed and set up on your phone.
-
-- Verify iOS system permissions by navigating to Settings \> Privacy & Security.
-
-- Ensure Claude for iOS has the necessary permissions enabled.
-
-### Features aren't working as expected
-
-- Your iOS mobile apps may format content slightly differently than Claude.
-
-- You can always edit the content in the destination app before sending or saving.
-
-- Some features may vary based on your iOS version.
-
-### Calendar events aren't opening correctly
-
-- Verify you have a calendar app installed.
-
-- Check that your preferred calendar app is set as the default for calendar events.
-
-- Make sure the calendar app you’re trying to use is up to date.
-
-### Health data isn't appearing or seems incomplete
-
-- Verify that you have a Pro, Max, or Ultra plan and are located in the US.
-
-- Check that you've granted Claude access to the relevant health data types in Settings \> Health \> Data Access & Devices \> Claude.
-
-- Ensure your health data is being recorded. Some data types require an Apple Watch or compatible device.
-
-- If you recently started tracking a metric, there may not be enough historical data for trend analysis.
-
-- Try asking about a specific data type to confirm which categories Claude can access.
-
-**Need more help?** If you're experiencing issues with these features, try restarting Claude for iOS or **[updating to the latest version from the App Store](https://support.claude.com/en/articles/11825384-)**.
-
----
-
-## Use dictation on Claude Mobile | Claude Help Center
-
-Source: https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile
-Path: 16-Mobile-Desktop/use-dictation-on-claude-mobile.md
-
-# Use dictation on Claude Mobile
-
-
-Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
-
-Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
-
-**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
-
-## Get started with dictation
-
-1.  Open Claude for iOS or Android.
-
-2.  Start a new chat with Claude.
-
-3.  Tap the microphone icon on the right side of the chat input field.
-
-    - If this is your first time using dictation, you'll need to select your preferred language. You can change this later in Settings.
-
-4.  Dictate your prompt.
-
-5.  Tap the arrow icon to send your prompt.
-
-    - To cancel without sending, tap the "X" icon.
-
-Your prompt will automatically appear as text in the chat window. Claude will respond to your prompt in text format.
-
-## Supported languages
-
-Dictation is currently available in these languages:
-
-- English
-
-- French
-
-- German
-
-- Hindi
-
-- Italian
-
-- Japanese
-
-- Korean
-
-- Portuguese
-
-- Russian
-
-- Spanish
-
-- Turkish
-
-- Ukrainian
-
-## Change your language settings
-
-To change your speech input language:
-
-1.  Tap your initials in the upper right corner.
-
-2.  Select “Speech Input Language.”
-
-3.  Choose your preferred language from the dropdown.
-
-## Data privacy
-
-By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
-
-On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
-
-Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.
 
 ---
 
@@ -5259,158 +5077,6 @@ Yes. You can disable quick entry shortcuts at any time in **Settings \> Desktop 
 ### What if the shortcuts conflict with other apps?
 
 You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The voice shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.
-
----
-
-## Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center
-
-Source: https://support.claude.com/en/articles/10263469-using-claude-app-intents-shortcuts-and-widgets-on-ios
-Path: 16-Mobile-Desktop/using-claude-app-intents-shortcuts-and-widgets-on-ios.md
-
-# Use Claude app intents, shortcuts, and widgets on iOS
-
-July 9, 2026
-
-
-The features described in this guide are available on iOS 18 and above.
-
-Claude for iOS supports multiple powerful features: the Claude widget, the "Analyze Photo with Claude" control, the "Ask Claude" App Intent, and the ability to use this intent within iOS Shortcuts. This guide will explain these features and show you how to make the most of them.
-
-## Ask Claude intent
-
-The "Ask Claude" intent is a standalone feature that lets you interact with Claude directly from:
-
-- Spotlight search
-
-- Siri
-
-- The Share menu
-
-- Any app that supports iOS intents
-
-You can use this intent on its own to quickly ask Claude questions or give it tasks without opening the Claude app. For example, you can:
-
-- Select text and use the Share menu to send it directly to Claude
-
-- Ask Siri to "Ask Claude” and it will prompt you for a message
-
-- Type "Ask Claude" in Spotlight search to quickly send a query
-
-## Use Ask Claude with shortcuts
-
-While the "Ask Claude" intent is powerful on its own, you can also use it as a building block within the Shortcuts app to create more complex workflows. Shortcuts allow you to:
-
-- Chain multiple "Ask Claude" actions together
-
-- Combine Claude's capabilities with other apps and actions
-
-- Create automated workflows
-
-- Process Claude's responses in various ways
-
-## Create your first Claude shortcut
-
-There are many customizable workflows you can set up within the Shortcuts app. Let's look at an example of a brief but useful shortcut that helps you summarize text:
-
-1.  Open the Shortcuts app on your iOS device
-
-2.  Tap the "+" button to create a new shortcut
-
-3.  Add the "Share" action and select your preferred input type
-
-4.  Add the "Ask Claude" action
-
-5.  In the "Ask Claude" action, create a prompt like: "Please summarize the following text: \[Shortcut Input\]"
-
-6.  Name your shortcut (e.g., "Summarize with Claude")
-
-7.  Optional: Add the shortcut to your Share Sheet for easy access
-
-Now you can select text anywhere in iOS, tap the Share button, and choose your "Summarize with Claude" shortcut to get an instant summary.
-
-When using "Ask Claude" intent and in shortcuts, the default model you see when opening the Claude app will be used.
-
-More information on setting up shortcuts on your iOS device can be found [here](https://support.apple.com/guide/shortcuts/welcome/ios).
-
-**Note:** When using the "Ask Claude" intent, messages to Claude will count towards your overall usage limit.
-
-## Add the Claude Widget
-
-The Claude widget provides quick access to chat and voice features directly from your Home Screen or Today View. The widget includes buttons for:
-
-- Starting a new chat
-
-- Instantly opening the app in dictation mode
-
-- Taking a photo to share with Claude
-
-### Add the Claude widget to your Home Screen
-
-1.  From the Home Screen, touch and hold a widget or an empty area until the apps jiggle
-
-2.  Tap Edit in the upper-left corner
-
-3.  Tap Add Widget
-
-4.  Search for and select Claude
-
-5.  Tap Add Widget
-
-6.  Tap Done
-
-### Add the Claude widget to your Today View
-
-Swipe right from the Home Screen or Lock Screen, then follow the same steps as adding to the Home Screen.
-
-### Use the widget
-
-- Tap the chat button to start a new conversation with Claude.
-
-- Tap the microphone button to instantly open the app in dictation mode, allowing you to start speaking to Claude right away.
-
-- Tap the camera button to take a photo and share it with Claude for analysis.
-
-**Note:** Like the "Ask Claude" intent, interactions started through the widget will count toward your usage limit.
-
-## The Analyze Photo with Claude control
-
-The "Analyze Photo with Claude" control lets you quickly send images to Claude for analysis directly from Control Center or your Lock Screen.
-
-### Add to Control Center
-
-1.  Open Control Center (swipe down from the top-right corner on iPhones with Face ID, or swipe up from the bottom on iPhones with a Home button)
-
-2.  Tap the Add button (plus sign) at the top left of Control Center to begin editing
-
-3.  Tap "Add a Control" at the bottom of the screen to open the controls gallery
-
-4.  Find and tap "Analyze Photo with Claude" to add it to Control Center
-
-5.  You can rearrange its position by dragging it to your preferred location
-
-6.  When finished, close Control Center by swiping up from the bottom center of the screen
-
-Once added, you can quickly access it from Control Center by swiping down from the top-right corner of the screen.
-
-More information on using and setting up controls via Control Center can be found [here](https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios).
-
-### Add to your lock screen
-
-1.  On your Lock Screen, touch and hold until the customization screen appears
-
-2.  Tap "Customize"
-
-3.  Select the lock screen you want to modify
-
-4.  Remove one of the controls at the bottom of the screen using the Remove button (minus sign), then tap the Add button (plus sign) to open the controls gallery
-
-5.  From the available controls menu, scroll or search for "Analyze Photo with Claude"
-
-6.  Tap to select it
-
-7.  Tap "Done" to save your changes
-
-You can now quickly access the "Analyze Photo with Claude" control without needing to unlock your device or open the Claude app first.
 
 ---
 
@@ -5723,6 +5389,374 @@ Health Connect permissions are managed separately from other app permissions. Wh
 
 ---
 
+## Use Claude with iOS apps | Claude Help Center
+
+Source: https://support.claude.com/en/articles/11869619-using-claude-with-ios-apps
+Path: 16-Mobile-Desktop/using-claude-with-ios-apps.md
+
+# Use Claude with iOS apps
+
+
+Claude can now connect with your iOS device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft messages, emails, or calendar events, find locations, manage reminders, and analyze your health and fitness data — all seamlessly integrated with your mobile apps.
+
+This feature is supported on all Claude plans and works with iOS system apps (Messages, Mail, Calendar, Maps, Reminders, and Location Services), as well as compatible third-party apps. Health features are currently in beta, require a Pro, Max, or Ultra plan, and are available in the US only.
+
+## What can Claude do with iOS apps?
+
+Claude can help you:
+
+- **Draft and send messages** through the Messages app or any messaging platform like WhatsApp, Slack, or Messenger.
+
+- **Compose emails** that open directly in the Mail app or any other email platform like Gmail or Outlook with the subject and content pre-filled.
+
+- **Access your location** to provide contextual suggestions for nearby places and services.
+
+- **Display locations on maps** and help you navigate to restaurants, stores, and other destinations.
+
+- **Read and manage your calendar** to check availability, create events, and schedule meetings.
+
+- **Create and manage reminders** to help you stay organized with tasks and lists.
+
+- **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
+
+### Limitations
+
+- **Location:** Members of Team or Enterprise plans can’t access the location tool at this time.
+
+- **Calendar:** Ability to edit events depends on your ownership of the event.
+
+- **Reminders:** Claude cannot create or edit reminder lists themselves, only items within existing lists.
+
+- **Contacts:** Claude does not have direct access to your contacts.
+
+- **Health:** Available in beta on Pro, Max, and Ultra plans only. Currently limited to users in the US. Claude can read health data but cannot write or modify entries in Apple Health.
+
+------------------------------------------------------------------------
+
+## How Claude helps you take action
+
+When Claude determines that using one of these features would be helpful, it will automatically suggest it. You'll see a card or prompt within your conversation that lets you review and take action with Claude’s help.
+
+### Send texts and emails with Messages and Mail
+
+1.  Ask Claude to help draft a message or email (for example: "Help me write a text to my team about tomorrow's meeting").
+
+2.  Claude will prepare the message and show you a preview.
+
+3.  Tap the message card to open your Messages app or Mail app.
+
+    1.  Third-party apps (WhatsApp, Messenger, Signal) are also supported.
+
+4.  Review the pre-filled content and make any changes if needed.
+
+5.  Send the message as you normally would.
+
+**Example:** "Draft an email to my manager explaining that I'll be late to the morning meeting due to a doctor's appointment."
+
+### Use location for contextual suggestions
+
+1.  Ask Claude for location-based recommendations (for example: "What's nearby for dinner?").
+
+2.  Claude will request access to your location if not already granted.
+
+3.  Based on your location, Claude provides relevant suggestions.
+
+4.  You can view locations on a map and get navigation directions.
+
+**Example:** "Find good restaurants near me that are open now."
+
+### Display locations with Maps
+
+1.  When Claude suggests locations, they can be displayed on an interactive map.
+
+2.  Tap on any location to see more details.
+
+3.  Select a location to open it in Apple Maps for navigation.
+
+4.  Get turn-by-turn directions directly from the map.
+
+**Example:** "Show me coffee shops within walking distance on a map."
+
+### Manage your calendar
+
+1.  Ask Claude to check your schedule or create events.
+
+2.  Claude will request calendar access if not already granted.
+
+3.  For checking availability: Claude reads your calendar and identifies free slots.
+
+4.  For creating events: Claude prepares event details and adds them to your calendar.
+
+5.  You can edit or delete events as needed.
+
+**Examples:**
+
+- "When am I free this week for a 30-minute meeting?"
+
+- "Schedule a dentist appointment for next Friday at 10 AM."
+
+- "Add a weekly team standup every Monday at 9 AM."
+
+### Create and manage reminders
+
+1.  Ask Claude to create reminders or add items to lists.
+
+2.  Claude will request Reminders access if not already granted.
+
+3.  Claude can add items to existing lists or create new reminders.
+
+4.  Set due dates, priorities, and notes for reminders.
+
+5.  Manage recurring reminders for regular tasks.
+
+**Examples:**
+
+- "Add milk and eggs to my grocery list."
+
+- "Remind me to call the dentist tomorrow at 2 PM."
+
+- "Create a packing list for my trip next week."
+
+Note that when Claude uses tools to take these actions, their use is preserved in the conversation history in the same way as any tool.
+
+------------------------------------------------------------------------
+
+## Access and analyze your health data
+
+**Note:** Health features are available in beta on Pro, Max, and Ultra plans only, and currently limited to users in the US.
+
+Claude can read your health and fitness data from Apple Health to help you understand patterns, track progress, and make informed decisions about your wellbeing. When you ask Claude about your health data, it can display insights using native charts that feel integrated with iOS.
+
+**Important:** We are not a medical device and cannot provide medical guidance. Always consult a licensed professional.
+
+### What health data can Claude access?
+
+With your permission, Claude can read the following types of data from Apple Health:
+
+- **Activity metrics:** Steps, distance, flights climbed, active calories, exercise minutes, move and stand hours.
+
+- **Workouts:** Type (running, cycling, strength, yoga, etc.), duration, distance, heart rate data, and calories burned.
+
+- **Vitals:** Heart rate, resting heart rate, heart rate variability (HRV), blood pressure, respiratory rate, and blood oxygen.
+
+- **Body measurements:** Weight, height, body mass index, and body fat percentage.
+
+- **Sleep:** Total sleep time, sleep stages, time in bed, and sleep efficiency.
+
+- **Nutrition:** Calories consumed, macronutrients, water intake, and micronutrients (if tracked).
+
+**Note:** By default, Claude doesn't save health information to memory. If you turn on **Include sensitive topics in memory**, Claude may remember health-related context from your conversations. Learn more about **[sensitive topics in memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_6fe1d0e66f)**.
+
+### How to use health features
+
+1.  Ask Claude a question about your health or fitness data (for example: "How have my runs been trending this month?" or "Show me my sleep patterns over the past two weeks").
+
+2.  Claude will request access to your health data if not already granted.
+
+3.  Review the permission prompt and select your preferred option.
+
+4.  Claude analyzes your data and provides insights, often with visual charts to help you understand trends.
+
+### Example prompts
+
+- "Help me create a training plan for my upcoming half-marathon based on my recent running data."
+
+- "Why have I been feeling tired lately? Can you look at my sleep and activity data?"
+
+- "Show me how my resting heart rate has changed over the past three months."
+
+- "Compare my workout consistency this month versus last month."
+
+- "What patterns do you see in my step count throughout the week?"
+
+### Understanding health visualizations
+
+Claude displays health insights using native iOS charts that appear directly in your conversation. These charts can show:
+
+- **Bar charts** for comparing activity across days or weeks.
+
+- **Line charts** for tracking trends over time (pace, heart rate, weight)
+
+- **Progress indicators** for goals and milestones
+
+Tap on chart elements to see more details about specific data points.
+
+## Usage guidelines for optimal results
+
+To get the best results, be specific about what you want, include relevant details like dates, times, and locations in your requests, and review content before sending or saving. Claude understands natural language, so you can make requests conversationally.
+
+------------------------------------------------------------------------
+
+## What data can Claude access?
+
+Claude only accesses the data necessary for each specific request:
+
+- **Location:** Current location only when relevant to your request.
+
+- **Calendar:** Event details to check availability and create/modify events.
+
+- **Messages/Email:** Claude does not read existing messages or emails, only creates new content.
+
+- **Reminders:** Existing lists and items to add/manage tasks.
+
+- **Health:** Activity, workout, vital signs, body measurements, sleep, and nutrition data — only when you ask a question that requires this information and have granted permission.
+
+Claude's connection to your iOS apps works through your device's built-in sharing and permission systems—the same secure methods you use with any iPhone app.
+
+## Do I need to grant permission to Claude for iOS?
+
+Permission requirements vary by feature:
+
+- **Messages and Email:** No permissions required (uses your device’s built-in sharing system).
+
+- **Calendar Events:** Permission required for reading calendar; writing can use system UI without permission.
+
+- **Location and Maps:** Permission required when Claude needs to access your location.
+
+- **Reminders:** Prompted when Claude needs to access reminder lists.
+
+- **Health:** Permission required. Claude will request access to specific health data categories when needed.
+
+For features requiring permissions (like location or calendar access), Claude will request permission contextually with clear explanations of why the access is needed. You’ll be prompted to approve the action with three options: Allow once, Always allow, or Don't allow.
+
+These permissions can be managed at any time in your device settings by going to Settings \> Claude. You'll see all available permissions like Location, Calendar, and Reminders and can tap on each permission to adjust access levels. You can toggle between "While Using App” and “Ask next time” to change Claude’s access, or remove permissions by choosing “Never.”
+
+Health permissions work differently from other app permissions. When Claude requests health access, you'll see the standard iOS Health permissions screen where you can choose exactly which data types to share. You can modify these permissions at any time by going to Settings \> Health \> Data Access & Devices \> Claude.
+
+Claude will only request permissions if needed for specific features, and you can always choose to decline while still using other capabilities.
+
+------------------------------------------------------------------------
+
+## Troubleshooting
+
+### Claude isn't offering to use my apps
+
+- Make sure you're using the latest version of the Claude iOS app. For instructions, see **[How to update Claude for iOS](https://support.claude.com/en/articles/11825384-).**
+
+- Try being more specific in your request (refer to the examples listed above).
+
+- Restart Claude for iOS and try again.
+
+### Permission prompts don't appear
+
+- Check that the app for which Claude needs permissions is installed and set up on your phone.
+
+- Verify iOS system permissions by navigating to Settings \> Privacy & Security.
+
+- Ensure Claude for iOS has the necessary permissions enabled.
+
+### Features aren't working as expected
+
+- Your iOS mobile apps may format content slightly differently than Claude.
+
+- You can always edit the content in the destination app before sending or saving.
+
+- Some features may vary based on your iOS version.
+
+### Calendar events aren't opening correctly
+
+- Verify you have a calendar app installed.
+
+- Check that your preferred calendar app is set as the default for calendar events.
+
+- Make sure the calendar app you’re trying to use is up to date.
+
+### Health data isn't appearing or seems incomplete
+
+- Verify that you have a Pro, Max, or Ultra plan and are located in the US.
+
+- Check that you've granted Claude access to the relevant health data types in Settings \> Health \> Data Access & Devices \> Claude.
+
+- Ensure your health data is being recorded. Some data types require an Apple Watch or compatible device.
+
+- If you recently started tracking a metric, there may not be enough historical data for trend analysis.
+
+- Try asking about a specific data type to confirm which categories Claude can access.
+
+**Need more help?** If you're experiencing issues with these features, try restarting Claude for iOS or **[updating to the latest version from the App Store](https://support.claude.com/en/articles/11825384-)**.
+
+---
+
+## Use dictation on Claude Mobile | Claude Help Center
+
+Source: https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile
+Path: 16-Mobile-Desktop/using-dictation-on-claude-mobile.md
+
+# Use dictation on Claude Mobile
+
+
+Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
+
+Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
+
+**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](../15-Claude-AI-Features/use-voice-mode.md)**.
+
+## Get started with dictation
+
+1.  Open Claude for iOS or Android.
+
+2.  Start a new chat with Claude.
+
+3.  Tap the microphone icon on the right side of the chat input field.
+
+    - If this is your first time using dictation, you'll need to select your preferred language. You can change this later in Settings.
+
+4.  Dictate your prompt.
+
+5.  Tap the arrow icon to send your prompt.
+
+    - To cancel without sending, tap the "X" icon.
+
+Your prompt will automatically appear as text in the chat window. Claude will respond to your prompt in text format.
+
+## Supported languages
+
+Dictation is currently available in these languages:
+
+- English
+
+- French
+
+- German
+
+- Hindi
+
+- Italian
+
+- Japanese
+
+- Korean
+
+- Portuguese
+
+- Russian
+
+- Spanish
+
+- Turkish
+
+- Ukrainian
+
+## Change your language settings
+
+To change your speech input language:
+
+1.  Tap your initials in the upper right corner.
+
+2.  Select “Speech Input Language.”
+
+3.  Choose your preferred language from the dropdown.
+
+## Data privacy
+
+By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
+
+On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
+
+Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.
+
+---
+
 ## Use the Claude widget on Android | Claude Help Center
 
 Source: https://support.claude.com/en/articles/10534883-using-the-claude-widget-on-android
@@ -5801,6 +5835,8 @@ Source: https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-
 Path: 16-Mobile-Desktop/when-to-use-desktop-and-web-connectors.md
 
 # When to use desktop and web connectors
+
+October 23, 2026
 
 
 Claude can connect to your tools in two ways: through the web (remote connectors) or through the Claude Desktop app (desktop extensions). Most connectors are remote—they're the default choice and work everywhere you use Claude.

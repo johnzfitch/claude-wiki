@@ -2,8 +2,8 @@
 title: "Advanced setup - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/setup"
 category: "01-Getting-Started"
-fetched_at: "2026-11-18T06:27:37Z"
-last_modified: "Wed, 18 Nov 2026 02:19:44 GMT"
+fetched_at: "2026-11-25T06:24:44Z"
+last_modified: "Wed, 25 Nov 2026 06:20:36 GMT"
 tags: ["claude-code", "getting-started"]
 ---
 
@@ -22,6 +22,8 @@ Back to top
 - [Authenticate](#authenticate)
 - [Update Claude Code](#update-claude-code)
   - [Auto-updates](#auto-updates)
+  - [Custom launchers](#custom-launchers)
+  - [Restore the managed launcher](#restore-the-managed-launcher)
   - [Configure release channel](#configure-release-channel)
   - [Pin a minimum version](#pin-a-minimum-version)
   - [Set version limits for your organization](#set-version-limits-for-your-organization)
@@ -77,7 +79,7 @@ Claude Code runs on the following platforms and configurations:
 
 ## [](#install-claude-code)Install Claude Code
 
-Prefer a graphical interface? The [Desktop app](../16-Mobile-Desktop/desktop-quickstart.md) lets you use Claude Code without the terminal. Download it for [macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect?utm_source=claude_code&utm_medium=docs), [Windows](https://claude.com/download?utm_source=claude_code&utm_medium=docs), or [Linux](../16-Mobile-Desktop/desktop-linux.md).
+Prefer a graphical interface? The [Desktop app](../16-Mobile-Desktop/desktop-quickstart.md) lets you use Claude Code without the terminal. Download it for [macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=docs), [Windows](https://claude.ai/claude-code/desktop-download?platform=win&utm_source=claude_code&utm_medium=docs), or [Linux](../16-Mobile-Desktop/desktop-linux.md).
 
 To install Claude Code, open a terminal and run the command for your system. If you haven’t used a terminal before, the [terminal guide](../02-Claude-Code-CLI/terminal-guide.md) shows how to open one and paste the command.
 
@@ -196,9 +198,30 @@ Native installations automatically update in the background. You can [configure 
 
 ### [](#auto-updates)Auto-updates
 
-Claude Code checks for updates on startup and periodically while running. Updates download and install in the background, then take effect the next time you start Claude Code. Run `claude doctor` in your shell to see the result of the last update attempt Claude Code recorded. On a native installation, if it reports a failed attempt, see [`Auto-update failed` in the session footer](../02-Claude-Code-CLI/troubleshoot-install.md#auto-update-failed) for what to do next. On macOS and Linux, the native installer manages the launcher at `~/.local/bin/claude` as a symlink into `~/.local/share/claude/versions/`. If you replace that launcher with your own script or symlink, auto-update and `claude update` leave it in place: new versions still install under the `versions/` directory, and your launcher decides which version runs. With a custom launcher, Claude Code also keeps every installed version on disk because it can’t tell which version the launcher needs. `claude doctor` reports a launcher that the native installer didn’t create. To let Claude Code manage the launcher again, remove `~/.local/bin/claude` and run `claude update`. If an npm global install can’t auto-update because the npm global directory isn’t writable, Claude Code shows a one-time notice at startup, and `claude doctor` lists the available fixes. See [permission errors during installation](../02-Claude-Code-CLI/troubleshoot-install.md#permission-errors-during-installation) for details.
+Claude Code checks for updates on startup and periodically while running. Updates download and install in the background, then take effect the next time you start Claude Code. Run `claude doctor` in your shell to see the result of the last update attempt Claude Code recorded. On a native installation, if it reports a failed attempt, see [`Auto-update failed` in the session footer](../02-Claude-Code-CLI/troubleshoot-install.md#auto-update-failed) for what to do next. If an npm global install can’t auto-update because the npm global directory isn’t writable, Claude Code shows a one-time notice at startup, and `claude doctor` lists the available fixes. See [permission errors during installation](../02-Claude-Code-CLI/troubleshoot-install.md#permission-errors-during-installation) for details.
 
 Homebrew, WinGet, apt, dnf, and apk installations do not auto-update by default; see below to opt in for Homebrew and WinGet. To upgrade Homebrew manually, run `brew upgrade claude-code` or `brew upgrade claude-code@latest`, depending on which cask you installed. For WinGet, run `winget upgrade Anthropic.ClaudeCode`. For Linux package managers, see the upgrade commands in [Install with Linux package managers](#install-with-linux-package-managers).To have Claude Code run the upgrade command for you on Homebrew or WinGet, set [`CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE`](../02-Claude-Code-CLI/env-vars.md) to `1`. Claude Code then runs the upgrade in the background when a new version is available and shows a restart prompt on success. The upgrade targets only the Claude Code package and does not affect other software you have installed.On WinGet the upgrade may fail while Claude Code is running because Windows locks the executable. In that case Claude Code shows the manual command instead. apt, dnf, and apk continue to require a manual upgrade because those commands need elevated privileges.**Known issue:** Claude Code may notify you of updates before the new version is available in these package managers. If an upgrade fails, wait and try again later.Homebrew keeps old versions on disk after upgrades. Run `brew cleanup` periodically to reclaim disk space.
+
+#### [](#custom-launchers)Custom launchers
+
+On macOS and Linux, the native installer manages the launcher at `~/.local/bin/claude` as a symlink into `~/.local/share/claude/versions/`. If you replace it with your own script, your script stays in place through auto-update and `claude update`. New versions still install under `versions/`, but you keep running whichever version your launcher starts. With a custom launcher, Claude Code also keeps every installed version on disk because it can’t tell which version the launcher needs. `claude doctor` reports that the launcher `was not created by the native installer`.
+
+#### [](#restore-the-managed-launcher)Restore the managed launcher
+
+To let Claude Code manage `~/.local/bin/claude` again, replace your custom launcher with a symlink to an installed version:
+
+1.  If you want to keep your launcher, copy `~/.local/bin/claude` to another folder. Step 3 overwrites it.
+2.  In your shell, list the installed versions:
+
+    ``` shiki
+    ls ~/.local/share/claude/versions/
+    ```
+3.  Create the symlink. For `VERSION`, use a version number from the list.
+
+    ``` shiki
+    ln -sfn ~/.local/share/claude/versions/VERSION ~/.local/bin/claude
+    ```
+4.  Run `claude doctor` and check that the launcher warning is gone.
 
 ### [](#configure-release-channel)Configure release channel
 
@@ -442,7 +465,7 @@ A running session reads parts of the Claude Code executable from disk as it work
 - **Delete an old version only when no machine can still be running it**: a machine can’t see processes running on other machines, so checking for running processes before you delete isn’t enough.
 - **Turn off Claude Code’s own updates**: set [`DISABLE_UPDATES`](../02-Claude-Code-CLI/env-vars.md) and install new versions with your own tooling. Otherwise an auto-update of an npm installation on one machine runs the same in-place upgrade and removes the binary that sessions on other machines are running. Setting `DISABLE_AUTOUPDATER` alone isn’t enough, because users can still run `claude update` and `claude install`. See [Disable auto-updates](#disable-auto-updates).
 
-The native installer deletes old versions from `~/.local/share/claude/versions/` on its own, which matters when that directory is on shared storage. Besides the version the launcher points to and any version a session on the same machine is running, it keeps the two newest versions and deletes the rest. A session on another machine that is running a deleted version loses its binary. With a [custom launcher](#auto-updates), Claude Code keeps every installed version and leaves cleanup to you.
+The native installer deletes old versions from `~/.local/share/claude/versions/` on its own, which matters when that directory is on shared storage. Besides the version the launcher points to and any version a session on the same machine is running, it keeps the two newest versions and deletes the rest. A session on another machine that is running a deleted version loses its binary. With a [custom launcher](#custom-launchers), Claude Code keeps every installed version and leaves cleanup to you.
 
 ### [](#binary-integrity-and-code-signing)Binary integrity and code signing
 
@@ -640,3 +663,9 @@ Remove-Item -Path "$env:USERPROFILE\.claude.json" -Force
 Remove-Item -Path ".claude" -Recurse -Force
 Remove-Item -Path ".mcp.json" -Force
 ```
+
+
+Administration overview
+
+
+Authentication

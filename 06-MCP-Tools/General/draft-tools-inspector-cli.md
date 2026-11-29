@@ -1,10 +1,10 @@
 ---
 title: "CLI client - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/cli"
+source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector/cli"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-01T06:24:21Z"
-last_modified: "Sat, 31 Oct 2026 20:30:14 GMT"
-tags: ["cli", "mcp"]
+fetched_at: "2026-11-19T06:23:09Z"
+last_modified: "Thu, 19 Nov 2026 06:22:15 GMT"
+tags: ["authorization", "cli", "mcp", "testing"]
 ---
 
 ## On this page
@@ -16,6 +16,7 @@ Back to top
   - [Passing arguments](#passing-arguments)
 - [Output](#output)
 - [Probing MCP Apps](#probing-mcp-apps)
+- [Load testing a tool](#load-testing-a-tool)
 - [Exit codes and error envelopes](#exit-codes-and-error-envelopes)
 - [Authorization in scripts](#authorization-in-scripts)
 - [Recipes](#recipes)
@@ -47,10 +48,7 @@ Running several commands against the same server, or a flow that spans one sessi
 
 The examples below use the installed `mcp-inspector` binary. Without a global install, prefix each command with `npx @modelcontextprotocol/inspector` instead, as above.
 
-
-[​](#choosing-a-server)
-
-Choosing a server
+## [](#choosing-a-server)Choosing a server
 
 The CLI accepts a positional command (stdio), a `--server-url` (HTTP/SSE), or a named server out of a catalog or config file:
 
@@ -67,20 +65,17 @@ mcp-inspector --cli --config ./mcp.json --server myserver --method tools/list
 
 When the server comes from a file, its per-server settings (headers, timeouts, OAuth, [protocol era](2026-07-28-tools-inspector-protocol-eras.md), and roots) apply to the connection, resolved exactly as the TUI and web client resolve them. A `--header` flag overrides the file’s headers for that run while leaving its timeouts and OAuth in place. Later examples abbreviate whichever of these forms you use, along with its `--transport` or `--config`/`--server` flags, as `<server>`.
 
-**The config file is the only durable way to give a run its [roots](../Spec/draft-client-roots.md):** there is no roots flag, and the CLI has no `roots/set` method. Roots configured for a server are advertised at connect, so a server that calls `roots/list` (as `@modelcontextprotocol/server-filesystem` does, to learn its allowed directories) gets them.
+**The config file is the only durable way to give a run its [roots](../Spec/specification-draft-client-roots.md):** there is no roots flag, and the CLI has no `roots/set` method. Roots configured for a server are advertised at connect, so a server that calls `roots/list` (as `@modelcontextprotocol/server-filesystem` does, to learn its allowed directories) gets them.
 
 See [Configuration and flags](draft-tools-inspector-configuration.md) for `--catalog` vs. `--config`, the `--` separator, and the shared server-selection flags.
 
-
-[​](#methods)
-
-Methods
+## [](#methods)Methods
 
 | `--method` | Required companions | Notes |
 |----|----|----|
 | `initialize` | None | Connect-only probe: `{serverInfo, protocolVersion, capabilities, instructions}`. |
 | `tools/list` | None | `--strict` turns its schema portability check into a gate (see [CI gates](#ci-gates)). |
-| `tools/call` | `--tool-name`, plus optional `--tool-arg` / `--tool-args-json` |  |
+| `tools/call` | `--tool-name`, plus optional `--tool-arg` / `--tool-args-json` | `--load` calls it repeatedly (see [Load testing](draft-tools-inspector-load-testing.md)). |
 | `resources/list` | None |  |
 | `resources/read` | `--uri` |  |
 | `resources/templates/list` | None |  |
@@ -98,10 +93,7 @@ Methods
 
 Stream- or session-only methods (`logging/tail`, for example) are rejected, since a process that exits can’t hold a stream open.
 
-
-[​](#passing-arguments)
-
-Passing arguments
+### [](#passing-arguments)Passing arguments
 
 `--tool-arg` takes `key=value` and **coerces** each value by JSON-parsing it when it parses, so `count=1` and `zip=10001` both send numbers. A value that is not valid JSON (`zip=012`, a bare word) is sent as a string, and a string is then converted to the type the tool’s input schema declares for that property, so `zip=012` against a numeric `zip` still sends `12`:
 
@@ -117,10 +109,7 @@ mcp-inspector --cli <server> --method tools/call --tool-name mytool \
   --tool-args-json '{"zip":"10001"}'
 ```
 
-
-[​](#output)
-
-Output
+## [](#output)Output
 
 `--format text` (the default) pretty-prints for humans. `--format json` emits a single JSON object on stdout with no banners, so the whole output pipes cleanly:
 
@@ -128,10 +117,7 @@ Output
 mcp-inspector --cli <server> --method tools/list --format json | jq '.result.tools[].name'
 ```
 
-
-[​](#probing-mcp-apps)
-
-Probing MCP Apps
+## [](#probing-mcp-apps)Probing MCP Apps
 
 `--app-info` reports whether a tool ships an [MCP App](../Extensions/extensions-apps-overview.md) UI (its `ui://` resource, CSP, and permissions) **without calling the tool**, so a pipeline can decide whether it needs a browser before invoking anything:
 
@@ -148,10 +134,19 @@ Exit codes distinguish the outcomes: a tool with an app exits `0`, one with no a
 
 `tools/list --app-info` always emits NDJSON (one line per tool) regardless of `--format`; `--format json` reshapes only the single-tool output of `tools/call --app-info`.
 
+## [](#load-testing-a-tool)Load testing a tool
 
-[​](#exit-codes-and-error-envelopes)
+`--load` calls one tool, or a weighted mix of tools, resources and prompts, repeatedly and concurrently, and prints a latency and error-rate summary in place of a result. [Load testing](draft-tools-inspector-load-testing.md) covers every flag, the summary’s fields, thresholds for CI and the other run modes.
 
-Exit codes and error envelopes
+```python
+# 20 calls in flight for 30 seconds; fail the job if p99 is above 250 ms
+mcp-inspector --cli <server> --method tools/call --tool-name search \
+  --tool-arg query=mcp --load --load-concurrency 20 --load-duration 30 --load-max-p99 250
+```
+
+A completed run exits `0` whatever its error rate, unless a threshold or baseline is set, which exits `10` on a breach. Ctrl+C prints the summary of what completed and exits `130`.
+
+## [](#exit-codes-and-error-envelopes)Exit codes and error envelopes
 
 Every non-zero exit maps to a stable failure class, so a caller can branch on *why* without scraping prose:
 
@@ -167,8 +162,9 @@ Every non-zero exit maps to a stable failure class, so a caller can branch on *w
 | `7` | `--verify` found a skill that violates SEP-2640 (conformance, digest, or size mismatch). |
 | `8` | `--verify` couldn’t check every skill within its read bounds. |
 | `9` | `--verify --require-digests` found a skill that advertises no digests. |
-| `10` | A `--load` run breached a `--load-max-error-rate` or `--load-max-p99` threshold. The summary is printed first, and the envelope `code` names the threshold: `load_error_rate_exceeded` or `load_p99_exceeded`. |
+| `10` | A `--load` run breached a [threshold](draft-tools-inspector-load-testing.md#thresholds) or its [baseline](draft-tools-inspector-load-testing.md#comparing-against-a-baseline) budget. The summary is printed first, and the envelope `code` names the check, such as `load_p99_exceeded` or `load_regression`. |
 | `11` | The server answered HTTP 429 (envelope `code` `rate_limited`). The envelope also carries `method`, plus `retryAfter` (the `Retry-After` header as sent) and `retryAfterMs` when the server sent one that parses. |
+| `130` | A `--load` run was interrupted by Ctrl+C or SIGTERM (envelope `code` `interrupted`). The summary of what completed is printed first. |
 
 On any non-zero exit the CLI also writes a **single JSON line to stderr**:
 
@@ -185,27 +181,18 @@ On any non-zero exit the CLI also writes a **single JSON line to stderr**:
 
 The envelope carries `code` and `message` always, plus `cause` (the underlying error, such as a DNS failure), `status` (the HTTP status) and `url` when known. Query-string secrets in a URL are redacted. `code` is a stable name for the failure: `auth_required`, `unreachable`, `tool_not_found`, `tool_is_error`, `no_app`, `schema_unportable`, `store_unavailable`, `oauth_state_unrecognized`, `rate_limited`, or the catch-all `error`, among others. Because it’s one line, a caller can parse it with `2>&1 | tail -1 | jq .error`. A `tools/call` that returns `isError: true` still prints its payload, but exits `5`, so an `&&` chain doesn’t proceed on a failed call.
 
-
-[​](#authorization-in-scripts)
-
-Authorization in scripts
+## [](#authorization-in-scripts)Authorization in scripts
 
 By default the CLI runs the same loopback OAuth flow as the TUI: it opens a browser and waits on a localhost callback that a CI job can’t complete. Two flags make non-interactive runs predictable:
 
 - `--stored-auth-only`: never start interactive OAuth or step-up, and never auto-open a browser. Use tokens from the shared store if present, otherwise fail immediately with `auth_required`. This is the flag CI wants.
 - `--use-stored-auth`: reuse a token that the web Inspector already obtained on this machine, refreshing it first when a refresh token is stored. It looks the token up by URL, so it requires `--server-url`.
 
-Without either, and with no TTY on stdin or stderr, the CLI fails fast with `auth_required` rather than hanging for fifteen minutes on a callback nobody will complete. See [Authorization](2026-07-28-tools-inspector-authorization.md) for the full flow, the web-to-CLI handoff, and `--print-handoff`.
+Without either, and with no TTY on stdin or stderr, the CLI fails fast with `auth_required` rather than hanging for fifteen minutes on a callback nobody will complete. See [Authorization](draft-tools-inspector-authorization.md) for the full flow, the web-to-CLI handoff, and `--print-handoff`.
 
+## [](#recipes)Recipes
 
-[​](#recipes)
-
-Recipes
-
-
-[​](#verify-a-server-in-ci)
-
-Verify a server in CI
+### [](#verify-a-server-in-ci)Verify a server in CI
 
 ```python
 set -euo pipefail
@@ -216,17 +203,14 @@ mcp-inspector --cli --config ./ci-servers.json --server my-server \
   | jq -e '.result.tools | map(.name) | index("get_weather")' > /dev/null
 ```
 
-
-[​](#ci-gates)
-
-CI gates
+### [](#ci-gates)CI gates
 
 These flags turn a check into a non-zero exit, each with its own code so a job can tell the failures apart:
 
 - `--strict` (with `tools/list`): reports tool-schema portability problems in full on stderr (path, issue, suggested fix) and exits `6` if any is error-severity. Without it, `tools/list` prints only a one-line count. Under `--format json` the findings are folded into the output as `schemaFindings`.
 - `--verify` (with `skills/list` or `skills/get`): runs the SEP-2640 conformance and digest checks, writes one JSON report per skill on stdout, and exits `7` on a violation or `8` when the read bounds stopped it before every skill was checked. `--skill-catalog-max-skills` and `--skill-catalog-max-bytes` set those bounds.
 - `--require-digests` (with `--verify`): exits `9` for a skill that advertises no digests, instead of reporting it as unverifiable and exiting `0`.
-- `--load-max-error-rate <fraction>` and `--load-max-p99 <ms>` (with `--load`): turn a load run into a gate. The run prints its summary, then exits `10` when the share of failed calls is above the fraction (`0` to `1`, so `0` fails on any failed call), when the p99 latency is above the given milliseconds, or when no call completed. `--load` (with `tools/call --tool-name`) calls the tool repeatedly and concurrently and prints a latency and error-rate summary instead of a result, bounded by `--load-duration <sec>` (default `10` when `--load-requests` is not set) and `--load-requests <n>`, with in-flight calls still finishing. `--load-concurrency <n>` (default `10`) caps the calls in flight, `--load-connections <n>` (default `1`, at most `--load-concurrency`, HTTP and SSE servers only) spreads them over independent sessions opened before timing starts, and `--load-rate <n>` (default unlimited) caps the calls started per second.
+- `--load-max-error-rate`, `--load-max-p50`, `--load-max-p95`, `--load-max-p99` and `--load-min-throughput` (with `--load`): print the load run’s summary, then exit `10` when the run breaches the limit. `--load-baseline` with `--load-max-regression` does the same for a run worse than a saved one. See [Thresholds](draft-tools-inspector-load-testing.md#thresholds) and [Comparing against a baseline](draft-tools-inspector-load-testing.md#comparing-against-a-baseline).
 
 ```python
 mcp-inspector --cli <server> --method tools/list --strict > /dev/null
@@ -234,10 +218,7 @@ mcp-inspector --cli <server> --method skills/list --verify --require-digests
 mcp-inspector --cli <server> --method tools/call --tool-name get_weather --load --load-requests 200 --load-max-p99 500
 ```
 
-
-[​](#branch-on-the-failure-class)
-
-Branch on the failure class
+### [](#branch-on-the-failure-class)Branch on the failure class
 
 ```python
 if out=$(mcp-inspector --cli "$URL" --transport http --method tools/list 2>err.json); then
@@ -251,20 +232,14 @@ else
 fi
 ```
 
-
-[​](#smoke-test-every-tool-that-has-a-ui)
-
-Smoke-test every tool that has a UI
+### [](#smoke-test-every-tool-that-has-a-ui)Smoke-test every tool that has a UI
 
 ```python
 mcp-inspector --cli "$URL" --transport http --method tools/list --app-info \
   | jq -r 'select(.hasApp) | .toolName'
 ```
 
-
-[​](#inspect-a-catalog-without-connecting)
-
-Inspect a catalog without connecting
+### [](#inspect-a-catalog-without-connecting)Inspect a catalog without connecting
 
 ```python
 mcp-inspector --cli --catalog ~/.mcp-inspector/mcp.json --method servers/list
@@ -273,10 +248,7 @@ mcp-inspector --cli --catalog ~/.mcp-inspector/mcp.json --method servers/show --
 
 `servers/show` redacts secret-bearing fields (`env` values, sensitive headers, OAuth client secrets), but it does **not** scrub credentials embedded in a server `url` (userinfo or query tokens) or in stdio `args`. Treat raw URL and `detail` fields as sensitive before pasting them into an issue.
 
-
-[​](#editing-the-catalog)
-
-Editing the catalog
+### [](#editing-the-catalog)Editing the catalog
 
 `servers/add`, `servers/edit`, and `servers/remove` write the catalog without connecting to anything. They go through the same code as the web client’s server list, so `env` values and client secrets land in the [secret store](draft-tools-inspector-configuration.md#where-secrets-are-stored) exactly as they would from the UI, and a running web client picks up the change.
 
@@ -293,9 +265,6 @@ mcp-inspector --cli --method servers/remove --server my-renamed-server
 
 Only the writable catalog (`--catalog`, `MCP_CATALOG_PATH`, or the default) can be written; `--config` is refused. With an in-memory secret store, a write that supplies `-e` values (and a `--rename`) is refused, since the secrets would be lost when the run exits.
 
-
-[​](#proxies)
-
-Proxies
+## [](#proxies)Proxies
 
 Connections to remote HTTP/SSE servers honor the conventional proxy variables: `HTTPS_PROXY` / `HTTP_PROXY` (and their lowercase forms) select the proxy and `NO_PROXY` exempts hosts. No Inspector-specific flag is needed, and the proxy agent is loaded lazily, so runs without a proxy pay nothing. The same applies to the web client’s backend.

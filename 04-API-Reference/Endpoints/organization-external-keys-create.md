@@ -2,7 +2,7 @@
 title: "Create External Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/external_keys/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:17Z"
+fetched_at: "2026-11-26T06:25:10Z"
 tags: ["api"]
 ---
 
@@ -70,7 +70,7 @@ kms_arn: string
 
 
 
-Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key in your organization's AWS account.
+Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
 
 maxLength2048
 
@@ -174,6 +174,20 @@ CMEK external key config belonging to the caller's organization.
 
 Configs are organization-scoped. Workspaces attach to a config; once any workspace references it, the provider fields become effectively immutable (existing encrypted data needs the config for decrypt).
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Create External Key
 
 cURL
@@ -195,6 +209,10 @@ curl https://api.anthropic.com/v1/organizations/external_keys \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -222,6 +240,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

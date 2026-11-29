@@ -2,11 +2,13 @@
 title: "Understanding your Claude API invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16608069-understanding-your-claude-api-invoices"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-18T06:28:32Z"
+fetched_at: "2026-11-29T06:23:54Z"
 tags: ["api", "billing"]
 ---
 
 # Understanding your Claude API invoices
+
+October 19, 2026
 
 
 This article explains the invoices and receipts you'll receive for Claude API and Console usage, where to find them, and how to read the line items on them.

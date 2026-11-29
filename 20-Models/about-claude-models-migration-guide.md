@@ -2,7 +2,7 @@
 title: "Migration guides - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/migration-guide"
 category: "20-Models"
-fetched_at: "2026-11-13T06:35:10Z"
+fetched_at: "2026-11-28T06:35:03Z"
 tags: ["models"]
 ---
 

@@ -2,11 +2,13 @@
 title: "How can I delete my Claude Console account? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10366376-how-can-i-delete-my-claude-console-account"
 category: "21-Account-Support"
-fetched_at: "2026-11-18T06:27:38Z"
+fetched_at: "2026-11-29T06:23:26Z"
 tags: ["account"]
 ---
 
 # How can I delete my Claude Console account?
+
+October 19, 2026
 
 
 This article explains how a Claude Console Admin can delete their organization via Console settings. Note that deletion impacts all members of a Console organization.

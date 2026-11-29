@@ -2,7 +2,7 @@
 title: "Cache diagnostics - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:48Z"
+fetched_at: "2026-11-28T06:37:00Z"
 tags: ["api"]
 ---
 
@@ -32,6 +32,7 @@ Feature of
 
 [Cloud platforms](#feature-availability)  
 - Claude API
+- Claude Models on Google CloudAnthropic managed
 
 [Data handling](#feature-data-handling)  
 ZDRQualifiedZDR eligible (qualified)HIPAANot HIPAA eligible
@@ -295,9 +296,10 @@ This matrix applies to turns where you passed a real `previous_message_id`. On t
 
 ## Limitations
 
-- **Claude API only:** Cache diagnostics is available on the Claude API.
 - **Limited retention:** Fingerprints for `previous_message_id` lookup expire after a short period. Run diagnostic comparisons between closely spaced requests.
-- **Same workspace:** The previous request must have run in the same organization and workspace. To check, compare the `anthropic-workspace-id` [response header](../Endpoints/overview.md#response-headers) on the two responses.
+- **Same workspace:** The previous request must have run in the same organization and workspace. Otherwise, the result is `previous_message_not_found`. How you check that two requests share a workspace depends on the platform:
+  - **Claude API:** Compare the `anthropic-workspace-id` [response header](../Endpoints/overview.md#response-headers) on the two responses.
+  - **Claude Models on Google Cloud (Anthropic managed):** Compare the workspace ID in the two [request URLs](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests).
 - **Comparison horizon:** For very long conversations where the only change is deep in the message list, the response might be `unavailable` rather than a precise location.
 - **Best-effort:** Diagnostics never blocks or fails your request. If diagnostic information is not available, the response returns `unavailable`, or `cache_miss_reason: null` when the comparison was still running.
 
@@ -320,7 +322,19 @@ Cloud platform
 
 Cloud platform: Claude API
 
+Availability requirements for Cache diagnostics are the same across all supported platforms.
+
 Claude API
+
+APIs  
+- Messages API
+
+- Managed Agents Not supported
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
 - Messages API

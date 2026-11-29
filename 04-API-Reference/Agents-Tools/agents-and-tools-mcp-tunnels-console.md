@@ -2,7 +2,7 @@
 title: "Manage tunnels in the Claude Console - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/console"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-14T06:25:19Z"
+fetched_at: "2026-11-22T06:26:19Z"
 tags: ["agents", "api"]
 ---
 
@@ -27,7 +27,7 @@ This page covers the Console side of an MCP tunnels deployment: creating a tunne
 ## Prerequisites
 
 - **One or more MCP servers** running in your private network. The tunnel routes traffic to them; it does not host them. See [Remote MCP servers](agents-and-tools-remote-mcp-servers.md) for examples you can deploy.
-- **A Console role with the Manage tunnels permission**, so you can create and archive tunnels, rotate the token, and manage certificates. Organization admins and owners have it by default; custom roles and per-account grants can also include it. Roles without it have read-only access to the **MCP tunnels** page and tunnel details.
+- **The admin role in your organization**, so you can create and archive tunnels, rotate the token, and manage certificates. With the developer role, you can view the **MCP tunnels** page and tunnel details, but not change them.
 - **A way for your stack to authenticate to the Tunnels API.** Choose one:
   - **[Programmatic access](agents-and-tools-mcp-tunnels-concepts.md#credential-provisioning) (recommended).** Set up [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md) during tunnel creation so your stack mints short-lived API tokens from your identity provider, fetches the tunnel token, and generates and registers a CA certificate automatically. Requires permission to manage federation rules, a registered OIDC issuer, and a federation rule with the `workspace:manage_tunnels` scope.
   - **[Manual](agents-and-tools-mcp-tunnels-concepts.md#credential-provisioning).** Skip programmatic access. After creating the tunnel, [get the tunnel token](#get-the-connection-details), generate and [register a CA certificate](#add-a-ca-certificate) yourself, and supply the token and your server certificate to your tunnel stack as secrets.

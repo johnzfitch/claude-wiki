@@ -2,7 +2,7 @@
 title: "Set Workspace Rate Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/rate_limits/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-14T06:25:38Z"
+fetched_at: "2026-11-22T06:26:08Z"
 tags: ["api"]
 ---
 
@@ -81,7 +81,7 @@ type: [WorkspaceRateLimitType](https://platform.claude.com/docs/en/api/http/orga
 
 
 
-Rate limiter type.
+Rate limiter type. `input_tokens_per_minute` counts every input token, cache reads included. `input_tokens_per_minute_cache_aware` does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an `input_tokens_per_minute` limit, it can reject requests that read mostly from the cache while the organization's limit still has room.
 
 One of the following:
 
@@ -141,6 +141,16 @@ WorkspaceRateLimit object{ type: "workspace_rate_limit", group, limits, 3 more 
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Set Workspace Rate Limits
 
 cURL
@@ -163,6 +173,10 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/rate_li
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -195,6 +209,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

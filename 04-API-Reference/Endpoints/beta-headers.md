@@ -2,7 +2,7 @@
 title: "Beta headers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/beta-headers"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:21Z"
+fetched_at: "2026-11-28T06:35:14Z"
 tags: ["api"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Recommend plugins for your org - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/relevance"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-13T06:35:04Z"
-last_modified: "Fri, 13 Nov 2026 06:21:51 GMT"
+fetched_at: "2026-11-29T06:22:59Z"
+last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -39,17 +39,14 @@ Claude Code can suggest installing a plugin from your organization’s marketpla
 These cases are covered on other pages:
 
 - **You want to install plugins**: see [Install and manage plugins](discover-plugins.md)
-- **You want to turn suggestions off**: see [Understand how plugin relevance works](#understand-how-plugin-relevance-works), or for the suggestions Claude makes in a cloud session’s conversation, [Turn off plugin suggestions](../02-Claude-Code-CLI/claude-code-on-the-web.md#turn-off-plugin-suggestions)
+- **You want to turn suggestions off**: see [Understand how plugin relevance works](#understand-how-plugin-relevance-works), or for the suggestions Claude makes in the conversation, [Turn off plugin suggestions](../02-Claude-Code-CLI/claude-code-on-the-web.md#turn-off-plugin-suggestions)
 
 Start with the sections for your role:
 
 - **Marketplace operators**: read [how suggestions work](#understand-how-plugin-relevance-works), then [add relevance to a plugin entry](#add-relevance-to-a-plugin-entry) and [validate your marketplace](#validate-your-marketplace)
 - **Administrators**: [enable suggestions in managed settings](#enable-suggestions-in-managed-settings)
 
-
-[​](#understand-how-plugin-relevance-works)
-
-Understand how plugin relevance works
+## [](#understand-how-plugin-relevance-works)Understand how plugin relevance works
 
 Each plugin entry in `marketplace.json` can include a `relevance` object. The object names a topic and one or more signals. A signal is a pattern that Claude Code tests against the current session, such as the working directory or files Claude has read. Signal matching happens locally on the user’s machine and adds no network traffic. Claude Code doesn’t report which signals matched or their values to Anthropic or to the marketplace operator. When a signal matches and the plugin isn’t already installed, Claude Code suggests the plugin in these places:
 
@@ -59,10 +56,7 @@ Each plugin entry in `marketplace.json` can include a `relevance` object. The ob
 
 [Preview what the user sees](#preview-what-the-user-sees) shows the exact text of each and how often they repeat. Claude Code never installs the plugin automatically. The user always confirms. The spinner tip and the session-start notification both stop appearing when the user or project sets [`spinnerTipsEnabled`](../02-Claude-Code-CLI/settings-reference.md#spinnertipsenabled) to `false`, or when a [`spinnerTipsOverride`](../02-Claude-Code-CLI/settings-reference.md#spinnertipsoverride) with `excludeDefault` replaces the built-in tips. The Discover-tab pin isn’t affected by either setting.
 
-
-[​](#add-relevance-to-a-plugin-entry)
-
-Add relevance to a plugin entry
+## [](#add-relevance-to-a-plugin-entry)Add relevance to a plugin entry
 
 Add a `relevance` object to the plugin’s entry in your `marketplace.json`. The following example declares that the `terraform-helpers` plugin is relevant when Claude reads a `.tf` file or runs `terraform`:
 
@@ -89,17 +83,11 @@ Add a `relevance` object to the plugin’s entry in your `marketplace.json`. The
 
 While none of its signals match, the plugin keeps its normal position in the Discover list and doesn’t appear as a spinner tip. To check the block before publishing, [validate your marketplace](#validate-your-marketplace).
 
-
-[​](#field-reference)
-
-Field reference
+## [](#field-reference)Field reference
 
 The `relevance` object and its nested `signals` object accept the fields in the following tables. Older clients still load a marketplace that uses `relevance` fields they don’t recognize, because unknown fields under `relevance` and `relevance.signals` are ignored at load time. A recognized field whose value exceeds its limit in the [field reference](#field-reference) invalidates the whole plugin entry, and users can’t install that plugin from the marketplace until you fix it; `claude plugin validate` reports the same limits.
 
-
-[​](#relevance)
-
-`relevance`
+### [](#relevance)`relevance`
 
 | Field | Type | Description |
 |:---|:---|:---|
@@ -108,10 +96,7 @@ The `relevance` object and its nested `signals` object accept the fields in the 
 
 The `topic` is often the product name, for example `Terraform`. Use a domain such as `design` when the plugin name doesn’t sound natural as a topic.
 
-
-[​](#relevance-signals)
-
-`relevance.signals`
+### [](#relevance-signals)`relevance.signals`
 
 The `signals` object accepts the following fields.
 
@@ -125,10 +110,7 @@ The `signals` object accepts the following fields.
 
 The `filesRead` and `manifestDeps` signals also match against files Claude has written or edited this session and against the project’s auto-loaded `CLAUDE.md` memory files.
 
-
-[​](#working-directory-matching)
-
-Working directory matching
+#### [](#working-directory-matching)Working directory matching
 
 `cwd` is the only signal that can match at session start, before the user sends a first message. Claude Code matches each `cwd` pattern as follows:
 
@@ -136,24 +118,18 @@ Working directory matching
 - Matching is forward-slash normalized and case-insensitive.
 - Every pattern matches the directory itself and everything under it, so `infra`, `infra/`, and `infra/**` behave identically.
 
-
-[​](#command-name-matching)
-
-Command name matching
+#### [](#command-name-matching)Command name matching
 
 Claude Code records one command name for each shell command Claude runs: the first token after any leading environment variable assignments and `sudo`. Compound commands contribute only their leading command, so `cd infra && terraform plan` records `cd`, not `terraform`.
 
-
-[​](#manifest-dependency-matching)
-
-Manifest dependency matching
+#### [](#manifest-dependency-matching)Manifest dependency matching
 
 Each `manifestDeps` entry pairs two JavaScript `RegExp` source strings:
 
 - `file`: matched case-insensitively against the manifest file’s path. The path is typically absolute, so anchor the pattern at the end rather than the start. Paths aren’t separator-normalized for this signal, so Windows paths use backslashes.
 - `pattern`: matched case-sensitively against that file’s contents.
 
-The following example uses `manifestDeps` to suggest your plugin once Claude has read a `package.json` that depends on your SDK’s npm package, named `your-sdk` here.
+The following example uses `manifestDeps` to suggest your plugin once Claude has read a `package.json` that depends on your SDK’s npm package, named `<SDK_PACKAGE>` here.
 
 ```python
 {
@@ -164,7 +140,7 @@ The following example uses `manifestDeps` to suggest your plugin once Claude has
       "manifestDeps": [
         {
           "file": "[/\\\\]package\\.json$",
-          "pattern": "\"your-sdk\"\\s*:"
+          "pattern": "\"<SDK_PACKAGE>\"\\s*:"
         }
       ]
     }
@@ -174,10 +150,7 @@ The following example uses `manifestDeps` to suggest your plugin once Claude has
 
 In this example, the `file` pattern uses `[/\\\\]` so it matches both forward-slash and backslash path separators, and `\\.` so the dot is literal. In JSON, each backslash in the regular expression is written twice.
 
-
-[​](#validate-your-marketplace)
-
-Validate your marketplace
+## [](#validate-your-marketplace)Validate your marketplace
 
 In your shell, run `claude plugin validate` against your marketplace directory to check the `relevance` block before publishing:
 
@@ -193,10 +166,7 @@ The validator reports errors and warnings on the `relevance` block, including th
 
 Each finding prints with the path of the field it concerns, and the output ends with `Validation passed`, `Validation passed with warnings`, or `Validation failed`.
 
-
-[​](#enable-suggestions-in-managed-settings)
-
-Enable suggestions in managed settings
+## [](#enable-suggestions-in-managed-settings)Enable suggestions in managed settings
 
 In the terminal, users see no suggestions from a marketplace until an administrator allowlists it in [managed settings](plugins-org.md), even when its `marketplace.json` declares `relevance`. To allowlist a marketplace, edit your managed settings as follows:
 
@@ -227,10 +197,7 @@ The official marketplace’s name can only register from the official Anthropic 
 }
 ```
 
-
-[​](#preview-what-the-user-sees)
-
-Preview what the user sees
+## [](#preview-what-the-user-sees)Preview what the user sees
 
 When a plugin’s `relevance` signal matches during a session, the tip below the spinner reads:
 
@@ -252,12 +219,15 @@ In the `/plugin` Discover tab, the plugin is pinned above the other results with
 - Neither the spinner tip nor the session-start notification repeats once the plugin is installed.
 - The Discover tab pins the plugin the first time the user opens the tab while the plugin’s signals match. Claude Code records that in `~/.claude.json`, so every later time the user opens `/plugin` on that machine, the plugin appears in normal order.
 
-
-[​](#see-also)
-
-See also
+## [](#see-also)See also
 
 - [Host a marketplace](plugins-host-marketplace.md): run the marketplace that hosts your plugins
 - [Marketplace reference](plugins-marketplace-reference.md#plugin-entries): every field a plugin entry accepts
 - [Recommend your plugin from your CLI](plugins-cli-hints.md): prompt users from your own CLI instead of from Claude Code’s session signals
 - [Manage plugins for your organization](plugins-org.md): `extraKnownMarketplaces`, `strictKnownMarketplaces`, and the rest of the plugin policy keys
+
+
+Host a marketplace
+
+
+Manage plugins for your organization

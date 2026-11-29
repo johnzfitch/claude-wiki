@@ -2,7 +2,7 @@
 title: "Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-16T06:25:01Z"
+fetched_at: "2026-11-24T06:25:38Z"
 tags: ["api", "authentication", "billing"]
 ---
 
@@ -240,6 +240,8 @@ Everything else is the same as on the Claude API, including the following:
 - Streaming
 - The response
 
+One exception is request size: Messages and Token Counting requests have a lower limit. For that limit, see the API overview’s [Request size limits](../Endpoints/overview.md#request-size-limits) section.
+
 Code samples elsewhere in this documentation create the Claude API client and read an API key. To run one with Claude Models on Google Cloud (Anthropic managed), replace its import and client constructor with the ones in the following examples. For a cURL sample, apply the three differences listed earlier.
 
 Before running these examples, complete the steps in [Before making API calls](#before-making-api-calls).
@@ -279,11 +281,34 @@ message = client.messages.create(
 print(message)
 ```
 
-The cURL example asks gcloud for an Application Default Credentials token. Access tokens are short-lived. Generate one for each session instead of storing it.
+To call the API over raw HTTP, send an access token from Application Default Credentials. On a machine with the gcloud CLI, `gcloud auth application-default print-access-token` prints one. Access tokens are short-lived, so generate a new one when you need it instead of storing it. For other credential sources, see [Authentication](#authentication).
 
 ### API model IDs
 
-Claude Models on Google Cloud (Anthropic managed) uses the same model IDs as the Claude API, for example `claude-opus-5-5`. For the models and their IDs, see [Models overview](../../20-Models/about-claude-models-overview.md).
+Claude Models on Google Cloud (Anthropic managed) uses the same model IDs as the Claude API. Available models include the following:
+
+| Model | Model ID |
+|----|----|
+| Claude Fable 5.2 | `claude-fable-5-2` |
+| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-2` |
+| Claude Fable 5.1 | `claude-fable-5-1` |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-1` |
+| Claude Fable 5 | `claude-fable-5` |
+| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5` |
+| Claude Opus 5.5 | `claude-opus-5-5` |
+| Claude Opus 5 | `claude-opus-5` |
+| Claude Opus 4.8 | `claude-opus-4-8` |
+| Claude Opus 4.7 | `claude-opus-4-7` |
+| Claude Opus 4.6 | `claude-opus-4-6` |
+| Claude Opus 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4-5-20251101` |
+| Claude Sonnet 5.5 | `claude-sonnet-5-5` |
+| Claude Sonnet 5 | `claude-sonnet-5` |
+| Claude Sonnet 4.6 | `claude-sonnet-4-6` |
+| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4-5-20250929` |
+| Claude Haiku 5.5 | `claude-haiku-5-5` |
+| Claude Haiku 4.5 | `claude-haiku-4-5-20251001` |
+
+Claude Models on Google Cloud (Anthropic managed) follows the Claude API’s lifecycle schedule. For the dates, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md). To compare models, see [Models overview](../../20-Models/about-claude-models-overview.md).
 
 In Claude Models on Google Cloud (Anthropic managed), a request for a model that isn’t available to your Anthropic organization returns an error. The error message reads `Model {model} is not available for this organization's inference configuration.`
 
@@ -383,58 +408,86 @@ Like the SDK client, the CLI doesn’t send requests for Claude Models on Google
 
 ## Feature support
 
-This section lists features that work on Claude Models on Google Cloud (Anthropic managed) and features that aren’t supported there. It doesn’t list every Claude API feature, and it doesn’t say whether an unlisted feature works.
+The following sections list features that are available on Claude Models on Google Cloud (Anthropic managed):
 
-The Models API and the following features are available on Claude Models on Google Cloud (Anthropic managed):
+- **[Messages API features](#messages-api-features):** Model capabilities, tools, context management, files, and skills
+- **[Claude Managed Agents features](#claude-managed-agents):** Agents, sessions, sandboxes, and scheduled deployments
+- **[Administration and compliance](#administration-and-compliance):** Workspaces, user profiles, usage and cost reports, the Compliance API setting, encryption keys, and Zero Data Retention
+
+For features that aren’t supported, see the [Features not supported](#features-not-supported) section. If none of these sections lists a feature that you need, ask your Anthropic account representative whether it’s available.
+
+To check which models support a feature, see the **Availability** section of the feature’s page.
+
+### Messages API features
+
+The [Messages API](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., the [Models API](../Endpoints/models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., and the following features are available on Claude Models on Google Cloud (Anthropic managed):
 
 - [Advisor tool](../Agents-Tools/agents-and-tools-tool-use-advisor-tool.md) Beta
 - [Agent Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md)
   - [Custom Skills](build-with-claude-skills-guide.md#managing-custom-skills)
   - [Pre-built Agent Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md#pre-built-agent-skills)
+- [Bash tool](../Agents-Tools/agents-and-tools-tool-use-bash-tool.md)
 - [Batch processing](build-with-claude-batch-processing.md)
+- [Browser and computer use SDK toolsets](../Agents-Tools/agents-and-tools-tool-use-browser-use-sdk.md) Beta
+- [Browser use tool](../Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md)
+- [Citations](build-with-claude-citations.md)
 - [Classifier refusals](build-with-claude-refusals-and-fallback.md)
   - [Client-side fallback](build-with-claude-refusals-and-fallback.md#client-side-fallback) Beta
+  - [Fallback credit](build-with-claude-fallback-credit.md) Beta
   - [Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback) Beta
 - [Code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md)
+- [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)
+- [Context editing](build-with-claude-context-editing.md) Beta
 - [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md)
 - [Data residency](../Other/manage-claude-data-residency.md)
 - [Effort](build-with-claude-effort.md)
   - [Per-message effort](build-with-claude-effort-per-message.md) Beta
+- [Enterprise Frontier Safeguards](../Other/manage-claude-enterprise-frontier-safeguards-overview.md) Beta
 - [Fast mode](build-with-claude-fast-mode.md)
 - [Files API](build-with-claude-files.md)
+- [Forced tool use](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use)
 - [MCP connector](../Agents-Tools/agents-and-tools-mcp-connector.md) Beta
   - [Client-side MCP helpers](../Agents-Tools/agents-and-tools-mcp-connector.md#client-side-mcp-helpers) Beta
 - [Memory tool](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md)
   - [Memory tool helpers](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md#implement-the-memory-handler) Beta
 - [Message streaming](build-with-claude-streaming.md)
+  - [Fine-grained tool streaming](../Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md)
 - [Message threads](build-with-claude-message-threads.md) Beta
 - [Mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md)
   - [Mid-conversation tool changes](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes) Beta
   - [Turn-scoped system messages](build-with-claude-mid-conversation-system-messages.md#turn-scoped-system-messages) Beta
-- [OpenTelemetry](../Other/manage-claude-opentelemetry.md) Beta
+- [Multilingual support](build-with-claude-multilingual-support.md)
+- [On-demand compaction](build-with-claude-compaction-on-demand.md) Beta
+  - [Tool runner compaction helper](build-with-claude-compaction-on-demand.md#compact-in-a-loop) Beta
+- [Parallel tool use](../Agents-Tools/agents-and-tools-tool-use-parallel-tool-use.md)
 - [PDF support](build-with-claude-pdf-support.md)
+- [Programmatic tool calling](../Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md)
 - [Prompt caching](build-with-claude-prompt-caching.md)
   - [1-hour duration](build-with-claude-prompt-caching.md#1-hour-cache-duration)
   - [5-minute duration (default)](build-with-claude-prompt-caching.md#how-prompt-caching-works)
   - [Automatic caching](build-with-claude-prompt-caching.md#automatic-caching)
+  - [Cache diagnostics](build-with-claude-cache-diagnostics.md)
+  - [Explicit cache breakpoints](build-with-claude-prompt-caching.md#explicit-cache-breakpoints)
 - [SDK middleware](../Other/cli-sdks-libraries-middleware.md)
+- [Search results](build-with-claude-search-results.md)
+- [Streaming refusals](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-handle-streaming-refusals.md)
 - [Structured outputs](build-with-claude-structured-outputs.md)
+  - [Strict tool use](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md)
   - [Typed structured output helpers](build-with-claude-structured-outputs.md#usage)
+- [Task budgets](build-with-claude-task-budgets.md) Beta
+- [Text editor tool](../Agents-Tools/agents-and-tools-tool-use-text-editor-tool.md)
 - [Thinking](build-with-claude-thinking.md)
   - [Adaptive thinking](build-with-claude-thinking-steering-and-cost.md)
   - [Extended thinking](build-with-claude-extended-thinking.md)
   - [Preserved thinking](build-with-claude-preserved-thinking.md)
+- [Threshold compaction](build-with-claude-compaction-threshold.md) Beta
 - [Token counting](build-with-claude-token-counting.md)
 - [Tool runner](../Agents-Tools/agents-and-tools-tool-use-tool-runner.md) Beta
+- [Tool search tool](../Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md)
 - [Vision (images)](build-with-claude-vision.md)
+- [Web domain restrictions](../Other/managed-agents-tools-web-restrictions.md)
 - [Web fetch tool](../Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md)
 - [Web search tool](../Agents-Tools/agents-and-tools-tool-use-web-search-tool.md)
-
-If a beta feature is limited to selected organizations on the Claude API, the Anthropic organization that setup creates needs the same access.
-
-To turn the [Compliance API](../Other/manage-claude-compliance-api.md) on or off for the Anthropic organization that setup creates, first [open the Claude Console](#using-the-claude-console). Then go to [Compliance in the Claude Console](../Other/playground.md) (`platform.claude.com/settings/security`) and use the **Compliance API** toggle.
-
-Customer-managed encryption keys (CMEK) are available with Google Cloud KMS keys. To activate CMEK for the Anthropic organization that setup creates, see [Who can use CMEK](../Other/manage-claude-cmek.md#availability). To set up a key, follow [Set up CMEK with Google Cloud KMS](../Other/manage-claude-cmek-google-cloud-kms.md). Then register, verify, and attach the key in the [Claude Console](#using-the-claude-console), as the setup page’s **Claude Platform** tab describes.
 
 ### Claude Managed Agents
 
@@ -454,23 +507,71 @@ Customer-managed encryption keys (CMEK) are available with Google Cloud KMS keys
 - [Self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes.md) Beta
 - [Session budgets](../Other/managed-agents-budgets.md) Beta
 - [Vaults](../Other/managed-agents-vaults.md) Beta
-- [Web domain restrictions](../Other/managed-agents-tools-web-restrictions.md) Beta
+
+Some [Messages API features](#messages-api-features), such as the Files API and the MCP connector, also work with Claude Managed Agents. For details, see the **Availability** section of the feature’s page.
+
+If you plan to use self-hosted sandboxes, read the entries on memory stores and workers in the [Features not supported](#features-not-supported) section.
+
+#### When you revoke access
 
 Access is checked when a session or a deployment is created, not while it runs:
 
-- **Running sessions keep running.** If you revoke Google Cloud access from the identity that created a session, the session doesn’t stop. To stop it, send it a [`user.interrupt` event](../Other/managed-agents-events-and-streaming.md#integrating-events) by itself. After the session is `idle`, you can archive or delete it.
+- **Running sessions keep running.** If you revoke Google Cloud access from the identity that created a session, the session doesn’t stop.
 - **Scheduled deployments keep running.** A deployment doesn’t re-check its creator’s access on each scheduled run. To stop it, pause, update, or archive it.
 
+To stop a running session, follow these steps:
+
+1.  Send the session a [`user.interrupt` event](../Other/managed-agents-events-and-streaming.md#interrupt-the-agent). Don’t send a `user.message` event after it.
+2.  Wait until the session’s status is `idle`.
+3.  If you no longer need the session, archive or delete it.
+
 When you remove a user or rotate a service account, review the sessions and deployments that identity created.
+
+### Administration and compliance
+
+The following are also available on Claude Models on Google Cloud (Anthropic managed):
+
+- [Workspaces](#workspaces)
+- [User profiles for end-customer attribution](../Other/manage-claude-user-profiles.md)
+- [Usage and Cost Analytics API](../Other/manage-claude-usage-cost-analytics-api.md) (beta)
+- [Usage and Cost API](../Other/manage-claude-usage-cost-api.md) (legacy), usage endpoint only
+- [Compliance API setting](#compliance-api) in the Claude Console
+- [Customer-managed encryption keys](../Other/manage-claude-cmek.md) (CMEK), with Google Cloud KMS keys
+- [Zero Data Retention](#data-retention) (ZDR), on request
+
+The usage and cost endpoints use the [base URL without the workspace](#making-requests). Of the three predefined [IAM roles](#iam-roles), only `roles/claude.admin` allows these calls.
+
+#### Compliance API
+
+While the [Compliance API](../Other/manage-claude-compliance-api.md) is off, it doesn’t record activity events. You can’t recover those events later. For what else the setting changes, see [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md).
+
+To change the Compliance API setting for the Anthropic organization that setup creates, follow these steps:
+
+1.  [Open the Claude Console](#using-the-claude-console).
+2.  Go to [Compliance in the Claude Console](../Other/playground.md) (`platform.claude.com/settings/security`).
+3.  Use the **Compliance API** toggle.
+
+#### Customer-managed encryption keys
+
+To use your own Google Cloud KMS key with the Anthropic organization that setup creates, follow these steps:
+
+1.  Contact your Anthropic account representative to turn on CMEK for the organization. For details, see [Who can use CMEK](../Other/manage-claude-cmek.md#availability).
+2.  [Open the Claude Console](#using-the-claude-console).
+3.  Follow [Set up CMEK with Google Cloud KMS](../Other/manage-claude-cmek-google-cloud-kms.md) to create, add, verify, and attach the key. For the steps in the Claude Console, use that page’s **Claude Platform** tab.
+
+### Access to beta features
+
+Some beta features are open only to selected organizations. To use one, the Anthropic organization that setup creates needs its own access.
 
 ### Features not supported
 
 The following aren’t supported on Claude Models on Google Cloud (Anthropic managed):
 
-- **API keys:** Authentication is through Google Cloud credentials only.
+- **API keys, including Admin API keys:** Authenticate with [Google Cloud credentials](#authentication) instead.
 - **MCP tunnels:** [MCP tunnels](../Agents-Tools/agents-and-tools-mcp-tunnels-overview.md) aren’t available on Claude Models on Google Cloud (Anthropic managed).
-- **[Memory stores on self-hosted environments](../Other/managed-agents-self-hosted-sandboxes-memory.md):** Memory stores aren’t supported for sessions on self-hosted environments.
+- **[Memory stores in self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes-memory.md):** On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported in self-hosted sandboxes. To use them, run the session in a [cloud environment](../Other/managed-agents-environments.md).
 - **Pre-built self-hosted sandbox workers:** The [self-hosted workers](../Other/managed-agents-self-hosted-sandboxes-workers.md) in the `ant` CLI and in the Python, TypeScript, and Go SDKs don’t support Claude Models on Google Cloud (Anthropic managed). Instead, implement your own worker that calls the [Environments Work endpoints](../Endpoints/beta-environments-work.md) directly. For the roles and permissions your worker needs, see [IAM permissions for environments](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#environments).
+- **Linked billing (beta):** [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) isn’t available on Claude Models on Google Cloud (Anthropic managed).
 
 ### Context window
 
@@ -480,7 +581,29 @@ Context window sizes on Claude Models on Google Cloud (Anthropic managed) are th
 
 ### Rate limits
 
-Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic managed). To request higher limits, contact your Anthropic account representative or [contact sales](https://claude.com/contact-sales). For how rate limits are measured and reported, see [Rate limits](../Endpoints/rate-limits.md).
+Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic managed). For how rate limits are measured and reported, see [Rate limits](../Endpoints/rate-limits.md).
+
+To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/playground.md) (`platform.claude.com/usage/limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
+
+To request higher limits, use the form in the Claude Console:
+
+1.  On the **Rate limits** page, click **Request higher limits**.
+
+2.  Fill in every field. Rough estimates are fine for the numbers:
+
+    - In **Which models?**, choose the models that need higher limits.
+    - Under **Peak tokens per minute**, enter your peak **Input** and **Output** tokens (not daily totals). In **Input**, leave out tokens read from the cache. For most models, they don’t count toward input-token limits (see [Cache-aware ITPM](../Endpoints/rate-limits.md#cache-aware-itpm)). The numbers apply to each model you chose. If a model needs different numbers, add them in the next field.
+    - In **What are you building, and why do you need higher limits?**, describe your use case and the reason you need higher limits. If you need a higher [monthly spend cap](../Endpoints/rate-limits.md#spend-limits), say so here.
+    - In **Expected monthly spend**, enter a whole number of US dollars.
+    - In **Contact email**, enter one email address for the reply.
+
+3.  Click **Send request**.
+
+Anthropic Support reviews your request and replies to the contact email address. Your organization can send one request every 24 hours.
+
+If your organization has a Zero Data Retention (ZDR) arrangement or has [customer-managed encryption keys (CMEK) turned on](../Other/manage-claude-cmek.md#availability), it can’t use the form. The page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [contact sales](https://claude.com/contact-sales) instead.
+
+Any other organization can also contact its account representative or sales.
 
 ### Billing
 
@@ -502,10 +625,10 @@ A ZDR arrangement on another Anthropic organization doesn’t carry over to your
 
 [Cloud Audit Logs](https://cloud.google.com/logging/docs/audit) records API activity for Claude Models on Google Cloud (Anthropic managed) in your project. The entries appear under the `claude.googleapis.com` service. Each API route belongs to one of two log types:
 
-- **Data Access logs:** These cover most routes, including messages, batches, files, skills, models, and most Claude Managed Agents resources. They’re off by default.
-- **Admin Activity logs:** These cover the other routes, including the encryption key routes and most credential vault routes. The exception is the route for `vaults.verify`, which is Data Access. Admin Activity logs are always on.
+- **Data Access logs:** These cover most routes, including messages, batches, files, skills, models, and Claude Managed Agents resources such as credential vaults. These logs are off by default.
+- **Admin Activity logs:** These cover the encryption key routes and some other [organization-level routes](#iam-roles) that the IAM permissions page doesn’t list. Admin Activity logs are always on.
 
-To keep a record of requests, turn on Data Access logs for `claude.googleapis.com` in your project’s audit log settings.
+To keep a record of requests, [turn on Data Access logs](https://docs.cloud.google.com/logging/docs/audit/configure-data-access) for `claude.googleapis.com` in your project’s audit log settings. Select all the Data Access log types, because different routes use different ones.
 
 For audit log types by route, see [IAM permissions for Claude Models on Google Cloud (Anthropic managed)](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md).
 
@@ -522,7 +645,7 @@ Plan the move as a cutover to a new organization:
 - **Create the new organization first.** Follow [Set up your account](#set-up-your-account).
 - **Recreate access and configuration.** API keys, workspaces, and Claude Console settings don’t carry over. Grant [IAM roles](#iam-roles) on the project instead of creating API keys. To recreate your workspaces, see [Workspaces](#workspaces). For ZDR arrangements, see [Data retention](#data-retention).
 - **Plan for stored resources.** Files, skills, batches, and Claude Managed Agents resources stay in the existing organization.
-- **Update your integration.** For what changes and what stays the same, see [Making requests](#making-requests). For features that aren’t supported, see [Features not supported](#features-not-supported).
+- **Update your integration.** For what changes and what stays the same, see [Making requests](#making-requests). To check the features that your code uses, see the [Feature support](#feature-support) section.
 - **Cut over on your own schedule.** The two organizations are independent and can serve traffic in parallel. You can move workloads gradually. The existing organization keeps its current billing. Before you shift production traffic, check the [rate limits for Claude Models on Google Cloud (Anthropic managed)](#rate-limits).
 
 ## Migrating from Claude Models on Google Cloud (Google managed)
@@ -616,7 +739,7 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
 
 ## Support
 
-[Google Cloud Support](https://cloud.google.com/support) handles your Google Cloud account, access, and billing. [Anthropic Support](../../15-Claude-AI-Features/how-to-get-support.md) handles Claude itself, including models, API errors, and rate limits. To request higher rate limits, see [Rate limits](#rate-limits).
+[Google Cloud Support](https://cloud.google.com/support) handles your Google Cloud account, access, and billing. [Anthropic Support](../../15-Claude-AI-Features/how-to-get-support.md) handles Claude itself, including models, API errors, and rate limits. To request higher limits, see the [rate limits for Claude Models on Google Cloud (Anthropic managed)](#rate-limits).
 
 ## Next steps
 

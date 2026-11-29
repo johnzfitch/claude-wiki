@@ -1,10 +1,10 @@
 ---
 title: "MCP Inspector - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector"
+source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-16T06:24:36Z"
-last_modified: "Mon, 16 Nov 2026 04:17:05 GMT"
-tags: ["authorization", "cli", "mcp", "security"]
+fetched_at: "2026-11-19T06:23:43Z"
+last_modified: "Thu, 19 Nov 2026 06:22:42 GMT"
+tags: ["authorization", "cli", "mcp", "security", "testing"]
 ---
 
 ## On this page
@@ -145,6 +145,10 @@ Legacy vs. modern (2026-07-28) operation, and how every tab changes between prot
 ## mcpdo connection client
 
 Connect once, then run many commands against a named connection.
+
+## Load testing
+
+Concurrent and sustained load from the web client, the CLI, or mcpdo, with CI thresholds and baselines.
 
 ## Security
 

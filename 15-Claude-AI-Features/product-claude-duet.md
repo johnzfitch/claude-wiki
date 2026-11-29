@@ -2,7 +2,7 @@
 title: "Claude Duet | A proactive AI agent to assist you"
 source_url: "https://www.claude.com/product/claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:29:21Z"
+fetched_at: "2026-11-29T06:25:10Z"
 tags: ["agents", "claude-ai", "connectors", "plugins"]
 ---
 
@@ -10,7 +10,7 @@ tags: ["agents", "claude-ai", "connectors", "plugins"]
 
 Claude Duet is a proactive agent that understands what needs your attention. It takes on tasks of all sizes, keeps working while you’re away, and waits for your ok when it matters.
 
-Powered by Opus 5.5. Available in Pro, Max, and Ultra plans in the US.
+Powered by Opus 5.5. Available in Pro, Max, and Ultra plans in the US, India, Indonesia, Brazil & Japan.
 
 ## Join the waitlist
 
@@ -246,7 +246,7 @@ Claude Duet can send a morning brief, flag what needs you in your inbox and cale
 
 ### Who can use Claude Duet and what does it cost?
 
-Claude Duet is a research preview on a waitlist for Claude Pro, Max, and Ultra subscribers in the US. Team and Enterprise plans are not included yet.
+Claude Duet is a research preview on a waitlist for Claude Pro, Max, and Ultra subscribers in the US, India, Indonesia, Brazil & Japan. Team and Enterprise plans are not included yet.
 
 ### How does usage work for Claude Duet?
 

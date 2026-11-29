@@ -2,7 +2,7 @@
 title: "Customer stories | Claude by Anthropic"
 source_url: "https://www.anthropic.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:01Z"
+fetched_at: "2026-11-29T06:24:45Z"
 tags: ["case-studies"]
 ---
 
@@ -203,10 +203,16 @@ Grid
 
 List
 
-294 stories
+296 stories
 
 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+
+
+### Speeding up new medicine discovery
+
+
+### Re-engineering how a global enterprise builds itself
 
 
 ### Transforming e-commerce in Latin America
@@ -243,12 +249,6 @@ List
 
 
 ### Carvana turns Slack alerts into production fixes with Claude Tag
-
-
-### How Qonto delegates financial admin for small businesses with Claude on Amazon Bedrock
-
-
-### Pictet turns weeks of work into hours with Claude Code
 
 View more
 

@@ -2,7 +2,7 @@
 title: "List Session Thread Events - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions/threads/events/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:22Z"
+fetched_at: "2026-11-28T06:35:51Z"
 tags: ["api"]
 ---
 
@@ -261,6 +261,18 @@ string
 
 
 "experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
 
 
 
@@ -1288,7 +1300,7 @@ Unique identifier for this event.
 
 
 
-error: [BetaManagedAgentsWorkflowRunError](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_error)
+error: [BetaManagedAgentsWorkflowRunErrorObject](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_error_object)
 
 
 
@@ -1333,6 +1345,10 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/threads/$THREAD_ID/events
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -1368,6 +1384,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

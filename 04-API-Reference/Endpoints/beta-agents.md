@@ -2,7 +2,7 @@
 title: "Agents - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/agents"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:06Z"
+fetched_at: "2026-11-28T06:35:45Z"
 tags: ["agents", "api"]
 ---
 
@@ -1077,7 +1077,7 @@ BetaManagedAgentsMultiagentCoordinatorParams object{ type: "coordinator", agents
 
 
 
-A coordinator topology: the session's primary thread orchestrates work by spawning session threads, each running an agent drawn from the `agents` roster.
+Recommendation: use `multiagent_20261001` instead of `coordinator`. A coordinator topology: the session's primary thread orchestrates work by spawning session threads, each running an agent drawn from the `agents` roster.
 
 
 

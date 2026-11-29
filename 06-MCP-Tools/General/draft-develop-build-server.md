@@ -2,9 +2,9 @@
 title: "Build an MCP server - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/draft/develop/build-server"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-07T06:23:04Z"
-last_modified: "Fri, 06 Nov 2026 19:42:40 GMT"
-tags: ["agents", "cli", "mcp", "skills"]
+fetched_at: "2026-11-25T06:25:22Z"
+last_modified: "Wed, 25 Nov 2026 06:23:45 GMT"
+tags: ["agents", "cli", "desktop", "mcp", "skills", "testing"]
 ---
 
 ## On this page
@@ -30,19 +30,13 @@ Copy pageCopy page
 
 In this tutorial, we’ll build a simple MCP weather server and connect it to a host, Claude for Desktop.
 
-
-[​](#what-we’ll-be-building)
-
-What we’ll be building
+### [](#what-we’ll-be-building)What we’ll be building
 
 We’ll build a server that exposes two tools: `get_alerts` and `get_forecast`. Then we’ll connect the server to an MCP host (in this case, Claude for Desktop):
 
 Servers can connect to any client. We’ve chosen Claude for Desktop here for simplicity, but we also have a guide on [building your own client](draft-develop-build-client.md).
 
-
-[​](#core-mcp-concepts)
-
-Core MCP Concepts
+### [](#core-mcp-concepts)Core MCP Concepts
 
 MCP servers can provide three main types of capabilities:
 
@@ -70,35 +64,23 @@ This tutorial will primarily focus on tools.
 
 Let’s get started with building our weather server! [You can find the complete code for what we’ll be building here.](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-python)
 
-
-[​](#prerequisite-knowledge)
-
-Prerequisite knowledge
+### [](#prerequisite-knowledge)Prerequisite knowledge
 
 This quickstart assumes you have familiarity with:
 
 - Python
 - LLMs like Claude
 
-
-[​](#logging-in-mcp-servers)
-
-Logging in MCP Servers
+### [](#logging-in-mcp-servers)Logging in MCP Servers
 
 When implementing MCP servers, be careful about how you handle logging:**For STDIO-based servers:** Never write to stdout. Writing to stdout will corrupt the JSON-RPC messages and break your server. The `print()` function writes to stdout by default, so keep it out of a STDIO server entirely.**For HTTP-based servers:** Standard output logging is fine since it doesn’t interfere with HTTP responses.
 
-
-[​](#best-practices)
-
-Best Practices
+### [](#best-practices)Best Practices
 
 - Use the standard library `logging` module, which writes to stderr.
 - Create one logger per module with `logging.getLogger(__name__)` and call it from your tools.
 
-
-[​](#quick-examples)
-
-Quick Examples
+### [](#quick-examples)Quick Examples
 
 ```python
 import logging
@@ -112,18 +94,12 @@ print("Processing request")
 logger.info("Processing request")  # writes to stderr
 ```
 
-
-[​](#system-requirements)
-
-System requirements
+### [](#system-requirements)System requirements
 
 - Python 3.10 or higher installed.
 - You must use the Python MCP SDK 2.0.0 or higher.
 
-
-[​](#set-up-your-environment)
-
-Set up your environment
+### [](#set-up-your-environment)Set up your environment
 
 First, let’s install `uv` and set up our Python project and environment:
 
@@ -179,15 +155,9 @@ new-item weather.py
 
 Now let’s dive into building your server.
 
+## [](#building-your-server)Building your server
 
-[​](#building-your-server)
-
-Building your server
-
-
-[​](#importing-packages-and-setting-up-the-instance)
-
-Importing packages and setting up the instance
+### [](#importing-packages-and-setting-up-the-instance)Importing packages and setting up the instance
 
 Add these to the top of your `weather.py`:
 
@@ -196,6 +166,7 @@ from typing import Any
 
 import httpx2
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 # Initialize MCPServer
 mcp = MCPServer("weather")
@@ -207,10 +178,7 @@ USER_AGENT = "weather-app/1.0"
 
 `httpx2` is the HTTP client the SDK itself depends on, so installing `mcp` already brought it in.The MCPServer class uses Python type hints and docstrings to automatically generate tool definitions, making it easy to create and maintain MCP tools.
 
-
-[​](#helper-functions)
-
-Helper functions
+### [](#helper-functions)Helper functions
 
 Next, let’s add our helper functions for querying and formatting the data from the National Weather Service API:
 
@@ -218,7 +186,7 @@ Next, let’s add our helper functions for querying and formatting the data from
 async def make_nws_request(url: str) -> dict[str, Any] | None:
     """Make a request to the NWS API with proper error handling."""
     headers = {"User-Agent": USER_AGENT, "Accept": "application/geo+json"}
-    async with httpx2.AsyncClient() as client:
+    async with httpx2.AsyncClient(follow_redirects=True) as client:
         try:
             response = await client.get(url, headers=headers, timeout=30.0)
             response.raise_for_status()
@@ -239,10 +207,7 @@ Instructions: {props.get("instruction", "No specific instructions provided")}
 """
 ```
 
-
-[​](#implementing-tool-execution)
-
-Implementing tool execution
+### [](#implementing-tool-execution)Implementing tool execution
 
 The tool execution handler is responsible for actually executing the logic of each tool. Let’s add it:
 
@@ -254,11 +219,11 @@ async def get_alerts(state: str) -> str:
     Args:
         state: Two-letter US state code (e.g. CA, NY)
     """
-    url = f"{NWS_API_BASE}/alerts/active/area/{state}"
+    url = f"{NWS_API_BASE}/alerts/active/area/{state.upper()}"
     data = await make_nws_request(url)
 
     if not data or "features" not in data:
-        return "Unable to fetch alerts or no alerts found."
+        raise ToolError("Unable to fetch alerts.")
 
     if not data["features"]:
         return "No active alerts for this state."
@@ -280,17 +245,20 @@ async def get_forecast(latitude: float, longitude: float) -> str:
     points_data = await make_nws_request(points_url)
 
     if not points_data:
-        return "Unable to fetch forecast data for this location."
+        raise ToolError("Unable to fetch forecast data for this location.")
 
     # Get the forecast URL from the points response
     forecast_url = points_data["properties"]["forecast"]
     forecast_data = await make_nws_request(forecast_url)
 
     if not forecast_data:
-        return "Unable to fetch detailed forecast."
+        raise ToolError("Unable to fetch detailed forecast.")
 
     # Format the periods into a readable forecast
     periods = forecast_data["properties"]["periods"]
+    if not periods:
+        raise ToolError("No forecast periods available.")
+
     forecasts = []
     for period in periods[:5]:  # Only show next 5 periods
         forecast = f"""
@@ -304,10 +272,7 @@ Forecast: {period["detailedForecast"]}
     return "\n---\n".join(forecasts)
 ```
 
-
-[​](#running-the-server)
-
-Running the server
+### [](#running-the-server)Running the server
 
 Finally, let’s initialize and run the server:
 
@@ -318,10 +283,7 @@ if __name__ == "__main__":
 
 Your server is complete! Run `uv run weather.py` to start the MCP server, which will listen for messages from MCP hosts.Let’s now test your server from an existing MCP host, Claude for Desktop.
 
-
-[​](#testing-your-server-with-claude-for-desktop)
-
-Testing your server with Claude for Desktop
+## [](#testing-your-server-with-claude-for-desktop)Testing your server with Claude for Desktop
 
 First, make sure you have Claude for Desktop installed. [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it’s updated to the latest version.**We’ll need to configure Claude for Desktop for whichever MCP servers you want to use. To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor. Make sure to create the file if it doesn’t exist.For example, if you have [VS Code](https://code.visualstudio.com/) installed:
 
@@ -394,34 +356,22 @@ Save the file, and restart **Claude for Desktop**.
 
 Let’s get started with building our weather server! [You can find the complete code for what we’ll be building here.](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-typescript)
 
-
-[​](#prerequisite-knowledge-2)
-
-Prerequisite knowledge
+### [](#prerequisite-knowledge-2)Prerequisite knowledge
 
 This quickstart assumes you have familiarity with:
 
 - TypeScript
 - LLMs like Claude
 
-
-[​](#logging-in-mcp-servers-2)
-
-Logging in MCP Servers
+### [](#logging-in-mcp-servers-2)Logging in MCP Servers
 
 When implementing MCP servers, be careful about how you handle logging:**For STDIO-based servers:** Never use `console.log()`, as it writes to standard output (stdout) by default. Writing to stdout will corrupt the JSON-RPC messages and break your server.**For HTTP-based servers:** Standard output logging is fine since it doesn’t interfere with HTTP responses.
 
-
-[​](#best-practices-2)
-
-Best Practices
+### [](#best-practices-2)Best Practices
 
 - Use `console.error()` which writes to stderr, or use a logging library that writes to stderr or files.
 
-
-[​](#quick-examples-2)
-
-Quick Examples
+### [](#quick-examples-2)Quick Examples
 
 ```python
 // ❌ Bad (STDIO)
@@ -431,17 +381,11 @@ console.log("Server started");
 console.error("Server started"); // stderr is safe
 ```
 
-
-[​](#system-requirements-2)
-
-System requirements
+### [](#system-requirements-2)System requirements
 
 For TypeScript, make sure you have the latest version of Node installed.
 
-
-[​](#set-up-your-environment-2)
-
-Set up your environment
+### [](#set-up-your-environment-2)Set up your environment
 
 First, let’s install Node.js and npm if you haven’t already. You can download them from [nodejs.org](https://nodejs.org/). Verify your Node.js installation:
 
@@ -501,7 +445,7 @@ package.json
     "weather": "./build/index.js"
   },
   "scripts": {
-    "build": "tsc && chmod 755 build/index.js"
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\""
   },
   "files": ["build"]
 }
@@ -532,15 +476,9 @@ tsconfig.json
 
 Now let’s dive into building your server.
 
+## [](#building-your-server-2)Building your server
 
-[​](#building-your-server-2)
-
-Building your server
-
-
-[​](#importing-packages-and-setting-up-constants)
-
-Importing packages and setting up constants
+### [](#importing-packages-and-setting-up-constants)Importing packages and setting up constants
 
 Add these to the top of your `src/index.ts`:
 
@@ -553,10 +491,7 @@ const NWS_API_BASE = "https://api.weather.gov";
 const USER_AGENT = "weather-app/1.0";
 ```
 
-
-[​](#helper-functions-2)
-
-Helper functions
+### [](#helper-functions-2)Helper functions
 
 Next, let’s add our helper functions for querying and formatting the data from the National Weather Service API:
 
@@ -629,10 +564,7 @@ interface ForecastResponse {
 }
 ```
 
-
-[​](#implementing-tool-execution-2)
-
-Implementing tool execution
+### [](#implementing-tool-execution-2)Implementing tool execution
 
 The tool execution handler is responsible for actually executing the logic of each tool. Let’s add it, inside a `createServer()` function that builds the server instance and registers both tools on it:
 
@@ -658,7 +590,7 @@ function createServer() {
     },
     async ({ state }) => {
       const stateCode = state.toUpperCase();
-      const alertsUrl = `${NWS_API_BASE}/alerts?area=${stateCode}`;
+      const alertsUrl = `${NWS_API_BASE}/alerts/active?area=${stateCode}`;
       const alertsData = await makeNWSRequest<AlertsResponse>(alertsUrl);
 
       if (!alertsData) {
@@ -669,6 +601,7 @@ function createServer() {
               text: "Failed to retrieve alerts data",
             },
           ],
+          isError: true,
         };
       }
 
@@ -728,6 +661,7 @@ function createServer() {
               text: `Failed to retrieve grid point data for coordinates: ${latitude}, ${longitude}. This location may not be supported by the NWS API (only US locations are supported).`,
             },
           ],
+          isError: true,
         };
       }
 
@@ -740,6 +674,7 @@ function createServer() {
               text: "Failed to get forecast URL from grid point data",
             },
           ],
+          isError: true,
         };
       }
 
@@ -753,6 +688,7 @@ function createServer() {
               text: "Failed to retrieve forecast data",
             },
           ],
+          isError: true,
         };
       }
 
@@ -765,6 +701,7 @@ function createServer() {
               text: "No forecast periods available",
             },
           ],
+          isError: true,
         };
       }
 
@@ -772,7 +709,7 @@ function createServer() {
       const formattedForecast = periods.map((period: ForecastPeriod) =>
         [
           `${period.name || "Unknown"}:`,
-          `Temperature: ${period.temperature || "Unknown"}°${period.temperatureUnit || "F"}`,
+          `Temperature: ${period.temperature ?? "Unknown"}°${period.temperatureUnit || "F"}`,
           `Wind: ${period.windSpeed || "Unknown"} ${period.windDirection || ""}`,
           `${period.shortForecast || "No forecast available"}`,
           "---",
@@ -796,10 +733,7 @@ function createServer() {
 }
 ```
 
-
-[​](#running-the-server-2)
-
-Running the server
+### [](#running-the-server-2)Running the server
 
 Finally, serve the server over stdio:
 
@@ -818,10 +752,7 @@ npx @modelcontextprotocol/inspector --cli node build/index.js --protocol-era mod
 
 The Inspector defaults to the `legacy` era, which only exercises the 2025-era handshake, so run the same command once more with `--protocol-era legacy`. Both runs list `get_alerts` and `get_forecast`.Let’s now test your server from an existing MCP host, Claude for Desktop.
 
-
-[​](#testing-your-server-with-claude-for-desktop-2)
-
-Testing your server with Claude for Desktop
+## [](#testing-your-server-with-claude-for-desktop-2)Testing your server with Claude for Desktop
 
 First, make sure you have Claude for Desktop installed. [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it’s updated to the latest version.**We’ll need to configure Claude for Desktop for whichever MCP servers you want to use. To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor. Make sure to create the file if it doesn’t exist.For example, if you have [VS Code](https://code.visualstudio.com/) installed:
 
@@ -884,33 +815,21 @@ This is a quickstart demo based on Spring AI MCP auto-configuration and boot sta
 
 Let’s get started with building our weather server! [You can find the complete code for what we’ll be building here.](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-stdio-server)For more information, see the [MCP Server Boot Starter](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html) reference documentation. For manual MCP Server implementation, refer to the [MCP Server Java SDK documentation](https://java.sdk.modelcontextprotocol.io/).
 
-
-[​](#logging-in-mcp-servers-3)
-
-Logging in MCP Servers
+### [](#logging-in-mcp-servers-3)Logging in MCP Servers
 
 When implementing MCP servers, be careful about how you handle logging:**For STDIO-based servers:** Never use `System.out.println()` or `System.out.print()`, as they write to standard output (stdout). Writing to stdout will corrupt the JSON-RPC messages and break your server.**For HTTP-based servers:** Standard output logging is fine since it doesn’t interfere with HTTP responses.
 
-
-[​](#best-practices-3)
-
-Best Practices
+### [](#best-practices-3)Best Practices
 
 - Use a logging library that writes to stderr or files.
 - Ensure any configured logging library will not write to stdout.
 
-
-[​](#system-requirements-3)
-
-System requirements
+### [](#system-requirements-3)System requirements
 
 - Java 17 or higher installed.
 - [Spring Boot 4.1.x](https://docs.spring.io/spring-boot/installing.html) or higher
 
-
-[​](#set-up-your-environment-3)
-
-Set up your environment
+### [](#set-up-your-environment-3)Set up your environment
 
 Use the [Spring Initializer](https://start.spring.io/) to bootstrap the project.You will need to add the following dependencies:
 
@@ -934,8 +853,8 @@ Gradle
 
 ```python
 dependencies {
-  implementation platform("org.springframework.ai:spring-ai-starter-mcp-server")
-  implementation platform("org.springframework:spring-web")
+  implementation "org.springframework.ai:spring-ai-starter-mcp-server"
+  implementation "org.springframework:spring-web"
 }
 ```
 
@@ -961,15 +880,9 @@ spring:
 
 The [Server Configuration Properties](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html#_configuration_properties) documents all available properties.Now let’s dive into building your server.
 
+## [](#building-your-server-3)Building your server
 
-[​](#building-your-server-3)
-
-Building your server
-
-
-[​](#weather-service)
-
-Weather Service
+### [](#weather-service)Weather Service
 
 Let’s implement a [WeatherService.java](https://github.com/spring-projects/spring-ai-examples/blob/main/model-context-protocol/weather/starter-stdio-server/src/main/java/org/springframework/ai/mcp/sample/server/WeatherService.java) that uses a REST client to query the data from the National Weather Service API:
 
@@ -1016,10 +929,7 @@ public class WeatherService {
 
 The `@Service` annotation will auto-register the service in your application context. The Spring AI `@Tool` annotation makes it easy to create and maintain MCP tools.The auto-configuration will automatically register these tools with the MCP server.
 
-
-[​](#create-your-boot-application)
-
-Create your Boot Application
+### [](#create-your-boot-application)Create your Boot Application
 
 ```python
 @SpringBootApplication
@@ -1036,12 +946,9 @@ public class McpServerApplication {
 }
 ```
 
-Uses the `MethodToolCallbackProvider` utils to convert the `@Tools` into actionable callbacks used by the MCP server.
+Uses the `MethodToolCallbackProvider` utils to convert the `@Tool` methods into actionable callbacks used by the MCP server.
 
-
-[​](#running-the-server-3)
-
-Running the server
+### [](#running-the-server-3)Running the server
 
 Finally, let’s build the server:
 
@@ -1051,10 +958,7 @@ Finally, let’s build the server:
 
 This will generate an `mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar` file within the `target` folder.Let’s now test your server from an existing MCP host, Claude for Desktop.
 
-
-[​](#testing-your-server-with-claude-for-desktop-3)
-
-Testing your server with Claude for Desktop
+## [](#testing-your-server-with-claude-for-desktop-3)Testing your server with Claude for Desktop
 
 First, make sure you have Claude for Desktop installed. [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it’s updated to the latest version.**We’ll need to configure Claude for Desktop for whichever MCP servers you want to use. To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor. Make sure to create the file if it doesn’t exist.For example, if you have [VS Code](https://code.visualstudio.com/) installed:
 
@@ -1103,9 +1007,9 @@ Windows
     "spring-ai-mcp-weather": {
       "command": "java",
       "args": [
-        "-Dspring.ai.mcp.server.transport=STDIO",
+        "-Dspring.ai.mcp.server.stdio=true",
         "-jar",
-        "C:\\ABSOLUTE\\PATH\\TO\\PARENT\\FOLDER\\weather\\mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
+        "C:\\ABSOLUTE\\PATH\\TO\\PARENT\\FOLDER\\mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
       ]
     }
   }
@@ -1116,26 +1020,20 @@ Make sure you pass in the absolute path to your server.
 
 This tells Claude for Desktop:
 
-1.  There’s an MCP server named “my-weather-server”
-2.  To launch it by running `java -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar`
+1.  There’s an MCP server named “spring-ai-mcp-weather”
+2.  To launch it by running `java -Dspring.ai.mcp.server.stdio=true -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar`
 
 Save the file, and restart **Claude for Desktop**.
 
+## [](#testing-your-server-with-java-client)Testing your server with Java client
 
-[​](#testing-your-server-with-java-client)
-
-Testing your server with Java client
-
-
-[​](#create-an-mcp-client-manually)
-
-Create an MCP Client manually
+### [](#create-an-mcp-client-manually)Create an MCP Client manually
 
 Use the `McpClient` to connect to the server:
 
 ```python
 var stdioParams = ServerParameters.builder("java")
-  .args("-jar", "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar")
+  .args("-Dspring.ai.mcp.server.stdio=true", "-jar", "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar")
   .build();
 
 var stdioTransport = new StdioClientTransport(stdioParams, McpJsonDefaults.getMapper());
@@ -1148,7 +1046,7 @@ ListToolsResult toolsList = mcpClient.listTools();
 
 CallToolResult weather = mcpClient.callTool(
   new CallToolRequest("getWeatherForecastByLocation",
-      Map.of("latitude", "47.6062", "longitude", "-122.3321")));
+      Map.of("latitude", 47.6062, "longitude", -122.3321)));
 
 CallToolResult alert = mcpClient.callTool(
   new CallToolRequest("getAlerts", Map.of("state", "NY")));
@@ -1156,10 +1054,7 @@ CallToolResult alert = mcpClient.callTool(
 mcpClient.closeGracefully();
 ```
 
-
-[​](#use-mcp-client-boot-starter)
-
-Use MCP Client Boot Starter
+### [](#use-mcp-client-boot-starter)Use MCP Client Boot Starter
 
 Create a new boot starter application using the `spring-ai-starter-mcp-client` dependency:
 
@@ -1178,10 +1073,7 @@ spring.ai.mcp.client.stdio.servers-configuration=file:PATH/TO/claude_desktop_con
 
 When you start your client application, the auto-configuration will automatically create MCP clients from the claude_desktop_config.json.For more information, see the [MCP Client Boot Starters](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html) reference documentation.
 
-
-[​](#more-java-mcp-server-examples)
-
-More Java MCP Server examples
+## [](#more-java-mcp-server-examples)More Java MCP Server examples
 
 The [starter-webflux-server](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-webflux-server) demonstrates how to create an HTTP-based MCP server with the WebFlux starter. Set the `spring.ai.mcp.server.protocol=STREAMABLE` property to serve it over Streamable HTTP. It showcases how to define and register MCP Tools, Resources, and Prompts, using the Spring Boot’s auto-configuration capabilities.
 
@@ -1189,41 +1081,26 @@ This server uses MCP protocol version 2025-11-25, as supported by the latest sta
 
 Let’s get started with building our weather server! [You can find the complete code for what we’ll be building here.](https://github.com/modelcontextprotocol/kotlin-sdk/tree/main/samples/weather-stdio-server)
 
-
-[​](#prerequisite-knowledge-3)
-
-Prerequisite knowledge
+### [](#prerequisite-knowledge-3)Prerequisite knowledge
 
 This quickstart assumes you have familiarity with:
 
 - Kotlin
 - LLMs like Claude
 
-
-[​](#logging-in-mcp-servers-4)
-
-Logging in MCP Servers
+### [](#logging-in-mcp-servers-4)Logging in MCP Servers
 
 When implementing MCP servers, be careful about how you handle logging:**For STDIO-based servers:** Never use `println()`, as it writes to standard output (stdout) by default. Writing to stdout will corrupt the JSON-RPC messages and break your server.**For HTTP-based servers:** Standard output logging is fine since it doesn’t interfere with HTTP responses.
 
-
-[​](#best-practices-4)
-
-Best Practices
+### [](#best-practices-4)Best Practices
 
 - Use a logging library that writes to stderr or files.
 
+### [](#system-requirements-4)System requirements
 
-[​](#system-requirements-4)
+- JDK 17 or higher installed.
 
-System requirements
-
-- JDK 11 or higher installed.
-
-
-[​](#set-up-your-environment-4)
-
-Set up your environment
+### [](#set-up-your-environment-4)Set up your environment
 
 First, let’s install `java` and `gradle` if you haven’t already. You can download `java` from [official Oracle JDK website](https://www.oracle.com/java/technologies/downloads/). Verify your `java` installation:
 
@@ -1297,15 +1174,9 @@ Verify that everything is set up correctly:
 
 Now let’s dive into building your server.
 
+## [](#building-your-server-4)Building your server
 
-[​](#building-your-server-4)
-
-Building your server
-
-
-[​](#setting-up-the-instance)
-
-Setting up the instance
+### [](#setting-up-the-instance)Setting up the instance
 
 Add a server initialization function:
 
@@ -1339,10 +1210,7 @@ fun runMcpServer() {
 }
 ```
 
-
-[​](#weather-api-helper-functions)
-
-Weather API helper functions
+### [](#weather-api-helper-functions)Weather API helper functions
 
 Next, let’s add functions and data classes for querying and converting responses from the National Weather Service API:
 
@@ -1363,7 +1231,7 @@ val httpClient = HttpClient(CIO) {
 
 // Extension function to fetch weather alerts for a given state
 suspend fun HttpClient.getAlerts(state: String): List<String> {
-    val alerts = this.get("/alerts/active/area/$state").body<AlertsResponse>()
+    val alerts = this.get("/alerts/active/area/${state.uppercase()}").body<AlertsResponse>()
     return alerts.features.map { feature ->
         """
             Event: ${feature.properties.event}
@@ -1428,10 +1296,7 @@ data class AlertProperties(
 )
 ```
 
-
-[​](#implementing-tool-execution-3)
-
-Implementing tool execution
+### [](#implementing-tool-execution-3)Implementing tool execution
 
 The tool execution handler is responsible for actually executing the logic of each tool. Let’s add it:
 
@@ -1454,6 +1319,7 @@ server.addTool(
     val state = request.arguments?.get("state")?.jsonPrimitive?.content
         ?: return@addTool CallToolResult(
             content = listOf(TextContent("The 'state' parameter is required.")),
+            isError = true,
         )
 
     val alerts = httpClient.getAlerts(state)
@@ -1482,6 +1348,7 @@ server.addTool(
     if (latitude == null || longitude == null) {
         return@addTool CallToolResult(
             content = listOf(TextContent("The 'latitude' and 'longitude' parameters are required.")),
+            isError = true,
         )
     }
 
@@ -1490,10 +1357,7 @@ server.addTool(
 }
 ```
 
-
-[​](#running-the-server-4)
-
-Running the server
+### [](#running-the-server-4)Running the server
 
 Finally, implement the main function to run the server:
 
@@ -1516,10 +1380,7 @@ java -jar build/libs/weather-all.jar
 
 Let’s now test your server from an existing MCP host, Claude for Desktop.
 
-
-[​](#testing-your-server-with-claude-for-desktop-4)
-
-Testing your server with Claude for Desktop
+## [](#testing-your-server-with-claude-for-desktop-4)Testing your server with Claude for Desktop
 
 First, make sure you have Claude for Desktop installed. [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it’s updated to the latest version.**We’ll need to configure Claude for Desktop for whichever MCP servers you want to use. To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor. Make sure to create the file if it doesn’t exist.For example, if you have [VS Code](https://code.visualstudio.com/) installed:
 
@@ -1584,42 +1445,27 @@ Save the file, and restart **Claude for Desktop**.
 
 Let’s get started with building our weather server! [You can find the complete code for what we’ll be building here.](https://github.com/modelcontextprotocol/csharp-sdk/tree/main/samples/QuickstartWeatherServer)
 
-
-[​](#prerequisite-knowledge-4)
-
-Prerequisite knowledge
+### [](#prerequisite-knowledge-4)Prerequisite knowledge
 
 This quickstart assumes you have familiarity with:
 
 - C#
 - LLMs like Claude
-- .NET 8 or higher
+- .NET 10 or higher
 
-
-[​](#logging-in-mcp-servers-5)
-
-Logging in MCP Servers
+### [](#logging-in-mcp-servers-5)Logging in MCP Servers
 
 When implementing MCP servers, be careful about how you handle logging:**For STDIO-based servers:** Never use `Console.WriteLine()` or `Console.Write()`, as they write to standard output (stdout). Writing to stdout will corrupt the JSON-RPC messages and break your server.**For HTTP-based servers:** Standard output logging is fine since it doesn’t interfere with HTTP responses.
 
-
-[​](#best-practices-5)
-
-Best Practices
+### [](#best-practices-5)Best Practices
 
 - Use a logging library that writes to stderr or files.
 
+### [](#system-requirements-5)System requirements
 
-[​](#system-requirements-5)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or higher installed.
 
-System requirements
-
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or higher installed.
-
-
-[​](#set-up-your-environment-5)
-
-Set up your environment
+### [](#set-up-your-environment-5)Set up your environment
 
 First, let’s install `dotnet` if you haven’t already. You can download `dotnet` from [official Microsoft .NET website](https://dotnet.microsoft.com/download/). Verify your `dotnet` installation:
 
@@ -1653,17 +1499,14 @@ After running `dotnet new console`, you will be presented with a new C# project.
 
 ```python
 # Add the Model Context Protocol SDK NuGet package
-dotnet add package ModelContextProtocol --prerelease
+dotnet add package ModelContextProtocol
 # Add the .NET Hosting NuGet package
 dotnet add package Microsoft.Extensions.Hosting
 ```
 
 Now let’s dive into building your server.
 
-
-[​](#building-your-server-5)
-
-Building your server
+## [](#building-your-server-5)Building your server
 
 Open the `Program.cs` file in your project and replace its contents with the following code:
 
@@ -1695,10 +1538,7 @@ When creating the `ApplicationHostBuilder`, ensure you use `CreateEmptyApplicati
 
 This code sets up a basic console application that uses the Model Context Protocol SDK to create an MCP server with standard I/O transport.
 
-
-[​](#weather-api-helper-functions-2)
-
-Weather API helper functions
+### [](#weather-api-helper-functions-2)Weather API helper functions
 
 Create an extension class for `HttpClient` which helps simplify JSON request handling:
 
@@ -1734,7 +1574,7 @@ public static class WeatherTools
         HttpClient client,
         [Description("The US state code to get alerts for.")] string state)
     {
-        using var jsonDocument = await client.ReadJsonDocumentAsync($"/alerts/active/area/{state}");
+        using var jsonDocument = await client.ReadJsonDocumentAsync($"/alerts/active/area/{state.ToUpperInvariant()}");
         var jsonElement = jsonDocument.RootElement;
         var alerts = jsonElement.GetProperty("features").EnumerateArray();
 
@@ -1780,10 +1620,7 @@ public static class WeatherTools
 }
 ```
 
-
-[​](#running-the-server-5)
-
-Running the server
+### [](#running-the-server-5)Running the server
 
 Finally, run the server using the following command:
 
@@ -1793,10 +1630,7 @@ dotnet run
 
 This will start the server and listen for incoming requests on standard input/output.
 
-
-[​](#testing-your-server-with-claude-for-desktop-5)
-
-Testing your server with Claude for Desktop
+## [](#testing-your-server-with-claude-for-desktop-5)Testing your server with Claude for Desktop
 
 First, make sure you have Claude for Desktop installed. [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it’s updated to the latest version.** We’ll need to configure Claude for Desktop for whichever MCP servers you want to use. To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor. Make sure to create the file if it doesn’t exist. For example, if you have [VS Code](https://code.visualstudio.com/) installed:
 
@@ -1854,38 +1688,28 @@ Windows
 This tells Claude for Desktop:
 
 1.  There’s an MCP server named “weather”
-2.  Launch it by running `dotnet run /ABSOLUTE/PATH/TO/PROJECT` Save the file, and restart **Claude for Desktop**.
+2.  To launch it by running `dotnet run --project /ABSOLUTE/PATH/TO/PROJECT --no-build`
+
+Save the file, and restart **Claude for Desktop**.
 
 Let’s get started with building our weather server! [You can find the complete code for what we’ll be building here.](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-ruby)
 
-
-[​](#prerequisite-knowledge-5)
-
-Prerequisite knowledge
+### [](#prerequisite-knowledge-5)Prerequisite knowledge
 
 This quickstart assumes you have familiarity with:
 
 - Ruby
 - LLMs like Claude
 
-
-[​](#logging-in-mcp-servers-6)
-
-Logging in MCP Servers
+### [](#logging-in-mcp-servers-6)Logging in MCP Servers
 
 When implementing MCP servers, be careful about how you handle logging:**For STDIO-based servers:** Never use `puts` or `print`, as they write to standard output (stdout) by default. Writing to stdout will corrupt the JSON-RPC messages and break your server.**For HTTP-based servers:** Standard output logging is fine since it doesn’t interfere with HTTP responses.
 
-
-[​](#best-practices-6)
-
-Best Practices
+### [](#best-practices-6)Best Practices
 
 - Use a logging library that writes to stderr or files.
 
-
-[​](#quick-examples-3)
-
-Quick Examples
+### [](#quick-examples-3)Quick Examples
 
 ```python
 # ❌ Bad (STDIO)
@@ -1897,17 +1721,11 @@ logger = Logger.new($stderr)
 logger.info("Processing request")
 ```
 
-
-[​](#system-requirements-6)
-
-System requirements
+### [](#system-requirements-6)System requirements
 
 - Ruby 2.7 or higher installed.
 
-
-[​](#set-up-your-environment-6)
-
-Set up your environment
+### [](#set-up-your-environment-6)Set up your environment
 
 First, let’s make sure you have Ruby installed. You can check by running:
 
@@ -1953,15 +1771,9 @@ new-item weather.rb
 
 Now let’s dive into building your server.
 
+## [](#building-your-server-6)Building your server
 
-[​](#building-your-server-6)
-
-Building your server
-
-
-[​](#importing-packages-and-setting-up-constants-2)
-
-Importing packages and setting up constants
+### [](#importing-packages-and-setting-up-constants-2)Importing packages and setting up constants
 
 Open `weather.rb` and add these requires and constants at the top:
 
@@ -1977,10 +1789,7 @@ USER_AGENT = "weather-app/1.0"
 
 The `mcp` gem provides the Model Context Protocol SDK for Ruby, with classes for server implementation and stdio transport.
 
-
-[​](#helper-methods)
-
-Helper methods
+### [](#helper-methods)Helper methods
 
 Next, let’s add helper methods for querying and formatting data from the National Weather Service API:
 
@@ -2015,10 +1824,7 @@ module HelperMethods
 end
 ```
 
-
-[​](#implementing-tool-execution-4)
-
-Implementing tool execution
+### [](#implementing-tool-execution-4)Implementing tool execution
 
 Now let’s define our tool classes. Each tool subclasses `MCP::Tool` and implements the tool logic:
 
@@ -2104,10 +1910,7 @@ class GetForecast < MCP::Tool
 end
 ```
 
-
-[​](#running-the-server-6)
-
-Running the server
+### [](#running-the-server-6)Running the server
 
 Finally, initialize and run the server:
 
@@ -2124,10 +1927,7 @@ transport.open
 
 Your server is complete! Run `bundle exec ruby weather.rb` to start the MCP server, which will listen for messages from MCP hosts.Let’s now test your server from an existing MCP host, Claude for Desktop.
 
-
-[​](#testing-your-server-with-claude-for-desktop-6)
-
-Testing your server with Claude for Desktop
+## [](#testing-your-server-with-claude-for-desktop-6)Testing your server with Claude for Desktop
 
 First, make sure you have Claude for Desktop installed. [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it’s updated to the latest version.**We’ll need to configure Claude for Desktop for whichever MCP servers you want to use. To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor. Make sure to create the file if it doesn’t exist.For example, if you have [VS Code](https://code.visualstudio.com/) installed:
 
@@ -2190,10 +1990,7 @@ Save the file, and restart **Claude for Desktop**.
 
 Let’s get started with building our weather server! [You can find the complete code for what we’ll be building here.](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-rust)
 
-
-[​](#prerequisite-knowledge-6)
-
-Prerequisite knowledge
+### [](#prerequisite-knowledge-6)Prerequisite knowledge
 
 This quickstart assumes you have familiarity with:
 
@@ -2201,25 +1998,16 @@ This quickstart assumes you have familiarity with:
 - Async/await in Rust
 - LLMs like Claude
 
-
-[​](#logging-in-mcp-servers-7)
-
-Logging in MCP Servers
+### [](#logging-in-mcp-servers-7)Logging in MCP Servers
 
 When implementing MCP servers, be careful about how you handle logging:**For STDIO-based servers:** Never use `println!()` or `print!()`, as they write to standard output (stdout). Writing to stdout will corrupt the JSON-RPC messages and break your server.**For HTTP-based servers:** Standard output logging is fine since it doesn’t interfere with HTTP responses.
 
-
-[​](#best-practices-7)
-
-Best Practices
+### [](#best-practices-7)Best Practices
 
 - Use a logging library that writes to stderr or files, such as `tracing` or `log` in Rust.
 - Configure your logging framework to avoid stdout output.
 
-
-[​](#quick-examples-4)
-
-Quick Examples
+### [](#quick-examples-4)Quick Examples
 
 ```python
 // ❌ Bad (STDIO)
@@ -2229,18 +2017,12 @@ println!("Processing request");
 eprintln!("Processing request"); // writes to stderr
 ```
 
-
-[​](#system-requirements-7)
-
-System requirements
+### [](#system-requirements-7)System requirements
 
 - Rust 1.88 or higher installed. This is the minimum version the `rmcp` crate declares.
 - Cargo (comes with Rust installation).
 
-
-[​](#set-up-your-environment-7)
-
-Set up your environment
+### [](#set-up-your-environment-7)Set up your environment
 
 First, let’s install Rust if you haven’t already. You can install Rust from [rust-lang.org](https://www.rust-lang.org/tools/install):
 
@@ -2302,15 +2084,9 @@ anyhow = "1.0"
 
 Now let’s dive into building your server.
 
+## [](#building-your-server-7)Building your server
 
-[​](#building-your-server-7)
-
-Building your server
-
-
-[​](#importing-packages-and-constants)
-
-Importing packages and constants
+### [](#importing-packages-and-constants)Importing packages and constants
 
 Open `src/main.rs` and add these imports and constants at the top:
 
@@ -2334,10 +2110,7 @@ const USER_AGENT: &str = "weather-app/1.0";
 
 The `rmcp` crate provides the Model Context Protocol SDK for Rust, with features for server implementation, procedural macros, and stdio transport. `Parameters` unwraps the arguments a client sends to a tool, `schema_for_output` builds the JSON Schema a tool advertises for its results, and `stdio` is the standard input and output transport.
 
-
-[​](#data-structures)
-
-Data structures
+### [](#data-structures)Data structures
 
 Next, let’s define the data structures for deserializing responses from the National Weather Service API:
 
@@ -2439,10 +2212,7 @@ pub struct Period {
 }
 ```
 
-
-[​](#helper-functions-3)
-
-Helper functions
+### [](#helper-functions-3)Helper functions
 
 Add helper functions for making API requests, formatting text, and building a tool result that carries both text and structured content:
 
@@ -2494,10 +2264,7 @@ fn dual_channel_result(
 
 `dual_channel_result` builds a `CallToolResult` whose `content` holds the human-readable text and whose `structured_content` holds the JSON that matches the tool’s output schema.
 
-
-[​](#implementing-the-weather-server-and-tools)
-
-Implementing the Weather server and tools
+### [](#implementing-the-weather-server-and-tools)Implementing the Weather server and tools
 
 Now define the request types that MCP clients will send:
 
@@ -2641,10 +2408,7 @@ impl Weather {
 
 The `#[tool_router]` macro automatically generates the routing logic, and the `#[tool]` attribute marks methods as MCP tools. Each tool declares an `output_schema` and returns `Result<CallToolResult, ErrorData>`. A failed request to the weather service is reported with `CallToolResult::error`, which the client receives as a tool failure.
 
-
-[​](#implementing-the-serverhandler)
-
-Implementing the ServerHandler
+### [](#implementing-the-serverhandler)Implementing the ServerHandler
 
 Implement the `ServerHandler` trait to declare the server’s name, version, and capabilities:
 
@@ -2662,12 +2426,9 @@ impl ServerHandler for Weather {
 }
 ```
 
-`get_info` returns a `ServerConfig`. Setting `server_info` gives the server its own name and version in the `initialize` response.
+`get_info` returns a `ServerConfig`. Setting `server_info` makes the server report its own name and version instead of those of the `rmcp` crate.
 
-
-[​](#running-the-server-7)
-
-Running the server
+### [](#running-the-server-7)Running the server
 
 Finally, implement the main function to run the server with stdio transport:
 
@@ -2688,10 +2449,7 @@ cargo build --release
 
 The compiled binary will be in `target/release/weather`.Let’s now test your server from an existing MCP host, Claude for Desktop.
 
-
-[​](#testing-your-server-with-claude-for-desktop-7)
-
-Testing your server with Claude for Desktop
+## [](#testing-your-server-with-claude-for-desktop-7)Testing your server with Claude for Desktop
 
 First, make sure you have Claude for Desktop installed. [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it’s updated to the latest version.**We’ll need to configure Claude for Desktop for whichever MCP servers you want to use. To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor. Make sure to create the file if it doesn’t exist.For example, if you have [VS Code](https://code.visualstudio.com/) installed:
 
@@ -2750,35 +2508,23 @@ Save the file, and restart **Claude for Desktop**.
 
 Let’s get started with building our weather server! [You can find the complete code for what we’ll be building here.](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-go)
 
-
-[​](#prerequisite-knowledge-7)
-
-Prerequisite knowledge
+### [](#prerequisite-knowledge-7)Prerequisite knowledge
 
 This quickstart assumes you have familiarity with:
 
 - Go
 - LLMs like Claude
 
-
-[​](#logging-in-mcp-servers-8)
-
-Logging in MCP Servers
+### [](#logging-in-mcp-servers-8)Logging in MCP Servers
 
 When implementing MCP servers, be careful about how you handle logging:**For STDIO-based servers:** Never use `fmt.Println()` or `fmt.Printf()`, as they write to standard output (stdout). Writing to stdout will corrupt the JSON-RPC messages and break your server.**For HTTP-based servers:** Standard output logging is fine since it doesn’t interfere with HTTP responses.
 
-
-[​](#best-practices-8)
-
-Best Practices
+### [](#best-practices-8)Best Practices
 
 - Use `log.Println()` (which defaults to stderr) or a logging library that writes to stderr or files.
 - Use `fmt.Fprintf(os.Stderr, ...)` to write to stderr explicitly.
 
-
-[​](#quick-examples-5)
-
-Quick Examples
+### [](#quick-examples-5)Quick Examples
 
 ```python
 // ❌ Bad (STDIO)
@@ -2791,17 +2537,11 @@ log.Println("Processing request") // defaults to stderr
 fmt.Fprintln(os.Stderr, "Processing request")
 ```
 
-
-[​](#system-requirements-8)
-
-System requirements
+### [](#system-requirements-8)System requirements
 
 - Go 1.25 or higher installed.
 
-
-[​](#set-up-your-environment-8)
-
-Set up your environment
+### [](#set-up-your-environment-8)Set up your environment
 
 First, let’s install Go if you haven’t already. You can download and install Go from [go.dev](https://go.dev/dl/).Verify your Go installation:
 
@@ -2847,15 +2587,9 @@ new-item main.go
 
 Now let’s dive into building your server.
 
+## [](#building-your-server-8)Building your server
 
-[​](#building-your-server-8)
-
-Building your server
-
-
-[​](#importing-packages-and-constants-2)
-
-Importing packages and constants
+### [](#importing-packages-and-constants-2)Importing packages and constants
 
 Add these to the top of your `main.go`:
 
@@ -2881,10 +2615,7 @@ const (
 )
 ```
 
-
-[​](#data-structures-2)
-
-Data structures
+### [](#data-structures-2)Data structures
 
 Next, let’s define the data structures used by our tools:
 
@@ -2936,10 +2667,7 @@ type AlertsInput struct {
 }
 ```
 
-
-[​](#helper-functions-4)
-
-Helper functions
+### [](#helper-functions-4)Helper functions
 
 Next, let’s add our helper functions for querying and formatting the data from the National Weather Service API:
 
@@ -3001,10 +2729,7 @@ Forecast: %s
 }
 ```
 
-
-[​](#implementing-tool-execution-5)
-
-Implementing tool execution
+### [](#implementing-tool-execution-5)Implementing tool execution
 
 The tool execution handler is responsible for actually executing the logic of each tool. Let’s add it:
 
@@ -3020,6 +2745,7 @@ func getForecast(ctx context.Context, req *mcp.CallToolRequest, input ForecastIn
             Content: []mcp.Content{
                 &mcp.TextContent{Text: "Unable to fetch forecast data for this location."},
             },
+            IsError: true,
         }, nil, nil
     }
 
@@ -3030,6 +2756,7 @@ func getForecast(ctx context.Context, req *mcp.CallToolRequest, input ForecastIn
             Content: []mcp.Content{
                 &mcp.TextContent{Text: "Unable to fetch forecast URL."},
             },
+            IsError: true,
         }, nil, nil
     }
 
@@ -3039,6 +2766,7 @@ func getForecast(ctx context.Context, req *mcp.CallToolRequest, input ForecastIn
             Content: []mcp.Content{
                 &mcp.TextContent{Text: "Unable to fetch detailed forecast."},
             },
+            IsError: true,
         }, nil, nil
     }
 
@@ -3049,6 +2777,7 @@ func getForecast(ctx context.Context, req *mcp.CallToolRequest, input ForecastIn
             Content: []mcp.Content{
                 &mcp.TextContent{Text: "No forecast periods available."},
             },
+            IsError: true,
         }, nil, nil
     }
 
@@ -3078,8 +2807,9 @@ func getAlerts(ctx context.Context, req *mcp.CallToolRequest, input AlertsInput)
     if err != nil {
         return &mcp.CallToolResult{
             Content: []mcp.Content{
-                &mcp.TextContent{Text: "Unable to fetch alerts or no alerts found."},
+                &mcp.TextContent{Text: "Unable to fetch alerts."},
             },
+            IsError: true,
         }, nil, nil
     }
 
@@ -3108,10 +2838,7 @@ func getAlerts(ctx context.Context, req *mcp.CallToolRequest, input AlertsInput)
 }
 ```
 
-
-[​](#running-the-server-8)
-
-Running the server
+### [](#running-the-server-8)Running the server
 
 Finally, implement the main function to run the server:
 
@@ -3150,10 +2877,7 @@ go build -o weather .
 
 The compiled binary will be in `./weather`.Let’s now test your server from an existing MCP host, Claude for Desktop.
 
-
-[​](#testing-your-server-with-claude-for-desktop-8)
-
-Testing your server with Claude for Desktop
+## [](#testing-your-server-with-claude-for-desktop-8)Testing your server with Claude for Desktop
 
 First, make sure you have Claude for Desktop installed. [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it’s updated to the latest version.**We’ll need to configure Claude for Desktop for whichever MCP servers you want to use. To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor. Make sure to create the file if it doesn’t exist.For example, if you have [VS Code](https://code.visualstudio.com/) installed:
 
@@ -3210,16 +2934,13 @@ This tells Claude for Desktop:
 
 Save the file, and restart **Claude for Desktop**.
 
-
-[​](#test-with-commands)
-
-Test with commands
+### [](#test-with-commands)Test with commands
 
 Let’s make sure Claude for Desktop is picking up the two tools we’ve exposed in our `weather` server. You can do this by looking for the “Add files, connectors, and more /”
 
 icon:
 
-After clicking on the plus icon, hover over the “Connectors” menu. You should see the `weather` servers listed:
+After clicking on the plus icon, hover over the “Connectors” menu. You should see your weather server listed:
 
 If your server isn’t being picked up by Claude for Desktop, proceed to the [Troubleshooting](#troubleshooting) section for debugging tips. If the server has shown up in the “Connectors” menu, you can now test your server by running the following commands in Claude for Desktop:
 
@@ -3228,10 +2949,7 @@ If your server isn’t being picked up by Claude for Desktop, proceed to the [Tr
 
 Since this is the US National Weather service, the queries will only work for US locations.
 
-
-[​](#what’s-happening-under-the-hood)
-
-What’s happening under the hood
+## [](#what’s-happening-under-the-hood)What’s happening under the hood
 
 When you ask a question:
 
@@ -3242,10 +2960,7 @@ When you ask a question:
 5.  Claude formulates a natural language response
 6.  The response is displayed to you!
 
-
-[​](#troubleshooting)
-
-Troubleshooting
+## [](#troubleshooting)Troubleshooting
 
 Claude for Desktop Integration Issues
 
@@ -3310,10 +3025,7 @@ Fix:
 
 For more advanced troubleshooting, check out our guide on [Debugging MCP](draft-tools-debugging.md)
 
-
-[​](#next-steps)
-
-Next steps
+## [](#next-steps)Next steps
 
 ## Building a client
 

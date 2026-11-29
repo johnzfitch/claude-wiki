@@ -2,7 +2,7 @@
 title: "List RBAC Roles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/rbac_roles/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:51Z"
+fetched_at: "2026-11-28T06:35:20Z"
 tags: ["api"]
 ---
 
@@ -174,6 +174,20 @@ next_page: string or null
 
 Opaque cursor for the next page. Pass as the `page` parameter on the next request.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
+error code [parent_organization_required](https://platform.claude.com/docs/en/api/http/$shared#parent_organization_required)HTTP status 400
+
+The endpoint serves only organizations that belong to a parent organization, and this organization belongs to none.
+
 List RBAC Roles
 
 cURL
@@ -187,6 +201,10 @@ curl https://api.anthropic.com/v1/organizations/rbac_roles \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -212,6 +230,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

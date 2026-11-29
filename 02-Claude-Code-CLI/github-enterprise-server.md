@@ -2,8 +2,8 @@
 title: "Claude Code with GitHub Enterprise Server - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/github-enterprise-server"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:34Z"
-last_modified: "Tue, 17 Nov 2026 03:28:09 GMT"
+fetched_at: "2026-11-24T06:25:24Z"
+last_modified: "Mon, 23 Nov 2026 23:03:37 GMT"
 tags: ["claude-code", "enterprise", "git", "github"]
 ---
 
@@ -90,7 +90,7 @@ From the GitHub App page on your GHES instance, install the app on the repositor
 
 Enable Code Review
 
-Go to [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code) and enable [Code Review](code-review-setup.md) for your GHES repositories using the same configuration as github.com.
+Go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review) and enable [Code Review](code-review-setup.md) for your GHES repositories using the same configuration as github.com.
 
 ### [](#github-app-permissions)GitHub App permissions
 
@@ -120,7 +120,7 @@ For Anthropic-hosted sessions, your GHES instance must be reachable from Anthrop
 
 ## [](#developer-workflow)Developer workflow
 
-Claude Code detects your GHES hostname automatically from the git remote in your working directory. Clone a repository from your GHES instance as you normally would, replacing `github.example.com` and the repository path with your GHES hostname and repository:
+Claude Code detects your GHES hostname automatically from the git remote in your working directory. Clone a repository from your GHES instance, replacing `github.example.com` and the repository path with your GHES hostname and repository:
 
 ```python
 git clone git@github.example.com:platform/api-service.git
@@ -137,7 +137,7 @@ The session clones your repository from GHES and pushes changes back to a branch
 
 ### [](#teleport-sessions-to-your-terminal)Teleport sessions to your terminal
 
-Pull a cloud session into your local terminal with `claude --teleport`. Teleport verifies you’re in a checkout of the same GHES repository before fetching the branch and loading the session history. See [teleport requirements](claude-code-on-the-web.md#teleport-requirements) for details.
+Pull a cloud session into your local terminal with `claude --teleport`. Teleport verifies you’re in a checkout of the same GHES repository before loading the session history. See [teleport requirements](claude-code-on-the-web.md#teleport-requirements) for details.
 
 ## [](#plugin-marketplaces-on-ghes)Plugin marketplaces on GHES
 
@@ -262,3 +262,6 @@ These pages cover the features referenced throughout this guide in more depth:
 - [Analytics](../13-Enterprise-Admin/analytics.md): track Claude Code usage across your organization
 - [Managed settings](settings.md): organization-wide policy configuration
 - [Network configuration](../13-Enterprise-Admin/network-config.md): firewall and IP allowlist requirements
+
+
+GitLab CI/CD

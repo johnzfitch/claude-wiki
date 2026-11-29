@@ -2,7 +2,7 @@
 title: "Using Daloopa for financial analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220011-using-daloopa-for-financial-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:45Z"
+fetched_at: "2026-11-29T06:23:12Z"
 tags: ["claude-ai"]
 ---
 
@@ -58,19 +58,13 @@ For technical details of the Daloopa integration, see Daloopa's [MCP Server Docu
 
 ### For Organization Owners[](#for-organization-owners)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
 
-2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
-
-3.  Enter integration URL: [https://mcp.daloopa.com/server/mcp(opens in new tab)](https://mcp.daloopa.com/server/mcp)
-
-4.  Name the integration (e.g., "Daloopa MCP")
-
-5.  Click "Add"
+2.  Use the Add button to browse all available connectors, then find **Daloopa** and add it for your team.
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Open [Daloopa in the connectors directory(opens in new tab)](https://claude.ai/directory/daloopa), connect it to Claude, and sign in when asked. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 

@@ -2,7 +2,7 @@
 title: "Troubleshooting tool use - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:35:20Z"
+fetched_at: "2026-11-28T06:34:40Z"
 tags: ["api", "prompting"]
 ---
 
@@ -18,7 +18,7 @@ Fix the most common tool-use errors with symptom-to-fix diagnostic tables.
 
 
 
-Symptom-to-fix tables for the most common tool-use errors. Each fix cross-references the page that owns the feature.
+Find the symptom or error you see, and then apply the fix listed for it.
 
 ## Claude calls the wrong tool
 
@@ -51,12 +51,25 @@ Symptom-to-fix tables for the most common tool-use errors. Each fix cross-refere
 
 ## Errors at request time
 
+The Error column shows part of each message, and `...` stands for text that varies.
+
 | Error | Cause | Fix |
 |----|----|----|
 | `tool_use ids were found without tool_result blocks immediately after` | Missing `tool_result` for some `tool_use` IDs, or `tool_result` is not the first content block in the user message | Return one `tool_result` for every `tool_use` block in the assistant response. Put `tool_result` blocks before any text. See [Handle tool calls](agents-and-tools-tool-use-handle-tool-calls.md) and [Parallel tool use](agents-and-tools-tool-use-parallel-tool-use.md). |
-| `was found without a corresponding <name>_tool_result block` | The previous assistant turn has a `server_tool_use` block with no result block (most often, Claude called it alongside a client tool), and either your next user message ended that turn (for example, with text after the `tool_result` blocks) or the resume request no longer defines that server tool (the message then ends with `but no <name> tool was provided`) | Send a user message containing only the `tool_result` blocks for the client `tool_use` IDs and keep the same `tools` array. See [Stop reasons and fallback](../Guides/build-with-claude-handling-stop-reasons.md#tool-use). |
-| `Unsupported regex feature in pattern field: ...` | A `pattern` in a strict tool’s `input_schema` uses a regex feature that strict mode can’t compile, such as a backreference, a lookaround, a word boundary, or a large `{n,m}` range | Simplify the pattern. Anchored patterns with basic quantifiers, character classes, and groups are supported; see [JSON Schema limitations](../Guides/build-with-claude-structured-outputs.md#json-schema-limitations). |
+| `was found without a corresponding ... block` | The follow-up request keeps a waiting server tool from running | See [A server tool call has no result block](#a-server-tool-call-has-no-result-block). |
+| `Unsupported regex feature in pattern field: ...` | A strict tool’s `pattern` uses a regex feature that strict mode can’t compile, such as a backreference, a word boundary, or a large `{n,m}` range | Simplify the pattern. See [JSON Schema limitations](../Guides/build-with-claude-structured-outputs.md#json-schema-limitations). |
+| `Invalid regex in pattern field: ...` | A strict tool’s `pattern` has a lookahead, a lookbehind, or a syntax error | Remove any lookahead or lookbehind and fix any syntax errors. See [JSON Schema limitations](../Guides/build-with-claude-structured-outputs.md#json-schema-limitations). |
 | `All tools have defer_loading: true` | No tools visible to the model | At least one tool must be immediately loaded. The tool search tool itself must never have `defer_loading: true`. |
+
+### A server tool call has no result block
+
+A [server tool](agents-and-tools-tool-use-server-tools.md) is still waiting to run when its `server_tool_use` or `mcp_tool_use` block has no result block. The error `was found without a corresponding ... block` means the follow-up request keeps the waiting tool from running. The error message and the previous `stop_reason` show why. Use the first case that matches:
+
+- **The message ends with `` but no `<name>` tool was provided `` or `is not available after the last message`:** Here, `<name>` is the tool’s name, such as `web_search`. The request no longer defines the tool. Send the same `tools` array as before, and the same `mcp_servers` for an MCP tool.
+- **The previous `stop_reason` was `tool_use`:** Your user message had content after the `tool_result` blocks. Send only the `tool_result` blocks, one for each client `tool_use` block.
+- **The previous `stop_reason` was `pause_turn`:** You added a user message. Remove it so that the request ends with the paused response as an `assistant` message.
+
+For the full steps, see [When a server tool is still waiting](../Guides/build-with-claude-handling-stop-reasons.md#when-a-server-tool-is-still-waiting) and the [`pause_turn` stop reason](../Guides/build-with-claude-handling-stop-reasons.md#pause-turn).
 
 ## Error: thinking blocks cannot be modified
 

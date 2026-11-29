@@ -1,10 +1,10 @@
 ---
 title: "Caching - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching"
+source_url: "https://modelcontextprotocol.io/specification/draft/server/utilities/caching"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:32:01Z"
-last_modified: "Mon, 09 Nov 2026 22:53:30 GMT"
-tags: ["mcp", "mcp-spec"]
+fetched_at: "2026-11-25T06:24:52Z"
+last_modified: "Wed, 25 Nov 2026 02:03:15 GMT"
+tags: ["mcp", "mcp-spec", "security"]
 ---
 
 ## On this page
@@ -32,10 +32,7 @@ Copy pageCopy page
 
 The Model Context Protocol (MCP) supports caching for some results. This allows clients to cache responses and reduce unnecessary re-fetching. Caching is complementary to [change notifications](#interaction-with-notifications)—both mechanisms can coexist.
 
-
-[​](#cacheable-results)
-
-Cacheable Results
+## [](#cacheable-results)Cacheable Results
 
 Servers MUST include caching hints on results with `resultType: "complete"` returned by the following operations:
 
@@ -48,27 +45,18 @@ Servers MUST include caching hints on results with `resultType: "complete"` retu
 
 Interim results with `resultType: "input_required"` (see [multi round-trip requests](draft-basic-patterns-mrtr.md)) are not cacheable and carry no caching hints.
 
-
-[​](#cache-key)
-
-Cache Key
+## [](#cache-key)Cache Key
 
 A cached response is identified by the request method together with the request parameters that affect the result (for example, the `uri` for `resources/read`, or the `cursor` for paginated list requests). Clients **MUST NOT** serve a cached response for a request whose method or parameters differ from the request that produced it. Results produced by retrying a request through the [multi round-trip requests](draft-basic-patterns-mrtr.md) mechanism—that is, requests carrying `inputResponses` or `requestState`—**MUST NOT** be cached, as they depend on inputs that are not part of the cache key.
 
-
-[​](#cacheable-model)
-
-Cacheable Model
+## [](#cacheable-model)Cacheable Model
 
 Cacheable Results in MCP use two fields to provide caching hints to clients:
 
-- The **Time-to-live (TTL) Field**,`ttlMs`, is an integer value in milliseconds specifying how long the client MAY consider the result fresh.
-- The **Cache Scope Field**,`cacheScope`, indicates the intended scope of the cached response, either `"public"` or `"private"`.
+- The **Time-to-live (TTL) Field**, `ttlMs`, is an integer value in milliseconds specifying how long the client MAY consider the result fresh.
+- The **Cache Scope Field**, `cacheScope`, indicates the intended scope of the cached response, either `"public"` or `"private"`.
 
-
-[​](#time-to-live-ttl-field)
-
-Time-to-Live (TTL) Field
+### [](#time-to-live-ttl-field)Time-to-Live (TTL) Field
 
 The `ttlMs` field is a hint from the server indicating how long, in milliseconds, the client MAY consider the result fresh. Semantics are analogous to HTTP `Cache-Control: max-age`.
 
@@ -81,10 +69,7 @@ Servers **MUST** provide a `ttlMs` value that is `>= 0`.
 
 TTL is a **freshness hint**, not a guarantee. Servers MAY change the underlying data before the TTL expires. The TTL tells the client how long it can reasonably avoid re-fetching, not how long the data is guaranteed to remain unchanged.
 
-
-[​](#freshness-calculation)
-
-Freshness Calculation
+#### [](#freshness-calculation)Freshness Calculation
 
 A client records the local time at which the response was received (`t_received`). The response is considered **fresh** while:
 
@@ -94,10 +79,7 @@ now < t_received + ttlMs
 
 Once the TTL expires, the response is **stale** and the client **SHOULD** re-fetch on next access. Clients **SHOULD NOT** treat TTL as a polling interval that triggers automatic background refetches. The TTL is a freshness hint: the client checks freshness when it needs the data, and re-fetches only if stale. Implementations that do choose to poll **MUST** apply jitter and backoff. Clients **MAY** re-fetch before the TTL expires if they have reason to believe the data has changed (e.g., receiving an unexpected error on a tool call indicating the method was not found or the parameters were invalid). Clients **MAY** serve stale responses if errors occur during re-fetching (e.g., network issues, server downtime).
 
-
-[​](#cache-scope-field)
-
-Cache Scope Field
+### [](#cache-scope-field)Cache Scope Field
 
 The `cacheScope` field controls who may cache a response, analogous to HTTP `Cache-Control: public` vs `Cache-Control: private`.
 
@@ -106,30 +88,21 @@ The `cacheScope` field controls who may cache a response, analogous to HTTP `Cac
 | `"public"` | The response does not contain user-specific data. Any client, shared gateway, or caching proxy **MAY** store and serve the cached response to any user. |
 | `"private"` | The response contains private data that is not meant to be shared between callers. Cached responses **MAY** be reused for the same authorization context. Caches **MUST NOT** be shared across authorization contexts (e.g. a different access token requires a different cache). |
 
-
-[​](#choosing-a-cache-scope)
-
-Choosing a Cache Scope
+#### [](#choosing-a-cache-scope)Choosing a Cache Scope
 
 - **`"public"`** is appropriate for lists of tools, prompts, and resource templates when they are identical for all users.
 - **`"private"`** is appropriate for `resources/read` results that depend on the authenticated user, or for filtered list results that vary per user.
 
-
-[​](#interaction-with-notifications)
-
-Interaction with Notifications
+## [](#interaction-with-notifications)Interaction with Notifications
 
 TTL and server-push notifications are complementary:
 
 - A server **MAY** provide `ttlMs` without advertising `listChanged: true` in its capabilities. In this case, the client relies entirely on TTL-based freshness.
 - A server **MAY** advertise `listChanged: true` **and** provide `ttlMs`. In this case, the client can use the TTL to avoid unnecessary refetches between notifications, and the notification acts as an immediate invalidation signal.
 
-When a relevant notification is received while a cached response is still fresh, the notification **invalidates** the cached response and it should be considered immediately stale.
+When a relevant notification is received while a cached response is still fresh, the notification **invalidates** the cached response and it should be considered immediately stale. For a cached `resources/read` result, the relevant notification is [`notifications/resources/updated`](2026-07-28-server-resources.md#subscriptions) for that resource or a sub-resource of it.
 
-
-[​](#interaction-with-pagination)
-
-Interaction with Pagination
+## [](#interaction-with-pagination)Interaction with Pagination
 
 When a list result is [paginated](draft-server-utilities-pagination.md), each page is an independently cacheable response—consistent with how HTTP `Cache-Control` treats paginated resources.
 
@@ -142,12 +115,9 @@ When a list result is [paginated](draft-server-utilities-pagination.md), each pa
 
 Servers **MUST** apply the same `cacheScope` to all response pages for a given list request. For example, if the first page of a `tools/list` response has `cacheScope: "private"`, all subsequent pages for that request **MUST** also be `"private"`.
 
+## [](#security-considerations)Security Considerations
 
-[​](#security-considerations)
-
-Security Considerations
-
-A `cacheScope` of `"public"` indicates that the response does not contain user-specific data and can be safely shared. Servers MUST be aware that responses with a `"public"` `cacheScope` may be shared between callers even if the Result is coming from an authenticated endpoint. For example, the Result from an authenticated `tools/list` call with a `"public"` `cacheScope` may be cached by a client and may be shared outside of the initial requests authorization context. (i.e. different access tokens can leverage the same cache). Server implementors:
+A `cacheScope` of `"public"` indicates that the response does not contain user-specific data and can be safely shared. Servers MUST be aware that responses with a `"public"` `cacheScope` may be shared between callers even if the Result is coming from an authenticated endpoint. For example, the Result from an authenticated `tools/list` call with a `"public"` `cacheScope` may be cached by a client and may be shared outside of the initial request’s authorization context (i.e. different access tokens can leverage the same cache). Server implementors:
 
 - should ensure that the `cacheScope` correctly reflects the intended visibility of the primitive.
 - MUST apply appropriate per-primitive access controls, and MUST NOT rely on `cacheScope` alone to prevent unauthorized access to primitives.

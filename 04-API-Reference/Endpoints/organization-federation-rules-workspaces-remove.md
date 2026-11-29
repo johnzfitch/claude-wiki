@@ -2,7 +2,7 @@
 title: "Remove Federation Rule Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/federation/rules/workspaces/remove"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:32Z"
+fetched_at: "2026-11-26T06:26:13Z"
 tags: ["api"]
 ---
 
@@ -84,6 +84,16 @@ workspace_id: string
 
 Tagged ID of the workspace named in the delete request. Removal is idempotent.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Remove Federation Rule Workspace
 
 cURL
@@ -99,6 +109,8 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 
 Response 200
 
+
+
 
 
 ```python
@@ -112,6 +124,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 

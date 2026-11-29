@@ -2,7 +2,7 @@
 title: "Reducing latency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-11-13T06:34:19Z"
+fetched_at: "2026-11-28T06:37:02Z"
 tags: ["api"]
 ---
 
@@ -94,7 +94,7 @@ Minimize the number of tokens in both your input prompt and the expected output,
 Here are some tips to help you optimize your prompts and outputs:
 
 - **Be clear but concise:** Aim to convey your intent clearly and concisely in the prompt. Avoid unnecessary details or redundant information, while keeping in mind that [Claude lacks context](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#be-clear-and-direct) on your use case and might not make the intended inferences if instructions are unclear.
-- **Ask for shorter responses:** Ask Claude directly to be concise. If Claude is outputting unwanted length, ask Claude to [reduce its verbosity](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#be-clear-and-direct).
+- **Ask for shorter responses:** Ask Claude directly to be concise. If Claude is outputting unwanted length, ask Claude to [reduce its verbosity](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#communication-style-and-verbosity).
   
   Because of how LLMs count [tokens](../About/about-claude-glossary.md#tokens) instead of words, asking for an exact word count or a word count limit is not as effective a strategy as asking for paragraph or sentence count limits.
 - **Set appropriate output limits:** Use the `max_tokens` parameter to set a hard limit on the maximum length of the generated response. This prevents Claude from generating overly long outputs.
@@ -115,6 +115,12 @@ Visit [Streaming messages](../Guides/build-with-claude-streaming.md) to learn ab
 
 ## Next steps
 
+
+
+[Claude Cookbook: latency optimization on the Claude API](https://platform.claude.com/cookbook/latency-optimization-latency-optimization)
+
+Follow a runnable notebook that builds a latency eval for a sample agent, applies one technique at a time, and checks that output quality stays above a threshold.
+
 
 
 [Reduce hallucinations](test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md)
@@ -126,3 +132,9 @@ Minimize hallucinations in Claude’s outputs by allowing uncertainty, grounding
 [Streaming messages](../Guides/build-with-claude-streaming.md)
 
 Stream Messages API responses incrementally with server-sent events, including text, tool use, and extended thinking deltas.
+
+
+
+[Claude API skill](../Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md)
+
+Run `/claude-api latency-optimize` in Claude Code to measure where your application waits for the Claude API, and to test changes that shorten the wait without lowering output quality.

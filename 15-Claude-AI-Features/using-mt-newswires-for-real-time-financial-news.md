@@ -2,7 +2,7 @@
 title: "Using MT Newswires for real-Time financial news · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12663693-using-mt-newswires-for-real-time-financial-news"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:19Z"
+fetched_at: "2026-11-29T06:23:45Z"
 tags: ["claude-ai"]
 ---
 
@@ -22,7 +22,7 @@ The MT Newswires integration provides Claude with access to a premium real-time 
 
 The MT Newswires integration enables Claude to access premium real-time financial news and market intelligence covering multi-asset class markets.
 
-- **Real-Time Financial News Feeds:** Access live breaking news and corporate updates with original reporting covering 45,000+ securities globally. Claude retrieves the latest market-moving news as it happens.
+- **Real-Time Financial News Feeds:** Access live breaking news and corporate updates with original reporting covering 45,000+ securities globally. Claude retrieves the latest market-moving news when you ask.
 
 - **Company-Specific News and Announcements:** Search for and monitor news related to specific companies or securities, including corporate actions, earnings announcements, and material events that impact market prices.
 
@@ -36,7 +36,7 @@ The MT Newswires integration enables Claude to access premium real-time financia
 
 Claude applies real-time financial news from MT Newswires to support your market analysis and investment research.
 
-- **Real-Time Market Monitoring:** Claude continuously monitors breaking financial news and alerts you to market-moving events affecting specific securities, sectors, or portfolios you’re tracking.
+- **Real-Time Market Monitoring:** Claude pulls the latest financial news when you ask and flags market-moving events affecting specific securities, sectors, or portfolios you’re tracking.
 
 - **Trading Application News Feeds:** Integrate current news directly into trading workflows, providing context for price movements and helping identify trading opportunities based on breaking developments.
 
@@ -50,19 +50,13 @@ Claude applies real-time financial news from MT Newswires to support your market
 
 You will need to contact MT Newswires to get access to the MCP server.
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
 
-2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
-
-3.  Enter integration URL provided by MT Newswires
-
-4.  Name the integration (e.g., “MT Newswires MCP”)
-
-5.  Click “Add”
+2.  Use the Add button to browse all available connectors, then find **MT Newswires** and add it for your team.
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Open [MT Newswires in the connectors directory(opens in new tab)](https://claude.ai/directory/mt-newswires), connect it to Claude, and sign in when asked. If an owner added it earlier by URL, connect it from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 
@@ -84,13 +78,13 @@ What’s the latest breaking news on Tesla (TSLA)? Focus on any news from the pa
 
 Example input prompt:
 
-Track news for my portfolio holdings: AAPL, MSFT, GOOGL, AMZN, and NVDA. Alert me to any material corporate announcements or market-moving news affecting these companies.
+Check the latest news for my portfolio holdings: AAPL, MSFT, GOOGL, AMZN, and NVDA. Flag any material corporate announcements or market-moving news affecting these companies.
 
 
 
 Open in Claude
 
-**When to use:** Set up regular monitoring for portfolio positions to stay informed about developments that may impact your investments.
+**When to use:** Check the news on your portfolio positions regularly to stay informed about developments that may impact your investments.
 
 **Why it matters:** Early awareness of material news allows you to respond quickly to market-moving events and make informed portfolio decisions.
 
@@ -126,7 +120,7 @@ Summarize the key developments and market reaction to Apple’s earnings announc
 
 Example input prompt:
 
-Set up monitoring for breaking news related to Federal Reserve policy announcements, interest rate decisions, or inflation data releases.
+Find the latest breaking news related to Federal Reserve policy announcements, interest rate decisions, or inflation data releases.
 
 
 
@@ -146,7 +140,7 @@ Set up monitoring for breaking news related to Federal Reserve policy announceme
 
 - Combine MT Newswires with other financial data integrations for comprehensive analysis
 
-- Set up regular monitoring for portfolio holdings or watchlist securities
+- Check the news on portfolio holdings or watchlist securities regularly
 
 - Consider news freshness - MT Newswires provides real-time updates as events unfold
 

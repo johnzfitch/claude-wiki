@@ -2,7 +2,7 @@
 title: "List Slack Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:25:56Z"
+fetched_at: "2026-11-24T06:31:54Z"
 tags: ["api", "slack"]
 ---
 
@@ -270,6 +270,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -426,6 +438,28 @@ next_page: string or null
 
 Cursor for the next page. Null on the last page.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [api_key_scope_missing](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_api_key_scope_missing)HTTP status 403
+
+The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+error code [claude_tag_writes_not_enabled](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_claude_tag_writes_not_enabled)HTTP status 403
+
+Changes through the Claude Tag API are not enabled for the organization.
+
+error code [compliance_configuration_restricted](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_compliance_configuration_restricted)HTTP status 403
+
+The organization's compliance configuration does not let Claude Tag store anything new.
+
+error code [organization_level_scoped_api_key_required](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_organization_level_scoped_api_key_required)HTTP status 403
+
+The credential is not a scoped API key that is bound at the organization level.
+
 List Slack Workspaces
 
 cURL
@@ -440,6 +474,10 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_workspaces \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -503,6 +541,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

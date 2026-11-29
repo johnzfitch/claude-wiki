@@ -2,8 +2,8 @@
 title: "Marketplace reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/marketplace-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-18T06:27:00Z"
-last_modified: "Wed, 18 Nov 2026 02:19:29 GMT"
+fetched_at: "2026-11-29T06:23:15Z"
+last_modified: "Sun, 29 Nov 2026 01:28:09 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -47,7 +47,7 @@ Reference
 
 Copy pageCopy page
 
-Complete reference for marketplace.json fields, plugin entries, and the plugin and marketplace source objects, with where each is valid.
+Reference for marketplace.json fields, plugin entries, and the plugin and marketplace source objects, with where each is valid.
 
 Copy pageCopy page
 
@@ -219,7 +219,7 @@ A bare name is a single directory name with no `/`, such as `"formatter"`. To wr
 
 - It must itself be a relative path inside the marketplace.
 - It has no effect on a source that already starts with `./`.
-- A source that contains a `/`, such as `team-a/formatter`, isn’t a bare name and still needs the `./` prefix, even when `metadata.pluginRoot` is set.
+- A source that contains a `/`, such as `team-a/formatter`, isn’t a bare name and still needs the `./` prefix.
 
 ### [](#github-plugin-source)github plugin source
 
@@ -271,7 +271,7 @@ A bare name is a single directory name with no `/`, such as `"formatter"`. To wr
 
 An `npm` source takes these fields:
 
-- `package`: a registry package name such as `@your-org/formatter`, a name with a version appended such as `@your-org/formatter@2.0.0`, or an `https` link to the package’s tarball file
+- `package`: a registry package name such as `@<SCOPE>/<NAME>`, a name with a version appended such as `@<SCOPE>/<NAME>@2.0.0`, or an `https` link to the package’s tarball file
 - `version`: a version, a semver range, or a dist-tag, used when `package` is a package name with no version appended. Omit it to fetch `latest`
 - `registry`: a registry URL for a package that isn’t on the default registry
 
@@ -288,7 +288,7 @@ The `registry` URL must use `https` unless it is the installing user’s own def
   "name": "formatter",
   "source": {
     "source": "npm",
-    "package": "@your-org/formatter",
+    "package": "@<SCOPE>/<NAME>",
     "version": "^2.0.0",
     "registry": "https://npm.example.com"
   }
@@ -526,3 +526,9 @@ A relative path that doesn’t start with `./`, other than `"."` or a [bare name
 - [Host and maintain a marketplace](plugins-host-marketplace.md): where to put the file and how users receive changes
 - [Plugin manifest reference](plugins-reference.md): the `plugin.json` fields an entry can override
 - [Manage plugins for your organization](plugins-org.md): allowlist and blocklist recipes that use these source values
+
+
+Manifest reference
+
+
+Plugin commands

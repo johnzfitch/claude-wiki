@@ -2,7 +2,7 @@
 title: "Claude Models on Google Cloud - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-16T06:26:13Z"
+fetched_at: "2026-11-24T06:26:14Z"
 tags: ["api"]
 ---
 
@@ -29,6 +29,15 @@ The following table compares Claude Models on Google Cloud (Anthropic managed) w
 
 [TABLE]
 
+## Feature support
+
+Each offering’s page has a section on feature support:
+
+- [Feature support for Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#feature-support)
+- [Feature support for Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md#feature-support)
+
+To check one feature, find its page in the [Features overview](build-with-claude-overview.md) and see the **Availability** section. That section names each offering that supports the feature.
+
 ## What both offerings share
 
 - **Credentials:** Both offerings use Google Cloud credentials, including Application Default Credentials. You grant access to each offering separately, through its own IAM roles.
@@ -38,7 +47,9 @@ The following table compares Claude Models on Google Cloud (Anthropic managed) w
   - [Billing for Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#billing)
   - [Billing for Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md#billing)
 - **Model IDs:** Claude 4.6 and later models use their Claude API IDs on both offerings. See [Model IDs and versioning](../../20-Models/about-claude-models-model-ids-and-versions.md).
-- **SDKs:** Anthropic’s [client SDKs](../Other/cli-sdks-libraries-overview.md) support both offerings.
+- **SDKs:** Both offerings use the Anthropic SDK for your language. [Which offering are you using?](#which-offering-are-you-using) names the client that each offering uses. To install the SDK, see each offering’s own section.
+  - [SDK for Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#install-an-sdk)
+  - [SDK for Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md#install-an-sdk-for-accessing-vertex-ai)
 
 ## Moving between the two offerings
 

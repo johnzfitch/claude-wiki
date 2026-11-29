@@ -2,8 +2,8 @@
 title: "Claude Code on Claude Platform on AWS - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-platform-on-aws"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:30Z"
-last_modified: "Tue, 17 Nov 2026 03:44:42 GMT"
+fetched_at: "2026-11-25T06:24:24Z"
+last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -78,14 +78,14 @@ For CI and automation, give the runner an IAM role with permission to invoke the
 }
 ```
 
-Claude Code also runs this command at startup when it can’t validate your existing AWS credentials, and shows the command’s output in an `Authentication` panel until the login completes. With `awsAuthRefresh` configured, run `/login`, select **3rd-party platform**, then select **Claude Platform on AWS · refresh credentials** under **Using 3rd-party platforms**. Claude Code runs the configured command and re-reads your AWS credentials without a restart.
+Claude Code also runs this command at startup when it can’t validate your existing AWS credentials. With `awsAuthRefresh` configured, run `/login`, select **3rd-party platform**, then select **Claude Platform on AWS · refresh credentials** under **Using 3rd-party platforms**. Claude Code runs the configured command and re-reads your AWS credentials without a restart.
 
 #### [](#use-a-workspace-api-key)Use a workspace API key
 
 A workspace API key is a long-lived secret, useful when you don’t want to manage federated AWS credentials. Generate one in the AWS Console under **Claude Platform on AWS → API keys** and set it as `ANTHROPIC_AWS_API_KEY`:
 
 ```python
-export ANTHROPIC_AWS_API_KEY=sk-ant-xxxxx
+export ANTHROPIC_AWS_API_KEY=your-workspace-api-key
 ```
 
 The key is sent as `x-api-key` and takes precedence over SigV4, so any AWS credentials in your environment are ignored. API keys from a separate Claude Console organization won’t work here. Treat workspace API keys like any other production credential. The [user settings file](settings.md) `env` block is a convenient way to scope the key to your machine without exporting it globally.
@@ -186,3 +186,9 @@ The Claude Platform on AWS subscription, workspace, and IAM setup that comes bef
 
 - [Claude Platform on AWS overview](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md): subscription, workspace setup, and product reference
 - [IAM action reference](../04-API-Reference/Endpoints/claude-platform-on-aws-iam-actions.md): permissions and managed policies
+
+
+Amazon Bedrock
+
+
+Claude Models on Google Cloud (Anthropic managed)

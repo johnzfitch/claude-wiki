@@ -2,7 +2,7 @@
 title: "​When someone asks for personal guidance, our goal for how Claude should behave…"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:47Z"
+fetched_at: "2026-11-29T06:24:32Z"
 tags: ["news-research"]
 ---
 

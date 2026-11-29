@@ -2,11 +2,13 @@
 title: "Managing your active sessions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13124001-managing-your-active-sessions"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:01Z"
+fetched_at: "2026-11-29T06:23:40Z"
 tags: ["claude-ai"]
 ---
 
 # Managing your active sessions
+
+October 23, 2026
 
 
 Claude lets you view and manage all the devices and browsers where you're currently logged in. This helps you stay in control of your account security — if you notice a session you don't recognize, or you want to log out of a device you no longer use, you can terminate that session directly.

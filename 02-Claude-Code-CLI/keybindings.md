@@ -2,8 +2,8 @@
 title: "Customize keyboard shortcuts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/keybindings"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:33Z"
-last_modified: "Wed, 18 Nov 2026 02:19:36 GMT"
+fetched_at: "2026-11-29T06:23:16Z"
+last_modified: "Sun, 29 Nov 2026 01:35:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -260,7 +260,7 @@ Actions available in the `HistorySearch` context:
 | `historySearch:execute` | Enter | Execute selected command |
 | `historySearch:cycleScope` | Ctrl+S | Cycle scope: session, project, everywhere |
 
-The `historySearch:next`, `historySearch:accept`, `historySearch:cancel`, and `historySearch:execute` defaults apply to the inline history search in the classic renderer, which always searches prompts from all projects. `historySearch:cycleScope` takes effect only in [fullscreen rendering](fullscreen.md), where `Ctrl+R` opens a search dialog instead and `Ctrl+S` cycles its scope. The dialog’s other keys are fixed and can’t be rebound: `Enter` or `Tab` places the highlighted match in the prompt input and `Esc` cancels.
+`historySearch:accept`, `historySearch:cancel`, and `historySearch:execute` take effect only in the classic renderer’s inline search. That search covers prompts from all projects. `historySearch:cycleScope` takes effect only in [fullscreen rendering](fullscreen.md), where `Ctrl+R` opens a search dialog instead and `Ctrl+S` cycles its scope. In the dialog, `Enter` or `Tab` places the highlighted match in the prompt input and `Esc` cancels.
 
 ### [](#task-actions)Task actions
 
@@ -706,7 +706,7 @@ When you enable vim mode with the Editor mode setting in `/config`, keybindings 
 - In vim NORMAL mode, `?` shows the help menu (vim behavior)
 - In vim NORMAL mode, `/` opens history search, the same as Ctrl+R in standard mode
 
-In the `Other` row of a question Claude asks, Escape doesn’t cancel the question right away in vim mode. Except in [screen reader mode](accessibility.md), the row starts in INSERT mode each time you focus it. When you press Escape in the `Other` row, the row switches to NORMAL mode or drops a half-typed vim command, and the question stays open. Press Escape again in NORMAL mode to cancel the question.
+In the `Other` row of a question Claude asks, Escape doesn’t cancel the question right away in vim mode. Except in [screen reader mode](accessibility.md), the row starts in INSERT mode each time you focus it. When you press Escape in the `Other` row, the row switches to NORMAL mode or drops a half-typed vim command. Press Escape again in NORMAL mode to cancel the question.
 
 ### [](#cancel-a-question-with-one-key-press)Cancel a question with one key press
 
@@ -740,3 +740,6 @@ Claude Code validates your keybindings and writes a warning to the debug log for
 - Duplicate bindings in the same context
 
 Start Claude Code with [`--debug`](cli-reference.md#cli-flags) to see the details.
+
+
+Customize status line

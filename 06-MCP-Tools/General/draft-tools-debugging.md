@@ -1,9 +1,9 @@
 ---
 title: "Debugging - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/debugging"
+source_url: "https://modelcontextprotocol.io/docs/draft/tools/debugging"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-16T06:25:49Z"
-last_modified: "Mon, 16 Nov 2026 04:24:38 GMT"
+fetched_at: "2026-11-29T06:23:32Z"
+last_modified: "Sun, 29 Nov 2026 06:22:34 GMT"
 tags: ["desktop", "mcp"]
 ---
 
@@ -48,7 +48,7 @@ Effective debugging is essential when developing MCP servers or integrating them
 
 MCP provides several tools for debugging at different levels:
 
-1.  **[MCP Inspector](2026-07-28-tools-inspector.md)**: interactive, transport-agnostic testing UI. Connect to stdio or Streamable HTTP servers, invoke [tools](https://modelcontextprotocol.io/specification/latest/server/tools), [prompts](https://modelcontextprotocol.io/specification/latest/server/prompts), and [resources](https://modelcontextprotocol.io/specification/latest/server/resources), and watch the notification stream. This should be your first stop.
+1.  **[MCP Inspector](2026-07-28-tools-inspector.md)**: interactive, transport-agnostic testing UI. Connect to stdio or Streamable HTTP servers, invoke [tools](../Spec/draft-server-tools.md), [prompts](../Spec/draft-server-prompts.md), and [resources](../Spec/2026-07-28-server-resources.md), and watch the notification stream. This should be your first stop.
 2.  **Server logging**: structured logs to stderr (stdio transport) or via [OpenTelemetry](https://opentelemetry.io/) (all transports). Logging over the protocol (`notifications/message`) is [deprecated](../Spec/2026-07-28-deprecated.md) as of protocol version `2026-07-28`.
 3.  **Client developer tools**: most MCP clients expose logs and connection state. See [Debugging in Claude Desktop](#debugging-in-claude-desktop) below for one example, or consult your client’s documentation.
 
@@ -60,7 +60,7 @@ When building a server that uses the local [stdio transport](../Spec/2026-07-28-
 
 Local MCP servers should not log messages to stdout (standard out), as this will interfere with protocol operation.
 
-For servers using the [Streamable HTTP transport](../Spec/2026-07-28-basic-transports-streamable-http.md), stderr is not captured by the client. Use your own server-side log aggregation or [OpenTelemetry](https://opentelemetry.io/) for logs, and standard HTTP tooling (curl, browser DevTools Network panel) to inspect requests and SSE streams. For all [transports](https://modelcontextprotocol.io/specification/latest/basic/transports), record what the server is doing as it runs. For example, to write to stderr:
+For servers using the [Streamable HTTP transport](../Spec/draft-basic-transports-streamable-http.md), stderr is not captured by the client. Use your own server-side log aggregation or [OpenTelemetry](https://opentelemetry.io/) for logs, and standard HTTP tooling (curl, browser DevTools Network panel) to inspect requests and SSE streams. For all [transports](../Spec/draft-basic-transports.md), record what the server is doing as it runs. For example, to write to stderr:
 
 Python
 
@@ -133,7 +133,7 @@ For example in `claude_desktop_config.json`, use:
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "/Users/username/data"
       ]
     }
@@ -186,7 +186,7 @@ When servers fail to connect:
 2.  Verify server process is running
 3.  Test standalone with [Inspector](2026-07-28-tools-inspector.md)
 4.  Verify [protocol compatibility](draft-learn-versioning.md#negotiation): call [`server/discover`](../Spec/2026-07-28-server-discover.md) to see which protocol versions the server supports. An `UnsupportedProtocolVersionError` (`-32022`) lists the server’s supported versions in its `data` field
-5.  Check the [per-request `_meta` fields](https://modelcontextprotocol.io/specification/2026-07-28/basic/index#meta): every request must carry `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities`, and clients should also include `io.modelcontextprotocol/clientInfo`. A request missing either required field is rejected with error `-32602` (Invalid params), the same code returned for many other malformed inputs. If the server needs a capability the request’s `clientCapabilities` did not declare, such as [elicitation](../Spec/2026-07-28-client-elicitation.md), it returns a `MissingRequiredClientCapabilityError` (`-32021`) naming the missing capabilities. Inspect the request’s `_meta` and the [`server/discover`](../Spec/2026-07-28-server-discover.md) response to verify both sides declared what you expect
+5.  Check the [per-request `_meta` fields](https://modelcontextprotocol.io/specification/draft/basic/index#_meta): every request must carry `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities`, and clients should also include `io.modelcontextprotocol/clientInfo`. A request missing either required field is rejected with error `-32602` (Invalid params), the same code returned for many other malformed inputs. If the server needs a capability the request’s `clientCapabilities` did not declare, such as [elicitation](../Spec/2026-07-28-client-elicitation.md), it returns a `MissingRequiredClientCapabilityError` (`-32021`) naming the missing capabilities. Inspect the request’s `_meta` and the [`server/discover`](../Spec/2026-07-28-server-discover.md) response to verify both sides declared what you expect
 
 ## [](#debugging-in-claude-desktop)Debugging in Claude Desktop
 
@@ -313,7 +313,7 @@ When debugging:
     - Check authentication
     - Monitor access patterns
 
-For a full treatment of MCP attack vectors and mitigations, see [Security Best Practices](draft-tutorials-security-security-best-practices.md).
+For a full treatment of MCP attack vectors and mitigations, see [Security Best Practices](modelcontextprotocol-io-draft-tutorials-security-security-best-practices.md).
 
 ## [](#getting-help)Getting help
 

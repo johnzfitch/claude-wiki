@@ -2,7 +2,7 @@
 title: "Validate Plugin Marketplace Archive - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/validate_archive"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:45Z"
+fetched_at: "2026-11-26T06:25:02Z"
 tags: ["api"]
 ---
 
@@ -241,6 +241,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -347,6 +355,20 @@ BetaPluginMarketplaceValidationReport object{ type: "plugin_marketplace_validati
 
 The outcome of validating plugin marketplace content: a report, not a stored object, so nothing in it can be retrieved afterwards.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [unsupported_charset](../Endpoints/platform-claude-com-http-beta.md#beta_unsupported_charset)HTTP status 400
+
+The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Validate Plugin Marketplace Archive
 
 cURL
@@ -363,6 +385,10 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_arc
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -399,6 +425,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

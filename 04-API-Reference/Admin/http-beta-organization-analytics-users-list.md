@@ -2,7 +2,7 @@
 title: "List User Activity - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/users/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:35:42Z"
+fetched_at: "2026-11-28T06:35:36Z"
 tags: ["api"]
 ---
 
@@ -358,6 +358,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/users \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -532,6 +536,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

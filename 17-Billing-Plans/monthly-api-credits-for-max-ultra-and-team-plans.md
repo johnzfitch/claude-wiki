@@ -2,13 +2,11 @@
 title: "Monthly API credits for Max, Ultra, and Team plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-18T06:28:06Z"
+fetched_at: "2026-11-29T06:23:37Z"
 tags: ["api", "billing"]
 ---
 
 # Monthly API credits for Max, Ultra, and Team plans
-
-Updated today
 
 
 Max, Ultra, and Team plans include monthly credits for the Claude Platform. Use them to build Claude into your own apps and agents with the Claude API. This article explains who's eligible, how to claim your credit, what it covers, and what happens when it runs out.
@@ -81,7 +79,7 @@ The credits don’t apply to:
 
 - Claude on Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry
 
-- Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**
+- Claude usage in third-party apps that’s billed through **[linked billing](offer-linked-billing-in-your-platform-claude-help-center.md)**
 
 ## How the credits work
 

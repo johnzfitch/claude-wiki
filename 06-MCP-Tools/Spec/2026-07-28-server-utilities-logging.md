@@ -1,9 +1,9 @@
 ---
 title: "Logging - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/specification/draft/server/utilities/logging"
+source_url: "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/logging"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:28:40Z"
-last_modified: "Mon, 09 Nov 2026 23:15:25 GMT"
+fetched_at: "2026-11-10T06:28:00Z"
+last_modified: "Tue, 10 Nov 2026 01:58:39 GMT"
 tags: ["mcp", "mcp-spec"]
 ---
 

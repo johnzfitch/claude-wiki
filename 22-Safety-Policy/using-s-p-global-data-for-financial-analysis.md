@@ -2,7 +2,7 @@
 title: "Using S&P Global data for financial analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220135-using-s-p-global-data-for-financial-analysis"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-18T06:27:54Z"
+fetched_at: "2026-11-29T06:23:41Z"
 tags: ["safety"]
 ---
 
@@ -14,7 +14,7 @@ Use Claude's Kensho integration to access S&P Global's financial data for compre
 
 [Open Claude](https://claude.ai/new)
 
-The Kensho LLM-ready API integration provides Claude with access to S&P Global’s financial data, delivering comprehensive market and fundamental data for public companies. This article explains how to set up the Kensho integration and use S&P data for financial analysis, including price history, financial statements, segment data, and business relationships.
+The S&P - Deterministic Retrieval connector, built on the Kensho LLM-ready API, provides Claude with access to S&P Global’s financial data, delivering comprehensive market and fundamental data for public companies. This article explains how to set up the connector and use S&P data for financial analysis, including price history, financial statements, segment data, and business relationships.
 
 ## What This Integration Provides[](#what-this-integration-provides)
 

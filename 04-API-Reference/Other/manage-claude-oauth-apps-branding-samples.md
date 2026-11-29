@@ -1,38 +1,59 @@
 ---
-title: "Branding samples - Claude Platform Docs"
+title: "Link your Claude organization button - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/branding-samples"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-18T06:27:31Z"
+fetched_at: "2026-11-26T06:26:22Z"
 tags: ["api"]
 ---
 
-# Branding samples
+# Link your Claude organization button
 
 Copy page
 
 
 
-A Link your Claude organization button for Linked billing: its HTML and CSS, colors, and the Claude logo.
+Add the button that sends a customer from your product to Claude’s approval page to start Linked billing.
 
 Copy page
 
 
+
+[Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
+
+Beta
+
+Feature of  
+[Messages API](../Guides/build-with-claude-working-with-messages.md)
+
+[Models](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
+- All models
+
+[Cloud platforms](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
+- Claude API
+
+[Beta header](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
+- 
+  Copy`user-profiles-billing-2026-10-01`
 
 
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-This page has branding samples for products that use [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md): the Link your Claude organization button.
+This page lists the HTML, CSS, colors, sizes, and logo of the **Link your Claude organization** button for [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md).
 
-## The buttons
+## HTML and CSS
 
-Put a **Link your Claude organization** button where your customers manage billing or integrations. When someone clicks it, your back end [starts the billing connection](manage-claude-oauth-apps-organization-billing-connections.md#runtime-step-2).
+The only parts of the button’s look that you may change are its size and whether you use the light or the dark button. The font, the colors, and the logo’s size compared with the words stay as [Colors and sizes](#colors) shows them.
 
-### Copy the button’s HTML
+The button’s CSS and HTML fit into your page like this:
 
-Open **Button CSS** and put its `<style>` block in your page’s `<head>`, or move the rules inside it to your style sheet. Then open **Sample HTML for the Link your Claude organization button** and put the link where you want the button. Change `/claude/billing/link` to the address on your back end that starts the connection.
+- **CSS:** The `<style>` block from **Button CSS** goes in your page’s `<head>`. If your Content Security Policy doesn’t allow inline styles, its rules go in your style sheet instead.
+- **HTML:** The `<a>` element from **Sample HTML** goes where the button appears. It holds the logo, so the button needs no Anthropic host in your Content Security Policy.
+- **Route:** The element’s `href`, `/claude/billing/link` in the sample, points to your back end’s [route that starts the approval](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md#send-them-to-approve).
+- **Dark button:** The `claude-button-dark` class, added beside `claude-button` on the element, gives the dark button.
+- **Size:** To resize the button, change only the `font-size` line in **Button CSS**, not the size inside the `font` line.
 
-Together, the CSS and the HTML contain the logo and all of the button’s styles, so if your site has a Content Security Policy, you don’t need to add an Anthropic host to it.
+For how you may use the Claude name and logo, see the [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms).
 
 ### Button CSS
 
@@ -101,7 +122,7 @@ claude-button.html
 </style>
 ```
 
-### Sample HTML for the Link your Claude organization button
+### Sample HTML
 
 link-your-claude-organization.html
 
@@ -138,25 +159,38 @@ link-your-claude-organization.html
 </a>
 ```
 
-For the dark button, add the `claude-button-dark` class to the link.
+If your route needs a form submission, such as a `POST`, use a `<button type="submit" class="claude-button">` inside a form in place of the `<a>` element. It holds the same logo and words. The form’s action is your route, and the same styles apply.
 
-
+A rule in your own style sheet, such as one for `.nav a`, can override the button’s styles. The button then doesn’t match the picture and the tables in [Colors and sizes](#colors). To keep its design, write such a rule so that it skips elements with the `claude-button` class.
 
-If your page starts the connection by submitting a form, use `<button type="submit" class="claude-button">` in place of the link. The same styles apply. A rule in your style sheet that styles every button inside a container can still restyle it. Compare the result with the picture.
+## Colors and sizes
 
-### Colors
+| Part                | Light button | Dark button |
+|---------------------|--------------|-------------|
+| Background          | `#FFFFFF`    | `#141413`   |
+| Text                | `#141413`    | `#FAF9F5`   |
+| Border              | `#87867F`    | `#73726C`   |
+| Background on hover | `#F5F4ED`    | `#262624`   |
+| Logo                | `#D97757`    | `#D97757`   |
 
-| Part                                            | Light button | Dark button |
-|-------------------------------------------------|--------------|-------------|
-| Background                                      | `#FFFFFF`    | `#141413`   |
-| Text                                            | `#141413`    | `#FAF9F5`   |
-| Border                                          | `#87867F`    | `#73726C`   |
-| Background while the pointer is over the button | `#F5F4ED`    | `#262624`   |
-| Logo                                            | `#D97757`    | `#D97757`   |
+At the default font size of 14 pixels, on a page whose root font size is 16 pixels, the button has these sizes:
 
-### Download the logo
+| Part | Size |
+|----|----|
+| Height | 40 pixels |
+| Padding | 8 pixels above and below, 12 pixels at the sides |
+| Corner radius | 8 pixels |
+| Border | 1 pixel |
+| Logo | 20 by 20 pixels |
+| Gap between the logo and the words | 10 pixels |
+| Text | 14 pixels, weight 500, in the system’s sans-serif font |
+| Focus outline | 2 pixels in the text color, 2 pixels out from the button, with a 2-pixel ring in the fill color around the button |
 
-To build the same button without HTML, for example in a mobile or desktop app, save the following file as `claude-logo.svg`. Use the colors in [Colors](#button-colors), and hide the logo from screen readers, because the words already name the button.
+Every size except the border and the focus outline scales with the button’s font size.
+
+## Logo file
+
+For a button built without HTML, such as in a mobile or desktop app, the logo is the following file, `claude-logo.svg`. That button takes the colors and sizes in [Colors and sizes](#colors), scaled together as that section describes if you change its size. As in the sample HTML, hide the logo from screen readers in that button too, because the words already name it.
 
 ### claude-logo.svg
 
@@ -194,3 +228,13 @@ claude-logo.svg
       L13.224 16.008L13.104 16.104L12.408 23.352L12.096 23.712L11.376 24Z"/>
 </svg>
 ```
+
+## Next steps
+
+[What your customers see](manage-claude-oauth-apps-linked-billing-what-your-customers-see.md)
+
+The approval page, spend caps, and emails that your customers see, so that you can support them
+
+[Test and publish your app](manage-claude-oauth-apps-linked-billing-test-and-publish.md)
+
+Add test users, publish your app, and change or delete it

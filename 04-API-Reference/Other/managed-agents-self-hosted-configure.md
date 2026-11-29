@@ -2,7 +2,7 @@
 title: "Single sign-on - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/configure"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:46Z"
+fetched_at: "2026-11-28T06:37:30Z"
 tags: ["api"]
 ---
 
@@ -20,7 +20,7 @@ Let people and services call your self-hosted Claude Managed Agents server with 
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
 
 By default, your server accepts one shared key, the [server API key](managed-agents-self-hosted.md#the-three-credentials). With single sign-on, each person or service can also call the server with a token from your OpenID Connect (OIDC) identity provider. The server gives the caller a role from the groups in the token. The server API key keeps working as an administrator credential.
 

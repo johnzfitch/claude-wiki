@@ -2,7 +2,7 @@
 title: "Prompting Claude Opus 4.8 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8"
 category: "10-Prompting-Guides"
-fetched_at: "2026-11-13T06:34:55Z"
+fetched_at: "2026-11-28T06:37:09Z"
 tags: ["agents", "prompting", "subagents"]
 ---
 
@@ -54,7 +54,7 @@ Claude Opus 4.8 respects effort levels strictly, especially at the low end. At `
 
 If you observe shallow reasoning on complex problems, raise effort to `high` or `xhigh` rather than prompting around it. If you need to keep effort at `low` for latency, add targeted guidance:
 
-``` block
+```
 This task involves multistep reasoning. Think carefully through the problem before responding.
 ```
 
@@ -64,7 +64,7 @@ Effort is likely to be more important for this model than for any prior Opus, so
 
 On Claude Opus 4.8, thinking is off unless you explicitly set `thinking: {type: "adaptive"}`. The triggering behavior for [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) is steerable. If you find the model thinking more often than you’d like, which can occur with large or complex system prompts, add guidance to steer it. As always, measure the effect of any prompting changes on performance. Example:
 
-``` block
+```
 Thinking adds latency and should only be used when it will meaningfully improve answer quality — typically for problems that require multistep reasoning. When in doubt, respond directly.
 ```
 
@@ -94,7 +94,7 @@ As with any new model, prose style on long-form writing might shift. Claude Opus
 
 For instance, if your product voice is warmer or more conversational, add:
 
-``` block
+```
 Use a warm, collaborative tone. Acknowledge the user's framing before answering.
 ```
 
@@ -104,7 +104,7 @@ Use a warm, collaborative tone. Acknowledge the user's framing before answering.
 
 Claude Opus 4.8 tends to spawn fewer subagents by default. However, this behavior is steerable through prompting; give Claude Opus 4.8 explicit guidance around when subagents are desirable. A toy example for a coding use case:
 
-``` block
+```
 Do not spawn a subagent for work you can complete directly in a single response (e.g. refactoring a function you can already see).
 
 Spawn multiple subagents in the same turn when fanning out across items or reading multiple files.

@@ -2,11 +2,13 @@
 title: "Assign a program to workspaces in Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16764810-assign-a-program-to-workspaces-in-claude-console"
 category: "21-Account-Support"
-fetched_at: "2026-11-18T06:28:16Z"
+fetched_at: "2026-11-29T06:23:29Z"
 tags: ["account"]
 ---
 
 # Assign a program to workspaces in Claude Console
+
+October 21, 2026
 
 
 This article explains how to apply grants and enable programs for the Anthropic Console and API.

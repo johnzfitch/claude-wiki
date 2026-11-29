@@ -2,7 +2,7 @@
 title: "DoorDash | Office Hours with Boris Cherny | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/doordash-boris-office-hours"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:13Z"
+fetched_at: "2026-11-29T06:24:13Z"
 tags: ["case-studies"]
 ---
 
@@ -156,10 +156,10 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud

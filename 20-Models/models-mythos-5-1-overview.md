@@ -2,7 +2,7 @@
 title: "Claude Mythos 5.1 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/mythos-5-1/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:36:58Z"
+fetched_at: "2026-11-28T06:35:51Z"
 tags: ["models"]
 ---
 
@@ -51,16 +51,19 @@ Claude Mythos 5.1 is available only to organizations verified through Anthropicâ
 ### Model IDs
 
 Claude API  
-claude-mythos-5-1
+`claude-mythos-5-1`
 
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-anthropic.claude-mythos-5-1
+`anthropic.claude-mythos-5-1`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-mythos-5-1
+`claude-mythos-5-1`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-mythos-5-1
+`claude-mythos-5-1`
+
+[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
+`claude-mythos-5-1`
 
 ### Pricing
 
@@ -119,7 +122,7 @@ Retirement
 Not sooner than September 1, 2027
 
 Platforms  
-Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)
+Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 
 ## Resourcesî‚š
 

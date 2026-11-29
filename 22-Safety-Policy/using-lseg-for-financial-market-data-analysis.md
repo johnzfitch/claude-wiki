@@ -2,7 +2,7 @@
 title: "Using LSEG for financial market data analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12662116-using-lseg-for-financial-market-data-analysis"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-18T06:27:58Z"
+fetched_at: "2026-11-29T06:23:37Z"
 tags: ["safety"]
 ---
 
@@ -56,19 +56,13 @@ Contact LSEG to get access to the MCP server and its technical documentation.
 
 ### For Organization Owners[](#for-organization-owners)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
 
-2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
-
-3.  Enter integration URL: [https://api.analytics.lseg.com/lfa/mcp(opens in new tab)](https://api.analytics.lseg.com/lfa/mcp)
-
-4.  Name the integration (e.g., “LSEG MCP”)
-
-5.  Click “Add”
+2.  Use the Add button to browse all available connectors, then find **LSEG** and add it for your team.
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Open [LSEG in the connectors directory(opens in new tab)](https://claude.ai/directory/london-stock-exchange-group), connect it to Claude, and sign in when asked. If an owner added it earlier by URL, connect it from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 
@@ -104,7 +98,7 @@ Show me the USD SOFR swap curve. Plot the curve and identify any unusual shapes 
 
 Example input prompt:
 
-Price the following bonds using their ISIN codes: FR0014012I5 (French government bond) and US91282CNT44 (US Treasury). Compare their yields and calculate the spread.
+Price the following bonds using their ISIN codes: FR0014012II5 (French government bond) and US91282CNT44 (US Treasury). Compare their yields and calculate the spread.
 
 
 

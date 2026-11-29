@@ -2,7 +2,7 @@
 title: "Compliance Settings - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/compliance_settings"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:35:43Z"
+fetched_at: "2026-11-28T06:35:10Z"
 tags: ["api"]
 ---
 
@@ -38,55 +38,33 @@ Update your organization's Compliance Settings.
 
 
 
-BetaComplianceSettings object{ type: "compliance_settings", state }
+BetaAccessTransparency object{ type }
 
 
+
+Whether Access Transparency is on. Read-only.
 
 
 
-type: "compliance_settings"
+type: "disabled" or "enabled"
 
 
-
-defaultcompliance_settings
-
-
-
-state: [BetaComplianceSettingsState](https://platform.claude.com/docs/en/api/http/beta/organization/compliance_settings#beta_compliance_settings_state)
-
-
-
-Whether the Compliance API is enabled for this organization.
 
 One of the following:
 
-
+"disabled"
 
-BetaComplianceSettingsStateEnabled object{ type: "enabled" }
+
+
+"enabled"
 
 
 
 
 
-type: "enabled"
+BetaComplianceSettings object{ type: "compliance_settings", state, access_transparency }
 
 
-
-defaultenabled
-
-
-
-BetaComplianceSettingsStateDisabled object{ type: "disabled" }
-
-
-
-
-
-type: "disabled"
-
-
-
-defaultdisabled
 
 
 

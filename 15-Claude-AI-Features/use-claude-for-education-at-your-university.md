@@ -2,7 +2,7 @@
 title: "Use Claude for Education at your university | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:39Z"
+fetched_at: "2026-11-29T06:23:06Z"
 tags: ["claude-ai"]
 ---
 
@@ -151,9 +151,9 @@ Review the following resources to help you get the most out of your usage with C
 
 - **[Use Google Workspace connectors](https://support.claude.com/en/articles/10166901)**
 
-- **[Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)**
+- **[Understanding Claude's personalization features](understanding-claude-s-personalization-features-claude-help-center.md)**
 
-- **[Enable and use web search](enable-and-use-web-search-claude-help-center.md)**
+- **[Enable and use web search](https://support.claude.com/en/articles/10684626)**
 
 - **[How to use Claude in your preferred language](https://support.claude.com/en/articles/10769299)**
 

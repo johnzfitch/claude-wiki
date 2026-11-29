@@ -2,8 +2,8 @@
 title: "Work with Claude Tag - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/12461605-using-claude-in-slack"
 category: "14-Connectors"
-fetched_at: "2026-11-18T06:28:16Z"
-last_modified: "Wed, 18 Nov 2026 02:56:16 GMT"
+fetched_at: "2026-11-29T06:23:25Z"
+last_modified: "Sat, 28 Nov 2026 19:03:44 GMT"
 tags: ["billing", "connectors"]
 ---
 
@@ -126,3 +126,6 @@ The session model, what it can read, and how memory follows places
 ## Use case library
 
 Prompts to paste, by team and connection
+
+
+How Claude Tag works

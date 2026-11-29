@@ -2,7 +2,7 @@
 title: "Update Plugin - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:22Z"
+fetched_at: "2026-11-26T06:25:36Z"
 tags: ["api"]
 ---
 
@@ -27,7 +27,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
-Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
+Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
+
+A version from claude.ai might still change what is served: see [Versions and the served version](../Other/manage-claude-plugins-api.md#versions-and-the-served-version) in the Plugins API guide.
 
 Pass the version as `served_version_id`: an earlier one to roll back, a later one to start serving a version that was stored without being served, or the one already served to pin it without changing what is served. No new version is created.
 
@@ -247,6 +249,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -347,6 +357,36 @@ BetaPlugin object{ type: "plugin", id, components, 16 more }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
+
+error code [cmek_key_network_blocked](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_network_blocked)HTTP status 400
+
+The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
+
+error code [scan_failed](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_scan_failed)HTTP status 400
+
+The version in `plugin_version_id` did not pass its content scan, so it cannot be served.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+error code [scan_pending](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_scan_pending)HTTP status 409
+
+The content scan of the version in `plugin_version_id` is still running. Retry once the scan finishes.
+
+error code [skill_name_taken](https://platform.claude.com/docs/en/api/http/beta/organization/plugins#beta_skill_name_taken)HTTP status 409
+
+One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+
 Update Plugin
 
 cURL
@@ -365,6 +405,10 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -411,6 +455,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

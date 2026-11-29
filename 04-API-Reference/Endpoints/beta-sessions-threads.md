@@ -2,7 +2,7 @@
 title: "Threads - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions/threads"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:57Z"
+fetched_at: "2026-11-28T06:36:25Z"
 tags: ["api"]
 ---
 

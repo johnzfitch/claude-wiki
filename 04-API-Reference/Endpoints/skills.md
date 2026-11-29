@@ -2,7 +2,7 @@
 title: "Skills - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/skills"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-14T06:25:39Z"
+fetched_at: "2026-11-22T06:26:09Z"
 tags: ["api", "skills"]
 ---
 
@@ -82,8 +82,6 @@ SkillReadBlockedUndecryptableErrorDetails object{ error_code }
 
 
 
-A custom skill the request names is stored under an encryption key state the workspace cannot currently decrypt.
-
 error_code: "skill_read_blocked_undecryptable"
 
 
@@ -124,6 +122,26 @@ One of the following:
 
 
 "plugin"
+
+
+
+##### Errors
+
+
+
+"skill_read_blocked_undecryptable"⁠HTTP status 409
+
+
+
+A custom skill the request names is stored under an encryption key state the workspace cannot currently decrypt.
+
+
+
+details: [SkillReadBlockedUndecryptableErrorDetails](https://platform.claude.com/docs/en/api/http/skills#skill_read_blocked_undecryptable_error_details) { error_code }
+
+
+
+error_code: "skill_read_blocked_undecryptable"
 
 
 

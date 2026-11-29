@@ -2,8 +2,8 @@
 title: "Best practices for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/best-practices"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:26:52Z"
-last_modified: "Wed, 18 Nov 2026 02:19:25 GMT"
+fetched_at: "2026-11-29T06:22:53Z"
+last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
 tags: ["claude-code"]
 ---
 
@@ -77,7 +77,7 @@ Setup for a whole team is on a separate page: [Set up Claude Code for your organ
 
 Every instruction you give Claude Code is one of these:
 
-1.  Non-deterministic: you write the instruction, and Claude (the model) reads it. This can be your prompt, `CLAUDE.md`, or a skill. The model then decides what to do with this information. It usually follows your commands, and current models are good at understanding your intent without much context, but there’s no *guarantee* that it’ll follow your instructions. It can still decide not to do things, or do other things.
+1.  Non-deterministic: you write the instruction, and Claude (the model) reads it. This can be your prompt, `CLAUDE.md`, or a skill. The model then decides what to do with this information. It usually follows your commands, and current models are good at understanding your intent without much context, but there’s no *guarantee* that it’ll follow your instructions.
 2.  Deterministic: you configure the instruction, and Claude Code (the harness) *has* to execute this. This can be a hook, a deny rule, or a managed setting. Claude Code applies this every time, no matter what the model decided to do.
 
 Most things in Claude Code come in both forms:
@@ -305,7 +305,7 @@ Take three rules you might have in `CLAUDE.md` today: `Never read .env`, `Always
 - A tool call on one of your MCP servers
 - A [`prompt` or `agent` hook](../07-Hooks/hooks.md#hook-handler-fields), which lets a model decide
 
-A `prompt` or `agent` hook asks *another model* to decide, so it isn’t deterministic either. For real enforcement, use a `command` or `http` hook, and add [`onFailure: "block"`](../07-Hooks/hooks.md#block-the-action-when-a-hook-fails) if the action should also be stopped when the hook itself crashes or times out. For a hook that scans commits for secrets, say, you’d rather block the commit than let it through unscanned while the scanner is down. Here’s the formatter rule as a `PostToolUse` hook. It runs after every `Edit` or `Write`, and whether Claude remembers the rule no longer matters, because Claude isn’t the one running it:
+A `prompt` or `agent` hook asks *another model* to decide, so it isn’t deterministic either. For real enforcement, use a `command`, `http`, or `mcp_tool` hook, and add [`onFailure: "block"`](../07-Hooks/hooks.md#block-the-action-when-a-hook-fails) if the action should also be stopped when the hook itself crashes or times out. For a hook that scans commits for secrets, say, you’d rather block the commit than let it through unscanned while the scanner is down. Here’s the formatter rule as a `PostToolUse` hook. It runs after every `Edit` or `Write`, and whether Claude remembers the rule no longer matters, because Claude isn’t the one running it:
 
 .claude/settings.json
 
@@ -390,7 +390,7 @@ Both ends of the permission range have a cost:
 - Sensitive data sent to external endpoints
 - Actions that look driven by content Claude read rather than by you
 
-When auto mode blocks an action, you get a notification and the action shows up under **Recently blocked** in `/permissions`, where you can [approve the action so Claude may retry](auto-mode-config.md#review-denials). After [three blocks in a row](permission-modes.md#when-auto-mode-falls-back) (or twenty in total), auto mode pauses and goes back to asking you. None of this replaces your deterministic controls, because it runs *after* them. Deny and ask rules and `PreToolUse` hooks apply before the classifier sees anything, so a deny rule blocks in auto mode exactly like it does everywhere else. The sandbox still confines the [shell commands it wraps](sandboxing.md#what-runs-outside-the-sandbox).
+When auto mode blocks an action, you get a notification and the action shows up under **Recently blocked** in `/permissions`, where you can [approve the action so Claude may retry](auto-mode-config.md#review-denials). After [three blocks in a row](permission-modes.md#when-auto-mode-falls-back) (or twenty in total), auto mode pauses and goes back to asking you. The sandbox still confines the [shell commands it wraps](sandboxing.md#what-runs-outside-the-sandbox).
 
 You can also say `don't push until I've reviewed` in the conversation, and the classifier [treats that as a block signal](permission-modes.md#boundaries-you-state-in-conversation). It’s still a model reading the transcript, and the sentence can get lost when the conversation compacts, so anything that matters belongs in a deny rule.
 
@@ -510,7 +510,7 @@ Once it’s going, Claude will carry a long task through on its own. The parts t
 
 [`claude -p "prompt"`](headless.md) runs once and exits, which is how Claude Code ends up in CI jobs, git hooks, and shell loops. In a script you’ll almost always want a few more flags:
 
-- [`--bare`](headless.md#start-faster-with-bare-mode) skips hooks, skills, plugins, MCP servers, and `CLAUDE.md` files, the repo’s as well as the machine’s, so the run does the same thing wherever it runs. It also never touches your claude.ai login: auth comes from `ANTHROPIC_API_KEY`, an `apiKeyHelper` in the file you pass with `--settings`, or your cloud provider’s credentials.
+- [`--bare`](headless.md#start-faster-with-bare-mode) skips your hooks, skills, plugins, MCP servers, and `CLAUDE.md` files from the repo and your home directory. It also doesn’t use your claude.ai login: auth comes from `ANTHROPIC_API_KEY`, an `apiKeyHelper` in the file you pass with `--settings`, or your cloud provider’s credentials.
 - `--append-system-prompt`, `--mcp-config`, and `--settings` explicitly pass in what the run *does* need. Hooks you pass with `--settings` [don’t run under `--bare`](headless.md#start-faster-with-bare-mode), so don’t use `--bare` for a run that needs them.
 - `--allowedTools` pre-approves its tools, and [`--permission-mode dontAsk`](permission-modes.md#allow-only-pre-approved-tools-with-dontask-mode) refuses anything else that would have prompted.
 - `--output-format json` gives you a single result object to parse, and `stream-json` with `--verbose` streams events as they happen.
@@ -536,9 +536,9 @@ Once a run is going, Claude can handle the rest by itself. The one thing it can�
 /loop 15m check CI on this branch, and if it's red pull the failing job's log, fix it and push
 ```
 
-Each run is another turn in the same session, so don’t leave one going in a long conversation. For anything that should happen while your laptop is closed, [`/schedule`](web-scheduled-tasks.md#create-from-the-cli) sets up a [cloud scheduled task](web-scheduled-tasks.md) that runs on a timer. It needs a claude.ai login rather than an API key. You can add a GitHub-event trigger by asking Claude, or an API trigger at [claude.ai/code/routines](https://claude.ai/code/routines).
+Each run is another turn in the same session, so don’t leave one going in a long conversation. For anything that should happen while your laptop is closed, [`/schedule`](code-claude-com-web-scheduled-tasks.md#create-from-the-cli) sets up a [cloud scheduled task](code-claude-com-web-scheduled-tasks.md) that runs on a timer. It needs a claude.ai login rather than an API key. You can add a GitHub-event trigger by asking Claude, or an API trigger at [claude.ai/code/routines](https://claude.ai/code/routines).
 
-Before you leave a cloud scheduled task running, protect `main` with a [GitHub branch rule the task can’t bypass](web-scheduled-tasks.md#repositories-and-branch-permissions). And watch the first few runs of anything new before trusting it unattended.
+Before you leave a cloud scheduled task running, protect `main` with a [GitHub branch rule the task can’t bypass](code-claude-com-web-scheduled-tasks.md#repositories-and-branch-permissions). And watch the first few runs of anything new before trusting it unattended.
 
 ### [](#run-sessions-in-parallel)Run sessions in parallel
 
@@ -554,9 +554,8 @@ config/dev-credentials.json
 
 Keep it to small files: it copies rather than links, so `node_modules` in there would mean a full copy per worktree. For large directories there’s the [`worktree.symlinkDirectories`](settings-reference.md#worktree-symlinkdirectories) setting, or keep the install command in `CLAUDE.md` so Claude runs it whenever it starts in a new checkout. You rarely have to clean any of this up yourself:
 
-- When you exit an unnamed worktree session, Claude Code [removes a worktree it created with git](worktrees.md#clean-up-worktrees) if there’s nothing in it. For a named session, or one with changes, it asks what to do.
-- Subagent worktrees disappear when the subagent finishes without changes.
-- Subagent and background-session worktrees that do get left behind are swept once they’re older than `cleanupPeriodDays` and hold no work.
+- When you exit an unnamed worktree session, Claude Code [can remove a worktree it created with git](worktrees.md#clean-up-worktrees) if `git status` is clean and there are no new commits. Otherwise, or if you named the session with [`-n` or `/rename`](sessions.md#name-your-sessions), Claude Code asks first.
+- Subagent and background-session worktrees that get left behind [can be removed automatically](worktrees.md#clean-up-subagent-and-background-session-worktrees) once they’re older than `cleanupPeriodDays` and hold no work.
 
 A `claude -p --worktree` run is one you clean up yourself, since it exits without asking. Remove those with `git worktree remove <path>`, and if git refuses because the worktree is locked, `git worktree unlock <path>` first.
 
@@ -585,5 +584,11 @@ If any other advice on this page ever starts to feel like busywork, that’s pro
 - [Extend Claude Code](features-overview.md): the choice between skills, hooks, MCP, subagents, and plugins
 - [Choose a permission mode](permission-modes.md) and [Configure permissions](permissions.md)
 - [Manage costs effectively](../17-Billing-Plans/costs.md)
-- [Run Claude Code programmatically](headless.md) and [Automate work with cloud scheduled tasks](web-scheduled-tasks.md)
+- [Run Claude Code programmatically](headless.md) and [Automate work with cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md)
 - For team leads and admins: [Set up Claude Code for your organization](../13-Enterprise-Admin/admin-setup.md)
+
+
+Prompt library
+
+
+Overview

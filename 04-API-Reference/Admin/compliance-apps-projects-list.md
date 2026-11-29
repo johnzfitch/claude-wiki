@@ -2,7 +2,7 @@
 title: "List projects - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/projects/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:36:07Z"
+fetched_at: "2026-11-28T06:35:08Z"
 tags: ["api"]
 ---
 
@@ -297,6 +297,10 @@ curl https://api.anthropic.com/v1/compliance/apps/projects \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -325,6 +329,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

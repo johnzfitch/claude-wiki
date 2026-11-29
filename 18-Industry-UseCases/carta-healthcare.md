@@ -2,7 +2,8 @@
 title: "Carta Healthcare Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/carta-healthcare"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:09Z"
+fetched_at: "2026-11-29T06:24:10Z"
+last_modified: "Sun, 29 Nov 2026 06:16:13 GMT"
 tags: ["api", "case-studies", "cli"]
 ---
 
@@ -97,6 +98,9 @@ Looking ahead, Carta Healthcare plans to expand their AI capabilities to handle 
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -104,6 +108,3 @@ Looking ahead, Carta Healthcare plans to expand their AI capabilities to handle 
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude

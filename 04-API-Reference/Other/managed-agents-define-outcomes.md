@@ -2,7 +2,7 @@
 title: "Define outcomes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/define-outcomes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:42Z"
+fetched_at: "2026-11-28T06:36:49Z"
 tags: ["api"]
 ---
 

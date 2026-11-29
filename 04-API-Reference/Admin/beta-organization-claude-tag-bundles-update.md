@@ -2,7 +2,7 @@
 title: "Update Bundle - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:43Z"
+fetched_at: "2026-11-26T06:25:31Z"
 tags: ["api"]
 ---
 
@@ -248,6 +248,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -398,6 +406,40 @@ Time of the last change to the Bundle.
 
 formatdate-time
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [bundle_attachment_not_supported](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_bundle_attachment_not_supported)HTTP status 400
+
+The Bundle has an attachment this API does not support editing, so its instructions can be changed only in claude.ai.
+
+error code [bundle_on_call](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_bundle_on_call)HTTP status 400
+
+This Bundle's instructions are managed in claude.ai and can't be changed through the API.
+
+error code [api_key_scope_missing](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_api_key_scope_missing)HTTP status 403
+
+The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+error code [claude_tag_writes_not_enabled](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_claude_tag_writes_not_enabled)HTTP status 403
+
+Changes through the Claude Tag API are not enabled for the organization.
+
+error code [compliance_configuration_restricted](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_compliance_configuration_restricted)HTTP status 403
+
+The organization's compliance configuration does not let Claude Tag store anything new.
+
+error code [organization_level_scoped_api_key_required](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_organization_level_scoped_api_key_required)HTTP status 403
+
+The credential is not a scoped API key that is bound at the organization level.
+
+error code [slack_channel_set_up_settings_conflict](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_slack_channel_set_up_settings_conflict)HTTP status 409
+
+The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
 Update Bundle
 
 cURL
@@ -414,6 +456,8 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID \
 ```
 
 Response 200
+
+
 
 
 
@@ -432,6 +476,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 

@@ -2,7 +2,7 @@
 title: "Scheduled deployments - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/scheduled-deployments"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:45Z"
+fetched_at: "2026-11-28T06:36:53Z"
 tags: ["api"]
 ---
 
@@ -55,11 +55,13 @@ When creating a deployment, you pass the [session configurations](managed-agents
 
 
 
-On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), each run creates its session as an IAM role in your AWS account. Before you create the deployment, set `execution_identity` on the agent to `{"type": "aws_role", "role_arn": "arn:aws:iam::123456789012:role/example-role"}`. Creating a deployment for an agent without this field returns a 400 error.
+On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), each run creates its session as an IAM role in your AWS account. When you create the agent, set `execution_identity` to `{"type": "aws_role", "role_arn": "arn:aws:iam::123456789012:role/example-role"}`. You can set the role only when you create the agent, and not in the Claude Console. If an agent has no role, create another agent with one. Creating a deployment for an agent without this field returns a 400 error.
 
 - **Trust policy:** Allow the `aws-external-anthropic.amazonaws.com` service principal to call `sts:AssumeRole` and `sts:SetSourceIdentity`.
 - **Role permissions:** Allow `aws-external-anthropic:CreateSession`, `sts:GetWebIdentityToken`, and `sts:TagGetWebIdentityToken`.
 - **Caller permissions:** The IAM principal that sets the role on the agent needs `iam:PassRole` on that role. The role must be in the same AWS account. No [managed policy](../Endpoints/claude-platform-on-aws-iam-actions.md#managed-policies) grants `iam:PassRole`.
+
+The following example creates a deployment:
 
 cURL
 
@@ -386,11 +388,23 @@ Python
 client.beta.deployments.archive(deployment.id)
 ```
 
+On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#claude-managed-agents), a deployment keeps running after you revoke its creator’s Google Cloud access. To stop it, pause or archive it.
+
 ### Failure behavior
 
 Session creation rate-limit responses are recorded immediately as a `session_rate_limited_error` run without retry; the schedule attempts again at the next scheduled occurrence. Rate limits on underlying API calls within a session are handled by the session itself.
 
-If a deployment’s agent has been archived, the deployment is automatically archived in the same operation. If the agent has been deleted, the next scheduled trigger detects the missing agent and automatically archives the deployment. In both cases no deployment run is recorded. If a subagent referenced by the agent has been archived, the next trigger records a failed run with `error.type: "agent_archived_error"` and the deployment is automatically paused so you can update the agent and resume. Other unrecoverable session-creation errors, such as an archived environment or vault, behave the same way: the trigger records a failed run and the deployment is automatically paused. The deployment’s `paused_reason.error.type` mirrors the failed run’s `error.type`.
+If a deployment’s agent is archived, the same operation archives the deployment. If the agent is deleted, the next scheduled trigger detects the missing agent and archives the deployment. Neither records a deployment run. If the agent references an archived subagent, the next trigger records a failed run with `error.type: "agent_archived_error"` and pauses the deployment. Other unrecoverable session-creation errors, such as an archived environment or vault, behave the same way: the trigger records a failed run and pauses the deployment. The deployment’s `paused_reason.error.type` mirrors the failed run’s `error.type`.
+
+If the deployment’s agent version, its advisor, or an agent that it lists uses a [retired model](../../20-Models/about-claude-model-deprecations.md), the next scheduled trigger fails. It records a run with `error.type: "unknown_error"` and pauses the deployment.
+
+To move a deployment off an archived subagent or a retiring or retired model, follow these steps:
+
+1.  For an archived subagent, [update the agent](../Endpoints/beta-agents-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. to remove or replace it. For a model, make the agent changes in [When a model is retired](managed-agents-migration.md#when-a-model-is-retired).
+2.  Move the deployment to the agent’s latest version: [update the deployment](../Endpoints/beta-deployments-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and pass the same agent ID again in `agent`. A deployment runs one version of its agent and keeps it even when the agent changes.
+3.  If the deployment is paused, unpause it, as [Managing deployment lifecycle](#managing-deployment-lifecycle) describes.
+
+If you use Claude Platform on AWS and the model is retired, complete steps 1 and 2. Until you do, the deployment stays active and each scheduled trigger records a `session_creation_rejected_error` run.
 
 ## Trigger a manual run
 

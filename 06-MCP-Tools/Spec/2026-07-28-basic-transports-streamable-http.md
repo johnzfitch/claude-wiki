@@ -2,9 +2,9 @@
 title: "Streamable HTTP - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:27:45Z"
-last_modified: "Mon, 09 Nov 2026 22:48:33 GMT"
-tags: ["mcp", "mcp-spec"]
+fetched_at: "2026-11-19T06:23:09Z"
+last_modified: "Thu, 19 Nov 2026 06:21:52 GMT"
+tags: ["mcp", "mcp-spec", "security"]
 ---
 
 ## On this page
@@ -57,10 +57,7 @@ In the **Streamable HTTP** transport, the server operates as an independent proc
 
 See [Message Flow](#message-flow) for sequence diagrams of these interactions. The server **MUST** provide a single HTTP endpoint path (hereafter referred to as the **MCP endpoint**) that supports POST. For example, this could be a URL like `https://example.com/mcp`.
 
-
-[​](#security-&-endpoint)
-
-Security & Endpoint
+## [](#security-&-endpoint)Security & Endpoint
 
 When implementing Streamable HTTP transport:
 
@@ -71,10 +68,7 @@ When implementing Streamable HTTP transport:
 
 Without these protections, attackers could use DNS rebinding to interact with local MCP servers from remote websites.
 
-
-[​](#sending-messages)
-
-Sending Messages
+## [](#sending-messages)Sending Messages
 
 Every JSON-RPC message sent from the client **MUST** be a new HTTP POST request to the MCP endpoint.
 
@@ -89,10 +83,7 @@ Every JSON-RPC message sent from the client **MUST** be a new HTTP POST request 
 
 This revision of the core protocol defines no client-to-server *notifications* over Streamable HTTP. The only client-sent notification in the core protocol, `notifications/cancelled`, is used only on the [stdio](2026-07-28-basic-transports-stdio.md) transport; on Streamable HTTP, closing the SSE response stream is itself the cancellation signal and no `notifications/cancelled` message is expected (see [Cancellation](draft-basic-patterns-cancellation.md)). The notification rules above describe the transport mechanics for a notification POST; header requirements for notification POSTs are not defined by this revision.
 
-
-[​](#receiving-messages)
-
-Receiving Messages
+## [](#receiving-messages)Receiving Messages
 
 When the server returns an SSE response stream (`Content-Type: text/event-stream`):
 
@@ -106,38 +97,23 @@ For long-lived streams — in particular the [`subscriptions/listen`](2026-07-28
 
 Resumable SSE streams via `Last-Event-ID` are not supported.
 
-
-[​](#message-flow)
-
-Message Flow
+## [](#message-flow)Message Flow
 
 The following diagrams illustrate the message flows on a single MCP endpoint. **Requests and responses.** Each request is its own POST; the server chooses per request whether to respond with a single JSON object or an SSE stream: **Server-to-client interactions (MRTR).** When the server needs input from the client — sampling, elicitation, or roots — it does not send its own JSON-RPC request. It returns an [`InputRequiredResult`](2026-07-28-schema.md#inputrequiredresult) containing `inputRequests`, and the client retries the original request with the matching `inputResponses` (see [Multi Round-Trip Requests](draft-basic-patterns-mrtr.md)): **Change notifications.** Clients that want server-initiated change notifications open a long-lived stream with [`subscriptions/listen`](2026-07-28-basic-patterns-subscriptions.md); the response stream stays open and carries only the notification types the client opted in to:
 
-
-[​](#cancellation)
-
-Cancellation
+## [](#cancellation)Cancellation
 
 Closing the SSE response stream **MUST** be treated by the server as cancellation of that request. Because each request has its own response stream, the transport-level disconnect is unambiguous. The server **SHOULD** stop work on the cancelled request as soon as practical and **MUST NOT** send any further messages for it. See [Cancellation](draft-basic-patterns-cancellation.md) for the full rules.
 
-
-[​](#request-metadata)
-
-Request Metadata
+## [](#request-metadata)Request Metadata
 
 The Streamable HTTP transport mirrors selected JSON-RPC body fields into HTTP headers so that intermediaries (load balancers, gateways, observability tooling) can route and inspect requests without parsing the body.
 
-
-[​](#protocol-version-header)
-
-Protocol Version Header
+### [](#protocol-version-header)Protocol Version Header
 
 Every POST request to the MCP endpoint **MUST** include an `MCP-Protocol-Version` header. For example: `MCP-Protocol-Version: 2026-07-28` The header value **MUST** match the `io.modelcontextprotocol/protocolVersion` field carried in the request body’s `_meta`. If the values do not match, the server **MUST** reject the request with `400 Bad Request` and a `HeaderMismatch` JSON-RPC error (see [Server Validation](#server-validation)). If the server does not implement the requested protocol version (whether the version is unknown to the server, or is a known version the server has chosen not to support), it **MUST** respond with `400 Bad Request` and an [`UnsupportedProtocolVersionError`](2026-07-28-schema.md#unsupportedprotocolversionerror) listing its supported versions. See [Versioning: Protocol Version Negotiation](draft-basic-versioning.md#protocol-version-negotiation) for the negotiation flow. If the server does not implement the requested RPC method, it **MUST** respond with `404 Not Found` and a JSON-RPC error with code `-32601` (`Method not found`). The JSON-RPC error body distinguishes this case from a `404` returned by a legacy [HTTP+SSE](../Spec-Archive/2024-11-05-basic-transports.md#http-with-sse) server that does not host the modern MCP endpoint (see [Backward Compatibility](#backward-compatibility)). A server that supports clients implementing protocol versions earlier than `2025-06-18` (which did not define the `MCP-Protocol-Version` header) **MAY** treat a request that omits the header as protocol version `2025-03-26`. A server that does not support such clients **MUST** reject a request without the header per [Server Validation](#server-validation).
 
-
-[​](#standard-request-headers)
-
-Standard Request Headers
+### [](#standard-request-headers)Standard Request Headers
 
 | Header Name | Source Field | Required For |
 |----|----|----|
@@ -148,7 +124,9 @@ These headers are **REQUIRED** for compliance. If the `Mcp-Name` source value ca
 
 ```python
 POST /mcp HTTP/1.1
+Host: example.com
 Content-Type: application/json
+Accept: application/json, text/event-stream
 MCP-Protocol-Version: 2026-07-28
 Mcp-Method: tools/call
 Mcp-Name: get_weather
@@ -178,7 +156,9 @@ Mcp-Name: get_weather
 
 ```python
 POST /mcp HTTP/1.1
+Host: example.com
 Content-Type: application/json
+Accept: application/json, text/event-stream
 MCP-Protocol-Version: 2026-07-28
 Mcp-Method: resources/read
 Mcp-Name: file:///projects/myapp/config.json
@@ -201,17 +181,11 @@ Mcp-Name: file:///projects/myapp/config.json
 }
 ```
 
-
-[​](#custom-headers-from-tool-parameters)
-
-Custom Headers from Tool Parameters
+### [](#custom-headers-from-tool-parameters)Custom Headers from Tool Parameters
 
 MCP servers **MAY** designate specific tool parameters to be mirrored into HTTP headers using an `x-mcp-header` extension property in the parameter’s schema within the tool’s `inputSchema`. See [Tool Definitions](draft-server-tools.md#x-mcp-header) for details on how to annotate tool parameters. While the use of `x-mcp-header` is optional for servers, clients **MUST** support this feature. When a server’s tool definition includes `x-mcp-header` annotations, conforming clients **MUST** mirror the designated parameter values into HTTP headers.
 
-
-[​](#schema-extension)
-
-Schema Extension
+#### [](#schema-extension)Schema Extension
 
 The `x-mcp-header` property specifies the name portion used to construct the header name `Mcp-Param-{name}`. **Constraints on `x-mcp-header` values**:
 
@@ -250,7 +224,9 @@ Header extraction is defined as reading the instance value at the exact property
 
 ```python
 POST /mcp HTTP/1.1
+Host: example.com
 Content-Type: application/json
+Accept: application/json, text/event-stream
 MCP-Protocol-Version: 2026-07-28
 Mcp-Method: tools/call
 Mcp-Name: execute_sql
@@ -278,10 +254,7 @@ Mcp-Param-Region: us-west1
 }
 ```
 
-
-[​](#value-encoding)
-
-Value Encoding
+#### [](#value-encoding)Value Encoding
 
 Clients **MUST** encode parameter values before including them in HTTP headers to ensure safe transmission and prevent injection attacks. **Type conversion**: Convert the parameter value to its string representation:
 
@@ -311,10 +284,7 @@ The prefix `=?base64?` and suffix `?=` indicate that the value is Base64-encoded
 | `"line1\nline2"` | Contains newline | `Mcp-Param-Text: =?base64?bGluZTEKbGluZTI=?=` |
 | `"=?base64?literal?="` | Matches sentinel pattern | `Mcp-Param-Val: =?base64?PT9iYXNlNjQ/bGl0ZXJhbD89?=` |
 
-
-[​](#client-behavior)
-
-Client Behavior
+#### [](#client-behavior)Client Behavior
 
 When constructing a `tools/call` request via HTTP transport, the client **MUST**:
 
@@ -326,10 +296,7 @@ When constructing a `tools/call` request via HTTP transport, the client **MUST**
 
 If the server rejects a request with a [`HeaderMismatch`](#server-validation) error because required `Mcp-Param-*` headers are missing or do not match the body, the client **SHOULD** call `tools/list` to check for changes to the tool’s `inputSchema`, then retry the original request with the appropriate headers.
 
-
-[​](#server-behavior-for-custom-headers)
-
-Server Behavior for Custom Headers
+#### [](#server-behavior-for-custom-headers)Server Behavior for Custom Headers
 
 Intermediate servers that do not recognize an `Mcp-Param-{Name}` header **MUST** forward it and otherwise ignore it, as required by the [HTTP Semantics RFC](https://www.rfc-editor.org/rfc/rfc9110.html#name-field-names). Servers **MUST** reject requests with a recognized `Mcp-Param-{Name}` header that contains invalid characters (see [Value Encoding](#value-encoding)). Any server that processes the message body **MUST** validate that encoded header values, after decoding if Base64-encoded, match the corresponding values in the request body. Servers **MUST** reject requests with a `400 Bad Request` HTTP status and JSON-RPC error code `-32020` (`HeaderMismatch`) if any validation fails.
 
@@ -340,17 +307,11 @@ Intermediate servers that do not recognize an `Mcp-Param-{Name}` header **MUST**
 | Parameter not in arguments | Client MUST omit the header | Server MUST NOT expect the header |
 | Client omits header but value is in body | Non-conforming client | Server MUST reject the request |
 
-
-[​](#case-sensitivity)
-
-Case Sensitivity
+### [](#case-sensitivity)Case Sensitivity
 
 Header names (called “field names” in [RFC 9110](https://datatracker.ietf.org/doc/html/rfc9110#name-field-names)) are case-insensitive. Clients and servers **MUST** use case-insensitive comparisons for header names. Header *values* (such as method names) are case-sensitive.
 
-
-[​](#server-validation)
-
-Server Validation
+### [](#server-validation)Server Validation
 
 Servers that process the request body **MUST** reject requests where the values specified in the headers do not match the corresponding values in the request body. This prevents potential security vulnerabilities when different components in the network rely on different sources of truth (e.g., a load balancer routing on the header value while the MCP server executes based on the body value).
 
@@ -385,10 +346,7 @@ Intermediaries **MUST** return an appropriate HTTP error status (e.g., `400 Bad 
 
 Intermediaries that enforce policy based on mirrored headers (e.g., routing or rate-limiting by tenant) **SHOULD** verify that the `MCP-Protocol-Version` header indicates a version that requires header–body validation. If the version is older or the header is absent, the intermediary **SHOULD** reject the request rather than trusting unvalidated header values.
 
-
-[​](#backward-compatibility)
-
-Backward Compatibility
+## [](#backward-compatibility)Backward Compatibility
 
 A client that supports both modern (per-request-metadata) MCP versions and a legacy version that requires an `initialize` handshake **MAY** detect which era the server implements by attempting a modern request first. On `400 Bad Request`, the client **SHOULD** inspect the response body before falling back: modern servers also use `400` for [`UnsupportedProtocolVersionError`](2026-07-28-schema.md#unsupportedprotocolversionerror), `MissingRequiredClientCapabilityError`, and header-validation failures.
 
@@ -397,10 +355,7 @@ A client that supports both modern (per-request-metadata) MCP versions and a leg
 
 See [Versioning: Backward Compatibility](draft-basic-versioning.md#backward-compatibility-with-initialization-based-versions) for the era model and a compatibility matrix for implementors.
 
-
-[​](#earlier-streamable-http-revisions)
-
-Earlier Streamable HTTP Revisions
+### [](#earlier-streamable-http-revisions)Earlier Streamable HTTP Revisions
 
 Protocol versions `2025-03-26` through [`2025-11-25`](../Spec-Archive/2025-11-25-basic-transports.md) also used the Streamable HTTP transport, but in a different shape: servers could assign a session via the `Mcp-Session-Id` header (terminated with HTTP DELETE), clients could open a standalone SSE stream with HTTP GET to receive server-initiated messages, servers could send JSON-RPC *requests* on SSE streams, and streams were resumable via `Last-Event-ID`. None of these mechanisms are part of this revision. A server that supports only this revision and receives such traffic from an older client **SHOULD** respond as follows:
 
@@ -410,10 +365,7 @@ Protocol versions `2025-03-26` through [`2025-11-25`](../Spec-Archive/2025-11-25
 
 Servers and clients that need to interoperate with counterparts speaking those protocol versions implement the behavior described in the corresponding revision (for example, [2025-11-25: Streamable HTTP](../Spec-Archive/2025-11-25-basic-transports.md#streamable-http)), in addition to the version-negotiation fallback described above.
 
-
-[​](#http+sse-transport-2024-11-05)
-
-HTTP+SSE Transport (2024-11-05)
+### [](#http+sse-transport-2024-11-05)HTTP+SSE Transport (2024-11-05)
 
 **Deprecated**: The [HTTP+SSE transport](../Spec-Archive/2024-11-05-basic-transports.md#http-with-sse) from protocol version 2024-11-05 has been deprecated since protocol version `2025-03-26` and is classified as Deprecated under the [feature lifecycle policy](../Community/community-feature-lifecycle.md#deprecating-a-feature) ([SEP-2596](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2596)). New implementations **SHOULD NOT** adopt it; existing implementations **SHOULD** migrate to [Streamable HTTP](2026-07-28-basic-transports-streamable-http.md). It is eligible for removal in a future revision; see the [deprecated features registry](2026-07-28-deprecated.md).
 

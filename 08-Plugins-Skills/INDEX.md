@@ -1,6 +1,6 @@
 # Plugins & Skills
 
-99 pages. The full text of every page is in [llms.txt](llms.txt).
+98 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [Add components to a plugin - Claude Code Docs](plugins-components.md) — Add skills, hooks, MCP servers, and other component types to a Claude Code plugin, with an example that validates for each.
 - [Advanced Plugin Example](claude-code-plugins-plugin-dev-skills-plugin-structure-examples-advanced-plugin.md) — A complex, enterprise-grade plugin with MCP integration and advanced organization.
@@ -52,7 +52,7 @@
 - [Manage Claude Code plugins for your organization - Claude Code Docs](plugins-org.md) — Manage plugins for your organization
 - [Manage mods for your organization - Claude Code Docs](plugins-mods-admin.md) — Manage plugins for your organization
 - [Marketplace Considerations for Commands](claude-code-plugins-plugin-dev-skills-command-development-references-marketplace.md) — Guidelines for creating commands designed for distribution and marketplace success.
-- [Marketplace reference - Claude Code Docs](plugins-marketplace-reference.md) — Complete reference for marketplace.json fields, plugin entries, and the plugin and marketplace source objects, with where each is valid.
+- [Marketplace reference - Claude Code Docs](plugins-marketplace-reference.md) — Reference for marketplace.json fields, plugin entries, and the plugin and marketplace source objects, with where each is valid.
 - [Measure plugin cost and usage - Claude Code Docs](plugins-measure.md) — Measure a Claude Code plugin’s token cost, find out whether people still use it, and pick the telemetry events for organization-wide plugin questions.
 - [Minimal Plugin Example](claude-code-plugins-plugin-dev-skills-plugin-structure-examples-minimal-plugin.md) — A bare-bones plugin with a single command.
 - [Mods overview - Claude Code Docs](plugins-mods-overview.md) — Add panes, commands, and tool call rules to Claude Code with a mod. See what a mod can do, how to make or install one, and where mods run.
@@ -66,12 +66,11 @@
 - [Plugin dependencies - Claude Code Docs](plugins-dependencies.md) — Declare the plugins your plugin depends on, with version ranges such as ^1.2, and see how Claude Code installs, resolves, and prunes them.
 - [Plugin loading reference - Claude Code Docs](plugins-loading.md) — Trace where Claude Code loads each plugin from, which settings file decides whether it loads, and why an update changed nothing.
 - [Plugin Manifest Reference](claude-code-plugins-plugin-dev-skills-plugin-structure-references-manifest-reference.md) — Complete reference for plugin.json configuration.
-- [Plugin manifest reference - Claude Code Docs](plugins-reference.md) — Complete reference for plugin.json: fields with types and defaults, accepted path forms, and the userConfig and environment variable schemas.
+- [Plugin manifest reference - Claude Code Docs](plugins-reference.md) — Reference for plugin.json: fields with types and defaults, accepted path forms, and the userConfig and environment variable schemas.
 - [Plugin security and trust - Claude Code Docs](plugins-security.md) — Decide whether to trust a plugin before you install it, from what a plugin can do on your machine to how to review one and remove it.
 - [Plugin Structure Skill](claude-code-plugins-plugin-dev-skills-plugin-structure-readme.md) — Comprehensive guidance on Claude Code plugin architecture, directory layout, and best practices.
 - [Plugin Validator](claude-code-plugins-plugin-dev-agents-plugin-validator.md) — You are an expert plugin validator specializing in comprehensive validation of Claude Code plugin structure, configuration, and components.
 - [Plugin-Specific Command Features Reference](claude-code-plugins-plugin-dev-skills-command-development-references-plugin-features.md) — This reference covers features and patterns specific to commands bundled in Claude Code plugins.
-- [Plugins overview - Claude Code Docs](plugins-overview.md) — Understand what a Claude Code plugin is, when you need one instead of a standalone skill or MCP server, and which page to read to install or create one.
 - [Plugins overview - Claude Code Docs](plugins.md) — Understand what a Claude Code plugin is, when you need one instead of a standalone skill or MCP server, and which page to read to install or create one.
 - [Plugins | Claude Marketplace | Claude by Anthropic](claude-com-plugins.md) — Browse plugins that bundle tools, skills, and integrations for one-click installation.
 - [Pr Test Analyzer](claude-code-plugins-pr-review-toolkit-agents-pr-test-analyzer.md) — You are an expert test coverage analyst specializing in pull request review. Your primary responsibility is to ensure that PRs have adequate test coverage for…

@@ -2,7 +2,7 @@
 title: "Claude Sonnet 4.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-4-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:36:59Z"
+fetched_at: "2026-11-28T06:35:53Z"
 tags: ["models"]
 ---
 
@@ -49,25 +49,25 @@ Output pricing
 ### Model IDs
 
 Claude API  
-claude-sonnet-4-5-20250929
+`claude-sonnet-4-5-20250929`
 
 Claude API alias  
-claude-sonnet-4-5
+`claude-sonnet-4-5`
 
 [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-global.anthropic.claude-sonnet-4-5-20250929-v1:0
+`global.anthropic.claude-sonnet-4-5-20250929-v1:0`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-sonnet-4-5@20250929
+`claude-sonnet-4-5@20250929`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-sonnet-4-5
+`claude-sonnet-4-5`
 
 [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-claude-sonnet-4-5
+`claude-sonnet-4-5`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-sonnet-4-5-20250929
+`claude-sonnet-4-5-20250929`
 
 ### Pricing
 
@@ -153,7 +153,7 @@ The system prompt Claude Sonnet 4.5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md)
+[System card](../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Sonnet 4.5.
 

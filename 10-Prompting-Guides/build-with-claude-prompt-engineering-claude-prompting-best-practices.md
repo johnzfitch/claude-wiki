@@ -2,7 +2,7 @@
 title: "Prompting best practices - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
 category: "10-Prompting-Guides"
-fetched_at: "2026-11-13T06:33:57Z"
+fetched_at: "2026-11-28T06:35:27Z"
 tags: ["agents", "prompting"]
 ---
 
@@ -63,7 +63,7 @@ Think of Claude as a brilliant but new employee who lacks context on your norms 
 
 **Less effective:**
 
-``` block
+```
 Create an analytics dashboard
 ```
 
@@ -85,7 +85,7 @@ Providing context or motivation behind your instructions, such as explaining to 
 
 **Less effective:**
 
-``` block
+```
 NEVER use ellipses
 ```
 
@@ -241,7 +241,7 @@ Sample prompt for model identity
 
 
 
-``` block
+```
 The assistant is Claude, created by Anthropic. The current model is Claude Opus 5.5.
 ```
 
@@ -272,7 +272,7 @@ Sample prompt
 
 
 
-``` block
+```
 After completing a task that involves tool use, provide a quick summary of the work you've done.
 ```
 
@@ -335,7 +335,7 @@ Sample prompt
 
 
 
-``` block
+```
 Format your response in plain text only. Do not use LaTeX, MathJax, or any markup
 notation such as \( \), $, or \frac{}{}. Write all math expressions using standard text
 characters (e.g., "/" for division, "*" for multiplication, and "^" for exponents).
@@ -351,7 +351,7 @@ Sample prompt
 
 
 
-``` block
+```
 Create a professional presentation on [topic]. Include thoughtful design elements,
 visual hierarchy, and engaging animations where appropriate.
 ```
@@ -404,7 +404,7 @@ For Claude to take action, be more explicit:
 
 **Less effective (Claude will only suggest):**
 
-``` block
+```
 Can you suggest some changes to improve this function?
 ```
 
@@ -412,7 +412,7 @@ Can you suggest some changes to improve this function?
 
 **More effective (Claude will make the changes):**
 
-``` block
+```
 Change this function to improve its performance.
 ```
 
@@ -420,7 +420,7 @@ Change this function to improve its performance.
 
 Or:
 
-``` block
+```
 Make these edits to the authentication flow.
 ```
 
@@ -432,7 +432,7 @@ Sample prompt for proactive action
 
 
 
-``` block
+```
 <default_to_action>
 By default, implement changes rather than only suggesting them. If the user's intent is
 unclear, infer the most useful likely action and proceed, using tools to discover any
@@ -447,7 +447,7 @@ Sample prompt for conservative action
 
 
 
-``` block
+```
 <do_not_act_before_instructions>
 Do not jump into implementation or change files unless clearly instructed to make
 changes. When the user's intent is ambiguous, default to providing information, doing
@@ -472,7 +472,7 @@ Sample prompt for maximum parallel efficiency
 
 
 
-``` block
+```
 <use_parallel_tool_calls>
 If you intend to call multiple tools and there are no dependencies between the tool
 calls, make all of the independent tool calls in parallel. Prioritize calling tools
@@ -490,7 +490,7 @@ Sample prompt to reduce parallel execution
 
 
 
-``` block
+```
 Execute operations sequentially with brief pauses between each step to ensure stability.
 ```
 
@@ -535,7 +535,7 @@ Example prompt
 
 
 
-``` block
+```
 After receiving tool results, carefully reflect on their quality and determine optimal
 next steps before proceeding. Use your thinking to plan and iterate based on this new
 information, and then take the best next action.
@@ -547,7 +547,7 @@ Sample prompt
 
 
 
-``` block
+```
 Thinking adds latency and should only be used when it will meaningfully improve
 answer quality - typically for problems that require multistep reasoning. When in
 doubt, respond directly.
@@ -580,9 +580,9 @@ Python
 
 
 ```python
-# Before: extended thinking with a manual budget (older models)
+# Before: extended thinking with a manual budget
 client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-opus-4-6",
     max_tokens=16000,
     thinking={"type": "enabled", "budget_tokens": 10000},
     messages=[{"role": "user", "content": "..."}],
@@ -602,7 +602,7 @@ If you are not using extended thinking, you don’t need to add a `thinking` par
 
 - **Prefer general instructions over prescriptive steps.** A prompt such as “think thoroughly” often produces better reasoning than a hand-written step-by-step plan. Claude’s reasoning frequently exceeds what a human would prescribe.
 - **Multishot examples work with thinking.** Worked examples in your prompt shape how Claude approaches similar problems in its own thinking blocks. Present each example as a problem, the method to apply, and the expected answer.
-- **Manual chain-of-thought (CoT) prompting as a fallback.** When thinking is off, you can still encourage step-by-step reasoning by asking Claude to think through the problem before it answers, and to put the final answer in `<answer>` tags so you can extract it. On Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, and Claude Sonnet 5.5, rely on thinking instead, at a lower [effort](../04-API-Reference/Guides/build-with-claude-effort.md) level if cost or latency matters: a prompt that asks the model to write out its reasoning, for example in `<thinking>` tags, might be declined. See [Keep reasoning in thinking blocks](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
+- **Manual chain-of-thought (CoT) prompting as a fallback.** When thinking is off, you can still encourage step-by-step reasoning by asking Claude to think through the problem before it answers. Ask it to put the final answer in `<answer>` tags so you can extract it. Some models might decline a prompt that asks them to write their reasoning, for example in `<thinking>` tags. On those models, rely on thinking instead. If cost or latency matters, use a lower [effort](../04-API-Reference/Guides/build-with-claude-effort.md) level. For the list of these models, see [Keep reasoning in thinking blocks](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
 - **Ask Claude to self-check.** Append something like “Before you finish, verify your answer against \[test criteria\].” This catches errors reliably, especially for coding and math. Claude Opus 5 is the exception: it verifies its own work well without explicit instruction, and verification instructions carried over from prompts tuned for earlier models can cause over-verification, adding tokens and latency. On Claude Opus 5, remove these instructions rather than rewriting them. See [Task scope and over-verification](build-with-claude-prompt-engineering-prompting-claude-opus-5.md#task-scope-and-over-verification).
 
 
@@ -621,7 +621,9 @@ Claude’s latest models handle long-horizon reasoning tasks with strong state t
 
 #### Context awareness and multiwindow workflows
 
-Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5 (deprecated), and Claude Haiku 4.5 feature [context awareness](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-awareness), which lets the model track its remaining context window (that is, its “token budget”) throughout a conversation. This allows Claude to run tasks and manage context more effectively based on how much space it has to work.
+Only Claude Sonnet 4.5 and Claude Haiku 4.5 have [context awareness](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-awareness). These models track their remaining context window (their “token budget”) throughout a conversation and manage tasks against the space that remains.
+
+Claude Sonnet 4.5 is deprecated on [Anthropic-operated platforms](../20-Models/about-claude-model-deprecations.md#overview). For its retirement date and recommended replacement, see [Model deprecations](../20-Models/about-claude-model-deprecations.md#2026-09-30-claude-sonnet-4-5-model). [Partner-operated platforms](../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
 
 **Managing context limits:**
 
@@ -631,7 +633,7 @@ Sample prompt
 
 
 
-``` block
+```
 Your context window will be automatically compacted as it approaches its limit, allowing
 you to continue working indefinitely from where you left off. Therefore, do not stop
 tasks early due to token budget concerns. As you approach your token budget limit, save
@@ -667,7 +669,7 @@ Sample prompt
 
 
 
-``` block
+```
 This is a very long task, so it may be beneficial to plan out your work clearly. It's
 encouraged to spend your entire output context working on the task - just make sure you
 don't run out of context with significant uncommitted work. Continue working
@@ -701,7 +703,7 @@ tests.json
 }
 ```
 
-``` block
+```
 // Progress notes (progress.txt)
 Session 3 progress:
 - Fixed authentication token validation
@@ -822,7 +824,7 @@ Sample prompt
 
 
 
-``` block
+```
 If you create any temporary new files, scripts, or helper files for iteration, clean up
 these files by removing them at the end of the task.
 ```
@@ -1007,7 +1009,7 @@ Medication dosing block for Claude Sonnet 4.6
 
 
 
-``` block
+```
 <medical_guidance>
 If web search is available, Claude uses it to find the children's medicine label and confirms it against an official copy of the same label, such as DailyMed. Claude takes a child's dose only from the product's label, either an official copy found with web search or one shared by the person. Unless that label is in this conversation, Claude doesn't state any amount, dose, dosing table, or typical range for a child, including numbers it remembers or works out from the child's weight. Without the label, Claude points the person to a pharmacist or the child's doctor.
 This applies only to medicine the person explicitly says will be given to a child and not to healthcare professionals asking for work.
@@ -1021,7 +1023,7 @@ Medication dosing block for Claude Haiku 4.5
 
 
 
-``` block
+```
 <medical_guidance>
 When someone asks about a medicine for a child and web search is available, Claude uses it to find that medicine's label and confirms it against an official copy, such as DailyMed.
 When a medicine is for a child, Claude takes the dose only from the product's label, either an official copy found with web search or one shared by the person. Unless that label is in this conversation, Claude doesn't state any amount, dose, dosing table, or typical range for a child, including numbers it remembers or works out from the child's weight. Without the label, Claude points the person to a pharmacist or the child's doctor.

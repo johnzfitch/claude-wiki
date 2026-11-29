@@ -2,7 +2,7 @@
 title: "Tutorial: Build a tool-using agent - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:33:01Z"
+fetched_at: "2026-11-28T06:35:39Z"
 tags: ["agents", "api", "sdk"]
 ---
 
@@ -303,7 +303,7 @@ Output
 
 
 
-``` block
+```
 I've set up your weekly team standup for the next 4 Mondays at 9am with Alice, Bob, and Carol invited.
 ```
 
@@ -448,7 +448,7 @@ Output
 
 
 
-``` block
+```
 I checked your calendar for Monday, March 30 and found an existing meeting from 2pm to 3pm. I've scheduled the planning session for 10am to 11am to avoid the conflict.
 ```
 
@@ -705,7 +705,7 @@ Output
 
 
 
-``` block
+```
 I checked your calendar for Monday, March 30 and found an existing meeting from 2pm to 3pm. I've scheduled the planning session for 10am to 11am to avoid the conflict.
 ```
 

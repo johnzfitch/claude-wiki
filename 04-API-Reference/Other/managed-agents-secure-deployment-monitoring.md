@@ -2,7 +2,7 @@
 title: "Review and monitor agent sessions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-15T06:24:23Z"
+fetched_at: "2026-11-23T06:25:46Z"
 tags: ["agents", "api"]
 ---
 

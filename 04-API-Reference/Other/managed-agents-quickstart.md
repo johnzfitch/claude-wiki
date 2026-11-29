@@ -2,7 +2,7 @@
 title: "Get started with Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:52Z"
+fetched_at: "2026-11-28T06:36:22Z"
 tags: ["agents", "api", "sdk"]
 ---
 
@@ -60,6 +60,11 @@ Run in
 
 ## Before you begin
 
+The examples use the Claude API. If you use one of the following cloud platforms, follow its setup steps instead and adapt this page’s examples:
+
+- **Claude Models on Google Cloud (Anthropic managed):** Follow the [setup steps on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#before-making-api-calls), then see [Making requests on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests).
+- **Claude Platform on AWS:** Follow the [setup steps on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#before-making-api-calls), then see [Making requests on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#making-requests).
+
 1.  1
 
     ### Create a Claude Console account
@@ -95,7 +100,7 @@ Run in
     For Linux environments, download the release binary directly.
 
     ``` shiki
-    VERSION=2.9.0
+    VERSION=2.14.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -178,7 +183,7 @@ curl (Linux/WSL)
 For Linux environments, download the release binary directly.
 
 ```python
-VERSION=2.9.0
+VERSION=2.14.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -411,7 +416,7 @@ pip install anthropic
 
     The agent writes a Python script, runs it in the sandbox, and verifies the output file was created. Your output looks similar to this:
 
-    ``` block
+    ```
     I'll create a Python script that generates the first 20 Fibonacci numbers and saves them to a file.
     [Using tool: write]
     [Using tool: bash]

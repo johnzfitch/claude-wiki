@@ -2,7 +2,7 @@
 title: "Get an organization's security posture - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:18Z"
+fetched_at: "2026-11-26T06:26:06Z"
 tags: ["api", "security"]
 ---
 
@@ -449,6 +449,10 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/secu
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -484,6 +488,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

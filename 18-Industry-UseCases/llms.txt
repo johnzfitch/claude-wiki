@@ -428,13 +428,13 @@ Dr. Otto envisions AI driving positive change in a traditionally conservative in
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -763,13 +763,13 @@ AirOps’ agent runtime is currently in alpha with customers including Ramp, Car
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -881,13 +881,13 @@ Follow our step-by-step guide to write custom skills that extend Claude's capabi
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -934,13 +934,13 @@ Alexa+ accesses Claude through Amazon Bedrock. It will start rolling out in the 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -1033,13 +1033,13 @@ Through this dual focus on empowering agents and serving end-customers directly,
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -1235,13 +1235,13 @@ The Claude Agent SDK is a collection of tools that helps developers build powerf
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -1338,13 +1338,13 @@ While others race toward automation, Apollo doubles down on augmentation—makin
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -1437,13 +1437,13 @@ AI’s impact on property management is transformative, but AppFolio sees this a
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -1721,13 +1721,13 @@ We’re upgrading our smartest model. The new Claude Opus 4.6 improves on its pr
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -1826,13 +1826,13 @@ By collaborating with Anthropic and leveraging Claude, Asana aims to redefine pr
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -1912,13 +1912,13 @@ Through their partnership with Anthropic, ASAPP isn’t just automating interact
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -2007,13 +2007,13 @@ Wang concludes, “We’re not just playing a deflection game, because support i
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -2106,13 +2106,13 @@ Athena’s goal is proving AI can be “powerful, trustworthy, and genuinely use
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -2212,13 +2212,13 @@ Where Atlassian takes this next rests on two problems it wants to keep solving f
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### Rocket Money on building agents that fix their own code
 
 ---
 
@@ -2321,13 +2321,13 @@ Attention is expanding into a new generation of autonomous agents, ones that go 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -2523,13 +2523,13 @@ Augment is a leader for this transformation in software development through thei
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -2621,13 +2621,13 @@ They’re already expanding their impact, launching APIs with major high-frequen
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -2733,6 +2733,9 @@ The organization put BannerWise in the hands of every Banner employee by the end
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -2740,9 +2743,6 @@ The organization put BannerWise in the hands of every Banner employee by the end
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude
 
 ---
 
@@ -2846,13 +2846,13 @@ Looking forward, Base44 continues to deepen its use of Claude across the platfor
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -3226,13 +3226,13 @@ The ongoing partnership with Anthropic is crucial to this transformation. Goel s
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -3731,13 +3731,13 @@ StackBlitz is focused on broader adoption among companies shipping production co
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -3840,13 +3840,13 @@ New research from 500+ technical leaders reveals how enterprises are deploying A
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -4334,6 +4334,47 @@ With Claude, Brian Impact Foundation can be confident that it’s supporting the
 
 ---
 
+## Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic
+
+Source: https://www.claude.com/customers/bristol-myers-squibb
+Path: 18-Industry-UseCases/bristol-myers-squibb.md
+
+# Speeding up new medicine discovery
+
+### Results
+
+- 30,000+: Employees with Claude access (all)
+- Dozens: Internal data sources connected, with thousands more under consideration, via MCP integrations
+- ~2 mo → ~5 min: Time to answer a real-world evidence question
+
+### Background
+
+Bristol Myers Squibb is one of the world’s largest pharmaceutical companies. Over decades, it has amassed one of the deepest scientific archives in the industry, spanning research, clinical, manufacturing, and commercial data. BMS wanted to connect its people, systems, and institutional knowledge to unlock data and expertise long trapped in the disconnected systems that define biopharma today—across its entire value chain, from early drug discovery through manufacturing quality and commercial operations. The company began using Claude in 2023, selecting Anthropic’s models for their large context windows and high-quality reasoning.
+
+### Impact
+
+In May 2026, BMS selected Claude Enterprise as its company-wide AI platform, chosen for its agentic capabilities, security posture for regulated environments, and rapid pace of innovation. BMS first rolled out Claude Code to its global developers and data scientists, now more than 3,000 strong, freeing them from having to build and maintain their own orchestration and agent infrastructure so they could focus on building new products instead. Along the way, BMS codified its design patterns and technical stack into Claude Code through Skills and MCP integrations, improving output consistency and accelerating developer onboarding. The company is now exploring how to extend this model to help scientists, manufacturing teams, and sales representatives ramp up faster and focus on higher-value work. As Claude Code was adopted, BMS expanded its rollout and now plans to bring Claude Cowork to all 30,000+ employees.
+
+BMS is embedding Claude into the work of bringing medicines from research to patients. Across the company, the goal is to make decades of siloed data instantly accessible and actionable, no matter where it lives or which function owns it. Using Claude, researchers can query, work with, and analyze company data directly instead of relying on dashboards built by internal teams. Claude now works across the 30 to 40 external medical records and claims databases BMS subscribes to, cutting the time to generate an answer to a real-world data question from up to two months to five minutes or less. Scientists connect lab notebooks and past studies to find drug discovery opportunities and pursue investigations faster, across a broader span of data. BMS’s teams are already exploring how Anthropic’s newly announced Claude Science can help the company move faster across early-stage discovery. That same spirit of exploration extends beyond the lab: operations teams are beginning to query HR software and IT service management systems in plain language, without relying on engineering teams.
+
+Each model generation widens the scope of work that BMS entrusts to Claude. With Claude Opus, the company’s experts are treating Claude as a PhD-level advisor and thought partner. There are also several new use cases currently under evaluation. Looking ahead, BMS is considering how it might apply Claude’s most powerful available models to explore autonomous task work with a human in the loop. For example, an employee could hand Claude a task—resolving an HR or IT request that spans several systems, or connecting lab notebooks and past studies to find new avenues for drug discovery—with Claude reasoning through which internal systems to use and how to structure the work, drawing on the company’s library of MCP integrations.
+
+## Related stories
+
+
+### How League went all in on Claude in a regulated industry
+
+
+### League cuts product development cycle times in half with Claude
+
+
+### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
+
+
+### How Zingage automates care coordination for 400+ home care agencies with Claude
+
+---
+
 ## Bubble Claude Platform (API) case study | Claude by Anthropic
 
 Source: https://www.claude.com/customers/bubble
@@ -4429,13 +4470,13 @@ Looking ahead, Bubble is integrating its app debugging tools with Claude so user
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -4694,13 +4735,13 @@ In this evolving landscape, Canva employees value Claude’s enterprise capabili
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -4903,6 +4944,9 @@ Looking ahead, Carta Healthcare plans to expand their AI capabilities to handle 
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -4910,9 +4954,6 @@ Looking ahead, Carta Healthcare plans to expand their AI capabilities to handle 
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude
 
 ---
 
@@ -5309,13 +5350,13 @@ ChatAndBuild’s vision extends far beyond current achievements. The company is 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -5391,13 +5432,13 @@ While AI continues to transform customer service, Chatbase recognizes that human
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -5496,13 +5537,13 @@ Next is video. The natural extension of the script-to-publication pipeline is ge
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -5675,13 +5716,13 @@ This is why Circleback values what they describe as Claude’s nuanced understan
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -5773,13 +5814,13 @@ CircleCI’s roadmap builds on Claude’s advancing reasoning capabilities: auto
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -5967,13 +6008,13 @@ Their vision is clear: transform how software gets built in Japan, enabling smal
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -6060,13 +6101,13 @@ As Clay continues to refine and expand its AI-powered offerings, the addition of
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -6262,13 +6303,13 @@ Through their continued partnership with Anthropic, CodeRabbit is poised to tran
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -6356,13 +6397,13 @@ Looking ahead, Agemo aims to disrupt the workflow automation space by building A
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -6839,13 +6880,13 @@ Learn when to use Haiku, Sonnet, or Opus to get better results and stay inside y
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -7450,13 +7491,13 @@ In the future, Copy.ai hopes to enhance content workflows even further by integr
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -7554,13 +7595,13 @@ As Cove evolves, the team remains focused on their core mission: empowering peop
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -7999,13 +8040,13 @@ Their roadmap includes implementing repository-level knowledge indexing, enablin
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -8097,13 +8138,13 @@ With Claude Opus 4.5, Crunched enables this economically useful work that was pr
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -8190,13 +8231,13 @@ cubic sees enormous opportunity ahead as AI capabilities grow. The company belie
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -8289,13 +8330,13 @@ Learn when to use Haiku, Sonnet, or Opus to get better results and stay inside y
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -8684,10 +8725,16 @@ Grid
 
 List
 
-294 stories
+296 stories
 
 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+
+
+### Speeding up new medicine discovery
+
+
+### Re-engineering how a global enterprise builds itself
 
 
 ### Transforming e-commerce in Latin America
@@ -8724,12 +8771,6 @@ List
 
 
 ### Carvana turns Slack alerts into production fixes with Claude Tag
-
-
-### How Qonto delegates financial admin for small businesses with Claude on Amazon Bedrock
-
-
-### Pictet turns weeks of work into hours with Claude Code
 
 View more
 
@@ -9017,7 +9058,7 @@ Frontier capabilities
 
 Claude reads code carefully, understands real risks, and sustains the long workflows that continuous defense requires. Verified practitioners can request [adjusted safeguards](https://support.claude.com/en/articles/14604842) for dual-use work.
 
-[Learn more (opens in new tab)](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude)
+[Learn more (opens in new tab)](../21-Account-Support/real-time-cyber-safeguards-on-claude.md)
 
 ## Anthropic’s commitment to cyberdefense
 
@@ -9436,13 +9477,13 @@ With Claude’s help, Decagon is working to make this vision a reality for busin
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -9552,13 +9593,13 @@ Cheap code generation moved the constraint to validation, so Deepgram writes mor
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -9674,13 +9715,13 @@ Delegate coding tasks directly from your browser. Kick off multiple sessions in 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -9789,19 +9830,19 @@ Schäfer is also candid about what comes next. As agentic engineering accelerate
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
-
 ---
 
 ## Descript Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.anthropic.com/customers/descript
+Source: https://www.claude.com/customers/descript
 Path: 18-Industry-UseCases/descript.md
 
 # Descript brings creative taste to agentic video editing with Claude
@@ -9852,7 +9893,7 @@ Claude Platform
 
 Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
 
-[Read more](https://www.anthropic.com/platform/api)
+[Read more](https://www.claude.com/platform/api)
 
 ## The solution
 
@@ -9898,13 +9939,13 @@ For the Descript team, the most meaningful impact isn’t efficiency gains for p
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -9995,6 +10036,9 @@ Doctolib’s next priorities follow the bottleneck. The team is replacing line-b
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -10002,9 +10046,6 @@ Doctolib’s next priorities follow the bottleneck. The team is replacing line-b
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude
 
 ---
 
@@ -10266,13 +10307,13 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -10368,13 +10409,13 @@ Claude Code is one of the tools driving that: a day-to-day coding partner, a Git
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -10473,13 +10514,13 @@ We’re upgrading our smartest model. The new Claude Opus 4.6 improves on its pr
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -10861,6 +10902,9 @@ Looking ahead, Elation is exploring how Claude can help reconcile external docum
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -10868,9 +10912,6 @@ Looking ahead, Elation is exploring how Claude can help reconcile external docum
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude
 
 ---
 
@@ -10965,13 +11006,13 @@ The company is collaborating with Anthropic on production performance benchmarki
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -11024,22 +11065,6 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90%week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
 97minutes per week saved by the average user through summarization and recap features
@@ -11055,6 +11080,22 @@ Claude Platform
 
 Location:  
 North America
+
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+
+90%week-over-week growth company-wide deployment, with rapid global adoption
+
+Industry:  
+Insurance
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+EMEA
 
 > “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
 
@@ -11076,7 +11117,7 @@ North America
 
 > “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-1,200× fastercredit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+1,200xfaster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
 Financial services
@@ -11124,22 +11165,6 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90%week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
 97minutes per week saved by the average user through summarization and recap features
@@ -11155,6 +11180,22 @@ Claude Platform
 
 Location:  
 North America
+
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+
+90%week-over-week growth company-wide deployment, with rapid global adoption
+
+Industry:  
+Insurance
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+EMEA
 
 1 of 6
 
@@ -11770,6 +11811,9 @@ Beyond that, we’re building medical event models internally at Epic—AI train
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -11777,9 +11821,6 @@ Beyond that, we’re building medical event models internally at Epic—AI train
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude
 
 ---
 
@@ -12407,13 +12448,13 @@ With their innovative use of LLMs and their focus on solving real-world problems
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -12523,13 +12564,13 @@ The shift goes deeper than tools—it’s changing how teams approach product de
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -13094,7 +13135,7 @@ Use plugins in Claude
 
 Plugins customize how Claude works for your role, team, and company. Each plugin bundles skills, connectors, and sub-agents into a single package, so you get a ready-to-go setup.
 
-[Learn more](../15-Claude-AI-Features/use-plugins-in-claude.md)
+[Learn more](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 
 
 ## Connect Claude to your tools
@@ -13262,13 +13303,13 @@ Next, the team is building more systematic pull request testing. “I would like
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -13664,13 +13705,13 @@ Gambit sees hardware as the next big wave for AI. As models get cheaper and more
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -13743,13 +13784,13 @@ For their next act, Gamma is taking on websites. The team recently released a fe
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -14069,13 +14110,13 @@ Genspark spells out the bet on a billboard along US-101 in San Francisco: a thre
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -14162,19 +14203,19 @@ McCaslin sees the partnership between GitLab and Anthropic as a key driver of th
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
-
 ---
 
 ## GitLab Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/gitlab
+Source: https://www.anthropic.com/customers/gitlab
 Path: 18-Industry-UseCases/gitlab.md
 
 # GitLab powers stable, secure software development with Claude
@@ -14247,13 +14288,13 @@ By choosing Claude, GitLab has found foundation models that provide powerful AI 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -14789,13 +14830,13 @@ Gradial is expanding Claude’s role across its execution stack, particularly in
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -14977,13 +15018,13 @@ Looking ahead, Grafana plans to explore Model Context Protocol integrations furt
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -15080,13 +15121,13 @@ Through their collaboration with Anthropic and AWS, LaunchNotes aims to create a
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -15178,13 +15219,13 @@ Through their partnership with Anthropic, Graphite is leading this transformatio
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -15274,13 +15315,13 @@ Greptile continues to expand what’s possible with the Agent SDK, building new 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -15376,13 +15417,13 @@ More generally, Lavingia envisions a future where AI empowers rather than replac
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -15553,13 +15594,13 @@ For Headstart, the goal is to remain “AI-native” as they grow, using tools l
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -16022,13 +16063,13 @@ But each new tool is simply part of the fundamental shift that’s already happe
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -16138,13 +16179,13 @@ Where do Skills fit in the Claude stack alongside prompts, Projects, MCP, and su
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -16242,13 +16283,13 @@ For engineers, the shift is about more than productivity. “Claude Code has hel
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -16343,13 +16384,13 @@ By partnering with Anthropic and leveraging Claude’s capabilities, Humach aims
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -16444,13 +16485,13 @@ The alignment between Hume and Anthropic’s core values and long-term vision ma
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -16542,13 +16583,13 @@ Resolve represents the first major product from IFS Nexus Black’s work with An
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -16943,13 +16984,13 @@ Looking ahead, Intercom envisions support teams becoming strategic operators who
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -17441,13 +17482,13 @@ Any organization can now purchase Claude Enterprise directly—no sales conversa
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -17558,13 +17599,13 @@ Demand has outpaced supply. The first 1,000 Claude Enterprise licenses were assi
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -17665,13 +17706,13 @@ JetBrain’s launch of Claude Agent represents more than a product integration. 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -17777,13 +17818,13 @@ Through their collaboration with Anthropic and AWS, JetBrains continues their mi
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -17971,13 +18012,13 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -18284,13 +18325,13 @@ The company emphasizes building explainable interfaces for human operators to un
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -18463,13 +18504,13 @@ Lazy AI is poised to unlock new levels of creativity and innovation. The goal is
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -18553,6 +18594,9 @@ Claude helps healthcare organizations move faster without sacrificing accuracy, 
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### League cuts product development cycle times in half with Claude
 
 
@@ -18560,9 +18604,6 @@ Claude helps healthcare organizations move faster without sacrificing accuracy, 
 
 
 ### How Zingage automates care coordination for 400+ home care agencies with Claude
-
-
-### A conversation with Seth Hain about Epic’s internal AI adoption
 
 ---
 
@@ -18666,6 +18707,9 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -18673,9 +18717,6 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 
 
 ### How Zingage automates care coordination for 400+ home care agencies with Claude
-
-
-### A conversation with Seth Hain about Epic’s internal AI adoption
 
 ---
 
@@ -19805,13 +19846,13 @@ As Claude’s capabilities expand, Lindy plans to create agents that can support
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -20524,13 +20565,13 @@ As AI technology evolves, Lokalise remains committed to advancing localization t
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -20807,13 +20848,13 @@ Osika expects that to widen as the friction keeps falling. “There is fundament
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -21591,13 +21632,13 @@ Looking ahead, Matillion plans to expand Maia’s capabilities to capture semant
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -21693,6 +21734,9 @@ Following the pilot’s success, Medgate has decided to roll out Claude Code and
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -21700,9 +21744,6 @@ Following the pilot’s success, Medgate has decided to roll out Claude Code and
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude
 
 ---
 
@@ -21922,7 +21963,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -22046,7 +22087,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -22262,7 +22303,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -22386,7 +22427,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -22715,13 +22756,13 @@ Customer retention improved by 15%, with the AI assistant becoming a competitive
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -22842,13 +22883,13 @@ And don’t let a lack of control paralyze you. Early on, I was actually afraid 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -23137,13 +23178,13 @@ That next step is proactive preparation: generating the right materials before t
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -23330,13 +23371,13 @@ n8n is continuing to expand the AI Workflow Builder’s capabilities and deepen 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -24270,13 +24311,13 @@ Put Claude to work across your organization. Help everyone think deeper, do more
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -24391,13 +24432,13 @@ The question becomes: how can humans become the reviewers of agentic work rather
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -24507,13 +24548,13 @@ Notion is building toward a workspace where the same tools that organize human c
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -24930,13 +24971,13 @@ OpusClip’s next step is moving from on-demand workflows to proactive ones: age
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -25103,13 +25144,13 @@ Otter envisions intelligent AI meeting agents taking on increasingly sophisticat
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -25815,13 +25856,13 @@ As Pelanor continues to scale, Claude will become even more critical. The Agent 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -25936,13 +25977,13 @@ Build powerful AI agents that reason through complex problems and execute tasks 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -26123,13 +26164,13 @@ Looking ahead, Perplexity will continue to work with Anthropic to push the bound
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -26441,13 +26482,13 @@ Postman will continue expanding AI-assisted capabilities for engineers building 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -26768,13 +26809,13 @@ Through MCP, Presien is also offering OEM partners—the manufacturers of excava
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -26877,13 +26918,13 @@ The product roadmap points toward autonomy. Rather than a tool that helps produc
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -27394,13 +27435,13 @@ In the future, the company sees additional opportunities to leverage Claude for 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -27615,6 +27656,9 @@ Dr. McCaffrey added: “Being able to scale that intelligence, that clinical rea
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -27622,9 +27666,6 @@ Dr. McCaffrey added: “Being able to scale that intelligence, that clinical rea
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude
 
 ---
 
@@ -28436,13 +28477,13 @@ Put Claude to work across your organization. Help everyone think deeper, do more
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -28639,13 +28680,13 @@ For Catasta, the work is personal. “When I was 16, I was focusing on becoming 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -29029,13 +29070,13 @@ Read how Rocket Money built its personal finance agent with Claude.
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -29136,13 +29177,13 @@ Rowan is now beginning a phased private rollout, starting with its first paying 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -29234,13 +29275,13 @@ Virani’s team is also experimenting with Anthropic’s Agent SDK for future ca
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -29337,13 +29378,13 @@ Learn when to use Haiku, Sonnet, or Opus to get better results and stay inside y
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -29565,6 +29606,50 @@ Claude comes with enterprise security and full audit trails, and does not train 
 Whether you're a sales team that wants every rep prepared for every call or a revenue org rolling Claude out across sales, success, and RevOps, we can help you figure out where to start.
 
 [Contact sales](https://www.claude.com/contact-sales)[Try it now](https://claude.ai/)
+
+---
+
+## Salesforce Case Study | Claude by Anthropic | Claude by Anthropic
+
+Source: https://www.claude.com/customers/salesforce
+Path: 18-Industry-UseCases/salesforce.md
+
+# Re-engineering how a global enterprise builds itself
+
+### Results
+
+- +151%: Effective output per developer year over year
+- 18x faster: API migration (231 days of work in 13 days)
+- 2x: Quarter over quarter productivity gains (estimated 8.1 million hours annualized)
+- 99%: Salesforce employees using Slackbot
+
+### Background
+
+Salesforce was early to embrace AI, rebuilding how it develops software with Claude Code, extending Claude to teams beyond engineering, and launching Agentforce to help organizations build, deploy, and govern trusted AI agents. Today more than 60% of Salesforce’s 83,000 employees use Claude, and the company is making Claude Code and Claude Enterprise available to all of its developers and knowledge workers as its preferred AI assistant and productivity tools.
+
+### Impact
+
+Salesforce made Claude Code the primary AI agent across engineering for its ability to reason reliably over the company’s enormous codebase. Over the last year, pull requests merged per developer rose 79%, lifting effective output per developer 151%. One product team used a Claude-based rule framework to migrate 33 API endpoints in 13 days, work it had estimated at 231 person-days. Quality rose alongside productivity: incidents fell 5% even as pull request volume climbed. Claude is also the default coding model inside Agentforce Vibes, Salesforce’s own development environment.
+
+Beyond engineering, Claude powers Slackbot, the AI assistant built into Slack. Nearly every Salesforce employee uses it, and it is driving 8.1 million hours of annualized productivity gains, up more than 2x quarter over quarter. Slack was also the launch partner for Claude Tag, which lets teams hand work to @Claude in any channel, and the Slack MCP in Claude Enterprise lets employees pull Slack context into Claude and act on it directly.
+
+In October 2025, Salesforce named Claude a preferred model for Agentforce 360 and the first model fully contained inside its trust boundary. Claude traffic stays within Salesforce-managed virtual private clouds under its existing security controls, which is what lets regulated customers in financial services, healthcare, and life sciences run agents on Claude. In August 2026, the companies deepened the partnership with Claudeforce, bringing Salesforce’s data, workflows, business logic, and governance directly into Claude. This positions Claude as the preferred model for third-party AI experiences built on Headless Toolkit, which exposes the full capabilities of the Salesforce platform so humans and agents can build, act, and deliver experiences on any surface. It launched with Salesforce in Claude, a plugin with 37 prebuilt sales skills that lets sellers and agents reason over the full revenue cycle, automate pipeline updates, and take governed action from within Claude.  
+  
+*Story originally published Oct 26 2026*
+
+## Related stories
+
+
+### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+
+
+### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
+
+
+### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
+
+
+### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -30653,13 +30738,13 @@ Claude helps security teams investigate threats, validate findings, and resolve 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -30745,13 +30830,13 @@ Looking ahead, Sett is building toward a system that achieves autonomous user ac
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -30916,13 +31001,13 @@ Each Claude model upgrade has delivered measurable gains for Shortcut without re
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -31096,13 +31181,13 @@ By partnering with Anthropic to pursue this vision, SKT aims to create a bluepri
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -31188,13 +31273,13 @@ By focusing on these deep-seated technical and efficiency improvements, Slack an
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -31331,7 +31416,7 @@ Send Claude a voice memo and photos from your site visit, get back a proposal in
 
 ### Never lose a lead
 
-Claude can work all hours, so a 9pm inquiry will get a reply with two real meeting times that land in your CRM before you wake up. Nothing sends until you say so.
+Claude can work all hours, so a 9pm inquiry will get a reply with two real meeting times that land in your CRM before you wake up. You choose how often Claude asks for approval.
 
 ### Run your marketing
 
@@ -31343,7 +31428,7 @@ Run on a system Claude doesn't connect to yet? Tell Claude what the system is an
 
 ## You stay in charge
 
-Claude drafts and prepares. You decide what goes out. Payroll is set up for you to submit, bills wait for your approval before they're paid, and Claude doesn't file anything for you. The permissions you've set in each tool still apply.
+Claude drafts and prepares. You choose which tools Claude connects to, and how often it asks for approval. Payroll is set up for you to submit, and Claude doesn't file anything for you. The permissions you've set in each tool still apply.
 
 [Visit trust center (opens in new tab)](https://trust.anthropic.com/)
 
@@ -31379,7 +31464,7 @@ Install the Small Business plugin and pick what Claude handles. Set when each on
 
 ### Approve what matters
 
-Claude shows its plan before it acts. By default, nothing sends or pays without your OK, and Claude only sees what your accounts allow.
+Claude shows its plan before it acts. You choose how often Claude asks for approval. In each tool, Claude only sees what your connected account sees.
 
 ## Works with the apps you already run on
 
@@ -31395,6 +31480,26 @@ In-person
 
 Virtual
 
+### No upcoming events right now
+
+Check back soon for new dates.
+
+### Past events
+
+titleLocationDate
+
+- NCRaleigh \| Claude SMB WorkshopRaleigh, NCNovember 12, 2026
+
+- FLTampa \| Claude SMB WorkshopTampa, FLNovember 10, 2026
+
+- ARBentonville \| Claude SMB WorkshopBentonville, ARNovember 4, 2026
+
+- GASavannah \| Claude SMB WorkshopSavannah, GAOctober 22, 2026
+
+- TNMemphis \| Claude SMB WorkshopMemphis, TNOctober 20, 2026
+
+View more
+
 Course
 
 Can’t make an in-person event? Take the AI Fluency course, co-presented with PayPal.
@@ -31407,9 +31512,25 @@ How to install and use the Claude for Small Business plugin.
 
 [Read now (opens in new tab)](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin)
 
+### No upcoming events right now
+
+Check back soon for new dates.
+
+### Past events
+
 titleLocationDate
 
-- [VAtlassian WebinarVirtualNovember 17, 2026](https://www.linkedin.com/events/run-grow-andenableyourbusinessw7503923852599525376/)
+- VAtlassian WebinarVirtualNovember 17, 2026
+
+- VAlignable WebinarVirtualNovember 5, 2026
+
+- VTikTok WebinarVirtualOctober 29, 2026
+
+- VClay WebinarVirtualOctober 28, 2026
+
+- VXero WebinarVirtualOctober 27, 2026
+
+View more
 
 Course
 
@@ -31439,7 +31560,7 @@ Privacy & security
 
 ### Does it run on its own, or do I have to start it each time?
 
-Once you set it up, it runs on the schedule you choose. Anything that sends or pays still waits for your approval.
+Set it up once, and it runs on your schedule. You choose how often Claude asks for approval, and you can disconnect any tool in Settings.
 
 ### Do I need IT to set this up?
 
@@ -31469,7 +31590,7 @@ Visit the resources section for support, review the [small business tutorial](ht
 
 ### Is my data safe?
 
-Yes. Claude respects the permissions you've already set in each tool. If an employee can't see something in Gmail or Docusign today, they can't see it through Claude. You also see which tool Claude is touching before anything runs, and, by default you approve every action. Full details are in the [Trust Center](https://trust.anthropic.com).
+Yes. Claude respects the permissions you've already set in each tool. If an employee can't see something in Gmail or Docusign today, they can't see it through Claude. You also see which tool Claude is touching before anything runs, and you choose how often Claude asks for approval. Full details are in the [Trust Center](https://trust.anthropic.com).
 
 ### What can Claude see, and what does it keep, when I connect a tool?
 
@@ -31477,7 +31598,7 @@ Only what the account you connect is allowed to see, and only when a workflow yo
 
 ### Do you train on my business data?
 
-No. We don't train our models on your business data.
+By default, we don't train on your business data on Team and Enterprise plans.
 
 ### Will Anthropic use my data to compete with my business?
 
@@ -31602,13 +31723,13 @@ Soin added: “The endgame is simple: every corporate system, reachable through 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -31691,13 +31812,13 @@ This partnership represents more than just technological advancement. By combini
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -31878,13 +31999,13 @@ When reflecting on what’s next, Dorfman adds, “we look forward to pushing th
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -31955,13 +32076,13 @@ These advancements will help solidify Cody as an essential tool in a developer�
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -32237,13 +32358,13 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -32341,13 +32462,13 @@ Looking ahead, deeper integration of Claude Code into Spotify’s Continuous Int
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -33284,13 +33405,13 @@ For now, Stripe continues learning what works across its suite of AI tools. The 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -33656,13 +33777,13 @@ Their recent product release Supermetrics Studio turns the same analysis into so
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
-
-
-### Rocket Money on building agents that fix their own code
 
 ---
 
@@ -33959,13 +34080,13 @@ Tabnine is excited about using Claude for various development process aspects, f
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -34168,13 +34289,13 @@ Use the Claude API to create new user experiences, products, and ways to work wi
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -34528,13 +34649,13 @@ Looking ahead, TELUS envisions Claude enabling seamless information flow across 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -34845,13 +34966,13 @@ Beyond automation, Tidio sees AI as a tool for deeper customer understanding. �
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -34939,13 +35060,13 @@ Beyond platform expansion, Tines is exploring ways to embed their capabilities d
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -35045,13 +35166,13 @@ By integrating Claude, tl;dv has not only enhanced its core product but has also
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -35133,13 +35254,13 @@ Tome is pioneering a new approach that delivers real value to sales teams by foc
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -35351,6 +35472,9 @@ One of the largest privately held companies in America has a deeply codified set
 ## Related stories
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
@@ -35358,9 +35482,6 @@ One of the largest privately held companies in America has a deeply codified set
 
 
 ### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
-
-
-### Rocket Money on building agents that fix their own code
 
 ---
 
@@ -35694,13 +35815,13 @@ Get consistent results on specialized tasks. Skills package your expertise so Cl
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -36303,13 +36424,13 @@ UST is training 20,000 of its engineers, architects, consultants, and industry s
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -36417,13 +36538,13 @@ Vambe’s immediate focus is Brazil, Latin America’s largest market. Beyond ge
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -36634,13 +36755,13 @@ One moment captures the shift well: a customer flagged a configuration option th
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -37489,13 +37610,13 @@ Build richer, more customized frontend interfaces with Claude. Learn how Skills 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -37583,13 +37704,13 @@ As Anthropic releases new models, Vibecode plans to integrate them immediately. 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -37687,13 +37808,13 @@ Warp’s next focus is expanding on its support for teams using multiple agent h
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -37776,13 +37897,13 @@ Looking ahead, Wedia sees Claude as a key enabler of their product roadmap, with
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -37871,13 +37992,13 @@ Since launch, Windsurf has continued to enhance their platform and Cascade with 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -37978,13 +38099,13 @@ Delegate coding tasks directly from your browser. Kick off multiple sessions in 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -38096,13 +38217,13 @@ Phase 1 was scoped to prove the experience works before putting it in front of r
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -38282,13 +38403,13 @@ Enterprise governance is already built in: verified user access with role-based 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -38586,13 +38707,13 @@ Yoodli’s roadmap focuses on richer simulations, deeper personalization, and ne
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -38678,13 +38799,13 @@ McCann envisions a future where AI can lower barriers to entry and enable more p
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -38906,13 +39027,13 @@ Any organization can now purchase Claude Enterprise directly—no sales conversa
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -38998,13 +39119,13 @@ Zapier continues to push the boundaries of what’s possible with their MCP plat
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -39086,13 +39207,13 @@ As the Claude Code SDK evolves, Zencoder will continually adopt its improvements
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -39184,13 +39305,13 @@ Across customers running custom agents, automated resolution has gone up by as m
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 
 ### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
-
-
-### Rocket Money on building agents that fix their own code
 
 ---
 
@@ -39302,6 +39423,9 @@ in after-hours labor costs at one Medicaid agency
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -39310,14 +39434,11 @@ in after-hours labor costs at one Medicaid agency
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
 
-
-### A conversation with Seth Hain about Epic’s internal AI adoption
-
 ---
 
 ## Zoom Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/zoom
+Source: https://www.anthropic.com/customers/zoom
 Path: 18-Industry-UseCases/zoom.md
 
 # Zoom AI Companion boosts user engagement and satisfaction with Claude
@@ -39401,10 +39522,10 @@ Zoom plans to expand AI Companion features, focusing on cross-cultural communica
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud

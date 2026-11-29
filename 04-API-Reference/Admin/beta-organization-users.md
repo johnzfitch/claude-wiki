@@ -2,7 +2,7 @@
 title: "Users - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/users"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:25:25Z"
+fetched_at: "2026-11-22T06:25:57Z"
 tags: ["api"]
 ---
 
@@ -62,8 +62,6 @@ BetaCannotSignOutManagedMemberErrorDetails object{ error_code }
 
 
 
-The member has the `managed` role, and this API key or token cannot sign them out. The error message says which keys and tokens can.
-
 error_code: "cannot_sign_out_managed_member"
 
 
@@ -73,8 +71,6 @@ error_code: "cannot_sign_out_managed_member"
 BetaCannotSignOutMembershipAdminErrorDetails object{ error_code }
 
 
-
-The member is a membership admin, and the person the API key or token belongs to is not allowed to sign out membership admins.
 
 error_code: "cannot_sign_out_membership_admin"
 
@@ -86,8 +82,6 @@ BetaCannotSignOutOwnerErrorDetails object{ error_code }
 
 
 
-The member is an owner or has owner permissions, and this API key or token cannot sign them out. In a Claude Enterprise organization, an API key with the `write:members` scope can.
-
 error_code: "cannot_sign_out_owner"
 
 
@@ -97,8 +91,6 @@ error_code: "cannot_sign_out_owner"
 BetaCannotSignOutPrimaryOwnerErrorDetails object{ error_code }
 
 
-
-The member is the organization's primary owner, whom no API key or token can sign out.
 
 error_code: "cannot_sign_out_primary_owner"
 
@@ -110,8 +102,6 @@ BetaCannotSignOutPrivilegedMemberErrorDetails object{ error_code }
 
 
 
-This OAuth token cannot sign out a membership admin or a member whose roles grant owner, user management, or identity and access management.
-
 error_code: "cannot_sign_out_privileged_member"
 
 
@@ -121,8 +111,6 @@ error_code: "cannot_sign_out_privileged_member"
 BetaCannotSignOutSelfErrorDetails object{ error_code }
 
 
-
-The member is the user the API key or token belongs to.
 
 error_code: "cannot_sign_out_self"
 
@@ -243,3 +231,111 @@ id: string
 
 
 ID of the User.
+
+##### Errors
+
+
+
+"cannot_sign_out_primary_owner"⁠HTTP status 400
+
+
+
+The member is the organization's primary owner, whom no API key or token can sign out.
+
+
+
+details: [BetaCannotSignOutPrimaryOwnerErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_primary_owner_error_details) { error_code }
+
+
+
+error_code: "cannot_sign_out_primary_owner"
+
+
+
+
+
+"cannot_sign_out_self"⁠HTTP status 400
+
+
+
+The member is the user the API key or token belongs to.
+
+
+
+details: [BetaCannotSignOutSelfErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_self_error_details) { error_code }
+
+
+
+error_code: "cannot_sign_out_self"
+
+
+
+
+
+"cannot_sign_out_managed_member"⁠HTTP status 403
+
+
+
+The member has the `managed` role, and this API key or token cannot sign them out. The error message says which keys and tokens can.
+
+
+
+details: [BetaCannotSignOutManagedMemberErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_managed_member_error_details) { error_code }
+
+
+
+error_code: "cannot_sign_out_managed_member"
+
+
+
+
+
+"cannot_sign_out_membership_admin"⁠HTTP status 403
+
+
+
+The member is a membership admin, and the person the API key or token belongs to is not allowed to sign out membership admins.
+
+
+
+details: [BetaCannotSignOutMembershipAdminErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_membership_admin_error_details) { error_code }
+
+
+
+error_code: "cannot_sign_out_membership_admin"
+
+
+
+
+
+"cannot_sign_out_owner"⁠HTTP status 403
+
+
+
+The member is an owner or has owner permissions, and this API key or token cannot sign them out. In a Claude Enterprise organization, an API key with the `write:members` scope can.
+
+
+
+details: [BetaCannotSignOutOwnerErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_owner_error_details) { error_code }
+
+
+
+error_code: "cannot_sign_out_owner"
+
+
+
+
+
+"cannot_sign_out_privileged_member"⁠HTTP status 403
+
+
+
+This OAuth token cannot sign out a membership admin or a member whose roles grant owner, user management, or identity and access management.
+
+
+
+details: [BetaCannotSignOutPrivilegedMemberErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_privileged_member_error_details) { error_code }
+
+
+
+error_code: "cannot_sign_out_privileged_member"

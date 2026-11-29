@@ -2,7 +2,7 @@
 title: "Use Claude Security | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14661296-use-claude-security"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-18T06:28:11Z"
+fetched_at: "2026-11-29T06:23:34Z"
 tags: ["safety", "security"]
 ---
 
@@ -87,7 +87,7 @@ Each finding contains the following fields:
 
 **What do I need before I can use Claude Security?**
 
-An active Claude Enterprise plan, a premium seat for each user, and usage credits enabled for consumption billing. An owner enables Claude Security in **[Organization settings \> Claude Security](https://claude.ai/admin-settings/claude-security)**. See the **[getting started guide](https://academy.claude.com/tutorials/getting-started-with-claude-security)** for setup steps.
+An active Claude Enterprise plan and **[a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)** for each Claude Security user. On seat-based Enterprise plans, usage credits must also be turned on. An owner whose seat includes Claude Code enables Claude Security in **[Organization settings \> Claude Security](https://claude.ai/admin-settings/claude-security)**. See the **[getting started guide](https://academy.claude.com/tutorials/getting-started-with-claude-security)** for setup steps.
 
 **How do I give Claude Security access to my repositories?**
 
@@ -105,13 +105,33 @@ Use the **[Outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#
 
 No. Anthropic may retain data where required by law or to address Usage Policy violations.
 
+**Does Claude Security work with customer-managed encryption keys (CMEK)?**
+
+No. Turning on **[customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek-coverage-claude-enterprise.md)** turns off Claude Security for your organization.
+
 **What happens to my existing projects with the latest update?**
 
-Existing projects keep running as they do today and are still available from the Claude Security home page. New projects use the new experience.
+The earlier version was retired on November 23, 2026. It no longer runs scans, and you can't open it or export findings from it. Projects were moved to the new experience: their findings were copied to a new project, and the original was archived. Some projects weren't moved, including projects you had archived.
+
+If we moved a project that had no active scan schedule, it arrived paused. Its owner, or anyone with the Full role on it, can click "Resume scans" if they have access to the repository. Resuming turns on continuous monitoring: Claude reviews all the code in the project and keeps reviewing it, charged at token cost. A project that had a schedule on normally started continuous monitoring by itself within a day or two after it moved, and is charged the same way. To stop it, the owner or anyone with the Full role can click "Pause scans" in the project's menu. Some arrived paused instead, for example when another project already covers the same code, so check yours.
+
+If for some reason one of your projects wasn't moved, contact your account team or Support.
 
 **Can I migrate my existing projects?**
 
-Yes, if you own the project. Open it and click "Migrate project", or click "Migrate your projects" on the Claude Security home page to migrate every project you own. Claude Security creates a new project, copies the findings to it, and archives the original. Members, excluded directories, scan history, and scheduled scans aren’t copied. Migrate project copies the project’s webhooks where it can and tells you what changes for them. GitHub Enterprise projects can't be migrated.
+The move to the new experience has ended. Most projects were moved automatically before the earlier version was retired. If one of your projects wasn't moved, contact your account team or Support, or create a new project for its repositories. A new project doesn't include findings from the earlier version. Setup and scans in a new project are charged at token cost.
+
+**What comes with a project when it moves?**
+
+Findings come with their status, and dismissed or fixed findings keep their note. The owner, members, and sharing come too where possible. Scan history, the scan schedule, links to fix pull requests, the date a finding was first found, and who dismissed it aren't copied. In the API, moved projects and findings have new IDs and are dated at the move, so a tool that imports findings may see them as new. A paused project has the status `paused`.
+
+**Why does a moved project have an owner or sharing I didn't expect?**
+
+A move normally keeps both. If the owner has left your organization, the project goes to someone it was shared with, or to an organization owner or admin. To change it, the owner or someone with "Manage all projects" clicks "Share", opens the role menu next to the new owner's name, and clicks "Transfer ownership". Members with "View all projects" can see moved projects that were private before, and their findings, even for repositories they can't access on GitHub.
+
+**What changes for my webhooks?**
+
+A project's webhooks are copied where possible. Slack webhooks need no change. Others get a new signing secret and Standard Webhooks signatures. A receiver that checks signatures refuses messages until you update it, and they're dropped after a few retries. Open Webhooks, click "Rotate signing secret", and copy the secret, which is shown once. Add it to your receiver with a Standard Webhooks check. Turn the webhook on if it's off, and click "Send test event". Scan completed events are no longer sent, and finding IDs are now strings. Organization-wide webhooks aren't copied: an organization owner can create them again on the Webhooks page, choosing "All shared projects".
 
 ### Continuous monitoring
 
@@ -149,7 +169,7 @@ Open the project’s Resources tab to edit the threat model and add documents su
 
 **Which models does Claude Security use?**
 
-Claude Security scans are powered by Claude Mythos model. Users receive findings without direct model access. Each project’s chat with Claude uses a model your team picks from the ones your organization allows. Certain subcomponents of Claude Security may use other models when Mythos-class reasoning is not required, for example to enumerate a project directory.
+Claude Security scans are powered by a Claude Mythos model. Users receive findings without direct model access. Each project’s chat with Claude uses a model your team picks from the ones your organization allows. Certain subcomponents of Claude Security may use other models when Mythos-class reasoning is not required, for example to enumerate a project directory.
 
 ### Findings and fixes
 
@@ -195,7 +215,7 @@ Create a webhook under Claude Security settings to push new-finding events into 
 
 **How do admins control who can use Claude Security?**
 
-Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
+A member on a custom role needs both the **Claude Security** and the **Claude Code** capabilities. While Claude Security is in beta, the "All generally available" capability setting doesn't include it. Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
 
 **How do I share a project, and what can each role do?**
 
@@ -213,11 +233,11 @@ You can set a separate spend limit for Claude Security. Open Usage in a project�
 
 **Is there a launch offer for the updated Claude Security?**
 
-Yes, eligible Claude Enterprise organizations receive free usage credits up to \$25,000 a month, for two months, through December 31, 2026. This appears as a credit in **Organization settings \> Usage**. Full **[launch offer terms](#h_07eed9f41c)** below.
+Yes, eligible Claude Enterprise organizations receive free usage credits up to \$25,000 a month, for two months, through December 31, 2026. For organizations that already had Claude Enterprise on October 21, 2026, the first month ends on November 21 at 00:00 UTC and the second on December 21 at 00:00 UTC. This appears as a credit in **Organization settings \> Usage**. Full **[launch offer terms](#h_07eed9f41c)** below.
 
 **Does the launch offer also apply to the old experience?**
 
-No, the launch offer only applies to projects created with the new experience.
+No. The launch offer applies to usage in the new experience, including projects that were moved to it. Scans that ran in the earlier version were charged as usual.
 
 ### Claude Security plugin for Claude Code
 

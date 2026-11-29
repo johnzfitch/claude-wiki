@@ -2,7 +2,7 @@
 title: "List Effective Spend Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/spend_limits/effective/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:17Z"
+fetched_at: "2026-11-26T06:26:04Z"
 tags: ["api"]
 ---
 
@@ -512,6 +512,16 @@ next_page: string or null
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
 List Effective Spend Limits
 
 cURL
@@ -525,6 +535,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limits/effective \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -561,6 +575,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

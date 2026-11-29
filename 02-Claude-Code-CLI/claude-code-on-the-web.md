@@ -2,8 +2,8 @@
 title: "Use Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-14T06:24:22Z"
-last_modified: "Sat, 14 Nov 2026 05:20:38 GMT"
+fetched_at: "2026-11-29T06:23:07Z"
+last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
 tags: ["authentication", "claude-code", "git", "github", "security"]
 ---
 
@@ -28,13 +28,12 @@ Back to top
   - [Review changes](#review-changes)
   - [Troubleshoot a missing file in the diff view](#troubleshoot-a-missing-file-in-the-diff-view)
   - [Manage context](#manage-context)
+  - [Use subagents and agent teams](#use-subagents-and-agent-teams)
   - [Plugin suggestions in the conversation](#plugin-suggestions-in-the-conversation)
   - [Add or remove a suggested plugin](#add-or-remove-a-suggested-plugin)
   - [Turn off plugin suggestions](#turn-off-plugin-suggestions)
   - [Take back a queued message](#take-back-a-queued-message)
   - [Share sessions](#share-sessions)
-  - [Share from an Enterprise or Team account](#share-from-an-enterprise-or-team-account)
-  - [Share from a Max, Ultra, or Pro account](#share-from-a-max-or-pro-account)
   - [Archive sessions](#archive-sessions)
   - [Find an archived session](#find-an-archived-session)
   - [Delete sessions](#delete-sessions)
@@ -65,13 +64,13 @@ Copy pageCopy page
 
 Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with premium seats or Chat + Claude Code seats. If [custom roles](https://support.claude.com/en/articles/13930452) govern your access, you also need a role with the cloud sessions permission to start sessions on Anthropic’s infrastructure from the browser, apps, or terminal. Ask an Owner to add it to one of your roles at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 
-A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine. By default it runs on infrastructure Anthropic manages, or on your organization’s [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) when routed there. The session keeps running after you close your laptop, and you can check on it or steer it from any device. It counts toward your plan’s usage limits alongside the rest of your Claude and Claude Code usage, and there’s no separate charge for the cloud VM. To let cloud sessions clone your code from GitHub and push branches, connect GitHub with one of the [GitHub connection methods](#github-authentication-options). If your repository is on GitLab, Bitbucket, or another host, see [Platform restrictions](#limitations) for what works. You can start a cloud session from any of these surfaces:
+A cloud session is a Claude Code session that runs on cloud infrastructure. By default it runs on infrastructure Anthropic manages, or on your organization’s [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) when routed there. The session keeps running after you close your laptop, and you can check on it or steer it from any device. It counts toward your plan’s usage limits alongside the rest of your Claude and Claude Code usage, and there’s no separate charge for the cloud VM. To let cloud sessions clone your code from GitHub and push branches, connect GitHub with one of the [GitHub connection methods](#github-authentication-options). If your repository is on GitLab, Bitbucket, or another host, see [Platform restrictions](#limitations) for what works. You can start a cloud session from any of these surfaces:
 
 - **Browser**: [claude.ai/code](https://claude.ai/code), also called Claude Code on the web
 - **Mobile**: the **Code** tab in the [Claude app](../16-Mobile-Desktop/mobile.md)
 - **Desktop app**: select an environment under **Cloud** in the environment selector when you [start a session](../16-Mobile-Desktop/desktop.md#run-long-running-tasks-in-the-cloud)
 - **Terminal**: [`claude --cloud`](#from-terminal-to-cloud)
-- **Cloud scheduled tasks**: [scheduled and triggered runs](web-scheduled-tasks.md) each run as a cloud session
+- **Cloud scheduled tasks**: [scheduled and triggered runs](code-claude-com-web-scheduled-tasks.md) each run as a cloud session
 
 Once you’re set up, use this page to move work between your terminal and the cloud, manage and share sessions, turn on auto-fix for pull requests, and troubleshoot.
 
@@ -122,7 +121,7 @@ An [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) tur
 
 These workflows require the [Claude Code CLI](../01-Getting-Started/quickstart.md) signed in to the same claude.ai account. You can start new cloud sessions from your terminal, or pull cloud sessions into your terminal to continue locally. Cloud sessions persist even if you close your laptop, and you can monitor them from anywhere including the Claude mobile app.
 
-From the CLI, session handoff is one-way: you can pull cloud sessions into your terminal with `--teleport`, but you can’t push an existing terminal session to the cloud. The `--cloud` flag with a task description creates a new cloud session for your current repository; with `-p` and a session ID or claude.ai/code URL it instead [queues a message into that existing session](claude-code-on-the-web.md#send-follow-ups-from-the-cli). The [Desktop app](../16-Mobile-Desktop/desktop.md#continue-in-another-surface) can send a local session in its Code tab to the cloud from its **Open in** menu.
+From the CLI, session handoff is one-way: you can pull cloud sessions into your terminal with `--teleport`, but you can’t push an existing terminal session to the cloud. The `--cloud` flag with a task description creates a new cloud session for your current repository. With `-p` and a session ID or claude.ai/code URL it instead [queues a message into that existing session](claude-code-on-the-web.md#send-follow-ups-from-the-cli).To send a local session from the Code tab of the [Desktop app](../16-Mobile-Desktop/desktop.md#continue-in-another-surface) to the cloud, select **Continue in cloud** in the session menu.
 
 ### [](#start-a-cloud-session-from-your-terminal)Start a cloud session from your terminal
 
@@ -220,13 +219,13 @@ Pass `--output-format json` for a machine-readable result: `{ok, session_id, url
 
 Pull a cloud session into your terminal using any of these:
 
-- **Using `--teleport`**: from the command line, run `claude --teleport` for an interactive session picker, or `claude --teleport <session-id>` to resume a specific session directly. If you have uncommitted changes, you’ll be prompted to stash them first. [`--resume`](sessions.md#resume-a-session) reopens a conversation from this machine’s local history and doesn’t list cloud sessions.
+- **Using `--teleport`**: from the command line, run `claude --teleport` for an interactive session picker, or `claude --teleport <session-id>` to resume a specific session directly. [`--resume`](sessions.md#resume-a-session) reopens a conversation from this machine’s local history and doesn’t list cloud sessions.
 - **Using `/teleport`**: inside an existing CLI session, run `/teleport` or `/tp` to open the same session picker without restarting Claude Code.
 - **From `/tasks`**: run `/tasks` to see your background sessions, then press `t` to teleport into one.
 - **From claude.ai/code**: select **Open in \> Terminal** from the session menu to copy a command you can paste into your terminal.
 - **From inside the cloud session**: type `/teleport` and Claude Code replies with the exact `claude --teleport <session-id>` command for that session, ready to run from a checkout of the repository.
 
-When you teleport a session, Claude verifies you’re in the correct repository, fetches and checks out the branch from the cloud session, and loads the conversation into your terminal.
+When you teleport a session, Claude verifies you’re in the correct repository and loads the conversation into your terminal. To get the session’s branch too, check the [requirements](#teleport-requirements) and run `claude --teleport`.
 
 If Claude Code has [compacted](context-window.md#what-survives-compaction) the cloud session, which it does automatically in a long session, the earlier messages it summarized aren’t copied to your terminal. Claude continues from the summary. To read the original messages, scroll up in the cloud session on claude.ai or in the Claude mobile app.
 
@@ -234,13 +233,13 @@ The terminal gets its own copy of the session: new work there stays local and do
 
 #### [](#teleport-requirements)Teleport requirements
 
-Teleport checks these requirements before resuming a session. If any requirement isn’t met, you’ll see an error or be prompted to resolve the issue.
+Check these requirements before you teleport a session.
 
 | Requirement | Details |
 |----|----|
-| Clean git state | Your working directory must have no uncommitted changes. Teleport prompts you to stash changes if needed. |
+| Clean git state | Commit your changes first, or stash them when Teleport prompts you. |
 | Correct repository | You must run `--teleport` from a checkout of the same repository, not a fork. If you run it from a checkout of a different repository, Claude Code shows an error that names both the session’s repository and your checkout’s. If Claude Code can’t parse your remote into a hostname, for example an SSH host alias like `git@work:owner/repo.git`, it asks you to confirm, and accepts the checkout when the remote’s owner and repository name match the session’s repository. |
-| Branch available | The branch from the cloud session must have been pushed to the remote. Teleport automatically fetches and checks it out. |
+| Branch available | The branch from the cloud session must have been pushed to the remote. If `claude --teleport` prints `was not checked out`, stop any commands Claude is still running in your checkout, then run the git commands it prints in your own terminal. |
 | Same account | You must be authenticated to the same claude.ai account used in the cloud session. |
 
 When teleport fetches the session’s branch, the fetch never waits for input in your terminal. If git or ssh would ask for a password, a key passphrase, or confirmation of a new SSH host, the fetch fails, and the checkout then works only if your local clone already has the branch. For the two SSH cases, load your key into `ssh-agent` and run `git fetch` once by hand first to record the host.
@@ -251,7 +250,7 @@ Teleport requires claude.ai subscription authentication. Find the case that matc
 
 - **You’re signed in with an API key or Console account**: run `claude auth login` in your shell, then sign in with claude.ai
 - **The error names your provider**: cloud sessions aren’t available through third-party providers. See the [error table](#errors-when-sending-to-a-cloud-session)
-- **You’re already signed in via claude.ai**: your organization may have disabled cloud sessions
+- **You sign in to claude.ai through an organization**: ask an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) whether [cloud sessions are turned on](errors.md#cloud-sessions-are-disabled-by-your-organizations-policy)
 
 ## [](#work-with-sessions)Work with sessions
 
@@ -268,8 +267,8 @@ You pick a cloud session’s [permission mode](permission-modes.md) from the [mo
 
 After Claude pushes its changes to a branch, the **Changes** card in the panel beside the chat shows the lines added and removed, such as `+42 -18`. Click the line counts on the **Changes** card to open the diff view.
 
-- You can also click **Changes** in the session’s title bar, or in the bar’s **⋮** menu.
-- To show the panel when it’s hidden, click the **Show session rail** icon in the session’s title bar, or in the bar’s **⋮** menu.
+- To show the panel when it’s hidden, click **Activity panel** or **Show session rail** in the session’s title bar, or **Show session rail** in the bar’s **⋮** menu.
+- You can also [open **Changes** as a pane](../16-Mobile-Desktop/desktop.md#arrange-your-workspace).
 
 In the diff view, you can comment on lines and compare against another branch:
 
@@ -292,11 +291,11 @@ To add a missing change to the list, ask Claude to commit and push.
 
 ### [](#manage-context)Manage context
 
-Cloud sessions support [built-in commands](commands.md) that produce text output. Commands that only run in the terminal interface, such as `/plugin` or `/resume`, aren’t available. Commands that open a picker or panel in the terminal behave differently in cloud sessions:
+Cloud sessions support [built-in commands](commands.md) that produce text output. Commands that only run in the terminal interface, such as `/resume`, aren’t available. Commands that open a picker or panel in the terminal behave differently in cloud sessions:
 
 - **`/model`, `/effort`, `/color`, and `/rename`**: pass the value as an argument, for example `/model sonnet`, instead of opening the terminal picker or slider. The argument forms follow each command’s [availability notes](commands.md#all-commands).
 - **`/fast`**: toggles [fast mode](fast-mode.md#use-fast-mode-in-cloud-sessions) for the session when fast mode is [available on your account](fast-mode.md#requirements). Requires Claude Code v2.1.271 or later in the session’s environment.
-- **`/config`**: in your browser at claude.ai/code, opens **Settings \> Code** or **Settings \> Claude Code** instead of setting a value. To change a setting for a cloud session, set an [environment variable](cloud-environments.md#set-environment-variables) on the environment. In a session with one repository outside a [project](claude-projects.md)’s threads, commit the key to that repository’s `.claude/settings.json` instead. [Settings in cloud sessions](settings.md#settings-in-cloud-sessions) lists what each session reads.
+- **`/config`**: in your browser at claude.ai/code, opens **Settings \> Code** instead of setting a value. To change a setting for a cloud session, set an [environment variable](cloud-environments.md#set-environment-variables) on the environment. In a session with one repository outside a [project](claude-projects.md)’s threads, commit the key to that repository’s `.claude/settings.json` instead. [Settings in cloud sessions](settings.md#settings-in-cloud-sessions) lists what each session reads.
 
 For context management in a cloud session outside a [project’s threads](claude-projects.md#choose-models-and-let-claude-manage-context):
 
@@ -306,11 +305,15 @@ For context management in a cloud session outside a [project’s threads](claude
 | `/context` | Yes | Shows what’s currently in the context window |
 | `/clear` | Yes | Starts a fresh conversation with empty context in the same cloud session |
 
-Auto-compaction runs automatically when the context window approaches capacity. Cloud sessions set [`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`](env-vars.md) themselves, so compaction triggers partway through the [auto-compact window](model-config.md#set-the-auto-compact-window) rather than when the window fills. That value overrides one you add in your [environment variables](cloud-environments.md#set-environment-variables), so adding the variable there doesn’t change when compaction triggers. To change the auto-compact window instead, set [`CLAUDE_CODE_AUTO_COMPACT_WINDOW`](env-vars.md) in your environment variables, or run [`/autocompact`](commands.md#all-commands) with a token count in a session where the variable isn’t set. [Subagents](../09-Agents-Patterns/sub-agents.md) work the same way they do locally. Claude can spawn them with the Agent tool to offload research or parallel work into a separate context window, keeping the main conversation lighter. Outside a [project](claude-projects.md#what-threads-pick-up-from-your-repositories)’s threads, subagents defined in your repo’s `.claude/agents/` load automatically. [Agent teams](../09-Agents-Patterns/agent-teams.md) are off by default but can be enabled by adding `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to your [environment variables](cloud-environments.md#set-environment-variables).
+Auto-compaction runs automatically when the context window approaches capacity. Cloud sessions set [`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`](env-vars.md) themselves, so compaction triggers partway through the [auto-compact window](model-config.md#set-the-auto-compact-window) rather than when the window fills. That value overrides one you add in your [environment variables](cloud-environments.md#set-environment-variables), so adding the variable there doesn’t change when compaction triggers. To change the auto-compact window instead, set [`CLAUDE_CODE_AUTO_COMPACT_WINDOW`](env-vars.md) in your environment variables, or run [`/autocompact`](commands.md#all-commands) with a token count in a session where the variable isn’t set.
+
+#### [](#use-subagents-and-agent-teams)Use subagents and agent teams
+
+[Subagents](../09-Agents-Patterns/sub-agents.md) work the same way they do locally. Claude can spawn them with the Agent tool to offload research or parallel work into a separate context window, keeping the main conversation lighter. Subagents defined in your repo’s `.claude/agents/` load automatically. For a project, check [which threads load them](claude-projects.md#what-threads-pick-up-from-your-repositories). [Agent teams](../09-Agents-Patterns/agent-teams.md) are off by default but can be enabled by adding `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to your [environment variables](cloud-environments.md#set-environment-variables).
 
 ### [](#plugin-suggestions-in-the-conversation)Plugin suggestions in the conversation
 
-A card in the conversation that lists one or more [plugins](../08-Plugins-Skills/plugins-overview.md), with an **Add** button, means Claude is suggesting plugins for your task. Claude can make these suggestions without you asking. You don’t have to respond, and Claude carries on with the task either way.
+A card in the conversation that lists one or more [plugins](../08-Plugins-Skills/plugins.md), with an **Add** button, means Claude is suggesting plugins for your task. Claude can make these suggestions without you asking. You don’t have to respond, and Claude carries on with the task either way.
 
 #### [](#add-or-remove-a-suggested-plugin)Add or remove a suggested plugin
 
@@ -336,27 +339,7 @@ If you send a message while Claude is working, the message queues until Claude r
 
 ### [](#share-sessions)Share sessions
 
-To share a session, toggle its visibility according to the account types below. After that, share the session link as-is. Recipients see the latest state when they open the link, but their view doesn’t update in real time.
-
-#### [](#share-from-an-enterprise-or-team-account)Share from an Enterprise or Team account
-
-Sharing works as follows for Enterprise and Team accounts:
-
-- **Visibility options**: **Private** and **Team**. Team visibility makes the session visible to other members of your claude.ai organization
-- **Repository access**: verification is enabled by default, based on the GitHub account connected to the recipient’s account
-- **Your name**: your account’s display name is visible to all recipients with access
-- **Slack sessions**: [Claude in Slack](../14-Connectors/slack.md) sessions are automatically shared with Team visibility
-
-#### [](#share-from-a-max-or-pro-account)Share from a Max, Ultra, or Pro account
-
-- **Visibility options**: **Private** and **Public**. Public visibility makes the session visible to any user logged into claude.ai
-- **Repository access**: verification isn’t enabled by default
-- **Sensitive content**: check your session before sharing. Sessions may contain code and credentials from private GitHub repositories
-
-To require recipients to have repository access, or to hide your name from shared sessions, open Settings on claude.ai, then:
-
-- **If the Settings menu shows Code instead of Claude Code**: go to [**Privacy**](https://claude.ai/settings/data-privacy-controls), which has these settings
-- **Otherwise**: go to [**Claude Code \> Sharing settings**](https://claude.ai/settings/claude-code)
+See [Share a cloud or Remote Control session](share-sessions.md) for how to share a session by link, what recipients can read, and how to stop sharing.
 
 ### [](#archive-sessions)Archive sessions
 
@@ -389,7 +372,7 @@ There are a few ways to turn on auto-fix depending on where the PR came from and
 - **From the mobile app**: tell Claude to auto-fix the PR, for example “watch this PR and fix any CI failures or review comments”
 - **Any existing PR**: paste the PR URL into a session and tell Claude to auto-fix it
 
-To stop monitoring, turn off **Auto-fix** in the pull request’s **⋮** menu in the session’s [**Changes** card](#review-changes), or tell Claude to stop watching the PR.
+To stop monitoring, turn off **Auto-fix** in the pull request’s **⋮** menu in the session’s [**Changes** card](#review-changes), or tell Claude to stop watching the PR. In a repository where PR Steward works on your pull requests, the **Auto-fix** toggle is unavailable. A request to auto-fix a pull request that PR Steward is watching fails. See [Auto-fix is unavailable](pr-steward-troubleshooting.md#auto-fix-is-unavailable).
 
 ### [](#how-claude-responds-to-pr-activity)How Claude responds to PR activity
 
@@ -404,13 +387,11 @@ If your repository uses comment-triggered automation such as Atlantis, Terraform
 
 ## [](#security-and-isolation)Security and isolation
 
-Each cloud session is separated from your machine and from other sessions through several layers:
+By default, a cloud session runs its shell commands and file edits in an isolated, Anthropic-managed VM. Sessions your organization routes to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) run on your own infrastructure instead, where isolation is your deployment’s responsibility.
 
-- **Isolated virtual machines**: each session runs in an isolated, Anthropic-managed VM. Sessions your organization routes to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) run on your own infrastructure instead, where isolation is your deployment’s responsibility
 - **Network access controls**: in Anthropic-hosted environments, network access is limited by default and can be disabled. See [Network access](cloud-environments.md#network-access) for the access levels, the [default allowed domains](cloud-environments.md#default-allowed-domains), and the traffic that doesn’t go through the allowlist. In a self-hosted environment, you restrict session egress at your own network boundary. When running with network access disabled, Claude Code can still communicate with the Anthropic API, which may allow data to exit the VM.
 - **Credential protection**: in Anthropic-hosted environments, git credentials and signing keys stay outside the sandbox, and a proxy authenticates on the session’s behalf with scoped credentials. In a self-hosted environment, your deployment supplies git credentials; see [Configure git](../13-Enterprise-Admin/self-hosted-environments-deploy.md#configure-git)
 - **Network secrets**: in Anthropic-hosted environments, keys you [add to a cloud environment](cloud-environments.md#add-network-secrets) stay outside the sandbox the same way, attached to matching requests after they leave the session. A self-hosted environment doesn’t have network secrets
-- **Secure analysis**: code is analyzed and modified within the session’s isolated environment before creating PRs
 
 ## [](#troubleshooting)Troubleshooting
 
@@ -442,9 +423,9 @@ Your prompt is back in the box you sent it from.
 - `Unable to get organization UUID`
 - `` Cloud sessions need a claude.ai sign-in. Run `claude auth login` (or /login in a local session), then try again. ``
 - `` Cloud sessions aren't available with this Console sign-in. They need a claude.ai sign-in. Run `claude auth login` (or /login in a local session), then try again. ``
-- `Error loading Claude Code sessions` in the session picker, when you run `claude --teleport` without a session ID
+- `Couldn't load cloud sessions` in the session picker, when you run `claude --teleport` without a session ID. Before v2.1.328, it read `Couldn't load Claude Code sessions` or `Error loading Claude Code sessions`
 
-Run [`claude auth login`](cli-reference.md#cli-commands) in your shell to sign in with your claude.ai account, then retry the command. Inside a running session, `/login` does the same. If the error names your provider instead, see the [error table](#errors-when-sending-to-a-cloud-session): cloud sessions aren’t available through third-party providers. From v2.1.274 through v2.1.289, the sign-in message read `Claude Code cloud sessions require authentication with a Claude.ai account. API key authentication is not sufficient. Please run /login to authenticate, or check your authentication status with /status.`
+Run [`claude auth login`](cli-reference.md#cli-commands) in your shell to sign in with your claude.ai account, then retry the command. Inside a running session, `/login` does the same. If the error names your provider instead, see the [error table](#errors-when-sending-to-a-cloud-session): cloud sessions aren’t available through third-party providers.
 
 ### [](#branch-is-not-on-github)Branch is not on GitHub
 
@@ -471,13 +452,14 @@ These errors come from running `claude` with [`--cloud <session-id>`](#send-foll
 | `Attaching to an existing cloud session is not enabled for your account.` | You ran `--cloud <session-id>` without `-p`. Send the message with `claude -p "your message" --cloud <session-id>`. |
 | `Session not found: <id>` | The ID or URL doesn’t match a session you can access. Check it against the session’s claude.ai/code URL. |
 | `cloud session <id> is archived and cannot accept new messages` | The session has been archived. Start a new session instead. |
+| `--fork-session can't fork a cloud session, so nothing was opened or sent.` | To message the existing cloud session, run `claude -p "your message" --cloud <session-id>` without `--fork-session`. |
 
 ### [](#environment-expired)Environment expired
 
 Cloud sessions stop after a period of inactivity and the session’s VM is reclaimed. A session counts as inactive while it waits for you to approve an [MCP connector](cloud-environments.md#network-access) tool call or to sign in to an MCP server, and it can expire during that wait. Reopen the session from [claude.ai/code](https://claude.ai/code) to provision a fresh VM:
 
-- **Restored**: your conversation history
-- **Not restored**: background work that was still running or pending when the VM was reclaimed, including:
+- **Restored**: your conversation history, and tracking of [MCP tasks](../06-MCP-Tools/General/mcp.md#mcp-task-results-in-the-cloud) still running on a connector
+- **Not restored**: other background work that was still running or pending when the VM was reclaimed, including:
   - **Shell commands**: Claude Code tells Claude which commands stopped. Ask Claude to rerun the ones you still need.
   - **Subagents**: Claude Code tells Claude which subagents stopped, and which of those can be [resumed](../09-Agents-Patterns/sub-agents.md#resume-subagents) instead of started over. Ask Claude to continue their work.
   - **Session-scoped scheduled tasks**: tasks you [scheduled in the session](scheduled-tasks.md) and a `/loop` waiting for its next iteration don’t carry over to the reopened session. Ask Claude to schedule the tasks again, or run `/loop` again to restart the loop.
@@ -497,9 +479,15 @@ Before relying on cloud sessions for a workflow, account for these constraints:
 - [Cloud environments](cloud-environments.md): configure network access, environment variables, and setup scripts for cloud sessions
 - [Projects](claude-projects.md): one conversation where Claude coordinates parallel cloud sessions on your repositories and reports back
 - [Ultrareview](ultrareview.md): run a deep multi-agent code review in a cloud sandbox
-- [Cloud scheduled tasks](web-scheduled-tasks.md): automate work on a schedule, via API call, or in response to GitHub events
+- [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md): automate work on a schedule, via API call, or in response to GitHub events
 - [Hooks configuration](../07-Hooks/hooks.md): run scripts at session lifecycle events
 - [All settings](settings-reference.md): all configuration options
 - [Security](../13-Enterprise-Admin/security.md): isolation guarantees and data handling
 - [Data usage](../13-Enterprise-Admin/data-usage.md): what Anthropic retains from cloud sessions
 - [Claude Tag](https://claude.com/docs/claude-tag/overview): an organization-managed @Claude in Slack that runs on the same cloud infrastructure
+
+
+Get started
+
+
+Share sessions

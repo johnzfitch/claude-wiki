@@ -2,7 +2,7 @@
 title: "Use WIF with SPIFFE - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/spiffe"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:40Z"
+fetched_at: "2026-11-28T06:36:47Z"
 tags: ["api"]
 ---
 
@@ -73,7 +73,7 @@ server.conf
 
 
 
-``` inline-block
+```
 server {
     trust_domain         = "prod.example.com"
     jwt_issuer           = "https://oidc-discovery.prod.example.com"
@@ -88,7 +88,7 @@ oidc-discovery-provider.conf
 
 
 
-``` inline-block
+```
 domains = ["oidc-discovery.prod.example.com"]
 
 server_api {
@@ -135,7 +135,7 @@ helper.conf
 
 
 
-``` inline-block
+```
 agent_address = "/run/spire/sockets/agent.sock"
 # The JWT-SVID file is written under cert_dir
 cert_dir      = "/var/run/secrets/anthropic.com"

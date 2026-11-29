@@ -2,7 +2,7 @@
 title: "Using the Synapse.org Connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614798-using-the-synapse-org-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-11-18T06:27:48Z"
+fetched_at: "2026-11-29T06:23:15Z"
 tags: ["connectors"]
 ---
 
@@ -33,15 +33,13 @@ More details on accessing the integration can be found in [Synapse’s MCP Serve
 
 **For Organization Owners (Team and Enterprise)**
 
-1.  Navigate to Admin settings \> Connectors
-2.  Click "Browse connectors"
-3.  Click “**Synapse.org**”
-4.  Click “Add to your team”
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
+2.  Use the Add button to browse all available connectors, then find **Synapse.org** and add it for your team
 
 **For Individual Claude Users**
 
-1.  Navigate to Settings \> Connectors
-2.  Click “Connect”
+1.  Open [Synapse.org in the connectors directory(opens in new tab)](https://claude.ai/directory/synapse-org)
+2.  Connect it to Claude
 3.  Follow the instructions to authenticate with your Synapse.org account
 
 Learn about [finding and connecting tools(opens in new tab)](browse-skills-connectors-and-plugins-in-one-directory.md) in Claude.

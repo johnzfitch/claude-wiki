@@ -2,9 +2,9 @@
 title: "Sampling - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/2026-07-28/client/sampling"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:32:01Z"
-last_modified: "Mon, 09 Nov 2026 22:53:23 GMT"
-tags: ["mcp", "mcp-spec"]
+fetched_at: "2026-11-25T06:24:36Z"
+last_modified: "Tue, 24 Nov 2026 21:55:04 GMT"
+tags: ["api", "mcp", "mcp-spec", "security"]
 ---
 
 ## On this page
@@ -31,6 +31,8 @@ Back to top
   - [Text Content](#text-content)
   - [Image Content](#image-content)
   - [Audio Content](#audio-content)
+  - [Tool Use Content](#tool-use-content)
+  - [Tool Result Content](#tool-result-content)
   - [Model Preferences](#model-preferences)
   - [Capability Priorities](#capability-priorities)
   - [Model Hints](#model-hints)
@@ -53,10 +55,7 @@ Copy pageCopy page
 
 The Model Context Protocol (MCP) provides a standardized way for servers to request LLM sampling (“completions” or “generations”) from language models via clients. This flow allows clients to maintain control over model access, selection, and permissions while enabling servers to leverage AI capabilities—with no server API keys necessary. Servers can request text, audio, or image-based interactions and optionally include context from MCP servers in their prompts.
 
-
-[​](#user-interaction-model)
-
-User Interaction Model
+## [](#user-interaction-model)User Interaction Model
 
 Sampling in MCP allows servers to implement agentic behaviors, by enabling LLM calls to occur *nested* inside other MCP server features. Implementations are free to expose sampling through any interface pattern that suits their needs—the protocol itself does not mandate any specific user interaction model.
 
@@ -66,17 +65,11 @@ For trust & safety and security, there **SHOULD** always be a human in the loop 
 - Allow users to view and edit prompts before sending
 - Present generated responses for review before delivery
 
-
-[​](#tools-in-sampling)
-
-Tools in Sampling
+## [](#tools-in-sampling)Tools in Sampling
 
 Servers can request that the client’s LLM use tools during sampling by providing a `tools` array and optional `toolChoice` configuration in their sampling requests. The tool definitions in the `tools` array are scoped to the sampling request — they don’t need to correspond to registered tools. This enables servers to implement agentic behaviors where the LLM can call specially designated tools, receive results, and continue the conversation - all within a single sampling request flow. Clients **MUST** declare support for tool use via the `sampling.tools` capability to receive tool-enabled sampling requests. Servers **MUST NOT** send tool-enabled sampling requests to Clients that have not declared support for tool use via the `sampling.tools` capability.
 
-
-[​](#capabilities)
-
-Capabilities
+## [](#capabilities)Capabilities
 
 Clients that support sampling **MUST** declare the `sampling` capability in `_meta.io.modelcontextprotocol/clientCapabilities` on each request: **Basic sampling:**
 
@@ -120,15 +113,9 @@ Clients that support sampling **MUST** declare the `sampling` capability in `_me
 
 The `includeContext` parameter values `"thisServer"` and `"allServers"` are deprecated under the [feature lifecycle policy](../Community/community-feature-lifecycle.md#deprecating-a-feature) ([SEP-2596](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2596)); they will be removed no later than the Sampling feature itself. Servers **SHOULD** avoid using these values (e.g. can just omit `includeContext` since it defaults to `"none"`), and **SHOULD NOT** use them unless the client declares `sampling.context` capability. See the [deprecated features registry](2026-07-28-deprecated.md).
 
+## [](#protocol-messages)Protocol Messages
 
-[​](#protocol-messages)
-
-Protocol Messages
-
-
-[​](#creating-messages)
-
-Creating Messages
+### [](#creating-messages)Creating Messages
 
 To request a language model generation during the processing of a client request, servers send an `InputRequiredResult` containing a `sampling/createMessage` request: **Input request (delivered inside [`InputRequiredResult.inputRequests`](draft-basic-patterns-mrtr.md#inputrequests)):**
 
@@ -157,7 +144,6 @@ To request a language model generation during the processing of a client request
     },
     "temperature": 0.1,
     "systemPrompt": "You are a helpful assistant.",
-    "includeContext": "thisServer",
     "maxTokens": 100
   }
 }
@@ -177,10 +163,7 @@ To request a language model generation during the processing of a client request
 }
 ```
 
-
-[​](#sampling-with-tools)
-
-Sampling with Tools
+### [](#sampling-with-tools)Sampling with Tools
 
 The following diagram illustrates the complete flow of sampling with tools, including the multi-turn tool loop: To request LLM generation with tool use capabilities, servers include `tools` and optionally `toolChoice` in the request: **Input request (Server -\> Client, delivered inside `InputRequiredResult.inputRequests`):**
 
@@ -249,10 +232,7 @@ The following diagram illustrates the complete flow of sampling with tools, incl
 }
 ```
 
-
-[​](#multi-turn-tool-loop)
-
-Multi-turn Tool Loop
+### [](#multi-turn-tool-loop)Multi-turn Tool Loop
 
 After receiving tool use requests from the LLM, the server typically:
 
@@ -350,15 +330,9 @@ After receiving tool use requests from the LLM, the server typically:
 }
 ```
 
+## [](#message-content-constraints)Message Content Constraints
 
-[​](#message-content-constraints)
-
-Message Content Constraints
-
-
-[​](#tool-result-messages)
-
-Tool Result Messages
+### [](#tool-result-messages)Tool Result Messages
 
 When a user message contains tool results (type: “tool_result”), it **MUST** contain ONLY tool results. Mixing tool results with other content types (text, image, audio) in the same message is not allowed. This constraint ensures compatibility with provider APIs that use dedicated roles for tool results (e.g., OpenAI’s “tool” role, Gemini’s “function” role). **Valid - single tool result:**
 
@@ -412,10 +386,7 @@ When a user message contains tool results (type: “tool_result”), it **MUST**
 }
 ```
 
-
-[​](#tool-use-and-result-balance)
-
-Tool Use and Result Balance
+### [](#tool-use-and-result-balance)Tool Use and Result Balance
 
 When using tool use in sampling, every assistant message containing `ToolUseContent` blocks **MUST** be followed by a user message that consists entirely of `ToolResultContent` blocks, with each tool use (e.g. with `id: $id`) matched by a corresponding tool result (with `toolUseId: $id`), before any other message. This requirement ensures:
 
@@ -437,24 +408,15 @@ When using tool use in sampling, every assistant message containing `ToolUseCont
 3.  User message: `ToolResultContent` (`toolUseId: "call_abc123", content: "18°C, partly cloudy"`) ← Missing result for call_def456
 4.  Assistant message: Text response (invalid - not all tool uses were resolved)
 
-
-[​](#cross-api-compatibility)
-
-Cross-API Compatibility
+## [](#cross-api-compatibility)Cross-API Compatibility
 
 The sampling specification is designed to work across multiple LLM provider APIs (Claude, OpenAI, Gemini, etc.). Key design decisions for compatibility:
 
-
-[​](#message-roles)
-
-Message Roles
+### [](#message-roles)Message Roles
 
 MCP uses two roles: “user” and “assistant”. Tool use requests are sent in CreateMessageResult with the “assistant” role. Tool results are sent back in messages with the “user” role. Messages with tool results cannot contain other kinds of content.
 
-
-[​](#tool-choice-modes)
-
-Tool Choice Modes
+### [](#tool-choice-modes)Tool Choice Modes
 
 `CreateMessageRequest.params.toolChoice` controls the tool use ability of the model:
 
@@ -462,10 +424,7 @@ Tool Choice Modes
 - `{mode: "required"}`: Model MUST use at least one tool before completing
 - `{mode: "none"}`: Model MUST NOT use any tools
 
-
-[​](#parallel-tool-use)
-
-Parallel Tool Use
+### [](#parallel-tool-use)Parallel Tool Use
 
 MCP allows models to make multiple tool use requests in parallel (returning an array of `ToolUseContent`). All major provider APIs support this:
 
@@ -475,27 +434,15 @@ MCP allows models to make multiple tool use requests in parallel (returning an a
 
 Implementations wrapping providers that support disabling parallel tool use MAY expose this as an extension, but it is not part of the core MCP specification.
 
+## [](#message-flow)Message Flow
 
-[​](#message-flow)
+## [](#data-types)Data Types
 
-Message Flow
+### [](#messages)Messages
 
+Sampling messages **MUST** contain a `role` field of `"user"` or `"assistant"`; and a `content` field representing the message data. The list of messages in a sampling request **SHOULD NOT** be retained between separate requests. The `content` field contains a single content block or an array of content blocks. Each block is one of the following types, subject to the [message content constraints](#message-content-constraints):
 
-[​](#data-types)
-
-Data Types
-
-
-[​](#messages)
-
-Messages
-
-Sampling messages **MUST** contain a `role` field of `"user"` or `"assistant"`; and a `content` field representing the message data. The list of messages in a sampling request **SHOULD NOT** be retained between separate requests. The `content` field can contain:
-
-
-[​](#text-content)
-
-Text Content
+#### [](#text-content)Text Content
 
 ```python
 {
@@ -504,10 +451,7 @@ Text Content
 }
 ```
 
-
-[​](#image-content)
-
-Image Content
+#### [](#image-content)Image Content
 
 ```python
 {
@@ -517,10 +461,7 @@ Image Content
 }
 ```
 
-
-[​](#audio-content)
-
-Audio Content
+#### [](#audio-content)Audio Content
 
 ```python
 {
@@ -530,17 +471,37 @@ Audio Content
 }
 ```
 
+#### [](#tool-use-content)Tool Use Content
 
-[​](#model-preferences)
+```python
+{
+  "type": "tool_use",
+  "id": "call_abc123",
+  "name": "get_weather",
+  "input": { "city": "Paris" }
+}
+```
 
-Model Preferences
+#### [](#tool-result-content)Tool Result Content
+
+```python
+{
+  "type": "tool_result",
+  "toolUseId": "call_abc123",
+  "content": [
+    {
+      "type": "text",
+      "text": "Weather in Paris: 18°C, partly cloudy"
+    }
+  ]
+}
+```
+
+### [](#model-preferences)Model Preferences
 
 Model selection in MCP requires careful abstraction since servers and clients may use different AI providers with distinct model offerings. A server cannot simply request a specific model by name since the client may not have access to that exact model or may prefer to use a different provider’s equivalent model. To solve this, MCP implements a preference system that combines abstract capability priorities with optional model hints:
 
-
-[​](#capability-priorities)
-
-Capability Priorities
+#### [](#capability-priorities)Capability Priorities
 
 Servers express their needs through three normalized priority values (0-1):
 
@@ -548,10 +509,7 @@ Servers express their needs through three normalized priority values (0-1):
 - `speedPriority`: How important is low latency? Higher values prefer faster models.
 - `intelligencePriority`: How important are advanced capabilities? Higher values prefer more capable models.
 
-
-[​](#model-hints)
-
-Model Hints
+#### [](#model-hints)Model Hints
 
 While priorities help select models based on characteristics, `hints` allow servers to suggest specific models or model families:
 
@@ -576,19 +534,13 @@ For example:
 
 The client processes these preferences to select an appropriate model from its available options. For instance, if the client doesn’t have access to Claude models but has Gemini, it might map the sonnet hint to `gemini-1.5-pro` based on similar capabilities.
 
-
-[​](#system-prompt)
-
-System Prompt
+### [](#system-prompt)System Prompt
 
 The optional `systemPrompt` field allows servers to request a specific system prompt. The client **MAY** modify or ignore this field without communicating this to the server.
 
+### [](#context-inclusion)Context Inclusion
 
-[​](#context-inclusion)
-
-Context Inclusion
-
-The `includeContext` parameter specifies what context information the client is expected to include in its response:
+The `includeContext` parameter requests that the client attach context information to the prompt:
 
 - `"none"`: No additional context.
 - `"thisServer"`: Include context from the requesting server.
@@ -596,10 +548,7 @@ The `includeContext` parameter specifies what context information the client is 
 
 The `"thisServer"` and `"allServers"` values are deprecated; see [Capabilities](#capabilities). The client **MAY** modify or ignore this field without communicating this to the server. For example, a client could determine that respecting this field in a particular request would require sharing sensitive information with a server, and constrain its response accordingly.
 
-
-[​](#sampling-parameters)
-
-Sampling Parameters
+### [](#sampling-parameters)Sampling Parameters
 
 LLM sampling can be fine-tuned with the following parameters:
 
@@ -610,10 +559,7 @@ LLM sampling can be fine-tuned with the following parameters:
 
 The client **MUST** respect the `maxTokens` parameter. The client **MAY** modify or ignore `temperature`, `stopSequences` and `metadata`. For example, a client could use a model that does not support one or more of these parameters, and would therefore be unable to leverage them.
 
-
-[​](#result-fields)
-
-Result Fields
+### [](#result-fields)Result Fields
 
 Sampling results will contain the following fields:
 
@@ -630,17 +576,11 @@ Sampling results will contain the following fields:
   - `"maxTokens"`: The token limit was reached.
   - `"toolUse"`: The model wants to use one or more tools.
 
-
-[​](#error-handling)
-
-Error Handling
+## [](#error-handling)Error Handling
 
 If an error occurs or the user declines the sampling request, the client does not need to replay the initial call with an error message, as the server is not waiting for a response with the `InputRequiredResult` pattern.
 
-
-[​](#security-considerations)
-
-Security Considerations
+## [](#security-considerations)Security Considerations
 
 1.  Clients **SHOULD** implement user approval controls
 2.  Both parties **SHOULD** validate message content

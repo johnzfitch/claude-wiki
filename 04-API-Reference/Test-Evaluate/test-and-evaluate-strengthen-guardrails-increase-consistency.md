@@ -2,7 +2,7 @@
 title: "Increase output consistency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-11-13T06:36:54Z"
+fetched_at: "2026-11-28T06:37:39Z"
 tags: ["api", "prompting"]
 ---
 
@@ -38,7 +38,7 @@ User
 
 
 
-``` block
+```
 You're a Customer Insights AI. Analyze this feedback and output in JSON format with keys: "sentiment" (positive/negative/neutral), "key_issues" (list), and "action_items" (list of dicts with "team" and "task").
 
 "I've been a loyal user for 3 years, but the recent UI update is a disaster. Finding basic features is now a scavenger hunt. Plus, the new 'premium' pricing is outrageous. I'm considering switching unless this is fixed ASAP."
@@ -91,7 +91,7 @@ User
 
 
 
-``` block
+```
 You're an insightful Sales Intelligence AI. Generate today's sales report.
 
 Structure the report like this:
@@ -291,7 +291,7 @@ User
 
 
 
-``` block
+```
 You're our IT Support AI that draws on knowledge base data. Here are entries from your knowledge base:
 
 <kb>
@@ -324,7 +324,7 @@ Assistant
 
 
 
-``` block
+```
 Understood. I'll use the knowledge base for consistent responses. Let's test with a couple of scenarios.
 
 User: Hey, I can't log into my email. I think I forgot my password.
@@ -386,7 +386,7 @@ User
 
 
 
-``` block
+```
 Here is the user query for you to respond to:
 <user_query>
 {{USER_QUERY}}

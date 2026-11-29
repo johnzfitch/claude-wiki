@@ -2,7 +2,7 @@
 title: "Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:33:54Z"
+fetched_at: "2026-11-28T06:35:23Z"
 tags: ["api", "authentication", "bedrock", "sdk"]
 ---
 
@@ -73,19 +73,52 @@ For identity-federated access with a 12-hour maximum session:
 
 ### Bearer tokens
 
-For short-term access without IAM roles (12-hour maximum, least preferred):
+A bearer token lets you call the endpoint without signing requests with AWS credentials. AWS calls this token an Amazon Bedrock API key. AWS recommends signing with temporary AWS credentials whenever possible, so bearer tokens are the least preferred of the three authentication paths. Use a bearer token when your software can’t sign requests.
+
+Bearer tokens come in two types:
+
+| Aspect | Short-term | Long-term |
+|----|----|----|
+| **Lifetime** | Up to 12 hours, or until the AWS session that generated it ends, whichever comes first | Until its expiration date. If it has none, it never expires. |
+| **Permissions** | Those of the IAM identity that generated it | Those of the IAM user that it belongs to |
+| **Notes** | Works only in the AWS region where you generate it | Recommended by AWS only for exploration |
+
+For either type, the IAM identity whose permissions the token carries needs the `bedrock-mantle:CallWithBearerToken` and `bedrock-mantle:CreateInference` permissions.
+
+To use a bearer token:
 
 1.  1
 
-    ### Admin: restrict token types
+    ### Generate the token
 
-    Block long-term keys by attaching a policy that denies `bedrock:CallWithBearerToken` unless the `bedrock:BearerTokenType` condition matches a short-term token.
+    Generate either type in the Amazon Bedrock console. You can also generate a short-term token with one of AWS’s token generator libraries. For instructions, see [API keys](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html) in the Amazon Bedrock User Guide.
 
 2.  2
 
-    ### Developer: mint a token
+    ### Send the token
 
-    Use the `aws-bedrock-token-generator` CLI to mint a bearer token. Pass it in the `x-api-key` header on each request.
+    How you send the token depends on how you call the endpoint:
+
+    - **With the SDK:** Set the `AWS_BEARER_TOKEN_BEDROCK` environment variable. For how the client finds credentials, see [Making your first request](#making-your-first-request).
+    - **With direct HTTP requests:** Instead of signing each request, pass the token in the `x-api-key` header or as `Authorization: Bearer <token>`. Leave out the request-signing parts, such as the `x-amz-security-token` header and cURL’s `--aws-sigv4` and `-u` options.
+
+#### Block long-term bearer tokens
+
+An administrator can stop IAM users from calling Amazon Bedrock with long-term tokens. A token works on both Amazon Bedrock endpoints, and each endpoint has its own IAM action and condition key:
+
+| Endpoint | Action to deny | Condition key |
+|----|----|----|
+| `bedrock-mantle` | `bedrock-mantle:CallWithBearerToken` | `bedrock-mantle:bearerTokenType` |
+| `bedrock-runtime` | `bedrock:CallWithBearerToken` | `bedrock:bearerTokenType` |
+
+Write a policy with one Deny statement for each endpoint. In each statement, set `Resource` to `*`, and use `StringEquals` to require that the condition key equals `LONG_TERM`.
+
+Where you attach the policy determines which tokens it blocks:
+
+- **One IAM user:** It blocks that user’s tokens. The Amazon Bedrock console creates a new IAM user for each long-term token, so this misses tokens generated there later.
+- **A member account in AWS Organizations:** As a service control policy (SCP), it blocks the tokens of every IAM user in the account, including new users.
+
+The policy blocks using long-term tokens, not generating them. For a sample of this policy and for policies that control generation, see [Control permissions for generating and using Amazon Bedrock API keys](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys-permissions.html) in the Amazon Bedrock User Guide.
 
 ## Install an SDK
 
@@ -167,18 +200,18 @@ Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For
 
 | Model | Model ID | Access |
 |----|----|:---|
-| Claude Fable 5.1 | anthropic.claude-fable-5-1 | Open |
-| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | anthropic.claude-mythos-5-1 | Active (verification required) |
-| Claude Fable 5 | anthropic.claude-fable-5 | Open |
-| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | anthropic.claude-mythos-5 | Active (verification required) |
-| Claude Opus 5.5 | anthropic.claude-opus-5-5 | [See Access](#access) |
-| Claude Opus 5 | anthropic.claude-opus-5 | [See Access](#access) |
-| Claude Opus 4.8 | anthropic.claude-opus-4-8 | Open |
-| Claude Opus 4.7 | anthropic.claude-opus-4-7 | Open |
-| Claude Sonnet 5.5 | anthropic.claude-sonnet-5-5 | [See Access](#access) |
-| Claude Sonnet 5 | anthropic.claude-sonnet-5 | Open |
-| Claude Haiku 5.5 | anthropic.claude-haiku-5-5 | [See Access](#access) |
-| Claude Haiku 4.5 | anthropic.claude-haiku-4-5 | Open |
+| Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Open |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-1` | Active (verification required) |
+| Claude Fable 5 | `anthropic.claude-fable-5` | Open |
+| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5` | Active (verification required) |
+| Claude Opus 5.5 | `anthropic.claude-opus-5-5` | [See Access](#access) |
+| Claude Opus 5 | `anthropic.claude-opus-5` | [See Access](#access) |
+| Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Open |
+| Claude Opus 4.7 | `anthropic.claude-opus-4-7` | Open |
+| Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | [See Access](#access) |
+| Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Open |
+| Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | [See Access](#access) |
+| Claude Haiku 4.5 | `anthropic.claude-haiku-4-5` | Open |
 
 Use the latest version of Claude Code with Claude in Amazon Bedrock; run `claude update` to upgrade.
 
@@ -259,7 +292,7 @@ Default quota is 2 million input tokens per minute (TPM). You can request up to 
 
 ## Data retention
 
-Data handling for this offering is governed by Amazon Bedrock. For details, see [Data protection in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html).
+Amazon Bedrock governs data handling for Claude in Amazon Bedrock. For details, see [Data protection in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html).
 
 ## Monitoring and logging
 

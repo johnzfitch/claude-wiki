@@ -2,7 +2,7 @@
 title: "Security posture events reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/events-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-11T06:25:29Z"
+fetched_at: "2026-11-27T06:22:29Z"
 tags: ["api", "security"]
 ---
 
@@ -46,13 +46,15 @@ On an information-only control, the value Reviewed is recorded as `completed`.
 
 ### `action` values
 
-| `action` | Meaning |
-|:---|:---|
+| `action`   | Meaning                                                  |
+|:-----------|:---------------------------------------------------------|
 | `attested` | An attestation was recorded for a control that had none. |
-| `changed` | An attestation was saved again with another value or, where `status` equals `previous_status`, with the same value, as with `renewed`. |
-| `renewed` | An attestation was saved again with the same value. |
-| `cleared` | A person cleared an attestation. |
-| `lapsed` | An attestation ended automatically, not by a person. |
+| `changed`  | An attestation was saved again with another value.       |
+| `renewed`  | An attestation was saved again with the same value.      |
+| `cleared`  | A person cleared an attestation.                         |
+| `lapsed`   | An attestation ended automatically, not by a person.     |
+
+On or before October 23, 2026 (UTC), a `changed` activity can also record a save with the same value. Such an activity has a `created_at` on or before that day and a `status` that equals `previous_status`.
 
 On `renewed` and `lapsed` activities, `status` equals `previous_status`. A save with the same value after a `lapsed` activity is recorded as `renewed`, not `attested`.
 
@@ -71,7 +73,7 @@ A `lapsed` activity means that the check result or the control’s current value
   "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
   "actor": {
     "type": "user_actor",
-    "email_address": "jane.doe@example.com",
+    "email_address": "priya@example.com",
     "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
     "ip_address": "192.0.2.34",
     "user_agent": "Mozilla/5.0..."
@@ -88,7 +90,7 @@ A `lapsed` activity means that the check result or the control’s current value
 
 Do not read the absence of an activity as a sign that nothing changed. For current results, see [Security posture results reference](manage-claude-compliance-security-posture-results-reference.md); its endpoint can omit a control that an activity names.
 
-- Changes from before the [Activity Feed](manage-claude-compliance-activity-feed.md) began recording these activities for the organization, or while the Compliance API was off, never added later.
+- Changes from before the [Activity Feed](manage-claude-compliance-activity-feed.md) began recording these activities for the organization, or while the Compliance API was off. The feed never adds activities for them later.
 - Rarely, a change of any kind.
 - Every end date that arrives: not all get an activity, so do not wait for one.
 - Each time the Security posture page is turned off or on: do not rely on a [detection rule](manage-claude-compliance-security-posture-detect-changes.md) to detect it.

@@ -2,7 +2,7 @@
 title: "Invites - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/invites"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:24Z"
+fetched_at: "2026-11-26T06:25:48Z"
 tags: ["api"]
 ---
 
@@ -57,8 +57,6 @@ AlreadyMemberErrorDetails object{ error_code }
 
 
 
-The email address already belongs to a user in the organization. The message names the user.
-
 error_code: "already_member"
 
 
@@ -68,8 +66,6 @@ error_code: "already_member"
 CannotInviteEmailsWithUnverifiedDomainsErrorDetails object{ error_code }
 
 
-
-The email address's domain is not one of the verified domains of the organization's parent organization.
 
 error_code: "cannot_invite_emails_with_unverified_domains"
 
@@ -81,8 +77,6 @@ EmailDomainNotAllowedErrorDetails object{ error_code }
 
 
 
-The organization restricts invites to an allowed list of email domains, and the list is empty or does not include the email address's domain.
-
 error_code: "email_domain_not_allowed"
 
 
@@ -92,8 +86,6 @@ error_code: "email_domain_not_allowed"
 InviteAlreadyExistsErrorDetails object{ error_code }
 
 
-
-A pending invite already exists for the email address. The message names the invite.
 
 error_code: "invite_already_exists"
 
@@ -128,3 +120,75 @@ id: string
 
 
 ID of the Invite.
+
+##### Errors
+
+
+
+"already_member"⁠HTTP status 400
+
+
+
+The email address already belongs to a user in the organization. The message names the user.
+
+
+
+details: [AlreadyMemberErrorDetails](https://platform.claude.com/docs/en/api/http/organization/invites#already_member_error_details) { error_code }
+
+
+
+error_code: "already_member"
+
+
+
+
+
+"cannot_invite_emails_with_unverified_domains"⁠HTTP status 400
+
+
+
+The email address's domain is not one of the verified domains of the organization's parent organization.
+
+
+
+details: [CannotInviteEmailsWithUnverifiedDomainsErrorDetails](https://platform.claude.com/docs/en/api/http/organization/invites#cannot_invite_emails_with_unverified_domains_error_details) { error_code }
+
+
+
+error_code: "cannot_invite_emails_with_unverified_domains"
+
+
+
+
+
+"email_domain_not_allowed"⁠HTTP status 400
+
+
+
+The organization restricts invites to an allowed list of email domains, and the list is empty or does not include the email address's domain.
+
+
+
+details: [EmailDomainNotAllowedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/invites#email_domain_not_allowed_error_details) { error_code }
+
+
+
+error_code: "email_domain_not_allowed"
+
+
+
+
+
+"invite_already_exists"⁠HTTP status 400
+
+
+
+A pending invite already exists for the email address. The message names the invite.
+
+
+
+details: [InviteAlreadyExistsErrorDetails](https://platform.claude.com/docs/en/api/http/organization/invites#invite_already_exists_error_details) { error_code }
+
+
+
+error_code: "invite_already_exists"

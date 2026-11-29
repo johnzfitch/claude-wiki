@@ -2,7 +2,7 @@
 title: "What's new in Claude Sonnet 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5"
 category: "20-Models"
-fetched_at: "2026-11-15T06:24:24Z"
+fetched_at: "2026-11-23T06:25:50Z"
 tags: ["billing", "models"]
 ---
 
@@ -32,7 +32,7 @@ One more change alters the response shape without failing any request: [text bet
 
 | Model | Claude API ID | Description |
 |:---|:---|:---|
-| Claude Sonnet 5.5 | claude-sonnet-5-5 | The best combination of speed and intelligence |
+| Claude Sonnet 5.5 | `claude-sonnet-5-5` | The best combination of speed and intelligence |
 
 [Adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) is on by default, and the [effort parameter](../04-API-Reference/Guides/build-with-claude-effort.md) controls thinking depth. Its default on the Claude API is `high`. The tokenizer is the same as Claude Sonnet 5’s, so the same text produces the same token counts. For the context window, output limits, knowledge cutoff, and prices, see the [Claude Sonnet 5.5](models-sonnet-5-5-overview.md) model page.
 

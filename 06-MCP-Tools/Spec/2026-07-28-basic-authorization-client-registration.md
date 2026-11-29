@@ -2,9 +2,9 @@
 title: "Client Registration - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-10T06:27:56Z"
-last_modified: "Mon, 09 Nov 2026 22:51:10 GMT"
-tags: ["cli", "mcp", "mcp-spec"]
+fetched_at: "2026-11-25T06:25:23Z"
+last_modified: "Tue, 24 Nov 2026 21:54:41 GMT"
+tags: ["authorization", "cli", "mcp", "mcp-spec"]
 ---
 
 ## On this page
@@ -42,17 +42,11 @@ Clients supporting all options **SHOULD** use the following priority order:
 3.  Use Dynamic Client Registration as a fallback if the Authorization Server supports it (via `registration_endpoint` in OAuth Authorization Server Metadata)
 4.  Prompt the user to enter the client information if no other option is available
 
-
-[​](#client-id-metadata-documents)
-
-Client ID Metadata Documents
+## [](#client-id-metadata-documents)Client ID Metadata Documents
 
 MCP clients and authorization servers **SHOULD** support OAuth Client ID Metadata Documents as specified in [OAuth Client ID Metadata Document](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-00) for client registration. This approach enables clients to use HTTPS URLs as client identifiers, where the URL points to a JSON document containing client metadata. This addresses the common MCP scenario where servers and clients have no pre-existing relationship.
 
-
-[​](#implementation-requirements)
-
-Implementation Requirements
+### [](#implementation-requirements)Implementation Requirements
 
 MCP implementations supporting Client ID Metadata Documents **MUST** follow the requirements specified in [OAuth Client ID Metadata Document](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-00). Key requirements include: **For MCP Clients:**
 
@@ -71,10 +65,7 @@ MCP implementations supporting Client ID Metadata Documents **MUST** follow the 
 - **MUST** validate the document structure is valid JSON and contains required fields
 - **SHOULD** follow the security considerations in [Section 6 of Client ID Metadata Document](https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-00.html#section-6) and in [Client ID Metadata Document Security](draft-basic-authorization-security-considerations.md#client-id-metadata-document-security)
 
-
-[​](#example-metadata-document)
-
-Example Metadata Document
+### [](#example-metadata-document)Example Metadata Document
 
 ```python
 {
@@ -92,17 +83,11 @@ Example Metadata Document
 }
 ```
 
-
-[​](#client-id-metadata-documents-flow)
-
-Client ID Metadata Documents Flow
+### [](#client-id-metadata-documents-flow)Client ID Metadata Documents Flow
 
 The following diagram illustrates the complete flow when using Client ID Metadata Documents:
 
-
-[​](#advertising-cimd-support)
-
-Advertising CIMD Support
+### [](#advertising-cimd-support)Advertising CIMD Support
 
 Authorization servers advertise that they support clients using Client ID Metadata Documents by including the following property in their OAuth Authorization Server metadata:
 
@@ -114,29 +99,20 @@ Authorization servers advertise that they support clients using Client ID Metada
 
 MCP clients **SHOULD** check for this capability and **MAY** fall back to [Dynamic Client Registration](#dynamic-client-registration) or [pre-registration](#pre-registration) if unavailable.
 
-
-[​](#pre-registration)
-
-Pre-registration
+## [](#pre-registration)Pre-registration
 
 MCP clients **SHOULD** support an option for static client credentials such as those supplied by a pre-registration flow. This could be:
 
 1.  Hardcode a client ID (and, if applicable, client credentials) specifically for the MCP client to use when interacting with that authorization server, or
 2.  Present a UI to users that allows them to enter these details, after registering an OAuth client themselves (e.g., through a configuration interface hosted by the server).
 
+## [](#dynamic-client-registration)Dynamic Client Registration
 
-[​](#dynamic-client-registration)
-
-Dynamic Client Registration
-
-Dynamic Client Registration is deprecated. New implementations should use [Client ID Metadata Documents](#client-id-metadata-documents) instead. This option remains available for backwards compatibility with authorization servers that do not support Client ID Metadata Documents.
+**Deprecated**: Dynamic Client Registration is deprecated as of protocol version `2026-07-28` ([PR \#2858](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2858)). Under the [feature lifecycle policy](../Community/community-feature-lifecycle.md), it remains in the specification for at least twelve months after that revision’s release before it becomes eligible for removal. New implementations should use [Client ID Metadata Documents](#client-id-metadata-documents) instead. This option remains available for backwards compatibility with authorization servers that do not support Client ID Metadata Documents. See the [deprecated features registry](2026-07-28-deprecated.md).
 
 MCP clients and authorization servers **MAY** support the OAuth 2.0 Dynamic Client Registration Protocol [RFC7591](https://datatracker.ietf.org/doc/html/rfc7591) to allow MCP clients to obtain OAuth client IDs without user interaction. This option is included for backwards compatibility with earlier versions of the MCP authorization spec.
 
-
-[​](#application-type-and-redirect-uri-constraints)
-
-Application Type and Redirect URI Constraints
+### [](#application-type-and-redirect-uri-constraints)Application Type and Redirect URI Constraints
 
 When authorization servers support OpenID Connect (OIDC) and Dynamic Client Registration, they may enforce additional constraints on redirect URIs based on the `application_type` parameter as defined in [OpenID Connect Dynamic Client Registration 1.0](https://openid.net/specs/openid-connect-registration-1_0.html). MCP clients **MUST** specify an appropriate `application_type` during Dynamic Client Registration. Omitting it defaults to `"web"` under OIDC, which can conflict with native-style redirect URIs; non-OIDC servers safely ignore the parameter.
 
@@ -145,9 +121,6 @@ When authorization servers support OpenID Connect (OIDC) and Dynamic Client Regi
 
 MCP clients **MUST** be prepared to handle registration failures due to redirect URI constraints when authorization servers implement OIDC. When a registration request is rejected, clients **SHOULD** surface a meaningful error to the user or developer. Clients **MAY** retry registration with an adjusted `application_type` or with redirect URIs that conform to the authorization server’s requirements for the given application type.
 
-
-[​](#authorization-server-binding)
-
-Authorization Server Binding
+## [](#authorization-server-binding)Authorization Server Binding
 
 Clients that use pre-registered credentials, or persist client credentials obtained via Dynamic Client Registration, **MUST** associate those credentials with the specific authorization server that issued them, keyed by the authorization server’s `issuer` identifier. When the authorization server changes (detected via updated [protected resource metadata](draft-basic-authorization-authorization-server-discovery.md#authorization-server-location)), clients **MUST NOT** reuse client credentials from a different authorization server and **MUST** re-register with the new authorization server. Pre-registered credentials are inherently specific to a particular authorization server. If the authorization server indicated by protected resource metadata no longer matches the one the credentials were registered with, clients **SHOULD** surface an error rather than silently attempting to use mismatched credentials. Client IDs based on Client ID Metadata Documents are portable across authorization servers, since they are self-hosted HTTPS URLs resolved by the authorization server on demand. No re-registration is needed when the authorization server changes.

@@ -2,7 +2,7 @@
 title: "Prompting Claude Fable 5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-11-13T06:34:54Z"
+fetched_at: "2026-11-28T06:37:08Z"
 tags: ["agents", "prompting", "subagents"]
 ---
 
@@ -70,7 +70,7 @@ Don't add features, refactor, or introduce abstractions beyond what the task req
 
 Instruction-following is improved enough that you can steer most behaviors with a brief instruction rather than enumerating each behavior by name. For example, when un-steered, Claude Fable 5 can elaborate beyond what the task needs, especially at higher effort settings: surveying options it won’t pursue, explaining root causes at length, producing heavily structured PR descriptions, or writing comments that narrate what the next line does. A short brevity instruction is as effective as listing each pattern:
 
-``` block
+```
 Lead with the outcome. Your first sentence after finishing should answer "what happened" or "what did you find": the thing the user would ask for if they said "just give me the TLDR." Supporting detail and reasoning come after. Being readable and being concise are different things, and readability matters more.
 
 The way to keep output short is to be selective about what you include (drop details that don't change what the reader would do next), not to compress the writing into fragments, abbreviations, arrow chains like A → B → fails, or jargon.
@@ -80,7 +80,7 @@ The way to keep output short is to be selective about what you include (drop det
 
 The same applies to checkpoint behavior in long-running workflows. To have Claude Fable 5 stop only where it genuinely needs you, there is no need to enumerate every case:
 
-``` block
+```
 Pause for the user only when the work genuinely requires them: a destructive or irreversible action, a real scope change, or input that only they can provide. If you hit one of these, ask and end the turn, rather than ending on a promise.
 ```
 
@@ -90,7 +90,7 @@ Pause for the user only when the work genuinely requires them: a destructive or 
 
 On long autonomous runs, instruct Claude Fable 5 to audit progress against actual tool results. In Anthropic’s testing, this nearly eliminated fabricated status reports even on tasks designed to elicit them:
 
-``` block
+```
 Before reporting progress, audit each claim against a tool result from this session. Only report work you can point to evidence for; if something is not yet verified, say so explicitly. Report outcomes faithfully: if tests fail, say so with the output; if a step was skipped, say that; when something is done and verified, state it plainly without hedging.
 ```
 
@@ -110,7 +110,7 @@ When the user is describing a problem, asking a question, or thinking out loud r
 
 Claude Fable 5 dispatches parallel subagents more readily than prior models. Use subagents frequently, provide explicit guidance about when delegation is appropriate, and prefer asynchronous communication between orchestrator and subagents over blocking until each subagent returns. Long-lived subagents that keep their context across subtasks save time and cost through cache reads and avoid bottlenecking on the slowest subagent.
 
-``` block
+```
 Delegate independent subtasks to subagents and keep working while they run. Intervene if a subagent goes off track or is missing relevant context.
 ```
 
@@ -128,7 +128,7 @@ Store one lesson per file with a one-line summary at the top. Record corrections
 
 To bootstrap the memory system from existing history, have Claude Fable 5 review past sessions:
 
-``` block
+```
 Reflect on the previous sessions we've had together. Use subagents to identify core themes and lessons, and store them in [X]. Make sure you know to reference [X] for future use.
 ```
 
@@ -148,7 +148,7 @@ You are operating autonomously. The user is not watching in real time and cannot
 
 In very long sessions, Claude Fable 5 can occasionally suggest a new session, offer to summarize and hand off, or trim its own work. This is most often triggered when the harness shows a remaining-token countdown to the model. Avoid surfacing explicit context-budget counts where possible. If the harness must show them, a reassurance helps:
 
-``` block
+```
 You have ample context remaining. Do not stop, summarize, or suggest a new session on account of context limits. Continue the work.
 ```
 
@@ -158,7 +158,7 @@ You have ample context remaining. Do not stop, summarize, or suggest a new sessi
 
 Claude Fable 5 tends to perform better when the prompt states the intent behind a request: context lets it connect the task to relevant information rather than inferring intent on its own. Provide context about why you’re asking, especially for long-running agents drawing on multiple workstreams:
 
-``` block
+```
 I'm working on [the larger task] for [who it's for]. They need [what the output enables]. With that in mind: [request].
 ```
 

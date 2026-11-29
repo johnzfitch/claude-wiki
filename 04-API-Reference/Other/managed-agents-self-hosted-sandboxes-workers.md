@@ -2,7 +2,7 @@
 title: "Deploy self-hosted workers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-18T06:27:34Z"
+fetched_at: "2026-11-26T06:25:59Z"
 tags: ["api", "hooks"]
 ---
 
@@ -12,13 +12,13 @@ tags: ["api", "hooks"]
 
 
 
-Choose how self-hosted sandbox workers claim work and where sessions run: always-on or webhook-triggered, in one process or one sandbox per session.
+Choose how self-hosted sandbox workers claim work and where sessions run, then run an always-on worker or trigger workers from webhooks.
 
 Copy page
 
 
 
-Self-hosted workers
+Prebuilt self-hosted workers
 
 Feature of  
 [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
@@ -43,7 +43,7 @@ Beta
 [Data handling](#feature-data-handling)  
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
-The [quickstart](managed-agents-self-hosted-sandboxes.md#quickstart) runs one `ant` CLI worker that polls continuously and runs every session in one process. This page covers the other ways to run a worker and how to choose among them.
+The [self-hosted sandboxes quickstart](managed-agents-self-hosted-sandboxes.md#quickstart) runs one `ant` CLI worker that polls continuously and runs every session in one process. This page helps you choose a deployment pattern and then covers always-on and webhook-triggered workers.
 
 ## Choose a deployment pattern
 
@@ -51,13 +51,13 @@ When deploying workers, you need to make two choices: how the worker claims work
 
 **How the worker claims work:**
 
-- **Always-on:** A long-running process polls the queue continuously and needs only outbound HTTPS. This is the simplest setup.
+- **Always-on:** A long-running process polls the queue continuously. The process makes only outbound HTTPS requests, so you don’t expose an endpoint to Anthropic.
 - **Webhook-triggered:** A handler wakes on `session.status_run_started` and starts polling. This avoids an idle poller, but requires a [webhook](managed-agents-webhooks.md) endpoint that Anthropic can reach.
 
 **Where each session runs:**
 
 - **In process:** The worker that claims a session also runs its tool calls, in one shared working directory.
-- **Sandbox per session:** A poller launches a fresh sandbox for each claimed session. Choose this for stronger isolation: a fresh filesystem, resource limits, or per-session network controls.
+- **Sandbox per session:** A poller launches a fresh sandbox for each claimed session. Choose this for stronger isolation: a fresh filesystem, resource limits, or per-session network controls. See [Run one sandbox per session](managed-agents-self-hosted-sandboxes-per-session.md), which also covers the Helm chart for Kubernetes.
 
 The CLI and SDK workers support different combinations:
 
@@ -65,15 +65,25 @@ The CLI and SDK workers support different combinations:
 |----|----|----|
 | Always-on polling | Yes | Yes |
 | Webhook-triggered | No | Yes |
-| Sandbox per session | Yes | Yes |
+| [Sandbox per session](managed-agents-self-hosted-sandboxes-per-session.md) | Yes | Yes |
 | [Memory stores](managed-agents-self-hosted-sandboxes-memory.md) | Yes, with default sync settings | Yes, with configurable sync |
 | [Custom tools](managed-agents-self-hosted-sandboxes-custom-tools.md) | No | Yes |
 
-See [Self-hosted worker reference](managed-agents-self-hosted-sandboxes-reference.md) for every CLI flag and SDK option. For more control, call the [Environments Work endpoints](../Endpoints/beta-environments-work.md) directly and implement your own worker.
+See [Self-hosted worker reference](managed-agents-self-hosted-sandboxes-reference.md) for every CLI flag and SDK option.
+
+For more control, call the [Environments Work endpoints](../Endpoints/beta-environments-work.md) directly and implement your own worker. Your worker then does what the SDK workers do. Among other things, it acknowledges each work item, sends heartbeats, and downloads the agent’s skills. It runs only the tool calls that the session’s [permission policy](managed-agents-permission-policies.md#see-how-each-call-was-evaluated) allows. It returns each result as a `user.tool_result` or `user.custom_tool_result` event. At the end, it stops the item. Use the worker’s source in the [Python SDK](https://github.com/anthropics/anthropic-sdk-python/tree/main/src/anthropic/lib/environments), the [TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript/tree/main/src/lib/environments), or the [Go SDK](https://github.com/anthropics/anthropic-sdk-go/tree/main/lib/environments) as a reference.
+
+If you use [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), implement your own worker instead of using the CLI or SDK worker. For credentials, see [Worker authentication on cloud platforms](managed-agents-self-hosted-sandboxes.md#worker-authentication-on-cloud-platforms).
 
 ## Run an always-on worker
 
+These samples use `/workspace` as the worker’s working directory. The directory must exist before the worker starts. On a new host, create it and give the worker’s user write access, as in the “Start the worker” step of [Run your first session](managed-agents-self-hosted-sandboxes.md#run-your-first-session).
+
+On macOS, `mkdir` can’t create `/workspace`, because the root volume is read-only. Create `~/workspace` instead, as that step shows. In place of `/workspace`, use the full path that `echo ~/workspace` prints, because the SDK doesn’t expand `~`.
+
 Start a worker that polls the queue continuously. It authenticates with the [environment key](managed-agents-self-hosted-sandboxes.md#run-your-first-session) from the quickstart:
+
+cURL
 
 CLI
 
@@ -115,7 +125,7 @@ async def main() -> None:
             workdir="/workspace",
         )
         task = asyncio.create_task(worker.run())
-        # Cancelling the task, rather than killing the process, lets the worker stop its
+        # Canceling the task, rather than killing the process, lets the worker stop its
         # in-flight work item and upload changed memory files before it exits.
         loop = asyncio.get_running_loop()
         for signum in (signal.SIGINT, signal.SIGTERM):
@@ -133,7 +143,7 @@ asyncio.run(main())
 
     ### Subscribe to session webhooks
 
-    In the [Claude Console](https://platform.claude.com/settings/workspaces/default/webhooks), define a webhook endpoint that listens for `session.status_run_started` events. See [Webhooks](managed-agents-webhooks.md) for details.
+    In the [Claude Console](https://platform.claude.com/settings/workspaces/default/webhooks), define a webhook endpoint that listens for `session.status_run_started` events. See [Subscribe to webhooks](managed-agents-webhooks.md) for details.
 
 2.  2
 
@@ -151,8 +161,12 @@ asyncio.run(main())
 
     ### Implement the webhook handler
 
-    Start the worker when `session.status_run_started` fires. The handler drains the queue and hands each claimed work item to `handle_item()`, which downloads skills, runs tool calls, posts results back, and returns.
+    Start the worker when `session.status_run_started` fires. The handler drains the queue and hands each claimed work item to `handle_item()` (in the Python, TypeScript, and Go SDKs). That method downloads skills, runs tool calls, posts results back, and returns.
 
+    The samples use `/workspace` as the working directory. Before you start the handler, create that directory on the handler host. Make sure that the handler’s user can write to it, as in the “Start the worker” step of [Run your first session](managed-agents-self-hosted-sandboxes.md#run-your-first-session).
+
+    cURL
+    CLI
     Python
     TypeScript
     C#
@@ -178,7 +192,7 @@ asyncio.run(main())
     client = anthropic.AsyncAnthropic(
         auth_token=environment_key,
     )
-    # Cancelled by shutdown() so an in-flight work item can upload changed memory files and
+    # Canceled by shutdown() so an in-flight work item can upload changed memory files and
     # remove its store directories before the process exits.
     inflight: set[asyncio.Task[None]] = set()
 
@@ -229,253 +243,21 @@ asyncio.run(main())
             )
     ```
 
-    Because the handler claims work itself, it must [forward the work item’s secret](#forward-the-work-items-secret), as the `work_secret` argument does here.
+    In the Python, TypeScript, and Go SDKs, `handle_item()` needs the work item’s secret to mount memory stores. A worker that polls with `run()` already has the secret. This handler claims each item itself, so it passes the secret in the `work_secret` argument. See [Forward the work item’s secret](managed-agents-self-hosted-sandboxes-per-session.md#forward-the-work-items-secret).
 
-This handler runs every claimed item in one process on one host. If your sessions attach the same memory store, see [Isolate sessions that share a store](managed-agents-self-hosted-sandboxes-memory.md#isolate-sessions-that-share-a-store).
-
-## Run one sandbox per session
-
-A poller on the host claims work and calls your script once for each work item. The script launches a sandbox for that one session.
-
-1.  1
-
-    ### Build the sandbox image
-
-    Install `ant` and set `ant beta:worker run` as the entrypoint. When a sandbox starts, it reads session details from environment variables, handles that session, and exits. The base image must provide `/bin/bash`; `curl` is only used at build time.
-
-    ``` shiki
-    FROM your-base-image
-    ARG ANT_VERSION=2.11.0
-    ARG TARGETARCH
-    RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
-        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \
-          | tar -xz -C /usr/local/bin ant
-    WORKDIR /workspace
-    VOLUME /workspace
-    ENTRYPOINT ["ant", "beta:worker", "run"]
-    ```
-
-    
-
-2.  2
-
-    ### Write the spawn script
-
-    The script forwards the session details into a fresh sandbox. It requires `jq` on the poller host.
-
-    ``` shiki
-    #!/bin/bash
-    # spawn.sh: called once for each claimed work item
-    # The claimed work item arrives as JSON on stdin.
-    ANTHROPIC_WORK_SECRET="$(jq -r '.secret // empty')"
-    export ANTHROPIC_WORK_SECRET
-    mkdir -p "/host/outputs/$ANTHROPIC_SESSION_ID"
-    exec docker run --rm \
-      -e ANTHROPIC_SESSION_ID -e ANTHROPIC_ENVIRONMENT_KEY \
-      -e ANTHROPIC_WORK_ID -e ANTHROPIC_ENVIRONMENT_ID -e ANTHROPIC_BASE_URL \
-      -e ANTHROPIC_WORK_SECRET \
-      -v "/host/outputs/$ANTHROPIC_SESSION_ID":/workspace \
-      your-image
-    ```
-
-    
-
-    The poller sets the `ANTHROPIC_*` variables that the script forwards, except the secret. See [Environment variables](managed-agents-self-hosted-sandboxes-reference.md#environment-variables).
-
-    `/host/outputs` is a host directory you choose. Mounting it at `/workspace` lets you retrieve the session’s deliverables after the sandbox exits. The mount also picks up the downloaded `skills/` tree and any intermediate files.
-
-3.  3
-
-    ### Start the poller
-
-    ``` shiki
-    ant beta:worker poll --on-work ./spawn.sh
-    ```
-
-    
-
-### Forward the work item’s secret
-
-Each claimed work item can carry a per-session `secret`, which Anthropic issues. The worker that runs the session needs it to mount [memory stores](managed-agents-self-hosted-sandboxes-memory.md).
-
-A worker that claims and runs sessions in one process (`ant beta:worker poll` without `--on-work`, or `EnvironmentWorker` with `run()`) passes the secret along itself. When your own code sits between the claim and the worker, you forward it:
-
-| You claim work with | The secret arrives as | Pass it to the worker as |
-|----|----|----|
-| `ant beta:worker poll --on-work` | The `secret` field of the work item JSON on your script’s standard input | `ANTHROPIC_WORK_SECRET` in the sandbox’s environment |
-| The SDK’s `work.poller()` | The `secret` field of each claimed work item | `ANTHROPIC_WORK_SECRET` in the sandbox’s environment, or the `work_secret` argument to `handle_item()` |
-
-Pass the secret only into the sandbox that serves that session, and never log it. See [Security model](managed-agents-self-hosted-sandboxes-security.md) for how it relates to the environment key.
-
-### Launch sandboxes from the SDK poller
-
-To claim work from your own code instead of `ant beta:worker poll --on-work`, use `work.poller()`. It polls the queue and gives you each claimed session, and you launch the sandbox:
-
-cURL
-
-CLI
-
-Python
-
-TypeScript
-
-C#
-
-Go
-
-Java
-
-PHP
-
-Ruby
-
-Python
-
-
-
-```python
-import asyncio
-import os
-
-from anthropic import AsyncAnthropic
-from anthropic.types.beta.environments import BetaSelfHostedWork
-
-SANDBOX_ENV = (
-    "ANTHROPIC_ENVIRONMENT_ID",
-    "ANTHROPIC_ENVIRONMENT_KEY",
-    "ANTHROPIC_WORK_ID",
-    "ANTHROPIC_SESSION_ID",
-    "ANTHROPIC_WORK_SECRET",
-    "ANTHROPIC_BASE_URL",  # forwarded only when set on this host
-)
-
-
-async def launch_container(work: BetaSelfHostedWork) -> None:
-    print(f"claimed session {work.data.id}")
-    # Replace `docker run` with your own sandbox launcher. Forward the environment
-    # key (never your API key) and the work item's per-session secret: the worker
-    # inside needs the secret to mount the session's memory stores.
-    env = os.environ | {
-        "ANTHROPIC_WORK_ID": work.id,
-        "ANTHROPIC_SESSION_ID": work.data.id,
-        "ANTHROPIC_WORK_SECRET": work.secret or "",
-    }
-    forward = [arg for name in SANDBOX_ENV for arg in ("-e", name)]
-    launcher = await asyncio.create_subprocess_exec(
-        "docker", "run", "--rm", "--detach", *forward, "your-image", env=env
-    )
-    await launcher.wait()
-
-
-async def main() -> None:
-    environment_key = os.environ["ANTHROPIC_ENVIRONMENT_KEY"]
-    environment_id = os.environ["ANTHROPIC_ENVIRONMENT_ID"]
-    async with AsyncAnthropic(auth_token=environment_key) as client:
-        async for work in client.beta.environments.work.poller(
-            environment_id=environment_id,
-            environment_key=environment_key,
-            auto_stop=False,  # the launched sandbox owns the stop call
-        ):
-            await launch_container(work)
-
-
-asyncio.run(main())
-```
-
-### Run the SDK worker inside the sandbox
-
-Replace the `ant beta:worker run` entrypoint with an SDK entrypoint when the sandbox must [serve custom tools](managed-agents-self-hosted-sandboxes-custom-tools.md) or use [non-default memory sync settings](managed-agents-self-hosted-sandboxes-memory.md#configure-sync). The entrypoint constructs `EnvironmentWorker` and calls `handle_item()`, which reads the same `ANTHROPIC_*` variables that the spawn script forwards.
-
-Python
-
-TypeScript
-
-C#
-
-Go
-
-Java
-
-PHP
-
-Ruby
-
-Python
-
-
-
-```python
-import asyncio
-import contextlib
-import os
-import signal
-from anthropic import AsyncAnthropic
-from anthropic.lib.environments import EnvironmentWorker
-
-
-async def main() -> None:
-    async with AsyncAnthropic(
-        auth_token=os.environ["ANTHROPIC_ENVIRONMENT_KEY"]
-    ) as client:
-        worker = EnvironmentWorker(client, workdir="/workspace")
-        # With no arguments, handle_item() reads the ANTHROPIC_* variables the spawn
-        # script forwarded, including ANTHROPIC_WORK_SECRET.
-        task = asyncio.create_task(worker.handle_item())
-        # Cancelling the task when the container is stopped lets the worker upload
-        # changed memory files and remove the store directories before it exits.
-        loop = asyncio.get_running_loop()
-        for signum in (signal.SIGINT, signal.SIGTERM):
-            loop.add_signal_handler(signum, task.cancel)
-        with contextlib.suppress(asyncio.CancelledError):
-            await task
-
-
-asyncio.run(main())
-```
-
-## Stage files for a session
-
-Anthropic doesn’t mount files or GitHub repositories into self-hosted sandboxes. To make session-specific files available:
-
-1.  Pass file references, such as an S3 path or commit SHA, in the session’s `metadata` field.
-2.  In your spawn script or `--on-work` handler, retrieve the session (`GET /v1/sessions/{session_id}`) and read `metadata`. The claimed work item carries the session ID but not the metadata.
-3.  Stage the files into the working directory before any tool runs.
-
-cURL
-
-CLI
-
-Python
-
-TypeScript
-
-C#
-
-Go
-
-Java
-
-PHP
-
-Ruby
-
-Python
-
-
-
-```python
-session = client.beta.sessions.create(
-    agent=agent.id,
-    environment_id=environment.id,
-    metadata={"input_file": "s3://my-bucket/data.csv"},
-)
-```
+This handler runs every claimed item in one process, and it runs items from separate webhook deliveries at the same time. Those sessions share one filesystem, including `/workspace` and `/mnt/memory`. If your sessions attach the same memory store, see [Isolate sessions that share a store](managed-agents-self-hosted-sandboxes-memory.md#isolate-sessions-that-share-a-store).
 
 ## Next steps
 
+
+
+[Run one sandbox per session](managed-agents-self-hosted-sandboxes-per-session.md)
+
+Launch sandboxes with the Helm chart on Kubernetes, a spawn script, or the SDK poller.
+
 
 
-[Monitor and troubleshoot](managed-agents-self-hosted-sandboxes-operations.md)
+[Monitor and troubleshoot self-hosted workers](managed-agents-self-hosted-sandboxes-operations.md)
 
 Read queue depth, stop sessions and workers cleanly, and fix common failures.
 
@@ -487,13 +269,13 @@ Shared responsibility model for self-hosted sandbox environments.
 
 ## Availability
 
-Self-hosted workers
+Prebuilt self-hosted workers
 
 Cloud platform
 
 Cloud platform: Claude API
 
-Availability requirements for Self-hosted workers are the same across all supported platforms.
+Availability requirements for Prebuilt self-hosted workers are the same across all supported platforms.
 
 Claude API
 

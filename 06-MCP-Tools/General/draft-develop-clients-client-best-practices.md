@@ -1,12 +1,15 @@
 ---
 title: "Client Best Practices - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/draft/develop/clients/client-best-practices"
+source_url: "https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-08-02T05:38:16Z"
+fetched_at: "2026-11-25T06:24:49Z"
+last_modified: "Tue, 24 Nov 2026 22:30:38 GMT"
 tags: ["cli", "mcp"]
 ---
 
 ## On this page
+
+Back to top
 
 - [Progressive Tool Discovery](#progressive-tool-discovery)
   - [When to Use Progressive Discovery](#when-to-use-progressive-discovery)
@@ -36,31 +39,24 @@ Copy pageCopy page
 
 As MCP host applications, such as agents, connect to more MCP servers and accumulate access to hundreds or thousands of tools, naive approaches to tool management break down. Loading every tool definition into the model’s context window upfront wastes tokens, increases latency, and degrades model performance. Passing large intermediate results through the model between sequential tool calls compounds the problem. Two patterns address these challenges: **progressive discovery**, which controls *when* tool definitions enter context, and **programmatic tool calling**, which controls *how* tools are invoked.
 
+## [](#progressive-tool-discovery)Progressive Tool Discovery
 
-[​](#progressive-tool-discovery)
+Naive MCP host implementations pass the tool definitions of every connected server directly to the model at the start of each conversation. For a handful of tools, this is perfectly reasonable. But when a host has access to dozens of servers exposing hundreds of tools, those definitions alone can consume the majority of the context window before the model has even read the user’s message.
 
-Progressive Tool Discovery
-
-Naive MCP host implementations pass the tool definitions of every connected server directly to the model at the start of each conversation. For a handful of tools, this is perfectly reasonable. But when a host has access to dozens of servers exposing hundreds of tools, those definitions alone can consume the majority of the context window before the model has even read the user’s message. Progressive discovery avoids this:
+Progressive discovery avoids this:
 
 - The host fetches tool definitions via `tools/list` as normal, but defers injecting them into the model’s context.
 - The host provides a lightweight `search_tools` meta-tool to the model.
 - The host loads full definitions into context only as needed.
 
-
-[​](#when-to-use-progressive-discovery)
-
-When to Use Progressive Discovery
+### [](#when-to-use-progressive-discovery)When to Use Progressive Discovery
 
 Progressive discovery is best used when tool definitions take large parts of the context window. For a small set of tools with tool definitions taking up a small part of the context window, loading all tools is fine. Once the tool definitions take up a significant part of the available context window, clients should switch to progressive discovery. We recommend that clients implement thresholds to determine when to switch:
 
 - Implement a threshold as a percentage of the context window. For example, 1%-5%.
 - Load tool definitions. Once the threshold is reached, switch to progressive discovery.
 
-
-[​](#choosing-a-discovery-strategy)
-
-Choosing a Discovery Strategy
+### [](#choosing-a-discovery-strategy)Choosing a Discovery Strategy
 
 Once the model invokes the `search_tools` tool, we need to choose a search strategy:
 
@@ -71,10 +67,7 @@ Once the model invokes the `search_tools` tool, we need to choose a search strat
 
 Some model providers already offer built-in tool search. For example, [OpenAI](https://developers.openai.com/api/docs/guides/tools-tool-search) and [Anthropic](../../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md) support this natively; check your provider’s documentation for an equivalent. When available, you may prefer the platform’s tool search over a custom implementation. Build your own when the provider doesn’t offer one or when you need specialized retrieval logic (e.g., domain-specific ranking or access-control filtering). The three-layer pattern below illustrates a custom search-based approach in detail, but the layered principle (catalog, inspect, execute) applies regardless of retrieval mechanism.
 
-
-[​](#using-progressive-discovery)
-
-Using Progressive Discovery
+### [](#using-progressive-discovery)Using Progressive Discovery
 
 One common implementation for progressive discovery uses a search-based three-layer approach: **Layer 1: Catalog.** The host exposes a small set of meta-tools for searching available capabilities. A `search_tools` tool accepts a natural-language query and returns matching tool names with brief descriptions.
 
@@ -119,10 +112,7 @@ This returns the complete schema for a single tool:
 
 **Layer 3: Execute.** The model calls the tool with full knowledge of its interface, having loaded only the definitions it needed. This pattern reduces token usage dramatically and can improve tool selection accuracy: the model focuses on a few relevant tools rather than scanning hundreds of irrelevant ones. Other discovery strategies (embeddings, subagents, etc.) follow the same layered principle but substitute different retrieval mechanisms in the catalog layer.
 
-
-[​](#dynamic-server-management)
-
-Dynamic Server Management
+### [](#dynamic-server-management)Dynamic Server Management
 
 Progressive discovery extends beyond individual tools to entire servers. Rather than connecting to every configured server at startup, a host can:
 
@@ -132,31 +122,22 @@ Progressive discovery extends beyond individual tools to entire servers. Rather 
 
 This works especially well for general-purpose agents, where the user’s intent isn’t known upfront. The agent starts with a minimal set of always-on servers and connects others as needed. Combined with [agent skills](draft-develop-build-with-agent-skills.md), a skill file can declare which MCP servers it needs, and the host connects them only when that skill is invoked.
 
-
-[​](#implementation-guidelines)
-
-Implementation Guidelines
+### [](#implementation-guidelines)Implementation Guidelines
 
 When implementing progressive discovery:
 
-| Guideline                        | Rationale                                                                                                                                                                                          |
-|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Offer multiple detail levels** | Let the model choose between name-only, name-and-description, or full-schema responses.                                                                                                            |
-| **Cache tool definitions**       | Once fetched from a server, memoize the definition host-side so re-injecting it later doesn’t need another `tools/list` round trip. This is separate from what’s currently in the model’s context. |
-| **Refresh on `list_changed`**    | Re-index the search catalog when a server sends `notifications/tools/list_changed`.                                                                                                                |
-| **Group tools by server**        | Present tools organized by their source server so the model can reason about related capabilities.                                                                                                 |
+| Guideline | Rationale |
+|----|----|
+| **Offer multiple detail levels** | Let the model choose between name-only, name-and-description, or full-schema responses. |
+| **Cache tool definitions** | Once fetched from a server, memoize the definition host-side so re-injecting it later doesn’t need another `tools/list` round trip. This is separate from what’s currently in the model’s context. |
+| **Refresh on `list_changed`** | If the server declares `listChanged: true` for tools, open a [`subscriptions/listen`](../Spec/2026-07-28-basic-patterns-subscriptions.md) stream with `toolsListChanged: true`, and re-index the search catalog when the server sends `notifications/tools/list_changed`. |
+| **Group tools by server** | Present tools organized by their source server so the model can reason about related capabilities. |
 
-
-[​](#caching)
-
-Caching
+### [](#caching)Caching
 
 Each list result (such as `tools/list`), as well as each `server/discover` and `resources/read` result, carries `ttlMs` and `cacheScope` hints. Follow them as defined in the specification’s [caching utility](../Spec/2026-07-28-server-utilities-caching.md). In particular, treat a cached list as stale once a `list_changed` notification arrives, even before its TTL expires.
 
-
-[​](#interaction-with-prompt-caching)
-
-Interaction with Prompt Caching
+### [](#interaction-with-prompt-caching)Interaction with Prompt Caching
 
 Most providers cache the prompt prefix, including the `tools` array. Adding or removing tool definitions mid-conversation invalidates that cache, and the resulting miss can cost more tokens than the definitions you removed. To preserve caching:
 
@@ -164,17 +145,11 @@ Most providers cache the prompt prefix, including the `tools` array. Adding or r
 - Treat server disconnection as a conversation-boundary operation rather than a per-turn one.
 - Consult your provider’s caching documentation alongside the tool-search links above.
 
-
-[​](#programmatic-tool-calling-/-code-mode)
-
-Programmatic Tool Calling / Code Mode
+## [](#programmatic-tool-calling-/-code-mode)Programmatic Tool Calling / Code Mode
 
 With direct tool calling, every tool invocation is a round trip: the model generates a tool call, the client executes it, and the full result flows back into the model’s context. When a task requires chaining multiple tools (read a document, transform it, write it somewhere else), each intermediate result passes through the model, consuming tokens and adding latency even when it has nothing to do with them. Programmatic tool calling (sometimes called “code mode”) provides a way for clients to **compose tool calls** effectively. Instead of calling tools directly, the model writes code that calls tools. The code executes in a sandboxed environment, and only the final result returns to the model. Programmatic tool calling is powerful and allows for more efficient use of MCP tools and resources, but requires clients to implement a sandbox environment.
 
-
-[​](#how-it-works)
-
-How It Works
+### [](#how-it-works)How It Works
 
 The host converts MCP tool schemas into a typed API available inside a sandbox. When the model needs tools, it writes a script and executes it. **Step 1: Generate a programmatic API from MCP schemas.** The host reads each server’s tool definitions and produces typed functions based on each tool’s arguments and `outputSchema`:
 
@@ -242,33 +217,24 @@ console.log(
 
 **Step 3: The sandbox executes the code.** Function calls inside the sandbox are intercepted and routed back to the appropriate MCP server through the host broker. The log data and ticket creation flow directly between servers without ever entering the model’s context. Only the `console.log` output, a single summary line, returns to the model.
 
-
-[​](#choosing-a-sandbox)
-
-Choosing a Sandbox
+### [](#choosing-a-sandbox)Choosing a Sandbox
 
 The right sandbox depends on the language you want the model to write, your host application’s language, and how much isolation you need. The table lists example runtimes rather than endorsements; evaluate maturity for your use case:
 
-| Sandboxed language | Runtime / Library                                             | Host language     | Approach                                                                                        |
-|--------------------|---------------------------------------------------------------|-------------------|-------------------------------------------------------------------------------------------------|
-| **JavaScript**     | [Deno](https://github.com/denoland/deno), `isolated-vm`       | Rust / Node / CLI | V8-based runtimes with fine-grained permissions. Can disable all permissions for full lockdown. |
-| **Python**         | [Monty](https://github.com/pydantic/monty) *(experimental)*   | Rust              | Minimal Python interpreter built for AI use cases. No I/O by default.                           |
-| **TypeScript**     | [pctx](https://github.com/portofcontext/pctx) *(early-stage)* | Python / Rust     | Incorporates code mode concepts as a library, with low-level Rust support.                      |
-| **Any (via Wasm)** | [Wasmtime](https://github.com/bytecodealliance/wasmtime)      | Rust / C / Go     | Compile any language to Wasm and run it with capability-based security.                         |
+| Sandboxed language | Runtime / Library | Host language | Approach |
+|----|----|----|----|
+| **JavaScript** | [Deno](https://github.com/denoland/deno), `isolated-vm` | Rust / Node / CLI | V8-based runtimes with fine-grained permissions. Can disable all permissions for full lockdown. |
+| **Python** | [Monty](https://github.com/pydantic/monty) *(experimental)* | Rust | Minimal Python interpreter built for AI use cases. No I/O by default. |
+| **TypeScript** | [pctx](https://github.com/portofcontext/pctx) *(early-stage)* | Python / Rust | Incorporates code mode concepts as a library, with low-level Rust support. |
+| **Any (via Wasm)** | [Wasmtime](https://github.com/bytecodealliance/wasmtime) | Rust / C / Go | Compile any language to Wasm and run it with capability-based security. |
 
 Regardless of sandbox, the integration pattern is the same: the host injects function stubs, intercepts calls over an in-process or stdio channel (so network permissions can stay fully denied), and dispatches them as `tools/call` requests to MCP servers.
 
-
-[​](#execution-architecture)
-
-Execution Architecture
+### [](#execution-architecture)Execution Architecture
 
 The implementation has three components: **The sandbox** runs model-generated code in an isolated environment with no direct network access. Its only interface to the outside world is through the generated function stubs, which route calls back to the host. **The host** acts as a broker. It receives function calls from the sandbox, maps them to the correct MCP server, executes the tool call, and returns the result to the sandbox. Authorization tokens and credentials are held by the host and never exposed to the generated code. **The model** sees only what the sandbox returns, typically the output of `console.log` statements or a final return value. This gives the model (and the client developer) precise control over what enters the context window.
 
-
-[​](#security-considerations)
-
-Security Considerations
+### [](#security-considerations)Security Considerations
 
 Programmatic tool calling introduces a code execution surface that requires careful sandboxing:
 
@@ -279,16 +245,10 @@ Programmatic tool calling introduces a code execution surface that requires care
 - **Resource limits**: Set timeouts and memory limits on sandbox execution to prevent runaway scripts.
 - **Output filtering**: Validate and truncate sandbox console output before feeding it back to the model.
 
-
-[​](#error-handling)
-
-Error Handling
+### [](#error-handling)Error Handling
 
 MCP tool errors arrive as a successful response with [`isError: true`](../Spec/draft-server-tools.md#error-handling) rather than a transport failure. Generated wrappers should convert this into a thrown exception so model-authored code can use `try`/`catch`. If an uncaught error terminates the script, surface it as the script’s result so the model can self-correct; the model is responsible for reporting any partial side effects already committed.
 
-
-[​](#combining-both-patterns)
-
-Combining Both Patterns
+## [](#combining-both-patterns)Combining Both Patterns
 
 Progressive discovery and programmatic tool calling work well together. The model uses discovery tools to identify which tools it needs, loads their schemas, and then writes a single script that calls multiple tools in one execution pass. This combination minimizes both the token cost of tool definitions *and* the token cost of tool results, keeping the model’s context focused on reasoning rather than passing data through it.

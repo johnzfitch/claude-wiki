@@ -97,8 +97,6 @@ Path: 22-Safety-Policy/age-assurance-on-claude.md
 
 # Age assurance on Claude
 
-May 18, 2026
-
 
 Claude, our consumer product, is only available to people over 18 years. You’ll need to confirm you’re 18 or over while setting up an account. When we detect signals that you may be under 18, we'll ask you to verify your age before you can continue using Claude.
 
@@ -106,21 +104,21 @@ Claude, our consumer product, is only available to people over 18 years. You’l
 
 We have safety systems in place to detect if people under 18 may be using Claude and we’ll disable accounts based on indicators of minor activity.
 
-You’ll have the option to verify your age using Yoti, a third-party age verification platform. A link for verification will be provided in the notification email. If you pass the age verification process, your account will be reinstated.
+You’ll have the option to verify your age using one of our third-party age verification providers, Yoti or Persona. A link for verification will be provided in the notification email. If you pass the age verification process, your account will be reinstated.
 
 ## Accepted age verification methods
 
-Yoti offers several ways to confirm you're 18 or over. You can choose whichever works best for you:
+There are several ways to confirm you're 18 or over. Available options may vary:
 
-- Facial age estimation: Take a selfie and Yoti's technology estimates your age. No ID document needed.
+- Facial age estimation: Take a selfie and the provider’s technology estimates your age. No ID document needed to start. You may be asked for an ID if more information is needed.
 
-- ID verification: Take a photo of your ID (such as a passport, driving license, or national ID card) and upload it from your device. See Yoti's **[full list of supported documents](https://developers.yoti.com/identity-verification/supported-documents)** for country-specific options.
+- ID verification: Take a photo of your ID (such as a passport, driving license, or national ID card) and upload it from your device. Accepted IDs vary by country and provider. If you're verifying with Yoti, see their **[full list of supported documents](https://developers.yoti.com/identity-verification/supported-documents)**.
 
 - Yoti’s Digital ID app: If you already have the Yoti app, share a verified "over 18" attribute from it.
 
 ## How we protect your data
 
-Yoti is an independently audited age verification provider for SOC2 compliance. Your selfie, document images, and any personal data are deleted by Yoti as soon as your age is checked. Anthropic never sees your ID or image; we receive only a pass/fail result and do not process or store any personal data from the verification.
+Yoti and Persona are independently audited age verification providers for SOC2 compliance. Your selfie, document images, and any biometric information are deleted by the provider after your age is checked. Anthropic doesn't store your ID or image. We keep the result of the check and details about it, which can include the method used.
 
 ---
 
@@ -156,7 +154,7 @@ This information is being provided in connection with the proposed initial publi
 
 An amended and restated preliminary base PREP prospectus containing important information relating to the securities described in this webpage has been filed with the securities regulatory authorities in each of the provinces and territories of Canada and is accessible through SEDAR+ at [www.sedarplus.ca](http://www.sedarplus.ca).
 
-The amended and restated preliminary base PREP prospectus is still subject to completion or amendment. Copies of the amended and restated preliminary base PREP prospectus may be obtained from RBC Dominion Securities Inc., 180 Wellington Street West, 8th Floor, Toronto, ON M5J 0C2, Attn: Distribution Centre, or via email at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#25614c5651574c4750514c4a4b0b77676661766557474646480b464a48). There will not be any sale or any acceptance of an offer to buy the securities until a receipt for the final base PREP prospectus has been issued.
+The amended and restated preliminary base PREP prospectus is still subject to completion or amendment. Copies of the amended and restated preliminary base PREP prospectus may be obtained from RBC Dominion Securities Inc., 180 Wellington Street West, 8th Floor, Toronto, ON M5J 0C2, Attn: Distribution Centre, or via email at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#71351802050318130405181e1f5f233332352231031312121c5f121e1c). There will not be any sale or any acceptance of an offer to buy the securities until a receipt for the final base PREP prospectus has been issued.
 
 This webpage does not provide full disclosure of all material facts relating to the securities offered. Investors should read the amended and restated preliminary base PREP prospectus, the final base PREP prospectus, the supplemented PREP prospectus and any amendment for disclosure of those facts, especially risk factors relating to the securities offered, before making an investment decision.
 
@@ -192,7 +190,7 @@ If the Proposed UK Retail Offer proceeds, a disclosure summary relating to the P
 
 **United States**
 
-In the United States, the proposed offering will be made only by means of a prospectus. Copies of the preliminary prospectus, when available, may be obtained from: Goldman Sachs & Co. LLC, Attention: Prospectus Department, 200 West Street, New York, NY 10282, by telephone at (866) 471-2526, or by email at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#97e7e5f8e4e7f2f4e3e2e4baf9eed7f9eeb9f2faf6fefbb9f0e4b9f4f8fa); or Morgan Stanley & Co. LLC, Attention: Prospectus Department, 180 Varick Street, 2nd Floor, New York, NY 10014.
+In the United States, the proposed offering will be made only by means of a prospectus. Copies of the preliminary prospectus, when available, may be obtained from: Goldman Sachs & Co. LLC, Attention: Prospectus Department, 200 West Street, New York, NY 10282, by telephone at (866) 471-2526, or by email at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9fefedf0eceffafcebeaecb2f1e6dff1e6b1faf2fef6f3b1f8ecb1fcf0f2); or Morgan Stanley & Co. LLC, Attention: Prospectus Department, 180 Varick Street, 2nd Floor, New York, NY 10014.
 
 A registration statement relating to these securities has been filed with the Securities and Exchange Commission but has not yet become effective. These securities may not be sold, nor may offers to buy be accepted, prior to the time the registration statement becomes effective. This webpage does not constitute an offer to sell or the solicitation of an offer to buy these securities, nor shall there be any sale of these securities in any state or jurisdiction in which such offer, solicitation or sale would be unlawful prior to registration or qualification under the securities laws of any such state or jurisdiction.
 
@@ -235,6 +233,8 @@ Source: https://support.claude.com/en/articles/13145358-anthropic-software-direc
 Path: 22-Safety-Policy/anthropic-software-directory-policy.md
 
 # Anthropic Software Directory Policy
+
+October 27, 2026
 
 
 Anthropic allows users to discover high-quality Model Context Protocol servers, Skill folders, plugins, apps, and other software, containers, or data (“Software”) that work seamlessly within Claude through directories, repositories, surfaces, or similar offerings (collectively, “Directories”). We review submissions to our Directories to ensure they meet our standards for safety, security, and compatibility with Anthropic Services and other Software. We conduct both initial and ongoing reviews of Software, and may require developers to address compliance issues to continue being included in our Directories. All Software must maintain compliance with these requirements, including any future changes, to remain in our Directories.
@@ -387,7 +387,7 @@ Whether the first message in a chat is discounted depends on how you start the c
 
 - **Start from a regular chat:** If you ask Claude to create or edit an artifact partway through a chat, the message where Claude first creates the artifact counts at the standard rate. Your next 10 messages in the chat are discounted.
 
-**Note:** This promotion reduces how much of your usage limits a chat uses. If you’ve turned on usage credits and a message uses it, that message is billed at the standard rate. Learn more about **[managing usage credits on paid Claude plans](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md)**.
+**Note:** This promotion reduces how much of your usage limits a chat uses. If you’ve turned on usage credits and a message uses it, that message is billed at the standard rate. Learn more about **[managing usage credits on paid Claude plans](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)**.
 
 ### In a Cowork task
 
@@ -579,7 +579,7 @@ There is no single correct architecture for a child safety program. The viable a
 
 **Detection & blocking services.** If your deployment allows users to upload or generate images or videos, or interact with other users, you can implement detection on your own infrastructure. Organizations may choose to build custom classifiers tailored to their threat model, though for many, a vendor or partner solution may be the more practical path. There are several providers that offer hash-matching, image, video, or text classifier solutions. For example, one widely deployed option is **[Thorn's Safer](https://safer.io/solutions/)**, which provides hash-matching against known CSAM and classifiers for novel material and grooming signals. The **[Internet Watch Foundation](https://www.iwf.org.uk/our-technology/our-services/)** (IWF) offers its member companies a **[suite of services](https://www.iwf.org.uk/our-technology/our-services/)** for detecting, blocking, and responding to CSAM on their platforms, including hash lists and a URL blocklist. The Tech Coalition's Pathways program (described below) can help companies evaluate and access detection options suited to their platform.
 
-**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#e58881a59180868d8b8a898a829c868a84898c918c8a8bcb8a9782)** for an initial consultation.
+**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#7c11183c08191f14121310131b051f131d10150815131252130e1b)** for an initial consultation.
 
 **Reporting.** US-based platforms with actual knowledge of apparent CSAM are legally required to report to **[NCMEC's CyberTipline](https://report.cybertip.org/)**. Platforms can **[register with NCMEC](https://esp.ncmec.org/registration)** to gain access to the CyberTipline reporting system, and NCMEC publishes additional **[legal resources](https://www.missingkids.org/gethelpnow/support/legalresources)** on reporting obligations. Platforms operating in other jurisdictions should consult local reporting requirements; INHOPE maintains a **[directory of national hotlines](https://www.inhope.org/EN#hotlineReferral)**. As you build your program, consider incorporating logging for the purposes of transparency reporting.
 
@@ -1205,6 +1205,8 @@ Path: 22-Safety-Policy/cost-and-usage-reporting-in-the-claude-console.md
 
 # Cost and usage reporting in the Claude Console
 
+October 19, 2026
+
 
 The Claude Console provides detailed cost and usage reporting to help you effectively manage your API usage and associated costs. This guide walks you through these features and how to use them.
 
@@ -1468,7 +1470,7 @@ Anthropic strictly prohibits Child Sexual Abuse Material (CSAM) on our services.
 
 As just one example of how we are combatting CSAM distribution: on our first-party services, we use a hash-matching tool to detect and report known CSAM that is included in a user or organization’s inputs. This tool provides access to NCMEC’s database of known CSAM hash values. When an image is sent in an input to our services, we will calculate a perceptual hash of the image. This hash will be automatically compared against the database. In the case of a match, we will notify and provide NCMEC information about the input and the related Account.
 
-As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7d080e180f0e1c1b1809043d1c1309150f120d141e531e1210).
+As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d1a4a2b4a3a2b0b7b4a5a891b0bfa5b9a3bea1b8b2ffb2bebc).
 
 ---
 
@@ -1512,7 +1514,7 @@ Path: 22-Safety-Policy/export-your-claude-data.md
 # Export your Claude data
 
 
-Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard.
+Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](../15-Claude-AI-Features/see-your-monthly-recap.md)**.
 
 If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
 
@@ -1766,7 +1768,7 @@ Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. Certifi
 
 ## How Claude Data works
 
-Claude writes a SQL query for each chart and runs it against your data source. Each chart shows its query, so you can see exactly what it’s counting, along with when its data was last refreshed.
+Claude writes a query for the data each chart needs and runs it against your data source. Each chart shows its query, so you can see exactly what it’s counting, along with when its data was last refreshed.
 
 Dashboards are one format you can make. You can also ask for:
 
@@ -1778,7 +1780,7 @@ Dashboards are one format you can make. You can also ask for:
 
 Dashboards are made for quick, exploratory questions, like how this week’s signups compare with last month’s. When a question needs deeper analysis, send the dashboard to another tool and continue there.
 
-Everything you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**.
+Everything you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
 
 ## Connect your data
 
@@ -1850,7 +1852,7 @@ Your data team can certify queries in directly Claude, or use the definitions it
 
 2.  Turn on "Certify query."
 
-3.  Add any instructions for Claude, one per line.
+3.  Add any instructions for Claude in "Additional context."
 
 4.  Click "Test."
 
@@ -1858,9 +1860,7 @@ Your data team can certify queries in directly Claude, or use the definitions it
 
 The query shows as certified after a check finishes.
 
-**Note:** Editing a certified query removes its certification. To remove a certification yourself, turn off "Certify query" and click "Publish." Dashboards that use that query lose their certified badge.
-
-If your organization stores certified queries in a Git-backed plugin, manage them in GitHub with pull request review instead.
+**Note:** If you have permission to certify, publishing your changes updates the certified query. If you don’t, you can still save your changes, but your version won’t have the certified badge. To remove a certification yourself, turn off "Certify query" and click "Save." Dashboards that use that query lose their certified badge.
 
 ## Share and send your work
 
@@ -1882,7 +1882,7 @@ Claude Data counts toward your plan’s usage limits, like the rest of your work
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ---
 
@@ -2232,8 +2232,6 @@ Path: 22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md
 
 # How do I pay for my Claude API usage?
 
-Updated today
-
 
 This article explains how billing works for the Claude API, the playground, and Claude Code when you use them through a Claude Console account. Most organizations pay with prepaid usage credits. Organizations with an invoicing arrangement are billed monthly instead.
 
@@ -2249,7 +2247,7 @@ If you run out of credits, you can no longer call the API or use the playground 
 
 ## Monthly API credits for Max, Ultra, and Team plans
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**.
 
 If your organization is invoiced through Anthropic sales, usage beyond the credits is billed as usual. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
@@ -2391,7 +2389,7 @@ Written claims concerning copyright infringement must contain the following info
 
 - A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.
 
-For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#dbbfb6b8ba9bbab5afb3a9b4abb2b8f5b8b4b6) or call (415) 326-6303.
+For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#ed89808e8cad8c8399859f829d848ec38e8280) or call (415) 326-6303.
 
 ---
 
@@ -2419,7 +2417,7 @@ Path: 22-Safety-Policy/law-enforcement-requests.md
 March 16, 2026
 
 
-Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b9d5d8ce94dcd7dfd6cbdadcd4dcd7cd94cbdcc8ccdccacdcaf9d8d7cdd1cbd6c9d0da97dad6d4).
+Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fc909d8bd199929a938e9f9991999288d18e998d89998f888fbc9d9288948e938c959fd29f9391).
 
 Please include the following information with your request:
 
@@ -2448,6 +2446,84 @@ Please include the following information with your request:
 - Attach Any Relevant Documentation (e.g., Subpoena, Warrant)
 
 - NCMEC Report Identifier (If Applicable)
+
+---
+
+## Manage Anthropic email updates for your organization members | Claude Help Center
+
+Source: https://support.claude.com/en/articles/18520573-manage-anthropic-email-updates-for-your-organization-members
+Path: 22-Safety-Policy/manage-anthropic-email-updates-for-your-organization-members.md
+
+# Manage Anthropic email updates for your organization members
+
+
+This article explains how Owners and Primary Owners on Enterprise plans can turn Anthropic email updates on or off for members of their organization.
+
+## What this setting does
+
+When the Email updates from Anthropic setting is on, Anthropic will send members of your organization emails that help them get more from Claude, including new features, tips, and occasional offers. Members will still receive account, security, and billing emails, and can manage their preferences or unsubscribe at any time.
+
+This setting doesn’t affect updates sent to Owners and Primary Owners. Members with a custom role are affected, even if the role includes Owner access. The Email updates from Anthropic setting is on by default.
+
+- The setting applies to email only, and to one organization. If your company has more than one organization, change the setting in each one.
+
+- Members can unsubscribe at any time using the link in any marketing email. While this setting is off, members cannot restart these emails on their own.
+
+- Members are not notified when you change this setting.
+
+## What members receive when this setting is off
+
+[TABLE]
+
+**Note:** This setting doesn't affect emails to Owners, Primary Owners, and admins about running your organization.
+
+## Who can change this setting
+
+Owners and Primary Owners of Enterprise plans can change this setting. Members with a custom role that includes Owner access can change it too.
+
+The setting isn't available for every Enterprise organization. If you're an Owner and don't see it, contact Support.
+
+**[Learn more about roles and permissions](../13-Enterprise-Admin/roles-and-permissions.md)**
+
+## Turn email updates off or on
+
+To turn email updates off or on:
+
+1.  Navigate to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
+
+2.  Go to **Anthropic support and updates**. In some organizations, this section is called **Anthropic updates**.
+
+3.  Find **Email updates from Anthropic**.
+
+**To turn email updates off:** Turn the switch off, then select “Turn off” in the dialog.
+
+**To turn email updates back on:** Turn the switch on. There is nothing to confirm. The switch shows as on right away, but the change itself can take longer, as the note below explains.
+
+- The setting saves automatically. There is no Save button or confirmation message, so the switch position shows the current setting.
+
+- If the change doesn’t save, you see "Email updates from Anthropic could not be saved. You can try again."
+
+- Each change is recorded in your organization's audit log and in the Compliance API.
+
+**Note:** Changes to this setting can take some time to take effect. After you turn it off, members may still receive an email during that time.
+
+## Common questions
+
+### Why is this setting already off?
+
+If your organization asked Anthropic to stop emailing its members before this setting existed, it may already be off. You can turn it on or leave it off.
+
+### Can I turn this off for only some members?
+
+No. The setting applies to the whole organization. Individual members can use the unsubscribe link in any marketing email.
+
+### What if someone belongs to more than one organization?
+
+If any organization they belong to as a member has this setting off, they stop receiving these emails.
+
+### Can I stop product notifications too?
+
+Not with this setting. Product notifications are separate from Anthropic email updates. To ask about turning off some product notifications, contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**.
 
 ---
 
@@ -2531,8 +2607,8 @@ In “On demand” mode, Claude searches for the right tool before using it. Thi
 
 ## Manage plugins for your organization | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13837433
-Path: 22-Safety-Policy/manage-plugins-for-your-organization-claude-help-center.md
+Source: https://support.claude.com/en/articles/13837433-manage-cowork-plugins-for-your-organization
+Path: 22-Safety-Policy/manage-cowork-plugins-for-your-organization.md
 
 # Manage plugins for your organization
 
@@ -2549,7 +2625,7 @@ For a reference version of these controls, see **[Manage plugins for your organi
 
 **Note:** Turning off Skills for your organization also stops skills and plugins from syncing to Claude Code, and removes the ones that already synced there. Turning off Cowork doesn't affect the sync to Claude Code. To keep skills and plugins in Claude but stop only the sync, set `syncClaudeAiSkills` and `syncClaudeAiPlugins` to `false` in Claude Code managed settings. Learn more about **[Claude Code admin setup](../01-Getting-Started/setup.md#advanced-setup)**.
 
-**Note:** Marketplaces are how owners distribute plugins to their organization. Users can also share a plugin they built with specific colleagues or groups, or submit it to be published to your organization's library. Sharing and publishing are controlled by the settings in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab, and plugin submissions are reviewed there on the "Requests" tab. Learn more about **[using plugins in Claude](../15-Claude-AI-Features/use-plugins-in-claude.md)** and **[letting users publish skills and plugins to your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)**[.](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)
+**Note:** Marketplaces are how owners distribute plugins to their organization. Users can also share a plugin they built with specific colleagues or groups, or submit it to be published to your organization's library. Sharing and publishing are controlled by the settings in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab, and plugin submissions are reviewed there on the "Requests" tab. Learn more about **[using plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)** and **[letting users publish skills and plugins to your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)**[.](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)
 
 ------------------------------------------------------------------------
 
@@ -2665,7 +2741,7 @@ Additional resources:
 
 1.  Make sure both Cowork and Skills are enabled for your organization.
 
-    1.  **[Enable Cowork](../17-Billing-Plans/use-cowork-on-team-and-enterprise-plans.md#h_71cdc52dfc)**
+    1.  **[Enable Cowork](https://support.claude.com/en/articles/13455879-use-cowork-on-team-and-enterprise-plans#h_71cdc52dfc)**
 
     2.  **[Enable Skills](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_7673241237)**
 
@@ -3003,7 +3079,7 @@ Path: 22-Safety-Policy/manage-plugins-skills-and-connectors-from-one-plugins-pag
 
 Plugins, skills, and connectors are coming together in one Plugins experience. This article explains what's changing, which accounts are affected, and what you need to do. Most organizations don't need to do anything.
 
-This change reaches Enterprise plans on November 30, 2026. Free, Pro, Max, Ultra, and Team plans start rolling out on October 29.
+This change starts rolling out to Team plans on November 30, 2026, and reaches Enterprise plans in the following weeks. Free, Pro, Max, and Ultra plans have it now.
 
 ## What's changing
 
@@ -3016,6 +3092,8 @@ You'll find, add, and manage plugins, skills, and connectors from one place. In 
 - **Your plugins first:** **Your plugins** appear above the plugins you can browse. It includes plugins from your organization and plugins shared with you.
 
 - **Quick filters:** You can narrow the list to skills or connectors. Each card shows which type it is.
+
+- **Categories:** Browse plugins by topic, department, industry, or everyday life.
 
 - **One detail page:** Plugins and connectors open on the same page layout.
 
@@ -3035,11 +3113,11 @@ Your existing connectors, skills, and plugins stay installed. Removing a plugin 
 
 ## Which accounts are affected
 
-The timing depends on your plan.
+The timing depends on your plan. The new Plugins page is available on the web and in the Claude Desktop app.
 
 [TABLE]
 
-The Skills-off rule applies to Team and Enterprise plans starting November 30.
+The change to the Skills-off rule applies to Team and Enterprise plans starting November 30.
 
 ## What you need to do
 
@@ -3083,10 +3161,12 @@ To enable Plugins, you'll need to be an owner:
 
 ## Manage user feedback settings on Claude Console | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10504853-managing-user-feedback-settings-on-claude-console
-Path: 22-Safety-Policy/managing-user-feedback-settings-on-claude-console.md
+Source: https://support.claude.com/en/articles/10504853-manage-user-feedback-settings-on-claude-console
+Path: 22-Safety-Policy/manage-user-feedback-settings-on-claude-console.md
 
 # Manage user feedback settings on Claude Console
+
+October 19, 2026
 
 
 As an Admin of your Claude Console account, you can manage the ability for members of your organization to submit feedback to Anthropic via thumbs up / thumbs down.
@@ -3179,6 +3259,8 @@ Source: https://support.claude.com/en/articles/14552983-models-usage-and-limits-
 Path: 22-Safety-Policy/models-usage-and-limits-in-claude-code.md
 
 # Models, usage, and limits in Claude Code
+
+October 27, 2026
 
 
 This guide explains which model you are using, how usage is metered, and how to keep long sessions within their context and usage limits.
@@ -3313,7 +3395,7 @@ User safety is core to Anthropic’s mission of creating reliable, interpretable
 
 - Enhanced safety filters, which allow us to increase the sensitivity of our detection models. We may temporarily apply enhanced safety filters to users who repeatedly violate our policies, and remove these controls after a period of no or few violations.
 
-These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8df8fee8fffeecebe8f9f4cdece3f9e5ffe2fde4eea3eee2e0) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
+These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#067375637475676063727f466768726e7469766f652865696b) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
 
 ---
 
@@ -3329,7 +3411,7 @@ October 15, 2026
 
 # Designated Point of Contact for Authorities and Regulators
 
-Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#17657270627b766378653a7e7966627e657e7264577679637f6578677e743974787a). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
+Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b9cbdcdeccd5d8cdd6cb94d0d7c8ccd0cbd0dccaf9d8d7cdd1cbd6c9d0da97dad6d4). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
 
  For other types of inquiries, please use the mechanisms described below. ￼
 
@@ -3410,7 +3492,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bcc9cfd9cecfdddad9c8c5fcddd2c8d4ced3ccd5df92dfd3d1) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#126761776061737477666b52737c667a607d627b713c717d7f) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 
@@ -3430,8 +3512,8 @@ We welcome reports concerning safety issues so that we can enhance the safety an
 
 ## Report, block, and remove content from Claude | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10684638-report-block-and-remove-content-from-claude
-Path: 22-Safety-Policy/report-block-and-remove-content-from-claude.md
+Source: https://support.claude.com/en/articles/10684638-reporting-blocking-and-removing-content-from-claude
+Path: 22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md
 
 # Report, block, and remove content from Claude
 
@@ -3444,7 +3526,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#562325332425373033222f163738223e2439263f357835393b) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f58086908786949390818cb5949b819d879a859c96db969a98) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 
@@ -3760,7 +3842,7 @@ If you’re on a paid Claude plan with usage credits enabled in Usage settings, 
 
 Refer to these articles for more information about this feature depending on your plan:
 
-- **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
+- **[Manage usage credits for paid Claude plans](../17-Billing-Plans/12429409.md)**
 
 - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
@@ -3842,7 +3924,7 @@ The five-hour limit controls how much you can use Claude within a five-hour peri
 
 You can see how much you've used and the time remaining under Current session in **[Settings \> Usage](https://claude.ai/settings/usage)**.
 
-Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](../17-Billing-Plans/what-is-the-ultra-plan.md#h_ff4fcea367)**.
+Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**.
 
 ### How do weekly limits work?
 
@@ -3858,7 +3940,7 @@ There are a couple of different ways to increase your usage depending on your pl
 
 - If you're using a paid plan, including Pro, Max, Ultra, Team, or seat-based Enterprise plans, see these articles for details about purchasing usage credits:
 
-  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
+  - **[Manage usage credits for paid Claude plans](../17-Billing-Plans/12429409.md)**
 
   - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
@@ -4200,7 +4282,7 @@ Each finding contains the following fields:
 
 **What do I need before I can use Claude Security?**
 
-An active Claude Enterprise plan, a premium seat for each user, and usage credits enabled for consumption billing. An owner enables Claude Security in **[Organization settings \> Claude Security](https://claude.ai/admin-settings/claude-security)**. See the **[getting started guide](https://academy.claude.com/tutorials/getting-started-with-claude-security)** for setup steps.
+An active Claude Enterprise plan and **[a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)** for each Claude Security user. On seat-based Enterprise plans, usage credits must also be turned on. An owner whose seat includes Claude Code enables Claude Security in **[Organization settings \> Claude Security](https://claude.ai/admin-settings/claude-security)**. See the **[getting started guide](https://academy.claude.com/tutorials/getting-started-with-claude-security)** for setup steps.
 
 **How do I give Claude Security access to my repositories?**
 
@@ -4218,13 +4300,33 @@ Use the **[Outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#
 
 No. Anthropic may retain data where required by law or to address Usage Policy violations.
 
+**Does Claude Security work with customer-managed encryption keys (CMEK)?**
+
+No. Turning on **[customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek-coverage-claude-enterprise.md)** turns off Claude Security for your organization.
+
 **What happens to my existing projects with the latest update?**
 
-Existing projects keep running as they do today and are still available from the Claude Security home page. New projects use the new experience.
+The earlier version was retired on November 23, 2026. It no longer runs scans, and you can't open it or export findings from it. Projects were moved to the new experience: their findings were copied to a new project, and the original was archived. Some projects weren't moved, including projects you had archived.
+
+If we moved a project that had no active scan schedule, it arrived paused. Its owner, or anyone with the Full role on it, can click "Resume scans" if they have access to the repository. Resuming turns on continuous monitoring: Claude reviews all the code in the project and keeps reviewing it, charged at token cost. A project that had a schedule on normally started continuous monitoring by itself within a day or two after it moved, and is charged the same way. To stop it, the owner or anyone with the Full role can click "Pause scans" in the project's menu. Some arrived paused instead, for example when another project already covers the same code, so check yours.
+
+If for some reason one of your projects wasn't moved, contact your account team or Support.
 
 **Can I migrate my existing projects?**
 
-Yes, if you own the project. Open it and click "Migrate project", or click "Migrate your projects" on the Claude Security home page to migrate every project you own. Claude Security creates a new project, copies the findings to it, and archives the original. Members, excluded directories, scan history, and scheduled scans aren’t copied. Migrate project copies the project’s webhooks where it can and tells you what changes for them. GitHub Enterprise projects can't be migrated.
+The move to the new experience has ended. Most projects were moved automatically before the earlier version was retired. If one of your projects wasn't moved, contact your account team or Support, or create a new project for its repositories. A new project doesn't include findings from the earlier version. Setup and scans in a new project are charged at token cost.
+
+**What comes with a project when it moves?**
+
+Findings come with their status, and dismissed or fixed findings keep their note. The owner, members, and sharing come too where possible. Scan history, the scan schedule, links to fix pull requests, the date a finding was first found, and who dismissed it aren't copied. In the API, moved projects and findings have new IDs and are dated at the move, so a tool that imports findings may see them as new. A paused project has the status `paused`.
+
+**Why does a moved project have an owner or sharing I didn't expect?**
+
+A move normally keeps both. If the owner has left your organization, the project goes to someone it was shared with, or to an organization owner or admin. To change it, the owner or someone with "Manage all projects" clicks "Share", opens the role menu next to the new owner's name, and clicks "Transfer ownership". Members with "View all projects" can see moved projects that were private before, and their findings, even for repositories they can't access on GitHub.
+
+**What changes for my webhooks?**
+
+A project's webhooks are copied where possible. Slack webhooks need no change. Others get a new signing secret and Standard Webhooks signatures. A receiver that checks signatures refuses messages until you update it, and they're dropped after a few retries. Open Webhooks, click "Rotate signing secret", and copy the secret, which is shown once. Add it to your receiver with a Standard Webhooks check. Turn the webhook on if it's off, and click "Send test event". Scan completed events are no longer sent, and finding IDs are now strings. Organization-wide webhooks aren't copied: an organization owner can create them again on the Webhooks page, choosing "All shared projects".
 
 ### Continuous monitoring
 
@@ -4262,7 +4364,7 @@ Open the project’s Resources tab to edit the threat model and add documents su
 
 **Which models does Claude Security use?**
 
-Claude Security scans are powered by Claude Mythos model. Users receive findings without direct model access. Each project’s chat with Claude uses a model your team picks from the ones your organization allows. Certain subcomponents of Claude Security may use other models when Mythos-class reasoning is not required, for example to enumerate a project directory.
+Claude Security scans are powered by a Claude Mythos model. Users receive findings without direct model access. Each project’s chat with Claude uses a model your team picks from the ones your organization allows. Certain subcomponents of Claude Security may use other models when Mythos-class reasoning is not required, for example to enumerate a project directory.
 
 ### Findings and fixes
 
@@ -4308,7 +4410,7 @@ Create a webhook under Claude Security settings to push new-finding events into 
 
 **How do admins control who can use Claude Security?**
 
-Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
+A member on a custom role needs both the **Claude Security** and the **Claude Code** capabilities. While Claude Security is in beta, the "All generally available" capability setting doesn't include it. Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
 
 **How do I share a project, and what can each role do?**
 
@@ -4326,11 +4428,11 @@ You can set a separate spend limit for Claude Security. Open Usage in a project�
 
 **Is there a launch offer for the updated Claude Security?**
 
-Yes, eligible Claude Enterprise organizations receive free usage credits up to \$25,000 a month, for two months, through December 31, 2026. This appears as a credit in **Organization settings \> Usage**. Full **[launch offer terms](#h_07eed9f41c)** below.
+Yes, eligible Claude Enterprise organizations receive free usage credits up to \$25,000 a month, for two months, through December 31, 2026. For organizations that already had Claude Enterprise on October 21, 2026, the first month ends on November 21 at 00:00 UTC and the second on December 21 at 00:00 UTC. This appears as a credit in **Organization settings \> Usage**. Full **[launch offer terms](#h_07eed9f41c)** below.
 
 **Does the launch offer also apply to the old experience?**
 
-No, the launch offer only applies to projects created with the new experience.
+No. The launch offer applies to usage in the new experience, including projects that were moved to it. Scans that ran in the earlier version were charged as usual.
 
 ### Claude Security plugin for Claude Code
 
@@ -4521,7 +4623,7 @@ Before exploring what Claude can do with Databricks, it's important to understan
 
 1.  **Unity Catalog Functions**: Custom Python or SQL functions your organization has created for specific calculations, data transformations, or API integrations. These might include proprietary scoring algorithms, normalized financial calculations, or business-specific data processing logic.
 
-2.  **Vector Search**: Semantic search indexes built on your organization's documents and datasets. These allow searching conceptually similar content even when exact keywords don't match.
+2.  **AI Search (formerly Vector Search)**: Semantic search indexes built on your organization's documents and datasets. These allow searching conceptually similar content even when exact keywords don't match.
 
 3.  **Genie**: A natural language interface that translates plain English questions into SQL queries against your data. Genie uses metadata about your tables and columns to understand business terminology and generate appropriate queries.
 
@@ -4533,11 +4635,11 @@ Through the Databricks integration, Claude can access resources in your workspac
 
 - **Execute Custom Functions**: Claude can run Unity Catalog functions defined by your organization. This includes executing complex business logic, applying calculations, or calling external APIs through functions your team has created. For example, if your organization has built a custom customer health score function, Claude can apply it consistently across analyses.
 
-- **Semantic Search**: Using vector search indexes, Claude can find relevant documents and content based on meaning rather than just keywords. This is particularly useful for searching through contracts, research reports, customer feedback, or technical documentation where similar concepts might be expressed in different ways.
+- **Semantic Search**: Using AI Search indexes, Claude can find relevant documents and content based on meaning rather than just keywords. This is particularly useful for searching through contracts, research reports, customer feedback, or technical documentation where similar concepts might be expressed in different ways.
 
 - **Natural Language Queries**: Through Genie, Claude can translate plain English questions into SQL queries. Instead of writing complex SQL, you can ask questions like "What was our revenue growth last quarter?" and Claude will use Genie to generate and execute the appropriate query.
 
-- **Governed Access**: All data access through the connector respects your organization's Unity Catalog permissions and policies. Claude can only access data and execute functions that your user account has permission to use.
+- **Governed Access**: When you sign in with your own Databricks account, Claude can only access data and execute functions that your account has permission to use in Unity Catalog.
 
 ### How Claude Uses Databricks Data[](#how-claude-uses-databricks-data)
 
@@ -4551,35 +4653,39 @@ Claude applies Databricks capabilities in several ways to support comprehensive 
 
 - **Contextual Query Building**: When you ask questions in plain English, Claude uses Genie to translate them into appropriate SQL queries. This translation considers your table structures, column names, and relationships to generate accurate queries that match your database structure.
 
-- **Pattern Recognition**: Through vector search, Claude can find patterns and similarities across documents and data. This helps in finding related issues, similar transactions, or comparable situations that might not be obvious through traditional keyword searches.
+- **Pattern Recognition**: Through AI Search, Claude can find patterns and similarities across documents and data. This helps in finding related issues, similar transactions, or comparable situations that might not be obvious through traditional keyword searches.
 
 ## Setting up the Databricks Connector[](#setting-up-the-databricks-connector)
 
-The Databricks integration consists of three separate connectors, each requiring separate setup:
+This guide uses three Databricks servers, each added as a separate connector:
 
 1.  **Functions Server:** Accesses Unity Catalog functions for calculations, business logic, and data transformations.
 
-2.  **Vector Search Server:** Enables semantic search across indexed documents and datasets.
+2.  **AI Search Server:** Enables semantic search across indexed documents and datasets.
 
-3.  **Genie Server:** Provides natural language to SQL query translation capabilities.
+3.  **Genie Agent Server:** Provides natural language to SQL query translation for one Genie Agent (formerly Genie Space).
 
-Technical details of the Databricks connectors can be found in Databricks's [MCP Server Documentation(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp). Authentication with the Databricks connectors is handled via [OAuth(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/connect-external-services#connect-claude-connectors-using-oauth) (for [Claude.ai(opens in new tab)](http://claude.ai/) and Claude Desktop) or via a [Databricks Personal Access Token(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/connect-external-services#connect-claude-desktop-using-pat) (for Claude Desktop only).
+Databricks also offers a **Databricks Genie** connector in the [connectors directory(opens in new tab)](https://claude.ai/directory/databricks). It connects Claude to Databricks's Genie One MCP server, which answers questions across your workspace, and is separate from the Genie Agent server in this guide.
+
+Technical details of the Databricks connectors can be found in Databricks's [MCP Server Documentation(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp). Authentication with the Databricks connectors is handled via OAuth (for [Claude.ai(opens in new tab)](http://claude.ai/) and Claude Desktop).
 
 ### Adding the Connector as an Organization Owner[](#adding-the-connector-as-an-organization-owner)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+Before you start, ask a Databricks workspace admin to turn on **Managed MCP Servers** on the workspace Previews page. If your workspace restricts incoming IP addresses, the admin also needs to allow Claude's.
+
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
 
 2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
 
 3.  Enter integration URL for [your Databricks workspace(opens in new tab)](https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp)
 
-4.  Name the integration. Remember that there are three separate Databricks servers, so consider naming each uniquely (e.g., "Databricks UC", "Databricks Genie", "Databricks Search")
+4.  Name the integration. Remember that each Databricks server is added separately, so consider naming each uniquely (e.g., "Databricks UC", "Databricks Genie Agent", "Databricks Search")
 
-5.  Click "Add"
+5.  Follow any prompts to finish. If asked how people sign in, see [Get started with custom connectors using remote MCP(opens in new tab)](../14-Connectors/get-started-with-custom-connectors-using-remote-mcp.md).
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+After an owner adds the connectors, connect each one from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours). Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 
@@ -4647,7 +4753,7 @@ To complete this request, Claude might follow this workflow:
 
 2.  **UC Function**: Call `estimate_debt_capacity()` with target metrics to model leverage scenarios and stress-test covenant compliance.
 
-3.  **Vector Search**: Search due diligence index for relevant value creation playbooks and precedent transactions.
+3.  **AI Search**: Search due diligence index for relevant value creation playbooks and precedent transactions.
 
 4.  **Synthesis**: Combine results to generate valuation range, recommended capital structure, and relevant precedents.
 
@@ -4685,7 +4791,7 @@ Claude might then respond with a breach risk analysis, organized by company and 
 
   - Example: "Find feedback that mentions issues like this complaint."
 
-- Remember that all data access permissions follow your Unity Catalog permissions. Claude can only access the data that you can access.
+- Remember that when you sign in with your own Databricks account, Claude can only access the data that you can access.
 
 - Custom functions provide consistent calculations. Consider adding UC Functions for calculating standardized metrics.
 
@@ -4715,7 +4821,7 @@ Set up and use the Egnyte connector with Claude for secure document management, 
 
 [Open Claude](https://claude.ai/new)
 
-The Egnyte connector provides Claude with secure access to your organization’s content stored in Egnyte, enabling advanced document search, AI-powered analysis, and intelligent content management. Through the Egnyte Remote MCP Server, Claude can search for files, retrieve document content, ask questions about specific documents, generate summaries, and interact with Egnyte AI capabilities like Copilot and Knowledge Bases.
+The Egnyte connector provides Claude with secure access to your organization’s content stored in Egnyte, enabling advanced document search, AI-powered analysis, and intelligent content management. Through the Egnyte Remote MCP Server, Claude can search for files, retrieve document content, ask questions about specific documents, generate summaries, and interact with Egnyte AI capabilities like AI Assistant and Agents.
 
 ## What This Connector Provides[](#what-this-connector-provides)
 
@@ -4726,8 +4832,8 @@ Through the Egnyte integration, Claude can access content and leverage AI capabi
 - **Search and Discovery:** Claude can search for documents and files using both basic and advanced search capabilities. Advanced search includes extensive filtering options such as metadata, date ranges, file types, and similarity search to help locate specific content across your organization’s file repository.
 - **Document Analysis:** Using Egnyte AI, Claude can ask questions about specific documents, generate AI-powered summaries, and extract key information from files. This allows for quick comprehension of lengthy documents without reading the entire content.
 - **Intelligent Content Access:** Claude can fetch and summarize the full content of specific documents, making it easy to work with multiple files simultaneously or extract relevant information for analysis.
-- **Copilot Integration:** Through Egnyte Copilot, Claude can ask questions with optional context from specific files or folders, enabling comprehensive analysis across related documents.
-- **Knowledge Base Queries:** Claude can query specific Knowledge Bases that your organization has created in Egnyte, providing access to curated information repositories and enabling targeted searches within specialized content collections.
+- **AI Assistant Integration:** Through Egnyte AI Assistant, Claude can ask questions with optional context from specific files or folders, enabling comprehensive analysis across related documents.
+- **Agent Queries:** Claude can send questions to Egnyte Agents, which answer from their own instructions and content sources. Only Egnyte Power Users and Admins can use Agents.
 - **Governed Access:** All data access through the connector respects your organization’s Egnyte permissions. Claude can only access files and folders that your user account has permission to view, ensuring data security and compliance with organizational policies.
 
 ## How Claude Uses Egnyte Content[](#how-claude-uses-egnyte-content)
@@ -4738,35 +4844,32 @@ Claude applies Egnyte capabilities in several ways to support comprehensive cont
 - **Contextual Understanding:** By using tools like ask_document and summarize_document, Claude can understand the context and content of files before providing answers or recommendations. This ensures responses are grounded in your organization’s actual documents rather than general knowledge.
 - **Efficient Information Retrieval:** Claude uses advanced search filters to narrow down results based on metadata, date ranges, file types, and custom fields. This targeted approach helps locate specific information quickly, even in large content repositories.
 - **Cross-Document Analysis:** Claude can analyze multiple related documents by asking questions across different files, comparing information, and synthesizing insights from various sources within your Egnyte workspace.
-- **Knowledge Base Utilization:** When your organization has created Knowledge Bases in Egnyte, Claude can query these curated collections for specific information, making it efficient to access specialized or frequently referenced content.
+- **Agent Utilization:** Claude can ask the Egnyte Agents you created or that are shared with you for specific information, making it efficient to access specialized or frequently referenced content.
 
 ## Setting up the Egnyte Connector[](#setting-up-the-egnyte-connector)
 
-For technical details of the Egnyte connector, see [Egnyte’s MCP Server Documentation(opens in new tab)](https://developers.egnyte.com/api-docs/remote-mcp-server). You authenticate through OAuth 2.0, which provides secure access to your Egnyte content.
+For technical details of the Egnyte connector, see [Egnyte’s MCP Server Documentation(opens in new tab)](https://developers.egnyte.com/integration/cfs/api-docs/remote-mcp-server). You authenticate through OAuth 2.0, which provides secure access to your Egnyte content.
 
 ### Prerequisites[](#prerequisites)
 
 Before setting up the Egnyte connector, ensure you have:
 
-- An active Egnyte account on Essential, Elite, or Ultimate plans (Gen 4), OR Platform Enterprise or Platform Enterprise Light with the Co-Pilot add-on (Gen 3)
+- An active Egnyte account on a supported plan. [Egnyte’s MCP Server Documentation(opens in new tab)](https://developers.egnyte.com/integration/cfs/api-docs/remote-mcp-server) lists the supported plans and says which tools need the AI Add-On.
 - An MCP-compatible AI client ([Claude.ai(opens in new tab)](http://claude.ai/) or Claude Desktop)
 - Your Egnyte domain name and credentials for authentication
 
 ### Adding the Connector as an Organization Owner[](#adding-the-connector-as-an-organization-owner)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
-2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
-3.  Enter the integration URL: [https://mcp-server.egnyte.com/mcp(opens in new tab)](https://mcp-server.egnyte.com/mcp)
-4.  Name the integration (e.g., “Egnyte”)
-5.  Click “Add”
-6.  Click “Connect” and you will be redirected to the authentication page
-7.  Enter your Egnyte domain and authenticate with your Egnyte credentials
-8.  Grant the necessary permissions for the integration
-9.  All Egnyte tools should now appear in Claude
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
+2.  Use the Add button to browse all available connectors, then find **Egnyte** and add it for your team
+3.  Open [Egnyte in the connectors directory(opens in new tab)](https://claude.ai/directory/egnyte) and connect it to Claude. You will be redirected to the authentication page.
+4.  Enter your Egnyte domain and authenticate with your Egnyte credentials
+5.  Grant the necessary permissions for the integration
+6.  Egnyte tools should now appear in Claude
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Open [Egnyte in the connectors directory(opens in new tab)](https://claude.ai/directory/egnyte), connect it to Claude, and sign in when asked. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 
@@ -4800,7 +4903,7 @@ For this task, Claude might:
 1.  Search: Use advanced_search with metadata filters to find all TechCorp-related documents in the due diligence folder
 2.  Content Review: Fetch key documents and use ask_document to extract specific information about financials, revenue, expenses, and operational metrics
 3.  Risk Analysis: Query documents about operational challenges, market risks, or compliance issues
-4.  Knowledge Base Query: If available, search relevant Knowledge Bases for industry benchmarks or comparative analysis
+4.  Agent Query: If available, ask relevant Agents for industry benchmarks or comparative analysis
 5.  Synthesis: Compile findings into a structured summary with key metrics, identified risks, and relevant citations
 
 Claude would deliver a comprehensive due diligence summary with financial highlights, operational insights, and risk factors drawn directly from the reviewed documents.
@@ -4819,11 +4922,11 @@ What is our company’s remote work policy? Are there any recent updates to trav
 
 For this request, Claude might:
 
-1.  Knowledge Base Search: Query the HR Knowledge Base (if configured) for policy documents
+1.  Agent Query: Ask the HR Agent (if configured) about policy documents
 2.  Document Search: Use search tools to locate policy handbooks and recent policy updates
 3.  Specific Questions: Apply ask_document to extract relevant policy sections
 4.  Recent Changes: Filter by date to identify recent policy modifications
-5.  Copilot Query: Use ask_copilot with context from specific policy folders for comprehensive answers
+5.  AI Assistant Query: Use ask_ai_assistant with context from specific policy folders for comprehensive answers
 
 Claude would respond with clear policy information, citing specific documents and highlighting any recent changes to ensure teams have current, accurate guidance.
 
@@ -4852,10 +4955,10 @@ Claude would provide a comprehensive summary of all project deliverables with ke
 
 - Be specific about file locations and criteria when searching. Including folder paths, date ranges, and file types helps Claude locate the exact documents you need.
   - Example: Instead of “Find the contract”, try “Search for PDF contracts in the Legal/Vendor folder from 2024”
-- Use natural language when asking questions about documents. The ask_document and Copilot tools understand conversational queries.
+- Use natural language when asking questions about documents. The ask_document and AI Assistant tools understand conversational queries.
   - Example: “What are the payment terms?” or “Summarize the main risks outlined in this document”
-- Leverage Knowledge Bases for frequently accessed information. If your organization has created Knowledge Bases, reference them for faster access to curated content.
-  - Example: “Query the HR Knowledge Base for our vacation policy”
+- Use Agents for frequently accessed information. If your organization has set up Agents and you are an Egnyte Power User or Admin, reference them for access to curated content.
+  - Example: “Ask the HR Agent about our vacation policy”
 - Remember that all access respects your Egnyte permissions. Claude can only access files and folders you have permission to view, ensuring security and proper access control.
 - For complex analyses involving multiple documents, consider providing folder paths or specific file IDs to help Claude locate the right content efficiently.
 - When working with large document sets, use filters and metadata to narrow results before asking Claude to analyze or summarize content.
@@ -4923,19 +5026,13 @@ Contact LSEG to get access to the MCP server and its technical documentation.
 
 ### For Organization Owners[](#for-organization-owners)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
 
-2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
-
-3.  Enter integration URL: [https://api.analytics.lseg.com/lfa/mcp(opens in new tab)](https://api.analytics.lseg.com/lfa/mcp)
-
-4.  Name the integration (e.g., “LSEG MCP”)
-
-5.  Click “Add”
+2.  Use the Add button to browse all available connectors, then find **LSEG** and add it for your team.
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Open [LSEG in the connectors directory(opens in new tab)](https://claude.ai/directory/london-stock-exchange-group), connect it to Claude, and sign in when asked. If an owner added it earlier by URL, connect it from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 
@@ -4971,7 +5068,7 @@ Show me the USD SOFR swap curve. Plot the curve and identify any unusual shapes 
 
 Example input prompt:
 
-Price the following bonds using their ISIN codes: FR0014012I5 (French government bond) and US91282CNT44 (US Treasury). Compare their yields and calculate the spread.
+Price the following bonds using their ISIN codes: FR0014012II5 (French government bond) and US91282CNT44 (US Treasury). Compare their yields and calculate the spread.
 
 
 
@@ -5058,7 +5155,7 @@ Use Claude's Kensho integration to access S&P Global's financial data for compre
 
 [Open Claude](https://claude.ai/new)
 
-The Kensho LLM-ready API integration provides Claude with access to S&P Global’s financial data, delivering comprehensive market and fundamental data for public companies. This article explains how to set up the Kensho integration and use S&P data for financial analysis, including price history, financial statements, segment data, and business relationships.
+The S&P - Deterministic Retrieval connector, built on the Kensho LLM-ready API, provides Claude with access to S&P Global’s financial data, delivering comprehensive market and fundamental data for public companies. This article explains how to set up the connector and use S&P data for financial analysis, including price history, financial statements, segment data, and business relationships.
 
 ## What This Integration Provides[](#what-this-integration-provides)
 
@@ -5223,8 +5320,8 @@ Business relationship mapping through Kensho provides insights into operational 
 
 ## What are customer-managed encryption keys (CMEK)? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15505325
-Path: 22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek-claude-help-center.md
+Source: https://support.claude.com/en/articles/15505325-what-are-customer-managed-encryption-keys-cmek
+Path: 22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek.md
 
 # What are customer-managed encryption keys (CMEK)?
 

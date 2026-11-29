@@ -2,7 +2,7 @@
 title: "RBAC Groups - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:35:45Z"
+fetched_at: "2026-11-28T06:34:41Z"
 tags: ["api"]
 ---
 
@@ -151,6 +151,36 @@ updated_at: string
 RFC 3339 timestamp of when the RBAC Group was last updated.
 
 formatdate-time
+
+
+
+BetaRBACGroupNotFoundErrorDetails object{ error_code }
+
+
+
+error_code: "rbac_group_not_found"
+
+
+
+##### Errors
+
+
+
+"rbac_group_not_found"⁠HTTP status 404
+
+
+
+The RBAC Group is not one of the organization's groups.
+
+
+
+details: [BetaRBACGroupNotFoundErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups#beta_rbac_group_not_found_error_details) { error_code }
+
+
+
+error_code: "rbac_group_not_found"
+
+
 
 #### RBAC Groups[Members](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/members)
 

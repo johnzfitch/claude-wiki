@@ -1,8 +1,8 @@
 ---
 title: "Documentation - Claude Platform Docs"
-source_url: "https://platform.claude.com/docs"
+source_url: "https://platform.claude.com/docs/en/home"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:09Z"
+fetched_at: "2026-11-28T06:35:34Z"
 tags: ["api"]
 ---
 
@@ -10,7 +10,7 @@ tags: ["api"]
 
 Everything you need to integrate Claude into your applications. From first API call to production.
 
-SearchCtrlK
+Search⌘KCtrlK
 
 [Quickstart](../../01-Getting-Started/get-started.md)[Get API key in Claude Console](playground.md)[API reference](../Endpoints/overview.md)
 

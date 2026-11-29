@@ -2,7 +2,7 @@
 title: "List project collaborators - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/projects/collaborators/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:36:11Z"
+fetched_at: "2026-11-28T06:36:41Z"
 tags: ["api"]
 ---
 
@@ -360,6 +360,10 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/$PROJECT_ID/collabora
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -380,6 +384,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

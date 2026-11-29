@@ -2,13 +2,15 @@
 title: "Claude Code champion kit | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14555399-claude-code-champion-kit"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:28:10Z"
+fetched_at: "2026-11-29T06:23:33Z"
 tags: ["claude-code"]
 ---
 
 # Claude Code champion kit
 
 A guide for internal champions driving adoption
+
+October 27, 2026
 
 
 Adoption of a new developer tool rarely happens just because of a rollout announcement. It happens because someone on the team begins using the tool well, talks about it openly, and makes it easy for others to follow. This kit is designed to support that effort without turning it into a second job. It gives shape to things you are likely already doing and provides material you can hand directly to colleagues.

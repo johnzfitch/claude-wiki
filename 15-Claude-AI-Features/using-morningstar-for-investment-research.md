@@ -2,7 +2,7 @@
 title: "Using Morningstar for investment research · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220057-using-morningstar-for-investment-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:15Z"
+fetched_at: "2026-11-29T06:23:24Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -16,7 +16,7 @@ Integrate Morningstar's investment research capabilities into Claude for financi
 
 The Morningstar integration provides Claude with access to investment research services and proprietary analytical metrics. This article explains how to set up and use Morningstar data for investment analysis, including fair value estimates, economic moat ratings, and star ratings.
 
-The Morningstar integration relies upon Claude's ability to use [remote connectors(opens in new tab)](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
+The Morningstar integration relies upon Claude's ability to use [remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What This Integration Provides[](#what-this-integration-provides)
 
@@ -48,23 +48,17 @@ Claude applies Morningstar data to support your analysis:
 
 ## Setting Up Morningstar Integration[](#setting-up-morningstar-integration)
 
-For technical details of the Morningstar integration, see the [Morningstar Integration MCP Server Documentation(opens in new tab)](https://developer.morningstar.com/direct-web-services/documentation/mcp-server/morningstar-mcp-server). If your account does not have access to the MCP server, contact Morningstar to get access to the MCP server.
+For technical details of the Morningstar integration, see the [Morningstar MCP Server documentation(opens in new tab)](https://developer.morningstar.com/direct-web-services/documentation/mcp-server/morningstar-mcp-server). If your account does not have access to the MCP server, contact Morningstar to get access to the MCP server.
 
 ### For Organization Owners[](#for-organization-owners)
 
-1.  Navigate to [Admin settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
 
-2.  Click “Add” (or “Add connector”) and choose the custom option. If you then see “Web” and “Desktop,” select “Web.”
-
-3.  Enter integration URL: [https://mcp.morningstar.com/mcp(opens in new tab)](https://mcp.morningstar.com/mcp)
-
-4.  Name the connector (e.g., "Morningstar")
-
-5.  Click "Add"
+2.  Use the Add button to browse all available connectors, then find **Morningstar** and add it for your team.
 
 ### For Individual Users[](#for-individual-users)
 
-Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Open [Morningstar in the connectors directory(opens in new tab)](https://claude.ai/directory/morningstar), connect it to Claude, and sign in when asked. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
 ## Common Use Cases[](#common-use-cases)
 
@@ -152,7 +146,7 @@ Sustainable investing research taps into Morningstar's thematic content on ESG s
 
 - Note that research content reflects Morningstar's analytical views, not real-time market consensus.
 
-- Be aware that data is retrieved one security at a time, so complex portfolio analyses may take multiple steps.
+- Be aware that some data is retrieved one security at a time, so complex portfolio analyses may take multiple steps.
 
 - Remember that Morningstar's ratings and estimates are based on fundamental analysis and may differ from market sentiment.
 

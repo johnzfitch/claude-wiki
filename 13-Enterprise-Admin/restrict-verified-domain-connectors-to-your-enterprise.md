@@ -2,7 +2,7 @@
 title: "Restrict verified-domain connectors to your Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15402193-restrict-verified-domain-connectors-to-your-enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-18T06:28:12Z"
+fetched_at: "2026-11-29T06:23:34Z"
 tags: ["connectors", "enterprise"]
 ---
 
@@ -60,6 +60,8 @@ This setting applies to the following connectors:
 - Smartsheet
 
 - Tableau
+
+- ZoomInfo
 
 You can also view the current list in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**. Contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)** to request additional connectors.
 

@@ -2,8 +2,8 @@
 title: "Configure your agent - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/configuration"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-17T06:24:22Z"
-last_modified: "Tue, 17 Nov 2026 03:13:43 GMT"
+fetched_at: "2026-11-25T06:24:38Z"
+last_modified: "Wed, 25 Nov 2026 06:19:02 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -35,7 +35,7 @@ An Agent SDK session reads configuration from settings files, environment variab
 
 ## [](#pass-options-to-a-session)Pass options to a session
 
-Every `query()` call accepts an options object: `Options` in TypeScript, `ClaudeAgentOptions` in Python. Each field is optional, and a session started with no options runs with the SDK’s defaults. The example below configures a read-only session that summarizes a project’s open TODOs. Pairs read as TypeScript / Python where the spellings differ:
+Every `query()` call accepts an options object: `Options` in TypeScript, `ClaudeAgentOptions` in Python. Each field is optional, and a session started with no options runs with the SDK’s defaults. The example below configures a session that summarizes a project’s open TODOs. Pairs read as TypeScript / Python:
 
 - **`model`**: picks the model
 - **`allowedTools` / `allowed_tools`**: pre-approves a read-only tool list
@@ -94,7 +94,7 @@ Point `cwd` at one of your own projects and run the example. The summary of that
 Settings files supply configuration beyond the options object. Two options control how they load:
 
 - **`settingSources` / `setting_sources`**: controls which filesystem sources load: user, project, and local. Settings files and CLAUDE.md files arrive through these sources.
-- **`settings`**: loads a settings file path or an inline JSON string in either language, and TypeScript also accepts a settings object. Whichever form you pass overrides user, project, and local filesystem settings; only managed policy settings rank higher. The references document the full precedence order under [Settings precedence](agent-sdk-typescript.md#settings-precedence) for TypeScript and [Settings precedence](agent-sdk-python.md#settings-precedence) for Python.
+- **`settings`**: loads a settings file path or an inline JSON string in either language, and TypeScript also accepts a settings object. Permission rules and most other lists you pass [add to](../02-Claude-Code-CLI/settings.md#lists-merge-instead-of-overriding) those in user, project, and local settings files. For most single values, Claude Code takes yours over those files; only managed policy settings rank higher. See the full order for [TypeScript](agent-sdk-typescript.md#settings-precedence) and [Python](agent-sdk-python.md#settings-precedence).
 
 Pass `[]` to disable user, project, and local settings. For more information, see [Use Claude Code features in the SDK](agent-sdk-claude-code-features.md).
 
@@ -164,7 +164,7 @@ To let tools reach files outside the working directory, add paths with `addition
 Cap turns and spend with `maxTurns` / `max_turns` and `maxBudgetUsd` / `max_budget_usd`. Both caps are off when unset. When a session hits a cap, the run ends with a result message. The result’s subtype is `error_max_turns` for the turn cap and `error_max_budget_usd` for the spend cap. Single-shot and streaming input handle a cap result differently:
 
 - **Single-shot `query()`**: the SDK yields the cap result and then raises, so wrap the loop in a try block to continue past the error
-- **Streaming input**: the session stays alive past a cap result, and the max-turns count starts over for each queued message. The budget total accumulates across messages, and once spend reaches the cap, later messages in the same conversation end with the same budget result. A [`/clear`](agent-sdk-cost-tracking.md) starts the budget over.
+- **Streaming input**: the session stays alive past a cap result, and the max-turns count starts over. The budget total accumulates across messages, and once spend reaches the cap, later messages in the same conversation end with the same budget result. A [`/clear`](agent-sdk-cost-tracking.md) starts the budget over.
 - **Streaming input in TypeScript**: the loop throws when the last response ends in an error result, such as `error_max_turns`. Wrap the loop in a try block to continue past it.
 
 The two caps treat `0` differently:
@@ -311,3 +311,9 @@ To see configuration composed into working agents:
 - **[Quickstart](agent-sdk-quickstart.md)**: build and run a first agent end to end
 - **[Examples](agent-sdk-examples.md)**: find a complete, runnable project or a guided Claude Cookbook recipe that matches what you want to build
 - **[Multi-tenant isolation](agent-sdk-hosting.md#multi-tenant-isolation)**: isolate each tenant’s settings and memory with `settingSources` / `setting_sources`, `env`, and `cwd`
+
+
+Troubleshooting
+
+
+Examples

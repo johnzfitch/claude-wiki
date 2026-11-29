@@ -2,7 +2,7 @@
 title: "Count tokens in a Message - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/messages/count_tokens"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:40Z"
+fetched_at: "2026-11-28T06:35:05Z"
 tags: ["api"]
 ---
 
@@ -240,6 +240,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -458,6 +470,40 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
+
+
+
+billing_policy: optional [BetaBillingPolicy](platform-claude-com-http-beta-messages.md#beta_billing_policy) { type: "billing_policy", bill_to } or null
+
+⁠
+
+
+
+
+
+Declares which organization is billed when this body is sent to `/v1/messages`. Accepted here so that you can count the tokens of the exact body you will send, and otherwise ignored: counting tokens bills nobody, so no user profile is required.
+
+type: "billing_policy"
+
+
+
+
+
+bill_to: optional [BetaBillTo](platform-claude-com-http-beta-messages.md#beta_bill_to)
+
+
+
+Who is billed. `self`, the default, bills your organization, as if `billing_policy` were omitted. `user_profile` bills the customer behind the user profile the request names; if that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you.
+
+One of the following:
+
+"self"
+
+
+
+"user_profile"
+
+
 
 
 
@@ -1247,11 +1293,7 @@ Allows configuring enabled status and defer_loading for all tools from an MCP se
 
 
 
-output_format: optional [BetaJSONOutputFormat](platform-claude-com-http-beta-messages.md#beta_json_output_format) { type: "json_schema", schema } or null
-
-⁠Deprecated
-
-
+output_format: optional [BetaJSONOutputFormat](platform-claude-com-http-beta-messages.md#beta_json_output_format) { type: "json_schema", schema } or null⁠Deprecated
 
 
 
@@ -1300,6 +1342,76 @@ input_tokens: number
 
 
 The total number of tokens across the provided list of messages, system prompt, and tools.
+
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [available_tools_limit_exceeded](https://platform.claude.com/docs/en/api/http/messages#available_tools_limit_exceeded)HTTP status 400
+
+The tools available after a message exceed a limit on their number or their size.
+
+error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
+
+error code [compaction_block_ambiguous](https://platform.claude.com/docs/en/api/http/messages#compaction_block_ambiguous)HTTP status 400
+
+`messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
+
+error code [compaction_block_misplaced](https://platform.claude.com/docs/en/api/http/messages#compaction_block_misplaced)HTTP status 400
+
+The `compaction` block is not the first block of the conversation, or is in a `system` message.
+
+error code [compaction_content_mismatch](https://platform.claude.com/docs/en/api/http/messages#compaction_content_mismatch)HTTP status 400
+
+The `compaction` block's `content` differs from the text its `signature` recorded.
+
+error code [compaction_nothing_to_summarize](https://platform.claude.com/docs/en/api/http/messages#compaction_nothing_to_summarize)HTTP status 400
+
+`messages` holds no `user` or `assistant` content to summarize or adopt.
+
+error code [compaction_signature_invalid](https://platform.claude.com/docs/en/api/http/messages#compaction_signature_invalid)HTTP status 400
+
+The `compaction` block's `signature` does not verify.
+
+error code [compaction_tool_changes_mismatch](https://platform.claude.com/docs/en/api/http/messages#compaction_tool_changes_mismatch)HTTP status 400
+
+The `compaction` block's `tool_changes` differs from what was returned with the block.
+
+error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
+error code [request_body_encoding_invalid](https://platform.claude.com/docs/en/api/http/$shared#request_body_encoding_invalid)HTTP status 400
+
+The request body is not valid for its `Content-Encoding`.
+
+error code [request_body_encoding_unsupported](https://platform.claude.com/docs/en/api/http/$shared#request_body_encoding_unsupported)HTTP status 400
+
+The request's `Content-Encoding` is not supported.
+
+error code [tool_name_conflict](https://platform.claude.com/docs/en/api/http/messages#tool_name_conflict)HTTP status 400
+
+A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
+
+error code [tool_reference_unresolved](https://platform.claude.com/docs/en/api/http/messages#tool_reference_unresolved)HTTP status 400
+
+A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+error code [request_body_too_large_after_decoding](https://platform.claude.com/docs/en/api/http/$shared#request_body_too_large_after_decoding)HTTP status 413
+
+The compressed request body exceeds the request size limit once decoded.
+
+error code [enforced_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#enforced_spend_limit_reached)HTTP status 429
+
+The organization has crossed the monthly API usage threshold of its API tier.
+
+error code [compaction_unavailable](https://platform.claude.com/docs/en/api/http/messages#compaction_unavailable)HTTP status 529
+
+The compaction could not be completed for a transient server reason. Retry the request.
 
 Count tokens in a Message
 

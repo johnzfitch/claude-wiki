@@ -2,11 +2,13 @@
 title: "Models, usage, and limits in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-18T06:27:59Z"
+fetched_at: "2026-11-29T06:23:48Z"
 tags: ["claude-code", "safety"]
 ---
 
 # Models, usage, and limits in Claude Code
+
+October 27, 2026
 
 
 This guide explains which model you are using, how usage is metered, and how to keep long sessions within their context and usage limits.

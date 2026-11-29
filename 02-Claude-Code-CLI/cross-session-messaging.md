@@ -2,8 +2,8 @@
 title: "Message your other Claude Code sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cross-session-messaging"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:32:35Z"
-last_modified: "Fri, 13 Nov 2026 06:21:44 GMT"
+fetched_at: "2026-11-29T06:23:08Z"
+last_modified: "Sun, 29 Nov 2026 01:28:11 GMT"
 tags: ["claude-code"]
 ---
 
@@ -47,10 +47,7 @@ Cross-session messaging requires Claude Code v2.1.224 or later on macOS and Linu
 
 Cross-session messaging lets Claude deliver a message from one of your Claude Code sessions to another. When a change in one session breaks what another is building on, Claude can warn that session before you notice. When one session settles a question another is blocked on, Claude can send the answer across. A message is a piece of text one Claude writes to another, never the sender’s conversation history or files. To move a whole conversation or its context, [resume the session](sessions.md#resume-a-session) instead.
 
-
-[​](#when-to-use-cross-session-messaging)
-
-When to use cross-session messaging
+## [](#when-to-use-cross-session-messaging)When to use cross-session messaging
 
 Use messaging when one of your sessions has something another session needs mid-task. Claude can send a message on its own when it sees the need, for example after making a change that affects work another session is doing, or you can ask it to send one. The common cases:
 
@@ -59,10 +56,7 @@ Use messaging when one of your sessions has something another session needs mid-
 - **Get status from long-running work**: have a migration or test run report back to the session you’re watching, or ask it yourself from there. If that session is on this machine, Claude can also [ask it for one notice when it next goes idle or exits](#get-a-notice-when-another-session-goes-idle).
 - **Message across machines**: reach one of your sessions on another machine or in the cloud.
 
-
-[​](#message-another-session)
-
-Message another session
+## [](#message-another-session)Message another session
 
 When one of your sessions learns something another session needs, such as a finding, a status, or a decision, Claude passes it along instead of you copy-pasting between terminals. Claude discovers the target with `ListAgents` and sends with `SendMessage`, so you never call either tool yourself. Claude can decide to send a message without being asked, and you can also prompt for one. To prompt one yourself, tell Claude what you want the other session to know or do. This example is a prompt you type, not a message Claude sends:
 
@@ -89,10 +83,7 @@ The typeahead lists your other live sessions on this machine. Two cases need mor
 
 You can also type the mention without the picker. When more than one live session answers to the mentioned name, Claude asks you which one you mean before sending. For what the message Claude writes looks like when it arrives, including an example of one, see [what a message looks like](#what-a-message-looks-like).
 
-
-[​](#message-delivery)
-
-Message delivery
+### [](#message-delivery)Message delivery
 
 The receiving Claude reads the message between tool calls during an active turn. When the receiving session is idle, Claude Code starts a new turn with the message. A message from another session arrives as plain text. If it mentions a file or an [MCP resource](../06-MCP-Tools/General/mcp.md#use-mcp-resources) with `@`, Claude sees the mention as written and Claude Code attaches nothing, whether the message starts a new turn or arrives during one. Claude can still open a mentioned path on the receiving machine with its own tools, subject to that session’s permissions. Claude Code refuses a message in the following cases:
 
@@ -109,17 +100,11 @@ The receiving session checks each arriving message against its own [inbound cont
 
 Once delivered, the message counts toward [usage](../17-Billing-Plans/costs.md) like a prompt you type. The receiving Claude can reply to the sender with `SendMessage`, except in the cases under [Replies from other machines and cloud sessions](#replies-from-other-machines-and-cloud-sessions) and [Turn off cross-session messaging](#turn-off-cross-session-messaging). Permission boundaries stay per-session. Claude is instructed never to ask another session for an action that was denied or blocked in its own session, or that its own permission settings would block, and to route that work back to you instead. On the receiving side, the [receiving session’s own permission prompts and rules still apply](#how-a-session-treats-an-incoming-message) to anything the message asks for.
 
-
-[​](#get-a-notice-when-another-session-goes-idle)
-
-Get a notice when another session goes idle
+### [](#get-a-notice-when-another-session-goes-idle)Get a notice when another session goes idle
 
 Claude can ask one of your sessions on this machine to send back one notice when that session next goes idle or exits. Idle here means the session finished a turn with nothing queued. Use it when you’re waiting on a long task in another session and want to hear when it’s done instead of checking. Requires Claude Code v2.1.236 or later in both sessions.
 
-
-[​](#ask-for-a-notice)
-
-Ask for a notice
+#### [](#ask-for-a-notice)Ask for a notice
 
 Tell Claude what you’re waiting on. This prompt asks for a notice from the migration session:
 
@@ -129,17 +114,11 @@ Tell me when the migration session finishes what it's working on
 
 Claude subscribes with the `SendMessage` tool’s `notify_when_idle` input, either attached to a message it’s sending anyway or on its own. On its own, Claude Code subscribes without starting a turn or spending tokens in the watched session, and sends the notice right away if that session is already idle. Attached to a message, Claude Code delivers the message first and sends the notice later.
 
-
-[​](#what-each-session-shows)
-
-What each session shows
+#### [](#what-each-session-shows)What each session shows
 
 The watched session shows a line saying another process asked to be told when the session is next idle. The asking session shows the notice as a line naming the watched session. The line can include the time that session’s turn finished and a one-line status from that turn. If the asking session is idle, Claude Code starts a new turn with the notice.
 
-
-[​](#limits)
-
-Limits
+#### [](#limits)Limits
 
 If no notice arrives within 12 hours, Claude Code drops the subscription and tells Claude, so it doesn’t keep waiting. Each side’s [inbound controls](#control-inbound-messages) apply to a notice like a message:
 
@@ -148,10 +127,7 @@ If no notice arrives within 12 hours, Claude Code drops the subscription and tel
 
 Only the Claude in your main conversation can subscribe, and only to your sessions on this machine. When Claude asks for a notice from any other target, such as a teammate, a subagent, or a session beyond this machine, Claude Code refuses the whole call, including any message attached to it.
 
-
-[​](#see-which-sessions-claude-can-reach)
-
-See which sessions Claude can reach
+### [](#see-which-sessions-claude-can-reach)See which sessions Claude can reach
 
 Claude finds a message’s target on its own, so you don’t need to run anything before asking it to send. To see for yourself which sessions Claude can reach, run the `/list-agents` command. The first line, when present, is this session’s own name, the one your other sessions use to message it. The rows below it are the sessions Claude can reach:
 
@@ -172,10 +148,7 @@ When the output lists anything, it ends with a note saying details were withheld
 - **One session answers to the name**: Claude Code delivers the message on the name alone.
 - **Several sessions share the name, or Claude Code couldn’t check everywhere your sessions run**: Claude adds a short identifier to each row of its listing and uses the identifier in the address.
 
-
-[​](#message-sessions-on-other-machines)
-
-Message sessions on other machines
+### [](#message-sessions-on-other-machines)Message sessions on other machines
 
 How a message travels, and whether it passes through Anthropic servers, depends on where the target session runs:
 
@@ -185,24 +158,18 @@ How a message travels, and whether it passes through Anthropic servers, depends 
 | On another of your machines | Through Anthropic servers, arriving over that machine’s [Remote Control](remote-control.md) connection |
 | In the [cloud](claude-code-on-the-web.md) | Through Anthropic servers, straight to the cloud session |
 
-Starting a conversation with a session on another of your machines requires Claude Code v2.1.225 or later and a target that [appears in the listing](#see-which-sessions-claude-can-reach). A session’s row in [the listing](#see-which-sessions-claude-can-reach) can show a condition that changes what happens when Claude messages that session:
+Starting a conversation with a session on another of your machines requires Claude Code v2.1.225 or later. A session’s row in [the listing](#see-which-sessions-claude-can-reach) can show a condition that changes what happens when Claude messages that session:
 
 - **`offline`**: that session’s Remote Control connection has dropped. The message goes through, but arrives only after that session’s machine reconnects.
 - **`can't receive cross-session messages (off in that session)`**: messaging [isn’t available](#availability) in that session, or its [`crossSessionInbound`](settings-reference.md#crosssessioninbound) value is `refuse`. Claude Code refuses a message to that session before the message leaves this machine. The result under Claude’s `SendMessage` call begins `Not sent` and names the reason. Once the cause is fixed in that session, a later listing no longer shows this condition, and Claude can message that session.
 
-A session inside a container and a session on the host can’t reach each other. Two sessions inside the same container can still message each other, including on a [self-hosted runner](../13-Enterprise-Admin/self-hosted-environments.md). A session inside WSL 2 and a native Windows session on the same computer can’t reach each other either. To require your approval before any message goes beyond this machine, set [`isolatePeerMachines`](#require-approval-for-cross-machine-messages).
+A session inside a container and a session on the host can’t reach each other. Two sessions inside the same container can still message each other, including on a [self-hosted runner](../13-Enterprise-Admin/self-hosted-environments.md). A session inside WSL 2 and a native Windows session on the same computer can’t reach each other either. To require your approval before Claude’s messages go beyond this machine, set [`isolatePeerMachines`](#require-approval-for-cross-machine-messages).
 
+#### [](#replies-from-other-machines-and-cloud-sessions)Replies from other machines and cloud sessions
 
-[​](#replies-from-other-machines-and-cloud-sessions)
+A [cloud session](claude-code-on-the-web.md), including one on a [self-hosted runner](../13-Enterprise-Admin/self-hosted-environments.md), can’t use `SendMessage` to answer a message from another machine, even when the message carries a [reply address](#what-a-message-looks-like). The message still arrives. Read the cloud session’s response in its transcript at [claude.ai/code](https://claude.ai/code). To receive a reply from a session on another of your machines, connect your session to Remote Control before Claude sends. Otherwise the message carries no [reply address](#what-a-message-looks-like), and the receiving Claude can’t answer it.
 
-Replies from other machines and cloud sessions
-
-A [cloud session](claude-code-on-the-web.md), including one on a [self-hosted runner](../13-Enterprise-Admin/self-hosted-environments.md), can’t use `SendMessage` to answer a message from another machine, even when the message carries a [reply address](#what-a-message-looks-like). The message still arrives. Read the cloud session’s response in its transcript at [claude.ai/code](https://claude.ai/code). If this session isn’t connected to Remote Control when Claude sends to a session beyond this machine, the message still goes through, but without a [reply address](#what-a-message-looks-like). The receiving Claude can’t answer it.
-
-
-[​](#how-a-session-treats-an-incoming-message)
-
-How a session treats an incoming message
+## [](#how-a-session-treats-an-incoming-message)How a session treats an incoming message
 
 When session A messages session B, Claude Code tells B’s Claude that the message came from another session, not from you, and limits what the message can do:
 
@@ -211,10 +178,7 @@ When session A messages session B, Claude Code tells B’s Claude that the messa
 - **Commands don’t run**: a command in the message’s text, such as `/compact`, arrives as plain text. Claude Code never executes it.
 - **Permission prompts still fire**: if acting on the message requires a permission the receiving session doesn’t have, you see the same prompt you’d see for any other work.
 
-
-[​](#what-a-message-looks-like)
-
-What a message looks like
+### [](#what-a-message-looks-like)What a message looks like
 
 When a message arrives, Claude Code shows it in the conversation as a dim one-line preview, and the preview line stays in the conversation afterward. The preview carries the sender’s name and the first line of the message, cut with `…` when it’s long, such as `› Message from @api-worker: Schema migration finished (ctrl+o to expand)`. Any of these shows you the full text:
 
@@ -229,10 +193,7 @@ Schema migration finished
 The new column is tenant_id, and rebasing on main is safe now.
 ```
 
-
-[​](#control-inbound-messages)
-
-Control inbound messages
+### [](#control-inbound-messages)Control inbound messages
 
 Set [`crossSessionInbound`](settings-reference.md#crosssessioninbound) to choose what a session does with messages arriving from your other sessions:
 
@@ -257,10 +218,7 @@ When the default holds a message in an interactive terminal session, Claude Code
 
 A session in the VS Code extension or the Desktop app can’t show the dialog. Claude Code keeps a held message there until the same deadline, as [Non-interactive sessions](#non-interactive-sessions) describes. Claude Code holds at most 100 messages, and past that drops the oldest.
 
-
-[​](#non-interactive-sessions)
-
-Non-interactive sessions
+### [](#non-interactive-sessions)Non-interactive sessions
 
 Claude Code binds an inbox socket for a [`claude -p`](headless.md) session like an interactive one, so a long-running `-p` worker can receive messages and appears in the listing. When you start a session in [bare mode](headless.md#start-faster-with-bare-mode), Claude Code doesn’t bind the socket, so that session can’t receive messages and doesn’t appear in the agent list. A `-p` session can’t show the approval dialog. When the [inbound default](#control-inbound-messages) holds a message there, Claude Code keeps it for the same [`dialogExpiry`](settings-reference.md#dialogexpiry) deadline the dialog uses, five minutes by default:
 
@@ -269,10 +227,7 @@ Claude Code binds an inbox socket for a [`claude -p`](headless.md) session like 
 
 Set `dialogExpiry` to `"never"` to keep default-held messages until the session ends. A message held by an explicit `hold` setting doesn’t expire; Claude Code delivers it when an `accept` later applies. To let a `-p` worker take messages unattended, start it with `crossSessionInbound` set to `accept` in its `--settings` value. An `accept` in your user settings also works but applies to every session you run.
 
-
-[​](#the-sessions-inbox-socket)
-
-The session’s inbox socket
+### [](#the-sessions-inbox-socket)The session’s inbox socket
 
 Read this section when a session you expect isn’t in the agent list, when you want a script or hook to post into a session, or when a sandboxed command can’t reach the socket. Claude Code binds an inbox socket for each session with cross-session messaging enabled, where other sessions on the machine deliver messages. The socket is a Unix domain socket on macOS and Linux, including Linux inside WSL 2, and a named pipe on native Windows. For which session kinds bind one, see [Non-interactive sessions](#non-interactive-sessions). You can find the socket’s path in two places:
 
@@ -282,7 +237,7 @@ Read this section when a session you expect isn’t in the agent list, when you 
 
 On macOS and Linux, Claude Code restricts the socket to your operating-system user. On native Windows, it instead requires each connection to authenticate first with a key that only your operating-system user can read. Either way, on a shared machine another user’s sessions can’t deliver to it. On macOS and Linux, Claude Code also refuses to create the socket in a directory it can’t accept, for example one that another user owns, and uses a private per-user directory, `/tmp/cc-socks-<uid>`, instead. When it can’t accept any directory, the session runs without an inbox: Claude Code shows a notice, `/status` shows `unavailable` and the reason in its `Peer address` row, and the [`--debug`](cli-reference.md#cli-flags) log records the full refusal. Alongside the socket’s path, Claude Code exports a per-session token as [`CLAUDE_CODE_MESSAGING_TOKEN`](env-vars.md#variables). A script posting to its own session’s socket can send `{"type":"auth","token":"<token>"}` as the first line of its connection, where `<token>` is the value of `CLAUDE_CODE_MESSAGING_TOKEN`. Whether Claude Code requires the line depends on the platform:
 
-- **macOS and Linux, including WSL 2**: the line is optional. Claude Code accepts a connection with or without it.
+- **macOS and Linux, including WSL 2**: the line is optional.
 - **Native Windows**: the line is required. Claude Code closes any connection whose first line isn’t a valid auth line and delivers nothing from that connection.
 
 Open the connection only when the message you’re posting is ready. Claude Code closes a connection that hasn’t sent a complete line within 30 seconds, so capture a slow command’s output first and then open the connection to send it. Claude Code runs messages arriving on the socket through the same [inbound controls](#control-inbound-messages) as any other peer message, with one exception and one prerequisite:
@@ -293,19 +248,13 @@ Open the connection only when the message you’re posting is ready. Claude Code
   - When Claude Code can verify neither way, it treats the message like any other that asserts no permission class, so a session that bypasses permission prompts holds it for your approval.
 - **Sandboxed sessions**: control whether a Bash command can reach the socket from inside the [sandbox](sandboxing.md) with the sandbox’s Unix-socket settings, [`sandbox.network.allowAllUnixSockets` and `sandbox.network.allowUnixSockets`](settings-reference.md#sandbox-settings).
 
+## [](#restrict-cross-session-messaging)Restrict cross-session messaging
 
-[​](#restrict-cross-session-messaging)
+Beyond the per-message defaults, you can narrow messaging in two ways. Require your approval before Claude’s messages leave the machine, or turn messaging off for a session or an organization.
 
-Restrict cross-session messaging
+### [](#require-approval-for-cross-machine-messages)Require approval for cross-machine messages
 
-Beyond the per-message defaults, you can narrow messaging in two ways. Require your approval before any message leaves the machine, or turn messaging off for a session or an organization.
-
-
-[​](#require-approval-for-cross-machine-messages)
-
-Require approval for cross-machine messages
-
-Set [`isolatePeerMachines`](settings-reference.md#isolatepeermachines) to `true` to require your explicit approval before any `SendMessage` reaches a session beyond this machine:
+Set [`isolatePeerMachines`](settings-reference.md#isolatepeermachines) to `true` to require your explicit approval before Claude’s `SendMessage` reaches a session beyond this machine:
 
 ```python
 {
@@ -315,10 +264,7 @@ Set [`isolatePeerMachines`](settings-reference.md#isolatepeermachines) to `true`
 
 With this set, Claude Code asks for your approval before Claude’s message to a session beyond this machine leaves, even in `bypassPermissions` mode, which skips ordinary permission prompts. A `true` from any settings scope applies, so a checked-in project file can turn the requirement on but not off. Claude Code doesn’t prompt for messages between sessions on the same machine.
 
-
-[​](#turn-off-cross-session-messaging)
-
-Turn off cross-session messaging
+### [](#turn-off-cross-session-messaging)Turn off cross-session messaging
 
 Receiving and sending are separate controls, so turn off whichever direction you need, or both. Use `crossSessionInbound` for messages that arrive, and permission rules for what Claude here can send or list:
 
@@ -338,10 +284,7 @@ Administrators can turn both sides off for an organization in [managed settings]
 
 With this in place, Claude Code still binds each session’s inbox socket, but drops every message that arrives on it without delivering anything to Claude. Denying `SendMessage` also removes messaging to subagents and agent-team teammates, since the same tool serves both. A refusing session shows no visible change, in its own `/status` or in the listings of other sessions on the same machine, so to confirm it, check the settings files that apply to that session rather than its status.
 
-
-[​](#availability)
-
-Availability
+## [](#availability)Availability
 
 Cross-session messaging requires Claude Code v2.1.224 or later on macOS, Linux, and WSL 2, and v2.1.234 or later on native Windows. Availability, and which sessions Claude can message, also depend on your operating system, provider, and configuration:
 
@@ -359,26 +302,24 @@ To check a session, type `/list-agents`, also available as `/peers`. The result 
   - **Other-machine session missing**: a session on another of your machines appears only when it runs with [Remote Control](remote-control.md) and this session is connected as well.
   - **Other-machine session `offline`**: a message to a session listed as `offline` goes through, but [arrives only after that session’s machine reconnects](#message-sessions-on-other-machines).
   - **Cloud or other-machine session `can't receive cross-session messages`**: a message to a session listed with this condition [doesn’t leave this machine](#message-sessions-on-other-machines), and the result under `SendMessage` begins `Not sent`.
+  - **Long exchange between sessions**: if an exchange [paused or stopped after many replies](#limitations), type a prompt in the sending session to resume it.
   - **Older cloud or other-machine session missing**: Claude Code reads those session lists newest first and stops after a bounded number of pages, so Claude can’t message a session that fell past them by name.
 
 In a session with messaging, `/status` also shows a `Peer address` row with the session’s own inbox address, or `unavailable` and the reason when Claude Code [couldn’t set up an inbox](#the-sessions-inbox-socket).
 
-
-[​](#limitations)
-
-Limitations
+## [](#limitations)Limitations
 
 The limits here are properties of the messaging channel itself and apply wherever the feature runs. For platform and provider gaps, see [Availability](#availability) instead.
 
 - **Plain text only**: Claude sends only plain text across sessions. Structured [agent team](../09-Agents-Patterns/agent-teams.md) protocol messages stay within a team.
 - **Same-machine message size is capped**: Claude Code refuses a message to a session on this machine once its serialized form passes about a million characters. The refusal [names the exact sizes](errors.md#message-too-large-for-cross-session-delivery). Nothing reaches the receiving session.
 - **Rapid bursts to one session are refused at the sender**: once a rapid burst of messages to a session on this machine reaches what that session’s inbox accepts, Claude Code refuses further sends in the sending session. The [refusal names the burst](errors.md#too-many-messages-to-this-session-just-now) and tells Claude to batch the rest into one message or wait.
-- **Message loops are throttled**: in the receiving session, Claude Code rate-limits repeated messages per sender, drops identical repeats arriving within a short window, and queues at most 50 accepted messages for Claude to read. A message loop between two sessions therefore stops on its own.
+- **Message loops are throttled**: in the receiving session, Claude Code rate-limits repeated messages per sender, drops identical repeats arriving within a short window, and queues at most 50 accepted messages for Claude to read.
+- **Slower loops on this machine can continue**: two sessions that answer each other slowly enough not to be throttled can exchange thousands of messages without a prompt from you, and each delivered message [counts toward usage](#message-delivery). To stop the exchange, end one of the sessions or [stop it from receiving messages](#turn-off-cross-session-messaging). To end a [background session](../09-Agents-Patterns/agent-view.md#attach-to-a-session), attach to it and run `/stop`.
+- **Sending can pause after a long exchange**: if a session’s `SendMessage` result begins `Not delivered: this session keeps answering other sessions`, type a prompt in that session to resume sending.
+- **Some long reply chains can be cut off**: when a chain of replies grows long, delivery can stop, for example in a chain that includes a session [beyond this machine](#message-sessions-on-other-machines). To continue the exchange, type a prompt in one of the sessions in the chain.
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Subagents](../09-Agents-Patterns/sub-agents.md#resume-subagents) and [agent teams](../09-Agents-Patterns/agent-teams.md#messages-between-agents): messaging within a single session or team
 - [Background agents](../09-Agents-Patterns/agent-view.md): dispatch and monitor the parallel sessions you might message
@@ -388,3 +329,9 @@ Related resources
 - [Permission modes](permission-modes.md): the modes behind the inbound default’s two classes
 - [Tools reference](tools-reference.md): the `ListAgents` and `SendMessage` rows in the tools table
 - [Run agents in parallel](../09-Agents-Patterns/agents.md): compare the ways Claude Code runs multiple agents
+
+
+Run agent teams
+
+
+Dynamic workflows

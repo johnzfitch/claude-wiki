@@ -2,7 +2,7 @@
 title: "Claude Sonnet 3.7 system prompts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-7"
 category: "20-Models"
-fetched_at: "2026-11-13T06:37:02Z"
+fetched_at: "2026-11-28T06:35:56Z"
 tags: ["models", "prompting"]
 ---
 

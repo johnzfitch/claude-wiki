@@ -2,7 +2,7 @@
 title: "Design your compliance integration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-integration-patterns"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:43Z"
+fetched_at: "2026-11-28T06:36:13Z"
 tags: ["api"]
 ---
 
@@ -33,6 +33,8 @@ This page assumes you have read the following pages:
 - [Query the Activity Feed](manage-claude-compliance-activity-feed.md), which defines the parameters and pagination contract referenced throughout.
 - [Retrieve and delete chats, files, and projects](manage-claude-compliance-content-data.md), which defines the chat, file, and project endpoints and the `deleted_at` semantics referenced in [Plan content retention](#plan-content-retention).
 - [Retrieve session transcripts](manage-claude-compliance-sessions.md), which defines the local and remote session endpoints.
+
+For the base URL and credentials on [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) and [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), see [How the Compliance API works](manage-claude-compliance-api.md#how-the-compliance-api-works).
 
 ## Choose a feed-consumption pattern
 
@@ -96,7 +98,7 @@ Page through until `has_more` is `false`, then persist `first_id` from the final
 
 A production **catch-up** loop fetches activities recorded since your last poll by driving iteration off `has_more` and `first_id`:
 
-``` inline-block
+```
 cursor = stored_cursor
 loop:
   page = GET /v1/compliance/activities?before_id={cursor}&limit=5000
@@ -129,7 +131,9 @@ Each `Activity` carries fields you can join against events already in your SIEM 
 
 `actor.user_id` and `actor.email_address` are present when `actor.type` is `user_actor`. `actor.ip_address` and `actor.user_agent` are absent on some actor types, such as `anthropic_actor` and `scim_directory_sync_actor`. Check the discriminator before reading any of these fields. `user_id` is a stable, opaque identifier for the user account: it is consistent across every Compliance API endpoint and activity payload, and it does not change when the user’s email or display name changes. Use `user_id`, not `email_address`, as the primary join key.
 
-Calls to the Compliance API itself emit `compliance_api_accessed` activities. Ingest these alongside other activity types so your SIEM records who queried compliance data, and when. Pass `activity_types[]=compliance_api_accessed` to scope the query, then in your client, read `actor.api_key_id` from each activity whose `actor.type` is `api_actor` to attribute the access to a specific Compliance Access Key or Admin API key.
+Most calls to the Compliance API itself emit `compliance_api_accessed` activities. Ingest these alongside other activity types so your SIEM records who queried compliance data, and when. Pass `activity_types[]=compliance_api_accessed` to scope the query. Then, in your client, read `actor.api_key_id` from each activity whose `actor.type` is `api_actor`. That value attributes the access to a specific Compliance Access Key or Admin API key.
+
+Some calls to the Compliance API leave no activity in the Activity Feed, including calls that succeed. So, a gap in these activities does not show that nobody queried compliance data.
 
 ## Plan content retention
 
@@ -170,9 +174,9 @@ Activity volume is not a completeness check. The `claude_*_viewed` activity type
 
 The content endpoints (chats, files, projects, project attachments, and local and remote session transcripts) serve Claude Enterprise data only. The Activity Feed surfaces administrative and resource events organization-wide. The Compliance API does not include:
 
-- Prompt text or model responses from Claude Console, or from Claude API workloads authenticated with an API key.
+- Prompt text or model responses from Claude Console, or from Claude API workloads authenticated with an API key. The exception is a [flagged message](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#read-a-message) that the Safety Cases API returns.
 - On-device activity in local sessions that is never sent to Anthropic, such as local files that Claude did not read.
-- Claude Code usage authenticated with a Claude Console API key, run through a third-party cloud platform (Amazon Bedrock, Google Cloud, or Microsoft Foundry), or run in a [Claude Code cloud session](../../02-Claude-Code-CLI/claude-code-on-the-web.md), which runs on cloud infrastructure instead of the user’s machine.
+- Claude Code usage authenticated with a Claude Console API key, run through any [cloud platform](../Endpoints/overview.md#claude-api-vs-cloud-platforms), or run in a [Claude Code cloud session](../../02-Claude-Code-CLI/claude-code-on-the-web.md). A Claude Code cloud session runs on cloud infrastructure instead of the user’s machine.
 - Local sessions from products other than Cowork and Claude Code in organizations with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) enabled, and local sessions for which [zero data retention](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) is in effect.
 - Thinking blocks, and images or other binary content, inside session transcripts (transcripts carry user prompts, assistant responses, and tool activity only; local session transcripts show a placeholder `text` block where binary content was omitted).
 - The original file for a chat attachment that claude.ai stored as extracted text, such as some Word, PowerPoint, and PDF uploads (the file content endpoint returns the extracted text; see [Retrieve files and artifacts](manage-claude-compliance-content-data.md#retrieve-files-and-artifacts)).

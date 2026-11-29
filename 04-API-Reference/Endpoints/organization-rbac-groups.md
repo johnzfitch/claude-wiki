@@ -2,7 +2,7 @@
 title: "RBAC Groups - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/rbac_groups"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:36:16Z"
+fetched_at: "2026-11-28T06:36:19Z"
 tags: ["api"]
 ---
 
@@ -161,8 +161,6 @@ RBACGroupGrantsOwnerAccessErrorDetails object{ error_code }
 
 
 
-A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
-
 error_code: "rbac_group_grants_owner_access"
 
 
@@ -173,7 +171,43 @@ RBACGroupOwnerAccessUnconfirmedErrorDetails object{ error_code }
 
 
 
+error_code: "rbac_group_owner_access_unconfirmed"
+
+
+
+##### Errors
+
+
+
+"rbac_group_grants_owner_access"⁠HTTP status 400
+
+
+
+A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
+
+
+
+details: [RBACGroupGrantsOwnerAccessErrorDetails](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access_error_details) { error_code }
+
+
+
+error_code: "rbac_group_grants_owner_access"
+
+
+
+
+
+"rbac_group_owner_access_unconfirmed"⁠HTTP status 400
+
+
+
 The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
+
+
+
+details: [RBACGroupOwnerAccessUnconfirmedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed_error_details) { error_code }
+
+
 
 error_code: "rbac_group_owner_access_unconfirmed"
 

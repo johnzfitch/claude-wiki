@@ -2,7 +2,7 @@
 title: "Claude Opus 4.8 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/opus-4-8/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:36:49Z"
+fetched_at: "2026-11-28T06:37:33Z"
 tags: ["models"]
 ---
 
@@ -47,22 +47,22 @@ Output pricing
 ### Model IDs
 
 Claude API  
-claude-opus-4-8
+`claude-opus-4-8`
 
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-anthropic.claude-opus-4-8
+`anthropic.claude-opus-4-8`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-opus-4-8
+`claude-opus-4-8`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-opus-4-8
+`claude-opus-4-8`
 
 [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-claude-opus-4-8
+`claude-opus-4-8`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-opus-4-8
+`claude-opus-4-8`
 
 ### Pricing
 

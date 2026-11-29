@@ -2,7 +2,7 @@
 title: "Anthropic welcomes this opportunity to provide feedback to the National"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/257e6352c677beeffcbce24233211887173a41dc.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:47Z"
+fetched_at: "2026-11-29T06:24:32Z"
 tags: ["news-research"]
 ---
 

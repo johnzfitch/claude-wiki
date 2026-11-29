@@ -2,7 +2,7 @@
 title: "System prompts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:36:54Z"
+fetched_at: "2026-11-28T06:37:39Z"
 tags: ["models", "prompting"]
 ---
 
@@ -18,7 +18,9 @@ See updates to the core system prompts on [claude.ai(opens in new tab)](https://
 
 
 
-Claude’s web interface ([claude.ai](https://claude.ai)) and mobile apps use a system prompt to provide up-to-date information, such as the current date, to Claude at the start of every conversation. The system prompt also encourages certain behaviors, such as always providing code snippets in Markdown. This prompt is periodically updated to improve Claude’s responses. These system prompt updates do not apply to the Claude API. Some models have multiple dated entries on their pages.
+Claude’s web interface ([claude.ai](https://claude.ai)), desktop apps, and mobile apps use a system prompt at the start of every conversation. It provides Claude with up-to-date information, such as Anthropic’s current models and products. The system prompt also encourages certain behaviors, such as discussing topics factually and objectively. Anthropic periodically updates the system prompt to improve Claude’s responses. These updates do not apply to the Claude API.
+
+For current models, these pages publish one version of the core system prompt, used in some chats with web search turned off. Other chats, including those with web search turned on, use other versions, which these pages don’t publish. Some models have multiple dated entries on their pages.
 
 
 

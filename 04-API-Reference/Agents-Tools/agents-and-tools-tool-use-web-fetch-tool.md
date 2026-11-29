@@ -2,7 +2,7 @@
 title: "Web fetch tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:33:59Z"
+fetched_at: "2026-11-28T06:34:14Z"
 tags: ["api", "prompting", "search"]
 ---
 
@@ -705,8 +705,9 @@ Models
 
 Claude Models on Google Cloud (Anthropic managed)
 
-API  
+APIs  
 - Messages API
+- Managed Agents
 
 Models  
 - All models

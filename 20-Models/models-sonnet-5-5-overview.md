@@ -2,7 +2,7 @@
 title: "Claude Sonnet 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-14T06:25:05Z"
+fetched_at: "2026-11-22T06:26:13Z"
 tags: ["models"]
 ---
 
@@ -49,22 +49,22 @@ Claude Sonnet 5.5 offers the best combination of speed and intelligence. It’s 
 ### Model IDs
 
 Claude API  
-claude-sonnet-5-5
+`claude-sonnet-5-5`
 
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-anthropic.claude-sonnet-5-5
+`anthropic.claude-sonnet-5-5`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-sonnet-5-5
+`claude-sonnet-5-5`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-sonnet-5-5
+`claude-sonnet-5-5`
 
 [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-claude-sonnet-5-5
+`claude-sonnet-5-5`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-sonnet-5-5
+`claude-sonnet-5-5`
 
 ### Pricing
 

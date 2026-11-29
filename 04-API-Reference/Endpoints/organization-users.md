@@ -2,7 +2,7 @@
 title: "Users - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/users"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:25Z"
+fetched_at: "2026-11-26T06:25:18Z"
 tags: ["api"]
 ---
 
@@ -56,8 +56,6 @@ Remove a member from the organization.
 CannotRemoveLastMemberErrorDetails object{ error_code }
 
 
-
-The user is the organization's only member. Add another member before removing this one.
 
 error_code: "cannot_remove_last_member"
 
@@ -178,3 +176,21 @@ id: string
 
 
 ID of the User.
+
+##### Errors
+
+
+
+"cannot_remove_last_member"⁠HTTP status 400
+
+
+
+The user is the organization's only member. Add another member before removing this one.
+
+
+
+details: [CannotRemoveLastMemberErrorDetails](https://platform.claude.com/docs/en/api/http/organization/users#cannot_remove_last_member_error_details) { error_code }
+
+
+
+error_code: "cannot_remove_last_member"

@@ -2,7 +2,7 @@
 title: "Compaction that keeps recent turns - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-16T06:24:44Z"
+fetched_at: "2026-11-24T06:31:59Z"
 tags: ["api"]
 ---
 

@@ -2,11 +2,14 @@
 title: "Claude Code GitLab CI/CD - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/gitlab-ci-cd"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-08-29T06:27:42Z"
-tags: ["claude-code", "git"]
+fetched_at: "2026-11-29T06:23:09Z"
+last_modified: "Sun, 29 Nov 2026 01:28:06 GMT"
+tags: ["bedrock", "claude-code", "git"]
 ---
 
 ## On this page
+
+Back to top
 
 - [Why use Claude Code with GitLab?](#why-use-claude-code-with-gitlab)
 - [How it works](#how-it-works)
@@ -35,7 +38,7 @@ tags: ["claude-code", "git"]
   - [Common parameters and variables](#common-parameters-and-variables)
   - [Customizing Claude’s behavior](#customizing-claude%E2%80%99s-behavior)
 
-Code review & CI/CD
+Run Claude in your own CI
 
 # Claude Code GitLab CI/CD
 
@@ -49,10 +52,7 @@ Claude Code for GitLab CI/CD is currently in beta. Features and functionality ma
 
 This integration is built on top of the [Claude Code CLI and Agent SDK](../05-Agent-SDK/agent-sdk-overview.md), enabling programmatic use of Claude in your CI/CD jobs and custom automation workflows.
 
-
-[​](#why-use-claude-code-with-gitlab)
-
-Why use Claude Code with GitLab?
+## [](#why-use-claude-code-with-gitlab)Why use Claude Code with GitLab?
 
 - **Instant MR creation**: Describe what you need, and Claude proposes a complete MR with changes and explanation
 - **Automated implementation**: Turn issues into working code with a single command or mention
@@ -61,10 +61,7 @@ Why use Claude Code with GitLab?
 - **Enterprise-ready**: Choose Claude API, Amazon Bedrock, or Google Cloud’s Agent Platform to meet data residency and procurement needs
 - **Secure by default**: Runs in your GitLab runners with your branch protection and approvals
 
-
-[​](#how-it-works)
-
-How it works
+## [](#how-it-works)How it works
 
 Claude Code uses GitLab CI/CD to run AI tasks in isolated jobs and commit results back via MRs:
 
@@ -73,14 +70,10 @@ Claude Code uses GitLab CI/CD to run AI tasks in isolated jobs and commit result
     - Claude API (SaaS)
     - Amazon Bedrock (IAM-based access, cross-region options)
     - Google Cloud’s Agent Platform (GCP-native, Workload Identity Federation)
-3.  **Sandboxed execution**: Each interaction runs in a container with strict network and filesystem rules. Claude Code enforces workspace-scoped permissions to constrain writes. Every change flows through an MR so reviewers see the diff and approvals still apply.
 
 Pick regional endpoints to reduce latency and meet data-sovereignty requirements while using existing cloud agreements.
 
-
-[​](#what-can-claude-do)
-
-What can Claude do?
+## [](#what-can-claude-do)What can Claude do?
 
 In a GitLab pipeline, Claude Code can:
 
@@ -90,15 +83,9 @@ In a GitLab pipeline, Claude Code can:
 - Fix bugs and regressions identified by tests or comments
 - Respond to follow-up comments to iterate on requested changes
 
+## [](#setup)Setup
 
-[​](#setup)
-
-Setup
-
-
-[​](#quick-setup)
-
-Quick setup
+### [](#quick-setup)Quick setup
 
 The fastest way to get started is to add a minimal job to your `.gitlab-ci.yml` and set your API key as a masked variable.
 
@@ -146,10 +133,7 @@ After adding the job and your `ANTHROPIC_API_KEY` variable, test by running the 
 
 To run on Amazon Bedrock or Google Cloud’s Agent Platform instead of the Claude API, see the [Using with Amazon Bedrock and Google Cloud](#using-with-amazon-bedrock-and-google-cloud) section below for authentication and environment setup.
 
-
-[​](#manual-setup-recommended-for-production)
-
-Manual setup (recommended for production)
+### [](#manual-setup-recommended-for-production)Manual setup (recommended for production)
 
 If you prefer a more controlled setup or need enterprise providers:
 
@@ -165,15 +149,9 @@ If you prefer a more controlled setup or need enterprise providers:
     - Add a project webhook for “Comments (notes)” to your event listener (if you use one)
     - Have the listener call the pipeline trigger API with variables like `AI_FLOW_INPUT` and `AI_FLOW_CONTEXT` when a comment contains `@claude`
 
+## [](#example-use-cases)Example use cases
 
-[​](#example-use-cases)
-
-Example use cases
-
-
-[​](#turn-issues-into-mrs)
-
-Turn issues into MRs
+### [](#turn-issues-into-mrs)Turn issues into MRs
 
 In an issue comment:
 
@@ -183,10 +161,7 @@ In an issue comment:
 
 Claude analyzes the issue and codebase, writes changes in a branch, and opens an MR for review.
 
-
-[​](#get-implementation-help)
-
-Get implementation help
+### [](#get-implementation-help)Get implementation help
 
 In an MR discussion:
 
@@ -196,10 +171,7 @@ In an MR discussion:
 
 Claude proposes changes, adds code with appropriate caching, and updates the MR.
 
-
-[​](#fix-bugs-quickly)
-
-Fix bugs quickly
+### [](#fix-bugs-quickly)Fix bugs quickly
 
 In an issue or MR comment:
 
@@ -209,10 +181,7 @@ In an issue or MR comment:
 
 Claude locates the bug, implements a fix, and updates the branch or opens a new MR.
 
-
-[​](#using-with-amazon-bedrock-and-google-cloud)
-
-Using with Amazon Bedrock and Google Cloud
+## [](#using-with-amazon-bedrock-and-google-cloud)Using with Amazon Bedrock and Google Cloud
 
 For enterprise environments, you can run Claude Code entirely on your cloud infrastructure with the same developer experience.
 
@@ -220,10 +189,7 @@ For enterprise environments, you can run Claude Code entirely on your cloud infr
 
 - Google Cloud's Agent Platform
 
-
-[​](#prerequisites)
-
-Prerequisites
+### [](#prerequisites)Prerequisites
 
 Before setting up Claude Code with Amazon Bedrock, you need:
 
@@ -234,10 +200,7 @@ Before setting up Claude Code with Amazon Bedrock, you need:
     - `AWS_ROLE_TO_ASSUME` (role ARN)
     - `AWS_REGION` (Amazon Bedrock region)
 
-
-[​](#setup-instructions)
-
-Setup instructions
+### [](#setup-instructions)Setup instructions
 
 Configure AWS to allow GitLab CI jobs to assume an IAM role via OIDC (no static keys).**Required setup:**
 
@@ -248,10 +211,7 @@ Configure AWS to allow GitLab CI jobs to assume an IAM role via OIDC (no static 
 
 Use the [Amazon Bedrock job example](#configuration-examples) to exchange the job’s OIDC token for temporary AWS credentials at runtime.
 
-
-[​](#prerequisites-2)
-
-Prerequisites
+### [](#prerequisites-2)Prerequisites
 
 Before setting up Claude Code with Google Cloud’s Agent Platform, you need:
 
@@ -264,10 +224,7 @@ Before setting up Claude Code with Google Cloud’s Agent Platform, you need:
     - `GCP_SERVICE_ACCOUNT` (service account email)
     - `GCP_PROJECT_ID` (Google Cloud project ID)
 
-
-[​](#setup-instructions-2)
-
-Setup instructions
+### [](#setup-instructions-2)Setup instructions
 
 Configure Google Cloud to allow GitLab CI jobs to impersonate a service account via Workload Identity Federation.**Required setup:**
 
@@ -278,17 +235,11 @@ Configure Google Cloud to allow GitLab CI jobs to impersonate a service account 
 
 Use the [Agent Platform job example](#configuration-examples) to authenticate without storing keys.
 
-
-[​](#configuration-examples)
-
-Configuration examples
+## [](#configuration-examples)Configuration examples
 
 Below are ready-to-use snippets you can adapt to your pipeline.
 
-
-[​](#amazon-bedrock-job-example-oidc)
-
-Amazon Bedrock job example (OIDC)
+### [](#amazon-bedrock-job-example-oidc)Amazon Bedrock job example (OIDC)
 
 **Prerequisites:**
 
@@ -347,10 +298,7 @@ claude-bedrock:
 
 Model IDs for Amazon Bedrock include region-specific prefixes (for example, `us.anthropic.claude-sonnet-4-6`). Pass the desired model via your job configuration or prompt if your workflow supports it.
 
-
-[​](#agent-platform-job-example-workload-identity-federation)
-
-Agent Platform job example (Workload Identity Federation)
+### [](#agent-platform-job-example-workload-identity-federation)Agent Platform job example (Workload Identity Federation)
 
 **Prerequisites:**
 
@@ -422,22 +370,13 @@ claude-vertex:
 
 With Workload Identity Federation, you do not need to store service account keys. Use repository-specific trust conditions and least-privilege service accounts.
 
+## [](#best-practices)Best practices
 
-[​](#best-practices)
-
-Best practices
-
-
-[​](#claude-md-configuration)
-
-CLAUDE.md configuration
+### [](#claude-md-configuration)CLAUDE.md configuration
 
 Create a `CLAUDE.md` file at the repository root to define coding standards, review criteria, and project-specific rules. Claude reads this file during runs and follows your conventions when proposing changes.
 
-
-[​](#security-considerations)
-
-Security considerations
+### [](#security-considerations)Security considerations
 
 **Never commit API keys or cloud credentials to your repository**. Always use GitLab CI/CD variables:
 
@@ -446,19 +385,13 @@ Security considerations
 - Limit job permissions and network egress
 - Review Claude’s MRs like any other contributor
 
-
-[​](#optimizing-performance)
-
-Optimizing performance
+### [](#optimizing-performance)Optimizing performance
 
 - Keep `CLAUDE.md` focused and concise
 - Provide clear issue/MR descriptions to reduce iterations
 - Cache npm and package installs in runners where possible
 
-
-[​](#ci-costs)
-
-CI costs
+### [](#ci-costs)CI costs
 
 When using Claude Code with GitLab CI/CD, be aware of associated costs:
 
@@ -474,46 +407,28 @@ When using Claude Code with GitLab CI/CD, be aware of associated costs:
   - Set appropriate `--max-turns` and job `timeout` values
   - Limit concurrency to control parallel runs
 
+## [](#troubleshooting)Troubleshooting
 
-[​](#troubleshooting)
-
-Troubleshooting
-
-
-[​](#claude-not-responding-to-@claude-commands)
-
-Claude not responding to @claude commands
+### [](#claude-not-responding-to-@claude-commands)Claude not responding to @claude commands
 
 - Verify your pipeline is being triggered (manually, MR event, or via a note event listener/webhook)
 - Ensure your `ANTHROPIC_API_KEY` or cloud provider variables are present
 - Check that the comment contains `@claude` (not `/claude`) and that your mention trigger is configured
 
-
-[​](#job-can’t-write-comments-or-open-mrs)
-
-Job can’t write comments or open MRs
+### [](#job-can’t-write-comments-or-open-mrs)Job can’t write comments or open MRs
 
 - Ensure `CI_JOB_TOKEN` has sufficient permissions for the project, or use a Project Access Token with `api` scope
 - Check the `mcp__gitlab` tool is enabled in `--allowedTools`
 - Confirm the job runs in the context of the MR or has enough context via `AI_FLOW_*` variables
 
-
-[​](#authentication-errors)
-
-Authentication errors
+### [](#authentication-errors)Authentication errors
 
 - **For Claude API**: Confirm `ANTHROPIC_API_KEY` is valid and unexpired
 - **For Amazon Bedrock or Google Cloud’s Agent Platform**: Verify OIDC/WIF configuration, role impersonation, and secret names; confirm region and model availability
 
+## [](#advanced-configuration)Advanced configuration
 
-[​](#advanced-configuration)
-
-Advanced configuration
-
-
-[​](#common-parameters-and-variables)
-
-Common parameters and variables
+### [](#common-parameters-and-variables)Common parameters and variables
 
 Control Claude Code runs in your jobs with these CLI flags, GitLab keywords, and variables:
 
@@ -525,10 +440,7 @@ Control Claude Code runs in your jobs with these CLI flags, GitLab keywords, and
 
 Exact flags and parameters may vary by version of `@anthropic-ai/claude-code`. Run `claude --help` in your job to see supported options.
 
-
-[​](#customizing-claude’s-behavior)
-
-Customizing Claude’s behavior
+### [](#customizing-claude’s-behavior)Customizing Claude’s behavior
 
 You can guide Claude in two primary ways:
 

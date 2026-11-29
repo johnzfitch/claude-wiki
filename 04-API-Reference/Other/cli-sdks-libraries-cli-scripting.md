@@ -2,7 +2,7 @@
 title: "CLI scripting and automation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:59Z"
+fetched_at: "2026-11-28T06:37:14Z"
 tags: ["api", "claude-code", "cli"]
 ---
 
@@ -89,7 +89,7 @@ Once an agent and environment exist, you can drive a session from the shell:
 
     
 
-    ``` block
+    ```
     Summarize the benefits of type safety in one sentence.
     Type safety catches errors at compile time rather than runtime, reducing bugs, improving code clarity, enabling better tooling support, and making codebases easier to maintain and refactor with confidence.
     ```
@@ -128,14 +128,14 @@ Output
 
 
 
-``` block
+```
 GET "https://api.anthropic.com/v1/agents/bogus?beta=true": 404 Not Found
 Agent not found.
 ```
 
 ## Use the CLI from Claude Code
 
-[Claude Code](../../01-Getting-Started/overview.md) can use the `ant` CLI out of the box. With the CLI installed and authenticated, you can ask Claude Code to operate on your API resources directly. For example:
+[Claude Code](../../02-Claude-Code-CLI/code-home.md) can use the `ant` CLI out of the box. With the CLI installed and authenticated, you can ask Claude Code to operate on your API resources directly. For example:
 
 - “List my recent agent sessions and summarize which ones errored.”
 - “Upload every PDF in `./reports` to the Files API and print the resulting IDs.”

@@ -2,8 +2,8 @@
 title: "Review locally with /code-review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-local"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:34:41Z"
-last_modified: "Fri, 13 Nov 2026 06:15:52 GMT"
+fetched_at: "2026-11-25T06:24:51Z"
+last_modified: "Wed, 25 Nov 2026 06:23:45 GMT"
 tags: ["claude-code"]
 ---
 
@@ -23,7 +23,7 @@ Back to top
 - [Change or build on the review](#change-or-build-on-the-review)
 - [Related resources](#related-resources)
 
-Code review and pull requests
+On-demand reviews
 
 # Review locally with /code-review
 
@@ -35,7 +35,7 @@ Copy pageCopy page
 
 `/code-review` is a command you type at the Claude Code prompt, in the session where you’re working. Claude reviews the changes on your branch, looks for correctness bugs, and reports what it found in your conversation. Depending on your model and effort level, the review also covers reuse, simplification, and efficiency cleanups. The command works on any plan. The review runs in your own session, so it counts toward your plan’s usage or API billing the same way the rest of the session does.
 
-To have every pull request in a repository reviewed automatically on GitHub, see [Code Review](code-review.md), a managed service that an Owner turns on for your organization.
+To have every pull request in a repository reviewed automatically on GitHub, see [Code Review](code-review.md), a managed service that an Owner of a Claude organization turns on.
 
 `/review` is an alias of `/code-review`.
 
@@ -66,10 +66,7 @@ Act on the findings
 
 Ask Claude to fix what the review found. With `--fix` or `--comment`, Claude applies or posts the findings as part of the review, and you may be asked to approve its edits.
 
-
-[​](#choose-what-to-review)
-
-Choose what to review
+## [](#choose-what-to-review)Choose what to review
 
 To review something other than your current branch, type a target after the effort level and any flags. Claude receives that text as the review target. A target can be a pull request number, a branch name, a file path, or a Git revision range. Find what you want reviewed in the first column and type what the second column shows:
 
@@ -84,10 +81,7 @@ To review something other than your current branch, type a target after the effo
 
 With no target, `/code-review` reviews your branch’s commits ahead of its upstream branch plus your uncommitted changes. If the branch has no upstream, Claude compares against `main`, or against the previous commit. With `ultra`, Claude Code reads the target differently, as [Text after the effort level and flags](#text-after-the-effort-level-and-flags) describes.
 
-
-[​](#what-the-review-reads-and-edits)
-
-What the review reads and edits
+## [](#what-the-review-reads-and-edits)What the review reads and edits
 
 Check these before you run a review, especially with `--fix`:
 
@@ -95,10 +89,7 @@ Check these before you run a review, especially with `--fix`:
 - **Rewinding**: a background review applies its `--fix` edits outside your session’s [checkpoints](checkpointing.md#subagent-edits-not-restored). After one, `/rewind` restores only the files Claude had already edited in your conversation. The review’s edits to other files stay, so use git to revert them. When the review [runs in the foreground](#run-in-the-foreground), it edits your working tree during your own turn, so `/rewind` restores its edits as usual.
 - **Instructions**: the review follows your `CLAUDE.md`, including in a non-interactive `-p` run. It doesn’t read `REVIEW.md`. That file configures the managed [Code Review service](code-review-customize.md#use-review-md-for-review-only-rules) on GitHub pull requests.
 
-
-[​](#how-findings-are-reported)
-
-How findings are reported
+## [](#how-findings-are-reported)How findings are reported
 
 Claude reports the findings as text in the reply in both of these runs:
 
@@ -107,10 +98,7 @@ Claude reports the findings as text in the reply in both of these runs:
 
 In a host application that requests the findings list, such as the [desktop app](../16-Mobile-Desktop/desktop.md#review-your-code), Claude reports the review’s findings through the [`ReportFindings` tool](tools-reference.md) instead. The report appears as a findings list, and each entry shows the file location, a one-sentence summary, and a category tag such as `correctness` when the finding carries one. A host request applies at every effort level. When Claude fixes reported findings later in the session, it reports them again. Claude Code then marks each finding in the updated findings list as fixed, skipped, or no change needed.
 
-
-[​](#tune-effort-and-arguments)
-
-Tune effort and arguments
+## [](#tune-effort-and-arguments)Tune effort and arguments
 
 Beyond `--fix` and `--comment`, the command takes these flags:
 
@@ -124,27 +112,18 @@ Pass an [effort level](model-config.md#adjust-effort-level) to trade coverage fo
 - **`ultra`**: the review neither uses nor updates the remembered level
 - **No level ever typed**: the review uses the session’s current effort
 
-
-[​](#post-findings-to-a-gitlab-merge-request)
-
-Post findings to a GitLab merge request
+### [](#post-findings-to-a-gitlab-merge-request)Post findings to a GitLab merge request
 
 When you pass `--comment` for a GitLab merge request, Claude Code posts the findings through GitLab’s `glab` CLI. Requires Claude Code v2.1.257 or later. When `glab` isn’t installed, Claude prints the findings in the terminal instead. Pass the merge request as its URL or a `!123` reference. Claude Code treats a bare number or branch name as a merge request only when the checkout’s origin is on `gitlab.com`. On a self-managed GitLab instance, pass the URL or `!123` form.
 
-
-[​](#text-after-the-effort-level-and-flags)
-
-Text after the effort level and flags
+### [](#text-after-the-effort-level-and-flags)Text after the effort level and flags
 
 After the effort level and flags, Claude Code reads the rest of the line as the review target. The `ultra` argument changes that reading:
 
 - **With `ultra`**: Claude Code reads a single word as a base branch or PR number. Longer text that doesn’t name a branch or PR becomes [a note attached to the review](ultrareview.md#pass-a-request-in-plain-words). `/code-review ultra check my auth changes` reviews your current branch, and Claude relates the findings to your note.
 - **Without `ultra`**: everything left is the review target, even when it starts with another command name. `/code-review /fix-issue 123` reviews with `/fix-issue 123` as target text instead of loading `/fix-issue` as a second [stacked skill](../08-Plugins-Skills/skills.md#stack-several-skills-in-one-message).
 
-
-[​](#run-in-the-foreground)
-
-Run in the foreground
+## [](#run-in-the-foreground)Run in the foreground
 
 To make the review run in the foreground, do one of these:
 
@@ -152,10 +131,7 @@ To make the review run in the foreground, do one of these:
 - Set [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](env-vars.md) to `1`, which also turns off other background task features
 - Run `/code-review` again while an earlier review is still in progress
 
-
-[​](#let-claude-start-the-review)
-
-Let Claude start the review
+## [](#let-claude-start-the-review)Let Claude start the review
 
 Claude can start `/code-review` on its own, without you typing the command:
 
@@ -174,10 +150,7 @@ A session-scoped scheduled task never launches the [cloud review](#escalate-to-u
 
 Before v2.1.246, Claude started `/code-review` on its own only where a feature flag fetched from Anthropic turned it on. In [sessions that don’t fetch feature flags](env-vars.md#features-that-need-feature-flag-fetching), `/code-review` ran only when you typed it, and a scheduled `/code-review` reached Claude as plain text.
 
-
-[​](#escalate-to-ultrareview)
-
-Escalate to ultrareview
+## [](#escalate-to-ultrareview)Escalate to ultrareview
 
 `/code-review ultra --fix` runs the deeper [ultrareview](ultrareview.md) in the cloud, then asks Claude to apply its findings to your working tree when they arrive back in your session. Ultrareview uses its own scope:
 
@@ -191,10 +164,7 @@ Ultrareview requires authentication with a claude.ai account. It isn’t availab
 
 To run a cloud review from a script or CI job, use the [`claude ultrareview` subcommand](ultrareview.md#run-ultrareview-non-interactively), which waits for the findings and prints them to stdout.
 
-
-[​](#change-or-build-on-the-review)
-
-Change or build on the review
+## [](#change-or-build-on-the-review)Change or build on the review
 
 `/code-review` is a [bundled skill](../08-Plugins-Skills/skills.md#bundled-skills): its instructions are built into Claude Code, so there is no `SKILL.md` file on disk to open or edit. To give every review project rules to follow, add them to your `CLAUDE.md`. To go further, start from one of these pages:
 
@@ -204,12 +174,15 @@ Change or build on the review
 
 The command was named `/simplify` before v2.1.147, when it applied fixes by default. If you scripted `/simplify` for bug-finding, switch to `/code-review --fix`.
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Code Review](code-review.md): the managed service that reviews every pull request on GitHub for your organization
 - [Ultrareview](ultrareview.md): setup, limits, and cost of the deeper cloud review
 - [Commands](commands.md): the one-line reference for `/code-review`, `/review`, `/simplify`, and `/verify`
 - [Skills](../08-Plugins-Skills/skills.md): how bundled skills work and how to write your own
+
+
+Troubleshooting
+
+
+Ultrareview

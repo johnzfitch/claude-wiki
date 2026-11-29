@@ -2,8 +2,8 @@
 title: "How Claude Code uses prompt caching - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/prompt-caching"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:36Z"
-last_modified: "Tue, 17 Nov 2026 03:36:29 GMT"
+fetched_at: "2026-11-25T06:24:30Z"
+last_modified: "Wed, 25 Nov 2026 06:19:14 GMT"
 tags: ["agents", "claude-code", "prompting", "subagents"]
 ---
 
@@ -15,6 +15,7 @@ Back to top
   - [Where the cache lives](#where-the-cache-lives)
 - [Actions that invalidate the cache](#actions-that-invalidate-the-cache)
   - [Switching models](#switching-models)
+  - [Skills and commands that set a model](#skills-and-commands-that-set-a-model)
   - [Changing effort level](#changing-effort-level)
   - [Turning on fast mode](#turning-on-fast-mode)
   - [Connecting or removing an MCP server](#connecting-or-removing-an-mcp-server)
@@ -110,7 +111,11 @@ These actions can cause the next request to miss part or all of the cache. You s
 
 ### [](#switching-models)Switching models
 
-Each model has its own cache. Switching with [`/model`](model-config.md#setting-your-model) means the next request reads the entire conversation history with no cache hits, even though the content is identical. When you run `/model` at the terminal, Claude Code asks you to confirm the switch only while the cache is still warm and the new model isn’t the one that produced the last response. The cache stays warm for one [cache TTL](#cache-lifetime) after Claude Code last sent a request in this conversation or Claude last responded. Once that time passes, the cache has expired, so Claude Code switches without asking. Before v2.1.238, Claude Code didn’t check the cache TTL and asked even after the cache had expired. You can also require this confirmation or skip it with a [PreModelSwitch hook](../07-Hooks/hooks.md#premodelswitch-decision-control). The [`opusplan` model setting](model-config.md#opusplan-model-setting) resolves to Opus during plan mode and Sonnet during execution, so each plan-mode toggle is a model switch and starts a fresh cache. [Automatic model fallback](model-config.md#automatic-model-fallback) on Fable models, Opus 5.5, Sonnet 5.5, and Opus 5 is also a model switch. When a safety classifier flags a request in a category that has a fallback model and Claude Code re-runs the request on that model, the session continues there. When a skill or command’s frontmatter names a [`model`](../08-Plugins-Skills/skills.md#frontmatter-reference) other than the session’s current model, that turn is also a model switch: the next request reads the entire conversation history with no cache hits. The session model resumes on your next prompt. A `context: fork` skill sets the [forked subagent’s model](../08-Plugins-Skills/skills.md#run-skills-in-a-subagent) instead.
+Each model has its own cache. Switching with [`/model`](model-config.md#setting-your-model) means the next request reads the entire conversation history with no cache hits, even though the content is identical. When you run `/model` at the terminal, Claude Code asks you to confirm the switch only while the cache is still warm and the new model isn’t the one that produced the last response. The cache stays warm for one [cache TTL](#cache-lifetime) after Claude Code last sent a request in this conversation or Claude last responded. Once that time passes, the cache has expired, so Claude Code switches without asking. Before v2.1.238, Claude Code didn’t check the cache TTL and asked even after the cache had expired. You can also require this confirmation or skip it with a [PreModelSwitch hook](../07-Hooks/hooks.md#premodelswitch-decision-control). The [`opusplan` model setting](model-config.md#opusplan-model-setting) resolves to Opus during plan mode and Sonnet during execution, so each plan-mode toggle is a model switch and starts a fresh cache. [Automatic model fallback](model-config.md#automatic-model-fallback) on Fable models, Opus 5.5, Sonnet 5.5, and Opus 5 is also a model switch. When a safety classifier flags a request in a category that has a fallback model and Claude Code re-runs the request on that model, the session continues there.
+
+#### [](#skills-and-commands-that-set-a-model)Skills and commands that set a model
+
+When a skill or command’s [`model` value applies](../08-Plugins-Skills/skills.md#frontmatter-reference) and differs from the session’s current model, that turn is a model switch. The next request reads the entire conversation history with no cache hits. The session model resumes on your next prompt. With `context: fork`, the value goes to a [subagent](../08-Plugins-Skills/skills.md#run-skills-in-a-subagent) with [its own cache](#subagents-and-the-cache) instead.
 
 ### [](#changing-effort-level)Changing effort level
 
@@ -139,7 +144,7 @@ Without tool search, whether a mid-session server change invalidates the cache d
 | Mid-session change | Cache | Tool definitions in the next request |
 |----|----|----|
 | A server connects, or a [dynamic tool update](../06-MCP-Tools/General/mcp.md#dynamic-tool-updates) adds tools | Invalidated | The new definitions are added |
-| A server drops out with no action on your part, such as a stdio server’s process exiting | Kept | The server’s definitions stay unchanged. A call to one of its tools returns an error instead of running, unless Claude Code [starts the server again](../06-MCP-Tools/General/mcp.md#stdio-servers-that-exit-or-fail-to-start) for that call |
+| A server drops out with no action on your part, such as a stdio server’s process exiting | Kept | The server’s definitions stay unchanged |
 | A remote server [reconnects automatically](../06-MCP-Tools/General/mcp.md#automatic-reconnection) after its connection drops | Kept, unless a request sent while the server reconnects adds the `WaitForMcpServers` tool, which invalidates the cache once | The server’s definitions stay unchanged. A request sent while the server reconnects can add `WaitForMcpServers` when the conversation hasn’t listed it yet, and the tool then stays listed for the rest of the conversation |
 | You remove a tool on purpose, such as with a [deny rule](#denying-an-entire-tool) or by disabling its server in `/mcp` | Invalidated | The definition is removed |
 
@@ -147,7 +152,7 @@ When you resume a conversation whose tools load into the prefix, one of its MCP 
 
 ### [](#enabling-or-disabling-a-plugin)Enabling or disabling a plugin
 
-When you enable or disable a [plugin](../08-Plugins-Skills/plugins-overview.md), what the change costs depends on which component types the plugin provides. The cases below cover each component type, when Claude Code applies the change, and what happens when you disable a plugin again in the same session.
+When you enable or disable a [plugin](../08-Plugins-Skills/plugins.md), what the change costs depends on which component types the plugin provides. The cases below cover each component type, when Claude Code applies the change, and what happens when you disable a plugin again in the same session.
 
 #### [](#plugin-components-that-keep-the-cache)Plugin components that keep the cache
 
@@ -182,9 +187,9 @@ If you add a bare tool name like `Bash` or `WebFetch` as a [deny rule](permissio
 
 ### [](#compacting-the-conversation)Compacting the conversation
 
-[Compaction](context-window.md#what-survives-compaction) replaces your message history with a summary. By design, this invalidates the conversation layer: the next request has a new, shorter history that doesn’t share a prefix with the old one.
+[Compaction](context-window.md#what-survives-compaction) replaces your message history with a summary. This invalidates the conversation layer: the next request has a new, shorter history that doesn’t share a prefix with the old one.
 
-- **System prompt**: the next request reads this layer from the cache, unless a [resumed conversation](#resuming-a-session) kept a system prompt that is now out of date. The first time that conversation is compacted, Claude Code switches it to the current prompt, and the next request rebuilds this layer’s cache once.
+- **System prompt**: when the conversation’s prompt is current, the next request reads this layer from the cache. If that prompt is out of date, such as after you [resume the conversation](#resuming-a-session), Claude Code switches to the current prompt and the next request rebuilds this layer’s cache once.
 - **Project context**: Claude Code reloads this layer from disk. It’s cached together with the conversation, so after `/compact` or automatic compaction its cache is rebuilt even if its files are unchanged.
 
 To produce the summary, Claude Code sends a separate request. The request repeats your conversation’s system prompt, tools, and the history being summarized. It ends with a summarization instruction. While the cache is warm, that request reads your prefix from the cache. A mid-session `/compact` then costs a fraction of what the context size suggests and spends most of its time generating the summary. After a break longer than the [cache lifetime](#cache-lifetime), there is no cache left to read, so the summarization request reprocesses that history as uncached input. This is why `/compact` costs the most when you [resume an old session](sessions.md#resume-a-session). In both the warm and cold cases, the turn after compaction rebuilds the conversation cache for only the much shorter history, so that turn isn’t the slow part.
@@ -234,7 +239,7 @@ When you switch [output styles](output-styles.md) mid-session with [`/output-sty
 
 ### [](#invoking-skills-and-commands)Invoking skills and commands
 
-[Skills](../08-Plugins-Skills/skills.md) and [commands](commands.md) inject their instructions as user messages at the point of invocation. Nothing earlier in the conversation changes. A skill or command whose frontmatter names a `model` can be a [model switch](#switching-models) for that turn.
+[Skills](../08-Plugins-Skills/skills.md) and [commands](commands.md) inject their instructions as user messages at the point of invocation. Nothing earlier in the conversation changes. A skill or command whose [`model` value applies](../08-Plugins-Skills/skills.md#frontmatter-reference) can be a [model switch](#switching-models) for that turn.
 
 ### [](#running-/recap)Running `/recap`
 
@@ -340,3 +345,9 @@ Disabling caching is occasionally useful when debugging caching behavior with a 
 - [Reduce token usage](../17-Billing-Plans/costs.md#reduce-token-usage): strategies beyond caching for managing context size
 - [Track and reduce costs](../05-Agent-SDK/agent-sdk-cost-tracking.md): cache token tracking and TTL configuration for Agent SDK callers
 - [Prompt caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md): the underlying API mechanism, breakpoints, and pricing
+
+
+Explore the context window
+
+
+Store instructions and memories

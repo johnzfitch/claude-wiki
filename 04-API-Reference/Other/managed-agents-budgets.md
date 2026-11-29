@@ -2,7 +2,7 @@
 title: "Session budgets - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/budgets"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-16T06:25:04Z"
+fetched_at: "2026-11-24T06:25:43Z"
 tags: ["agents", "api"]
 ---
 

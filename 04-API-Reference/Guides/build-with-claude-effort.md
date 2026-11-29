@@ -2,7 +2,7 @@
 title: "Effort - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/effort"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:33:54Z"
+fetched_at: "2026-11-28T06:35:24Z"
 tags: ["api"]
 ---
 
@@ -319,6 +319,8 @@ At higher effort levels, Claude thinks more readily and at greater length. In a 
 
 On Claude Opus 4.5, the only extended-thinking-only model that supports effort, it works alongside [`budget_tokens`](build-with-claude-extended-thinking.md): set the effort level for your task, then set the thinking token budget based on how much reasoning depth the task needs.
 
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). For the retirement date and the recommended replacement, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md#2026-11-23-claude-opus-4-5-model). [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
+
 For per-model thinking availability, see the [per-model configuration table](build-with-claude-thinking-troubleshooting.md#supported-models). Effort works with or without thinking. See [How effort works](#how-effort-works).
 
 ## Change effort mid-conversation
@@ -417,12 +419,13 @@ Models
 
 Claude Models on Google Cloud (Anthropic managed)
 
-API  
+APIs  
 - Messages API
+- Managed Agents
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2
+- Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
 - Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 - Claude Haiku 5.5

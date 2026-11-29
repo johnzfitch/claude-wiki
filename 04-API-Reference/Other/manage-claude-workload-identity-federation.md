@@ -2,7 +2,7 @@
 title: "Workload Identity Federation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:48Z"
+fetched_at: "2026-11-28T06:36:18Z"
 tags: ["api"]
 ---
 
@@ -67,7 +67,9 @@ A single issuer can have many rules: one for each team, namespace, or permission
 
 ## Set up federation
 
-You need the admin, owner, or primary owner role in your Anthropic organization. You also need an OIDC-capable identity provider with a reachable JWKS endpoint, or a JWKS document you can paste for air-gapped clusters. Your workload must be able to obtain an identity token from that provider.
+These steps are for workloads that call the Claude API directly. To call Claude through a cloud platform’s own endpoint, use that platform’s credentials instead. For example, Claude Models on Google Cloud (Anthropic managed) uses [Google Cloud credentials](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#authentication).
+
+You need the admin role in your Anthropic organization. You also need an OIDC-capable identity provider with a reachable JWKS endpoint, or a JWKS document you can paste for air-gapped clusters. Your workload must be able to obtain an identity token from that provider.
 
 The **Connect workload** wizard creates all three resources (the issuer, the service account, and the federation rule) in one guided flow, then verifies the connection end to end.
 

@@ -2,7 +2,7 @@
 title: "Context editing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/context-editing"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:24Z"
+fetched_at: "2026-11-28T06:36:28Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -29,12 +29,7 @@ Feature of
 - All models
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 [Beta header](#feature-availability)  
 - 
@@ -75,14 +70,12 @@ When activated, the API automatically clears the oldest tool results in chronolo
 
 The `clear_thinking_20251015` strategy manages `thinking` blocks from earlier assistant turns. This strategy gives you control over thinking preservation: you can choose to keep more thinking blocks to maintain reasoning continuity, or clear them more aggressively to save context space.
 
-
-
-**Default behavior:** When a request doesn’t include the `clear_thinking_20251015` strategy, the default varies by model class.
+When a request doesn’t include the `clear_thinking_20251015` strategy, the default varies by model class.
 
 | Model class | Keep all prior thinking | Keep thinking only for the turn in progress |
 |----|----|----|
 | Opus | Claude Opus 4.5 and later | Claude Opus 4.1 and earlier |
-| Sonnet | Claude Sonnet 4.6 and later | Claude Sonnet 4.5 (deprecated) and earlier |
+| Sonnet | Claude Sonnet 4.6 and later | Claude Sonnet 4.5 and earlier |
 | Haiku | Claude Haiku 5.5 and later | Claude Haiku 4.5 and earlier |
 | Fable and Mythos | All models | (none) |
 
@@ -992,6 +985,22 @@ Models
 - All models
 
 Claude Platform on AWS
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+Requires
+
+context-management-2025-06-27
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 Status  
 Beta

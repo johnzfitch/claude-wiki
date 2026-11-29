@@ -2,7 +2,7 @@
 title: "Rate Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/rate_limits"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:23Z"
+fetched_at: "2026-11-26T06:25:16Z"
 tags: ["api"]
 ---
 
@@ -165,7 +165,7 @@ type: string
 
 
 
-The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
+The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute_cache_aware`).
 
 value: number
 

@@ -2,7 +2,7 @@
 title: "Skills for enterprise - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:32:58Z"
+fetched_at: "2026-11-28T06:35:35Z"
 tags: ["api", "enterprise", "security", "skills"]
 ---
 
@@ -74,7 +74,7 @@ Organization owners can allow some Skills that failed the scan. So can members w
 
 If scanning is available to your organization, turn it on. Scanning complements, but doesn’t replace, the [review checklist](#review-checklist).
 
-Scanning doesn’t cover the Claude API. Skills you upload through the Skills API (`/v1/skills`), including from the Claude Console, aren’t scanned, so for API deployments, rely on the review checklist and [version pinning](#versioning-strategy). Scanning also doesn’t apply to Skills that were already in your organization when you turned it on, or to organizations with certain data handling configurations, such as customer-managed encryption keys (CMEK), zero data retention (ZDR), or HIPAA readiness. For setup steps, exclusions, and result types, see [Get started with skill and plugin scanning](../../15-Claude-AI-Features/get-started-with-skill-and-plugin-scanning.md) in the Claude Help Center.
+Scanning doesn’t cover the Claude API. Skills you upload through the Skills API (`/v1/skills`), including from the Claude Console, aren’t scanned, so for API deployments, rely on the review checklist and [version pinning](#versioning-strategy). Scanning also doesn’t apply to Skills that were already in your organization when you turned it on, or to organizations with certain data handling configurations, such as customer-managed encryption keys (CMEK), zero data retention (ZDR), or HIPAA readiness. For setup steps, exclusions, and result types, see [Get started with skill and plugin scanning](https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning) in the Claude Help Center.
 
 ## Evaluating Skills before deployment
 
@@ -196,7 +196,7 @@ Store Skill directories in Git for history tracking, code review through pull re
 
 ### API-based distribution
 
-The Skills API provides workspace-scoped distribution. Skills uploaded through the API are available to all workspace members. See [Using Agent Skills with the API](../Guides/build-with-claude-skills-guide.md) for upload, versioning, and management endpoints.
+The Skills API provides workspace-scoped distribution. Skills uploaded through the API are available to all workspace members. Sharing works differently on Claude Models on Google Cloud (Anthropic managed). For details, see the Agent Skills overview’s [Sharing scope](agents-and-tools-agent-skills-overview.md#sharing-scope) section. See [Using Agent Skills with the API](../Guides/build-with-claude-skills-guide.md) for upload, versioning, and management endpoints.
 
 ### Versioning strategy
 

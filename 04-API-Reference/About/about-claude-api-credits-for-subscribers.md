@@ -2,7 +2,7 @@
 title: "API credits for Max, Ultra, and Team plans - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
 category: "04-API-Reference/About"
-fetched_at: "2026-11-16T06:24:36Z"
+fetched_at: "2026-11-24T06:25:31Z"
 tags: ["api"]
 ---
 
@@ -22,7 +22,7 @@ Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To
 
 
 
-Claude Platform on AWS, Amazon Bedrock, Google Cloud, and Microsoft Foundry: These credits apply only to the Claude API in the Claude Console. They can’t be used on other platforms.
+These credits apply only to the Claude API. They aren’t available on any [cloud platform](../Endpoints/overview.md#cloud-platform-apis), even if you use the Claude Console with that platform.
 
 ## Summary
 
@@ -103,7 +103,7 @@ These API credits can only be used on the Claude Platform. The following table s
 | [Playground](../Other/playground.md) in the Claude Console | Yes |
 | Claude Code | No |
 | Extra usage in the Claude apps | No |
-| Claude Platform on AWS, Bedrock, Google Cloud, Microsoft Foundry | No |
+| Any [cloud platform](../Endpoints/overview.md#cloud-platform-apis) | No |
 
 ## How credits are applied
 

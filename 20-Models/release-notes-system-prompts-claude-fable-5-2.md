@@ -2,7 +2,7 @@
 title: "Claude Fable 5.2 system prompts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5-2"
 category: "20-Models"
-fetched_at: "2026-11-18T06:27:43Z"
+fetched_at: "2026-11-26T06:26:25Z"
 tags: ["models", "prompting"]
 ---
 

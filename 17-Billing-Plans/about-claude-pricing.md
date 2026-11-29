@@ -2,7 +2,7 @@
 title: "Pricing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/pricing"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-13T06:35:11Z"
+fetched_at: "2026-11-28T06:35:04Z"
 tags: ["agents", "billing"]
 ---
 
@@ -42,8 +42,8 @@ This section covers partner-operated cloud platforms, where the cloud provider i
 
 For official pricing on [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) and [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md), visit:
 
+- [Claude Models on Google Cloud (Google managed) pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing#claude-models)
 - [Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/)
-- [Google Cloud pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing#claude-models)
 
 
 
@@ -55,8 +55,6 @@ Starting with Claude Sonnet 4.5, Haiku 4.5, and Opus 4.5:
 - **Claude Models on Google Cloud (Google managed)** offers global endpoints and multi-region endpoints (dynamic routing within a geographic area) for these models, and regional endpoints for Claude Sonnet 4.6 and earlier models.
 
 Regional and multi-region endpoints include a 10 percent premium over global endpoints. The Claude API (first-party) is global by default; for first-party data residency options and pricing, see [Data residency pricing](#data-residency-pricing).
-
-**Scope:** This pricing structure applies to Claude Sonnet 4.5 (deprecated), Haiku 4.5, Opus 4.5, and later models. It doesn’t apply to earlier models (Claude Opus 4.1 and prior releases).
 
 For implementation details and code examples:
 
@@ -135,7 +133,13 @@ For implementation details, supported models, and code examples, see [Prompt cac
 
 For Claude 4.6 and later models, specifying US-only inference through the `inference_geo` parameter incurs a 1.1x multiplier on all token pricing categories, including input tokens, output tokens, cache writes, and cache reads. On Claude Haiku 5.5, the multiplier also applies to the higher prices for prompts over 100,000 tokens (see [Long context pricing](#long-context-pricing)). Global routing (the default) uses standard pricing.
 
-This applies to the Claude API (first-party), Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). On Claude in Microsoft Foundry, the same 1.1x multiplier applies to deployments that use the US Data Zone Standard deployment type (see [Inference geography](#foundry-inference-geography)). Partner-operated platforms, Claude Models on Google Cloud (Google managed) and Amazon Bedrock, have independent regional pricing. See [Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) and [Google Cloud pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing#claude-models) for details. Earlier models do not support the `inference_geo` parameter and always use standard pricing; requests that include the parameter on these models return a 400 error.
+Whether the 1.1x multiplier applies depends on the platform:
+
+- **Claude API (first-party), Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):** The multiplier applies.
+- **Claude in Microsoft Foundry:** The multiplier applies to deployments that use the US Data Zone Standard deployment type (see [Inference geography](#foundry-inference-geography)).
+- **Claude Models on Google Cloud (Google managed) and Amazon Bedrock:** These partner-operated platforms have independent regional pricing. For their price lists, see the [Cloud platform pricing](#cloud-platform-pricing) section.
+
+Models earlier than Claude 4.6 don’t support the `inference_geo` parameter and always use standard pricing. On these models, a request that includes the parameter returns a 400 error.
 
 For more information, see [Data residency](../04-API-Reference/Other/manage-claude-data-residency.md).
 
@@ -290,7 +294,7 @@ Web search usage is charged in addition to token usage:
 
 
 
-Web search is available on the Claude API for **\$10 USD per 1,000 searches**, plus standard token costs for search-generated content. Web search results retrieved throughout a conversation are counted as input tokens, in search iterations run during a single turn and in subsequent conversation turns.
+On the Claude API, web search costs **\$10 USD per 1,000 searches**, plus standard token costs for search-generated content. Search results count as input tokens, both while Claude keeps searching within a turn and in later conversation turns.
 
 Each web search counts as one use, regardless of the number of results returned. A web search that fails with an error is not billed.
 
@@ -363,11 +367,17 @@ If you also use the computer use tool, bash tool, text editor tool, or your own 
 
 [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md) is billed on two dimensions: tokens and session runtime.
 
+On Claude Platform on AWS, session token and runtime charges convert to Claude Consumption Units at the standard rate (see [Claude Platform on AWS pricing](#claude-platform-on-aws-pricing)). [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#billing) also bills usage in Claude Consumption Units.
+
 For pricing of [self-hosted Claude Managed Agents](../04-API-Reference/Other/managed-agents-self-hosted.md), contact your Anthropic account team.
 
 ### Tokens
 
-All tokens consumed by a Claude Managed Agents session are billed at the rates shown in [Model pricing](#model-pricing). [Prompt caching multipliers](#prompt-caching) apply identically. Web search triggered inside a session incurs the standard \$10 USD per 1,000 searches. On Claude Platform on AWS, session token and runtime charges convert to Claude Consumption Units at the standard rate (see [Claude Platform on AWS pricing](#claude-platform-on-aws-pricing)). [Fast mode premium pricing](#fast-mode-pricing) applies when an agent’s `model.speed` is set to `"fast"`.
+All tokens consumed by a Claude Managed Agents session are billed at the rates shown in [Model pricing](#model-pricing). These pricing rules also apply:
+
+- [Prompt caching multipliers](#prompt-caching) apply identically.
+- Web search triggered inside a session incurs the standard \$10 USD per 1,000 searches.
+- [Fast mode premium pricing](#fast-mode-pricing) applies when an agent’s `model.speed` is set to `"fast"`.
 
 The [data residency multiplier](#data-residency-pricing) also applies: when an agent’s `model.inference_geo` is pinned to `"us"`, tokens consumed by sessions running that agent are billed at 1.1x the standard rates, the same multiplier that applies to US-only inference on the Messages API.
 
@@ -394,22 +404,22 @@ Session runtime replaces the [code execution](#code-execution-tool) container-ho
 
 A 1-hour coding session using Claude Opus 5.5 that consumes 50,000 input tokens and 15,000 output tokens:
 
-| Line item       | Calculation               | Cost           |
-|-----------------|---------------------------|----------------|
-| Input tokens    | 50,000 × \$4 / 1,000,000  | \$0.20 USD     |
-| Output tokens   | 15,000 × \$20 / 1,000,000 | \$0.30 USD     |
-| Session runtime | 1.0 hour × \$0.08         | \$0.08 USD     |
-| **Total**       |                           | **\$0.58 USD** |
+| Line item       | Calculation                   | Cost           |
+|-----------------|-------------------------------|----------------|
+| Input tokens    | 50,000 × \$4 USD / 1,000,000  | \$0.20 USD     |
+| Output tokens   | 15,000 × \$20 USD / 1,000,000 | \$0.30 USD     |
+| Session runtime | 1.0 hour × \$0.08 USD         | \$0.08 USD     |
+| **Total**       |                               | **\$0.58 USD** |
 
 If prompt caching is active and 40,000 of the input tokens are cache reads:
 
-| Line item             | Calculation                     | Cost            |
-|-----------------------|---------------------------------|-----------------|
-| Uncached input tokens | 10,000 × \$4 / 1,000,000        | \$0.04 USD      |
-| Cache read tokens     | 40,000 × \$4 × 0.05 / 1,000,000 | \$0.008 USD     |
-| Output tokens         | 15,000 × \$20 / 1,000,000       | \$0.30 USD      |
-| Session runtime       | 1.0 hour × \$0.08               | \$0.08 USD      |
-| **Total**             |                                 | **\$0.428 USD** |
+| Line item             | Calculation                         | Cost            |
+|-----------------------|-------------------------------------|-----------------|
+| Uncached input tokens | 10,000 × \$4 USD / 1,000,000        | \$0.04 USD      |
+| Cache read tokens     | 40,000 × \$4 USD × 0.05 / 1,000,000 | \$0.008 USD     |
+| Output tokens         | 15,000 × \$20 USD / 1,000,000       | \$0.30 USD      |
+| Session runtime       | 1.0 hour × \$0.08 USD               | \$0.08 USD      |
+| **Total**             |                                     | **\$0.428 USD** |
 
 ## Additional pricing considerations
 

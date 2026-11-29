@@ -2,8 +2,8 @@
 title: "Create custom subagents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sub-agents"
 category: "09-Agents-Patterns"
-fetched_at: "2026-11-18T06:27:39Z"
-last_modified: "Wed, 18 Nov 2026 02:19:26 GMT"
+fetched_at: "2026-11-29T06:23:28Z"
+last_modified: "Sun, 29 Nov 2026 01:30:26 GMT"
 tags: ["agents", "claude-code", "subagents"]
 ---
 
@@ -100,7 +100,7 @@ Claude uses each subagent’s description to decide when to delegate tasks. When
 
 ## [](#built-in-subagents)Built-in subagents
 
-Claude Code includes built-in subagents that Claude automatically uses when appropriate. Each inherits the parent conversation’s permission rules; most run with a restricted tool set. Explore and Plan start without your CLAUDE.md files and the git status snapshot to keep research fast and inexpensive. Other built-in and [custom subagents](#configure-subagents) load both, unless you set [`omitClaudeMd`](#supported-frontmatter-fields) in a custom subagent’s definition to start it without the user, project, and local CLAUDE.md files. For the full breakdown of what reaches a subagent, see [what loads at startup](#what-loads-at-startup).
+Claude Code includes built-in subagents that Claude automatically uses when appropriate. Each inherits the parent conversation’s permission rules; most run with a restricted tool set. Explore and Plan start without your CLAUDE.md files and the git status snapshot to keep research fast and inexpensive. For the full breakdown of what reaches a subagent, see [what loads at startup](#what-loads-at-startup).
 
 - Explore
 
@@ -136,13 +136,14 @@ A capable agent for complex, multi-step tasks that require both exploration and 
 
 Claude delegates to general-purpose when the task requires both exploration and modification, complex reasoning to interpret results, or multiple dependent steps.
 
-Claude Code includes additional helper agents for specific tasks. These are typically invoked automatically, so you don’t need to use them directly.
+Claude Code includes additional helper agents for specific tasks.
 
 | Agent | Model | When Claude uses it |
 |:---|:---|:---|
 | claude | None of its own; follows the [model order](#choose-a-model) when Claude spawns it as a subagent | When a task doesn’t fit a more specialized agent. A catch-all with every tool [available to subagents](#available-tools). Also the default agent for a dispatched [background session](agent-view.md); [which permission mode it starts in](agent-view.md#permission-mode-model-and-effort) depends on how the session was started |
 | statusline-setup | Sonnet | When you run `/statusline` to configure your status line |
 | claude-code-guide | Haiku | When you ask questions about Claude Code features |
+| web-fetch | Haiku, or the model of the conversation that starts it [when it can’t use Haiku](../02-Claude-Code-CLI/tools-reference.md#which-model-the-web-fetch-subagent-runs-on) | When Claude reads a web page in a [session that uses this subagent](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent) |
 
 Built-in subagents are registered by default in interactive sessions. To restrict them:
 
@@ -151,7 +152,7 @@ Built-in subagents are registered by default in interactive sessions. To restric
 - To remove only the built-in `Explore` and `Plan` subagents, set [`CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS=1`](../02-Claude-Code-CLI/env-vars.md). Claude reads and explores files directly instead of delegating to them. Requires Claude Code v2.1.198 or later.
 - In [non-interactive mode](../02-Claude-Code-CLI/headless.md) and the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md), set [`CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS=1`](../02-Claude-Code-CLI/env-vars.md) to remove all built-in types and supply only your own.
 
-An Agent tool call that omits `subagent_type` fails with [`subagent_type is required`](../02-Claude-Code-CLI/errors.md#subagent-type-is-required) when the session has no `general-purpose` subagent to fall back on. Beyond these built-in subagents, you can create your own with custom prompts, tool restrictions, permission modes, hooks, and skills. The following sections show how to get started and customize subagents.
+An Agent tool call that omits `subagent_type` fails with [`subagent_type is required`](../02-Claude-Code-CLI/errors.md#subagent-type-is-required) when the session has no `general-purpose` subagent to fall back on. Beyond these built-in subagents, you can create your own with custom prompts, tool restrictions, permission modes, hooks, and skills.
 
 ## [](#quickstart-create-your-first-subagent)Quickstart: create your first subagent
 
@@ -202,15 +203,15 @@ Ask Claude to delegate to the new subagent:
 Use the code-improver agent to suggest improvements in this project
 ```
 
-Claude delegates to your new subagent, which scans the codebase and returns improvement suggestions. In the transcript, the delegation appears as a tool call row showing the subagent’s name followed by a short task description, such as `code-improver(Suggest code improvements)`.If Claude can’t find the new subagent, restart Claude Code and try again. This happens only when `~/.claude/agents/` didn’t exist before the session started, because a running session doesn’t detect a newly created `agents` directory.
+Claude delegates to your new subagent, which scans the codebase and returns improvement suggestions. In the transcript, the delegation appears as a tool call row showing the subagent’s name followed by a short task description, such as `code-improver(Suggest code improvements)`.If Claude can’t find the new subagent, restart Claude Code and try again.
 
-You now have a subagent you can use in any project on your machine to analyze codebases and suggest improvements. You can also write subagent files by hand, define them via CLI flags, or distribute them through plugins. The following sections cover all configuration options.
+You now have a subagent you can use in any project on your machine to analyze codebases and suggest improvements.
 
 Running `/agents` prints a reminder to ask Claude or edit `.claude/agents/` and `~/.claude/agents/` directly. On Claude Code v2.1.197 and earlier, `/agents` opens an interactive wizard with a **Running** tab that lists live subagents and a **Library** tab for creating, editing, and deleting them.
 
 ## [](#configure-subagents)Configure subagents
 
-A subagent’s file location determines who it’s available to, and its frontmatter determines what it can do. This section covers where subagent files live and every field they support.
+A subagent’s file location determines who it’s available to, and its frontmatter determines what it can do.
 
 ### [](#choose-the-subagent-scope)Choose the subagent scope
 
@@ -222,9 +223,13 @@ Store subagent files in different locations depending on scope. When multiple su
 | `--agents` CLI flag | Current session | 2 | Pass JSON when launching Claude Code |
 | `.claude/agents/` | Current project | 3 | Ask Claude, or create the file manually |
 | `~/.claude/agents/` | All your projects | 4 | Ask Claude, or create the file manually |
-| Plugin’s `agents/` directory | Where plugin is enabled | 5 (lowest) | Installed with [plugins](../08-Plugins-Skills/plugins-overview.md) |
+| Plugin’s `agents/` directory | Where plugin is enabled | 5 (lowest) | Installed with [plugins](../08-Plugins-Skills/plugins.md) |
 
-**Project subagents** (`.claude/agents/`) are ideal for subagents specific to a codebase. Check them into version control so your team can use and improve them collaboratively. Project subagents are discovered by walking up from the current working directory, so every `.claude/agents/` between there and the repository root is scanned. When more than one of these nested directories defines the same `name`, Claude Code uses the definition closest to the working directory. When you add a directory with `--add-dir` or `/add-dir`, Claude Code also loads its `.claude/agents/` folder, alongside your project subagents. See [Additional directories](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration) for which other configuration types load from `--add-dir`. To share subagents across projects without `--add-dir`, use `~/.claude/agents/` or a [plugin](../08-Plugins-Skills/plugins-overview.md). **User subagents** (`~/.claude/agents/`) are personal subagents available in all your projects. Claude Code scans `.claude/agents/` and `~/.claude/agents/` recursively, so you can organize definitions into subfolders such as `agents/review/` or `agents/research/`. The subdirectory path doesn’t affect how a subagent is identified or invoked, because identity comes only from the `name` frontmatter field. Keep `name` values unique across the whole tree: if two files under the same `.claude/agents/` directory, including its subfolders, declare the same name, Claude Code loads only one of them, chosen by filesystem read order rather than a documented precedence. Across nested project directories, the definition closest to the working directory wins, as described above. The [`/doctor`](../02-Claude-Code-CLI/commands.md#all-commands) setup checkup reports files in the same directory that share a name and proposes renaming or removing all but one. Plugin `agents/` directories are also scanned recursively. Unlike project and user scopes, a subfolder inside a plugin’s `agents/` directory becomes part of the [scoped identifier](#invoke-subagents-explicitly): a file at `agents/review/security.md` in plugin `my-plugin` registers as `my-plugin:review:security`. **CLI-defined subagents** are passed as JSON when launching Claude Code. They exist only for that session and aren’t saved to disk, making them useful for quick testing or automation scripts. You can define multiple subagents in a single `--agents` call:
+**Project subagents** (`.claude/agents/`) are ideal for subagents specific to a codebase. Check them into version control so your team can use and improve them collaboratively. Project subagents are discovered by walking up from the current working directory, so every `.claude/agents/` between there and the repository root is scanned. When more than one of these nested directories defines the same `name`, Claude Code uses the definition closest to the working directory. When you add a directory with `--add-dir` or `/add-dir`, Claude Code also loads its `.claude/agents/` folder, alongside your project subagents. See [Additional directories](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration) for which other configuration types load from `--add-dir`. To share subagents across projects without `--add-dir`, use `~/.claude/agents/` or a [plugin](../08-Plugins-Skills/plugins.md). **User subagents** (`~/.claude/agents/`) are personal subagents available in all your projects. Claude Code scans `.claude/agents/` and `~/.claude/agents/` recursively, so you can organize definitions into subfolders such as `agents/review/` or `agents/research/`. The subdirectory path doesn’t affect how a subagent is identified or invoked, because identity comes only from the `name` frontmatter field.
+
+Keep `name` values unique across subfolders. If two files under the same `.claude/agents/` directory declare the same name, Claude Code loads only one of them. The [`/doctor`](../02-Claude-Code-CLI/commands.md#all-commands) setup checkup reports files in the same directory that share a name and proposes renaming or removing all but one.
+
+Plugin `agents/` directories are also scanned recursively. Unlike project and user scopes, a subfolder inside a plugin’s `agents/` directory becomes part of the [scoped identifier](#invoke-subagents-explicitly): a file at `agents/review/security.md` in plugin `my-plugin` registers as `my-plugin:review:security`. **CLI-defined subagents** are passed as JSON when launching Claude Code. They exist only for that session and aren’t saved to disk, making them useful for quick testing or automation scripts. You can define multiple subagents in a single `--agents` call:
 
 - macOS, Linux, WSL
 
@@ -268,7 +273,7 @@ In [non-interactive mode](../02-Claude-Code-CLI/headless.md), `--agents` also ac
 - **[Frontmatter fields](#supported-frontmatter-fields)**: `description`, `tools`, `disallowedTools`, `model`, `permissionMode`, `mcpServers`, `hooks`, `maxTurns`, `autoCompactWindow`, `skills`, `initialPrompt`, `memory`, `effort`, `background`, `omitClaudeMd`, and `isolation`.
 - **Ignored fields**: `color` and `experimental` aren’t accepted here and are ignored rather than rejected.
 
-For what Claude Code does with a value it can’t load, and the flags and environment variable that skip that check, see [`Invalid --agents configuration`](../02-Claude-Code-CLI/errors.md#invalid-agents-configuration). **Managed subagents** are deployed by organization administrators. Place markdown files in `.claude/agents/` inside the [managed settings directory](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms), using the same frontmatter format as project and user subagents. Managed definitions take precedence over project and user subagents with the same name. **Plugin subagents** come from [plugins](../08-Plugins-Skills/plugins-overview.md) you’ve installed. They load automatically alongside your custom subagents and appear in the @-mention typeahead under their scoped name. See the [plugin components reference](../08-Plugins-Skills/plugins-components.md#agents) for details on creating plugin subagents.
+For what Claude Code does with a value it can’t load, and the flags and environment variable that skip that check, see [`Invalid --agents configuration`](../02-Claude-Code-CLI/errors.md#invalid-agents-configuration). **Managed subagents** are deployed by organization administrators. Place markdown files in `.claude/agents/` inside the [managed settings directory](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms), using the same frontmatter format as project and user subagents. Managed definitions take precedence over project and user subagents with the same name. **Plugin subagents** come from [plugins](../08-Plugins-Skills/plugins.md) you’ve installed. They load automatically alongside your custom subagents and appear in the @-mention typeahead under their scoped name. See the [plugin components reference](../08-Plugins-Skills/plugins-components.md#agents) for details on creating plugin subagents.
 
 For security reasons, plugin subagents don’t support the `hooks`, `mcpServers`, or `permissionMode` frontmatter fields. These fields are ignored when loading agents from a plugin. If you need them, copy the agent file into `.claude/agents/` or `~/.claude/agents/`. You can also add rules to [`permissions.allow`](../02-Claude-Code-CLI/settings-reference.md#permissions-allow) in `settings.json` or `settings.local.json`, but these rules apply to the entire session, not only the plugin subagent.If you’re the plugin’s author, ship the hooks in the plugin’s [`hooks/hooks.json`](../08-Plugins-Skills/plugins-components.md#hooks) and the MCP servers in its [`.mcp.json`](../08-Plugins-Skills/plugins-components.md#mcp-servers) instead. They apply whenever the plugin is enabled rather than only inside the subagent.
 
@@ -278,9 +283,8 @@ You can also reuse a subagent definition as an [agent team](agent-teams.md) team
 
 Subagent files use YAML frontmatter for configuration, followed by the system prompt in Markdown:
 
-Claude Code watches `~/.claude/agents/` and `.claude/agents/`. When you add or edit a subagent file on disk, or ask Claude to write one for you, Claude Code detects the change within a few seconds and the next delegation uses the updated definition, with no restart needed.Three cases still need a restart:
+Claude Code watches `~/.claude/agents/` and `.claude/agents/`. When you add or edit a subagent file on disk, or ask Claude to write one for you, Claude Code detects the change within a few seconds and the next delegation uses the updated definition, with no restart needed.Some cases still need a restart:
 
-- The watcher covers only directories that existed when the session started, so after creating a scope’s first agent file in a new `agents` directory, restart to load it.
 - Claude Code doesn’t watch `.claude/agents/` inside directories added with `--add-dir` or `/add-dir`, so after adding or editing a subagent there, restart to load the change.
 - Sessions started with `--disable-slash-commands` don’t watch these directories at all.
 
@@ -298,7 +302,7 @@ You are a code reviewer. When invoked, analyze the code and provide
 specific, actionable feedback on quality, security, and best practices.
 ```
 
-The frontmatter defines the subagent’s metadata and configuration. The body becomes the system prompt that guides the subagent’s behavior. Subagents receive only this system prompt plus basic environment details like the working directory, not the Claude Code system prompt. In [non-interactive mode](../02-Claude-Code-CLI/headless.md), pass [`--append-subagent-system-prompt`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) to append your text to the end of every subagent’s system prompt, nested subagents included, apart from a [forked subagent](#fork-the-current-conversation), which reuses the conversation’s own prompt. Requires Claude Code v2.1.205 or later. If your text is too long to pass on the command line, save it to a file and pass the path with `--append-subagent-system-prompt-file` instead. The file flag requires Claude Code v2.1.261 or later. A subagent starts in the main conversation’s current working directory. Within a subagent, `cd` commands don’t persist between Bash or PowerShell tool calls and don’t affect the main conversation’s working directory. To give the subagent an isolated copy of the repository instead, set [`isolation: worktree`](#supported-frontmatter-fields). A subagent with `isolation: worktree` runs its Bash and PowerShell commands inside its worktree. A command whose working directory resolves to your main checkout instead, for example because the worktree directory was removed while the subagent was running, fails with an error. This working-directory check covers the whole repository containing the directory you launched Claude Code from. When your session runs in a linked [worktree](../02-Claude-Code-CLI/worktrees.md) of its own, the check also covers the main checkout that worktree is linked from. For Bash commands, Claude Code also checks the command itself in two ways:
+The frontmatter defines the subagent’s metadata and configuration. The body becomes the system prompt that guides the subagent’s behavior. Subagents receive this system prompt plus basic environment details like the working directory, not the Claude Code system prompt. In [non-interactive mode](../02-Claude-Code-CLI/headless.md), pass [`--append-subagent-system-prompt`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) to append your text to the end of every subagent’s system prompt, nested subagents included, apart from a [forked subagent](#fork-the-current-conversation), which reuses the conversation’s own prompt. Requires Claude Code v2.1.205 or later. If your text is too long to pass on the command line, save it to a file and pass the path with `--append-subagent-system-prompt-file` instead. The file flag requires Claude Code v2.1.261 or later. A subagent starts in the main conversation’s current working directory. Within a subagent, `cd` commands don’t persist between Bash or PowerShell tool calls and don’t affect the main conversation’s working directory. To give the subagent an isolated copy of the repository instead, set [`isolation: worktree`](#supported-frontmatter-fields). A subagent with `isolation: worktree` runs its Bash and PowerShell commands inside its worktree. A command whose working directory resolves to your main checkout instead, for example because the worktree directory was removed while the subagent was running, fails with an error. This working-directory check covers the whole repository containing the directory you launched Claude Code from. When your session runs in a linked [worktree](../02-Claude-Code-CLI/worktrees.md) of its own, the check also covers the main checkout that worktree is linked from. For Bash commands, Claude Code also checks the command itself in two ways:
 
 - It blocks a command that redirects git into the main checkout.
 - It refuses a command when it can’t verify from the command text that any git the command runs stays inside the worktree, for example when the command name is computed at runtime.
@@ -314,22 +318,22 @@ Configure a subagent with YAML [frontmatter](../02-Claude-Code-CLI/glossary.md#f
 
 | Field | Required | Description |
 |:---|:---|:---|
-| `name` | Yes | Unique identifier of at most 256 characters, such as `code-reviewer` or `reviewer-v2`. [Hooks](../07-Hooks/hooks.md#subagentstart) receive this value as `agent_type`. The filename doesn’t have to match. Names can’t contain `:`, which is reserved for [plugin-scoped identifiers](../08-Plugins-Skills/plugins-overview.md) such as `my-plugin:reviewer` |
+| `name` | Yes | Unique identifier of at most 256 characters, such as `code-reviewer` or `reviewer-v2`. [Hooks](../07-Hooks/hooks.md#subagentstart) receive this value as `agent_type`. The filename doesn’t have to match. Names can’t contain `:`, which is reserved for [plugin-scoped identifiers](../08-Plugins-Skills/plugins.md) such as `my-plugin:reviewer` |
 | `description` | Yes | When Claude should delegate to this subagent |
 | `tools` | No | [Tools](#available-tools) the subagent can use, as a comma-separated string such as `Read, Grep, Bash` or a YAML list. Inherits every tool available to subagents if omitted. If no entry in the list resolves to a tool, the subagent usually [fails to launch](../02-Claude-Code-CLI/errors.md#agent-would-be-spawned-with-zero-tools) with an error naming the entries. To preload Skills into context, use the `skills` field rather than listing `Skill` here |
 | `disallowedTools` | No | Tools to deny, removed from inherited or specified list. Same format as `tools`. An entry with a specifier, such as `Bash(git push *)`, still [removes the whole tool](#restrict-which-tools-a-subagent-can-use) |
 | `model` | No | [Model](#choose-a-model) to use: `sonnet`, `opus`, `haiku`, `fable`, a full model ID such as `claude-opus-5-5`, or `inherit`. When you omit it, Claude Code picks the model in the [subagent model order](#choose-a-model) |
 | `permissionMode` | No | [Permission mode](#permission-modes): `default`, `acceptEdits`, `auto`, `dontAsk`, `bypassPermissions`, `plan`, or `manual` as an alias for `default`. Ignored for [plugin subagents](#choose-the-subagent-scope) |
 | `maxTurns` | No | Maximum number of agentic turns before the subagent stops. When the subagent reaches the limit, Claude Code returns its output marked as partial, and Claude can [resume it](#resume-subagents) to continue. The partial marking requires Claude Code v2.1.246 or later |
-| `autoCompactWindow` | No | Lower the [auto-compact window](#subagent-auto-compact-window) for this subagent to a token count from `100000` to `1000000`. Requires Claude Code v2.1.296 or later |
+| `autoCompactWindow` | No | Lower the [auto-compact window](#subagent-auto-compact-window) for this subagent to a token count of `100000` or more. Requires Claude Code v2.1.296 or later |
 | `skills` | No | [Skills](../08-Plugins-Skills/skills.md) to preload into the subagent’s context at startup. The full skill content is injected, not only the description. Subagents can still invoke unlisted project, user, and plugin skills through the Skill tool |
 | `mcpServers` | No | [MCP servers](../06-MCP-Tools/General/mcp.md) available to this subagent. Each entry is either a server name referencing an already-configured server (e.g., `"slack"`) or an inline definition with the server name as key and a full [MCP server config](../06-MCP-Tools/General/mcp.md#installing-mcp-servers) as value. Ignored for [plugin subagents](#choose-the-subagent-scope) |
 | `hooks` | No | [Lifecycle hooks](#define-hooks-for-subagents) scoped to this subagent. Ignored for [plugin subagents](#choose-the-subagent-scope) |
 | `memory` | No | [Persistent memory scope](#enable-persistent-memory): `user`, `project`, or `local`. Enables cross-session learning |
-| `background` | No | Set to `true` to keep this subagent in the background even when Claude asks to wait for it. By default, subagents Claude spawns from the main conversation already [start in the background](#run-subagents-in-foreground-or-background) |
+| `background` | No | Set to `true` to keep this subagent in the background even when Claude asks to wait for it. By default, custom subagents Claude spawns from the main conversation already [start in the background](#run-subagents-in-foreground-or-background) |
 | `omitClaudeMd` | No | Set to `true` to start this subagent without the user, project, and local CLAUDE.md files in its [initial context](#what-loads-at-startup); [managed policy files](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) still load, except for [managed subagents](#choose-the-subagent-scope). Use it for subagents that take everything they need from the delegation prompt. Ignored when the agent runs as the main session agent via `--agent` or the `agent` setting. Requires Claude Code v2.1.271 or later |
 | `effort` | No | Effort level when this subagent is active. Overrides the session effort level, but not the [`CLAUDE_CODE_EFFORT_LEVEL`](../02-Claude-Code-CLI/env-vars.md#variables) environment variable. Options: `low`, `medium`, `high`, `xhigh`, `max`; available levels depend on the model. See [Choose an effort level](#choose-an-effort-level) |
-| `isolation` | No | Set to `worktree` to run the subagent in a temporary [git worktree](../02-Claude-Code-CLI/worktrees.md), giving it an isolated copy of the repository branched by default from your [default branch](../02-Claude-Code-CLI/worktrees.md#choose-the-base-branch) rather than the parent session’s `HEAD`. The worktree is automatically cleaned up if the subagent makes no changes |
+| `isolation` | No | Set to `worktree` to run the subagent in a temporary [git worktree](../02-Claude-Code-CLI/worktrees.md), giving it an isolated copy of the repository. By default, the copy branches from your [default branch](../02-Claude-Code-CLI/worktrees.md#choose-the-base-branch) rather than the parent session’s `HEAD`. Claude Code [can remove the worktree](../02-Claude-Code-CLI/worktrees.md#isolate-subagents-with-worktrees) if the subagent makes no changes |
 | `color` | No | Display color for the subagent in the task list and transcript. Accepts `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink`, or `cyan` |
 | `initialPrompt` | No | Auto-submitted as the first user turn when this agent runs as the main session agent (via `--agent` or the `agent` setting). [Commands](../02-Claude-Code-CLI/commands.md) and [skills](../08-Plugins-Skills/skills.md) are processed. Prepended to any user-provided prompt. Ignored for [plugin subagents](#choose-the-subagent-scope) |
 | `experimental` | No | Map of experimental options. Set its `cacheTtl` key to `5m` or `1h` to choose the [prompt cache lifetime](../02-Claude-Code-CLI/prompt-caching.md#choose-the-ttl-yourself) for this subagent’s requests, at the frontmatter’s place in the [cache lifetime precedence](../02-Claude-Code-CLI/prompt-caching.md#choose-the-ttl-yourself). Claude Code ignores any other value, ignores `1h` while your Claude subscription is using usage credits, and reads the field only from subagent files. Requires Claude Code v2.1.248 or later |
@@ -347,7 +351,7 @@ experimental:
 
 #### [](#subagent-files-claude-code-skips)Subagent files Claude Code skips
 
-Claude Code skips a file in a project, user, or managed `agents` directory, or in one under a directory you add with `--add-dir`, without reporting it in the session, when the frontmatter has any of these problems:
+Claude Code skips a file in a project, user, or managed `agents` directory, or in one under a directory you add with `--add-dir`, when the frontmatter has any of these problems:
 
 - **No `name`**: Claude Code treats the file as documentation kept beside your agents.
 - **An opening `---` that isn’t the file’s first line**: Claude Code reads the file as having no frontmatter and treats it as documentation.
@@ -380,13 +384,11 @@ If Claude passed an alias, the subagent keeps that alias when it [resumes or rec
 
 #### [](#which-model-a-nested-subagent-runs-on)Which model a nested subagent runs on
 
-By default, a [nested subagent](#let-subagents-spawn-their-own-subagents) you define runs on the model of its parent, the subagent that spawned it. To run the nested subagent on another model, set its `model` field to that model. For example, suppose your main conversation runs on Opus and starts a reviewer subagent on Haiku. By default, these subagents run on Haiku, not Opus, when the reviewer spawns them:
+By default, a [nested subagent](#let-subagents-spawn-their-own-subagents) you define runs on the model of its parent, the subagent that spawned it. To run the nested subagent on another model, set its `model` field to that model. For example, suppose your main conversation runs on Opus and starts a reviewer subagent on Haiku. By default, these subagents run on Haiku when the reviewer spawns them:
 
 - A subagent with `model: inherit` or no `model` field
 - The built-in Explore, Plan, and general-purpose subagents
 - A [fork](#fork-the-current-conversation)
-
-In plan mode, these subagents run on Opus if you set your session’s model to [`opusplan`](../02-Claude-Code-CLI/model-config.md#opusplan-model-setting), or on Sonnet if you set it to `haiku`.
 
 #### [](#check-a-subagent’s-model)Check a subagent’s model
 
@@ -421,7 +423,7 @@ By default, a subagent with a model alias runs on the [version the alias points 
 
 #### [](#when-an-allowlist-blocks-a-subagent-model)When an allowlist blocks a subagent model
 
-If your organization’s [`availableModels`](../02-Claude-Code-CLI/model-config.md#restrict-model-selection) allowlist blocks the model set for a subagent, the subagent runs on the first of these that applies:
+If an [`availableModels`](../02-Claude-Code-CLI/model-config.md#restrict-model-selection) allowlist in your settings blocks the model set for a subagent other than [`web-fetch`](../02-Claude-Code-CLI/tools-reference.md#which-model-the-web-fetch-subagent-runs-on), the subagent runs on the first of these that applies:
 
 1.  For a blocked family alias, the newest permitted version in that family, on [providers that support this substitution](../02-Claude-Code-CLI/model-config.md#restrict-model-selection)
 2.  The model in `CLAUDE_CODE_SUBAGENT_MODEL`, if you set it, under these same rules
@@ -439,7 +441,13 @@ To run a subagent at its own [effort level](../02-Claude-Code-CLI/model-config.m
 
 #### [](#when-a-subagent-has-no-effort-field-or-parameter)When a subagent has no `effort` field or parameter
 
-On the main conversation’s model, the subagent runs at the level you pick in the session, such as with `/effort`, or set with `--effort`. On another model, [that level doesn’t apply](../02-Claude-Code-CLI/model-config.md#effort-level-of-subagents-and-teammates). To choose its level, set the `effort` field.
+A subagent other than a fork, forked skill, or [teammate](#subagent-names) runs at the first of these that applies to it:
+
+1.  The level in `CLAUDE_CODE_EFFORT_LEVEL`, if you set it
+2.  The `effort` set for the [subagent that spawned it](#let-subagents-spawn-their-own-subagents), or a level set only for the current turn, such as a [skill’s `effort`](../08-Plugins-Skills/skills.md#frontmatter-reference)
+3.  The level in [`CLAUDE_CODE_SUBAGENT_EFFORT`](../02-Claude-Code-CLI/env-vars.md#variables), if you set it
+
+With none of these, a subagent on the main conversation’s model runs at the level you pick in the session, such as with `/effort`, or set with `--effort`. On another model, [that level doesn’t apply](../02-Claude-Code-CLI/model-config.md#effort-level-of-subagents-and-teammates). To choose its level, set the `effort` field.
 
 ### [](#control-subagent-capabilities)Control subagent capabilities
 
@@ -454,15 +462,18 @@ Subagents inherit the [built-in tools](../02-Claude-Code-CLI/tools-reference.md)
 - `EndConversation`, which can end only the main conversation; see [EndConversation tool behavior](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior)
 - `EnterPlanMode`
 - `ExitPlanMode`, unless the subagent’s [`permissionMode`](#permission-modes) is `plan`
+- `propose_skills`
 - `ScheduleWakeup`
 - `WaitForMcpServers`
 - `Workflow`
 
-The second filter applies to subagents running in the background. Apart from `Agent` and `ExitPlanMode`, which follow the first filter’s conditions wherever the subagent runs, a background subagent keeps every MCP tool but only these built-in tools: `Read`, `Grep`, `Glob`, `LSP`, `Bash`, `PowerShell`, `Edit`, `Write`, `NotebookEdit`, `WebFetch`, `WebSearch`, `TodoWrite`, `Skill`, `ToolSearch`, `EnterWorktree`, `ExitWorktree`, `Monitor`, `TaskStop`, `SendMessage`, and `Artifact`, plus [`SubagentHandback`](../02-Claude-Code-CLI/tools-reference.md) for a subagent that reports through it. Claude Code removes every other built-in tool from a background subagent, whether inherited or listed in the `tools` field, so the same definition can resolve to different tools in the foreground and the background. The removal reports no error unless it leaves the `tools` list [resolving to nothing](../02-Claude-Code-CLI/errors.md#agent-would-be-spawned-with-zero-tools). Before v2.1.280, background subagents couldn’t use `LSP`. [`ListAgents`](../02-Claude-Code-CLI/cross-session-messaging.md) follows these filters like any built-in tool: a foreground subagent inherits it in sessions where cross-session messaging is enabled, and a background subagent doesn’t keep it. Teammates in [agent teams](agent-teams.md) additionally keep the task tools and cron tools: `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, `CronCreate`, `CronDelete`, and `CronList`. In a [session without the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability), Claude Code doesn’t provide the task tools to subagents either, even when the subagent runs a different model. An in-process teammate follows your session the same way. To find out whether a split-pane teammate has the task tools, see [Task tool availability](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability).
+The second filter applies to subagents running in the background. `Agent` and `ExitPlanMode` follow the first filter’s conditions wherever the subagent runs. A background subagent keeps every MCP tool, and [`SubagentHandback`](../02-Claude-Code-CLI/tools-reference.md) if it reports through that tool. It also keeps `Read`, `Grep`, `Glob`, `LSP`, `Bash`, `PowerShell`, `Edit`, `Write`, `NotebookEdit`, `WebFetch`, `WebSearch`, `TodoWrite`, `Skill`, `ToolSearch`, `EnterWorktree`, `ExitWorktree`, `Monitor`, `TaskStop`, `SendMessage`, `Artifact`, `ListPlugins`, `ListSkills`, `SearchPlugins`, `SearchSkills`, and `REPL`. Don’t rely on other built-in tools in a background subagent: Claude Code removes most of them, whether inherited or listed in the `tools` field. The removal reports no error unless it leaves the `tools` list [resolving to nothing](../02-Claude-Code-CLI/errors.md#agent-would-be-spawned-with-zero-tools). Before v2.1.280, background subagents couldn’t use `LSP`. [`ListAgents`](../02-Claude-Code-CLI/cross-session-messaging.md) follows these filters like any built-in tool: a foreground subagent inherits it in sessions where cross-session messaging is enabled, and a background subagent doesn’t keep it. Teammates in [agent teams](agent-teams.md) additionally keep the task tools and cron tools: `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, `CronCreate`, `CronDelete`, and `CronList`. In a [session without the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability), Claude Code doesn’t provide the task tools to subagents either, even when the subagent runs a different model. An in-process teammate follows your session the same way. To find out whether a split-pane teammate has the task tools, see [Task tool availability](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability).
+
+In a session where Claude reads web pages through the built-in [`web-fetch` subagent](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent), the main conversation has no `WebFetch` tool of its own, and neither do [forks](#fork-the-current-conversation) or [teammates](agent-teams.md). Other subagents that Claude starts with the Agent tool can still call `WebFetch` themselves.
 
 #### [](#restrict-which-tools-a-subagent-can-use)Restrict which tools a subagent can use
 
-To restrict tools, use the `tools` field as an allowlist or the `disallowedTools` field as a denylist. If both are set, `disallowedTools` is applied first, then `tools` is resolved against the remaining pool. A tool listed in both is removed. This example uses `tools` to allow only Read, Grep, Glob, and Bash. The subagent can’t edit files, write files, or use any MCP tools:
+To restrict tools, use the `tools` field as an allowlist or the `disallowedTools` field as a denylist. If both are set, `disallowedTools` is applied first, then `tools` is resolved against the remaining pool. A tool listed in both is removed. This example uses `tools` to allow only Read, Grep, Glob, and Bash. The subagent has no Edit, Write, or MCP tools but can still change files through Bash:
 
 ```python
 ---
@@ -533,7 +544,7 @@ If you omit `Agent` from the `tools` list entirely, the agent can’t spawn any 
 
 #### [](#scope-mcp-servers-to-a-subagent)Scope MCP servers to a subagent
 
-Use the `mcpServers` field to give a subagent access to [MCP](../06-MCP-Tools/General/mcp.md) servers that aren’t available in the main conversation. Inline servers defined here are connected when the subagent starts, subject to the [trust rule for the agent file’s folder](#inline-server-trust), and disconnected when it finishes. String references share the parent session’s connection.
+Use the `mcpServers` field to give a subagent access to [MCP](../06-MCP-Tools/General/mcp.md) servers that aren’t available in the main conversation. Inline servers defined here are connected when the subagent starts, subject to the [trust rule for the agent file’s folder](#inline-server-trust), and disconnected when the last agent using them finishes. String references share the parent session’s connection.
 
 The `mcpServers` field applies in both contexts where an agent file can run:
 
@@ -561,7 +572,7 @@ mcpServers:
 Use the Playwright tools to navigate, screenshot, and interact with pages.
 ```
 
-Inline definitions use the same schema as `.mcp.json` server entries, keyed by the server name, and support the `stdio`, `http`, `sse`, and `ws` types. To keep an MCP server out of the main conversation entirely and avoid its tool descriptions consuming context there, define it inline here rather than in `.mcp.json`. The subagent gets the tools; the parent conversation doesn’t. The MCP restrictions that apply to the main session also cover servers declared in subagent frontmatter:
+Inline definitions use the same schema as `.mcp.json` server entries, keyed by the server name, and support the `stdio`, `http`, `sse`, and `ws` types. To keep an MCP server out of the main conversation entirely and avoid its tool descriptions consuming context there, define it inline here rather than in `.mcp.json`. The MCP restrictions that apply to the main session also cover servers declared in subagent frontmatter:
 
 - [`--strict-mcp-config`](../02-Claude-Code-CLI/cli-reference.md) and [`--bare`](../02-Claude-Code-CLI/cli-reference.md)
 - [Enterprise managed MCP configuration](../06-MCP-Tools/General/managed-mcp.md)
@@ -586,9 +597,9 @@ Claude Code loads two kinds of server without checking trust for the folder the 
 
 Set `permissionMode` to choose the permission mode a subagent runs in. Use the modes’ config values, so Manual mode is `default`. If you leave it unset, the subagent inherits the main conversation’s [permission mode](../02-Claude-Code-CLI/permission-modes.md). The main conversation’s permission mode decides whether Claude Code uses the value you set:
 
-- When the main conversation is in `bypassPermissions`, `acceptEdits`, or [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), the subagent runs in that same mode and Claude Code ignores the `permissionMode` you set. Under auto mode, the classifier evaluates the subagent’s tool calls with the main conversation’s block and allow rules. When the subagent finishes, the classifier also reviews its work and its final report before the report is delivered, as [How auto mode handles subagents](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) describes. If a subagent asks for permission while the main conversation is in `bypassPermissions`, check whether its tool call is one of the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves).
+- When the main conversation is in `bypassPermissions`, `acceptEdits`, or [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), your subagent runs in that same mode and Claude Code ignores the `permissionMode` you set. Under auto mode, the classifier evaluates your subagent’s tool calls with the main conversation’s block and allow rules. When a subagent that Claude started with the Agent tool finishes, the classifier also reviews its work and its final report before the report is delivered. This review runs for a subagent other than an [agent team](agent-teams.md) teammate. See [How auto mode handles subagents](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode). If a subagent asks for permission while the main conversation is in `bypassPermissions`, check whether its tool call is one of the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves).
 - When the main conversation is in `plan` mode, the subagent stays in plan mode whichever `permissionMode` you set, unless it runs as an [agent team teammate](#subagent-names) under the [agent teams rules](agent-teams.md#have-teammates-plan-before-implementing). If you set `dontAsk`, the subagent also doesn’t prompt you: an action that plan mode would ask you to approve is denied instead.
-- When the main conversation is in `default` or `dontAsk` mode, the subagent runs in the permission mode you set. It keeps the main conversation’s permission mode instead in these cases:
+- When the main conversation is in `default` or `dontAsk` mode, the subagent runs in the permission mode you set. It keeps the main conversation’s permission mode instead in cases such as these:
   - You set `bypassPermissions`. The `bypassPermissions` exception requires Claude Code v2.1.267 or later.
   - You set `auto` and [auto mode isn’t available](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) to the subagent, such as when a settings file sets [`disableAutoMode`](../02-Claude-Code-CLI/settings-reference.md#disableautomode) or the subagent’s model doesn’t support auto mode.
 
@@ -656,7 +667,7 @@ Subagent memory is part of [auto memory](../02-Claude-Code-CLI/memory.md#auto-me
 
 - `project` is the recommended default scope. It makes subagent knowledge shareable via version control.
 - Ask the subagent to consult its memory before starting work: “Review this PR, and check your memory for patterns you’ve seen before.”
-- Ask the subagent to update its memory after completing a task: “Now that you’re done, save what you learned to your memory.” Over time, this builds a knowledge base that makes the subagent more effective.
+- Ask the subagent to update its memory after completing a task: “Now that you’re done, save what you learned to your memory.”
 - Include memory instructions directly in the subagent’s markdown file so it proactively maintains its own knowledge base:
 
   ``` shiki
@@ -668,7 +679,7 @@ Subagent memory is part of [auto memory](../02-Claude-Code-CLI/memory.md#auto-me
 
 #### [](#conditional-rules-with-hooks)Conditional rules with hooks
 
-For more dynamic control over tool usage, use `PreToolUse` hooks to validate operations before they execute. This is useful when you need to allow some operations of a tool while blocking others. This example creates a subagent that only allows read-only database queries. The `PreToolUse` hook runs the script specified in `command` before each Bash command executes:
+For more dynamic control over tool usage, use `PreToolUse` hooks to validate operations before they execute. This is useful when you need to allow some operations of a tool while blocking others. This example creates a subagent that only allows read-only database queries. The `PreToolUse` hook runs the script specified in `command` before each Bash tool call executes:
 
 ```python
 ---
@@ -735,13 +746,13 @@ See [Permissions documentation](../02-Claude-Code-CLI/permissions.md#tool-specif
 Subagents can define [hooks](../07-Hooks/hooks.md) that run during the subagent’s lifecycle. There are two ways to configure hooks:
 
 - **In the subagent’s frontmatter**: define hooks that run only while that subagent is active
-- **In `settings.json`**: define session-wide hooks that also fire inside subagents. Tool events such as `PreToolUse` and `PostToolUse` fire for the subagent’s tool calls the same way they do in the main conversation, and `SubagentStart` and `SubagentStop` fire when a subagent starts or finishes
+- **In `settings.json`**: define session-wide hooks that also fire inside subagents. Tool events such as `PreToolUse` and `PostToolUse` fire for the subagent’s tool calls the same way they do in the main conversation
 
-Hooks from [settings files, managed policy settings, and plugins](../07-Hooks/hooks.md#hook-locations) all apply inside subagents, so a `PreToolUse` hook in `settings.json` also runs before every tool a subagent uses.
+Hooks on tool events from [settings files, managed policy settings, and plugins](../07-Hooks/hooks.md#hook-locations) all apply inside subagents.
 
 #### [](#hooks-in-subagent-frontmatter)Hooks in subagent frontmatter
 
-Define hooks directly in the subagent’s markdown file. These hooks only run while that specific subagent is active and are cleaned up when it finishes.
+Define hooks directly in the subagent’s markdown file.
 
 Frontmatter hooks fire when the agent is spawned as a subagent through the Agent tool or an @-mention, and when the agent runs as the main session via [`--agent`](#invoke-subagents-explicitly) or the `agent` setting. In the main-session case they run alongside any hooks defined in [`settings.json`](../07-Hooks/hooks.md).
 
@@ -773,8 +784,6 @@ hooks:
 ---
 ```
 
-When the agent is invoked as a subagent, `Stop` hooks in frontmatter are automatically converted to `SubagentStop` events.
-
 #### [](#project-level-hooks-for-subagent-events)Project-level hooks for subagent events
 
 Configure hooks in `settings.json` that respond to subagent lifecycle events in the main session.
@@ -784,7 +793,7 @@ Configure hooks in `settings.json` that respond to subagent lifecycle events in 
 | `SubagentStart` | Agent type name | When a subagent begins execution |
 | `SubagentStop`  | Agent type name | When a subagent completes        |
 
-Both events support matchers to target specific agent types by name. The matcher value is the agent’s frontmatter `name` for project-level and user-level subagents, or the plugin-scoped identifier such as `my-plugin:db-agent` for [plugin subagents](../08-Plugins-Skills/plugins-components.md#agents). A scoped name contains a colon, so it is evaluated as an [unanchored regular expression](../07-Hooks/hooks.md#matcher-patterns); anchor it with `^` and `$`, as in `^my-plugin:db-agent$`, to match only that agent. This example runs a setup script only when the `db-agent` subagent starts, and a cleanup script when any subagent stops:
+Both events support matchers to target specific agent types by name. The matcher value is the agent’s frontmatter `name` for project-level and user-level subagents, or the plugin-scoped identifier such as `my-plugin:db-agent` for [plugin subagents](../08-Plugins-Skills/plugins-components.md#agents). A scoped name contains a colon, so it is evaluated as an [unanchored regular expression](../07-Hooks/hooks.md#matcher-patterns); anchor it with `^` and `$`, as in `^my-plugin:db-agent$`, to match only that agent. This example runs a setup script only when the `db-agent` subagent starts, and a cleanup script when subagents stop:
 
 ```python
 {
@@ -808,13 +817,13 @@ Both events support matchers to target specific agent types by name. The matcher
 }
 ```
 
-See [Hooks](../07-Hooks/hooks.md) for the complete hook configuration format.
+See [Hooks](../07-Hooks/hooks.md) for the complete hook configuration format, and [the `web-fetch` subagent](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent) for an exception.
 
 ## [](#work-with-subagents)Work with subagents
 
 ### [](#understand-automatic-delegation)Understand automatic delegation
 
-Claude automatically delegates tasks based on the task description in your request, the `description` field in subagent configurations, and current context. To encourage proactive delegation, include phrases like “use proactively” in your subagent’s description field. Keep descriptions brief: Claude Code shows a startup warning when your subagents’ combined descriptions pass [the 15,000-token limit](../02-Claude-Code-CLI/errors.md#agent-descriptions-are-over-the-15000-token-limit), and still loads every subagent. If the subagent ships in a [plugin](../08-Plugins-Skills/plugins-overview.md), you can measure how reliably Claude delegates to it across realistic prompts instead of checking one at a time: [`claude plugin eval`](../08-Plugins-Skills/plugin-evals.md) runs each prompt with and without the plugin and scores the results.
+Claude automatically delegates tasks based on the task description in your request, the `description` field in subagent configurations, and current context. To encourage proactive delegation, include phrases like “use proactively” in your subagent’s description field. Keep descriptions brief: Claude Code shows a startup warning when your subagents’ combined descriptions pass [the 15,000-token limit](../02-Claude-Code-CLI/errors.md#agent-descriptions-are-over-the-15000-token-limit), and still loads every subagent. If the subagent ships in a [plugin](../08-Plugins-Skills/plugins.md), you can measure how reliably Claude delegates to it across realistic prompts instead of checking one at a time: [`claude plugin eval`](../08-Plugins-Skills/plugin-evals.md) runs each prompt with and without the plugin and scores the results.
 
 ### [](#invoke-subagents-explicitly)Invoke subagents explicitly
 
@@ -837,13 +846,13 @@ Have the code-reviewer subagent look at my recent changes
 @"code-reviewer (agent)" look at the auth changes
 ```
 
-Your full message still goes to Claude, which writes the subagent’s task prompt based on what you asked. Subagents provided by an enabled [plugin](../08-Plugins-Skills/plugins-overview.md) appear in the typeahead under their scoped name, such as `my-plugin:code-reviewer` or `my-plugin:review:security` when the plugin [organizes agents into subfolders](#choose-the-subagent-scope). Named background subagents currently running in the session also appear in the typeahead, showing their status next to the name. You can also type the mention manually without using the picker: `@agent-<name>` for local subagents, or `@agent-` followed by the scoped name for plugin subagents, for example `@agent-my-plugin:code-reviewer`. While you type this form the typeahead shows file matches rather than agents. The agent mention still resolves when you submit. **Run the whole session as a subagent.** Pass [`--agent <name>`](../02-Claude-Code-CLI/cli-reference.md) to start a session where the main thread itself takes on that subagent’s tool restrictions and model:
+Your full message still goes to Claude, which writes the subagent’s task prompt based on what you asked. Subagents provided by an enabled [plugin](../08-Plugins-Skills/plugins.md) appear in the typeahead under their scoped name, such as `my-plugin:code-reviewer` or `my-plugin:review:security` when the plugin [organizes agents into subfolders](#choose-the-subagent-scope). Named background subagents currently running in the session also appear in the typeahead, showing their status next to the name. You can also type the mention manually without using the picker: `@agent-<name>` for local subagents, or `@agent-` followed by the scoped name for plugin subagents, for example `@agent-my-plugin:code-reviewer`. While you type this form the typeahead shows file matches rather than agents. The agent mention still resolves when you submit. **Run the whole session as a subagent.** Pass [`--agent <name>`](../02-Claude-Code-CLI/cli-reference.md) to start a session where the main thread itself takes on that subagent’s tool restrictions and model:
 
 ```python
 claude --agent code-reviewer
 ```
 
-Unless the agent’s [prompt is empty](#choose-the-subagent-scope), a custom subagent’s system prompt replaces the default Claude Code system prompt entirely, the same way [`--system-prompt`](../02-Claude-Code-CLI/cli-reference.md) does. `CLAUDE.md` files and project memory still load through the normal message flow, even when the agent’s definition sets [`omitClaudeMd`](#supported-frontmatter-fields). If you run the session with `-p` as a custom agent that has its own prompt, it also starts without the [git status snapshot](../02-Claude-Code-CLI/settings-reference.md#includegitinstructions). The agent name appears as `@<name>` in the startup header so you can confirm it’s active. This works with built-in and custom subagents, and the choice persists when you resume the session: Claude Code restores the agent’s tool restrictions and model along with the conversation. If the agent no longer exists when you resume, the session continues with the default tools and shows a [warning naming the agent](../02-Claude-Code-CLI/errors.md#session-agent-no-longer-available). For the system prompt in either case, see [System prompt flags in resumed conversations](../02-Claude-Code-CLI/cli-reference.md#system-prompt-flags-in-resumed-conversations). For a plugin-provided subagent, you can pass only the agent name and Claude Code finds it:
+Unless the agent’s [prompt is empty](#choose-the-subagent-scope), a custom subagent’s system prompt replaces the default Claude Code system prompt entirely, the same way [`--system-prompt`](../02-Claude-Code-CLI/cli-reference.md) does. `CLAUDE.md` files and project memory still load through the normal message flow, even when the agent’s definition sets [`omitClaudeMd`](#supported-frontmatter-fields). If you run the session with `-p` as a custom agent that has its own prompt, it also starts without the [git status snapshot](../02-Claude-Code-CLI/settings-reference.md#includegitinstructions). The agent name appears as `@<name>` in the startup header so you can confirm it’s active. You can also pass a built-in subagent, such as `Explore`. For a plugin-provided subagent, you can pass only the agent name and Claude Code finds it:
 
 ```python
 claude --agent security-reviewer
@@ -855,7 +864,7 @@ If multiple plugins provide agents with the same name, pass the scoped name to d
 claude --agent my-plugin:security-reviewer
 ```
 
-If the plugin places the agent in a subfolder of its `agents/` directory, include the subfolder in the scoped name, for example `claude --agent my-plugin:review:security`. To make it the default for every session in a project, set `agent` in `.claude/settings.json`:
+If the plugin places the agent in a subfolder of its `agents/` directory, include the subfolder in the scoped name, for example `claude --agent my-plugin:review:security`. To make a subagent the default for sessions in a project, set `agent` in `.claude/settings.json`:
 
 ```python
 {
@@ -874,7 +883,7 @@ Subagents can run in the foreground or the background:
 
 #### [](#which-subagents-run-in-the-background)Which subagents run in the background
 
-With nothing configured, a subagent that Claude spawns from your main conversation starts in the background.
+With nothing configured, a subagent other than [`web-fetch`](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent) that Claude spawns from your main conversation starts in the background.
 
 - **`claude -p` and the Agent SDK**: Claude can wait, on its own judgment or when you ask.
 - **Interactive terminal session, VS Code, and desktop app sessions on your machine**: to let Claude wait for a subagent, [turn off fork mode](#let-claude-wait-for-a-subagent), which is [on by default](#turn-fork-mode-on-or-off).
@@ -908,7 +917,7 @@ Claude Code clears a background subagent’s row from the subagent panel below t
 - When a subagent finishes successfully, Claude Code removes its row immediately and, except in [screen reader mode](../02-Claude-Code-CLI/accessibility.md), shows `/tasks to see subagents` in the footer for 30 seconds. During those 30 seconds, run [`/tasks`](../02-Claude-Code-CLI/commands.md) and press `Enter` on the subagent to open its transcript. Before v2.1.232, Claude Code kept the row for 30 seconds after the subagent finished, the same as a failed one, and showed no footer hint.
 - When a subagent fails or you stop it, Claude Code keeps its row for 30 seconds. To clear the row sooner, select it and press `x`.
 
-A background subagent that completes stays listed in [`/tasks`](../02-Claude-Code-CLI/commands.md), marked done and sorted below running work, for the same 30 seconds as the footer hint. Its detail view stays open when the subagent finishes. Subagents that fail or that you stop leave the list. Before v2.1.208, a completed subagent left the list the moment it finished and its detail view closed.
+A background subagent that completes stays listed in [`/tasks`](../02-Claude-Code-CLI/commands.md), marked done and sorted below running work, for 30 seconds, or longer if you messaged it. Its detail view stays open when the subagent finishes. Subagents that fail or that you stop leave the list. Before v2.1.208, a completed subagent left the list the moment it finished and its detail view closed. You can reopen the transcripts of some subagents that have left the list. Run `/tasks` in the terminal. If a detail view opens, press the key it labels `go back`. Then open the **Earlier in this session** row and press `Enter` on a subagent. Requires Claude Code v2.1.319 or later.
 
 ### [](#subagent-names)Subagent names
 
@@ -916,10 +925,10 @@ If you start a session with [agent teams](agent-teams.md#enable-agent-teams) ena
 
 ### [](#api-errors-in-subagents)API errors in subagents
 
-When something [cuts off a subagent’s response mid-stream](../02-Claude-Code-CLI/errors.md#the-response-above-may-be-incomplete), and the partial response contains text but no tool calls, Claude Code prompts the subagent to continue rather than ending the run. This happens in interactive sessions too. The run ends on the error only once those continuations are used up. A subagent whose run ends on an API error, such as a usage limit or a repeated server error, reports that failure back to Claude. What Claude receives depends on where the subagent ran:
+A subagent whose run ends on an API error, such as a usage limit or a repeated server error, reports that failure back to Claude. What Claude receives depends on where the subagent ran:
 
 - **Foreground**: if a rate limit, overload, or server error cuts off a subagent that already produced text output, the Agent tool returns that partial output with a note that the subagent was cut off and didn’t finish its task. A subagent that produced nothing, or whose only output was tool calls, fails with [`Agent terminated early due to an API error`](../02-Claude-Code-CLI/errors.md#agent-terminated-early-due-to-an-api-error), followed by the error detail.
-- **Background**: the subagent is marked failed, and the message Claude receives when it ends names the API error and includes the subagent’s last output, so partial work isn’t lost.
+- **Background**: the subagent is marked failed, and the message Claude receives when it ends names the API error and includes the subagent’s last output.
 
 If a subagent’s report opens with the following line, the subagent finished on a fallback model:
 
@@ -956,7 +965,7 @@ For independent investigations, spawn multiple subagents to work simultaneously:
 Research the authentication, database, and API modules in parallel using separate subagents
 ```
 
-Each subagent explores its area independently, then Claude synthesizes the findings. This works best when the research paths don’t depend on each other.
+Each subagent explores its area independently, then Claude synthesizes the findings.
 
 When subagents complete, their results return to your main conversation. Running many subagents that each return detailed results can consume significant context, and each subagent spends tokens of its own while it runs.
 
@@ -992,7 +1001,7 @@ Consider [Skills](../08-Plugins-Skills/skills.md) instead when you want reusable
 By default, a subagent can spawn subagents of its own, up to three layers below the main conversation. At the depth limit, Claude Code withholds the `Agent` tool from every subagent except a [fork](#fork-the-current-conversation), so a subagent at the limit does its delegated work itself and returns one summary. A fork at the limit keeps `Agent` in its inherited tool list, but the tool returns an error instead of spawning. Nested subagents suit a delegated task that itself splits into parallel subtasks, such as a reviewer subagent that dispatches a verifier per finding. By default the spawning subagent waits for each nested subagent’s report:
 
 - **Interactive terminal session**: only the top-level subagent’s summary returns to you, because a subagent that launches background subagents waits for their results before it finishes.
-- **`claude -p` and the Agent SDK**: the spawning subagent waits while [fork mode](#turn-fork-mode-on-or-off) is on. If you turn fork mode off, nested subagents start in the [background](#run-subagents-in-foreground-or-background) instead. The spawning subagent doesn’t wait for a background nested subagent, which reports to your main conversation if it outlasts the spawning subagent.
+- **`claude -p` and the Agent SDK**: the spawning subagent waits only for a foreground nested subagent. A [background](#run-subagents-in-foreground-or-background) nested subagent reports to your main conversation if it outlasts the spawning subagent.
 
 To change the limit, set [`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`](../02-Claude-Code-CLI/env-vars.md) to the number of subagent layers you want below your main conversation. For example, this entry in [`settings.json`](../02-Claude-Code-CLI/settings.md) caps nesting at two layers:
 
@@ -1008,12 +1017,12 @@ With this value, your subagents can delegate to a second layer of their own, and
 
 ### [](#concurrent-subagent-limit)Concurrent subagent limit
 
-Two limits control subagent use, each with its own variable: this one stops Claude from spawning more subagents while too many are running, and the [depth limit](#let-subagents-spawn-their-own-subagents) caps how deeply subagents nest. There’s no limit on the total number of subagents Claude can spawn over a session. By default, when 20 subagents are running in a session, spawning another with the Agent tool fails with `Concurrent subagent limit reached`, and the error tells Claude not to retry. Spawning succeeds again when the running count drops below the limit. To change the limit, set [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) to any positive whole number. Sessions with [ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) active are exempt: the limit isn’t enforced there. Requires Claude Code v2.1.217 or later. The limit blocks only subagents Claude spawns with the Agent tool, but other runs occupy the same slots:
+By default, when 20 subagents are running in a session, spawning another with the Agent tool fails with `Concurrent subagent limit reached`, and the error tells Claude not to retry. Spawning succeeds again when the running count drops below the limit. To change the limit, set [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) to any positive whole number. Sessions with [ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) active are exempt: the limit isn’t enforced there. Requires Claude Code v2.1.217 or later. The limit blocks only subagents Claude spawns with the Agent tool, but other runs occupy the same slots:
 
 - An in-session fork you start with [`/subtask`](#fork-the-current-conversation) takes a slot while it runs and is never blocked by the limit.
 - [Resuming a subagent](#resume-subagents) that already finished takes a fresh slot without checking the limit, so resumes can push the running count past it.
 
-Agents that other features run, such as [workflow](../02-Claude-Code-CLI/workflows.md) agents and [agent team](agent-teams.md) teammates, follow their own limits instead.
+Agents that other features run, such as [workflow](../02-Claude-Code-CLI/workflows.md) agents and [agent team](agent-teams.md) teammates, follow their own limits instead. There’s no limit on the total number of subagents Claude can spawn over a session.
 
 ### [](#manage-subagent-context)Manage subagent context
 
@@ -1021,14 +1030,14 @@ Agents that other features run, such as [workflow](../02-Claude-Code-CLI/workflo
 
 Each subagent starts with a fresh, isolated context window. It doesn’t see your conversation history, the skills you’ve already invoked, or the files Claude has already read. Claude composes a delegation message that summarizes the task, and the subagent works from there. The exception is a [fork](#fork-the-current-conversation), which inherits the parent conversation instead of starting fresh. A non-fork subagent’s initial context contains:
 
-- **System prompt**: the agent’s own prompt plus environment details that Claude Code appends, not the Claude Code system prompt. Custom subagents define theirs in the [markdown body](#write-subagent-files) or `prompt` field. Built-in agents have predefined prompts.
+- **System prompt**: the agent’s own prompt plus environment details that Claude Code appends, not the Claude Code system prompt. Custom subagents define theirs in the [markdown body](#write-subagent-files) or `prompt` field.
 - **Task message**: the delegation prompt Claude writes when it hands off the work.
-- **CLAUDE.md files**: every level of the [CLAUDE.md hierarchy](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) the main conversation loads, including `~/.claude/CLAUDE.md`, project rules, `CLAUDE.local.md`, managed policy files, and any [`AGENTS.md` files](../02-Claude-Code-CLI/memory.md#agents-md) loaded as project instructions. The built-in Explore and Plan agents skip this. A subagent whose definition sets [`omitClaudeMd`](#supported-frontmatter-fields) loads only the managed policy files, or none at all when the definition comes from [managed settings](#choose-the-subagent-scope).
+- **CLAUDE.md files**: every level of the [CLAUDE.md hierarchy](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) the main conversation loads, including `~/.claude/CLAUDE.md`, project rules, `CLAUDE.local.md`, managed policy files, and any [`AGENTS.md` files](../02-Claude-Code-CLI/memory.md#agents-md) loaded as project instructions. The built-in Explore, Plan, and [`web-fetch`](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent) agents skip this. A subagent whose definition sets [`omitClaudeMd`](#supported-frontmatter-fields) loads only the managed policy files, or none at all when the definition comes from [managed settings](#choose-the-subagent-scope).
 - **Git status**: a snapshot Claude Code reads from your repository when the subagent starts. For a subagent in [its own worktree](../02-Claude-Code-CLI/worktrees.md#isolate-subagents-with-worktrees) of that repository, the snapshot shows the worktree’s branch, status, and recent commits. Absent outside a Git repository or whenever the snapshot is turned off; see [`includeGitInstructions`](../02-Claude-Code-CLI/settings-reference.md#includegitinstructions). Explore and Plan skip it regardless.
 - **Preloaded skills**: full content of any skill named in the agent’s [`skills` field](#preload-skills-into-subagents). Built-in agents don’t preload skills.
 - **Sibling roster**: a [system reminder](../02-Claude-Code-CLI/glossary.md#system-reminder) listing `main` and every other named agent in the session, each a valid `to` value for [`SendMessage`](#resume-subagents). The roster appears only when the subagent’s tools include `SendMessage` and at least one other agent has a name, whether Claude named it when spawning it or it runs as an [agent team](agent-teams.md) teammate. It is a snapshot taken when the subagent starts, so agents named later don’t appear.
 
-To launch one of your own subagents without the user, project, and local CLAUDE.md files, set [`omitClaudeMd: true`](#supported-frontmatter-fields) in its frontmatter or `--agents` JSON. For Explore, Plan, and subagents with `omitClaudeMd`, a subdirectory’s `CLAUDE.md` and matching [path-scoped rules](../02-Claude-Code-CLI/memory.md#path-specific-rules) still [load](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) when the subagent works with files there. The main conversation still has your full CLAUDE.md when it reads these subagents’ results, so most rules don’t need to reach the subagent itself. If a rule must, such as “ignore the `vendor/` directory,” restate it in the prompt you give Claude when delegating. You can’t change which subagents receive git status. Only Explore and Plan skip it. Some main-conversation state never reaches a non-fork subagent:
+To launch one of your own subagents without the user, project, and local CLAUDE.md files, set [`omitClaudeMd: true`](#supported-frontmatter-fields) in its frontmatter or `--agents` JSON. For Explore, Plan, and subagents with `omitClaudeMd`, a subdirectory’s `CLAUDE.md` and matching [path-scoped rules](../02-Claude-Code-CLI/memory.md#path-specific-rules) still [load](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) when the subagent works with files there. The main conversation still has your full CLAUDE.md when it reads these subagents’ results, so most rules don’t need to reach the subagent itself. If a rule must, such as “ignore the `vendor/` directory,” restate it in the prompt you give Claude when delegating. You can’t change which subagents receive git status. Some main-conversation state never reaches a non-fork subagent:
 
 - **Output style**: a subagent runs its own system prompt, so your [output style](../02-Claude-Code-CLI/output-styles.md) doesn’t shape its responses, except in a [fork](#fork-the-current-conversation).
 - **Auto memory**: the main conversation’s [auto memory](../02-Claude-Code-CLI/memory.md#auto-memory) isn’t loaded. To give a subagent persistent memory of its own, use the [`memory` field](#enable-persistent-memory).
@@ -1036,13 +1045,13 @@ To launch one of your own subagents without the user, project, and local CLAUDE.
 
 #### [](#resume-subagents)Resume subagents
 
-Each subagent invocation creates a new instance rather than continuing an earlier one. To continue an existing subagent’s work instead of starting over, ask Claude to resume it. Resumed subagents retain their full conversation history, including all previous tool calls, results, and reasoning. If the subagent spawned [background subagents of its own](#let-subagents-spawn-their-own-subagents), that history includes the results they delivered while it ran. Before v2.1.304, a subagent that Claude messaged or resumed right after it finished could forget its most recent work.
+Each subagent invocation creates a new instance rather than continuing an earlier one. To continue an existing subagent’s work, ask Claude to resume it. Resumed subagents retain their full conversation history, including all previous tool calls, results, and reasoning. If the subagent spawned [background subagents of its own](#let-subagents-spawn-their-own-subagents), that history includes the results they delivered while it ran. Before v2.1.304, a subagent that Claude messaged or resumed right after it finished could forget its most recent work.
 
 - When a subagent completes, Claude receives its agent ID.
-- The built-in Explore and Plan agents are one-shot and return no agent ID, so Claude can’t resume them. Use `general-purpose` or a custom subagent when you need to continue the work.
+- For work you’ll continue later, use `general-purpose` or a custom subagent. The built-in Explore and Plan agents can finish without giving Claude an ID to resume them with.
 - When a subagent stops at its [`maxTurns`](#supported-frontmatter-fields) limit, Claude Code marks the returned output as partial, and Claude can resume the subagent to continue its work.
 
-Claude uses the `SendMessage` tool with the agent’s ID or name as the `to` field to resume it. `SendMessage` doesn’t require [agent teams](agent-teams.md) to be enabled; only structured team-protocol messages such as `shutdown_request` and `plan_approval_response` do. Beyond subagents and teammates, in sessions where cross-session messaging is enabled, Claude can use the same tool to message [your other Claude Code sessions](../02-Claude-Code-CLI/cross-session-messaging.md), on this machine or [beyond it](../02-Claude-Code-CLI/cross-session-messaging.md#message-sessions-on-other-machines). To resume a subagent, ask Claude to continue the previous work:
+Claude uses the `SendMessage` tool with the agent’s ID or name as the `to` field to resume it. `SendMessage` doesn’t require [agent teams](agent-teams.md) to be enabled. Only structured team-protocol messages such as `shutdown_request` and `plan_approval_response` require them. To resume a subagent, ask Claude to continue the previous work:
 
 ```python
 Use the code-reviewer subagent to review the authentication module
@@ -1052,7 +1061,11 @@ Continue that code review and now analyze the authorization logic
 [Claude resumes the subagent with full context from previous conversation]
 ```
 
-When Claude sends a completed subagent a message with the `SendMessage` tool, the subagent resumes in the background without a new `Agent` invocation. The same applies to a subagent that Claude stopped with the `TaskStop` tool, once its stopped run has exited. The resumed run keeps the [tool set from where the subagent first ran](#run-subagents-in-foreground-or-background) and can keep reading the [prompt cache the original run warmed](../02-Claude-Code-CLI/prompt-caching.md#subagents-and-the-cache). A subagent that has the `SendMessage` tool can send that message too. In an interactive session, the resumed agent then reports back to the subagent that resumed it, not to your main conversation. That subagent waits for the result before finishing its own work. When a subagent messages an agent it reports to, such as its own launcher, Claude Code resumes that agent without redirecting its results. A subagent you stopped yourself, with `x` in `/tasks` or an SDK `stop_task` request, doesn’t auto-resume. If Claude sends it a message, the message is refused and Claude is told the agent was cancelled. While [that subagent’s row is still in the subagent panel](#run-subagents-in-foreground-or-background), type into its transcript to resume it yourself. After that, a message from Claude can auto-resume it again. Resuming starts a new run of the agent under the same ID, so a subagent that had already failed or completed shows as running again in the task list and in the Agent SDK’s task events. `SendMessage` checks that a name still refers to the same agent it reached earlier in the conversation. If a newer agent has taken the name, such as a re-spawned background agent that reused it, Claude Code refuses the send rather than delivering it to the wrong agent, and the error reports which agent the name now reaches so Claude can retarget. To reach the earlier agent while it’s still running, Claude addresses it by the agent ID it received when it spawned that agent. The check is scoped to the current conversation and resets on `/clear`. A subagent treats messages from the agent that launched it as normal task direction, including mid-task course corrections, and acts on them within its own permission settings. Two limits hold regardless of who sent the message: no message from any agent counts as your approval for a pending permission prompt, and no agent message can change a subagent’s permission settings, `CLAUDE.md`, or configuration. Only the permission system or your own messages can grant approval. You can also ask Claude for the agent ID if you want to reference it explicitly, or find IDs in the transcript files at `~/.claude/projects/{project}/{sessionId}/subagents/`. Each transcript is stored as `agent-{agentId}.jsonl`. Subagent transcripts persist independently of the main conversation:
+When Claude sends a completed subagent a message with the `SendMessage` tool, the subagent can resume in the background without a new `Agent` invocation. The same applies to a subagent that Claude stopped with the `TaskStop` tool, once its stopped run has exited. The resumed run keeps the [tool set from where the subagent first ran](#run-subagents-in-foreground-or-background) and can keep reading the [prompt cache the original run warmed](../02-Claude-Code-CLI/prompt-caching.md#subagents-and-the-cache). A subagent that has the `SendMessage` tool can send that message too. In an interactive terminal session, the resumed agent then reports back to the subagent that resumed it. That subagent waits for the result before finishing its own work. When a subagent messages an agent it reports to, such as its own launcher, Claude Code resumes that agent without redirecting its results. A subagent you stopped yourself, with `x` in `/tasks` or an SDK `stop_task` request, doesn’t auto-resume. If Claude sends it a message, the message is refused and Claude is told the agent was cancelled. While [that subagent’s row is still in the subagent panel](#run-subagents-in-foreground-or-background), type into its transcript to resume it yourself. After that, a message from Claude can auto-resume it again. Resuming starts a new run of the agent under the same ID, so a subagent that had already failed or completed shows as running again in the task list and in the Agent SDK’s task events. `SendMessage` checks that a name still refers to the same agent it reached earlier in the conversation. If a newer agent has taken the name, such as a re-spawned background agent that reused it, Claude Code refuses the send rather than delivering it to the wrong agent, and the error reports which agent the name now reaches so Claude can retarget. To reach the earlier agent while it’s still running, Claude addresses it by the agent ID it received when it spawned that agent. The check is scoped to the current conversation and resets on `/clear`.
+
+A subagent treats messages from the agent that launched it as normal task direction, including mid-task course corrections, and acts on them within its own permission settings. A message from an agent doesn’t count as your approval for a pending permission prompt.
+
+You can also ask Claude for the agent ID if you want to reference it explicitly, or find IDs in the transcript files at `~/.claude/projects/{project}/{sessionId}/subagents/`. Each transcript is stored as `agent-{agentId}.jsonl`. Subagent transcripts persist independently of the main conversation:
 
 - **Main conversation compaction**: when the main conversation compacts, subagent transcripts are unaffected. They’re stored in separate files.
 - **Session persistence**: subagent transcripts persist within their session. You can [resume a subagent](#resume-subagents) after restarting Claude Code by resuming the same session.
@@ -1083,7 +1096,7 @@ The `preTokens` value shows how many tokens were used before compaction occurred
 
 ##### Set the auto-compact window for one subagent
 
-To make one subagent compact earlier than it otherwise would, set `autoCompactWindow` in its [frontmatter](#supported-frontmatter-fields) to a token count from `100000` to `1000000`. If you set [`CLAUDE_CODE_AUTO_COMPACT_WINDOW`](../02-Claude-Code-CLI/env-vars.md#variables), the subagent uses that variable’s window instead and the field has no effect, unless Claude Code [ignores the variable’s value](../02-Claude-Code-CLI/model-config.md#claude_code_auto_compact_window-values). Requires Claude Code v2.1.296 or later. This frontmatter sets `autoCompactWindow` to 200,000 tokens for a subagent that reads long log files:
+To make one subagent compact earlier than it otherwise would, set `autoCompactWindow` in its [frontmatter](#supported-frontmatter-fields) to a token count of `100000` or more. Requires Claude Code v2.1.296 or later. This frontmatter sets `autoCompactWindow` to 200,000 tokens for a subagent that reads long log files:
 
 ```python
 ---
@@ -1093,10 +1106,12 @@ autoCompactWindow: 200000
 ---
 ```
 
-Write the value as a plain integer such as `200000`, because in frontmatter Claude Code reads `200k` as 200, which is outside the allowed range. The subagent still loads and compacts as if the field were absent. To check whether Claude Code ignored your value, run `claude --debug` in your shell and search the [debug log](#supported-frontmatter-fields) for `invalid autoCompactWindow`. If the value is in range and you still see no change, check for these causes:
+Write the value as a plain integer such as `200000`, because in frontmatter Claude Code reads `200k` as 200, which is below the minimum. The subagent still loads and compacts as if the field were absent. To check whether Claude Code ignored your value, run `claude --debug` in your shell and search the [debug log](#supported-frontmatter-fields) for `invalid autoCompactWindow`. If the value is `100000` or more and you still see no change, check for these causes:
 
 - **The value isn’t below the [auto-compact window](../02-Claude-Code-CLI/model-config.md#context-window-and-auto-compaction) the subagent would otherwise inherit**: to compact earlier, set a value below that window.
 - **You run the whole session as this subagent with `--agent` or the `agent` setting**: the field has no effect there. To set the session’s window, see [Set the auto-compact window](../02-Claude-Code-CLI/model-config.md#set-the-auto-compact-window).
+
+If you also set [`CLAUDE_CODE_AUTO_COMPACT_WINDOW`](../02-Claude-Code-CLI/env-vars.md#variables), the subagent uses the lowest of the `autoCompactWindow` value, the model’s context window, and the window the variable sets. Before v2.1.312, the field had no effect while the variable set the window.
 
 ## [](#fork-the-current-conversation)Fork the current conversation
 
@@ -1113,7 +1128,7 @@ Claude can start a fork on its own while fork mode is on, as it is by default. T
 /subtask draft unit tests for the parser changes so far
 ```
 
-The fork appears in a panel below your prompt and runs in the background while you keep working. When it finishes, its result arrives as a message in your main conversation. The next section covers the panel controls for watching and steering forks while they run.
+The fork appears in a panel below your prompt and runs in the background while you keep working. When it finishes, its result arrives as a message in your main conversation.
 
 ### [](#observe-and-steer-running-forks)Observe and steer running forks
 
@@ -1151,7 +1166,7 @@ Fork mode lets Claude start a fork on its own. To stop Claude from starting fork
 - **Stop forks only**: add `"Agent(fork)"` to `permissions.deny` in your [settings](#disable-specific-subagents).
 - **Turn fork mode off**: set `CLAUDE_CODE_FORK_SUBAGENT` to `0`, following the steps in [Let Claude wait for a subagent](#let-claude-wait-for-a-subagent).
 
-While fork mode is on, Claude also can’t [wait for a subagent](#run-subagents-in-foreground-or-background) in interactive terminal, VS Code, or desktop sessions on your machine. Fork mode is on by default from Claude Code v2.1.302, and in an interactive terminal session from v2.1.232.
+While fork mode is on, Claude also can’t [wait for a subagent](#run-subagents-in-foreground-or-background) other than [`web-fetch`](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent) in interactive terminal, VS Code, or desktop sessions on your machine. Fork mode is on by default from Claude Code v2.1.302, and in an interactive terminal session from v2.1.232.
 
 ## [](#example-subagents)Example subagents
 
@@ -1166,7 +1181,7 @@ These examples demonstrate effective patterns for building subagents. Use them a
 
 ### [](#code-reviewer)Code reviewer
 
-A read-only subagent that reviews code without modifying it. This example shows how to design a focused subagent with limited tool access that excludes Edit and Write, and a detailed prompt that specifies exactly what to look for and how to format output.
+A subagent that reviews code without the Edit and Write tools. It can still change files through Bash.
 
 ```python
 ---
@@ -1203,7 +1218,7 @@ Include specific examples of how to fix issues.
 
 ### [](#debugger)Debugger
 
-A subagent that can both analyze and fix issues. Unlike the code reviewer, this one includes Edit because fixing bugs requires modifying code. The prompt provides a clear workflow from diagnosis to verification.
+A subagent that can both analyze and fix issues. Unlike the code reviewer, this one includes Edit because fixing bugs requires modifying code.
 
 ```python
 ---
@@ -1240,7 +1255,7 @@ Focus on fixing the underlying issue, not the symptoms.
 
 ### [](#data-scientist)Data scientist
 
-A domain-specific subagent for data analysis work. This example shows how to create subagents for specialized workflows outside of typical coding tasks. It explicitly sets `model: sonnet` for more capable analysis.
+A domain-specific subagent for data analysis work. It explicitly sets `model: sonnet` for more capable analysis.
 
 ```python
 ---
@@ -1333,7 +1348,7 @@ On macOS and Linux, make the script executable:
 chmod +x ./scripts/validate-readonly-query.sh
 ```
 
-On Windows, write the validation script in PowerShell and add `shell: powershell` to the hook entry. See [running hooks in PowerShell](../07-Hooks/hooks.md#windows-powershell-tool). The hook receives JSON via stdin with the Bash command in `tool_input.command`. Exit code 2 blocks the operation and feeds the error message back to Claude. See [Hooks](../07-Hooks/hooks.md#exit-code-output) for details on exit codes and [Hook input](../07-Hooks/hooks.md#pretooluse-input) for the complete input schema. The system prompt tells the subagent to refuse write requests, so the hook is a backstop: if the subagent attempts a write anyway, Claude Code blocks the command and the subagent sees the `Blocked: Write operations not allowed. Use SELECT queries only.` message.
+On Windows, write the validation script in PowerShell and add `shell: powershell` to the hook entry. See [running hooks in PowerShell](../07-Hooks/hooks.md#windows-powershell-tool). See [Hooks](../07-Hooks/hooks.md#exit-code-output) for details on exit codes and [Hook input](../07-Hooks/hooks.md#pretooluse-input) for the complete input schema. The system prompt tells the subagent to refuse write requests, so the hook is a backstop: if the subagent attempts a write anyway, Claude Code blocks the command and the subagent sees the `Blocked: Write operations not allowed. Use SELECT queries only.` message.
 
 ## [](#next-steps)Next steps
 
@@ -1342,3 +1357,9 @@ Now that you understand subagents, explore these related features:
 - [Distribute subagents with plugins](../08-Plugins-Skills/plugins-components.md#agents) to share subagents across teams or projects
 - [Run Claude Code programmatically](../02-Claude-Code-CLI/headless.md) with the Agent SDK for CI/CD and automation
 - [Use MCP servers](../06-MCP-Tools/General/mcp.md) to give subagents access to external tools and data
+
+
+Overview
+
+
+Agent view

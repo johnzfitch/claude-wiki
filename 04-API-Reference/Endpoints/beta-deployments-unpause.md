@@ -2,7 +2,7 @@
 title: "Unpause Deployment - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/deployments/unpause"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:03Z"
+fetched_at: "2026-11-28T06:34:20Z"
 tags: ["api"]
 ---
 
@@ -246,6 +246,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -362,6 +374,10 @@ curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/unpause \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -389,20 +405,8 @@ Response 200
   ],
   "metadata": {},
   "name": "Daily order report",
-  "paused_reason": {
-    "type": "manual"
-  },
-  "resources": [
-    {
-      "type": "github_repository",
-      "url": "url",
-      "checkout": {
-        "name": "main",
-        "type": "branch"
-      },
-      "mount_path": "mount_path"
-    }
-  ],
+  "paused_reason": null,
+  "resources": [],
   "schedule": {
     "expression": "0 9 * * 1-5",
     "timezone": "America/Los_Angeles",
@@ -433,6 +437,10 @@ Response 200
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -460,20 +468,8 @@ Response 200
   ],
   "metadata": {},
   "name": "Daily order report",
-  "paused_reason": {
-    "type": "manual"
-  },
-  "resources": [
-    {
-      "type": "github_repository",
-      "url": "url",
-      "checkout": {
-        "name": "main",
-        "type": "branch"
-      },
-      "mount_path": "mount_path"
-    }
-  ],
+  "paused_reason": null,
+  "resources": [],
   "schedule": {
     "expression": "0 9 * * 1-5",
     "timezone": "America/Los_Angeles",

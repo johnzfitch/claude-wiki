@@ -2,7 +2,7 @@
 title: "Claude Tag - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-16T06:25:52Z"
+fetched_at: "2026-11-24T06:25:50Z"
 tags: ["api"]
 ---
 
@@ -30,9 +30,27 @@ BetaAPIKeyScopeMissingErrorDetails object{ error_code }
 
 
 
-The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
-
 error_code: "api_key_scope_missing"
+
+
+
+
+
+BetaBundleAttachmentNotSupportedErrorDetails object{ error_code }
+
+
+
+error_code: "bundle_attachment_not_supported"
+
+
+
+
+
+BetaBundleOnCallErrorDetails object{ error_code }
+
+
+
+error_code: "bundle_on_call"
 
 
 
@@ -392,8 +410,6 @@ BetaClaudeTagWritesNotEnabledErrorDetails object{ error_code }
 
 
 
-Changes through the Claude Tag API are not enabled for the organization.
-
 error_code: "claude_tag_writes_not_enabled"
 
 
@@ -403,8 +419,6 @@ error_code: "claude_tag_writes_not_enabled"
 BetaComplianceConfigurationRestrictedErrorDetails object{ error_code }
 
 
-
-The organization's compliance configuration does not let Claude Tag store anything new.
 
 error_code: "compliance_configuration_restricted"
 
@@ -416,8 +430,6 @@ BetaOrganizationLevelScopedAPIKeyRequiredErrorDetails object{ error_code }
 
 
 
-The credential is not a scoped API key that is bound at the organization level.
-
 error_code: "organization_level_scoped_api_key_required"
 
 
@@ -427,8 +439,6 @@ error_code: "organization_level_scoped_api_key_required"
 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails object{ error_code, slack_channel_id }
 
 
-
-`settings.environment_id` names no Environment within the organization's reach, and the request had set the channel up by then. The channel stays set up with every setting unset.
 
 error_code: "slack_channel_set_up_environment_not_found"
 
@@ -445,8 +455,6 @@ The identifier of the channel the request set up, starting with `slch_`.
 BetaSlackChannelSetUpSettingsConflictErrorDetails object{ error_code, slack_channel_id }
 
 
-
-The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
 
 error_code: "slack_channel_set_up_settings_conflict"
 
@@ -466,9 +474,193 @@ BetaSlackChannelSetUpSettingsRefusedErrorDetails object{ error_code, slack_chann
 
 
 
+error_code: "slack_channel_set_up_settings_refused"
+
+
+
+A stable code that names the cause.
+
+slack_channel_id: string
+
+
+
+The identifier of the channel the request set up, starting with `slch_`.
+
+##### Errors
+
+
+
+"bundle_attachment_not_supported"⁠HTTP status 400
+
+
+
+The Bundle has an attachment this API does not support editing, so its instructions can be changed only in claude.ai.
+
+
+
+details: [BetaBundleAttachmentNotSupportedErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_bundle_attachment_not_supported_error_details) { error_code }
+
+
+
+error_code: "bundle_attachment_not_supported"
+
+
+
+
+
+"bundle_on_call"⁠HTTP status 400
+
+
+
+This Bundle's instructions are managed in claude.ai and can't be changed through the API.
+
+
+
+details: [BetaBundleOnCallErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_bundle_on_call_error_details) { error_code }
+
+
+
+error_code: "bundle_on_call"
+
+
+
+
+
+"slack_channel_set_up_settings_refused"⁠HTTP status 400
+
+
+
 The request set the channel up, and `settings` was then refused. The channel stays set up with every setting unset.
 
+
+
+details: [BetaSlackChannelSetUpSettingsRefusedErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_slack_channel_set_up_settings_refused_error_details) { error_code, slack_channel_id }
+
+
+
 error_code: "slack_channel_set_up_settings_refused"
+
+
+
+A stable code that names the cause.
+
+slack_channel_id: string
+
+
+
+The identifier of the channel the request set up, starting with `slch_`.
+
+
+
+"api_key_scope_missing"⁠HTTP status 403
+
+
+
+The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+
+
+details: [BetaAPIKeyScopeMissingErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_api_key_scope_missing_error_details) { error_code }
+
+
+
+error_code: "api_key_scope_missing"
+
+
+
+
+
+"claude_tag_writes_not_enabled"⁠HTTP status 403
+
+
+
+Changes through the Claude Tag API are not enabled for the organization.
+
+
+
+details: [BetaClaudeTagWritesNotEnabledErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_claude_tag_writes_not_enabled_error_details) { error_code }
+
+
+
+error_code: "claude_tag_writes_not_enabled"
+
+
+
+
+
+"compliance_configuration_restricted"⁠HTTP status 403
+
+
+
+The organization's compliance configuration does not let Claude Tag store anything new.
+
+
+
+details: [BetaComplianceConfigurationRestrictedErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_compliance_configuration_restricted_error_details) { error_code }
+
+
+
+error_code: "compliance_configuration_restricted"
+
+
+
+
+
+"organization_level_scoped_api_key_required"⁠HTTP status 403
+
+
+
+The credential is not a scoped API key that is bound at the organization level.
+
+
+
+details: [BetaOrganizationLevelScopedAPIKeyRequiredErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_organization_level_scoped_api_key_required_error_details) { error_code }
+
+
+
+error_code: "organization_level_scoped_api_key_required"
+
+
+
+
+
+"slack_channel_set_up_environment_not_found"⁠HTTP status 404
+
+
+
+`settings.environment_id` names no Environment within the organization's reach, and the request had set the channel up by then. The channel stays set up with every setting unset.
+
+
+
+details: [BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_slack_channel_set_up_environment_not_found_error_details) { error_code, slack_channel_id }
+
+
+
+error_code: "slack_channel_set_up_environment_not_found"
+
+
+
+slack_channel_id: string
+
+
+
+The identifier of the channel the request set up, starting with `slch_`.
+
+
+
+"slack_channel_set_up_settings_conflict"⁠HTTP status 409
+
+
+
+The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+
+
+details: [BetaSlackChannelSetUpSettingsConflictErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag#beta_slack_channel_set_up_settings_conflict_error_details) { error_code, slack_channel_id }
+
+
+
+error_code: "slack_channel_set_up_settings_conflict"
 
 
 
@@ -565,6 +757,14 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+
+##### [Update Bundle](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### Claude TagBundles[Targets](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/targets)
 

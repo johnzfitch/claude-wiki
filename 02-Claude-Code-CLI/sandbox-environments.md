@@ -2,8 +2,8 @@
 title: "Choose a sandbox environment - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-environments"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-14T06:25:13Z"
-last_modified: "Sat, 14 Nov 2026 04:50:28 GMT"
+fetched_at: "2026-11-29T06:23:20Z"
+last_modified: "Sun, 29 Nov 2026 01:36:44 GMT"
 tags: ["claude-code", "containers"]
 ---
 
@@ -42,7 +42,7 @@ For the broader security model, see [Security](../13-Enterprise-Admin/security.m
 
 ## [](#compare-sandboxing-approaches)Compare sandboxing approaches
 
-The first two approaches in the table below run on the host operating system without containers. The rest place Claude Code inside a container or virtual machine.
+The first two approaches in the table below run on the host operating system without containers. The rest use a container or virtual machine.
 
 | Approach | What is isolated | Requires Docker | Setup effort |
 |:---|:---|:---|:---|
@@ -51,9 +51,9 @@ The first two approaches in the table below run on the host operating system wit
 | [Dev container](#dev-containers) | Full development environment | Yes | Medium |
 | [Custom container](#custom-container) | Full development environment | Yes | Medium to high |
 | [Virtual machine](#virtual-machine) | Full operating system | No | High |
-| [Cloud sessions](#cloud-sessions) | Full operating system, hosted by Anthropic | No | None; requires a Claude subscription, and a connected GitHub account to clone a GitHub repository |
+| [Cloud sessions](#cloud-sessions) | By default, shell commands and file edits in a VM hosted by Anthropic | No | None; requires a Claude subscription, and a connected GitHub account to clone a GitHub repository |
 
-The [sandboxed Bash tool](sandboxing.md) is built into Claude Code and restricts Bash commands. Built-in file tools, MCP servers, and hooks still run directly on your host. Every other approach in the table puts the whole Claude Code process inside the isolation boundary, so file tools, MCP servers, and hooks are restricted too.
+The [sandboxed Bash tool](sandboxing.md) is built into Claude Code and restricts Bash commands. Built-in file tools, MCP servers, and hooks still run directly on your host. The sandbox runtime and your own container or VM put the whole Claude Code process inside the isolation boundary, so file tools, MCP servers, and hooks are restricted too.
 
 Sandbox isolation reduces the impact of a breach, but it does not eliminate risk. Any approach that allows network egress can still leak data the agent can read, and any approach that mounts your project directory writable can still modify that code. Review the [security limitations](sandboxing.md#security-limitations) before relying on a sandbox as a hard control.Isolation also does not change what is sent to the model. Your prompts and the files Claude reads are transmitted to the Anthropic API or your configured provider with or without a sandbox. See [Data usage](../13-Enterprise-Admin/data-usage.md) for what Claude Code sends and how to reduce it.
 
@@ -144,7 +144,7 @@ Review the paths you kept writable. On Linux and WSL2, also review anything the 
 
 ## [](#dev-containers)Dev containers
 
-A dev container runs Claude Code inside a Docker container that VS Code or a compatible editor manages, with your project mounted in. You can define your own with a `.devcontainer/` directory in your repository. The claude-code repository publishes an [example dev container](devcontainer.md) with a default-deny iptables firewall as a starting point. Copy it into your repository and adjust the firewall allowlist, base image, and pinned Claude Code version to fit your environment. Because the firewall blocks unapproved egress, a configuration like this supports running Claude Code with `--dangerously-skip-permissions` for unattended work.
+A dev container runs Claude Code inside a Docker container that VS Code or a compatible editor manages, with your project mounted in. You can define your own with a `.devcontainer/` directory in your repository. The claude-code repository publishes an [example dev container](devcontainer.md) with a default-deny iptables firewall as a starting point. Copy it into your repository and adjust the firewall allowlist, base image, and pinned Claude Code version to fit your environment.
 
 ## [](#custom-container)Custom container
 
@@ -156,7 +156,7 @@ A dedicated virtual machine provides the strongest separation, with its own kern
 
 ## [](#cloud-sessions)Cloud sessions
 
-A [cloud session](claude-code-on-the-web.md) runs in an isolated, Anthropic-managed virtual machine. A network proxy enforces a default allowlist, and a separate proxy holds your GitHub token outside the sandbox while issuing scoped credentials for repository access inside it. Sessions your organization routes to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) run on infrastructure you provision instead, where isolation, egress control, and git credentials are your deployment’s responsibility. Use this approach when you want full VM isolation without provisioning infrastructure yourself, or when you are delegating tasks from a device that does not have a local development environment. It requires:
+By default, a [cloud session](claude-code-on-the-web.md) runs its shell commands and file edits in an isolated, Anthropic-managed virtual machine. A network proxy enforces a default allowlist, and a separate proxy holds your GitHub token outside the sandbox while issuing scoped credentials for repository access inside it. Sessions your organization routes to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) run on infrastructure you provision instead, where isolation, egress control, and git credentials are your deployment’s responsibility. Use this approach when you want commands to run in a VM without provisioning infrastructure, or when you delegate tasks from a device with no local development environment. It requires:
 
 - **Subscription**: a Claude subscription
 - **GitHub**: a connected GitHub account to work in a GitHub repository. When you launch from the CLI with `--cloud`, you don’t need one if Claude Code [bundles and uploads your local repository](claude-code-on-the-web.md#send-local-repositories-without-github)
@@ -180,3 +180,9 @@ These pages cover configuration and policy details for the sandboxing approaches
 - [Security](../13-Enterprise-Admin/security.md): the full Claude Code security model
 - [Secure deployment](../05-Agent-SDK/agent-sdk-secure-deployment.md): isolation guidance for Agent SDK applications
 - [Settings](settings-reference.md#sandbox-settings): all sandbox configuration keys, including managed settings delivery
+
+
+Bash sandbox
+
+
+Cloud environments

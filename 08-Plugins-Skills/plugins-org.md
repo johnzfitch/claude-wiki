@@ -2,8 +2,8 @@
 title: "Manage Claude Code plugins for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/org"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-18T06:27:01Z"
-last_modified: "Wed, 18 Nov 2026 02:19:26 GMT"
+fetched_at: "2026-11-29T06:23:16Z"
+last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
 tags: ["claude-code", "containers", "plugins"]
 ---
 
@@ -118,7 +118,7 @@ To cover one repository’s contributors instead of your whole fleet, set `extra
 - **Interactive sessions**: Claude Code registers the marketplace only after the contributor accepts the [workspace trust dialog](../02-Claude-Code-CLI/permissions.md#what-runs-before-you-trust-a-folder) for that folder.
 - **[Non-interactive `-p` runs](../02-Claude-Code-CLI/headless.md)**: the entries apply only in a folder whose trust the user already accepted interactively, or whose `hasTrustDialogAccepted` flag you set in `~/.claude.json`.
 
-Setting `enabledPlugins` in the repository doesn’t install the plugin. Once the marketplace is registered, ask each contributor to run `claude plugin install <name>@<marketplace> --scope project`. Until they do, the `/plugin` **Errors** tab can show `Plugin "<name>" is enabled in project settings but isn't installed here` or [`not cached`](plugins-troubleshooting.md#plugin-not-cached-at). Contributors don’t need the install when a local `directory` or `file` marketplace lists the plugin with a [relative-path `source`](plugins-marketplace-reference.md#plugin-sources). If you use a local `directory` or `file` source with a relative path, the path resolves against your repository’s main checkout. When you run Claude Code from a git worktree, the path still points at the main checkout, so all worktrees share the same marketplace location. To roll out a bundle of plugins with dependencies, put the bundle plugin in `enabledPlugins`, as [Plugin dependencies](plugins-dependencies.md) describes.
+Setting `enabledPlugins` in the repository doesn’t install the plugin. Once the marketplace is registered, ask each contributor to run `claude plugin install <name>@<marketplace> --scope project`. Until they do, the `/plugin` **Errors** tab can show a line ending in [`isn't installed here`](plugins-troubleshooting.md#plugin-is-enabled-in-project-settings-but-isnt-installed-here). Contributors don’t need the install when a local `directory` or `file` marketplace lists the plugin with a [relative-path `source`](plugins-marketplace-reference.md#plugin-sources). If you use a local `directory` or `file` source with a relative path, the path resolves against your repository’s main checkout. When you run Claude Code from a git worktree, the path still points at the main checkout, so all worktrees share the same marketplace location. To roll out a bundle of plugins with dependencies, put the bundle plugin in `enabledPlugins`, as [Plugin dependencies](plugins-dependencies.md) describes.
 
 ### [](#when-each-surface-applies-the-plugin-keys)When each surface applies the plugin keys
 
@@ -128,7 +128,7 @@ The table shows when each kind of Claude Code session applies `extraKnownMarketp
 |:---|:---|:---|
 | Terminal, interactive | Applied at session start on every machine that receives the settings | `extraKnownMarketplaces` applied after trust; `enabledPlugins` applied at session start |
 | `-p` and CI | Applied at session start, with installs running in the background | `extraKnownMarketplaces` in trusted folders only; `enabledPlugins` applied |
-| Cloud sessions | In an Anthropic-hosted environment, only server-managed settings reach the session, which waits for them before it installs plugins. MDM policies and managed settings files stay on the user’s machine. For a self-hosted environment, see [Where and when a policy applies](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies) | See the **Cloud session** tab under [Install a plugin](discover-plugins.md#install-a-plugin) |
+| Cloud sessions | In an Anthropic-hosted environment, only server-managed settings reach the session, which waits for them before it installs plugins. MDM policies and managed settings files stay on the user’s machine. For a self-hosted environment, see [Where and when a policy applies](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies) | See [What carries over from your setup](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup) |
 
 In a `-p` or CI run, marketplaces and plugins install in the background, so a plugin can be missing from the first turn. Set `CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1` to make the run wait for the install before its first query.
 
@@ -302,7 +302,8 @@ Most organizations allow the official marketplace and their own, and register bo
       "source": { "source": "github", "repo": "anthropics/claude-plugins-official" }
     },
     "your-marketplace": {
-      "source": { "source": "github", "repo": "your-org/your-marketplace" }
+      "source": { "source": "github", "repo": "your-org/your-marketplace" },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": {
@@ -358,7 +359,8 @@ With any of these mechanisms, the stable group receives this setting:
 {
   "extraKnownMarketplaces": {
     "stable-tools": {
-      "source": { "source": "github", "repo": "your-org/stable-tools" }
+      "source": { "source": "github", "repo": "your-org/stable-tools" },
+      "autoUpdate": true
     }
   }
 }
@@ -370,7 +372,7 @@ The early-access group receives `latest-tools` instead. To set up the two market
 
 Marketplace owners can attach `relevance` signals to entries so Claude Code suggests the plugin when a project matches. Suggestions from a marketplace appear only when it’s registered on the user’s machine, you list its name in `pluginSuggestionMarketplaces` in managed settings, and you declare its source in the same policy. Declare the source either as the marketplace’s `extraKnownMarketplaces` entry or as an allowlist entry. The official marketplace needs only the name. See [Enable suggestions in managed settings](plugins-relevance.md#enable-suggestions-in-managed-settings).
 
-In a cloud session’s conversation, Claude can suggest plugins whether or not you set `pluginSuggestionMarketplaces`. To turn those suggestions off, see [Turn off plugin suggestions](../02-Claude-Code-CLI/claude-code-on-the-web.md#turn-off-plugin-suggestions).
+In a cloud session’s conversation or the desktop app’s Code tab, Claude can suggest plugins whether or not you set `pluginSuggestionMarketplaces`. To turn those suggestions off, see [Turn off plugin suggestions](../02-Claude-Code-CLI/claude-code-on-the-web.md#turn-off-plugin-suggestions).
 
 ## [](#audit-and-review)Audit and review
 
@@ -411,3 +413,9 @@ If plugin policy doesn’t behave as expected on a machine, check for these symp
 - [Manage mods for your organization](plugins-mods-admin.md): turn off or limit mods, the plugins that run JavaScript inside Claude Code
 - [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md): deliver these keys from the claude.ai admin console
 - [Troubleshoot plugins](plugins-troubleshooting.md#blocked-by-your-organization): the messages users see when policy blocks them
+
+
+Recommend plugins
+
+
+Manage mods for your organization

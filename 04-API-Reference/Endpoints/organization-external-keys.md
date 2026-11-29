@@ -2,7 +2,7 @@
 title: "External Keys - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/external_keys"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:20Z"
+fetched_at: "2026-11-26T06:25:44Z"
 tags: ["api"]
 ---
 
@@ -79,7 +79,7 @@ kms_arn: string
 
 
 
-Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key in your organization's AWS account.
+Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
 
 maxLength2048
 
@@ -195,8 +195,6 @@ ExternalKeyChangedErrorDetails object{ error_code }
 
 
 
-The external key changed while the request was validating it. Send the request again.
-
 error_code: "external_key_changed"
 
 
@@ -206,8 +204,6 @@ error_code: "external_key_changed"
 ExternalKeyInWorkspacePolicyErrorDetails object{ error_code }
 
 
-
-The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
 
 error_code: "external_key_in_workspace_policy"
 
@@ -233,8 +229,6 @@ ExternalKeyValidationFailedErrorDetails object{ error_code }
 
 
 
-The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
-
 error_code: "external_key_validation_failed"
 
 
@@ -244,8 +238,6 @@ error_code: "external_key_validation_failed"
 ExternalKeyValidationTimedOutErrorDetails object{ error_code }
 
 
-
-Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
 error_code: "external_key_validation_timed_out"
 
@@ -318,3 +310,85 @@ status: "failure" or "success"
 
 
 `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
+
+One of the following:
+
+"failure"
+
+
+
+"success"
+
+
+
+##### Errors
+
+
+
+"external_key_in_workspace_policy"⁠HTTP status 400
+
+
+
+The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
+
+
+
+details: [ExternalKeyInWorkspacePolicyErrorDetails](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_in_workspace_policy_error_details) { error_code }
+
+
+
+error_code: "external_key_in_workspace_policy"
+
+
+
+
+
+"external_key_validation_failed"⁠HTTP status 400
+
+
+
+The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
+
+
+
+details: [ExternalKeyValidationFailedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed_error_details) { error_code }
+
+
+
+error_code: "external_key_validation_failed"
+
+
+
+
+
+"external_key_validation_timed_out"⁠HTTP status 400
+
+
+
+Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
+
+
+
+details: [ExternalKeyValidationTimedOutErrorDetails](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_timed_out_error_details) { error_code }
+
+
+
+error_code: "external_key_validation_timed_out"
+
+
+
+
+
+"external_key_changed"⁠HTTP status 409
+
+
+
+The external key changed while the request was validating it. Send the request again.
+
+
+
+details: [ExternalKeyChangedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed_error_details) { error_code }
+
+
+
+error_code: "external_key_changed"

@@ -2,8 +2,8 @@
 title: "Claude Code on Microsoft Foundry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/microsoft-foundry"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:33Z"
-last_modified: "Tue, 17 Nov 2026 06:23:54 GMT"
+fetched_at: "2026-11-29T06:23:13Z"
+last_modified: "Sun, 29 Nov 2026 02:32:33 GMT"
 tags: ["claude-code"]
 ---
 
@@ -35,6 +35,13 @@ Copy pageCopy page
 Learn about configuring Claude Code through Microsoft Foundry, including setup, configuration, and troubleshooting.
 
 Copy pageCopy page
+
+This page covers setting up Microsoft Foundry for the Claude Code CLI.
+
+To use Microsoft Foundry in the **Code** tab of the Claude Desktop app, you or your administrator configures the app:
+
+- **Your organization installed the app**: ask your administrator to [configure it for Microsoft Foundry](https://claude.com/docs/third-party/claude-desktop/foundry)
+- **You install the app yourself**: follow the [single-machine setup steps](https://claude.com/docs/third-party/claude-desktop/installation#single-machine-setup) and enter the [connection and model values for Microsoft Foundry](https://claude.com/docs/third-party/claude-desktop/foundry#configure-the-app)
 
 ## [](#prerequisites)Prerequisites
 
@@ -124,7 +131,7 @@ Set `ANTHROPIC_FOUNDRY_RESOURCE` to the resource name alone, such as `my-resourc
 
 Pin specific model versions for every deployment. Without pinning, model aliases such as `sonnet` and `opus` resolve to Claude Code’s built-in default for Microsoft Foundry. That default can lag the newest release and may not yet be available in your account.When your resource has no deployment for the default, Claude Code switches to an older model or the request fails. A switch shows a message that starts with `Switched to <fallback> because <model> is not available`. When you create Azure deployments, select a specific model version rather than “auto-update to latest.”
 
-Set the model variables to match the deployment names you created in step 1. Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias on Microsoft Foundry resolves to Opus 4.6. Set it to the ID of a newer Opus model, such as Opus 4.8:
+Set the model variables to match the deployment names you created in step 1. Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias on Microsoft Foundry resolves to Opus 5.5. Before v2.1.332 it resolves to Opus 4.6. Set the variable to the ID of the Opus model you deployed, such as Opus 4.8:
 
 ```python
 export ANTHROPIC_DEFAULT_OPUS_MODEL='claude-opus-4-8'
@@ -148,7 +155,7 @@ With the environment variables set, start Claude Code from your project director
 claude
 ```
 
-Claude Code reads `CLAUDE_CODE_USE_FOUNDRY` and the other Microsoft Foundry variables from the environment and connects to your Azure resource on the first prompt. Unlike Amazon Bedrock and Google Cloud’s Agent Platform, Microsoft Foundry has no interactive setup wizard, so the environment variables in steps 3 and 4 are the only configuration path. To verify your setup, run `/status` inside Claude Code. The API provider line shows `Microsoft Foundry`, along with the resource name or base URL you configured.
+Claude Code reads `CLAUDE_CODE_USE_FOUNDRY` and the other Microsoft Foundry variables from the environment and connects to your Azure resource on the first prompt. Unlike Amazon Bedrock and Google Cloud’s Agent Platform, Microsoft Foundry has no interactive setup wizard. To verify your setup, run `/status` inside Claude Code. The API provider line shows `Microsoft Foundry`, along with the resource name or base URL you configured.
 
 ## [](#azure-rbac-configuration)Azure RBAC configuration
 
@@ -187,3 +194,9 @@ If requests fail with repeated connection errors on the first prompt:
 - [Microsoft Foundry documentation](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry)
 - [Microsoft Foundry models](https://ai.azure.com/explore/models)
 - [Microsoft Foundry pricing](https://azure.microsoft.com/en-us/pricing/details/ai-foundry/)
+
+
+Google Cloud's Agent Platform
+
+
+Network configuration

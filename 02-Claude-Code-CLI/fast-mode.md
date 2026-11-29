@@ -2,8 +2,8 @@
 title: "Speed up responses with fast mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/fast-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-15T06:23:18Z"
-last_modified: "Sat, 14 Nov 2026 19:07:38 GMT"
+fetched_at: "2026-11-25T06:24:36Z"
+last_modified: "Wed, 25 Nov 2026 06:23:38 GMT"
 tags: ["claude-code", "search"]
 ---
 
@@ -243,10 +243,16 @@ Fast mode for Claude Opus 5 and Claude Opus 4.8 is a research preview feature, w
 - Availability and pricing are subject to change
 - The underlying API configuration may evolve
 
-Report issues or feedback through your usual Anthropic support channels.
+Report issues or feedback through Anthropic support.
 
 ## [](#see-also)See also
 
 - [Model configuration](model-config.md): switch models and adjust effort levels
 - [Manage costs effectively](../17-Billing-Plans/costs.md): track token usage and reduce costs
 - [Status line configuration](statusline.md): display model and context information
+
+
+Model configuration
+
+
+Escalate hard decisions with the advisor tool

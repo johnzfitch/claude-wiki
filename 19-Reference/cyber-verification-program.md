@@ -2,7 +2,7 @@
 title: "Expanding the Cyber Verification Program \\ Anthropic"
 source_url: "https://www.anthropic.com/news/cyber-verification-program"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:07Z"
+fetched_at: "2026-11-19T06:23:51Z"
 tags: ["news-research"]
 ---
 
@@ -12,31 +12,27 @@ tags: ["news-research"]
 - [02Giving defenders the advantage](#giving-defenders-the-advantage)
 - [03Apply for access](#apply-for-access)
 
-- Published
+Published  
+Oct 6, 2026
 
-  Oct 6, 2026
+[Announcements](announcements.md)
 
-- Category
+Topics  
+- [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
+- [Access](https://www.anthropic.com/search?topic=access)
+- [Safeguards](https://www.anthropic.com/search?topic=safeguards)
+- [Safety evaluations](https://www.anthropic.com/search?topic=safety-evaluations)
+- [Red teaming](https://www.anthropic.com/search?topic=red-teaming)
 
-  [Announcements](announcements.md)
-
-- Topics
-
-  - [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
-  - [Access](https://www.anthropic.com/search?topic=access)
-  - [Safeguards](https://www.anthropic.com/search?topic=safeguards)
-  - [Safety evaluations](https://www.anthropic.com/search?topic=safety-evaluations)
-  - [Red teaming](https://www.anthropic.com/search?topic=red-teaming)
-
-  See more...
+See more...
 
 Related articles
 
 - Frontier Red Team
 
-  Mar 19, 2025
+  Oct 27, 2026
 
-  [Progress from our Frontier Red Team](research-strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.md)
+  [Discovering and exploiting vulnerabilities in critical, real-world software with Claude](discovering-vulnerabilities-with-claude.md)
 
 [View more](https://www.anthropic.com/search?topic=cybersecurity)
 
@@ -44,7 +40,7 @@ We’re launching a new, expanded version of our Cyber Verification Program (CVP
 
 Cybersecurity is inherently dual use: the same capabilities that enable a security team to find and fix a vulnerability can also help a malicious actor exploit it. For this reason, our generally available models, such as [Claude Opus 5.5](../15-Claude-AI-Features/claude-opus-5-5.md), [Claude Fable 5.1](../15-Claude-AI-Features/claude-fable-and-mythos-5-1.md)*,* and [Claude Sonnet 5.5](../15-Claude-AI-Features/claude-sonnet-5-5.md)*,* have conservative cyber safeguards that block most cyber work. This is intended to limit the harmful activities malicious actors can carry out using our models, while we continue to work to reduce false positives for secure coding.
 
-But defenders also need access to the best tools and most powerful capabilities to secure their systems. For the past six months, we’ve enabled trusted access through two programs: [Project Glasswing](../22-Safety-Policy/glasswing.md) and the [CVP](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md). The former gave a group of organizations securing the most critical software access to Claude Mythos; the latter gave vetted security teams access to reduced safeguards on Claude Opus and Claude Sonnet models.
+But defenders also need access to the best tools and most powerful capabilities to secure their systems. For the past six months, we’ve enabled trusted access through two programs: [Project Glasswing](../22-Safety-Policy/glasswing.md) and the [CVP](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). The former gave a group of organizations securing the most critical software access to Claude Mythos; the latter gave vetted security teams access to reduced safeguards on Claude Opus and Claude Sonnet models.
 
 Now, we’re integrating these programs into one expanded offering, designed to give more security organizations access to the capabilities they need to protect their systems.
 
@@ -60,9 +56,11 @@ We expect many organizations conducting defensive cybersecurity work to qualify 
 
 Given the increased eligibility requirements and security controls, we expect applications in this tier to take a few weeks to review. Qualifying organizations will be enrolled in the Defense Access tier while we review their Red Team Access applications. Currently, this tier is for organizations only; individual researchers are not eligible.
 
-**Specialized Access**, which has the fewest cyber blocks, is reserved for a limited set of verified organizations that are authorized to test safety systems that could impact people’s lives or disrupt markets, such as flight operating systems, power grids, telecom networks, interbank transfer infrastructure, and government administrative networks.
+**Specialized Access**, which has the fewest cyber blocks, is reserved for a limited set of verified organizations dedicated to red-teaming systemically important infrastructure whose failure could impact people’s lives or disrupt markets, such as flight operating systems, power grids, telecom networks, interbank transfer infrastructure, and government administrative networks. Organizations in this tier can conduct authorized penetration testing and red-teaming of this infrastructure, as well as research into the highest-severity techniques.
 
-For this tier, we currently review every organization in depth in collaboration with the US government. Existing members of Project Glasswing will transition to this tier and do not require reapproval for current models.
+Most critical infrastructure organizations can do their security work with Defense or Red Team Access. Operating critical infrastructure doesn’t, by itself, qualify an organization for Specialized Access; applicants must show that they’re authorized to test this type of infrastructure and describe the work they can’t do with Red Team Access. Like Red Team Access, this tier is available only on Enterprise and API plans.
+
+We currently review every application for this tier in depth, in collaboration with the US government, so reviews take longer than they do for Red Team Access. Organizations that qualify for a lower tier will receive access to that tier while we complete our review. Existing members of Project Glasswing will transition to Specialized Access and won’t need to be reapproved for current models.
 
 Our generally available models can continue to be used for tasks such as code review, patching known issues, vulnerability finding in owned source code, and triage of security alerts.
 
@@ -96,4 +94,6 @@ Interested organizations can [apply to CVP here](https://portal.anthropic.com/pr
 
 CVP is available on the Claude Platform, Google Cloud’s Vertex AI, and Microsoft Foundry. CVP is only available on Amazon Bedrock for customers eligible for [Enterprise Frontier Safeguards](enterprise-frontier-safeguards.md).
 
-If you’re blocked on work you think your tier should allow, you can [report it here](https://claude.com/form/cyber-block-false-positive-report-cvp-rejection-appeal). Full details on each tier can be found in our [Help Center](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md).
+If you’re blocked on work you think your tier should allow, you can [report it here](https://claude.com/form/cyber-block-false-positive-report-cvp-rejection-appeal). Full details on each tier can be found in our [Help Center](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet).
+
+*Updated November 18, 2026, to reflect changes to plan availability for Red Team Access and Specialized Access, and to clarify who qualifies for Specialized Access.*

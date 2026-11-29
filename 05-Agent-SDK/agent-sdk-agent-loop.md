@@ -2,8 +2,8 @@
 title: "How the agent loop works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/agent-loop"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-17T06:24:41Z"
-last_modified: "Tue, 17 Nov 2026 03:13:43 GMT"
+fetched_at: "2026-11-20T06:25:27Z"
+last_modified: "Fri, 20 Nov 2026 02:54:36 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk"]
 ---
 
@@ -195,11 +195,11 @@ On the [models that don’t get the task-tracking tools](agent-sdk-todo-tracking
 
 Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute. Use these options to auto-approve tools, block tools, and set the permission mode:
 
-- **`allowed_tools` / `allowedTools`** auto-approves listed tools. A read-only agent with `["Read", "Glob", "Grep"]` in its allowed tools list runs those tools without prompting, apart from reads from [network paths](../02-Claude-Code-CLI/permissions.md#network-paths). Tools not listed are still available, and calls to them that need approval fall through to the permission mode and `canUseTool`.
+- **`allowed_tools` / `allowedTools`** auto-approves listed tools. An agent with `["Read", "Glob", "Grep"]` in its allowed tools list runs those tools without prompting, with exceptions such as reads from [network paths](../02-Claude-Code-CLI/permissions.md#network-paths). Tools not listed are still available, and calls to them that need approval fall through to the permission mode and `canUseTool`.
 - **`disallowed_tools` / `disallowedTools`** blocks listed tools, regardless of other settings. See [Permissions](agent-sdk-permissions.md) for the order that rules are checked before a tool runs.
 - **`permission_mode` / `permissionMode`** controls how much human oversight you want. The SDK evaluates the active mode together with your allow and deny rules in a fixed order, described in [How permissions are evaluated](agent-sdk-permissions.md#how-permissions-are-evaluated). See [Permission mode](#permission-mode) for available modes.
 
-You can also scope individual tools with rules like `"Bash(npm *)"` to allow only specific commands. See [Permissions](agent-sdk-permissions.md) for the full rule syntax. When a tool is denied, Claude receives a rejection message as the tool result and typically attempts a different approach or reports that it couldn’t proceed.
+You can also scope individual tools with rules like `"Bash(npm *)"` to auto-approve specific commands. See [Permissions](agent-sdk-permissions.md) for the full rule syntax. When a tool is denied, Claude receives a rejection message as the tool result and typically attempts a different approach or reports that it couldn’t proceed.
 
 ### [](#parallel-tool-execution)Parallel tool execution
 

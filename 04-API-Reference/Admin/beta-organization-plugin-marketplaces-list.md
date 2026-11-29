@@ -2,7 +2,7 @@
 title: "List Plugin Marketplaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:18Z"
+fetched_at: "2026-11-26T06:25:32Z"
 tags: ["api"]
 ---
 
@@ -317,6 +317,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -616,6 +624,10 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -643,6 +655,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

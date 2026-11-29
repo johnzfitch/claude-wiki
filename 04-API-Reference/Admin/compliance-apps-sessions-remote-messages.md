@@ -2,7 +2,7 @@
 title: "Messages - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/messages"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-15T06:24:19Z"
+fetched_at: "2026-11-23T06:25:39Z"
 tags: ["api"]
 ---
 
@@ -34,7 +34,7 @@ API version 2026-10-21
 
 GET/v1/compliance/apps/sessions/remote/{claude_remote_session_id}/messages
 
-Retrieve one remote session's transcript: user prompts, assistant responses, and tool calls and results. Thinking blocks and images are not included.
+Retrieve one remote session's transcript: user prompts, assistant responses, and tool calls and results. Thinking blocks and images are not included. Some notes for the assistant that Claude's apps add to a user's message, without showing them to the user, are withheld: such a `text` block is returned empty with `added_as_context: true`. Other added text is returned in full.
 
 ##### Models
 

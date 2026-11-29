@@ -2,7 +2,7 @@
 title: "Restrict web search and web fetch domains - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-15T06:23:32Z"
+fetched_at: "2026-11-23T06:25:47Z"
 tags: ["agents", "api", "search"]
 ---
 
@@ -30,7 +30,7 @@ Web domain restrictions
 [Cloud platforms](#feature-availability)  
 - Claude API
 - Claude Platform on AWS[\* Beta](#availability-beta-on-claude-platform-aws)
-- Claude Models on Google Cloud[\* Beta](#availability-beta-on-claude-platform-gcp)Anthropic managed
+- Claude Models on Google CloudAnthropic managed
 
 Usage differs by product
 
@@ -312,16 +312,13 @@ Models
 
 Claude Models on Google Cloud (Anthropic managed)
 
-Status  
-Beta
-
-API  
-- Managed Agents
-
-Beta header  
-Requires
-
-managed-agents-2026-04-01
+APIs  
+- Messages API
+- 
+  Managed Agents
+  Beta
+  requires
+  managed-agents-2026-04-01
 
 Models  
 - All models

@@ -2,9 +2,9 @@
 title: "Mods overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/overview"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-13T06:32:47Z"
-last_modified: "Fri, 13 Nov 2026 06:21:44 GMT"
-tags: ["claude-code", "plugins"]
+fetched_at: "2026-11-25T06:24:47Z"
+last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
+tags: ["claude-code", "hooks", "mcp", "plugins", "skills"]
 ---
 
 ## On this page
@@ -26,6 +26,7 @@ Back to top
 - [Control mods for your organization](#control-mods-for-your-organization)
 - [Compare mods, settings hooks, skills, and MCP servers](#compare-mods-settings-hooks-skills-and-mcp-servers)
 - [Mods built into Claude Code](#mods-built-into-claude-code)
+  - [Check the charts mod requirements](#check-the-charts-mod-requirements)
   - [Read the source of built-in mods](#read-the-source-of-built-in-mods)
 - [Next steps](#next-steps)
 
@@ -39,29 +40,23 @@ Add panes, commands, and tool call rules to Claude Code with a mod. See what a m
 
 Copy pageCopy page
 
-A mod is a [plugin](plugins-overview.md) that changes how Claude Code looks and behaves. It’s made of JavaScript or TypeScript event handlers: Claude Code calls one when an event happens, such as a tool call, a submitted prompt, or a part of the interface being drawn, and the handler can watch the event, change it, or take it over. Use a mod to add a feature of your own to Claude Code, such as a pane that charts how full your context is after each request. For the files in a mod and a complete example, see [How a mod works](#how-a-mod-works).
+A mod is a [plugin](plugins.md) that changes how Claude Code looks and behaves. It’s made of JavaScript or TypeScript event handlers: Claude Code calls one when an event happens, such as a tool call, a submitted prompt, or a part of the interface being drawn, and the handler can watch the event, change it, or take it over. Use a mod to add a feature of your own to Claude Code, such as a pane that charts how full your context is after each request. For the files in a mod and a complete example, see [How a mod works](#how-a-mod-works).
 
 Claude Code’s existing [hooks](../07-Hooks/hooks.md) also run on events, as a shell command, HTTP request, or prompt you configure in a settings file. A mod’s handlers are functions that run inside Claude Code instead. Claude Code calls both kinds hooks: on these pages, “hook” means a mod’s handler, and the settings-file kind is a “settings hook”.
 
-
-[​](#what-a-mod-can-do)
-
-What a mod can do
+## [](#what-a-mod-can-do)What a mod can do
 
 Settings hooks, skills, status lines, and MCP servers work from outside Claude Code: each one runs a script, or gives Claude text or tools. A mod runs inside Claude Code, so it can do things they can’t:
 
 - **Draw an interface you can use**: a pane beside the transcript or a band above the prompt, with tabs, buttons, and text fields. See [Draw in the interface](plugins-mods-interface.md).
-- **Redraw Claude Code’s own interface**: replace or restyle parts Claude Code draws itself, such as a tool call’s row, the spinner, or the dialog Claude asks questions in. See [Change what Claude Code already draws](plugins-mods-interface.md#change-what-claude-code-already-draws).
+- **Redraw Claude Code’s interface**: replace or restyle parts Claude Code draws itself, such as a tool call’s row or the spinner. See [Change what Claude Code already draws](plugins-mods-interface.md#change-what-claude-code-already-draws).
 - **Step into a tool call or a request**: for example, hold a tool call while you ask the user a question, answer it without running the tool, or send one request to a different model. See [Guard or change a tool call](plugins-mods-events.md#guard-or-change-a-tool-call) and [Follow a turn](plugins-mods-events.md#follow-a-turn).
 - **Run your own code on a command**: a `/command` that runs your function at once, with no Claude turn, even while Claude is working. See [Add a command or a tool](plugins-mods-api.md#add-a-command-or-a-tool).
 - **Share data between hooks**: a mod’s hooks share the variables in its file, so what one hook records, another can show. For example, one hook can count tool calls while another shows the count beside the spinner, or one can read each request’s token usage while another charts it in a pane. See [React to events](plugins-mods-events.md).
 
 Mods work in the Claude Code CLI, the Code tab of the Claude Desktop app, and the VS Code extension. See [Where mods run](#where-mods-run) for how they behave elsewhere, such as in `claude -p` and cloud sessions. If a settings hook, a skill, or an MCP server already does what you need, [compare them](#compare-mods-settings-hooks-skills-and-mcp-servers) before you write a mod. To manage mods for an organization, see [Manage mods for your organization](plugins-mods-admin.md).
 
-
-[​](#get-a-mod)
-
-Get a mod
+## [](#get-a-mod)Get a mod
 
 To start with a mod:
 
@@ -69,10 +64,7 @@ To start with a mod:
 - **Make one**: describe what you want in a Claude Code session, and Claude writes the mod. See [Ask Claude for a mod](plugins-mods-create.md#ask-claude-for-a-mod). To learn how a mod’s code works, [write one yourself](plugins-mods-create.md#write-a-mod-yourself).
 - **Install one**: see [Install or update a mod](#install-or-update-a-mod), or [try a sample mod](#try-a-sample-mod)
 
-
-[​](#install-or-update-a-mod)
-
-Install or update a mod
+### [](#install-or-update-a-mod)Install or update a mod
 
 A mod is code that runs with your permissions. It can read and write your files, start processes, and make network requests. Install mods only from authors and marketplaces you trust. See [Decide whether to trust a mod](#decide-whether-to-trust-a-mod).
 
@@ -81,12 +73,9 @@ A mod installs as a plugin, from a marketplace. Give the plugin’s name, an `@`
 - In a Claude Code session, run `/plugin install token-chart@your-org`.
 - In your shell, run `claude plugin install token-chart@your-org`.
 
-[Install plugins](discover-plugins.md) covers marketplaces, scopes, the VS Code extension and the Desktop app, and [keeping plugins updated](discover-plugins.md#keep-plugins-updated), all of which apply to a plugin that contains a mod without changes. If you install or update a mod from your shell while a session is open, run `/reload-plugins` in that session to load it. Otherwise it loads the next time you start Claude Code.
+[Install plugins](discover-plugins.md) covers marketplaces, scopes, the VS Code extension and the Desktop app, and [keeping plugins updated](discover-plugins.md#keep-plugins-updated). If you install or update a mod from your shell while a session is open, run `/reload-plugins` in that session to load it. Otherwise it loads the next time you start Claude Code.
 
-
-[​](#try-a-sample-mod)
-
-Try a sample mod
+### [](#try-a-sample-mod)Try a sample mod
 
 Anthropic shares sample mods in the [`claude-code/mods` directory of the `claude-code-playground` repository](https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods). Each one is a complete plugin, and its README says how it was built. The repository shares them as they are, without support.
 
@@ -96,17 +85,11 @@ Anthropic shares sample mods in the [`claude-code/mods` directory of the `claude
 
 A sample mod runs with your permissions. To see what one does before you load it, [list its hooks and calls](#list-what-a-mod-does-before-you-install-one). To try one, clone the repository and [load the mod’s directory for one session](plugins-create.md#load-a-directory-or-archive-for-one-session) with `--plugin-dir`. To confirm the mod loaded, [check which mods the session loaded](#see-which-mods-a-session-loaded). To keep one, [add the clone’s `claude-code/mods` directory as a marketplace](discover-plugins.md#add-a-marketplace), then install the mod from `claude-code-playground-mods`. The marketplace points at your clone, so the mod stops loading if you move or delete it.
 
-
-[​](#decide-whether-to-trust-a-mod)
-
-Decide whether to trust a mod
+## [](#decide-whether-to-trust-a-mod)Decide whether to trust a mod
 
 A mod is code that runs with your permissions, inside Claude Code. Install mods only from authors and [marketplaces you trust](plugins-security.md).
 
-
-[​](#what-a-mod-can-reach)
-
-What a mod can reach
+### [](#what-a-mod-can-reach)What a mod can reach
 
 A mod runs with your permissions, so before you install one, know what it has access to. Once it loads, a mod can:
 
@@ -119,10 +102,7 @@ A mod runs with your permissions, so before you install one, know what it has ac
 
 Mods aren’t sandboxed. If you turn on [sandboxing](../02-Claude-Code-CLI/sandboxing.md), the sandbox isolates the Bash commands Claude runs, and a process that a mod starts runs outside it. A mod can approve [many tool calls](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods) that your `deny` or `ask` rules or your `PreToolUse` hooks would stop, unless the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) prevents it. With the guard loaded, by default a user’s mod can’t do this. In a local terminal session, `cc-plugin-sec-default` on the **Installed** tab of `/plugin` means the guard is loaded. A mod can restyle much of Claude Code’s interface, but not the permission prompt. It can’t change what a prompt shows you.
 
-
-[​](#list-what-a-mod-does-before-you-install-one)
-
-List what a mod does before you install one
+### [](#list-what-a-mod-does-before-you-install-one)List what a mod does before you install one
 
 Before you install a mod, you can list which events it handles and what it asks Claude Code to do, such as read a file or make a network request, without running it. Get the plugin’s files first, for example by cloning its repository. Then, in your shell, run `claude plugin validate` on the plugin’s directory:
 
@@ -132,10 +112,7 @@ claude plugin validate ./some-mod
 
 The `hooks:` and `calls:` lines in the output list the events the mod handles and what it asks Claude Code to do. [Review what a mod can do](plugins-mods-admin.md#review-what-a-mod-can-do) shows the output and which calls to look for.
 
-
-[​](#turn-mods-on-or-off)
-
-Turn mods on or off
+## [](#turn-mods-on-or-off)Turn mods on or off
 
 Mods are on by default. In the terminal, use Claude Code v2.1.287 or later. The Desktop app includes its own copy of Claude Code, and mods work there from v2.1.286. Check the version in the place you use mods:
 
@@ -152,19 +129,13 @@ If you use Claude Code through an organization, an administrator can also limit 
 
 If you set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS` during early access, remove it. Claude Code v2.1.287 and later ignores it, so setting it to `0` doesn’t keep mods off.
 
-
-[​](#see-which-mods-a-session-loaded)
-
-See which mods a session loaded
+### [](#see-which-mods-a-session-loaded)See which mods a session loaded
 
 To see which mods a terminal session loaded, run `/plugin` at the Claude Code prompt. A dim line under the tabs gives the count and the names, such as `1 mod active · first-mod`. If a mod you installed isn’t named there, see [Find out why a mod does nothing](plugins-mods-troubleshoot.md#find-out-why-a-mod-does-nothing).
 
+## [](#how-a-mod-works)How a mod works
 
-[​](#how-a-mod-works)
-
-How a mod works
-
-A mod is a [plugin](plugins-overview.md) whose code registers event handlers, called hooks. Claude Code runs a hook when its event happens, such as when Claude calls a tool or when the spinner is drawn. A small mod has three files:
+A mod is a [plugin](plugins.md) whose code registers event handlers, called hooks. Claude Code runs a hook when its event happens, such as when Claude calls a tool or when the spinner is drawn. A small mod has three files:
 
 ```python
 first-mod/
@@ -213,10 +184,7 @@ The file registers two hooks, and both use the `calls` variable at the top:
 
 This recording shows the mod at work. Watch the spinner line above the prompt box: while Claude lists a directory and reads two files, it reads `Thinking · tool calls: 1…`, then `2…`, then `3…`.
 
-
-[​](#what-a-hook-can-do-with-an-event)
-
-What a hook can do with an event
+### [](#what-a-hook-can-do-with-an-event)What a hook can do with an event
 
 Claude Code runs your hook before it acts on the event, so the hook decides what happens next. It can:
 
@@ -226,36 +194,28 @@ Claude Code runs your hook before it acts on the event, so the hook decides what
 
 To do anything outside its own code, such as draw, add a command, call a model, read a file, start a process, or make a network request, a hook calls the mods API. A hook has no other way to do those things, which is why Claude Code can [list what a mod does](#list-what-a-mod-does-before-you-install-one) before you install it. For the code behind each choice, see [React to events](plugins-mods-events.md#how-a-hook-handles-an-event). For what a hook can call, see [Use the mods API](plugins-mods-api.md).
 
+### [](#where-mods-run)Where mods run
 
-[​](#where-mods-run)
-
-Where mods run
-
-A mod’s hooks run in every kind of session that loads the plugin, whichever provider serves the model, including Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry. Drawing is narrower: what a mod draws appears in the terminal, the Desktop app, and the VS Code extension. This table lists each place you might run Claude Code:
+A mod’s hooks run whichever provider serves the model, including Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry. This table lists each place you might run Claude Code:
 
 | Where you run Claude Code | Hooks run | What the mod draws appears |
 |:---|:---|:---|
 | `claude` in a terminal, including an editor’s integrated terminal and the JetBrains plugin | Yes | Yes |
-| The Code tab of the Desktop app, except in a WSL session | Yes | Yes, except elements the [elements table](plugins-mods-reference.md#elements) marks terminal-only |
+| The Code tab of the Desktop app, except in a WSL or SSH session | Yes | Yes, except elements the [elements table](plugins-mods-reference.md#elements) marks terminal-only |
 | A [WSL session](../16-Mobile-Desktop/desktop-wsl.md) in the Desktop app | No, because plugins aren’t available in WSL sessions | No |
+| An [SSH session](../16-Mobile-Desktop/desktop.md#ssh-sessions) in the Desktop app, for a mod installed only on your computer | No, because Desktop doesn’t copy its hooks to the remote machine | No |
 | The VS Code extension’s chat panel | Yes | Yes, with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. The [render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-reference.md#elements) tables mark what the panel draws. |
 | `claude -p` and the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) | Yes | No |
 | [Remote Control](../02-Claude-Code-CLI/remote-control.md) from claude.ai or the mobile app | Yes, in the session on your machine | In the terminal on your machine |
-| A [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) | Yes, for a plugin that [reaches the cloud session](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup) | No |
+| A [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) | Yes, for a plugin that [reaches the cloud session](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup) | Not in every session |
 
 A mod that draws can check which app it’s running in, and fall back to a line in the transcript or a command’s text reply where nothing draws.
 
-
-[​](#control-mods-for-your-organization)
-
-Control mods for your organization
+## [](#control-mods-for-your-organization)Control mods for your organization
 
 Administrators decide whether mods run and which ones, through [managed settings](../13-Enterprise-Admin/managed-settings.md). [Manage mods for your organization](plugins-mods-admin.md) covers what happens by default, how to review a mod, and how to enforce a policy with a mod of your own.
 
-
-[​](#compare-mods-settings-hooks-skills-and-mcp-servers)
-
-Compare mods, settings hooks, skills, and MCP servers
+## [](#compare-mods-settings-hooks-skills-and-mcp-servers)Compare mods, settings hooks, skills, and MCP servers
 
 Mods, settings hooks, skills, and MCP servers overlap. This table shows what each one is and when to pick it.
 
@@ -269,10 +229,7 @@ Mods, settings hooks, skills, and MCP servers overlap. This table shows what eac
 
 Each of the others has its own page: [Hooks](../07-Hooks/hooks.md), [Skills](skills.md), and [MCP](../06-MCP-Tools/General/mcp.md). A plugin can hold all of them, so a mod can ship in the same plugin as a skill and an MCP server.
 
-
-[​](#mods-built-into-claude-code)
-
-Mods built into Claude Code
+## [](#mods-built-into-claude-code)Mods built into Claude Code
 
 Some of Claude Code’s own features are mods. To see the ones your session has, run `/plugin` at the Claude Code prompt and go to the **Installed** tab, which lists them under **Built-in**. You can’t update or uninstall a built-in mod. The [`mods active` line](#see-which-mods-a-session-loaded) omits built-in mods. This table lists some of the **Built-in** entries by the name `/plugin` shows:
 
@@ -284,13 +241,19 @@ Some of Claude Code’s own features are mods. To see the ones your session has,
 | `cc-plugin-sec-default` | Guards what your organization manages from the mods a user installs | [Where the guard loads](plugins-mods-admin.md#know-what-happens-by-default) | You can’t. An administrator [sets the order](plugins-mods-admin.md#install-your-organizations-mods) in managed settings |
 | `cc-plugin-telemetry` | Sends the analytics records that Claude Code and its built-in mods log | Wherever Claude Code’s own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](../02-Claude-Code-CLI/env-vars.md) |
 | `cc-plugin-you-should-know` | [You should know](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions): a side agent shows a note above the prompt when it finds something you might have missed | Off until you [turn it on](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions) | Disable it in `/plugin` |
+| `cc-plugin-easel` | Gives Claude a tool for drawing charts, and draws a chart automatically under MCP results in a supported time-series format, such as a Prometheus range query result | Sessions that meet its [requirements](#check-the-charts-mod-requirements) | Disable it in `/plugin`. To stop only the automatic charts, turn off **Auto charts** in `/config`. |
 
-For a **Built-in** plugin that isn’t in the table, [open its details in `/plugin`](discover-plugins.md#manage-installed-plugins) to read what it does or to disable it. The settings and flags that stop installed mods, such as `disableAllHooks`, `--bare`, and `--safe-mode`, don’t stop built-in mods.
+For a **Built-in** plugin that isn’t in the table, [open its details in `/plugin`](discover-plugins.md#manage-installed-plugins) to read what it does. The settings and flags that stop installed mods, such as `disableAllHooks`, `--bare`, and `--safe-mode`, don’t stop built-in mods.
 
+### [](#check-the-charts-mod-requirements)Check the charts mod requirements
 
-[​](#read-the-source-of-built-in-mods)
+If `cc-plugin-easel` isn’t in `/plugin`, check its requirements, which include these:
 
-Read the source of built-in mods
+- **Sign-in**: a claude.ai subscription
+- **Version**: Claude Code v2.1.321 or later. Team and Enterprise require v2.1.326 or later.
+- **Platform**: macOS or Linux outside WSL
+
+### [](#read-the-source-of-built-in-mods)Read the source of built-in mods
 
 The source of some of these mods is public in the [`mods` directory of the Claude Code repository](https://github.com/anthropics/claude-code/tree/main/mods). Each one is a complete plugin with its hooks module and tests:
 
@@ -299,10 +262,7 @@ The source of some of these mods is public in the [`mods` directory of the Claud
 - [`sec-default`](https://github.com/anthropics/claude-code/tree/main/mods/sec-default): the guard described in [Know what happens by default](plugins-mods-admin.md#know-what-happens-by-default), a model for a mod that enforces policy
 - [`telemetry`](https://github.com/anthropics/claude-code/tree/main/mods/telemetry): adds methods that other mods can call, and ships their types
 
-
-[​](#next-steps)
-
-Next steps
+## [](#next-steps)Next steps
 
 - [Create a mod](plugins-mods-create.md): build one that counts tool calls, shows the count beside the spinner, and adds a command, and learn the edit and reload loop
 - [Draw in the interface](plugins-mods-interface.md): panes, the band above the prompt, buttons, text fields, and state
@@ -312,3 +272,9 @@ Next steps
 - [Troubleshoot a mod](plugins-mods-troubleshoot.md): the reasons a mod does nothing, and the debug log
 - [Manage mods for your organization](plugins-mods-admin.md): defaults, managed settings, reviewing a mod, and policy mods
 - [Mods reference](plugins-mods-reference.md): events, methods, elements, and limits
+
+
+Recommend from your CLI
+
+
+Create a mod

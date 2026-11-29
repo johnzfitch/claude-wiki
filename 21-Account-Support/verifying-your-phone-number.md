@@ -2,20 +2,18 @@
 title: "Verify your phone number | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8287232-verifying-your-phone-number"
 category: "21-Account-Support"
-fetched_at: "2026-11-18T06:28:14Z"
+fetched_at: "2026-11-29T06:23:42Z"
 tags: ["account"]
 ---
 
 # Verify your phone number
-
-August 17, 2026
 
 
 When you first create a Claude account, you’ll be asked to enter your phone number from a **[supported location](../15-Claude-AI-Features/where-can-i-access-claude.md)** to receive a verification code via text message. Once you receive the text message with the code, type it into the box and click "Verify code." This will complete the verification and account creation process and allow you to start chatting with Claude.
 
 ## Why do I need to verify my phone number?
 
-Verifying your phone number helps us prevent spam and abuse. Your phone number is only used for account verification and not for any other purposes.
+Verifying your phone number helps us prevent spam and abuse. The phone number you verify at sign-up is used for account verification and protection. If you turn on two-step verification by text message, we text the number you set up for it: verification codes when you set it up and when you sign in.
 
 ## What happens during phone verification?
 

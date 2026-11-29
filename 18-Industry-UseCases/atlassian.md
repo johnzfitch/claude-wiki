@@ -2,7 +2,7 @@
 title: "Atlassian Claude and Google Cloud case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/atlassian"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:28:46Z"
+fetched_at: "2026-11-29T06:24:53Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -97,10 +97,10 @@ Where Atlassian takes this next rests on two problems it wants to keep solving f
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### Rocket Money on building agents that fix their own code

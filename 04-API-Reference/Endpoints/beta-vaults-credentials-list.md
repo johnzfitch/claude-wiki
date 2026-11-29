@@ -2,7 +2,7 @@
 title: "List Credentials - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/vaults/credentials/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:34:29Z"
+fetched_at: "2026-11-28T06:36:01Z"
 tags: ["api"]
 ---
 
@@ -271,6 +271,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -522,6 +534,10 @@ curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -551,6 +567,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

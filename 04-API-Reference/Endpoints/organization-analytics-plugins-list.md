@@ -2,7 +2,7 @@
 title: "Get Plugin Usage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics/plugins/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:49Z"
+fetched_at: "2026-11-28T06:35:16Z"
 tags: ["api"]
 ---
 
@@ -277,6 +277,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/plugins \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -310,6 +314,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

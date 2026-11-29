@@ -2,7 +2,7 @@
 title: "Citations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/citations"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:27Z"
+fetched_at: "2026-11-28T06:35:56Z"
 tags: ["api"]
 ---
 
@@ -31,12 +31,7 @@ Feature of
 - Managed Agents Not supported
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 [Data handling](#feature-data-handling)  
 ZDRZDR eligibleHIPAAHIPAA eligible
@@ -116,31 +111,31 @@ Compared to prompting Claude to cite sources, the citations feature offers the f
 
 ## How citations work
 
-Integrate citations with Claude in these steps:
+Citations work in three stages:
 
 1.  1
 
-    ### Provide document(s) and enable citations
+    ### You provide documents and enable citations
 
     - Include documents in any of the supported formats: [PDFs](#pdf-documents), [plain text](#plain-text-documents), or [custom content](#custom-content-documents) documents.
-    - Set `citations.enabled=true` on each of your documents. Currently, citations must be enabled on all or none of the documents within a request.
-    - Only text citations are currently supported. Image citations are not yet possible.
+    - Set `citations.enabled=true` on each of your documents. A request can’t mix documents that have citations enabled with documents that don’t.
+    - Claude can cite text but not images.
 
 2.  2
 
-    ### Documents get processed
+    ### The API processes the documents
 
     - Document contents are “chunked” to define the minimum granularity of possible citations. For example, sentence chunking lets Claude cite a single sentence or chain together multiple consecutive sentences to cite a paragraph or longer passage.
-      - **For PDFs:** Text is extracted as described in [PDF support](build-with-claude-pdf-support.md) and content is chunked into sentences. Citing images from PDFs is not currently supported.
-      - **For plain text documents:** Content is chunked into sentences that can be cited from.
-      - **For custom content documents:** Your provided content blocks are used as-is and no further chunking is done.
+      - **For PDFs:** The API extracts text as described in [PDF support](build-with-claude-pdf-support.md) and chunks it into sentences. Claude can’t cite images in PDFs.
+      - **For plain text documents:** The API chunks the content into sentences.
+      - **For custom content documents:** The API uses your content blocks as they are and does no further chunking.
 
 3.  3
 
-    ### Claude provides cited response
+    ### Claude responds with citations
 
-    - Responses might now include multiple text blocks where each text block can contain a claim that Claude is making and a list of citations that support the claim.
-    - Citations reference specific locations in source documents. The format of these citations is dependent on the type of document being cited from.
+    - A response might include multiple text blocks. Each text block can contain a claim that Claude makes and a list of citations that support it.
+    - Citations reference specific locations in source documents. A citation’s format depends on the type of document that Claude cites.
       - **For PDFs:** Citations include the page number range (1-indexed).
       - **For plain text documents:** Citations include the character index range (0-indexed).
       - **For custom content documents:** Citations include the content block index range (0-indexed) corresponding to the original content list provided.
@@ -148,7 +143,7 @@ Integrate citations with Claude in these steps:
 
 
 
-**Automatic chunking vs custom content**
+**Automatic chunking versus custom content**
 
 By default, plain text and PDF documents are automatically chunked into sentences. If you need more control over citation granularity (for example, for bullet points or transcripts), use custom content documents instead. See [Document types](#document-types) for more details.
 
@@ -175,7 +170,7 @@ For example, if you want Claude to be able to cite specific sentences from your 
 
 ## Feature compatibility
 
-Citations work in conjunction with other API features including [prompt caching](build-with-claude-prompt-caching.md), [token counting](build-with-claude-token-counting.md), and [batch processing](build-with-claude-batch-processing.md).
+Citations work with other API features, including [prompt caching](build-with-claude-prompt-caching.md), [token counting](build-with-claude-token-counting.md), and [batch processing](build-with-claude-batch-processing.md).
 
 
 
@@ -193,7 +188,7 @@ Avoid user or system prompts that ask for only JSON, such as “Return only a JS
 
 The following prompt asks for two fields from the plain text document in the example at the top of this page. Send it in place of that example’s question:
 
-``` block
+```
 Extract these fields from the document: grass_color, sky_color.
 Answer with one line per field in the form "field: value", and cite the document for each line. After the colon, write only the value, with no explanation or quotation.
 ```
@@ -249,8 +244,6 @@ To parse the response, follow these steps:
 4.  Check that each field has a value and at least one citation. The API doesn’t guarantee either.
 
 ### Using prompt caching with citations
-
-Citations and prompt caching can be used together effectively.
 
 The citation blocks generated in responses cannot be cached directly, but the source documents they reference can be cached. To optimize performance, apply `cache_control` to your top-level document content blocks.
 
@@ -347,7 +340,7 @@ Files API
 
 Inline text
 
-The intro example at the top of this page shows a complete plain text request in every SDK. The document block uses a `text` source:
+For a complete plain text request, see the first example on this page. The document block uses a `text` source:
 
 ```python
 {
@@ -367,7 +360,7 @@ The intro example at the top of this page shows a complete plain text request in
 
 Files API
 
-These examples reference a file uploaded through the [Files API](build-with-claude-files.md) as a `document` source.
+In these examples, the `source` of a `document` block references a file uploaded through the [Files API](build-with-claude-files.md). The file ID in each example is the `id` that the upload returns (see [Uploading a file](build-with-claude-files.md#uploading-a-file)).
 
 cURL
 
@@ -431,7 +424,9 @@ print(cited_response)
 
 ### PDF documents
 
-PDF documents can be provided as base64-encoded data, as a URL, or by `file_id`. PDF text is extracted and chunked into sentences. As image citations are not yet supported, PDFs that are scans of documents and do not contain extractable text are not citable.
+You can provide PDF documents as base64-encoded data, as a URL, or by `file_id`. The API extracts their text and chunks it into sentences.
+
+Claude can’t cite images, so it can’t cite a PDF that is a scan of a document and has no extractable text.
 
 Base64
 
@@ -550,7 +545,7 @@ print(response)
 
 Files API
 
-These examples reference a file uploaded through the [Files API](build-with-claude-files.md) as a `document` source.
+In these examples, the `source` of a `document` block references a file uploaded through the [Files API](build-with-claude-files.md). The file ID in each example is the `id` that the upload returns (see [Uploading a file](build-with-claude-files.md#uploading-a-file)).
 
 cURL
 
@@ -614,7 +609,7 @@ print(cited_response)
 
 ### Custom content documents
 
-Custom content documents give you control over citation granularity. No additional chunking is done and chunks are provided to the model according to the content blocks provided.
+Custom content documents give you control over citation granularity. In the document’s `source`, `type` is `content`, and the `content` field holds a list of content blocks. The API does no further chunking: each text block that you provide is one chunk, the smallest unit that Claude can cite.
 
 cURL
 
@@ -856,6 +851,16 @@ Models
 - All models
 
 Claude Platform on AWS
+
+APIs  
+- Messages API
+
+- Managed Agents Not supported
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
 - Messages API

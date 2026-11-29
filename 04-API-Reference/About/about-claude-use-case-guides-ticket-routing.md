@@ -2,7 +2,7 @@
 title: "Ticket routing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing"
 category: "04-API-Reference/About"
-fetched_at: "2026-11-13T06:35:11Z"
+fetched_at: "2026-11-28T06:34:25Z"
 tags: ["api", "prompting"]
 ---
 
@@ -12,19 +12,22 @@ tags: ["api", "prompting"]
 
 
 
-This guide walks through how to use Claude’s advanced natural language understanding capabilities to classify customer support tickets at scale based on customer intent, urgency, prioritization, customer profile, and more.
+Classify customer support tickets by intent, urgency, and other criteria with Claude, then evaluate and improve the routing.
 
 Copy page
 
 
 
+This guide shows how to route customer support tickets with Claude. It covers why Claude suits the task, how to write and deploy a classification prompt, and how to evaluate and improve it.
+
 ## Prerequisites
 
-- A Claude API key and the Anthropic SDK installed
+- The Anthropic SDK installed
+- A credential for the Claude API, such as [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md) for a service or [CLI sign-in](../Other/cli-sdks-libraries-cli-authentication.md) on your own machine
 - Access to, and familiarity with, your existing support ticketing system
 - A sample set of historical support tickets for testing
 
-## Define whether to use Claude for ticket routing
+## Why use Claude for ticket routing
 
 Here are some key indicators that you should use an LLM such as Claude instead of traditional ML approaches for your classification task:
 
@@ -44,9 +47,9 @@ Traditional ML models often struggle with unstructured data and require extensiv
 
 Traditional ML approaches often rely on bag-of-words models or simple pattern matching. Claude excels at applying underlying rules when classes are defined by conditions rather than examples.
 
-### You need interpretable reasoning for classification decisions
+### You need explanations for classification decisions
 
-Many traditional ML models provide little insight into their decision-making process. Claude can provide human-readable explanations for its classification decisions, building trust in the automation system and facilitating easy adaptation if needed.
+Many traditional ML models provide little insight into their decision-making process. Claude can give a short explanation of each classification, which helps your team trust the automation and adjust it when needed.
 
 ### You want to handle edge cases and ambiguous tickets more effectively
 
@@ -247,7 +250,7 @@ Claude Haiku 5.5 (`claude-haiku-5-5`) suits ticket routing: it’s the fastest a
 
 Ticket routing is a type of classification task. Claude analyzes the content of a support ticket and classifies it into predefined categories based on the issue type, urgency, required expertise, or other relevant factors.
 
-Write a ticket classification prompt. The initial prompt should contain the contents of the user request and return both the reasoning and the intent.
+Write a ticket classification prompt. It contains the text of the support request and asks Claude for two things: a one-sentence summary of the request and its intent.
 
 
 
@@ -280,17 +283,17 @@ Python
 ```python
 def classify_support_request(ticket_contents):
     # Define the prompt for the classification task
-    classification_prompt = f"""You will be acting as a customer support ticket classification system. Your task is to analyze customer support requests and output the appropriate classification intent for each request, along with your reasoning.
+    classification_prompt = f"""You will be acting as a customer support ticket classification system. Your task is to analyze customer support requests and output the appropriate classification intent for each request, along with a one-sentence summary of the request.
 
         Here is the customer support request you need to classify:
 
         <request>{ticket_contents}</request>
 
-        Please carefully analyze the above request to determine the customer's core intent and needs. Consider what the customer is asking for has concerns about.
+        Please carefully analyze the above request to determine the customer's core intent and needs. Consider what the customer is asking for or has concerns about.
 
-        First, write out your reasoning and analysis of how to classify this request inside <reasoning> tags.
+        First, write a one-sentence summary of the request inside <summary> tags.
 
-        Then, output the appropriate classification label for the request inside a <intent> tag. The valid intents are:
+        Then, output the appropriate classification label for the request inside an <intent> tag. The valid intents are:
         <intents>
         <intent>Support, Feedback, Complaint</intent>
         <intent>Order Tracking</intent>
@@ -303,7 +306,7 @@ def classify_support_request(ticket_contents):
         <request>Hello! I had high-speed fiber internet installed on Saturday and my installer, Kevin, was absolutely fantastic! Where can I send my positive review? Thanks for your help!</request>
 
         Here is an example of how your output should be formatted (for the above example request):
-        <reasoning>The user seeks information in order to leave positive feedback.</reasoning>
+        <summary>The user seeks information in order to leave positive feedback.</summary>
         <intent>Support, Feedback, Complaint</intent>
 
         Here are a few more examples:
@@ -313,7 +316,7 @@ def classify_support_request(ticket_contents):
         <request>I wanted to write and personally thank you for the compassion you showed towards my family during my father's funeral this past weekend. Your staff was so considerate and helpful throughout this whole process; it really took a load off our shoulders. The visitation brochures were beautiful. We'll never forget the kindness you showed us and we are so appreciative of how smoothly the proceedings went. Thank you, again, Amarantha Hill on behalf of the Hill Family.</request>
 
         Example 2 Output:
-        <reasoning>User leaves a positive review of their experience.</reasoning>
+        <summary>User leaves a positive review of their experience.</summary>
         <intent>Support, Feedback, Complaint</intent>
         </example 2>
         <example 3>
@@ -326,33 +329,31 @@ def classify_support_request(ticket_contents):
         <request>Your website keeps sending ad-popups that block the entire screen. It took me twenty minutes just to finally find the phone number to call and complain. How can I possibly access my account information with all of these popups? Can you access my account for me, since your website is broken? I need to know what the address is on file.</request>
 
         Example 9 Output:
-        <reasoning>The user requests help accessing their web account information.</reasoning>
+        <summary>The user requests help accessing their web account information.</summary>
         <intent>Support, Feedback, Complaint</intent>
         </example 9>
 
-        Remember to always include your classification reasoning before your actual intent output. The reasoning should be enclosed in <reasoning> tags and the intent in <intent> tags. Return only the reasoning and the intent.
+        Remember to always include your one-sentence summary before your intent output. The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent.
         """
 ```
-
-
-
-This prompt is written for Claude Haiku 5.5, which runs here at `low` effort. On Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, and Claude Sonnet 5.5, ask for the intent and a one-sentence summary of the request instead. See [Keep reasoning in thinking blocks](../Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
 
 Here are the key components of this prompt:
 
 - The prompt template inserts `ticket_contents` into the `<request>` tags.
 - The prompt gives Claude a clearly defined role as a classification system that carefully analyzes the ticket content to determine the customer’s core intent and needs.
-- The prompt instructs Claude on proper output formatting, in this case to provide its reasoning and analysis inside `<reasoning>` tags, followed by the appropriate classification label inside `<intent>` tags.
+- The prompt tells Claude how to format its output: a one-sentence summary of the request inside `<summary>` tags, followed by the classification label inside `<intent>` tags.
 - The prompt specifies the valid intent categories: `Support, Feedback, Complaint`, `Order Tracking`, and `Refund/Exchange`.
 - The prompt includes a few examples (a.k.a. few-shot prompting) to illustrate how the output should be formatted, which improves accuracy and consistency.
 
-Having Claude split its response into separate XML tag sections lets you use regular expressions to extract the reasoning and intent from the output independently. This lets you create targeted next steps in the ticket routing workflow, such as using only the intent to decide which person to route the ticket to.
+Because each part of the response sits in its own XML tags, you can use regular expressions to extract the summary and the intent separately. Then, you can act on each part on its own, such as using only the intent to decide who gets the ticket.
+
+The prompt asks for a summary of the request rather than Claude’s reasoning. [Some Claude models](../Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) might decline a prompt that asks them to write their reasoning. You can still ask for a short explanation of a classification. To see a summary of how Claude reached it, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the response’s [`thinking` blocks](../Guides/build-with-claude-thinking.md#summarized-thinking). Claude can skip thinking on a simple ticket, so some responses have no `thinking` block.
 
 ### Deploy your prompt
 
 It’s hard to know how well your prompt works without deploying it in a test production setting and [running evaluations](../Test-Evaluate/test-and-evaluate-develop-tests.md).
 
-Build the deployment structure. Start by defining the function signature for wrapping the call to Claude. Extend the function you started writing earlier, which takes `ticket_contents` as input, so that it now returns the reasoning and the intent as output. If you have an existing automation using traditional ML, you’ll want to follow that signature instead.
+Build the deployment structure. Start by defining the function signature for wrapping the call to Claude. Extend the function you started writing earlier, which takes `ticket_contents` as input, so that it now returns the summary and the intent. If you have an existing automation that uses traditional ML, follow its signature instead.
 
 cURL
 
@@ -390,7 +391,7 @@ def classify_support_request(ticket_contents):
     # Define the prompt for the classification task
     classification_prompt = f"""You will be acting as a customer support ticket classification system.
         […]
-        ... The reasoning should be enclosed in <reasoning> tags and the intent in <intent> tags. Return only the reasoning and the intent.
+        ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent.
         """
     # Send the prompt to the API to classify the support request.
     message = client.messages.create(
@@ -400,31 +401,34 @@ def classify_support_request(ticket_contents):
         messages=[{"role": "user", "content": classification_prompt}],
         stream=False,
     )
-    reasoning_and_intent = next(
+    if message.stop_reason == "refusal":
+        raise RuntimeError("Claude declined to classify this ticket.")
+    summary_and_intent = next(
         (block.text for block in message.content if block.type == "text"), ""
     )
 
-    # Use Python's regular expressions library to extract `reasoning`.
-    reasoning_match = re.search(
-        r"<reasoning>(.*?)</reasoning>", reasoning_and_intent, re.DOTALL
+    # Use Python's regular expressions library to extract `summary`.
+    summary_match = re.search(
+        r"<summary>(.*?)</summary>", summary_and_intent, re.DOTALL
     )
-    reasoning = reasoning_match.group(1).strip() if reasoning_match else ""
+    summary = summary_match.group(1).strip() if summary_match else ""
 
     # Similarly, also extract the `intent`.
-    intent_match = re.search(r"<intent>(.*?)</intent>", reasoning_and_intent, re.DOTALL)
+    intent_match = re.search(r"<intent>(.*?)</intent>", summary_and_intent, re.DOTALL)
     intent = intent_match.group(1).strip() if intent_match else ""
 
-    return reasoning, intent
+    return summary, intent
 ```
 
 This code:
 
-- Creates a client instance using your API key.
+- Creates a client instance.
 - Defines a `classify_support_request()` function that takes a `ticket_contents` string.
 - Sends the `ticket_contents` to Claude for classification using the `classification_prompt`.
-- Returns the model’s reasoning and intent extracted from the response.
+- Stops with an error if Claude [declines the request](../Guides/build-with-claude-refusals-and-fallback.md), because a declined response has no complete text to parse.
+- Returns the summary and the intent extracted from the response.
 
-Because the entire reasoning and intent text must be generated before parsing, the example does not stream the response.
+The code parses the whole response at once, so the example doesn’t stream the response.
 
 ------------------------------------------------------------------------
 
@@ -481,7 +485,7 @@ def classify_support_request(ticket_contents, actual_intent):
     # Define the prompt for the classification task
     classification_prompt = f"""You will be acting as a customer support ticket classification system.
         […]
-        ...The reasoning should be enclosed in <reasoning> tags and the intent in <intent> tags. Return only the reasoning and the intent.
+        ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent.
         """
 
     message = client.messages.create(
@@ -491,38 +495,41 @@ def classify_support_request(ticket_contents, actual_intent):
         messages=[{"role": "user", "content": classification_prompt}],
     )
     usage = message.usage  # Get the usage statistics for the API call for how many input and output tokens were used.
-    reasoning_and_intent = next(
+    if message.stop_reason == "refusal":
+        return "", "", False, usage
+    summary_and_intent = next(
         (block.text for block in message.content if block.type == "text"), ""
     )
 
-    # Use Python's regular expressions library to extract `reasoning`.
-    reasoning_match = re.search(
-        r"<reasoning>(.*?)</reasoning>", reasoning_and_intent, re.DOTALL
+    # Use Python's regular expressions library to extract `summary`.
+    summary_match = re.search(
+        r"<summary>(.*?)</summary>", summary_and_intent, re.DOTALL
     )
-    reasoning = reasoning_match.group(1).strip() if reasoning_match else ""
+    summary = summary_match.group(1).strip() if summary_match else ""
 
     # Similarly, also extract the `intent`.
-    intent_match = re.search(r"<intent>(.*?)</intent>", reasoning_and_intent, re.DOTALL)
+    intent_match = re.search(r"<intent>(.*?)</intent>", summary_and_intent, re.DOTALL)
     intent = intent_match.group(1).strip() if intent_match else ""
 
     # Check if the model's prediction is correct.
     correct = actual_intent.strip() == intent.strip()
 
-    # Return the reasoning, intent, correct, and usage.
-    return reasoning, intent, correct, usage
+    # Return the summary, intent, correct, and usage.
+    return summary, intent, correct, usage
 ```
 
 Here is a breakdown of the edits:
 
 - The `classify_support_request()` function now takes the `actual_intent` from the test cases and compares it against Claude’s intent classification to assess whether they match.
 - The function extracts usage statistics for the API call to calculate cost based on input and output tokens used.
+- A declined request counts as a wrong classification, so one refusal doesn’t stop the evaluation. The function still returns its usage, because [some refusals are billed](../Guides/build-with-claude-refusals-and-fallback.md#how-refusals-are-billed).
 
 ### Run your evaluation
 
 A proper evaluation requires clear thresholds and benchmarks to determine what is a good result. The preceding script returns the values you need to measure accuracy and cost per classification, but you still need clearly established thresholds. For example:
 
-- **Accuracy:** 95% (out of 100 tests)
-- **Cost per classification:** 50% reduction on average (across 100 tests) from current routing method
+- **Accuracy:** 95 percent (out of 100 tests)
+- **Cost per classification:** 50 percent reduction on average (across 100 tests) from current routing method
 
 Having these thresholds allows you to tell at scale, and with impartial empiricism, what method is best for you and what changes you might need to make to better fit your requirements.
 
@@ -547,7 +554,7 @@ For example, you might have a top-level classifier that broadly categorizes tick
 
 ### Use vector databases and similarity search retrieval to handle highly variable tickets
 
-Despite providing examples being the most effective way to improve performance, if support requests are highly variable, it can be hard to include enough examples in a single prompt.
+Examples are the most effective way to improve performance, but if support requests are highly variable, it can be hard to include enough of them in a single prompt.
 
 In this scenario, you could employ a vector database to do similarity searches from a dataset of examples and retrieve the most relevant examples for a given query.
 
@@ -561,7 +568,7 @@ Here are some scenarios where Claude might misclassify tickets (there might be o
 
 Customers often express needs indirectly. For example, “I’ve been waiting for my package for over two weeks now” might be an indirect request for order status.
 
-- **Solution:** Provide Claude with some real customer examples of these kinds of requests, along with what the underlying intent is. You can get even better results if you include a classification rationale for particularly nuanced ticket intents, so that Claude can better generalize the logic to other tickets.
+- **Solution:** Provide Claude with some real customer examples of these kinds of requests, along with what the underlying intent is. For particularly nuanced intents, also say in the prompt what sets each one apart, so that Claude can apply the same distinction to other tickets.
 
 ### Claude prioritizes emotion over intent
 

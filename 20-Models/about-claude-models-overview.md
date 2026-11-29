@@ -2,7 +2,7 @@
 title: "Models overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/en/docs/about-claude/models/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:35:19Z"
+fetched_at: "2026-11-28T06:36:33Z"
 tags: ["api", "models", "prompting"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Checkpointing - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/checkpointing"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-14T06:24:21Z"
-last_modified: "Sat, 14 Nov 2026 05:31:50 GMT"
+fetched_at: "2026-11-29T06:23:06Z"
+last_modified: "Sun, 29 Nov 2026 01:28:09 GMT"
 tags: ["claude-code"]
 ---
 
@@ -21,7 +21,7 @@ Back to top
 - [Limitations](#limitations)
   - [Bash command changes not tracked](#bash-command-changes-not-tracked)
   - [Subagent edits not restored](#subagent-edits-not-restored)
-  - [External changes not tracked](#external-changes-not-tracked)
+  - [External changes can be lost](#external-changes-not-tracked)
   - [Messages sent mid-turn not checkpointed](#messages-sent-mid-turn-not-checkpointed)
   - [Symlinked and hard-linked paths not restored](#symlinked-and-hard-linked-paths-not-restored)
   - [Not a replacement for version control](#not-a-replacement-for-version-control)
@@ -41,14 +41,14 @@ Claude Code automatically tracks Claude’s file edits as you work. To undo edit
 
 ## [](#how-checkpoints-work)How checkpoints work
 
-As you work with Claude, checkpointing automatically captures the state of your code before each prompt you send that starts a turn.
+A checkpoint is a restore point for the files Claude edits.
 
 ### [](#automatic-tracking)Automatic tracking
 
-Claude Code tracks all changes made by its file editing tools:
+Claude Code tracks changes made by its file editing tools:
 
 - Every prompt you send that starts a turn creates a new checkpoint
-- Claude Code keeps file snapshots for the 100 most recent checkpoints in a session. Discarding an older checkpoint deletes the snapshot files that no remaining checkpoint references, except each file’s first snapshot, which the VS Code extension uses as the baseline for its session diffs.
+- Claude Code keeps file snapshots for the 100 most recent checkpoints in a session. Discarding an older checkpoint deletes the snapshot files that no remaining checkpoint references, except each file’s first snapshot.
 - Claude Code saves checkpoints with the conversation, so you can still run `/rewind` after you resume a session
 - Claude Code deletes a session’s file snapshots in the [retention sweep](claude-directory.md#cleaned-up-automatically), by default about 30 days after the session last saved one. Rewinding to a checkpoint whose snapshots are gone can fail with [`No files were restored`](errors.md#no-files-were-restored). To keep snapshots longer, set [`cleanupPeriodDays`](settings-reference.md#cleanupperioddays).
 
@@ -56,7 +56,7 @@ Claude Code tracks all changes made by its file editing tools:
 
 Run `/rewind`, or press `Esc` twice when the prompt input is empty, to open the rewind menu.
 
-If the prompt input contains text, double `Esc` clears it instead of opening the menu. The cleared text is saved to your input history, so press `Up` to recall it after you finish in the rewind menu.
+In [vim mode](interactive-mode.md#vim-editor-mode), press `Esc` twice from NORMAL mode. Outside vim mode, if the prompt input contains text, double `Esc` clears it instead of opening the menu. The cleared text is saved to your input history, so press `Up` to recall it after you finish in the rewind menu.
 
 The rewind menu lists the prompts you sent during the session. Select the point you want to act on, then choose an action:
 
@@ -67,7 +67,7 @@ The rewind menu lists the prompts you sent during the session. Select the point 
 - **Summarize up to here**: compress the conversation before this point into a summary, keeping later messages intact
 - **Never mind**: return to the message list without making changes
 
-The two code restore options appear only when the selected checkpoint has tracked file changes to revert. If no file edits were captured after that point, the menu offers only **Restore conversation**, the summarize options, and **Never mind**. After restoring the conversation or choosing Summarize from here, the original prompt from the selected message is restored into the input field so you can re-send or edit it. Choosing Summarize up to here leaves you at the end of the conversation with the input empty. With either summarize option, a **Summarized conversation** marker appears in the conversation where the compressed messages were.
+The two code restore options appear only when the selected checkpoint has tracked file changes to revert. After restoring the conversation or choosing Summarize from here, the original prompt from the selected message is restored into the input field so you can re-send or edit it. Choosing Summarize up to here leaves you at the end of the conversation with the input empty. With either summarize option, a **Summarized conversation** marker appears in the conversation where the compressed messages were.
 
 #### [](#rewound-messages-can-return-if-you-exit-before-your-next-prompt)Rewound messages can return if you exit before your next prompt
 
@@ -105,9 +105,9 @@ A [subagent](../09-Agents-Patterns/sub-agents.md) makes edits with Claude’s fi
 - **Foreground forked skill**: a [skill with `context: fork`](../08-Plugins-Skills/skills.md#run-skills-in-a-subagent) that runs in the foreground edits your working tree during your own turn, so rewinding restores its edits as usual. Set `background: false` to run a fork in the foreground; a few situations, [listed on the skills page](../08-Plugins-Skills/skills.md#run-skills-in-a-subagent), run it there regardless of the setting.
 - **Any other subagent**: rewinding restores only the files Claude had already edited in your conversation. The subagent’s edits to other files stay, so use version control, such as Git, to revert them. This includes a forked skill that runs in the background, the default, and a background [`/code-review --fix`](code-review-local.md) run.
 
-### [](#external-changes-not-tracked)External changes not tracked
+### [](#external-changes-not-tracked)External changes can be lost
 
-Checkpointing only tracks files that have been edited within the current session. Manual changes you make to files outside of Claude Code and edits from other concurrent sessions are normally not captured, unless they happen to modify the same files as the current session.
+If Claude used its file editing tools on a file in your conversation, restoring code can discard changes you or another session made to that file after the selected checkpoint. Commit or copy the file yourself before you restore. Files that Claude’s file editing tools didn’t touch stay as they are.
 
 ### [](#messages-sent-mid-turn-not-checkpointed)Messages sent mid-turn not checkpointed
 
@@ -126,3 +126,9 @@ Checkpoints are designed for quick, session-level recovery. For permanent versio
 - [Interactive mode](interactive-mode.md) - Keyboard shortcuts and session controls
 - [Commands](commands.md) - Accessing checkpoints using `/rewind`
 - [CLI reference](cli-reference.md) - Command-line options
+
+
+Interactive mode
+
+
+Hooks reference

@@ -2,7 +2,7 @@
 title: "List Compliance Role Permissions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/organizations/roles/permissions/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:36:14Z"
+fetched_at: "2026-11-28T06:36:44Z"
 tags: ["api"]
 ---
 
@@ -140,6 +140,10 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORG_UUID/roles/$ROLE
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -159,6 +163,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

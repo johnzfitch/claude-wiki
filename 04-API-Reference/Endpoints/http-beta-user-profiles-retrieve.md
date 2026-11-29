@@ -2,7 +2,7 @@
 title: "Get User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:59Z"
+fetched_at: "2026-11-28T06:34:58Z"
 tags: ["api"]
 ---
 
@@ -24,7 +24,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/user_profiles/{user_profile_id}
 
-Get User Profile
+Get a user profile by ID to check the details stored for it.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md) for how to set up and manage profiles.
 
 ##### Path parameters
 
@@ -244,6 +246,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -361,6 +375,10 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -394,6 +412,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

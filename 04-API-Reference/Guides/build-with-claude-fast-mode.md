@@ -2,7 +2,7 @@
 title: "Fast mode - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:24Z"
+fetched_at: "2026-11-28T06:36:30Z"
 tags: ["api"]
 ---
 
@@ -178,7 +178,7 @@ Output
   "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
   "type": "message",
   "role": "assistant",
-// ...
+  // ...
   "usage": {
     "input_tokens": 8,
     "output_tokens": 12,
@@ -202,6 +202,8 @@ If you’d prefer to fall back to standard speed rather than wait for fast mode 
 
 
 Falling back from fast to standard speed results in a [prompt cache](build-with-claude-prompt-caching.md) miss. Requests at different speeds do not share cached prefixes.
+
+If Claude refuses a fast mode request, [Fallback for fast mode requests](build-with-claude-refusals-and-fallback.md#falling-back-from-fast-mode) shows how to fall back at standard speed.
 
 Because setting `max_retries` to `0` also disables retries for other transient errors (overloaded, internal server errors), the following examples resend the request after those errors.
 
@@ -317,8 +319,9 @@ Removal date: November 30, 2026. After removal, requests to `claude-opus-4-8` wi
 
 Claude Models on Google Cloud (Anthropic managed)
 
-API  
+APIs  
 - Messages API
+- Managed AgentsOnly with Claude Opus 5.5
 
 Models  
 - Claude Fable 5.2

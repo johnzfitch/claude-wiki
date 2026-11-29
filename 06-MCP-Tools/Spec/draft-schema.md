@@ -2,8 +2,8 @@
 title: "Schema Reference - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/draft/schema"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-16T06:24:29Z"
-last_modified: "Mon, 16 Nov 2026 04:15:37 GMT"
+fetched_at: "2026-11-25T06:24:56Z"
+last_modified: "Tue, 24 Nov 2026 22:16:19 GMT"
 tags: ["mcp", "mcp-spec", "prompting"]
 ---
 
@@ -432,7 +432,7 @@ Valid keys have two segments:
 
 See
 
-[General fields: `_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#meta) for more details.
+[General fields: `_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#_meta) for more details.
 
 ### [](#notificationmetaobject)`NotificationMetaObject`
 
@@ -446,7 +446,7 @@ Extends [MetaObject](#metaobject) with additional notification-specific fields. 
 See
 
 - [MetaObject](#metaobject) for key naming rules and reserved prefixes.
-- [General fields: `_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#meta) for more details.
+- [General fields: `_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#_meta) for more details.
 
 “io.modelcontextprotocol/subscriptionId”?: RequestId[](#notificationmetaobject-iomodelcontextprotocolsubscriptionid)
 
@@ -525,7 +525,7 @@ Extends [MetaObject](#metaobject) with additional request-specific fields. All k
 See
 
 - [MetaObject](#metaobject) for key naming rules and reserved prefixes.
-- [General fields: `_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#meta) for more details.
+- [General fields: `_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#_meta) for more details.
 
 progressToken?: ProgressToken[](#requestmetaobject-progresstoken)
 
@@ -601,7 +601,7 @@ Extends [MetaObject](#metaobject) with additional result-specific fields. All ke
 See
 
 - [MetaObject](#metaobject) for key naming rules and reserved prefixes.
-- [General fields: `_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#meta) for more details.
+- [General fields: `_meta`](https://modelcontextprotocol.io/specification/draft/basic/index#_meta) for more details.
 
 “io.modelcontextprotocol/serverInfo”?: Implementation[](#resultmetaobject-iomodelcontextprotocolserverinfo)
 
@@ -1982,7 +1982,7 @@ PrimitiveSchemaDefinition:
   \| [BooleanSchema](#booleanschema)  
   \| [EnumSchema](#enumschema)
 
-Restricted schema definitions that only allow primitive types without nested objects or arrays.
+Restricted schema definitions for strings, numbers, booleans, and enums, without nested objects. The only arrays allowed are multi-select enums.
 
 ### [](#singleselectenumschema)`SingleSelectEnumSchema`
 

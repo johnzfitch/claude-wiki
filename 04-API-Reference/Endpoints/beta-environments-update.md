@@ -2,7 +2,7 @@
 title: "Update Environment - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/environments/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:12Z"
+fetched_at: "2026-11-28T06:35:53Z"
 tags: ["api"]
 ---
 
@@ -242,6 +242,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -432,6 +444,32 @@ BetaEnvironment object{ type: "environment", id, archived_at, 7 more }
 
 Unified Environment resource for both cloud and self-hosted environments.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
+
+error code [environment_archived](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_archived)HTTP status 400
+
+The environment is archived, so it cannot be updated.
+
+error code [invalid_config_type_change](https://platform.claude.com/docs/en/api/http/beta/environments#beta_invalid_config_type_change)HTTP status 400
+
+`config.type` differs from the environment's stored type, which cannot change after creation.
+
+error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
+error code [environment_update_disabled](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_update_disabled)HTTP status 403
+
+Anthropic has turned off updating environments for this organization. Existing environments still work as they are.
+
 Update Environment
 
 cURL
@@ -451,6 +489,10 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -467,21 +509,11 @@ Response 200
       "type": "limited"
     },
     "packages": {
-      "apt": [
-        "string"
-      ],
-      "cargo": [
-        "string"
-      ],
-      "gem": [
-        "string"
-      ],
-      "go": [
-        "string"
-      ],
-      "npm": [
-        "string"
-      ],
+      "apt": [],
+      "cargo": [],
+      "gem": [],
+      "go": [],
+      "npm": [],
       "pip": [
         "pandas",
         "numpy"
@@ -504,6 +536,10 @@ Response 200
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -520,21 +556,11 @@ Response 200
       "type": "limited"
     },
     "packages": {
-      "apt": [
-        "string"
-      ],
-      "cargo": [
-        "string"
-      ],
-      "gem": [
-        "string"
-      ],
-      "go": [
-        "string"
-      ],
-      "npm": [
-        "string"
-      ],
+      "apt": [],
+      "cargo": [],
+      "gem": [],
+      "go": [],
+      "npm": [],
       "pip": [
         "pandas",
         "numpy"

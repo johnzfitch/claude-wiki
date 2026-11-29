@@ -2,7 +2,7 @@
 title: "Session threads - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/session-threads"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-18T06:27:34Z"
+fetched_at: "2026-11-26T06:25:25Z"
 tags: ["api"]
 ---
 

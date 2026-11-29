@@ -2,7 +2,7 @@
 title: "Create a Credential - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/vaults/credentials/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:37Z"
+fetched_at: "2026-11-28T06:35:31Z"
 tags: ["api"]
 ---
 
@@ -244,6 +244,18 @@ string
 
 
 "experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
 
 
 
@@ -506,6 +518,10 @@ curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -530,6 +546,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

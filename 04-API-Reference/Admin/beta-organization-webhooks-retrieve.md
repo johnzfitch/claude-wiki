@@ -2,7 +2,7 @@
 title: "Get Organization Webhook Endpoint - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/webhooks/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:25:31Z"
+fetched_at: "2026-11-22T06:26:01Z"
 tags: ["api"]
 ---
 
@@ -253,6 +253,14 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -358,6 +366,10 @@ curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID \
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -367,7 +379,7 @@ Response 200
   "description": "description",
   "disabled_reason": "disabled_reason",
   "enabled_events": [
-    "user_profile.enforcement_action_opened"
+    "external_key.failed"
   ],
   "name": "name",
   "state": "disabled",
@@ -380,6 +392,10 @@ Response 200
 
 Response 200
 
+
+
+
+
 
 
 ```python
@@ -389,7 +405,7 @@ Response 200
   "description": "description",
   "disabled_reason": "disabled_reason",
   "enabled_events": [
-    "user_profile.enforcement_action_opened"
+    "external_key.failed"
   ],
   "name": "name",
   "state": "disabled",

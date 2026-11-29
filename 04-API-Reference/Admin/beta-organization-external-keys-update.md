@@ -2,7 +2,7 @@
 title: "Update External Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_keys/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-14T06:25:17Z"
+fetched_at: "2026-11-22T06:25:50Z"
 tags: ["api"]
 ---
 
@@ -27,7 +27,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Partially update an external key config. Omitted fields are left unchanged.
 
-`display_name` is always editable. `geo` and `provider_config` cannot be changed once any workspace references this config, because previously encrypted data requires the original key identity to decrypt.
+`display_name` is always editable. `geo` and `provider_config` cannot be changed once any workspace references this config, and a Google Cloud key's provider and `key_name` cannot be changed at all.
 
 ##### Path parameters
 
@@ -99,7 +99,7 @@ kms_arn: string
 
 
 
-Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key in your organization's AWS account.
+Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
 
 maxLength2048
 
@@ -179,6 +179,20 @@ CMEK external key config belonging to the caller's organization.
 
 Configs are organization-scoped. Workspaces attach to a config; once any workspace references it, the provider fields become effectively immutable (existing encrypted data needs the config for decrypt).
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [external_key_in_workspace_policy](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_in_workspace_policy)HTTP status 400
+
+The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
+
+error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
 Update External Key
 
 cURL
@@ -194,6 +208,10 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -221,6 +239,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

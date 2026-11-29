@@ -2,7 +2,7 @@
 title: "Troubleshooting thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:36:30Z"
+fetched_at: "2026-11-28T06:36:36Z"
 tags: ["api"]
 ---
 
@@ -60,13 +60,13 @@ The table lists what each model supports, what it defaults to, and which `thinki
 
 Models marked `Always on` cannot turn thinking off. Models marked `On` default to thinking. Claude Opus 5, Claude Sonnet 5, and Claude Haiku 5.5 accept `thinking: {type: "disabled"}`. On Claude Sonnet 5.5, send `thinking: {type: "between_tools"}` to turn off up-front thinking.
 
-Earlier Claude 4 models (Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4) support extended thinking only. See [Model deprecations](../../20-Models/about-claude-model-deprecations.md) for their availability. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, and Claude Mythos 5 are not available under [zero data retention](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) unless expressly authorized by Anthropic.
+Earlier Claude 4 models (Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4) support extended thinking only. See [Model deprecations](../../20-Models/about-claude-model-deprecations.md) for their availability. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, and Claude Mythos 5 are not available under [legacy zero data retention (Legacy ZDR)](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) unless expressly authorized by Anthropic.
 
 ## A 400 error says `"thinking.type.enabled"` is not supported
 
 The request fails with a 400 error whose message reads:
 
-``` block
+```
 "thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
 ```
 
@@ -80,7 +80,7 @@ Switch the request to `thinking: {type: "adaptive"}` and steer thinking depth wi
 
 The request fails with a 400 error. On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, and Claude Opus 5.5, the message reads:
 
-``` block
+```
 "thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
 ```
 
@@ -88,7 +88,7 @@ The request fails with a 400 error. On Claude Fable 5.2, Claude Mythos 5.2, Clau
 
 On Claude Mythos Preview, the only one of these models that accepts extended thinking, the message reads:
 
-``` block
+```
 "thinking.type.disabled" is not supported for this model. Thinking defaults to adaptive mode when not specified; use "thinking.type.enabled" with "budget_tokens" for extended thinking.
 ```
 
@@ -102,7 +102,7 @@ A 400 error on `"disabled"` can also occur on Claude Opus 5 and Claude Haiku 5.5
 
 On Claude Sonnet 5.5, `thinking: {type: "disabled"}` returns a 400 error at every effort level. The message reads:
 
-``` block
+```
 To turn thinking off on this model, send "thinking": {"type": "between_tools"} instead of {"type": "disabled"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks.
 ```
 
@@ -114,7 +114,7 @@ To turn off up-front thinking on Claude Sonnet 5.5, send `thinking: {type: "betw
 
 The request fails with a 400 error whose message reads:
 
-``` block
+```
 "thinking.type.between_tools" is not supported for this model.
 ```
 
@@ -128,7 +128,7 @@ Send `between_tools` only to Claude Sonnet 5.5. On other models, omit `thinking`
 
 On Claude Sonnet 5.5, a request with `thinking: {type: "between_tools"}` at effort `xhigh` or `max` fails with a 400 error whose message reads:
 
-``` block
+```
 output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking.
 ```
 
@@ -144,7 +144,7 @@ Claude Haiku 5.5 returns the same message when a request sends `thinking: {type:
 
 On Claude Sonnet 5.5, a request with `thinking: {type: "between_tools"}` whose [per-message effort](build-with-claude-effort-per-message.md) changes the level fails with a 400 error whose message reads:
 
-``` block
+```
 messages.N: output_config.effort 'low' differs from the 'high' in effect before it; effort cannot change when thinking is disabled on this model. Use effort 'high', or enable thinking.
 ```
 
@@ -160,7 +160,7 @@ Claude Haiku 5.5 returns the same message when a request with `thinking: {type: 
 
 The request fails with a 400 error whose message reads:
 
-``` block
+```
 adaptive thinking is not supported on this model
 ```
 
@@ -174,7 +174,7 @@ Use `thinking: {type: "enabled", budget_tokens: N}` instead; see [Extended think
 
 A request that returns tool results fails with a 400 `invalid_request_error` whose message contains:
 
-``` block
+```
 `thinking` or `redacted_thinking` blocks in the latest assistant message cannot be modified
 ```
 
@@ -190,7 +190,7 @@ Echo the assistant turn back verbatim, thinking blocks included. See [Preserving
 
 A request that replays earlier thinking blocks to Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, or Claude Haiku 5.5 can fail with a 400 `invalid_request_error` whose message reads:
 
-``` block
+```
 messages.{i}.content.{j}: Invalid `signature` in `thinking` block. The block is bound to a different conversation. Remove the block, or set `thinking.block_binding.prefix_mismatch_behavior` to "drop_block".
 ```
 

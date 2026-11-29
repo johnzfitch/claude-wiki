@@ -2,7 +2,7 @@
 title: "Preserved thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:52Z"
+fetched_at: "2026-11-28T06:37:06Z"
 tags: ["agents", "api"]
 ---
 
@@ -204,12 +204,12 @@ Models
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages APIOnly with Claude Fable 5.2, Claude Mythos 5.2
+- Messages API
 - Managed Agents
 
 Models  
 - Claude Fable 5.2, Fable 5.1
-- Claude Mythos 5.2
+- Claude Mythos 5.2, Mythos 5.1
 - Claude Opus 5.5
 - Claude Sonnet 5.5
 - Claude Haiku 5.5

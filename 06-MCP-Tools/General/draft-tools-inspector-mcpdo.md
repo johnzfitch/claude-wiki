@@ -1,10 +1,10 @@
 ---
 title: "mcpdo connection client - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector/mcpdo"
+source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/mcpdo"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-01T06:24:25Z"
-last_modified: "Sat, 31 Oct 2026 18:11:02 GMT"
-tags: ["cli", "mcp"]
+fetched_at: "2026-11-19T06:23:08Z"
+last_modified: "Thu, 19 Nov 2026 06:22:15 GMT"
+tags: ["agents", "authorization", "cli", "mcp", "testing"]
 ---
 
 ## On this page
@@ -16,6 +16,7 @@ Back to top
 - [Choosing what to connect](#choosing-what-to-connect)
 - [Addressing a connection](#addressing-a-connection)
 - [Tasks](#tasks)
+- [Load testing](#load-testing)
 - [Output](#output)
 - [Authorization](#authorization)
 - [Elicitation](#elicitation)
@@ -45,10 +46,7 @@ Copy pageCopy page
 
 Connections are held by a local background daemon, `mcpdod`, which `mcpdo` starts on demand and stops after its last connection closes. You never start it by hand. What it exposes, and how it is protected, is described under [The mcpdo connection daemon](2026-07-28-tools-inspector-security.md#the-mcpdo-connection-daemon). Watch the [mcpdo tutorial video](https://www.youtube.com/watch?v=_a6eG0y156k).
 
-
-[​](#install)
-
-Install
+## [](#install)Install
 
 `mcpdo` is a second bin in the same package, so install the package globally, or run it through `npx -p`:
 
@@ -60,10 +58,7 @@ mcpdo --help
 npx -p @modelcontextprotocol/inspector mcpdo --help
 ```
 
-
-[​](#quickstart)
-
-Quickstart
+## [](#quickstart)Quickstart
 
 ```python
 mcpdo servers/list                            # catalog entries you can connect
@@ -77,10 +72,7 @@ mcpdo disconnect my-server
 
 `mcpdo help`, or `mcpdo <command> --help`, prints the full, authoritative list of commands and flags.
 
-
-[​](#choosing-what-to-connect)
-
-Choosing what to connect
+## [](#choosing-what-to-connect)Choosing what to connect
 
 `connect` takes a catalog entry name or an ad-hoc target:
 
@@ -93,10 +85,7 @@ mcpdo connect node build/index.js              # ad-hoc stdio server
 
 The catalog and `--config` behave exactly as for the other clients (see [Configuration and flags](draft-tools-inspector-configuration.md#choosing-servers)): the default catalog is `~/.mcp-inspector/mcp.json`, overridable with `--catalog` or `MCP_CATALOG_PATH`. `servers/list` and `servers/show <name>` read entries from disk. `connections/*` shows what the daemon currently holds. There are no commands to edit the catalog; edit the file directly. A stdio server runs with the working directory and command resolution of the shell that ran `connect`, not of the daemon, so relative paths and bare command names mean what you would expect.
 
-
-[​](#addressing-a-connection)
-
-Addressing a connection
+## [](#addressing-a-connection)Addressing a connection
 
 A catalog connection is named after its entry. An ad-hoc one is named after its first token (`node`, `docker`, or the URL itself) unless you name it at connect time with `@name`:
 
@@ -111,12 +100,9 @@ mcpdo @my-server tools/list
 mcpdo --conn my-server tools/list
 ```
 
-Omitting the name falls back to the most recently used connection, but only on an interactive TTY. From a script or an agent, where stdin is not a TTY, an unqualified command is an error, so that a background job never acts on whichever server you last used. Set `MCP_ALLOW_DEFAULT_CONNECTION=1` to allow the fallback anyway. `mcpdo connections/use <name>` sets the most recently used connection without sending anything to the server. Connections **self-heal**: a dropped transport (an expired HTTP session, an exited stdio child) is re-dialed transparently on next use with the stored credentials. Only an `auth_required` error needs you to run `connect` again. A connection runs **one call at a time**. Commands against it from other shells queue behind the call in flight, and while a call is parked on an [elicitation](#elicitation), new calls on that connection are refused until it is answered. A long call does not block other connections. `tools/call` also accepts the one-shot CLI’s `--load` family (`--load`, `--load-concurrency`, `--load-connections`, `--load-duration`, `--load-requests`, `--load-rate`, `--load-max-error-rate`, `--load-max-p99`), with the same defaults and the same summary, run inside the daemon against the connection (see [CI gates](draft-tools-inspector-cli.md#ci-gates)). `--load-connections` opens its extra sessions with stored credentials only. Later commands on the connection wait until the run ends.
+Omitting the name falls back to the most recently used connection, but only on an interactive TTY. From a script or an agent, where stdin is not a TTY, an unqualified command is an error, so that a background job never acts on whichever server you last used. Set `MCP_ALLOW_DEFAULT_CONNECTION=1` to allow the fallback anyway. `mcpdo connections/use <name>` sets the most recently used connection without sending anything to the server. Connections **self-heal**: a dropped transport (an expired HTTP session, an exited stdio child) is re-dialed transparently on next use with the stored credentials. Only an `auth_required` error needs you to run `connect` again. A connection runs **one call at a time**. Commands against it from other shells queue behind the call in flight, and while a call is parked on an [elicitation](#elicitation), new calls on that connection are refused until it is answered. A long call does not block other connections. `tools/call --load` load-tests a tool over the connection. See [Load testing](#load-testing).
 
-
-[​](#tasks)
-
-Tasks
+## [](#tasks)Tasks
 
 On a legacy connection, a plain `tools/call` refuses a tool that requires task support. Add `--task` to make a task-augmented call. `--task` applies to legacy servers only. On a modern connection the server decides per request whether to return a task, and the flag changes nothing on the wire. The call still **blocks** until the task finishes, then prints the final result:
 
@@ -126,10 +112,18 @@ mcpdo @my-server tools/call --task start_job size:=large   # task-augmented call
 
 If the task reaches `input_required`, its question is handled like any other [elicitation](#elicitation).
 
+## [](#load-testing)Load testing
 
-[​](#output)
+`tools/call --load` is the one-shot CLI’s load mode, run against an open connection, with the same flags, defaults, thresholds and summary fields.
 
-Output
+```python
+# 20 calls in flight for 30 seconds
+mcpdo @my-server tools/call search query:=mcp --load --load-concurrency 20 --load-duration 30
+```
+
+The run happens inside the daemon, so later commands on the same connection wait for it, and Ctrl+C cancels the in-flight calls and prints no summary. [Load testing](draft-tools-inspector-load-testing.md#on-an-mcpdo-connection) covers how a run behaves on a daemon connection, and the rest of that page covers every flag and field.
+
+## [](#output)Output
 
 | Flag | Output |
 |----|----|
@@ -138,10 +132,7 @@ Output
 
 The global flags are `--format`, `--plain`, `--connection` / `--conn`, `--catalog` / `--config`, and `--stored-auth-only`. They may go before or after the subcommand, but before any `--`. The `@name` shorthand must come before the subcommand. Terminal-bound text (results, elicitation prompts, daemon errors) has control characters stripped, so a server cannot rewrite your terminal. `--format json` stays verbatim.
 
-
-[​](#authorization)
-
-Authorization
+## [](#authorization)Authorization
 
 `mcpdo` shares `oauth.json` and the secret store with the other Inspector clients, so a server you have already authorized elsewhere connects without a prompt. OAuth runs at **connect time**. Mid-session step-up is handled by the one-shot CLI, not by `mcpdo`.
 
@@ -155,10 +146,7 @@ Authorization
 
 When a browser sign-in is needed and neither stdin nor stderr is a TTY (and `MCP_AUTO_OPEN_ENABLED` is not forced on), `connect` exits `0` immediately with `pendingAuth: true` and an `authUrl`. Relay that URL to whoever will sign in. The connection completes on its own once they do: the next real command against it finishes the connection, and `connections/list` reports `pendingAuthSignedIn` in the meantime. Don’t reconnect to fix a pending sign-in. On a host with no OS keychain, `mcpdo` stores tokens in the shared `secrets.json` file, never in memory, because its commands and the daemon are separate processes. That file is plaintext unless you supply a key; see [Where secrets are stored](draft-tools-inspector-configuration.md#where-secrets-are-stored).
 
-
-[​](#elicitation)
-
-Elicitation
+## [](#elicitation)Elicitation
 
 When a server asks a question mid-call (a legacy `elicitation/create`, a modern MRTR round, or a task that reaches `input_required`):
 
@@ -174,17 +162,11 @@ mcpdo elicitation/respond <elicitationId> --cancel         # either mode
 
 A parked elicitation is cancelled after 10 minutes, and a connection holds one at a time; until it is answered, other calls on that connection are refused. URL mode is never auto-accepted. To keep a server from asking at all, connect with `--elicit off`. `--elicit url`, `form` or `both` (the default) choose which modes are advertised.
 
-
-[​](#protocol-eras)
-
-Protocol eras
+## [](#protocol-eras)Protocol eras
 
 `mcpdo` negotiates the same [protocol eras](2026-07-28-tools-inspector-protocol-eras.md) as the other clients. `connect --era legacy|auto|modern` overrides a catalog entry’s `protocolEra`, and is the only way to set it for an ad-hoc target. `connections/list` tags each connection `[legacy]` or `[modern]`, and `connections/show <name>` gives the negotiated version, server info, capabilities, and the supported-versions list when the server was probed.
 
-
-[​](#the-daemon)
-
-The daemon
+## [](#the-daemon)The daemon
 
 | Command | Effect |
 |----|----|
@@ -194,10 +176,7 @@ The daemon
 
 By default every shell you run `mcpdo` from shares one daemon, so a connection opened in one terminal is usable in another. `mcpdo private` exports `MCP_INSPECTOR_DAEMON_DIR` and `MCP_INSPECTOR_DAEMON_TOKEN` so the current shell gets a separate daemon. That keeps connections apart; it is not a security boundary against other processes running as you. The daemon exits about a minute after its last connection closes. A daemon started before an upgrade keeps running the old code until then, so run `mcpdo daemon stop` after upgrading the package.
 
-
-[​](#isolating-untrusted-stdio-servers)
-
-Isolating untrusted stdio servers
+## [](#isolating-untrusted-stdio-servers)Isolating untrusted stdio servers
 
 The daemon’s token controls who can **command** the daemon, not what a server can **do**. A stdio server runs with your full user privileges. To contain one you don’t fully trust, make the stdio command a container:
 
@@ -207,10 +186,7 @@ mcpdo connect @sandboxed -- docker run -i --rm --network none -v "$PWD:/work:ro"
 
 Without `@sandboxed`, the connection would be named `docker`. Adjust the network and mount flags to what the server needs. HTTP and SSE servers run no local code, so they need no process isolation.
 
-
-[​](#environment-variables)
-
-Environment variables
+## [](#environment-variables)Environment variables
 
 `mcpdo` reads the same catalog, storage and secret-store variables as the other clients (see [Environment variables](draft-tools-inspector-configuration.md#environment-variables)), plus these:
 
@@ -220,9 +196,6 @@ Environment variables
 | `MCP_INSPECTOR_DAEMON_TOKEN` | IPC token to present to, or start, the daemon. Unset, the `mcpdo` command that starts the daemon generates one, and the daemon publishes it to `mcpdod.token`. Set by `mcpdo private`. |
 | `MCP_ALLOW_DEFAULT_CONNECTION` | `1` lets a command without `@name` / `--connection` use the most recently used connection even when stdin is not a TTY. |
 
-
-[​](#using-mcpdo-from-a-coding-agent)
-
-Using mcpdo from a coding agent
+## [](#using-mcpdo-from-a-coding-agent)Using mcpdo from a coding agent
 
 The package ships an agent skill that teaches an agent to drive `mcpdo`: connections it holds then extend the agent’s toolset, and it knows to relay sign-in URLs and answer parked elicitations. `mcpdo agent-help` prints the guide, `mcpdo agent-help --skill-path` prints the path of the installable skill file, and `mcpdo agent-help --instructions` prints a block to append to a project’s `CLAUDE.md` or `AGENTS.md`. The skill can also be installed with `npx skills add modelcontextprotocol/inspector --skill mcpdo`.

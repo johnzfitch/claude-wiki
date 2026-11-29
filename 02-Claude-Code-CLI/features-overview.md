@@ -2,8 +2,8 @@
 title: "Extend Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/features-overview"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-14T06:25:07Z"
-last_modified: "Sat, 14 Nov 2026 04:51:00 GMT"
+fetched_at: "2026-11-25T06:24:38Z"
+last_modified: "Wed, 25 Nov 2026 06:20:00 GMT"
 tags: ["agents", "claude-code", "hooks", "mcp", "plugins", "skills", "subagents"]
 ---
 
@@ -34,7 +34,7 @@ Extensions plug into different parts of the agentic loop:
 - **[Dynamic workflows](workflows.md)** run many subagents from a script Claude writes, returning one result
 - **[Cross-session messaging](cross-session-messaging.md)** lets Claude pass a message from one of your sessions to another
 - **[Hooks](../07-Hooks/hooks-guide.md)** run your script, HTTP request, MCP tool call, prompt, or subagent when Claude Code reaches a lifecycle event
-- **[Plugins](../08-Plugins-Skills/plugins-overview.md)** and **[marketplaces](../08-Plugins-Skills/plugins-overview.md)** package and distribute these features
+- **[Plugins](../08-Plugins-Skills/plugins.md)** and **[marketplaces](../08-Plugins-Skills/plugins.md)** package and distribute these features
 
 [Skills](../08-Plugins-Skills/skills.md) are the most flexible extension. A skill is a markdown file containing knowledge, workflows, or instructions. You can invoke skills with a command like `/deploy`, or Claude can load them automatically when relevant. Skills can run in your current conversation or in an isolated context via subagents.
 
@@ -55,11 +55,11 @@ Features range from always-on context that Claude sees every session, to on-dema
 | **Hook** | Script, HTTP request, MCP tool call, prompt, or subagent triggered by events | Automation that must run on every matching event | Run ESLint after every file edit |
 | **[Artifact](artifacts.md)** | Publish session output as a private, interactive web page | Output you want to see or share visually rather than as terminal text | An incident timeline that updates as Claude investigates |
 
-**[Plugins](../08-Plugins-Skills/plugins-overview.md)** are the packaging layer. A plugin bundles skills, hooks, subagents, and MCP servers into a single installable unit. Plugin skills are namespaced (like `/my-plugin:review`) so multiple plugins can coexist. Use plugins when you want to reuse the same setup across multiple repositories or distribute to others via a **[marketplace](../08-Plugins-Skills/plugins-overview.md)**.
+**[Plugins](../08-Plugins-Skills/plugins.md)** are the packaging layer. A plugin bundles skills, hooks, subagents, and MCP servers into a single installable unit. Plugin skills are namespaced (like `/my-plugin:review`) so multiple plugins can coexist. Use plugins when you want to reuse the same setup across multiple repositories or distribute to others via a **[marketplace](../08-Plugins-Skills/plugins.md)**.
 
 ### [](#build-your-setup-over-time)Build your setup over time
 
-You don’t need to configure everything up front. Each feature has a recognizable trigger, and most teams add them in roughly this order:
+Each feature has a recognizable trigger, and most teams add them in roughly this order:
 
 | Trigger | Add |
 |:---|:---|
@@ -71,7 +71,7 @@ You don’t need to configure everything up front. Each feature has a recognizab
 | Claude reads many files to find where a symbol is defined or used | Install a [code intelligence plugin](../08-Plugins-Skills/plugins-code-intelligence.md) for your language |
 | A side task floods your conversation with output you won’t reference again | Route it through a [subagent](../09-Agents-Patterns/sub-agents.md) |
 | You want something to happen every time without asking | Write a [hook](../07-Hooks/hooks-guide.md) |
-| A second repository needs the same setup | Package it as a [plugin](../08-Plugins-Skills/plugins-overview.md) |
+| A second repository needs the same setup | Package it as a [plugin](../08-Plugins-Skills/plugins.md) |
 
 The same triggers tell you when to update what you already have. A repeated mistake or a recurring review comment is a CLAUDE.md edit, not a one-off correction in chat. A workflow you keep tweaking by hand is a skill that needs another revision.
 
@@ -126,7 +126,7 @@ Both give Claude standing instructions. CLAUDE.md carries what Claude should kno
 | **Switching** | Always loaded | One active at a time; [switch styles](output-styles.md#change-your-output-style) whenever you want |
 | **Best for** | Build commands, conventions, “never do X” rules | Shorter responses, explanations alongside code, a non-engineering role |
 
-**Put it in CLAUDE.md** if it’s true of the project whatever style you’re in: coding conventions, build commands, project structure.**Use an output style** if it’s about the response itself and you might want it off again: length, format, how much Claude explains, or a different role such as a writing assistant. Claude Code includes [built-in styles](output-styles.md#built-in-output-styles), and you can write your own.**They combine.** CLAUDE.md stays loaded whichever style you pick. Claude follows both as instructions, so neither is enforced. For anything that has to happen every time, use a [hook](../07-Hooks/hooks-guide.md).
+**Put it in CLAUDE.md** if it’s true of the project whatever style you’re in: coding conventions, build commands, project structure.**Use an output style** if it’s about the response itself and you might want it off again: length, format, how much Claude explains, or a different role such as a writing assistant. Claude Code includes [built-in styles](output-styles.md#built-in-output-styles), and you can write your own.**They combine.** Claude follows both as instructions, so neither is enforced. For anything that has to happen every time, use a [hook](../07-Hooks/hooks-guide.md).
 
 All three store instructions, but they load differently:
 
@@ -227,7 +227,7 @@ Each feature loads at different points in your session. The tabs below explain w
 
 Keep CLAUDE.md under 200 lines. Move reference material to skills, which load on demand. To get [trim proposals for a checked-in CLAUDE.md](memory.md#my-claude-md-is-too-large), run `/doctor`.
 
-Skills are extra capabilities in Claude’s toolkit. They can be reference material (like an API style guide) or invocable workflows you trigger with `/<name>` (like `/deploy`). Claude Code includes [bundled skills](commands.md) like `/code-review`, `/batch`, and `/debug` that work without setup. You can also create your own.**When:** Depends on the skill’s configuration. By default, descriptions load at session start and full content loads when used. For user-only skills (`disable-model-invocation: true`), nothing loads until you invoke them.**What loads:** For model-invocable skills, Claude sees names and descriptions in every request. When you invoke a skill with `/<name>` or Claude loads it automatically, the full content loads into your conversation.**How Claude chooses skills:** Claude matches your task against skill descriptions to decide which are relevant. If descriptions are vague or overlap, Claude may load the wrong skill or miss one that would help. To tell Claude to use a specific skill, invoke it with `/<name>`.**Context cost:** Low until used. User-only skills have zero cost until invoked.**In subagents:** The full content of skills listed in a subagent’s `skills` field [loads into its context at launch](../09-Agents-Patterns/sub-agents.md#preload-skills-into-subagents), rather than on demand. Subagents can still discover and invoke unlisted project, user, and plugin skills through the Skill tool.
+Skills are extra capabilities in Claude’s toolkit. They can be reference material (like an API style guide) or invocable workflows you trigger with `/<name>` (like `/deploy`). Claude Code includes [bundled skills](commands.md) like `/code-review`, `/batch`, and `/debug`. You can also create your own.**When:** Depends on the skill’s configuration. By default, descriptions load at session start and full content loads when used. For user-only skills (`disable-model-invocation: true`), nothing loads until you invoke them.**What loads:** For model-invocable skills, Claude sees names and descriptions in every request. When you invoke a skill with `/<name>` or Claude loads it automatically, the full content loads into your conversation.**How Claude chooses skills:** Claude matches your task against skill descriptions to decide which are relevant. If descriptions are vague or overlap, Claude may load the wrong skill or miss one that would help. To tell Claude to use a specific skill, invoke it with `/<name>`.**Context cost:** Low until used. User-only skills have zero cost until invoked.**In subagents:** The full content of skills listed in a subagent’s `skills` field [loads into its context at launch](../09-Agents-Patterns/sub-agents.md#preload-skills-into-subagents), rather than on demand. Subagents can still discover and invoke unlisted project, user, and plugin skills through the Skill tool.
 
 Use `disable-model-invocation: true` for skills with side effects. This saves context and ensures they run only when you name them.
 
@@ -293,3 +293,9 @@ Bundle and share feature sets
 ## Marketplaces
 
 Host and distribute plugin collections
+
+
+How Claude Code works
+
+
+Explore the .claude directory

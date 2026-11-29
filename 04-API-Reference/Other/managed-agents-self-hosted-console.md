@@ -2,7 +2,7 @@
 title: "Use the console on your server - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/console"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:11Z"
+fetched_at: "2026-11-28T06:36:24Z"
 tags: ["agents", "api"]
 ---
 
@@ -20,7 +20,7 @@ Set up sign-in for the console on your self-hosted Claude Managed Agents server,
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
 
 The console on your server is a webpage that a self-hosted Claude Managed Agents server serves at the same address as its API. In it, you create agents, run sessions, and manage environments, credential vaults, memory stores, and skills, with no SDK or CLI.
 

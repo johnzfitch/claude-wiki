@@ -2,7 +2,7 @@
 title: "Events - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions/events"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:54Z"
+fetched_at: "2026-11-28T06:36:22Z"
 tags: ["api"]
 ---
 
@@ -408,7 +408,7 @@ minLength1
 
 
 
-BetaManagedAgentsBillingError object{ type: "billing_error", message, retry_status }
+BetaManagedAgentsBillingErrorObject object{ type: "billing_error", message, retry_status }
 
 
 
@@ -416,7 +416,7 @@ The caller's organization or workspace cannot make model requests — out of cre
 
 
 
-BetaManagedAgentsCompactionLimitReachedError object{ type: "compaction_limit_reached_error", message, retry_status }
+BetaManagedAgentsCompactionLimitReachedErrorObject object{ type: "compaction_limit_reached_error", message, retry_status }
 
 
 
@@ -424,7 +424,7 @@ The turn stopped because the context was compacted the maximum number of times i
 
 
 
-BetaManagedAgentsCredentialHostUnreachableError object{ type: "credential_host_unreachable_error", credential_id, message, 2 more }
+BetaManagedAgentsCredentialHostUnreachableErrorObject object{ type: "credential_host_unreachable_error", credential_id, message, 2 more }
 
 
 
@@ -538,7 +538,7 @@ Image content specified directly as base64 data or as a reference via a URL.
 
 
 
-BetaManagedAgentsMaxWorkflowRunsWorkflowRunError object{ type: "max_workflow_runs_error", message }
+BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorObject object{ type: "max_workflow_runs_error", message }
 
 
 
@@ -556,7 +556,7 @@ Short explanation written by the server. It never contains content from the run 
 
 
 
-BetaManagedAgentsMCPAuthenticationFailedError object{ type: "mcp_authentication_failed_error", mcp_server_name, message, retry_status }
+BetaManagedAgentsMCPAuthenticationFailedErrorObject object{ type: "mcp_authentication_failed_error", mcp_server_name, message, retry_status }
 
 
 
@@ -564,7 +564,7 @@ Authentication to an MCP server failed.
 
 
 
-BetaManagedAgentsMCPConnectionFailedError object{ type: "mcp_connection_failed_error", mcp_server_name, message, retry_status }
+BetaManagedAgentsMCPConnectionFailedErrorObject object{ type: "mcp_connection_failed_error", mcp_server_name, message, retry_status }
 
 
 
@@ -572,7 +572,7 @@ Failed to connect to an MCP server.
 
 
 
-BetaManagedAgentsModelOverloadedError object{ type: "model_overloaded_error", message, retry_status }
+BetaManagedAgentsModelOverloadedErrorObject object{ type: "model_overloaded_error", message, retry_status }
 
 
 
@@ -580,7 +580,7 @@ The model is currently overloaded. Emitted after automatic retries are exhausted
 
 
 
-BetaManagedAgentsModelRateLimitedError object{ type: "model_rate_limited_error", message, retry_status }
+BetaManagedAgentsModelRateLimitedErrorObject object{ type: "model_rate_limited_error", message, retry_status }
 
 
 
@@ -588,7 +588,7 @@ The model request was rate-limited.
 
 
 
-BetaManagedAgentsModelRequestFailedError object{ type: "model_request_failed_error", message, retry_status }
+BetaManagedAgentsModelRequestFailedErrorObject object{ type: "model_request_failed_error", message, retry_status }
 
 
 
@@ -624,7 +624,7 @@ MIME type of the text content. Must be "text/plain".
 
 
 
-BetaManagedAgentsProgramWorkflowRunError object{ type: "program_error", message }
+BetaManagedAgentsProgramWorkflowRunErrorObject object{ type: "program_error", message }
 
 
 
@@ -654,7 +654,7 @@ type: "redacted"
 
 
 
-BetaManagedAgentsRepositoryAuthenticationError object{ type: "repository_authentication_error", message, repository_url, retry_status }
+BetaManagedAgentsRepositoryAuthenticationErrorObject object{ type: "repository_authentication_error", message, repository_url, retry_status }
 
 
 
@@ -662,7 +662,7 @@ The repository host rejected the credentials, or required credentials and receiv
 
 
 
-BetaManagedAgentsRepositoryCheckoutError object{ type: "repository_checkout_error", message, repository_url, retry_status }
+BetaManagedAgentsRepositoryCheckoutErrorObject object{ type: "repository_checkout_error", message, repository_url, retry_status }
 
 
 
@@ -670,7 +670,7 @@ The requested branch or commit does not exist in the repository.
 
 
 
-BetaManagedAgentsRepositoryCloneError object{ type: "repository_clone_error", message, repository_url, retry_status }
+BetaManagedAgentsRepositoryCloneErrorObject object{ type: "repository_clone_error", message, repository_url, retry_status }
 
 
 
@@ -678,7 +678,7 @@ The repository could not be cloned.
 
 
 
-BetaManagedAgentsRepositoryForbiddenError object{ type: "repository_forbidden_error", message, repository_url, retry_status }
+BetaManagedAgentsRepositoryForbiddenErrorObject object{ type: "repository_forbidden_error", message, repository_url, retry_status }
 
 
 
@@ -686,7 +686,7 @@ The repository host refused access to the repository.
 
 
 
-BetaManagedAgentsRepositoryNotFoundError object{ type: "repository_not_found_error", message, repository_url, retry_status }
+BetaManagedAgentsRepositoryNotFoundErrorObject object{ type: "repository_not_found_error", message, repository_url, retry_status }
 
 
 
@@ -1590,7 +1590,7 @@ maxLength262144
 
 
 
-BetaManagedAgentsThreadLimitWorkflowRunError object{ type: "thread_limit_error", message }
+BetaManagedAgentsThreadLimitWorkflowRunErrorObject object{ type: "thread_limit_error", message }
 
 
 
@@ -1608,7 +1608,7 @@ Short explanation written by the server. It never contains content from the run 
 
 
 
-BetaManagedAgentsTimeoutWorkflowRunError object{ type: "timeout_error", message }
+BetaManagedAgentsTimeoutWorkflowRunErrorObject object{ type: "timeout_error", message }
 
 
 
@@ -1626,7 +1626,7 @@ Short explanation written by the server. It never contains content from the run 
 
 
 
-BetaManagedAgentsToolUseLimitReachedError object{ type: "tool_use_limit_reached_error", message, retry_status }
+BetaManagedAgentsToolUseLimitReachedErrorObject object{ type: "tool_use_limit_reached_error", message, retry_status }
 
 
 
@@ -1634,7 +1634,7 @@ The turn stopped because the agent loop reached its limit on tool-use rounds (on
 
 
 
-BetaManagedAgentsUnknownError object{ type: "unknown_error", message, retry_status }
+BetaManagedAgentsUnknownErrorObject object{ type: "unknown_error", message, retry_status }
 
 
 
@@ -1642,7 +1642,7 @@ An unknown or unexpected error occurred during session execution. A fallback var
 
 
 
-BetaManagedAgentsUnknownWorkflowRunError object{ type: "unknown_error", message }
+BetaManagedAgentsUnknownWorkflowRunErrorObject object{ type: "unknown_error", message }
 
 
 
@@ -1880,16 +1880,6 @@ A workflow run was created. A workflow run is background work that the session's
 
 
 
-BetaManagedAgentsWorkflowRunError = [BetaManagedAgentsTimeoutWorkflowRunError](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_timeout_workflow_run_error) or [BetaManagedAgentsProgramWorkflowRunError](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_program_workflow_run_error) or [BetaManagedAgentsUnknownWorkflowRunError](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_unknown_workflow_run_error) or 2 more
-
-
-
-Why a workflow run did not finish, or was not created. More types may be added. On `workflow_run.status_ended`, for a `type` you do not recognize, rely on the event's `result.type`.
-
-One of the following:
-
-
-
 BetaManagedAgentsWorkflowRunErrorEvent object{ type: "workflow_run.error", id, error, 2 more }
 
 
@@ -1908,7 +1898,7 @@ Unique identifier for this event.
 
 
 
-error: [BetaManagedAgentsWorkflowRunError](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_error)
+error: [BetaManagedAgentsWorkflowRunErrorObject](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_error_object)
 
 
 
@@ -1931,6 +1921,16 @@ workflow_run_id: string or null
 
 
 Identifier of the run that met the error, or `null` when the error kept a run from being created.
+
+
+
+BetaManagedAgentsWorkflowRunErrorObject = [BetaManagedAgentsTimeoutWorkflowRunErrorObject](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_timeout_workflow_run_error_object) or [BetaManagedAgentsProgramWorkflowRunErrorObject](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_program_workflow_run_error_object) or [BetaManagedAgentsUnknownWorkflowRunErrorObject](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_unknown_workflow_run_error_object) or 2 more
+
+
+
+Why a workflow run did not finish, or was not created. More types may be added. On `workflow_run.status_ended`, for a `type` you do not recognize, rely on the event's `result.type`.
+
+One of the following:
 
 
 
@@ -2046,7 +2046,7 @@ Identifier of the phase, as in `phases` on the run's `workflow_run.created` even
 
 
 
-BetaManagedAgentsWorkflowRunResult = [BetaManagedAgentsWorkflowRunResultCompleted](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_result_completed) or [BetaManagedAgentsWorkflowRunResultError](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_result_error) or [BetaManagedAgentsWorkflowRunResultStopped](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_result_stopped)
+BetaManagedAgentsWorkflowRunResult = [BetaManagedAgentsWorkflowRunResultCompleted](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_result_completed) or [BetaManagedAgentsWorkflowRunResultErrorObject](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_result_error_object) or [BetaManagedAgentsWorkflowRunResultStopped](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_result_stopped)
 
 
 
@@ -2068,7 +2068,7 @@ type: "completed"
 
 
 
-BetaManagedAgentsWorkflowRunResultError object{ type: "error", error }
+BetaManagedAgentsWorkflowRunResultErrorObject object{ type: "error", error }
 
 
 
@@ -2080,53 +2080,7 @@ type: "error"
 
 
 
-error: [BetaManagedAgentsWorkflowRunError](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_error)
-
-
-
-Why the run did not finish.
-
-One of the following:
-
-
-
-BetaManagedAgentsWorkflowRunResultStopped object{ type: "stopped" }
-
-
-
-The agent stopped the run.
-
-type: "stopped"
-
-
-
-
-
-BetaManagedAgentsWorkflowRunResultCompleted object{ type: "completed" }
-
-
-
-The run's plan, a program that the agent wrote, finished. This does not say whether the work succeeded.
-
-type: "completed"
-
-
-
-
-
-BetaManagedAgentsWorkflowRunResultError object{ type: "error", error }
-
-
-
-The run failed or reached its time limit.
-
-type: "error"
-
-
-
-
-
-error: [BetaManagedAgentsWorkflowRunError](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_error)
+error: [BetaManagedAgentsWorkflowRunErrorObject](https://platform.claude.com/docs/en/api/http/beta/sessions/events#beta_managed_agents_workflow_run_error_object)
 
 
 

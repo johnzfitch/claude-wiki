@@ -2,7 +2,7 @@
 title: "Manage resources as code with ant apply - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-14T06:25:03Z"
+fetched_at: "2026-11-22T06:26:22Z"
 tags: ["agents", "api"]
 ---
 
@@ -57,7 +57,7 @@ Output
 
 
 
-``` block
+```
 First apply  ./claude-lock.json does not exist yet and will be created
 
 Resources will be created with

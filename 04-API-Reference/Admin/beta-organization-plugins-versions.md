@@ -2,7 +2,7 @@
 title: "Versions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/versions"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:14Z"
+fetched_at: "2026-11-26T06:26:01Z"
 tags: ["api"]
 ---
 
@@ -53,7 +53,7 @@ Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
-Download one version's `.zip` archive, exactly as stored. Each download of a Plugin from a member's personal plugin marketplace is recorded on the Compliance API activity feed.
+Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed.
 
 ##### Models
 

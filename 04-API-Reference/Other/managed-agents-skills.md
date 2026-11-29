@@ -2,7 +2,7 @@
 title: "Skills - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/skills"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:14Z"
+fetched_at: "2026-11-28T06:36:56Z"
 tags: ["agents", "api", "git", "github", "skills"]
 ---
 

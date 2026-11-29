@@ -2,8 +2,8 @@
 title: "Test iOS apps in the simulator - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-ios-simulator"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-17T06:24:28Z"
-last_modified: "Tue, 17 Nov 2026 03:29:16 GMT"
+fetched_at: "2026-11-25T06:24:52Z"
+last_modified: "Wed, 25 Nov 2026 06:23:45 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -14,6 +14,7 @@ Back to top
 - [Requirements](#requirements)
   - [Choose which Xcode the simulator pane uses](#choose-which-xcode-the-simulator-pane-uses)
 - [Run your app in the simulator](#run-your-app-in-the-simulator)
+  - [Open the simulator pane yourself](#open-the-simulator-pane-yourself)
 - [Control the simulator yourself](#control-the-simulator-yourself)
   - [Minimize or close the simulator pane](#minimize-or-close-the-simulator-pane)
 - [How sessions manage devices](#how-sessions-manage-devices)
@@ -94,7 +95,11 @@ Watch the app in the simulator pane
 
 When the app launches in a simulator, the iOS Simulator pane opens next to the conversation. The first time Claude uses a device, the desktop app asks you to allow it; see [Grant Claude access to a device](#grant-claude-access-to-a-device). Claude installs the app, taps through it, and reads the screen to verify its own changes while you watch.
 
-When your request is about seeing the app, for example “does the new screen look right?”, Claude starts a simulator before it begins the work. After Claude fixes a bug or changes a screen, ask it to verify the change. The simulator pane shows whichever device the app actually launched in. To test on a specific device, name it in your request, for example “run it on the iPhone SE simulator”, and Claude targets that device when it builds and launches. A device Claude boots also appears in Apple’s Simulator app, or in Device Hub on Xcode 27. Claude can install the app on a device you already have booted. You can also open the simulator pane yourself. Once the session has a simulator attached or Claude Code detects iOS app work, an **iOS Simulator** button appears in the session’s title bar. If the pane isn’t showing a device yet, click **Attach simulator**, or pick a specific device from the device menu next to it; picking a shut-down device boots it. If Xcode or its simulators are missing, the pane shows the setup steps instead and checks them off as you complete them.
+When your request is about seeing the app, for example “does the new screen look right?”, Claude starts a simulator before it begins the work. After Claude fixes a bug or changes a screen, ask it to verify the change. The simulator pane shows whichever device the app actually launched in. To test on a specific device, name it in your request, for example “run it on the iPhone SE simulator”, and Claude targets that device when it builds and launches. A device Claude boots also appears in Apple’s Simulator app, or in Device Hub on Xcode 27. Claude can install the app on a device you already have booted.
+
+### [](#open-the-simulator-pane-yourself)Open the simulator pane yourself
+
+Once the session has a simulator attached or Claude Code detects iOS app work, select **iOS Simulator** in the session’s title bar or [side panel](desktop.md#arrange-your-workspace). If the pane isn’t showing a device yet, click **Attach simulator**, or pick a specific device from the device menu next to it; picking a shut-down device boots it. If Xcode or its simulators are missing, the pane shows the setup steps instead and checks them off as you complete them.
 
 ## [](#control-the-simulator-yourself)Control the simulator yourself
 
@@ -114,7 +119,7 @@ If the pane shows a **Display** menu, use it to tune the video stream from the s
 You can minimize or close the simulator pane, and Claude can still use the device either way.
 
 - If you minimize the pane, the device stays in view at a small size. To minimize the pane or expand it again, see [Minimize a pane](desktop.md#minimize-a-pane).
-- If you close the full-size or minimized pane, the device stays attached and running. To show the device again, click **iOS Simulator** in the session’s title bar.
+- If you close the full-size or minimized pane, the device stays attached and running. To show the device again, [reopen the pane](#open-the-simulator-pane-yourself).
 
 ## [](#how-sessions-manage-devices)How sessions manage devices
 
@@ -122,7 +127,7 @@ If your prompt doesn’t name a simulator, Claude uses one that’s already runn
 
 ## [](#grant-claude-access-to-a-device)Grant Claude access to a device
 
-Claude asks for your consent before it controls a device, while building or launching the app or opening a URL on it follows your session’s permission mode. You or your organization can also turn Claude’s access off entirely.
+Claude asks for your consent before it controls a device, while building or launching the app or opening a URL on it follows your session’s permission mode. To remove Claude’s access entirely, [turn off simulator access](#turn-off-simulator-access).
 
 ### [](#allow-a-device-the-first-time)Allow a device the first time
 
@@ -199,3 +204,9 @@ Xcode is installed but has no iOS simulators to list. The simulator pane shows t
 - [Computer use from the CLI](../02-Claude-Code-CLI/computer-use.md): how the CLI reaches the iOS Simulator
 - [Run a session in its own worktree](desktop.md#run-a-session-in-its-own-worktree): how sessions isolate changes
 - [Get started with Claude Code Desktop](desktop-quickstart.md)
+
+
+Scheduled tasks
+
+
+Mobile

@@ -2,7 +2,7 @@
 title: "Use WIF with Google Cloud - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/gcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:39Z"
+fetched_at: "2026-11-28T06:36:46Z"
 tags: ["api"]
 ---
 
@@ -21,6 +21,8 @@ Federate Google Cloud workloads (Cloud Run, Cloud Functions, App Engine, GCE, GK
 Any Google Cloud compute environment with access to the instance metadata server can request a Google-signed identity token for its attached service account. These environments include Cloud Run, Cloud Functions, App Engine, Compute Engine (GCE), and Google Kubernetes Engine (GKE) with Workload Identity. The token’s issuer is `https://accounts.google.com`, and Anthropic can validate it directly through standard OpenID Connect (OIDC) discovery, with no extra Google Cloud configuration required.
 
 This guide shows how to register the Google issuer with Anthropic and bind a Google service account to an Anthropic service account. It then shows how to have your workload exchange its identity token for a short-lived Claude API access token.
+
+If you use Claude Models on Google Cloud (Anthropic managed), you don’t need this setup. Authenticate with [Google Cloud credentials](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#authentication) instead.
 
 ## Prerequisites
 
@@ -50,7 +52,7 @@ gcloud run deploy my-service \
 
 Inside the workload, the metadata server returns a signed identity token on demand. Request it with the `audience` you intend to register on the Anthropic side, and include `format=full` so the response carries the `email` claim:
 
-``` block
+```
 GET http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?audience=https://api.anthropic.com&format=full
 Metadata-Flavor: Google
 ```

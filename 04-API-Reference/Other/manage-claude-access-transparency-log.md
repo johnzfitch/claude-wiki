@@ -2,7 +2,7 @@
 title: "Verify Access Transparency events with the transparency log - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/access-transparency-log"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-15T06:24:20Z"
+fetched_at: "2026-11-23T06:25:41Z"
 tags: ["api"]
 ---
 
@@ -22,7 +22,7 @@ Learn how to cryptographically verify that no [Access Transparency](manage-claud
 
 
 
-The transparency log is in beta, and its endpoints and response shapes may change during the beta. It is part of Access Transparency, which is available to eligible customers on request and is not self-serve (see [Access Transparency](manage-claude-access-transparency.md)). Anthropic maintains one for your organization once Access Transparency is enabled. You read it through the Compliance API with the same key and scope you use for the [Activity Feed](manage-claude-compliance-activity-feed.md).
+The transparency log is in beta, and its endpoints and response shapes can change during the beta. It is part of Access Transparency, which is available to eligible customers (see [Access Transparency](manage-claude-access-transparency.md)). Anthropic maintains one for your organization once Access Transparency is enabled. You read it through the Compliance API with the same key and scope you use for the [Activity Feed](manage-claude-compliance-activity-feed.md).
 
 Your log is created when the first Access Transparency event is recorded for your organization after enablement. Until then, every transparency log endpoint returns `404`.
 

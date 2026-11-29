@@ -2,8 +2,8 @@
 title: "Plugins overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-18T06:27:14Z"
-last_modified: "Wed, 18 Nov 2026 02:19:28 GMT"
+fetched_at: "2026-11-29T06:23:14Z"
+last_modified: "Sun, 29 Nov 2026 01:28:39 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -60,7 +60,7 @@ For component types a plugin can hold, with an example of each, see [Plugin comp
 
 ### [](#decide-whether-you-need-a-plugin)Decide whether you need a plugin
 
-Skills, subagents, hooks, and MCP servers all work on their own, without a plugin. A skill you save in `~/.claude/skills/`, for example, is available in every project on your machine. To set one up on its own, see [Skills](skills.md), [Subagents](../09-Agents-Patterns/sub-agents.md), [Hooks](../07-Hooks/hooks-guide.md), or [MCP](../06-MCP-Tools/General/mcp.md). Use a plugin when you want several skills, subagents, hooks, or MCP servers packaged as one unit. Install one to get a setup someone else built, with one command and updates from its marketplace. Make one to give your own setup to teammates, install it in many projects, or publish versioned releases.
+Skills, subagents, hooks, and MCP servers all work on their own, without a plugin. A skill you save in `~/.claude/skills/`, for example, is available in every project on your machine. To set one up on its own, see [Skills](skills.md), [Subagents](../09-Agents-Patterns/sub-agents.md), [Hooks](../07-Hooks/hooks-guide.md), or [MCP](../06-MCP-Tools/General/mcp.md). Use a plugin when you want several skills, subagents, hooks, or MCP servers packaged as one unit. Install one to get a setup someone else built, with one command and updates from its marketplace. Make one to share your own setup, install it in many projects, or publish versioned releases.
 
 ### [](#what-an-enabled-plugin-adds-to-your-sessions)What an enabled plugin adds to your sessions
 
@@ -84,7 +84,7 @@ A plugin marketplace isn’t [Claude Marketplace](https://claude.com/marketplace
 
 Claude Code adds Anthropic’s official marketplace the first time you start an interactive terminal session, unless a [managed policy](plugins-org.md#allow-the-official-marketplace-and-your-own) blocks it. Claude Code doesn’t add Anthropic’s community marketplace on its own. To distinguish Anthropic’s marketplaces, read [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md). To see what the official one lists, open the **Discover** tab of `/plugin` in a session or browse [Claude Marketplace](https://claude.com/marketplace/plugins). This diagram shows the path from a marketplace to your session. A marketplace lists a plugin, you install that plugin, and Claude Code loads its components.
 
-[Install and manage plugins](discover-plugins.md#install-a-plugin) has the install steps for each place you run Claude Code. While you’re developing a plugin, you don’t need a marketplace: load it straight from its folder with `--plugin-dir`, as [Develop without a marketplace](plugins-create.md#develop-without-a-marketplace) shows.
+[Install and manage plugins](discover-plugins.md#install-a-plugin) has the install steps for each place you run Claude Code. While you’re developing a plugin, load it straight from its folder with `--plugin-dir`, as [Develop without a marketplace](plugins-create.md#develop-without-a-marketplace) shows.
 
 ### [](#make-an-installed-plugin-available-in-your-session)Make an installed plugin available in your session
 
@@ -98,7 +98,7 @@ Read [Plugin loading reference](plugins-loading.md) for the rules at each layer,
 
 ## [](#tell-anthropic’s-marketplaces-from-third-party-ones)Tell Anthropic’s marketplaces from third-party ones
 
-A marketplace’s name places it in one of three tiers. Claude Code accepts the official and community names only for marketplaces sourced from `github.com/anthropics/` repositories:
+A marketplace’s name places it in one of three tiers. Claude Code accepts the official and community names for marketplaces sourced from `github.com/anthropics/` repositories:
 
 - **Official**: marketplaces with one of Anthropic’s [official marketplace names](plugins-security.md#official-marketplace-names), including `claude-plugins-official` and `claude-code-plugins`.
 - **Community**: marketplaces with one of Anthropic’s community names, such as `claude-community`. [Identify Anthropic’s marketplaces by name](plugins-security.md#marketplace-tiers) lists them.
@@ -124,6 +124,9 @@ Most people start by installing a plugin from Anthropic’s official marketplace
 
 - **Share what you built**: [Publish and distribute a plugin](plugins-publish.md), through your own marketplace or [Anthropic’s directory](plugins-publish.md#submit-to-anthropics-directory)
 - **Check whether it works and is used**: [Test plugins with evals](plugin-evals.md) and [Measure plugin cost and usage](plugins-measure.md)
-- **Run a marketplace for your team**: [Create a marketplace](plugins-create-marketplace.md), then [Host and maintain a marketplace](plugins-host-marketplace.md)
+- **Run a marketplace**: [Create a marketplace](plugins-create-marketplace.md), then [Host and maintain a marketplace](plugins-host-marketplace.md)
 - **Set plugin policy for an organization**: [Manage plugins for your organization](plugins-org.md)
 - **Fix a problem**: [Troubleshoot plugins](plugins-troubleshooting.md)
+
+
+Install and manage plugins

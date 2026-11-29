@@ -2,11 +2,13 @@
 title: "Customize your Console appearance settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13346458-customizing-your-console-appearance-settings"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:27:52Z"
+fetched_at: "2026-11-29T06:23:42Z"
 tags: ["claude-ai"]
 ---
 
 # Customize your Console appearance settings
+
+October 19, 2026
 
 
 ## How to change your Console color mode

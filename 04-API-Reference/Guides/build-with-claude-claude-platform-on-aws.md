@@ -2,7 +2,7 @@
 title: "Claude Platform on AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:49Z"
+fetched_at: "2026-11-28T06:37:01Z"
 tags: ["api", "authentication", "bedrock", "billing", "sdk"]
 ---
 
@@ -42,7 +42,7 @@ Both offerings let you use Claude through AWS, but they differ in architecture, 
 | **API surface** | Claude API (`/v1/{endpoint}`) | Messages API at `/anthropic/v1/messages` | Bedrock Converse / InvokeModel |
 | **Feature availability** | Typically same-day as Claude API (see [feature limitations](#features-not-supported)) | Follows the Amazon Bedrock release schedule | Follows the Amazon Bedrock release schedule |
 | **Beta features** | Pass through with `anthropic-beta` headers (see [feature limitations](#features-not-supported)) | The beta features Amazon Bedrock supports, through the `anthropic-beta` header | The beta features Amazon Bedrock supports, through the `anthropic_beta` field of the InvokeModel request body |
-| **Authentication** | AWS IAM / SigV4 or API key | AWS IAM / SigV4 | AWS IAM / SigV4 or bearer token |
+| **Authentication** | AWS IAM (SigV4) or [Claude Platform on AWS API key](#api-key-authentication) | AWS IAM (SigV4) or Amazon Bedrock API key | AWS IAM (SigV4) or Amazon Bedrock API key |
 | **Billing** | AWS Marketplace | AWS (native service) | AWS (native service) |
 | **Base URL** | `aws-external-anthropic.{region}.api.aws` | `bedrock-mantle.{region}.api.aws` | `bedrock-runtime.{region}.amazonaws.com` |
 | **SDK client** | `AnthropicAWS`, in beta | `AnthropicBedrockMantle` | `AnthropicBedrock` / Bedrock SDK |
@@ -54,7 +54,7 @@ If you need AWS-operated Claude, see [Claude in Amazon Bedrock](build-with-claud
 
 [AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html) is supported for connecting your VPC to the Claude Platform on AWS endpoint (see [Connect through AWS PrivateLink](#connect-through-aws-privatelink)).
 
-**When to choose Bedrock:** Organizations in regulated industries that require FedRAMP High, IL4, IL5, or HIPAA readiness, or that need AWS to be the sole data processor, should use [Claude in Amazon Bedrock](build-with-claude-claude-in-amazon-bedrock.md). Bedrock runs entirely on AWS-controlled infrastructure with AWS as the operating party.
+**When to choose Bedrock:** Organizations in regulated industries that require FedRAMP High or HIPAA readiness, or that need AWS to be the sole data processor, should use [Claude in Amazon Bedrock](build-with-claude-claude-in-amazon-bedrock.md). Bedrock runs entirely on AWS-controlled infrastructure with AWS as the operating party.
 
 **Which offering are you using?** Claude is available through several distinct products:
 
@@ -116,8 +116,7 @@ If you have an existing Amazon Bedrock private offer, contact your Anthropic or 
     Access to the Claude Console is federated through AWS IAM:
 
     1.  Assume an IAM role with the `aws-external-anthropic:AssumeConsole` permission. See [Console access](../Endpoints/claude-platform-on-aws-iam-actions.md#console-access).
-    2.  From the **Claude Platform on AWS** service page, click **Open Claude Console**. The AWS Console issues a JWT and redirects you to `platform.claude.com`.
-    3.  On first sign-in, you’re prompted for an email address. Enter your work email. The platform provisions your Claude Console user just-in-time.
+    2.  On the **Claude Platform on AWS** service page, select **Admin** or **Developer** and click **Sign in**. The AWS Console issues a JWT and redirects you to `platform.claude.com`. On first sign-in, the platform provisions your Claude Console user just-in-time.
 
     When you’re signed in through the AWS Console, the Claude Console scopes to your Claude Platform on AWS organization. An **Account managed by AWS** indicator appears in the bottom-left of the Claude Console sidebar.
 
@@ -136,7 +135,7 @@ Once the new organization is running, the differences are concentrated in billin
 
 - **Billing** moves to AWS Marketplace: usage is billed in Claude Consumption Units rather than prepaid credits (see [Billing](#billing)). You set spend limits in the Claude Console (see [Spend limits](#spend-limits)). During the transition, billing stays separate: the existing organization keeps its current billing.
 - **Authentication and access** move to AWS: requests authenticate with AWS credentials or with API keys generated in the AWS Console, not the Claude Console (see [Authentication](#authentication)). You manage organization membership in AWS IAM, not in the Claude Console (see [Available pages](#available-pages)). The Anthropic SDK has a separate client class for Claude Platform on AWS (see [Install an SDK](#install-an-sdk)).
-- **Day-to-day API usage** works the way it does on the first-party Claude API, except where noted in the [feature limitations](#features-not-supported). Before shifting production traffic, check your rate limits: new organizations are placed on the Start tier, and limit increases go through your Anthropic account representative (see [Rate limits and quotas](#rate-limits-and-quotas)).
+- **Day-to-day API usage** works the way it does on the first-party Claude API, except where noted in the [feature limitations](#features-not-supported). Before shifting production traffic, check your rate limits. New organizations are placed on the Start tier, and you can request higher limits in the Claude Console (see [Rate limits and quotas](#rate-limits-and-quotas)).
 
 For Claude Enterprise (claude.ai) organizations, which behave differently, see the [offering comparison](#claude-platform-on-aws-vs-amazon-bedrock).
 
@@ -326,21 +325,21 @@ The following models are available on Claude Platform on AWS:
 
 | Model | Model ID |
 |----|----|
-| Claude Fable 5.2 | claude-fable-5-2 |
-| Claude Fable 5.1 | claude-fable-5-1 |
-| Claude Fable 5 | claude-fable-5 |
-| Claude Opus 5.5 | claude-opus-5-5 |
-| Claude Opus 5 | claude-opus-5 |
-| Claude Opus 4.8 | claude-opus-4-8 |
-| Claude Opus 4.7 | claude-opus-4-7 |
-| Claude Opus 4.6 | claude-opus-4-6 |
-| Claude Opus 4.5 | claude-opus-4-5 |
-| Claude Sonnet 5.5 | claude-sonnet-5-5 |
-| Claude Sonnet 5 | claude-sonnet-5 |
-| Claude Sonnet 4.6 | claude-sonnet-4-6 |
-| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | claude-sonnet-4-5 |
-| Claude Haiku 5.5 | claude-haiku-5-5 |
-| Claude Haiku 4.5 | claude-haiku-4-5 |
+| Claude Fable 5.2 | `claude-fable-5-2` |
+| Claude Fable 5.1 | `claude-fable-5-1` |
+| Claude Fable 5 | `claude-fable-5` |
+| Claude Opus 5.5 | `claude-opus-5-5` |
+| Claude Opus 5 | `claude-opus-5` |
+| Claude Opus 4.8 | `claude-opus-4-8` |
+| Claude Opus 4.7 | `claude-opus-4-7` |
+| Claude Opus 4.6 | `claude-opus-4-6` |
+| Claude Opus 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4-5` |
+| Claude Sonnet 5.5 | `claude-sonnet-5-5` |
+| Claude Sonnet 5 | `claude-sonnet-5` |
+| Claude Sonnet 4.6 | `claude-sonnet-4-6` |
+| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4-5` |
+| Claude Haiku 5.5 | `claude-haiku-5-5` |
+| Claude Haiku 4.5 | `claude-haiku-4-5` |
 
 Model IDs are identical to the first-party Claude API. There are no Bedrock-style ARNs or `anthropic.` prefixes.
 
@@ -415,7 +414,7 @@ To connect your VPC to the Claude Platform on AWS endpoint through AWS PrivateLi
 
 The endpoint service name follows this format:
 
-``` block
+```
 com.amazonaws.{region}.aws-external-anthropic
 ```
 
@@ -423,7 +422,7 @@ com.amazonaws.{region}.aws-external-anthropic
 
 For example:
 
-``` block
+```
 com.amazonaws.us-east-2.aws-external-anthropic
 ```
 
@@ -436,8 +435,8 @@ The endpoint service name is a different string from the hostname in the base UR
 Claude Platform on AWS uses Claude API endpoints directly, which means you get full feature parity with the first-party Claude API (except where noted in the [feature limitations](#features-not-supported)):
 
 - **Feature access:** Because Anthropic operates both platforms, most new features and beta headers become available on Claude Platform on AWS without a separate integration step. See [feature limitations](#features-not-supported) for exceptions.
-- **Beta features:** Pass the standard `anthropic-beta` header to access beta features, just as you would with the Claude API.
-- **Agent Skills:** Use pre-built and custom [Agent Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md) with the same `container.skills` parameter as the Claude API. All pre-built Skills (PowerPoint, Excel, Word, PDF) work out of the box.
+- **Beta features:** Pass the standard `anthropic-beta` header to access beta features, as you would with the Claude API.
+- **Agent Skills:** Use pre-built and custom [Agent Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md) with the same `container.skills` parameter as the Claude API. All pre-built Skills (PowerPoint, Excel, Word, PDF) work without extra setup.
 - **Code execution:** Run code in Anthropic’s managed sandbox using the [code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md).
 - **Tool use:** All [tool use capabilities](../Agents-Tools/agents-and-tools-tool-use-overview.md) are available.
 - **Thinking:** [Adaptive thinking](build-with-claude-thinking.md), the [effort parameter](build-with-claude-effort.md), and, on the models that support it, [extended thinking](build-with-claude-extended-thinking.md) work with the same parameters as the Claude API.
@@ -472,6 +471,7 @@ The following capabilities are not currently available on Claude Platform on AWS
 - **Fast mode:** Not available on Claude Platform on AWS.
 - **OpenAI-compatible API endpoints:** Not available on Claude Platform on AWS.
 - **MCP tunnels:** Only MCP servers exposed over the public internet are supported.
+- **Linked billing (beta):** [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) is not available on Claude Platform on AWS.
 
 ## Data residency
 
@@ -485,10 +485,6 @@ Claude Platform on AWS supports the following inference geographies:
 The AWS region your workspace is bound to controls which gateway endpoint you call and where AWS-side resources (IAM, CloudTrail, billing) are scoped. It does not pin where model inference runs. To pin inference to a specific geography, set `inference_geo` on each request or configure a workspace default.
 
 Set the inference geography for each request with the `inference_geo` parameter:
-
-
-
-The `inference_geo` parameter is supported on Claude 4.6 and later models. Requests with `inference_geo` on Claude Opus 4.5, Claude Sonnet 4.5 (deprecated), or Claude Haiku 4.5 return a 400 error. See [Data residency](../Other/manage-claude-data-residency.md) for model availability details.
 
 cURL
 
@@ -527,6 +523,8 @@ print(message)
 
 If you omit `inference_geo`, the request uses the workspace’s `default_inference_geo` if one is configured, otherwise `global`.
 
+The `inference_geo` parameter is supported on Claude 4.6 and later models. Requests with `inference_geo` on earlier models return a 400 error. See [Data residency](../Other/manage-claude-data-residency.md#model-availability) for model availability details.
+
 Workspace-level inference geography controls (`allowed_inference_geos` and `default_inference_geo`) are also available on Claude Platform on AWS. See [Workspace-level restrictions](../Other/manage-claude-data-residency.md#workspace-level-restrictions).
 
 ## Workspaces
@@ -539,7 +537,7 @@ Workspaces are bound to a single AWS region. A workspace created in `us-west-2` 
 
 Workspaces also serve as the primary IAM resource for Claude Platform on AWS. You grant or deny access to specific workspaces through AWS IAM policies using the workspace ARN. The ARN’s resource segment is the same `wrkspc_`-prefixed ID you pass in the `anthropic-workspace-id` header:
 
-``` block
+```
 arn:aws:aws-external-anthropic:{region}:{account-id}:workspace/{workspace-id}
 ```
 
@@ -547,7 +545,7 @@ arn:aws:aws-external-anthropic:{region}:{account-id}:workspace/{workspace-id}
 
 For example:
 
-``` block
+```
 arn:aws:aws-external-anthropic:us-west-2:123456789012:workspace/wrkspc_01AbCdEf23GhIj
 ```
 
@@ -569,27 +567,27 @@ Access to the Claude Console is federated through AWS IAM. See [Set up your acco
 
 1.  Assume an IAM role with the `aws-external-anthropic:AssumeConsole` permission. See [Console access](../Endpoints/claude-platform-on-aws-iam-actions.md#console-access).
 2.  Navigate to the Claude Platform on AWS page in the [AWS Console](https://console.aws.amazon.com/).
-3.  Click **Open Claude Console**. The AWS Console issues a JWT and redirects you to `platform.claude.com`.
-4.  On first sign-in, you’re prompted for an email address. Enter your work email. The platform provisions your Claude Console user just-in-time.
+3.  Select **Admin** or **Developer** and click **Sign in**. The AWS Console issues a JWT and redirects you to `platform.claude.com`. On first sign-in, the platform provisions your Claude Console user just-in-time.
 
-Two Claude Console roles are available: **Admin** and **Developer**. The Admin role grants access to all Claude Console pages and settings available for Claude Platform on AWS. The Developer role grants read access to usage, cost, rate limit, and workspace information. Contact your Anthropic account representative to assign the Admin or Developer role to a principal.
+Two Claude Console roles are available: **Admin** and **Developer**. The Admin role grants access to all Claude Console pages and settings available for Claude Platform on AWS. The Developer role grants read access to usage, cost, and rate limit information. On pages such as **Workspaces**, **Agents**, and **Credential vaults**, what either role can view and manage depends on the principal’s IAM policies. To limit which role a principal can select, allow `AssumeConsole` only in an IAM statement that has a condition on `aws-external-anthropic:Capability` (`admin` or `developer`). Any other statement that allows it, such as one that allows `aws-external-anthropic:*`, allows both roles.
 
 ### Available pages
 
-The **Through AWS gateway** column indicates whether the page reads and writes data through the AWS gateway (and is therefore governed by [IAM actions for Claude Platform on AWS](../Endpoints/claude-platform-on-aws-iam-actions.md)). Pages marked **No** read organization-level metadata directly from Anthropic and bypass IAM action checks.
+The **Through AWS gateway** column indicates whether the page reads and writes data through the AWS gateway, where [IAM actions for Claude Platform on AWS](../Endpoints/claude-platform-on-aws-iam-actions.md) govern access. Where a page or part of a page doesn’t go through the gateway, its requests reach Anthropic directly and bypass IAM action checks.
 
 | Page | Available | Through AWS gateway | Notes |
 |:---|:---|:---|:---|
 | **Usage** | Yes | No | View token usage by model, workspace, and dimension. Data can take a few minutes to appear after a request. |
 | **Cost** | Yes | No | View cost breakdowns by model and workspace. AWS Cost Explorer shows the aggregated [Claude Consumption Unit (CCU)](#billing) line item. |
-| **Rate limits** | Yes | No | View rate limits (read-only). Tier increases go through your Anthropic account representative; see [Rate limits and quotas](#rate-limits-and-quotas). |
+| **Rate limits** | Yes | No (except the **Request higher limits** button) | View rate limits. With the Admin role, you can also request higher limits; see [Rate limits and quotas](#rate-limits-and-quotas). |
 | **Logs** | Yes (Admin role) | No | View per-request metadata such as time, model, workspace, token counts, and status. Log entries do not include prompts or responses. |
-| **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces, and set per-workspace [spend limits](#spend-limits). |
+| **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces. |
 | **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/playground.md#encryption-keys) page (`platform.claude.com/settings/privacy`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
 | **Files** | Yes | Yes | View and manage uploaded files. |
 | **Skills** | Yes | Yes | View and manage Agent Skills. |
 | **Batches** | Yes | Yes | View and manage batch processing jobs. |
-| **Agents** | Yes | Yes | View and manage agent definitions. |
+| **Agents** | Yes | Yes (except the **Observability** tab) | View and manage agent definitions. An agent’s **Observability** tab shows its session analytics. |
+| **Agents overview** | Yes | No (except the list of agents) | View session counts, error rates, and active time for the agents in a workspace. |
 | **Sessions** | Yes | Yes | View agent sessions and event history. |
 | **Environments** | Yes | Yes | View and manage cloud sandbox configurations for sessions. |
 | **Credential vaults** | Yes | Yes | View and manage credential vaults for session authentication. |
@@ -597,7 +595,7 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Webhooks** | Yes | Yes | View and manage webhook endpoints. |
 | **API keys** | No | N/A | Manage API keys in the AWS Console (**Claude Platform on AWS → API keys**). See [API key authentication](#api-key-authentication). |
 | **Members** | No | N/A | Not applicable. AWS IAM manages access. |
-| **Spend limits** | Yes | No | Set an organization monthly spend limit; see [Spend limits](#spend-limits). AWS Marketplace manages invoicing. View cost breakdowns on the **Cost** page. |
+| **Spend limits** | Yes | No | View spend limits. With the Admin role, you can also set monthly limits for your organization and its workspaces; see [Spend limits](#spend-limits). AWS Marketplace manages invoicing. View cost breakdowns on the **Cost** page. |
 | **Claude Code** | No | N/A | View Claude Code usage on the **Usage** page. |
 
 ### Switching organizations
@@ -606,17 +604,40 @@ The Claude Console does not support organization switching for Claude Platform o
 
 ## Rate limits and quotas
 
-Organizations on Claude Platform on AWS are placed on the Start tier. Anthropic manages rate limits directly, not through AWS quota systems.
-
-Organizations on Claude Platform on AWS can move to a higher usage tier automatically as they build a history of paid AWS Marketplace invoices. The self-service **Request tier increase** flow in the Claude Console is not available: the **Rate limits** page directs you to your Anthropic account representative instead.
-
-To request higher limits, contact your Anthropic account representative or [Anthropic support](https://support.claude.com). Include the following in your request:
-
-- The models you need raised
-- Peak input tokens per minute and output tokens per minute for each model (not daily totals)
-- The approximate share of your input that is cached or repeated context (cache reads don’t count toward input-token limits; see [Cache-aware ITPM](../Endpoints/rate-limits.md#cache-aware-itpm))
+New organizations on Claude Platform on AWS are placed on the Start tier. Anthropic manages rate limits directly, not through AWS quota systems.
 
 Usage tiers are fixed steps: each tier pairs rate limits with a [monthly spend cap](#spend-limits), and moving to a higher tier raises both. For tier details and per-model limits, see [Rate limits](../Endpoints/rate-limits.md).
+
+Organizations on Claude Platform on AWS can move to a higher usage tier automatically as they build a history of paid AWS Marketplace invoices. The badge on the **Rate limits** page shows **Custom tier** for every organization on Claude Platform on AWS, whatever its usage tier.
+
+To request higher limits or a higher tier, use the form in the Claude Console:
+
+1.  [Sign in to the Claude Console](#signing-in) with the Admin role.
+
+2.  Go to [Rate limits in the Claude Console](../Other/playground.md) (`platform.claude.com/usage/limits`) and click **Request higher limits**.
+
+3.  Fill in every field. Rough estimates are fine for the numbers:
+
+    - In **Which models?**, choose the models that need higher limits.
+    - Under **Peak tokens per minute**, enter your peak **Input** and **Output** tokens (not daily totals). In **Input**, leave out tokens read from the cache. For most models, they don’t count toward input-token limits (see [Cache-aware ITPM](../Endpoints/rate-limits.md#cache-aware-itpm)). The numbers apply to each model you chose. If a model needs different numbers, add them in the next field.
+    - In **What are you building, and why do you need higher limits?**, describe your use case and the reason you need higher limits. If you need a higher tier or spend cap, say so here.
+    - In **Expected monthly spend**, enter a whole number of US dollars.
+    - In **Contact email**, enter one email address for the reply.
+
+4.  Click **Send request**.
+
+Anthropic support reviews your request and replies to the contact email address. Your organization can send one request every 24 hours.
+
+**Request higher limits** goes through the [AWS gateway](#available-pages), so the IAM principal you sign in with also needs these IAM actions. Both are account-scoped, so grant them with `"Resource": "*"` (see [IAM policies](#iam-policies)):
+
+- **See the button:** `aws-external-anthropic:ListAccountRateLimitIncreaseRequests`. Without this action, the page shows **Contact sales** instead, with no error message.
+- **Send a request:** `aws-external-anthropic:CreateAccountRateLimitIncreaseRequest`. Without this action, the form shows an error when you send the request.
+
+The `AnthropicFullAccess` managed policy grants both actions. For a different policy, including the other AWS managed policies, read the policy document: each action needs a statement with `"Resource": "*"` that allows it. A statement for workspace ARNs doesn’t grant them, even with a `List*` or `Create*` wildcard.
+
+If your organization has a Zero Data Retention (ZDR) arrangement or has [customer-managed encryption keys (CMEK) turned on](../Other/manage-claude-cmek.md#availability), it can’t use the form. Even with both IAM actions, the page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [Anthropic support](https://support.claude.com) with the same details instead.
+
+Any other organization can also contact its account representative or Anthropic support.
 
 ## Billing
 
@@ -626,20 +647,28 @@ For the CCU price, conversion mechanics, discount application, and per-model tok
 
 ### Spend limits
 
-The Start, Build, and Scale usage tiers each carry a monthly spend cap; see the [per-tier spend caps](../Endpoints/rate-limits.md#spend-limits) for current values. When your organization’s usage for the calendar month reaches its tier’s cap, API requests fail with the [spend-cap error](../Endpoints/rate-limits.md#reaching-your-spend-cap) until 00:00 UTC on the first day of the next month, and retrying sooner doesn’t succeed. The spend cap and rate limits belong to the same tier. To raise the cap, or to restore access after reaching it, request a tier increase through your Anthropic account representative or [Anthropic support](https://support.claude.com) (see [Rate limits and quotas](#rate-limits-and-quotas)).
+The Start, Build, and Scale usage tiers each carry a monthly spend cap; see the [per-tier spend caps](../Endpoints/rate-limits.md#spend-limits) for current values. When your organization’s usage for the calendar month reaches its tier’s cap, API requests fail with HTTP 429 (see the [spend-cap error](../Endpoints/rate-limits.md#reaching-your-spend-cap)). Retrying doesn’t succeed until 00:00 UTC on the first day of the next month, or until your organization moves to a higher tier. To raise the cap, or to restore access sooner, request a higher tier (see [Rate limits and quotas](#rate-limits-and-quotas)).
 
-You can also set your own monthly spend limits below the cap. First, [open the Claude Console](#using-the-claude-console) and go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`). Add at least one recipient to your organization’s **Email recipients**, then set either kind of limit:
+With the Admin role, you can also set your own monthly spend limits below the cap, in US dollars at list prices. First, [open the Claude Console](#using-the-claude-console) and go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`). A limit needs at least one email recipient. Add one to **Email recipients** under **Organization limit**, which covers both kinds of limit. For a workspace limit, a recipient under **Workspace limits** is enough. Then set the limit:
 
-- **Organization spend limit:** On the same page, click **Set limit** or **Adjust limit** next to your organization’s **Monthly spend limit**.
-- **Workspace spend limits:** On the [Workspaces](../Other/playground.md) page (`platform.claude.com/settings/workspaces`) in the Claude Console, select a workspace. In the panel that opens, click **Spend limits**.
+- **Organization spend limit:** Under **Organization limit**, click **Set limit** or **Adjust limit** next to **Monthly spend limit**.
+- **Workspace spend limits:** Under **Workspace limits**, select a workspace from the dropdown menu. Then click **Set limit** or **Adjust limit** next to **Monthly spend limit**.
 
 When usage reaches a limit you set, requests fail with HTTP 400 (see the [spend limit error](../Endpoints/rate-limits.md#setting-your-own-spend-limit)) until 00:00 UTC on the first day of the next month, or until you raise or remove the limit.
 
-Spend is calculated at list prices and can take about 2 hours to reflect recent usage. As a result, usage can exceed the cap or a limit before requests start failing. The overshoot is billed. When the tier cap or an organization spend limit stops your requests, an email notice goes to the recipients listed under your organization’s **Email recipients**. Role-based recipients, such as all admins, aren’t available on Claude Platform on AWS. The tier-cap notice also goes to the email address used at AWS Marketplace sign-up.
+Spend is calculated at list prices and can take about 2 hours to reflect recent usage. As a result, usage can exceed the cap or a limit before requests start failing. The overshoot is billed.
+
+Who gets an email notice depends on what stopped your requests:
+
+- **Tier cap:** Your organization’s **Email recipients** and the email address used at AWS Marketplace sign-up.
+- **Organization spend limit:** Your organization’s **Email recipients** only.
+- **Workspace spend limit:** The workspace’s **Email recipients**, which you set under **Workspace limits**, or your organization’s if the workspace has none. The AWS Marketplace sign-up address also gets the notice.
+
+Role-based recipients, such as all admins, aren’t available on Claude Platform on AWS.
 
 ## Monitoring and logging
 
-AWS CloudTrail can capture all requests to Claude Platform on AWS. Workspace, external key, telemetry destination, compliance, vault, and webhook operations are logged as Management events by default. Inference, batch, file, skill, model, user profile, usage and cost report, and Claude Managed Agents operations (other than vaults and webhooks) are classified as Data events and require explicit data event logging configuration, which incurs additional CloudTrail charges. See the [IAM actions reference](../Endpoints/claude-platform-on-aws-iam-actions.md#route-to-action-mapping) for the full event type classification and the [AWS CloudTrail documentation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/) for configuration details.
+AWS CloudTrail can capture all requests that go through the AWS gateway. It can’t capture Claude Console requests that reach Anthropic directly, such as those from the pages marked **No** under **Through AWS gateway** in [Available pages](#available-pages). Workspace, external key, telemetry destination, compliance, vault, webhook, and rate limit increase request operations are logged as Management events by default. Inference, batch, file, skill, model, user profile, usage and cost report, and Claude Managed Agents operations (other than vaults and webhooks) are classified as Data events. Data events require explicit data event logging configuration, which incurs additional CloudTrail charges. See the [IAM actions reference](../Endpoints/claude-platform-on-aws-iam-actions.md#route-to-action-mapping) for the full event type classification and the [AWS CloudTrail documentation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/) for configuration details.
 
 ### Request IDs
 
@@ -702,7 +731,19 @@ If you currently use Claude on Bedrock, migrating to Claude Platform on AWS requ
 
 The migration delta depends on which Bedrock integration you’re coming from. The following table shows both [Claude in Amazon Bedrock (`bedrock-mantle`)](build-with-claude-claude-in-amazon-bedrock.md) (Messages API at `bedrock-mantle.{region}.api.aws`) and [Claude on Amazon Bedrock (`bedrock-runtime`)](build-with-claude-claude-on-amazon-bedrock-legacy.md) (the InvokeModel and Converse APIs).
 
-[TABLE]
+| Aspect | From [Amazon Bedrock (`bedrock-mantle`)](build-with-claude-claude-in-amazon-bedrock.md) | From [Amazon Bedrock (`bedrock-runtime`)](build-with-claude-claude-on-amazon-bedrock-legacy.md) | To Claude Platform on AWS |
+|:---|:---|:---|:---|
+| **Base URL** | `bedrock-mantle.{region}.api.aws` | `bedrock-runtime.{region}.amazonaws.com` | `aws-external-anthropic.{region}.api.aws` |
+| **API format** | Messages API at `/anthropic/v1/messages` | Bedrock Converse / InvokeModel | Claude API (`/v1/{endpoint}`) |
+| **Model IDs** | `anthropic.claude-haiku-4-5` | `anthropic.claude-haiku-4-5-20251001-v1:0` (with a `us.` or `global.` inference profile prefix) | `claude-haiku-4-5` |
+| **SDK client** | `AnthropicBedrockMantle` | `AnthropicBedrock` / Bedrock SDK | Platform-specific client (see [Install an SDK](#install-an-sdk)), in beta |
+| **SDK package** | `anthropic[bedrock]` | `anthropic[bedrock]`, or the AWS SDK | `anthropic[aws]` (see [Install an SDK](#install-an-sdk)) |
+| **SigV4 service name and IAM action namespace** | `bedrock-mantle` | `bedrock` | `aws-external-anthropic`, plus two STS actions (see [IAM policies](#iam-policies)) |
+| **API key, if you use one** | Amazon Bedrock API key | Amazon Bedrock API key | A new [Claude Platform on AWS API key](#api-key-authentication), plus the IAM permissions to use it |
+| **Streaming format** | SSE | AWS EventStream | SSE (same as Claude API) |
+| **Workspace header** | Not applicable | Not applicable | `anthropic-workspace-id`, required on inference and resource requests |
+| **Region availability** | See [Amazon Bedrock regions](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-regions.html) | See [Amazon Bedrock regions](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-regions.html) | All AWS commercial regions |
+| **Anthropic organization** | None required | None required | New organization created at sign-up. Existing organizations can’t be converted (see [Moving from an existing Anthropic organization](#moving-from-an-existing-anthropic-organization)) |
 
 If you’re on Claude in Amazon Bedrock, the request body format is already the Messages API. The changes are the base URL, SigV4 service name, model IDs, and the added `anthropic-workspace-id` header. If you’re on the InvokeModel or Converse API, you’ll also rewrite the request and response shapes to the Messages API format. See [Claude on Amazon Bedrock (`bedrock-runtime`)](build-with-claude-claude-on-amazon-bedrock-legacy.md) for the request-shape mapping.
 
@@ -711,14 +752,13 @@ If you’re on Claude in Amazon Bedrock, the request body format is already the 
 - Typically same-day access to new models and features (see [feature limitations](#features-not-supported))
 - Agent Skills for document generation (PowerPoint, Excel, Word, PDF)
 - Code execution in Anthropic’s managed sandbox
-- Claude API beta features that Amazon Bedrock doesn’t offer, through the `anthropic-beta` header (see [feature limitations](#features-not-supported))
+- More Claude API beta features, through the `anthropic-beta` header (see [feature limitations](#features-not-supported))
 - Claude Console for quota visibility and usage analytics
 - Direct Anthropic support
-- API key authentication as an alternative to SigV4 (see [API key authentication](#api-key-authentication))
 
 ### What stays the same
 
-- AWS IAM authentication (SigV4)
+- AWS IAM with SigV4 as an authentication method
 - AWS as the invoicing party. The billing channel changes from native AWS service to AWS Marketplace (see [Commercial considerations](#commercial-considerations)).
 - AWS commitment retirement
 

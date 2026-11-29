@@ -2,7 +2,7 @@
 title: "Tool use with Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-13T06:33:57Z"
+fetched_at: "2026-11-28T06:34:11Z"
 tags: ["api"]
 ---
 
@@ -146,7 +146,7 @@ Output
 
 
 
-``` block
+```
 Claude called get_weather with {"location": "San Francisco, CA"}
 The current weather in San Francisco is 15 degrees Celsius with partly cloudy skies.
 ```

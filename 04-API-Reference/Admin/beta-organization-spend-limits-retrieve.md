@@ -2,7 +2,7 @@
 title: "Get Spend Limit - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/spend_limits/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:35:48Z"
+fetched_at: "2026-11-28T06:34:45Z"
 tags: ["api"]
 ---
 
@@ -57,6 +57,16 @@ BetaSpendLimit object{ type: "spend_limit", id, amount, 6 more }
 
 A configured spend limit: a cap on metered spend for one scope and period.
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [spend_limits_admin_api_writes_not_enabled](https://platform.claude.com/docs/en/api/http/beta/organization/spend_limits#beta_spend_limits_admin_api_writes_not_enabled)HTTP status 403
+
+The organization cannot retrieve, set or delete spend limits with an Admin API credential.
+
 Get Spend Limit
 
 cURL
@@ -70,6 +80,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limits/$SPEND_LIMIT_ID \
 ```
 
 Response 200
+
+
+
+
 
 
 
@@ -93,6 +107,10 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
+
+
 
 
 

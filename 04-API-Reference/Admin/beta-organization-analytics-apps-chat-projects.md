@@ -2,7 +2,7 @@
 title: "Projects - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/apps/chat/projects"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-18T06:27:16Z"
+fetched_at: "2026-11-26T06:25:29Z"
 tags: ["api"]
 ---
 

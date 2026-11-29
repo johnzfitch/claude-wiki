@@ -2,7 +2,7 @@
 title: "What's new in Claude Opus 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5"
 category: "20-Models"
-fetched_at: "2026-11-16T06:26:18Z"
+fetched_at: "2026-11-24T06:32:04Z"
 tags: ["models"]
 ---
 
@@ -31,7 +31,7 @@ The first three also apply on Claude Fable 5.1. A further change alters the resp
 
 | Model | Claude API ID | Description |
 |:---|:---|:---|
-| Claude Opus 5.5 | claude-opus-5-5 | For long-running agentic coding and knowledge work |
+| Claude Opus 5.5 | `claude-opus-5-5` | For long-running agentic coding and knowledge work |
 
 [Adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) is always on, and the [effort parameter](../04-API-Reference/Guides/build-with-claude-effort.md) controls thinking depth; its default on this model is `medium`. For the context window, output limits, knowledge cutoff, and prices, see the [Claude Opus 5.5](models-opus-5-5-overview.md) model page; for all current models, see [Models overview](about-claude-models-overview.md).
 

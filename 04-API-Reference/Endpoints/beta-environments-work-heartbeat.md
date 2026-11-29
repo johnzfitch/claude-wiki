@@ -2,7 +2,7 @@
 title: "Record Heartbeat - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/environments/work/heartbeat"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:35:30Z"
+fetched_at: "2026-11-28T06:35:23Z"
 tags: ["api"]
 ---
 
@@ -263,6 +263,18 @@ string
 
 
 
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
 
 
 "message-batches-2024-09-24"⁠Deprecated
@@ -411,6 +423,16 @@ ttl_seconds: number
 
 Effective TTL applied to the lease
 
+##### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+error code [heartbeat_precondition_failed](https://platform.claude.com/docs/en/api/http/beta/environments/work#beta_heartbeat_precondition_failed)HTTP status 412
+
+`expected_last_heartbeat` does not match the stored heartbeat, so another worker may hold the lease.
+
 Record Heartbeat
 
 cURL
@@ -427,6 +449,8 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/work/$WORK_ID/hea
 
 Response 200
 
+
+
 
 
 ```python
@@ -442,6 +466,8 @@ Response 200
 ##### Returns Examples
 
 Response 200
+
+
 
 
 

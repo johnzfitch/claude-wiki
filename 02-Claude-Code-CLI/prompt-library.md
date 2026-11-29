@@ -2,17 +2,10 @@
 title: "Prompt library - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/prompt-library"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-10-08T06:24:42Z"
+fetched_at: "2026-11-24T06:25:19Z"
+last_modified: "Mon, 23 Nov 2026 23:02:36 GMT"
 tags: ["claude-code", "prompting"]
 ---
-
-## On this page
-
-- [What makes these prompts work](#what-makes-these-prompts-work)
-- [Where these come from](#where-these-come-from)
-- [Related resources](#related-resources)
-
-Use Claude Code
 
 # Prompt library
 
@@ -24,10 +17,7 @@ Copy pageCopy page
 
 This is a library of prompts to copy into Claude Code. Use it to explore ways of working you haven’t tried, or when you’re not sure where to start. The prompts are collected from various Anthropic guides, including [Common workflows](common-workflows.md), [Best practices](best-practices.md), and [How Anthropic teams use Claude Code](../19-Reference/how-anthropic-teams-use-claude-code.md). They’re starting points rather than scripts. Open **Why this works** under any prompt to see the pattern behind it so you can write your own.
 
-
-[​](#what-makes-these-prompts-work)
-
-What makes these prompts work
+## [](#what-makes-these-prompts-work)What makes these prompts work
 
 The prompts above share a few patterns. Recognizing them helps you adapt any prompt here to your own task. **Describe the outcome, not the steps.** Say what you want and let Claude find the files. The prompt below works without naming a single file path.
 
@@ -67,10 +57,7 @@ explain how the payment retry logic works as an HTML page with a diagram, then o
 
 For more on each pattern, see [best practices](best-practices.md).
 
-
-[​](#where-these-come-from)
-
-Where these come from
+## [](#where-these-come-from)Where these come from
 
 These prompts are based on patterns from published Anthropic resources. Each card links to its source:
 
@@ -81,9 +68,12 @@ These prompts are based on patterns from published Anthropic resources. Each car
 
 For video walkthroughs of these patterns, see the free [Claude Code in Action](https://academy.claude.com/courses/claude-code-in-action) course on [Claude Academy](https://academy.claude.com/).
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 The prompts on this page are starting points. Once one works for your project, the next step is making it repeatable: save it as a [skill](../08-Plugins-Skills/skills.md) so anyone on your team can run it as a `/command`, and record the conventions Claude learned in [CLAUDE.md](memory.md) so every session starts with that context instead of Claude relearning it. For larger or riskier changes, [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) shows you the file list before any edits happen. If you’re introducing Claude Code across a team, see [administration](../13-Enterprise-Admin/admin-setup.md) for managed settings and policy, and [costs and usage](../17-Billing-Plans/costs.md) for how this work is billed on your plan.
+
+
+Common workflows
+
+
+Best practices

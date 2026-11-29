@@ -2,7 +2,7 @@
 title: "Prompt caching - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:54Z"
+fetched_at: "2026-11-28T06:37:07Z"
 tags: ["api", "prompting"]
 ---
 
@@ -328,12 +328,11 @@ Adding more `cache_control` breakpoints doesn’t increase your costs; you still
 On the Claude API, [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](build-with-claude-claude-in-microsoft-foundry.md), the minimum cacheable prompt length is:
 
 - 512 tokens for Claude Fable 5.2, [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md), Claude Fable 5.1, [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md), Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Fable 5, [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md), and Claude Haiku 5.5
+- 1,024 tokens for Claude Opus 4.8, Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5 ([deprecated on Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview)), Claude Opus 4.1, Claude Opus 4, and Claude Sonnet 4
 - 2,048 tokens for [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md) and Claude Opus 4.7
-- 4,096 tokens for Claude Opus 4.6 and Claude Opus 4.5
-- 1,024 tokens for Claude Opus 4.8, Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)), Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](../../20-Models/about-claude-model-deprecations.md)), Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](../../20-Models/about-claude-model-deprecations.md)), and Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](../../20-Models/about-claude-model-deprecations.md))
-- 4,096 tokens for Claude Haiku 4.5
+- 4,096 tokens for Claude Opus 4.6, Claude Opus 4.5 ([deprecated on Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview)), and Claude Haiku 4.5
 
-These minimums apply on each of these platforms where the model is available.
+These minimums apply to each model on each of these platforms where that model is available. Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4 are retired on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview).
 
 Shorter prompts cannot be cached, even if marked with `cache_control`. Any requests to cache fewer than this number of tokens are processed without caching, and no error is returned. To check whether a prompt was cached, look at the [response usage fields](#tracking-cache-performance): if both `cache_creation_input_tokens` and `cache_read_input_tokens` are 0, the prompt was not cached (likely because it did not meet the minimum length requirement).
 
@@ -414,7 +413,7 @@ The `input_tokens` field represents only the tokens that come **after the last c
 
 To calculate total input tokens:
 
-``` block
+```
 total_input_tokens = cache_read_input_tokens + cache_creation_input_tokens + input_tokens
 ```
 
@@ -483,11 +482,11 @@ For more detailed information, see [Thinking and prompt caching](build-with-clau
 
 ### Cache storage and sharing
 
-
+Prompt caching follows these rules:
 
-Prompt caching uses [workspace](../Other/manage-claude-workspaces.md)-level isolation. Caches are isolated by workspace, ensuring data separation between workspaces within the same organization. This applies to the Claude API, Claude Platform on AWS, and Microsoft Foundry; Claude Models on Google Cloud (Google managed) and Bedrock maintain organization-level cache isolation. If you use multiple workspaces, review your caching strategy to account for this difference.
+- **Organization isolation:** Different organizations never share caches, even if they use identical prompts.
 
-- **Organization and workspace isolation:** Caches are isolated between organizations. Different organizations never share caches, even if they use identical prompts. Caches are also isolated by workspace within an organization on the Claude API, Claude Platform on AWS, and Microsoft Foundry; Claude Models on Google Cloud (Google managed) and Bedrock use organization-level isolation only.
+- **Workspace isolation:** On the Claude API, Claude Platform on AWS, and Microsoft Foundry, caches are also isolated between [workspaces](../Other/manage-claude-workspaces.md). On those platforms, each workspace builds its own cache. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, caches are isolated by organization only.
 
 - **Exact matching:** Cache hits require 100 percent identical prompt segments, including all text and images up to and including the block marked with cache control.
 
@@ -540,11 +539,7 @@ Changes to `tool_choice` or the presence/absence of images anywhere in the promp
 
 ## 1-hour cache duration
 
-If you find that 5 minutes is too short, Anthropic also offers a 1-hour cache duration at additional cost (see [Pricing](#pricing)).
-
-
-
-The 1-hour cache duration is available on the Claude API, [Amazon Bedrock (`bedrock-mantle`)](build-with-claude-claude-in-amazon-bedrock.md), [Amazon Bedrock (`bedrock-runtime`)](build-with-claude-claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](build-with-claude-claude-in-microsoft-foundry.md).
+If you find that 5 minutes is too short, Anthropic also offers a 1-hour cache duration at additional cost (see [Pricing](#pricing)). The 1-hour duration is available on [every platform that supports prompt caching](#feature-availability).
 
 To use the extended cache, include `ttl` in the `cache_control` definition like this:
 
@@ -1179,7 +1174,9 @@ This pattern is especially powerful for:
 
 Prompt caching (both automatic and explicit) is ZDR eligible. Anthropic does not store the raw text of your prompts or Claude’s responses.
 
-KV (key-value) cache representations and cryptographic hashes of cached content are held in memory only and are not stored at rest. Cached entries have a minimum lifetime of 5 minutes (standard) or 1 hour (extended), after which they are promptly, though not immediately, deleted. Cache entries are isolated between organizations and, on the Claude API, Claude Platform on AWS, and Microsoft Foundry, between workspaces within an organization.
+KV (key-value) cache representations and cryptographic hashes of cached content are held in memory only and are not stored at rest. Cached entries have a minimum lifetime of 5 minutes (standard) or 1 hour (extended), after which they are promptly, though not immediately, deleted.
+
+Cache entries are isolated between organizations and, on [some platforms](#cache-storage-and-sharing), between workspaces within an organization.
 
 ------------------------------------------------------------------------
 
@@ -1211,7 +1208,7 @@ The number of breakpoints doesn’t affect pricing; only the amount of content c
 
 The usage response includes three separate input token fields that together represent your total input:
 
-``` block
+```
 total_input_tokens = cache_read_input_tokens + cache_creation_input_tokens + input_tokens
 ```
 
@@ -1292,7 +1289,7 @@ Prompt caching is designed with strong privacy and data separation measures:
 
 1.  Cache keys are generated using a cryptographic hash of the prompts up to the cache control point. This means only requests with identical prompts can access a specific cache.
 
-2.  On the Claude API, Claude Platform on AWS, and Microsoft Foundry, caches are isolated by workspace within an organization. On Claude Models on Google Cloud (Google managed) and Bedrock, caches are isolated by organization. In every case, caches are never shared across organizations, even for identical prompts. See [Cache storage and sharing](#cache-storage-and-sharing) for details.
+2.  Caches are never shared across organizations, even for identical prompts. On [some platforms](#cache-storage-and-sharing), they’re also isolated by workspace within an organization.
 
 3.  The caching mechanism is designed to maintain the integrity and privacy of each unique conversation or context.
 

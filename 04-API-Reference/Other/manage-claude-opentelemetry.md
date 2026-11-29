@@ -2,7 +2,7 @@
 title: "OpenTelemetry tracing for the Claude API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-16T06:25:03Z"
+fetched_at: "2026-11-24T06:25:42Z"
 tags: ["api"]
 ---
 
@@ -30,7 +30,12 @@ Beta
 - Managed Agents
 
 [Cloud platforms](#feature-availability)  
-- All platforms
+- Claude API
+- Amazon Bedrock
+- Amazon Bedrockbedrock-runtime
+- Claude Platform on AWS
+- Claude Models on Google CloudGoogle managed
+- Microsoft Foundry
 
 
 
@@ -84,7 +89,7 @@ Look up spans and their attributes.
 
 [TABLE]
 
-For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry).
+For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md).
 
 ## Send traces to a partner platform
 
@@ -296,18 +301,6 @@ Models
 - All models
 
 Claude Platform on AWS
-
-Status  
-Beta
-
-APIs  
-- Messages API
-- Managed Agents
-
-Models  
-- All models
-
-Claude Models on Google Cloud (Anthropic managed)
 
 Status  
 Beta

@@ -2,8 +2,8 @@
 title: "Use Claude for PowerPoint - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/13521390-using-claude-in-powerpoint"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:24Z"
-last_modified: "Wed, 18 Nov 2026 03:08:04 GMT"
+fetched_at: "2026-11-29T06:23:29Z"
+last_modified: "Sat, 28 Nov 2026 19:03:32 GMT"
 tags: ["claude-ai", "connectors", "prompting", "skills"]
 ---
 
@@ -30,6 +30,7 @@ Back to top
 - [Context and session management](#context-and-session-management)
 - [Models available](#models-available)
 - [Data handling](#data-handling)
+- [Sensitivity labels](#sensitivity-labels)
 - [Current limitations](#current-limitations)
   - [Unsupported versions](#unsupported-versions)
 - [Prompt injection risk](#prompt-injection-risk)
@@ -230,7 +231,11 @@ Claude for M365 offers a curated subset of the Claude models: the ones that work
 
 ## [](#data-handling)Data handling
 
-Inputs and outputs are deleted on the backend within 30 days of receipt or generation, except in cases outlined in [How long do you store my organization’s data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data). Data is cached for a number of hours after deletion so users can access context in recently closed presentations. Chat history is stored locally in your browser using IndexedDB. It is not synced across devices and can be cleared from Settings at any time. Reinstalling the add-in or switching between Claude add-ins does not remove it. When you open the Claude pane in a presentation you have used it in before, it reopens your most recent conversation in that presentation and shows a notice saying so; select New chat to start a fresh one. In a copy of the presentation, or the same presentation under another name or folder, the pane offers that conversation instead; select Continue to reopen it. See [Data storage and retention](https://support.claude.com/docs/office-agents/data-storage) for where it sits on disk and how long it is kept. When you sign in with a Claude account, the add-in sends your conversations to Anthropic, including the content Claude reads from your presentation and any files you attach. Clearing chat history removes only the copy in your browser. It does not delete the messages or attached files that Anthropic keeps. Claude for PowerPoint does not inherit custom data retention settings your organization might have set. Activity is not included in Enterprise audit logs. For Enterprise organizations with the [Compliance API](../04-API-Reference/Other/manage-claude-compliance-api.md) enabled, Claude for PowerPoint sessions are included in the Compliance API. This coverage requires no additional setup: the same Compliance Access Keys apply.
+Inputs and outputs are deleted on the backend within 30 days of receipt or generation, except in cases outlined in [How long do you store my organization’s data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data). Data is cached for a number of hours after deletion so users can access context in recently closed presentations. Chat history is stored locally in your browser using IndexedDB. It is not synced across devices and can be cleared from Settings at any time. Reinstalling the add-in or switching between Claude add-ins does not remove it. When you open the Claude pane in a presentation you have used it in before, it reopens your most recent conversation in that presentation and shows a notice saying so; select New chat to start a fresh one. In a copy of the presentation, or the same presentation under another name or folder, the pane offers that conversation instead; select Continue to reopen it. See [Data storage and retention](https://support.claude.com/docs/office-agents/data-storage) for where it sits on disk and how long it is kept. When you sign in with a Claude account and connect directly to Anthropic, the add-in sends your conversations to Anthropic, including the content Claude reads from your presentation and any files you attach. Clearing chat history removes only the copy in your browser. It does not delete the messages or attached files that Anthropic keeps. Claude for PowerPoint does not inherit custom data retention settings your organization might have set. Activity is not included in Enterprise audit logs. For Enterprise organizations with the [Compliance API](../04-API-Reference/Other/manage-claude-compliance-api.md) enabled, Claude for PowerPoint sessions are included in the Compliance API. This coverage requires no additional setup: the same Compliance Access Keys apply.
+
+## [](#sensitivity-labels)Sensitivity labels
+
+Your organization can block Microsoft Purview sensitivity labels in Claude. This feature is in beta on Enterprise plans. With blocking on, Claude does not work with a presentation that has a blocked label, and does not upload an attached file that has one. If Claude cannot read a presentation’s label, it does not work with the presentation either. See [Block documents and email by sensitivity label](https://support.claude.com/docs/office-agents/sensitivity-labels).
 
 ## [](#current-limitations)Current limitations
 
@@ -297,3 +302,9 @@ Prompts that reorder or re-sequence slides.
 - “Reorder slides to lead with recommendations first.”
 - “Add transition slides between each major section.”
 - “Create an agenda slide that reflects the current structure.”
+
+
+Use Claude for Excel
+
+
+Use Claude for Word

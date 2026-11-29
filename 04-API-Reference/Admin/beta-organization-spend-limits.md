@@ -2,7 +2,7 @@
 title: "Spend Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/spend_limits"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-13T06:35:49Z"
+fetched_at: "2026-11-28T06:36:16Z"
 tags: ["api"]
 ---
 
@@ -284,8 +284,6 @@ BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails object{ error_code }
 
 
 
-The organization cannot retrieve, set or delete spend limits with an Admin API credential.
-
 error_code: "spend_limits_admin_api_writes_not_enabled"
 
 
@@ -313,6 +311,26 @@ type: "spend_limit_deleted"
 defaultspend_limit_deleted
 
 id: string
+
+
+
+##### Errors
+
+
+
+"spend_limits_admin_api_writes_not_enabled"⁠HTTP status 403
+
+
+
+The organization cannot retrieve, set or delete spend limits with an Admin API credential.
+
+
+
+details: [BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/spend_limits#beta_spend_limits_admin_api_writes_not_enabled_error_details) { error_code }
+
+
+
+error_code: "spend_limits_admin_api_writes_not_enabled"
 
 
 

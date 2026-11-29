@@ -2,7 +2,7 @@
 title: "Dreams - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/dreams"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-13T06:33:10Z"
+fetched_at: "2026-11-28T06:35:50Z"
 tags: ["api"]
 ---
 
@@ -79,7 +79,7 @@ See the [Dreams guide](../Other/managed-agents-dreams.md#how-it-works) for what 
 
 
 
-BetaDreamError object{ type, message }
+BetaDreamErrorObject object{ type, message }
 
 
 
@@ -453,7 +453,7 @@ formatint32
 
 
 
-BetaDreamingError = [BetaInvalidRequestError](platform-claude-com-http-beta.md#beta_invalid_request_error) or [BetaAuthenticationError](platform-claude-com-http-beta.md#beta_authentication_error) or [BetaBillingError](platform-claude-com-http-beta.md#beta_billing_error) or 7 more
+BetaDreamingErrorObject = [BetaInvalidRequestErrorObject](platform-claude-com-http-beta.md#beta_invalid_request_error_object) or [BetaAuthenticationErrorObject](platform-claude-com-http-beta.md#beta_authentication_error_object) or [BetaBillingErrorObject](platform-claude-com-http-beta.md#beta_billing_error_object) or 7 more
 
 
 
@@ -547,7 +547,7 @@ minLength1
 
 
 
-BetaTargetStoreHeldError object{ type: "conflict_error", message }
+BetaTargetStoreHeldErrorObject object{ type: "conflict_error", message }
 
 
 

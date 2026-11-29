@@ -2,8 +2,8 @@
 title: "Use Claude Code GitHub Actions with cloud providers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/github-actions-cloud-providers"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:32:39Z"
-last_modified: "Fri, 13 Nov 2026 06:21:44 GMT"
+fetched_at: "2026-11-19T06:23:26Z"
+last_modified: "Thu, 19 Nov 2026 04:49:20 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -31,10 +31,7 @@ Copy pageCopy page
 
 This page builds on the [GitHub Actions setup](github-actions.md#setup). It assumes you already know the workflow file and the `anthropics/claude-code-action` step, and covers only what a cloud provider changes.
 
-
-[​](#choose-your-provider)
-
-Choose your provider
+## [](#choose-your-provider)Choose your provider
 
 The Claude Code GitHub Action supports three providers, and the setup steps below differ only in the cloud-side configuration. Use the one where your organization already has Claude model access. You tell the Claude Code GitHub Action which provider to use with one input in the `anthropics/claude-code-action` step’s `with:` block:
 
@@ -44,10 +41,7 @@ The Claude Code GitHub Action supports three providers, and the setup steps belo
 
 The complete workflow examples under [Set up the integration](#set-up-the-integration) already include the input for each provider.
 
-
-[​](#prerequisites)
-
-Prerequisites
+## [](#prerequisites)Prerequisites
 
 Before you start, you need:
 
@@ -58,10 +52,7 @@ Before you start, you need:
   - **Google Cloud’s Agent Platform**: a project with the Agent Platform API enabled and access to Claude models. See [Claude Code on Google Cloud’s Agent Platform](google-vertex-ai.md)
   - **Microsoft Foundry**: a Foundry resource with a Claude model deployment. See [Claude Code on Microsoft Foundry](microsoft-foundry.md)
 
-
-[​](#set-up-the-integration)
-
-Set up the integration
+## [](#set-up-the-integration)Set up the integration
 
 Beyond the prerequisites, you create a GitHub identity for the Claude Code GitHub Action, the cloud-side trust configuration, the repository secrets, and the workflow file. The steps below walk through each.
 
@@ -69,7 +60,7 @@ Beyond the prerequisites, you create a GitHub identity for the Claude Code GitHu
 
 Choose a GitHub identity
 
-The Claude Code GitHub Action pushes commits and posts comments through a GitHub identity. The [quick setup](github-actions.md#quick-setup) installs the official Claude GitHub App for this. With a cloud provider, you choose the identity yourself:
+The Claude Code GitHub Action pushes commits and posts comments through a GitHub identity. With a cloud provider, you choose the identity:
 
 - **Official [Claude GitHub App](https://github.com/apps/claude)**: install it on the repository, or skip to the next step if it’s already installed
 - **Custom GitHub App**: create your own app when you want only the three permissions the Claude Code GitHub Action uses rather than the [official app’s full set](github-actions.md#github-app-permissions)
@@ -321,20 +312,14 @@ Test the setup
 
 Mention `@claude` in an issue or PR comment, then watch the run in the repository’s Actions tab. Claude replies in a comment on the same issue or PR.
 
-
-[​](#troubleshooting)
-
-Troubleshooting
+## [](#troubleshooting)Troubleshooting
 
 A failing run usually breaks in one of two places:
 
 - **Authentication errors**: usually an OIDC misconfiguration. Check that the workflow includes the `id-token: write` permission, that the trust configuration’s repository condition matches your repository exactly, and that the secret names in your workflow match the ones you added
 - **Trigger and CI problems**: these behave the same as when the Claude Code GitHub Action calls the Claude API. See the main page’s [troubleshooting section](github-actions.md#troubleshooting) and the Claude Code GitHub Action’s [FAQ](https://github.com/anthropics/claude-code-action/blob/main/docs/faq.md)
 
-
-[​](#what’s-next)
-
-What’s next
+## [](#what’s-next)What’s next
 
 - [Claude Code GitHub Actions](github-actions.md) for examples, parameters, and best practices
 - [Claude Code on Amazon Bedrock](amazon-bedrock.md) for Bedrock model IDs and regions

@@ -2,7 +2,7 @@
 title: "Claude Sonnet 5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-13T06:34:16Z"
+fetched_at: "2026-11-28T06:36:59Z"
 tags: ["models"]
 ---
 
@@ -49,22 +49,22 @@ Output pricing
 ### Model IDs
 
 Claude API  
-claude-sonnet-5
+`claude-sonnet-5`
 
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-anthropic.claude-sonnet-5
+`anthropic.claude-sonnet-5`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-claude-sonnet-5
+`claude-sonnet-5`
 
 [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-claude-sonnet-5
+`claude-sonnet-5`
 
 [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-claude-sonnet-5
+`claude-sonnet-5`
 
 [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-claude-sonnet-5
+`claude-sonnet-5`
 
 ### Pricing
 

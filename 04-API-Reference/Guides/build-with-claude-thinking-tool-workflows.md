@@ -2,7 +2,7 @@
 title: "Thinking in tool and multi-turn workflows - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-13T06:34:00Z"
+fetched_at: "2026-11-28T06:35:30Z"
 tags: ["api"]
 ---
 
@@ -221,7 +221,7 @@ Interleaved thinking lets Claude think between tool calls, reasoning about each 
 
 Without interleaved thinking, Claude thinks once at the start of the assistant turn. Subsequent responses after tool results continue without new thinking blocks.
 
-``` inline-block
+```
 User: "What's the total revenue if we sold 150 units at $50 each,
        and how does this compare to our average monthly revenue?"
 
@@ -244,7 +244,7 @@ Response 3: [text] "The total revenue is $7,500, which is 44% above your
 
 With interleaved thinking enabled, Claude can think after receiving each tool result, allowing it to reason about intermediate results before continuing.
 
-``` inline-block
+```
 User: "What's the total revenue if we sold 150 units at $50 each,
        and how does this compare to our average monthly revenue?"
 

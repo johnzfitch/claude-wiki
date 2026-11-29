@@ -2,7 +2,7 @@
 title: "Sourcegraph Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/sourcegraph-claude-for-work"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:29:13Z"
+fetched_at: "2026-11-29T06:25:02Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -75,10 +75,10 @@ When reflecting on what’s next, Dorfman adds, “we look forward to pushing th
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
+### Re-engineering how a global enterprise builds itself
+
+
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud

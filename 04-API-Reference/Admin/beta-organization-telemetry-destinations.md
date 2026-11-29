@@ -2,7 +2,7 @@
 title: "Telemetry Destinations - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-15T06:24:15Z"
+fetched_at: "2026-11-23T06:25:36Z"
 tags: ["api"]
 ---
 
@@ -649,42 +649,6 @@ Several destinations can cover the same workspace. Each of them receives the wor
 The workspace list of an `include` or `exclude` destination isn't part of the destination object. List the destination's workspaces to read it. Add or remove one workspace at a time, or replace the whole list with an update. A list holds at most 1,000 workspaces.
 
 One of the following:
-
-
-
-BetaTelemetryDestinationWorkspacesAll object{ type: "all" }
-
-
-
-The destination covers every workspace of the organization, including the default workspace, archived workspaces, and workspaces created later. It doesn't have a list.
-
-type: "all"
-
-
-
-
-
-BetaTelemetryDestinationWorkspacesInclude object{ type: "include" }
-
-
-
-The destination covers the workspaces on its list, and no others.
-
-type: "include"
-
-
-
-
-
-BetaTelemetryDestinationWorkspacesExclude object{ type: "exclude" }
-
-
-
-The destination covers every workspace of the organization except the workspaces on its list. A workspace created later is covered until it is added to the list.
-
-type: "exclude"
-
-
 
 
 

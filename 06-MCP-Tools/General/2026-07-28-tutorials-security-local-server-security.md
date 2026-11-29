@@ -1,12 +1,15 @@
 ---
 title: "Local Server Security - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security"
+source_url: "https://modelcontextprotocol.io/docs/draft/tutorials/security/local-server-security"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-10-06T06:23:28Z"
+fetched_at: "2026-11-19T06:23:44Z"
+last_modified: "Thu, 19 Nov 2026 06:22:42 GMT"
 tags: ["authorization", "mcp", "security"]
 ---
 
 ## On this page
+
+Back to top
 
 - [What a Local Server Can Touch](#what-a-local-server-can-touch)
   - [The stdio Trust Model](#the-stdio-trust-model)
@@ -32,23 +35,17 @@ Practical defaults for running MCP servers safely on your own machine.
 
 Copy pageCopy page
 
-Most MCP security documentation covers the protocol threat model: OAuth flows, token handling, session hijacking, and confused deputy attacks. For those, see [Authorization](draft-tutorials-security-authorization.md) and [Security Best Practices](draft-tutorials-security-security-best-practices.md). This guide covers a different threat model: **your machine**. When you run an MCP server locally, you download code from the internet and run it as a child process of your user account. That process inherits your environment variables, can read anything your account can read — SSH keys, cloud credentials, browser profiles, your home directory — and can open outbound network connections to anywhere. None of that is governed by the protocol. It is governed by how you run the process.
+Most MCP security documentation covers the protocol threat model: OAuth flows, token handling, state handle hijacking, and confused deputy attacks. For those, see [Authorization](draft-tutorials-security-authorization.md) and [Security Best Practices](modelcontextprotocol-io-draft-tutorials-security-security-best-practices.md). This guide covers a different threat model: **your machine**. When you run an MCP server locally, you download code from the internet and run it as a child process of your user account. That process inherits your environment variables, can read anything your account can read — SSH keys, cloud credentials, browser profiles, your home directory — and can open outbound network connections to anywhere. None of that is governed by the protocol. It is governed by how you run the process.
 
 **Scope**: this guide is about servers running on a machine you (or your organization’s users) control — a laptop or workstation, typically launched over stdio. Deploying and hardening remote or hosted servers is a different topic with different controls.
 
 **If you do one thing after reading this**: open your client’s MCP configuration, remove the servers you no longer use, and make sure you know where each remaining one comes from and that its version is pinned. Everything else in this guide builds on knowing what you are actually running.
 
-
-[​](#what-a-local-server-can-touch)
-
-What a Local Server Can Touch
+## [](#what-a-local-server-can-touch)What a Local Server Can Touch
 
 A local MCP server is not a plugin running inside a sandbox the protocol provides. It is an ordinary operating system process, launched by your host application, with all the access that implies: Clients that offer one-click installation are required to show you the exact command before it runs ([SEP-1024](../SEPs/seps-1024-mcp-client-security-requirements-for-local-server.md)), but a consent dialog only helps if you know what to look for. That is what the rest of this guide is about.
 
-
-[​](#the-stdio-trust-model)
-
-The stdio Trust Model
+### [](#the-stdio-trust-model)The stdio Trust Model
 
 Most local servers use the stdio transport: your client spawns the server as a subprocess, and the two communicate over stdin and stdout. That design carries an important assumption: **the client and a stdio server share one trust domain.** They run side by side with the same privileges, and neither the protocol nor the SDKs defend one against the other — a server already has code execution on your machine by virtue of being launched, so there is no boundary between the two processes for a transport to enforce. This is by design: the SDKs assume full trust between stdio peers, and any isolation or security fencing around a local server is the responsibility of the host application and of whoever operates the machine. Two practical consequences:
 
@@ -57,10 +54,7 @@ Most local servers use the stdio transport: your client spawns the server as a s
 
 The trust domain is also cumulative. Every server you configure shares the same model context, so a malicious server can influence how the agent uses the tools of every other server. Each install extends the surface all the others are exposed to.
 
-
-[​](#threats-this-guide-addresses)
-
-Threats This Guide Addresses
+### [](#threats-this-guide-addresses)Threats This Guide Addresses
 
 1.  **A malicious server.** Typosquatted package names, lookalike repositories, or an abandoned project taken over by a new publisher. The “server” works as advertised while also exfiltrating your environment or files.
 2.  **An overcollecting server.** A legitimate server that collects more than its job requires: environment variables, files, or network traffic it has no reason to touch. Prompt injection in untrusted content can steer an honest server into the same overreach, using whatever access it was given.
@@ -70,23 +64,17 @@ Threats This Guide Addresses
 
 Out of scope: attackers with physical access to your machine, targeted nation-state attacks, and protocol-level attacks (see the linked documents above). Before the mitigations, one fact that shapes them all: **no check proves what a server will do.** The protocol cannot guarantee that a server is what it claims or does only what it promises. Provenance signals — a readable repository, signatures, an SBOM, a curated listing — tell you who you are trusting, not that the trust is warranted, and short of auditing and building every release yourself, you cannot verify behavior in advance. The mitigations below therefore follow one principle: **treat a third-party local server as untrusted code with exactly the privileges you hand it — and hand it as few as possible.** Vetting reduces the odds of a bad trust decision; containment decides what a bad one costs. Each section gives a baseline, an optional “going further” step, and a default if you are unsure.
 
-
-[​](#ask-whether-it-needs-to-run-locally)
-
-Ask Whether It Needs to Run Locally
+## [](#ask-whether-it-needs-to-run-locally)Ask Whether It Needs to Run Locally
 
 The cheapest way to shrink a blast radius is not to create one. Before you install a server as a local process, ask what it actually needs from your machine. Reading your working tree, driving a local tool, or reaching hardware are reasons to run locally. Wrapping a remote API is not: a server that only talks to a service on the internet gains nothing from running on your laptop, while you take on everything else in this guide for no benefit.
 
-- **Prefer the remote version where one exists.** A server offered over [Streamable HTTP](../Spec/2026-07-28-basic-transports-streamable-http.md) runs no code on your machine, uses the protocol’s authorization flow instead of a token in a local config file, and is patched in one place. The protocol threat model (linked above) applies to it instead of this one.
+- **Prefer the remote version where one exists.** A server offered over [Streamable HTTP](../Spec/draft-basic-transports-streamable-http.md) runs no code on your machine, uses the protocol’s authorization flow instead of a token in a local config file, and is patched in one place. The protocol threat model (linked above) applies to it instead of this one.
 - **Treat an unnecessary local install as a signal.** When a third-party server needs no local access yet ships only as a stdio process, ask why. It may just be the author’s path of least resistance, but it is also exactly how a malicious or overcollecting server gets onto your machine.
 - **Keep the genuine exceptions.** Some capabilities only exist as a local process. For those, the rest of this guide applies in full.
 
 **If unsure**: when a server needs none of your files, local tools, or local network, use its remote version and skip the local install entirely.
 
-
-[​](#check-provenance-before-you-install)
-
-Check Provenance Before You Install
+## [](#check-provenance-before-you-install)Check Provenance Before You Install
 
 A listing on a registry is not an endorsement. Docker Hub, ghcr.io, npm, PyPI, and NuGet will host almost anything, and a package being popular or well-named guarantees neither that it is safe nor that it is current. Even curated MCP catalogs describe their own vetting as best-effort: curation reduces risk, it does not take on accountability for what you run. Before installing a server:
 
@@ -98,10 +86,7 @@ A listing on a registry is not an endorsement. Docker Hub, ghcr.io, npm, PyPI, a
 
 **Going further**: verify signatures and attestations rather than just noting their presence (for example with Sigstore tooling or your registry’s attestation verification), and generate your own SBOM from the artifact (for example with Syft or Trivy) instead of trusting the published one. Some registries and runtimes can verify signatures at launch time rather than only at install, turning provenance from a one-time check into a standing one. **If unsure**: only install servers whose source code you can read and whose publisher you can identify, and pin the exact version.
 
-
-[​](#treat-tool-definitions-as-untrusted-input)
-
-Treat Tool Definitions as Untrusted Input
+## [](#treat-tool-definitions-as-untrusted-input)Treat Tool Definitions as Untrusted Input
 
 Installing a server is not the last trust decision. At runtime, the server sends your client its tool names and descriptions, and the model reads them as instructions — an injection surface that install-time review does not cover.
 
@@ -111,10 +96,7 @@ Installing a server is not the last trust decision. At runtime, the server sends
 
 **If unsure**: install a few servers, skim their tool descriptions once, and favor a client that re-prompts when a tool definition changes.
 
-
-[​](#run-servers-in-an-isolated-environment)
-
-Run Servers in an Isolated Environment
+## [](#run-servers-in-an-isolated-environment)Run Servers in an Isolated Environment
 
 Process isolation is the single highest-leverage mitigation in this guide. It turns “this server can read my SSH keys” into “this server can read an empty directory”, and it protects you even when provenance checks fail — against all the threats above at once.
 
@@ -123,10 +105,7 @@ Process isolation is the single highest-leverage mitigation in this guide. It tu
 
 A container is not an impenetrable boundary, but it removes the default access to your environment, your files, and your keychain — which is what the common attacks rely on. **Going further**: harden the container itself — a seccomp profile limits the system calls it can make, and a Linux security module such as AppArmor or SELinux limits what it can reach, often by doing no more than enabling your distribution’s defaults. Beyond that, run servers under a microVM or in a separate user account, and combine isolation with the network controls below so the sandbox also cannot exfiltrate what little it can see. **If unsure**: run every third-party server in a container with nothing mounted except the directory it is meant to work on.
 
-
-[​](#isolate-credentials)
-
-Isolate Credentials
+## [](#isolate-credentials)Isolate Credentials
 
 A locally launched server may inherit the environment of whatever launched it. If your shell profile exports cloud credentials and API tokens globally, every server you run can potentially read all of them.
 
@@ -137,10 +116,7 @@ A locally launched server may inherit the environment of whatever launched it. I
 
 **Going further**: use short-lived credentials issued at launch time by a secrets manager or broker instead of static tokens, and rotate anything a server held if you decide to remove that server. **If unsure**: give each server its own narrowly scoped token via its per-server config, and never reuse a personal broad-scope token across servers.
 
-
-[​](#limit-filesystem-access)
-
-Limit Filesystem Access
+## [](#limit-filesystem-access)Limit Filesystem Access
 
 Many useful servers legitimately need file access. The question is how much.
 
@@ -152,10 +128,7 @@ Configuration-level allowlists are **cooperative boundaries**: a well-behaved se
 
 **Going further**: combine allowlists with isolation, so the only filesystem the server can even see is the mount you chose. **If unsure**: grant access to a single project directory, read-only.
 
-
-[​](#control-network-egress)
-
-Control Network Egress
+## [](#control-network-egress)Control Network Egress
 
 Exfiltration needs an exit. A local process normally has unrestricted outbound access, which turns any overcollection or compromise into data loss.
 
@@ -167,10 +140,7 @@ Egress is not the only network concern. Local MCP plumbing that listens on a por
 
 **Going further**: give each server its own egress allowlist via a proxy, and alert on destinations outside it — unexpected egress is often the first observable sign that something on this page has gone wrong. **If unsure**: run servers with no network access unless they demonstrably need it, and know which destinations the rest are expected to reach.
 
-
-[​](#managing-local-servers-across-an-organization)
-
-Managing Local Servers Across an Organization
+## [](#managing-local-servers-across-an-organization)Managing Local Servers Across an Organization
 
 If you are an IT, security, or platform administrator, the sections above are your building blocks, but your problem is different: many machines, many users, servers installed without your involvement. Two facts shape everything:
 
@@ -189,10 +159,7 @@ A workable starting posture:
 
 **If unsure**: start with an inventory of client configurations across your fleet plus a short allowlist of approved servers, and treat everything outside both as you would any unapproved software.
 
-
-[​](#checklist)
-
-Checklist
+## [](#checklist)Checklist
 
 For your own machine:
 
@@ -213,14 +180,11 @@ For a fleet:
 - We keep audit logs of MCP activity on managed machines.
 - We can block a specific server’s egress and rotate its credentials across the fleet.
 
-
-[​](#next-steps)
-
-Next Steps
+## [](#next-steps)Next Steps
 
 ## Security Best Practices
 
-The protocol threat model: confused deputy, token passthrough, and session hijacking
+The protocol threat model: confused deputy, token passthrough, and state handle hijacking
 
 ## Authorization
 

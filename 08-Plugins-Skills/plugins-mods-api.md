@@ -2,8 +2,8 @@
 title: "Use the mods API - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/api"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-18T06:27:06Z"
-last_modified: "Wed, 18 Nov 2026 02:19:34 GMT"
+fetched_at: "2026-11-29T06:22:57Z"
+last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
 tags: ["api", "claude-code", "plugins"]
 ---
 
@@ -13,6 +13,7 @@ Back to top
 
 - [Add a command or a tool](#add-a-command-or-a-tool)
   - [Add a command](#add-a-command)
+  - [Hide command text from Claude](#hide-command-text-from-claude)
   - [Add a tool](#add-a-tool)
 - [Call a model](#call-a-model)
   - [Send one prompt](#send-one-prompt)
@@ -69,7 +70,11 @@ on('command.run', { command: 'standup' }, async ($, e) => {
 })
 ```
 
-After the session starts, `/standup` appears with its description in the list you see when you type `/`. The `argumentHint` shows in the prompt after you type the command and a space, as in `/standup [days]`. When you run `/standup 3`, the second hook returns `Summary for the last 3 day(s): ...`, and the transcript shows that text after the plugin’s name. The hook never calls `next`, because the command has no behavior other than yours. The `text` you return prints in the transcript and Claude reads it. To print nothing, as a command that only opens a [pane](plugins-mods-interface.md#pick-where-to-draw) does, return `{}`. To let the command run while Claude is working, add `immediate: true` to the registration. Pick a name that no built-in command uses. Type `/` in a session to see them. `$.command.register` throws for a taken name, with a message such as `"/focus" refused: it is the built-in /focus`. A hook that throws is skipped, so the rest of your `session.start` hook doesn’t run either. Register commands last in that hook, or wrap the call in `try` and `catch`.
+After the session starts, `/standup` appears with its description in the list you see when you type `/`. The `argumentHint` shows in the prompt after you type the command and a space, as in `/standup [days]`. When you run `/standup 3`, the second hook returns `Summary for the last 3 day(s): ...`, and the transcript shows that text after the plugin’s name. The hook never calls `next`, because the command has no behavior other than yours. The `text` you return prints in the transcript and Claude reads it, unless you [hide it from Claude](#hide-command-text-from-claude). To print nothing, as a command that only opens a [pane](plugins-mods-interface.md#pick-where-to-draw) does, return `{}`. To let the command run while Claude is working, add `immediate: true` to the registration. Pick a name that no built-in command uses. Type `/` in a session to see them. `$.command.register` throws for a taken name, with a message such as `"/focus" refused: it is the built-in /focus`. A hook that throws is skipped, so the rest of your `session.start` hook doesn’t run either. Register commands last in that hook, or wrap the call in `try` and `catch`.
+
+#### [](#hide-command-text-from-claude)Hide command text from Claude
+
+To print a command’s text without Claude reading it, return `{ text, isTextDisplayOnly: true }` from a hook that doesn’t call [`next`](plugins-mods-reference.md#the-hook-function), and leave `immediate` off the registration. Otherwise, or before v2.1.326, Claude can read the text.
 
 ### [](#add-a-tool)Add a tool
 
@@ -196,7 +201,7 @@ Claude Code sends the strings your hook passes to `next` and uses the arrays you
 
 ## [](#run-work-in-the-background)Run work in the background
 
-Work that outlives one event, such as checking on something once a minute, runs on a timer you start from `session.start`. A hook itself runs for one event and has a [time limit](plugins-mods-reference.md#limits) on its own execution time. Time spent waiting on `next` or on a mods API call doesn’t count, except a `$.clock.sleep`. `$.clock.every` and `$.clock.after` take the place of `setInterval` and `setTimeout`, with the delay in milliseconds first: `$.clock.after(5000, fn)` calls `fn` once, five seconds from now. Each returns a timer with a `cancel()` method, and `await $.clock.now()` gives the time in milliseconds. This hook looks up a pull request’s checks once a minute and shows the result under the prompt. `summarize` is a function of your own that turns the command’s JSON output into a few words:
+Work that outlives one event, such as checking on something once a minute, runs on a timer you start from `session.start`. A hook itself runs for one event and has a [time limit](plugins-mods-reference.md#limits) on its own execution time. `$.clock.every` and `$.clock.after` take the place of `setInterval` and `setTimeout`, with the delay in milliseconds first: `$.clock.after(5000, fn)` calls `fn` once, five seconds from now. Each returns a timer with a `cancel()` method, and `await $.clock.now()` gives the time in milliseconds. This hook looks up a pull request’s checks once a minute and shows the result under the prompt. `summarize` is a function of your own that turns the command’s JSON output into a few words:
 
 ```python
 on('session.start', async ($, e, next) => {
@@ -319,7 +324,7 @@ In the results, `<reason>` stands for the reason the call was refused. After an 
 | `$.session.send` to an [agent team](../09-Agents-Patterns/agent-teams.md) teammate | Resolves with `{ isDelivered: false, reason: 'Teammate "<name>" was not messaged: <reason>.' }`, where `<name>` is the teammate’s name |
 | [`$.tool.call`](plugins-mods-reference.md#mods-api-methods) of Bash with `run_in_background: true`, Monitor, or CronCreate | Resolves with `{ deny: '<tool> was not run: it starts background work, a schedule or a goal, and <reason>' }`, where `<tool>` is the tool’s name |
 
-When one of these `$.session.send` or `$.tool.call` calls is refused after an interruption in an interactive session, the user can see the [`Stopped:` toast](plugins-mods-troubleshoot.md#stopped-type-a-message-to-continue).
+When one of these `$.session.send` or `$.tool.call` calls is refused after an interruption in an interactive session, the user can see the [`type a message to continue` toast](plugins-mods-troubleshoot.md#stopped-type-a-message-to-continue).
 
 #### [](#work-your-mod-started-before-the-interruption)Work your mod started before the interruption
 
@@ -334,8 +339,6 @@ After the user stops a running turn, for example with Esc, some work your mod ha
 | An event from a monitor your mod started | The monitor keeps running, and Claude Code drops the events the monitor raises while running. | Nothing can be done |
 | A subagent your mod spawned and later resumed with `$.session.send` that finishes before the user’s next input | Its finish notice waits, and reaches the conversation after that input | Nothing needed |
 | A foreground Bash or PowerShell command from `$.tool.call` that was already running when the user stopped the turn and reaches its timeout before their next input | Stopped at its timeout instead of [moving to the background](../02-Claude-Code-CLI/tools-reference.md#foreground-commands-that-move-to-the-background). The call resolves with `isError` set, and the output includes the line `Ended instead of moving to the background: plugins' input is held, by a Stop or by the host's limits.` | Run it again after the user’s next input, as [Retry a refused or dropped call](#retry-a-refused-or-dropped-call) shows |
-
-When a scheduled job comes due or a monitor raises an event before the user’s next input, the user can see the [`Stopped:` toast](plugins-mods-troubleshoot.md#stopped-type-a-message-to-continue).
 
 ### [](#calls-refused-in-non-interactive-runs)Calls refused in `claude -p` runs and Agent SDK sessions
 
@@ -395,15 +398,16 @@ A mod reaches the file system, processes, and the network through the mods API, 
 | `$.fs` | `read(path)`, `write(path, text)`, `exists(path)`, `stat(path)`, and `list(path)` work on files and directories |
 | `$.process` | `run(['git', 'status'])` starts a command and resolves when it exits. `spawn` streams a long-running command’s output. |
 | `$.http` | `fetch(url, init)` over `http` or `https`. It resolves to `{ status, ok, headers, text }` once the body is read. |
-| `$.store` | A JSON key-value store of your plugin’s own, kept between sessions |
+| `$.store` | A JSON key-value store of your plugin’s own, kept between local sessions on the same machine. For how long values last, locally and in Anthropic-hosted cloud sessions, see [Keep state](plugins-mods-interface.md#keep-state). |
 | `$.env` | `get` and `set` environment variables. Write the name as a string literal. |
 | `$.settings` | `read()` resolves to all settings, merged into one object. With `{ source }` or `{ key }`, it resolves to [one source’s settings or one key’s value](#read-one-source-or-one-key) instead. |
 | `$.session` | `messages()` returns the transcript as a list of `{ role, text, toolUses }`. Also the working directory, model, and more. [`usage()`](plugins-mods-reference.md#mods-api-methods) returns context window use and plan limits. |
 | `$.mcp` | `call` a tool on a connected MCP server |
+| `$.wasm` | `compile('./engine.wasm')` turns a file of up to 64 MiB into a module you pass to `WebAssembly.instantiate`. Write the path as a string literal, relative to the calling file. Requires Claude Code v2.1.326 or later. |
 
 Files, processes, and requests have a few rules of their own:
 
-- **Paths**: a relative path resolves against the working directory of the session, or of the subagent whose event the hook is handling
+- **Paths**: in `$.fs` and `$.process`, a relative path resolves against the working directory of the session, or of the subagent whose event the hook is handling
 - **`$.fs.list`**: returns one directory’s entries as `{ name, kind, size, isLink }` and isn’t recursive
 - **`$.process.run`**: takes an argument list and uses no shell. It resolves to `{ exitCode, stdout, stderr }` whatever the exit code. It rejects if the program can’t start or is still running at the timeout, which is 30 seconds by default, so wrap it in `try` and `catch`.
 - **`$.http.fetch`**: follows up to five redirects. On a redirect to a different origin, it keeps only the `accept`, `accept-language`, `content-type`, and `user-agent` request headers you set and drops the rest, so a request that depends on another header, such as `Authorization`, can fail after that redirect. The [limits](plugins-mods-reference.md#limits) give its timeout and body sizes.
@@ -440,3 +444,9 @@ For `key`, pass the exact name of one top-level key, not a dotted path into a ne
 - [Draw in the interface](plugins-mods-interface.md): show what your mod collects in a pane or above the prompt
 - [Test a mod](plugins-mods-test.md): stub any of these calls in a test
 - [Mods reference](plugins-mods-reference.md): events, mods API methods, and limits
+
+
+React to events
+
+
+Test

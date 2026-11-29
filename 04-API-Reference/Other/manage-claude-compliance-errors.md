@@ -2,7 +2,7 @@
 title: "Handle Compliance API errors - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-errors"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:38Z"
+fetched_at: "2026-11-28T06:36:45Z"
 tags: ["api"]
 ---
 
@@ -24,7 +24,7 @@ To enable the Compliance API, see [Set up the Compliance API](manage-claude-comp
 
 This page lists common Compliance API error responses by HTTP status code, with the cause and the fix for each.
 
-The Compliance API returns errors in the standard [Anthropic error format](../Endpoints/errors.md): a non-2xx status code, a `request-id` response header, and a JSON body with an `error` object containing `type` and `message`. Include the `request-id` header value when you escalate to support.
+The Compliance API returns errors in the standard format described in [Claude API errors](../Endpoints/errors.md): a non-2xx status code, a `request-id` response header, and a JSON body with an `error` object containing `type` and `message`. Include the `request-id` header value when you escalate to support.
 
 ```python
 {
@@ -62,7 +62,7 @@ The request was syntactically valid, but the server rejected a parameter or the 
 
 **Type:** `invalid_request_error`
 
-``` block
+```
 Compliance API is not enabled for this organization
 ```
 
@@ -76,7 +76,7 @@ Compliance API is not enabled for this organization
 
 **Type:** `invalid_request_error`
 
-``` block
+```
 Unknown query parameter: 'created_at[gte]'. Did you mean 'created_at.gte'?
 ```
 
@@ -84,25 +84,25 @@ Unknown query parameter: 'created_at[gte]'. Did you mean 'created_at.gte'?
 
 **Cause:** The request included a query parameter that the endpoint does not define; the Compliance API rejects unrecognized parameters rather than ignoring them. The message names the parameter and, for near misses such as bracket notation in place of a dot or a missing `[]` suffix, suggests the defined name.
 
-**Fix:** Use the parameter names shown on the endpoint’s [Compliance API reference](../Admin/compliance.md) page. Range filters use dot notation (for example, `created_at.gte`), array filters take a `[]` suffix (for example, `activity_types[]`), and the pagination parameters are `after_id`, `before_id`, or `page`, depending on the endpoint.
+**Fix:** Use the parameter names shown on the endpoint’s [Compliance API reference](../Admin/compliance.md) page. Range filters use dot notation (for example, `created_at.gte`), array filters take a `[]` suffix (for example, `activity_types[]`), and the pagination parameters are `after_id`, `before_id`, or `page`, depending on the endpoint. The [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md) is the exception: its range filters use brackets (for example, `updated_at[gte]`).
 
 ### Invalid parameter value
 
 **Type:** `invalid_request_error`
 
-``` block
+```
 limit: Input should be less than or equal to 1000
 ```
 
 
 
-``` block
+```
 created_at.gte: Input should be a valid datetime or date, invalid character in year
 ```
 
 
 
-``` block
+```
 activity_types[].0: Input is not one of the permitted values.
 ```
 
@@ -114,13 +114,13 @@ activity_types[].0: Input is not one of the permitted values.
 
 The local session list (`GET /v1/compliance/apps/sessions/local`) also returns a 400 `invalid_request_error` when you supply a lower bound (`created_at.gte` or `created_at.gt`) and an upper bound (`created_at.lt` or `created_at.lte`) and the upper bound is not after the lower bound. Equal bounds are allowed only for `created_at.gte` with `created_at.lte`. The message names the two parameters, for example:
 
-``` block
+```
 created_at.lt must be strictly after created_at.gte.
 ```
 
 
 
-``` block
+```
 created_at.lte must be at or after created_at.gte.
 ```
 
@@ -134,13 +134,13 @@ The session transcript endpoints (`GET /v1/compliance/apps/sessions/local/{sessi
 
 **Type:** `invalid_request_error`
 
-``` block
+```
 Invalid activity_id format: 'activity_invalid123'
 ```
 
 
 
-``` block
+```
 Invalid pagination cursor for 'after_id'
 ```
 
@@ -154,7 +154,7 @@ The directory, project, and session endpoints (organizations, users, roles, role
 
 The two paginated local session endpoints (the list and the messages endpoint) return the following 400 `invalid_request_error` for any `page` value they cannot decode. Examples include a token truncated or altered after you stored it, and one issued by a different endpoint or under a different parent organization. On the local session messages endpoint (`GET /v1/compliance/apps/sessions/local/{session_id}/messages`), each `page` cursor is also bound to the session and `order` it was issued for, so a cursor issued for a different session or sort order returns the same body:
 
-``` block
+```
 The page parameter is not a valid cursor for this request.
 ```
 
@@ -162,7 +162,7 @@ The page parameter is not a valid cursor for this request.
 
 Cursors on the messages endpoint also expire 24 hours after the walk (one pass through the pages) began. An expired cursor returns:
 
-``` block
+```
 The page cursor has expired. Restart the walk without a page parameter; results will reflect the current retention boundary.
 ```
 
@@ -174,13 +174,13 @@ For the first body, resend the unmodified `next_page` value from the previous re
 
 **Type:** `invalid_request_error`
 
-``` block
+```
 Invalid claude_gen_file_id format: 'claude_file_01Qm7RzKdTgWnYbVx3HcLpE5'
 ```
 
 
 
-``` block
+```
 Invalid claude_file_id format: 'claude_gen_file_01TbR8wAcCeFhJkLnPqStUvX'
 ```
 
@@ -196,7 +196,7 @@ Invalid claude_file_id format: 'claude_gen_file_01TbR8wAcCeFhJkLnPqStUvX'
 
 **Error code:** `transcript_page_read_limit_exceeded`, returned in `error.details.error_code`
 
-``` block
+```
 This page of the session's transcript is too large to read, and retrying will not help. If you are reading newest first (order=desc), read this session oldest first instead: omit the order and page parameters, then follow next_page.
 ```
 
@@ -214,25 +214,25 @@ If an oldest-first request returns this error, do not retry it either. Keep the 
 
 ## 401 Unauthorized
 
-The request carried a Compliance Access Key (`sk-ant-api01-...`) or Admin API key (`sk-ant-admin01-...`) that does not authenticate. A request that carries no key, or a key of another type, returns [404 Not Found](#request-not-authenticated) instead on every endpoint except organization settings and Security posture, and a valid key with the wrong scopes returns [403 Forbidden](#403-forbidden).
+The request carried a Compliance Access Key (`sk-ant-api01-...`) or Admin API key (`sk-ant-admin01-...`) that does not authenticate. A request that carries no key, or a key of another type, returns a 404 ([Request not authenticated](#request-not-authenticated)) instead on every endpoint except organization settings and Security posture. A valid key with the wrong scopes returns [403 Forbidden](#403-forbidden).
 
 ### Invalid, deactivated, or expired API key
 
 **Type:** `authentication_error`
 
-``` block
+```
 API key is invalid.
 ```
 
 
 
-``` block
+```
 API key has been deactivated.
 ```
 
 
 
-``` block
+```
 API key has expired.
 ```
 
@@ -244,13 +244,15 @@ API key has expired.
 
 ## 403 Forbidden
 
-The key in `x-api-key` is valid but does not carry a scope the endpoint accepts. The verbatim message lists the scopes the key carries (`Got:`) and the scopes the endpoint accepts (`Needed one of:` on read endpoints, where any one listed scope is sufficient, or `Needed:` on delete endpoints), so you can confirm what the key carries without rechecking Claude Console or claude.ai. On read endpoints the accepted list also includes `read:org_audit`, a read-only audit scope that covers every Compliance API read endpoint; see [Choose scopes for a Claude Enterprise key](manage-claude-admin-api-keys.md#choose-scopes-for-a-claude-enterprise-key). Compliance Access Key scopes are immutable after creation, so each insufficient-scope fix directs you to create a new key rather than edit the existing one. A standalone Claude Console organization (one with no parent organization) cannot create a Compliance Access Key, so fixes that require one do not apply to it; it can query the Activity Feed only.
+The key in `x-api-key` is valid but does not carry a scope the endpoint accepts. The verbatim message lists the scopes the key carries (`Got:`) and the scopes the endpoint accepts (`Needed one of:` on read endpoints, where any one listed scope is sufficient, or `Needed:` on delete endpoints), so you can confirm what the key carries without rechecking Claude Console or claude.ai. On read endpoints, the accepted list also includes `read:org_audit`, a read-only audit scope that covers every Compliance API read endpoint; see [Choose scopes for a Claude Enterprise key](manage-claude-admin-api-keys.md#choose-scopes-for-a-claude-enterprise-key). Compliance Access Key scopes are immutable after creation, so each insufficient-scope fix directs you to create a new key rather than edit the existing one.
+
+A standalone Claude Console organization (one with no parent organization) cannot create a Compliance Access Key, so fixes that require one do not apply to it; it can query the Activity Feed. An Admin API key that you create while the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) is available to your organization also reaches that API. Any other Admin API key gets a 403 error from that API. If that API is available to your organization, create another [Admin API key](manage-claude-compliance-api-access.md#create-an-admin-api-key).
 
 ### Insufficient scope: Activity Feed
 
 **Type:** `permission_error`
 
-``` block
+```
 Missing required scopes. Got: ['read:compliance_user_data'] Needed one of: ['read:compliance_activities', 'read:org_audit']
 ```
 
@@ -267,7 +269,7 @@ Missing required scopes. Got: ['read:compliance_user_data'] Needed one of: ['rea
 
 **Type:** `permission_error`
 
-``` block
+```
 Missing required scopes. Got: ['read:compliance_user_data'] Needed one of: ['read:compliance_org_data', 'read:org_audit']
 ```
 
@@ -276,7 +278,7 @@ Missing required scopes. Got: ['read:compliance_user_data'] Needed one of: ['rea
 **Cause:** A key without `read:compliance_org_data` was used to call an organizations, roles, groups, or effective-settings endpoint, or the Security posture endpoint. There are two common paths to this error:
 
 - A Compliance Access Key (`sk-ant-api01-...`) was created without the `read:compliance_org_data` scope.
-- A Claude Console Admin API key (`sk-ant-admin01-...`) was used. Admin API keys carry only `read:compliance_activities` and cannot read organization metadata.
+- A Claude Console Admin API key (`sk-ant-admin01-...`) was used. Admin API keys cannot read organization metadata.
 
 **Fix:** [Create a new Compliance Access Key](manage-claude-compliance-api-access.md#set-up-the-compliance-api) with `read:compliance_org_data` selected. Admin API keys cannot read organization metadata; the Compliance Access Key is required.
 
@@ -284,13 +286,13 @@ Missing required scopes. Got: ['read:compliance_user_data'] Needed one of: ['rea
 
 **Type:** `permission_error`
 
-``` block
+```
 Missing required scopes. Got: ['read:compliance_org_settings'] Needed one of: ['read:compliance_org_data', 'read:org_audit']
 ```
 
 
 
-**Cause:** The `read:compliance_org_settings` scope was retired on June 30, 2026. `GET /v1/compliance/organizations/{organization_id}/settings` now requires `read:compliance_org_data`, the same scope as the other organization endpoints, and the retired scope no longer authorizes anything. A Compliance Access Key that carries only `read:compliance_org_settings` returns this error on every call to the settings endpoint, even though the key worked before the retirement. The retired scope can no longer be selected or granted when creating a key.
+**Cause:** The `read:compliance_org_settings` scope is retired and does not authorize any request. `GET /v1/compliance/organizations/{organization_id}/settings` requires `read:compliance_org_data`, the same scope as the other organization endpoints. A Compliance Access Key that carries only `read:compliance_org_settings` returns this error on every call to the settings endpoint. You cannot select or grant the retired scope when you create a key.
 
 **Fix:** Compliance Access Key scopes are immutable after creation. [Create a new Compliance Access Key](manage-claude-compliance-api-access.md#set-up-the-compliance-api) with `read:compliance_org_data` selected, update your integration to use it, then delete the old key. A key that already carries `read:compliance_org_data` is unaffected by the retirement.
 
@@ -298,7 +300,7 @@ Missing required scopes. Got: ['read:compliance_org_settings'] Needed one of: ['
 
 **Type:** `permission_error`
 
-``` block
+```
 Missing required scopes. Got: ['read:compliance_activities'] Needed one of: ['read:compliance_user_data', 'read:org_audit']
 ```
 
@@ -307,7 +309,7 @@ Missing required scopes. Got: ['read:compliance_activities'] Needed one of: ['re
 **Cause:** A key without `read:compliance_user_data` was used to call a chats, messages, files, projects, sessions, organization users, or group-members endpoint. There are two common paths to this error:
 
 - A Compliance Access Key (`sk-ant-api01-...`) was created without the `read:compliance_user_data` scope.
-- A Claude Console Admin API key (`sk-ant-admin01-...`) was used. Admin API keys carry only `read:compliance_activities` and cannot be granted `read:compliance_user_data`, so they cannot call the chat, file, project, project attachment, session, user, or group-member endpoints.
+- A Claude Console Admin API key (`sk-ant-admin01-...`) was used. Admin API keys carry only `read:compliance_activities` and cannot be granted `read:compliance_user_data`, so they cannot call the chat, file, project, project attachment, session, user, or group-member endpoints. The exception is the scopes of the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access): an Admin API key that you create while that API is available to your organization also carries them.
 
 **Fix:** Use a [Compliance Access Key](manage-claude-compliance-api-access.md#set-up-the-compliance-api) created in claude.ai with `read:compliance_user_data` selected. If the request really should be Activity Feed only, point the Admin API key at `GET /v1/compliance/activities` instead.
 
@@ -315,7 +317,7 @@ Missing required scopes. Got: ['read:compliance_activities'] Needed one of: ['re
 
 **Type:** `permission_error`
 
-``` block
+```
 Missing required scopes. Got: ['read:compliance_user_data'] Needed: ['delete:compliance_user_data']
 ```
 
@@ -333,7 +335,7 @@ A 404 whose message names a resource or a resource type means the ID in the path
 
 **Type:** `not_found_error`
 
-``` block
+```
 Not found
 ```
 
@@ -341,13 +343,18 @@ Not found
 
 **Cause:** The request did not carry a credential the Compliance API accepts: no API key was sent, or the key is not a Compliance Access Key (`sk-ant-api01-...`) or Admin API key (`sk-ant-admin01-...`), for example, a Claude API key (`sk-ant-api03-...`). The status, type, and message are the same as for a path that does not exist and do not depend on the endpoint or any resource ID, so list endpoints such as `GET /v1/compliance/activities` return this body too. The one exception apart from Security posture is `GET /v1/compliance/organizations/{organization_id}/settings`, which answers these requests with 401 `authentication_error`. The Security posture endpoint, `GET /v1/compliance/organizations/{organization_id}/security_posture`, answers them the same way. On every endpoint, a Compliance Access Key or Admin API key that does not authenticate returns [401 Unauthorized](#401-unauthorized) instead.
 
-**Fix:** Send the key in the `x-api-key` header and check its prefix: the Compliance API accepts only `sk-ant-api01-...` and `sk-ant-admin01-...` keys; see [Which key do you need?](manage-claude-compliance-api-access.md#which-key-do-you-need). If the header and key are right and one path still returns `Not found` while others succeed, check that path against the [Compliance API reference](../Admin/compliance.md). For Security posture, see [Errors in the Security posture results reference](manage-claude-compliance-security-posture-results-reference.md#handle-errors) instead.
+**Fix:** Follow the step for your case:
+
+- **Missing or wrong key:** Send the key in the `x-api-key` header and check that it starts with `sk-ant-api01-` or `sk-ant-admin01-`. See [Which key do you need?](manage-claude-compliance-api-access.md#which-key-do-you-need) for the key types.
+- **`Not found` on one path while others succeed:** If the header and key are right, check that path against the [Compliance API reference](../Admin/compliance.md).
+- **Security posture endpoint:** See [Errors in the Security posture results reference](manage-claude-compliance-security-posture-results-reference.md#handle-errors) instead.
+- **[Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) and [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md):** Use the platform’s credentials instead of a key. See [How the Compliance API works](manage-claude-compliance-api.md#how-the-compliance-api-works).
 
 ### Chat not found
 
 **Type:** `not_found_error`
 
-``` block
+```
 Chat conversation not found: 'claude_chat_01H5CWunD7RpVJ5bHa8RCkja'
 ```
 
@@ -361,13 +368,13 @@ Chat conversation not found: 'claude_chat_01H5CWunD7RpVJ5bHa8RCkja'
 
 **Type:** `not_found_error`
 
-``` block
+```
 File not found: 0d3b8f72-6c1e-4a59-b2de-7f4c9a1e5b60
 ```
 
 
 
-**Cause:** The file ID does not exist in an organization your key can read, or the file has been deleted. Deleting a chat in claude.ai also deletes the files attached to it, although the chat itself remains listed. The message identifies the file by its underlying UUID rather than by the `claude_file_...` ID sent in the request. The metadata, content, and delete endpoints return this body; it applies to both chat-attached files (`claude_file_...`) and project files.
+**Cause:** The file ID does not exist in an organization your key can read, or the file has been deleted. Deleting a chat in claude.ai usually also deletes the files attached to it, although the chat itself remains listed. For exceptions, see [Content that remains after a delete](manage-claude-compliance-content-data.md#content-that-remains-after-a-delete). The message identifies the file by its underlying UUID rather than by the `claude_file_...` ID sent in the request. The metadata, content, and delete endpoints return this body; it applies to both chat-attached files (`claude_file_...`) and project files.
 
 **Fix:** Reconcile against recent `claude_file_uploaded` or `claude_file_deleted` activities. Files deleted along with a chat have no `claude_file_deleted` activity, so check for the chat’s `claude_chat_deleted` activity as well. When your organization’s retention policy deletes a chat, the Activity Feed records no `claude_chat_deleted` activity. If the file was deleted, the binary is gone; the activity records remain in the feed for the 6-year retention window.
 
@@ -375,19 +382,19 @@ File not found: 0d3b8f72-6c1e-4a59-b2de-7f4c9a1e5b60
 
 **Type:** `not_found_error`
 
-``` block
+```
 Generated file not found: 'claude_gen_file_01TbR8wAcCeFhJkLnPqStUvX'
 ```
 
 
 
-``` block
+```
 Generated file content not found: 'claude_gen_file_01TbR8wAcCeFhJkLnPqStUvX'
 ```
 
 
 
-``` block
+```
 Artifact version not found: 'claude_artifact_version_01KmNpQrSt3UvWxYz5AbCdEfG'
 ```
 
@@ -401,13 +408,13 @@ Artifact version not found: 'claude_artifact_version_01KmNpQrSt3UvWxYz5AbCdEfG'
 
 **Type:** `not_found_error`
 
-``` block
+```
 No project is found with the provided id.
 ```
 
 
 
-``` block
+```
 No project found with provided id, or it has already been deleted.
 ```
 
@@ -421,13 +428,13 @@ No project found with provided id, or it has already been deleted.
 
 **Type:** `not_found_error`
 
-``` block
+```
 No project document found with the provided id.
 ```
 
 
 
-``` block
+```
 No project document found with the provided id, or it has already been deleted.
 ```
 
@@ -441,7 +448,7 @@ No project document found with the provided id, or it has already been deleted.
 
 **Type:** `not_found_error`
 
-``` block
+```
 Local session not found.
 ```
 
@@ -464,7 +471,7 @@ The local session endpoints, including the list endpoint, return a different 404
 
 **Type:** `not_found_error`
 
-``` block
+```
 Remote session not found.
 ```
 
@@ -484,7 +491,7 @@ A session ID that is not a well-formed `cse_` identifier returns [400 Bad Reques
 
 **Type:** `not_found_error`
 
-``` block
+```
 The "ce86b5f3-7c16-48b3-a9f3-e1d2c4b8a0f1" organization does not exist or the requester is not authorized to access it.
 ```
 
@@ -500,7 +507,7 @@ The organization, role, and group endpoints return a 404 `not_found_error` in th
 
 **Type:** `not_found_error`
 
-``` block
+```
 organization `91012d09-e48b-438e-a489-1bebfd8fa6f9` not found in this organization's hierarchy
 ```
 
@@ -510,11 +517,11 @@ organization `91012d09-e48b-438e-a489-1bebfd8fa6f9` not found in this organizati
 
 - The `organization_id` is not one of your parent’s linked organizations.
 - The `organization_id` is not a valid UUID.
-- The settings endpoint is not yet enabled for your parent organization.
+- The settings endpoint is not enabled for your parent organization.
 
 The endpoint intentionally returns the same body in all three cases, so a 404 does not reveal whether an organization exists.
 
-**Fix:** Verify the ID against [List organizations](../Admin/compliance-organizations-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. If a known-good organization ID still returns 404, the settings endpoint is not yet enabled for your parent organization; contact your Anthropic representative.
+**Fix:** Verify the ID against [List organizations](../Admin/compliance-organizations-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. If a known-good organization ID still returns 404, the settings endpoint is not enabled for your parent organization; contact your Anthropic representative.
 
 ## 409 Conflict
 
@@ -524,7 +531,7 @@ The request is well-formed and authorized but conflicts with the resource’s cu
 
 **Type:** `invalid_request_error`
 
-``` block
+```
 The "claude_proj_01KGp4eZNug9ri4kE35RSppq" project cannot be deleted as it has chats attached to it. Delete or detach all chats, and try deleting the project again.
 ```
 
@@ -536,7 +543,7 @@ The "claude_proj_01KGp4eZNug9ri4kE35RSppq" project cannot be deleted as it has c
 
 ## 429 Too Many Requests
 
-Requests to the Compliance API are limited to **600 requests per minute per [parent organization](manage-claude-compliance-api.md#how-the-compliance-api-works)**. The limit is one budget shared across every key under the parent (Compliance Access Keys and the Admin API keys of all linked organizations) and across every `/v1/compliance/*` endpoint; the remote session endpoints carry a second request budget on top, and the Security posture endpoint has a lower limit of its own, counted for each parent organization. For a standalone Claude Console organization, which has no parent organization, the same budget applies to the organization itself and is shared across its Admin API keys. Contact your Anthropic representative if your integration needs a higher limit.
+Requests to the Compliance API are limited to **600 requests per minute for each [parent organization](manage-claude-compliance-api.md#how-the-compliance-api-works)**. The limit is one budget shared across every key under the parent (Compliance Access Keys and the Admin API keys of all linked organizations) and across every `/v1/compliance/*` endpoint; the remote session endpoints carry a second request budget on top, and the Security posture endpoint has a lower limit of its own, counted for each parent organization. For a standalone Claude Console organization, which has no parent organization, the same budget applies to the organization itself and is shared across its Admin API keys. Contact your Anthropic representative if your integration needs a higher limit.
 
 One 429 is different: on a very large session, the local session messages endpoint might return [Server busy reading large transcripts](#server-busy-reading-large-transcripts), which is not a rate limit and not a limit on your organization. Its entry, at the end of this section, says how to identify it and what to do.
 
@@ -612,7 +619,7 @@ The local-sessions index is temporarily unavailable. Try again shortly.
 
 
 
-``` block
+```
 Captured content is temporarily unavailable. Try again shortly.
 ```
 

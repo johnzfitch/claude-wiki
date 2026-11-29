@@ -2,7 +2,7 @@
 title: "How to get support | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9015913-how-to-get-support"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-18T06:28:16Z"
+fetched_at: "2026-11-29T06:23:43Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -23,7 +23,7 @@ You have full access to:
 
 While we don't offer phone or live chat support, our Product Support team will gladly assist you through our support messenger.
 
-**Note for Enterprise admins:** Primary Owners and Owners can configure which members of their organization reach human support by designating support contacts. By default, Admins and Owners keep human support access. For configuration details, see **[Designate support contacts for human support](../21-Account-Support/designate-support-contacts-for-human-support-claude-help-center.md)**.
+**Note for Enterprise admins:** Primary Owners and Owners can configure which members of their organization reach human support by designating support contacts. By default, Admins and Owners keep human support access. For configuration details, see **[Designate support contacts for human support](https://support.claude.com/en/articles/15263885)**.
 
 ### Seeking support for Claude
 
@@ -89,11 +89,13 @@ Support is asynchronous. After your request reaches our team, a specialist inves
 
 - If you're reporting an issue on behalf of someone else, include their work email address, any error messages or screenshots, and when the issue started in your first message. This avoids an extra round of questions.
 
-- Enterprise organizations can also **[designate support contacts](../21-Account-Support/designate-support-contacts-for-human-support-claude-help-center.md)**.
+- Enterprise organizations can also **[designate support contacts](https://support.claude.com/en/articles/15263885)**.
 
 ## Team and Enterprise plan non-owners, and Console non-Admins
 
 You’ll chat with Fin, an AI support agent, to help answer your questions.
+
+On Team and Enterprise plans, for help with access, seats, or features your organization manages, such as turning on a feature or adding a seat, contact your organization first. Settings \> Account usually shows whom to ask: your organization's internal help contact if your Owners have named one, otherwise your Primary Owner.
 
 ### Team plans and Console organizations
 
@@ -103,7 +105,7 @@ Human specialist support is not directly available for your account seat type. I
 
 Primary Owners and Owners can designate support contacts: members who can reach human support without holding an Owner role. If you're a designated support contact, you'll have the option to wait for a human when chatting with Fin. Otherwise, Fin will handle your conversation, and if escalation is needed, your account's Primary Owner, Owner, or a designated support contact can reach out on your behalf.
 
-For configuration details, see **[Designate support contacts for human support](../21-Account-Support/designate-support-contacts-for-human-support-claude-help-center.md)**.
+For configuration details, see **[Designate support contacts for human support](https://support.claude.com/en/articles/15263885)**.
 
 ## Free Claude users
 

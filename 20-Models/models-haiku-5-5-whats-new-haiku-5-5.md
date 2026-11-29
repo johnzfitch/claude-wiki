@@ -2,7 +2,7 @@
 title: "What's new in Claude Haiku 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5"
 category: "20-Models"
-fetched_at: "2026-11-15T06:23:32Z"
+fetched_at: "2026-11-23T06:25:47Z"
 tags: ["models"]
 ---
 
@@ -31,7 +31,7 @@ Each row names one change, whether it is new, changed, or breaking, and what you
 | [Adaptive thinking and effort](#adaptive-thinking-and-effort) | New | Optional: set `effort` to trade response quality against speed and cost. |
 | [Larger context window and output](#larger-context-window-and-output) | New | None. Existing `max_tokens` values stay valid, but thinking tokens count toward them. Long prompts are billed at higher prices; see [Long context pricing](../17-Billing-Plans/about-claude-pricing.md#long-context-pricing). |
 | [Browser use tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md) | New | None. |
-| [Safety classifiers can decline a request](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response) | New | Handle `stop_reason: "refusal"` in your client. Server-side fallback isn’t available. |
+| [Safety classifiers can decline a request](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response) | New | Handle `stop_reason: "refusal"` in your client. Server-side fallback isn’t available. Remove prompt instructions that ask the model to write its reasoning. |
 | [Manual extended thinking returns an error](models-haiku-5-5-migration-guide.md#configure-thinking) | Breaking | Replace `budget_tokens` with adaptive thinking. |
 | [Sampling parameters can return an error](models-haiku-5-5-migration-guide.md#remove-sampling-parameters) | Breaking | Omit `temperature`, `top_p`, and `top_k`. |
 | [Assistant message prefill returns an error](models-haiku-5-5-migration-guide.md#replace-assistant-prefill) | Breaking | End `messages` with a user turn. |

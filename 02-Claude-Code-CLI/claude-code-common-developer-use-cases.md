@@ -2,11 +2,13 @@
 title: "Claude Code: Common developer use cases | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14553517-claude-code-common-developer-use-cases"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:58Z"
+fetched_at: "2026-11-29T06:23:55Z"
 tags: ["claude-code"]
 ---
 
 # Claude Code: Common developer use cases
+
+October 27, 2026
 
 
 Claude Code is a coding agent that reads your repository, edits files, runs commands, and asks for confirmation before performing potentially destructive actions. It’s built into Claude Desktop, and it also runs in your terminal and supported IDEs. It’s designed to assist at every stage of the software development lifecycle, from exploring an unfamiliar codebase to shipping and maintaining production code.

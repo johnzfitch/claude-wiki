@@ -2,8 +2,8 @@
 title: "Example settings files - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-example"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-15T06:24:12Z"
-last_modified: "Sat, 14 Nov 2026 19:07:40 GMT"
+fetched_at: "2026-11-25T06:24:48Z"
+last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
 tags: ["claude-code"]
 ---
 
@@ -208,7 +208,7 @@ The same file with a comment above each key. Read it here; copy from the other t
       "Read(./secrets/**)"
     ]
   },
-  // Before every Bash command, run a script in the repo that can block it
+  // Before every Bash tool call, run a script in the repo that can block it
   "hooks": {
     "PreToolUse": [
       {
@@ -403,3 +403,9 @@ managed-settings.json
   ]
 }
 ```
+
+
+All settings
+
+
+Permissions

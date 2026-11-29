@@ -2,7 +2,7 @@
 title: "List organizations, users, roles, groups, and settings - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-org-data"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:34:06Z"
+fetched_at: "2026-11-28T06:35:38Z"
 tags: ["api", "plugins"]
 ---
 
@@ -284,7 +284,7 @@ Response
 }
 ```
 
-See the [List Compliance Group Members](../Admin/compliance-groups-members-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. response schema for the full member record shape. The `user_id` field is the same `user_...` identifier that the Activity Feed, chat list, and remote session list accept; it also matches `user.id` on local session objects and on user-owned remote session objects (agent-owned remote sessions carry the human’s ID in `started_by_user.id` instead). To get a member’s full name, look it up through the organization users list.
+See the [List Compliance Group Members](../Admin/compliance-groups-members-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. response schema for the full member record shape. The `user_id` field is the same `user_...` identifier that the Activity Feed, chat list, and remote session list accept. It also matches `user.id` on local session objects and on user-owned remote session objects. Agent-owned remote sessions carry a human’s ID in `started_by_user.id` instead, when one is recorded. To get a member’s full name, look it up through the organization users list.
 
 ## Get effective organization settings
 

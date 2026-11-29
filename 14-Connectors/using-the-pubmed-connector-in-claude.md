@@ -2,7 +2,7 @@
 title: "Using the PubMed Connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614801-using-the-pubmed-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-11-18T06:28:18Z"
+fetched_at: "2026-11-29T06:23:26Z"
 tags: ["api", "connectors", "mcp"]
 ---
 
@@ -20,7 +20,7 @@ The PubMed integration relies upon Claude's ability to [use remote connectors(op
 
 ## What this integration provides[](#what-this-integration-provides)
 
-The PubMed integration connects Claude directly to the PubMed database maintained by the U.S. National Library of Medicine. With over 36 million citations for biomedical literature, PubMed is the premier resource for medical research, scientific studies, and health information.
+The PubMed integration connects Claude directly to the PubMed database maintained by the U.S. National Library of Medicine. With more than 40 million citations for biomedical literature, PubMed is the premier resource for medical research, scientific studies, and health information.
 
 This integration allows you to:
 
@@ -35,16 +35,13 @@ This integration allows you to:
 
 **For Organization Owners (Team and Enterprise)**
 
-1.  Navigate to Admin settings \> Connectors
-2.  Click "Browse connectors"
-3.  Click "**PubMed**"
-4.  Click "Add to your team"
+1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
+2.  Use the Add button to browse all available connectors, then find **PubMed** and add it for your team
 
 **For Individual Claude Users**
 
-1.  Navigate to Settings \> Connectors
-2.  Find "PubMed"
-3.  Click "Connect"
+1.  Open [PubMed in the connectors directory(opens in new tab)](https://claude.ai/directory/pubmed)
+2.  Connect it to Claude
 
 Learn about [finding and connecting tools(opens in new tab)](browse-skills-connectors-and-plugins-in-one-directory.md) in Claude.
 
@@ -225,7 +222,7 @@ Yes! The integration is free for all Claude users. PubMed is a free public resou
 
 **Can I access full-text articles for any paper?**
 
-PubMed only makes the full text of articles available if they are in PubMed Central (PMC). PubMed contains over 36 million citations with abstracts, but PMC contains approximately 8 million full-text articles. Where the full text of an article is not available, Claude can provide relevant metadata (title, authors, abstract) if available, and can also supply a link to the full article for your review.
+PubMed only makes the full text of articles available if they are in PubMed Central (PMC). PubMed contains more than 40 million citations, but PMC contains fewer full-text articles. Where the full text of an article is not available, Claude can provide relevant metadata (title, authors, abstract) if available, and can also supply a link to the full article for your review.
 
 **How current is the data?**
 

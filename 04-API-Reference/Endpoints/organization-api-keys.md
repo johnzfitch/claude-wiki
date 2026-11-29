@@ -2,7 +2,7 @@
 title: "API Keys - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/api_keys"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-18T06:27:16Z"
+fetched_at: "2026-11-26T06:25:09Z"
 tags: ["api"]
 ---
 
@@ -169,8 +169,6 @@ OrgAPIKeyLimitExceededErrorDetails object{ error_code }
 
 
 
-The organization has reached its limit of active API keys.
-
 error_code: "org_api_key_limit_exceeded"
 
 
@@ -181,6 +179,42 @@ WorkspaceAPIKeyLimitExceededErrorDetails object{ error_code }
 
 
 
+error_code: "workspace_api_key_limit_exceeded"
+
+
+
+##### Errors
+
+
+
+"org_api_key_limit_exceeded"⁠HTTP status 400
+
+
+
+The organization has reached its limit of active API keys.
+
+
+
+details: [OrgAPIKeyLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/organization/api_keys#org_api_key_limit_exceeded_error_details) { error_code }
+
+
+
+error_code: "org_api_key_limit_exceeded"
+
+
+
+
+
+"workspace_api_key_limit_exceeded"⁠HTTP status 400
+
+
+
 The workspace has reached its limit of active API keys.
+
+
+
+details: [WorkspaceAPIKeyLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/organization/api_keys#workspace_api_key_limit_exceeded_error_details) { error_code }
+
+
 
 error_code: "workspace_api_key_limit_exceeded"

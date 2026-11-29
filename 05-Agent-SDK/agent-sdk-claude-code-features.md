@@ -2,9 +2,9 @@
 title: "Use Claude Code features in the SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/claude-code-features"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-13T06:33:23Z"
-last_modified: "Fri, 13 Nov 2026 06:21:51 GMT"
-tags: ["agents", "claude-code", "sdk"]
+fetched_at: "2026-11-29T06:23:00Z"
+last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
+tags: ["agents", "claude-code", "hooks", "sdk", "skills"]
 ---
 
 ## On this page
@@ -31,12 +31,9 @@ Load project instructions, skills, hooks, and other Claude Code features into yo
 
 Copy pageCopy page
 
-The Agent SDK is built on the same foundation as Claude Code, which means your SDK agents have access to the same filesystem-based features: project instructions (`CLAUDE.md` and rules), skills, hooks, and more. When you omit `settingSources`, `query()` reads the same filesystem settings as the Claude Code CLI: user, project, and local settings, CLAUDE.md files, and `.claude/` skills, agents, and commands. To run without these, pass `settingSources: []`, which limits the agent to what you configure programmatically. Managed policy settings and the global `~/.claude.json` config are read regardless of this option. For more information, see [What settingSources does not control](#what-settingsources-does-not-control).
+The Agent SDK is built on the same foundation as Claude Code, which means your SDK agents have access to the same filesystem-based features: project instructions (`CLAUDE.md` and rules), skills, hooks, and more. When you omit `settingSources`, `query()` reads the same filesystem settings as the Claude Code CLI: user, project, and local settings, CLAUDE.md files, and `.claude/` skills, agents, and commands. To run without these, pass `settingSources: []`. Inputs such as managed policy settings and the global `~/.claude.json` config are still read. For more information, see [What settingSources does not control](#what-settingsources-does-not-control).
 
-
-[​](#control-filesystem-settings-with-settingsources)
-
-Control filesystem settings with settingSources
+## [](#control-filesystem-settings-with-settingsources)Control filesystem settings with settingSources
 
 The setting sources option ([`setting_sources`](agent-sdk-python.md#claudeagentoptions) in Python, [`settingSources`](agent-sdk-typescript.md#settingsource) in TypeScript) controls which filesystem-based settings the SDK loads. Pass an explicit list to opt in to specific sources, or pass an empty array to disable user, project, and local settings. This example loads both user-level and project-level settings by setting `settingSources` to `["user", "project"]`:
 
@@ -105,10 +102,7 @@ When this runs, the assistant’s response prints to stdout, followed by a final
 
 Omitting `settingSources` is equivalent to `["user", "project", "local"]`. The `cwd` option determines where the SDK looks for project-level inputs. Project `settings.json` loads from `<cwd>/.claude/` with no parent-directory fallback.
 
-
-[​](#what-settingsources-does-not-control)
-
-What settingSources does not control
+### [](#what-settingsources-does-not-control)What settingSources does not control
 
 `settingSources` covers user, project, and local settings. A few inputs are read regardless of its value:
 
@@ -117,22 +111,16 @@ What settingSources does not control
 | Managed policy settings | Endpoint-managed policy, such as an MDM plist, registry policy, or managed settings file, loads from the host. [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) are fetched on an [eligible configuration](../13-Enterprise-Admin/server-managed-settings.md#platform-availability) when the session authenticates with a qualifying credential, such as an organization OAuth login, a directly configured API key, or a `user_oauth` [Anthropic profile](../02-Claude-Code-CLI/authentication.md#anthropic-profiles-and-federation-credentials) | Endpoint policy: remove the managed settings file, plist, or registry policy from the host. Server-managed settings: an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) in your Claude organization controls them; you can’t disable them from the SDK |
 | `~/.claude.json` global config | Always read | Relocate with `CLAUDE_CONFIG_DIR` in `env` |
 | Auto memory at `~/.claude/projects/<project>/memory/` | Loaded into the system prompt at session start. The agent writes new memories there with the standard `Write` and `Edit` tools rather than a dedicated memory tool, so those tools must be enabled for the agent to save memories | Set `autoMemoryEnabled: false` in settings, or `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in `env` |
-| [claude.ai MCP connectors](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) | Loaded when the session authenticates with your claude.ai login. Not loaded when `CLAUDE_CODE_OAUTH_TOKEN` holds a token from [`claude setup-token`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token), which can only make model requests. Passing `mcpServers: {}` does not suppress the connectors | Set `strictMcpConfig: true`, [`disableClaudeAiConnectors: true`](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors) in settings, or `ENABLE_CLAUDEAI_MCP_SERVERS=false` in `env` |
+| [claude.ai MCP connectors](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) | Loaded when the session authenticates with your claude.ai login. Not loaded when `CLAUDE_CODE_OAUTH_TOKEN` holds a token from [`claude setup-token`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token). Passing `mcpServers: {}` does not suppress the connectors | Set `strictMcpConfig: true`, [`disableClaudeAiConnectors: true`](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors) in settings, or `ENABLE_CLAUDEAI_MCP_SERVERS=false` in `env` |
 | [`sandbox.credentials`](../02-Claude-Code-CLI/sandboxing.md#protect-credentials) `deny` entries and file `mask` entries in `~/.claude/settings.json` | When the [command sandbox](../02-Claude-Code-CLI/sandboxing.md) runs, Claude Code applies the `deny` entries and keeps the `credentials.files` `mask` entries as restrictions even when `settingSources` excludes user settings. Claude Code uses these entries only to narrow what sandboxed commands can access | Remove the entries from `~/.claude/settings.json` |
 
 Do not rely on default `query()` options for multi-tenant isolation. Because the inputs above are read regardless of `settingSources`, an SDK process can pick up host-level configuration and per-directory memory. For multi-tenant deployments, run each tenant in its own filesystem and set `settingSources: []` plus `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in `env`. [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) are fetched when the process authenticates with an organization credential; filesystem isolation does not remove them. See [Secure deployment](agent-sdk-secure-deployment.md).
 
-
-[​](#project-instructions-claude-md-and-rules)
-
-Project instructions (CLAUDE.md and rules)
+## [](#project-instructions-claude-md-and-rules)Project instructions (CLAUDE.md and rules)
 
 `CLAUDE.md` files and `.claude/rules/*.md` files give your agent persistent context about your project: coding conventions, build commands, architecture decisions, and instructions. When `settingSources` includes `"project"`, as in the [`settingSources` example](#control-filesystem-settings-with-settingsources), the SDK loads these files into context at session start. The agent then follows your project conventions without you repeating them in every prompt.
 
-
-[​](#claude-md-load-locations)
-
-CLAUDE.md load locations
+### [](#claude-md-load-locations)CLAUDE.md load locations
 
 | Level | Location | When loaded |
 |:---|:---|:---|
@@ -150,12 +138,9 @@ You can also inject context directly via `systemPrompt` without using CLAUDE.md 
 
 For how to structure and organize CLAUDE.md content, see [Manage Claude’s memory](../02-Claude-Code-CLI/memory.md).
 
+## [](#skills)Skills
 
-[​](#skills)
-
-Skills
-
-Skills are markdown files that give your agent specialized knowledge and invocable workflows. Unlike `CLAUDE.md` (which loads every session), skills load on demand. The agent receives skill descriptions at startup and loads the full content when relevant. Skills are discovered from the filesystem through `settingSources`. When the `skills` option on `query()` is omitted, discovered user and project skills are enabled and the Skill tool is available, matching CLI behavior. To control which skills are enabled, pass `skills` as `"all"`, a list of skill names, or `[]` to disable all. When `skills` is set, the SDK adds the Skill tool to `allowedTools` automatically. If you also pass an explicit `tools` list, include `"Skill"` in that list so Claude can invoke skills.
+Skills are markdown files that give your agent specialized knowledge and invocable workflows. Unlike `CLAUDE.md` (which loads every session), skills load on demand. The agent receives skill descriptions at startup and loads the full content when relevant. Skills are discovered from the filesystem through `settingSources`. When the `skills` option on `query()` is omitted, discovered user and project skills are enabled and the Skill tool is available, matching CLI behavior. To control which skills the main agent can invoke, pass `skills` as `"all"`, a list of skill names, or `[]` to disable all. If you also pass a `tools` list, include `"Skill"` so Claude can invoke skills.
 
 Python
 
@@ -205,17 +190,14 @@ for await (const message of query({
 
 Skills must be created as filesystem artifacts (`.claude/skills/<name>/SKILL.md`). The SDK does not have a programmatic API for registering skills. See [Agent Skills in the SDK](agent-sdk-skills.md) for full details.
 
-
-[​](#hooks)
-
-Hooks
+## [](#hooks)Hooks
 
 The SDK supports two ways to define hooks, and they run side by side:
 
 - **Filesystem hooks:** shell commands defined in `settings.json`, loaded when `settingSources` includes the relevant source. These are the same hooks you’d configure for [interactive Claude Code sessions](../07-Hooks/hooks-guide.md).
 - **Programmatic hooks:** callback functions passed directly to `query()`. These run in your application process and can return structured decisions. See [Control execution with hooks](agent-sdk-hooks.md).
 
-Hook callbacks receive the tool input and return a decision dict. Returning `{}` means allow the tool to proceed. To block execution, return a `hookSpecificOutput` object with `permissionDecision: "deny"` and a `permissionDecisionReason`. The reason is sent to Claude as the tool result. See the [hooks guide](agent-sdk-hooks.md) for the full callback signature and return types.
+Hook callbacks receive the tool input and return a decision dict. For `PreToolUse`, return `{}` to make no decision, so the normal [permission flow](agent-sdk-permissions.md#how-permissions-are-evaluated) applies. To block execution, return a `hookSpecificOutput` object with `permissionDecision: "deny"` and a `permissionDecisionReason`. The reason is sent to Claude as the tool result. See the [hooks guide](agent-sdk-hooks.md) for the full callback signature and return types.
 
 Python
 
@@ -240,7 +222,7 @@ async def audit_bash(input_data, tool_use_id, context):
                 "permissionDecisionReason": "Destructive command blocked",
             }
         }
-    return {}  # Empty dict: allow the tool to proceed
+    return {}  # Empty dict: no decision, normal permissions apply
 
 
 # Filesystem hooks from .claude/settings.json run automatically
@@ -282,7 +264,7 @@ const auditBash = async (input: HookInput): Promise<HookJSONOutput> => {
       },
     };
   }
-  return {}; // Empty object: allow the tool to proceed
+  return {}; // Empty object: no decision, normal permissions apply
 };
 
 // Filesystem hooks from .claude/settings.json run automatically
@@ -302,10 +284,7 @@ for await (const message of query({
 }
 ```
 
-
-[​](#when-to-use-which-hook-type)
-
-When to use which hook type
+### [](#when-to-use-which-hook-type)When to use which hook type
 
 | Hook type | Best for |
 |:---|:---|
@@ -316,10 +295,7 @@ The TypeScript SDK supports additional hook events beyond Python, including `Ses
 
 For full details on programmatic hooks, see [Control execution with hooks](agent-sdk-hooks.md). For filesystem hook syntax, see [Hooks](../07-Hooks/hooks.md).
 
-
-[​](#choose-the-right-feature)
-
-Choose the right feature
+## [](#choose-the-right-feature)Choose the right feature
 
 The Agent SDK gives you access to several ways to extend your agent’s behavior. If you’re unsure which to use, this table maps common goals to the right approach.
 
@@ -335,10 +311,7 @@ The Agent SDK gives you access to several ways to extend your agent’s behavior
 
 Every feature you enable adds to your agent’s context window. For per-feature costs and how these features layer together, see [Extend Claude Code](../02-Claude-Code-CLI/features-overview.md#understand-context-costs).
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Extend Claude Code](../02-Claude-Code-CLI/features-overview.md): Conceptual overview of all extension features, with comparison tables and context cost analysis
 - [Skills in the SDK](agent-sdk-skills.md): Full guide to using skills programmatically
@@ -346,3 +319,9 @@ Related resources
 - [Hooks](agent-sdk-hooks.md): Intercept and control agent behavior at key execution points
 - [Permissions](agent-sdk-permissions.md): Control tool access with modes, rules, and callbacks
 - [System prompts](agent-sdk-modifying-system-prompts.md): Inject context without CLAUDE.md files
+
+
+How the agent loop works
+
+
+Work with sessions

@@ -2,7 +2,7 @@
 title: "Set up CMEK with Google Cloud KMS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-google-cloud-kms"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:36:37Z"
+fetched_at: "2026-11-28T06:36:43Z"
 tags: ["api"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["api"]
 
 
 
-Create a Google Cloud KMS key, give Anthropic access to it, and put it to use in Claude Platform or Claude Enterprise.
+Create a Google Cloud KMS key, give Anthropic access to it, and put it to use in Claude Platform, Claude Enterprise, or Claude Models on Google Cloud (Anthropic managed).
 
 Copy page
 
@@ -45,13 +45,15 @@ In Google Cloud:
 - Cloud KMS [Data Access audit logs](https://docs.cloud.google.com/logging/docs/audit/configure-data-access) (Data Read and Data Write) are on, so Cloud Logging records Anthropic’s use of your key. They’re off by default.
 - If your Google Cloud organization enforces domain restricted sharing (`constraints/iam.allowedPolicyMemberDomains`), it blocks the grant to Anthropic’s service account. Add a project-level exception, or allow Anthropic’s Cloud Identity customer ID. Contact Anthropic for the ID.
 
+On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), the items for Claude Platform apply, and so do the items that name no product. You need the `roles/claude.admin` IAM role instead of Organization Admin. You [open the Claude Console from Google Cloud](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#using-the-claude-console).
+
 ## In Google Cloud: create the key
 
 After a failed **Verify** or **Add**, see the [fixes for Google Cloud KMS](manage-claude-cmek-troubleshooting.md#google-cloud-kms).
 
 These steps label the key with your Anthropic organization ID in lowercase (`<ORGANIZATION_UUID>`) and grant access to Anthropic’s service account:
 
-``` block
+```
 anthropic-cmek-client-us@gcp-anthropic-cmek-clients.iam.gserviceaccount.com
 ```
 
@@ -206,7 +208,7 @@ In each command, replace these placeholders:
 
 Whoever adds the key in Claude needs its full resource name, in this format:
 
-``` block
+```
 projects/<your-project-id>/locations/<region>/keyRings/<your-keyring-name>/cryptoKeys/<your-key-name>
 ```
 
@@ -232,6 +234,8 @@ The other values are in the key’s full resource name, and the command keeps ex
 
 To script this part on Claude Platform, [use the Admin API](manage-claude-cmek-admin-api.md) instead.
 
+On Claude Models on Google Cloud (Anthropic managed), follow the steps in the **Claude Platform** tab.
+
 Claude Platform
 
 Claude Enterprise
@@ -248,7 +252,7 @@ Claude Platform
 
     ### Add the key
 
-    Under **Encryption keys**, click **Add key**. Enter a **Display name**, select **Google Cloud KMS**, and click **Continue**.
+    Under **Encryption keys**, click **Add key** and enter a **Display name**. If the dialog box asks for a provider, select **Google Cloud KMS** and click **Continue**.
 
 3.  3
 
@@ -275,7 +279,7 @@ Claude Platform
 
     You see **Workspace settings updated.** Once the key [takes effect](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect), your cloud provider’s audit log shows Anthropic’s calls to the key.
 
-    In a [ZDR organization](manage-claude-cmek-data-retention.md#zdr-organizations), after you select the workspace, select **Standard data retention** so that **Encryption key** appears. After you click **Save**, click **Accept** on the data retention terms.
+    In an organization with [legacy zero data retention (Legacy ZDR)](manage-claude-cmek-data-retention.md#zdr-organizations), after you select the workspace, select **Standard data retention** so that **Encryption key** appears. After you click **Save**, click **Accept** on the data retention terms.
 
 Claude Enterprise
 

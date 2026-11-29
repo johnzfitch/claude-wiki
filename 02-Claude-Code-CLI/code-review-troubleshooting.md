@@ -2,8 +2,8 @@
 title: "Troubleshoot Code Review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:32:34Z"
-last_modified: "Fri, 13 Nov 2026 06:21:44 GMT"
+fetched_at: "2026-11-25T06:24:35Z"
+last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
 tags: ["claude-code"]
 ---
 
@@ -14,6 +14,7 @@ Back to top
 - [Check how far the review got](#check-how-far-the-review-got)
 - [A review didn’t start](#a-review-didn%E2%80%99t-start)
   - [A comment command didn’t start a review](#a-comment-command-didn%E2%80%99t-start-a-review)
+  - [Code review not run: no policy rule uses it](#code-review-not-run-no-policy-rule-uses-it)
   - [Review didn’t run and the PR shows a budget message](#review-didn%E2%80%99t-run-and-the-pr-shows-a-budget-message)
 - [Retrigger a failed or timed-out review](#retrigger-a-failed-or-timed-out-review)
 - [Find issues that aren’t showing as inline comments](#find-issues-that-aren%E2%80%99t-showing-as-inline-comments)
@@ -35,10 +36,7 @@ Copy pageCopy page
 
 When [Code Review](code-review.md) doesn’t do what you expect on a pull request, start with the **Claude Code Review** check run. Its title says how far the review got.
 
-
-[​](#check-how-far-the-review-got)
-
-Check how far the review got
+## [](#check-how-far-the-review-got)Check how far the review got
 
 Find the **Claude Code Review** check run on your pull request, then match its title to one of these common ones:
 
@@ -50,32 +48,28 @@ Find the **Claude Code Review** check run on your pull request, then match its t
 | **Code review skipped — no new changes** | An automatic review didn’t run on your latest push | To get a review anyway, comment `@claude review` |
 | **Code review not repeated — earlier findings still open** | An automatic review didn’t run on your latest push, and Important findings from the earlier review are still open | Push a fix, or to get a review anyway, comment `@claude review`. See [When a push keeps the earlier result](code-review-pull-requests.md#when-a-push-keeps-the-earlier-result) |
 | **Code review failed** or **Code review timed out** | The review didn’t finish | To run it again, see [Retrigger a failed or timed-out review](#retrigger-a-failed-or-timed-out-review) |
+| **Code review not run: no policy rule uses it** | An automatic review didn’t run, because of the repository’s Claude Approvals policy | See [Code review not run: no policy rule uses it](#code-review-not-run-no-policy-rule-uses-it) |
 | **Code review declined** | The review didn’t run | Read the check run’s summary. If it names a budget or a spend limit, see [Review didn’t run and the PR shows a budget message](#review-didn%E2%80%99t-run-and-the-pr-shows-a-budget-message) |
 | No check run | No review started | Comment `@claude review`. If no check run appears after that, see [A comment command didn’t start a review](#a-comment-command-didn%E2%80%99t-start-a-review) |
 
+## [](#a-review-didn’t-start)A review didn’t start
 
-[​](#a-review-didn’t-start)
+Check these cases when no **Claude Code Review** check run appears, or when Claude posts a comment saying the review was skipped. One case covers a check run whose title says that no review ran.
 
-A review didn’t start
-
-Check these cases when no **Claude Code Review** check run appears, or when Claude posts a comment saying the review was skipped.
-
-
-[​](#a-comment-command-didn’t-start-a-review)
-
-A comment command didn’t start a review
+### [](#a-comment-command-didn’t-start-a-review)A comment command didn’t start a review
 
 After you comment `@claude review`, look for a **Claude Code Review** check run titled **Code review queued…** or **Code review in progress…** on the pull request. An 👀 reaction on your comment doesn’t confirm a review is coming. If no check run appears, check for each of these causes:
 
-- **Code Review isn’t on for this repository**: Claude posts no comment and no check run in response to the command. Ask an Owner to [add the repository](code-review-setup.md#add-more-repositories).
+- **Code Review isn’t on for this repository**: Claude posts no comment and no check run in response to the command. Ask an Owner to [add the repository](code-review-setup.md#add-more-repositories). Where a [Claude Approvals](approvals.md) policy reads Claude’s review, a new comment with only `@claude review` can still start one.
 - **The comment doesn’t meet a condition**: it was an inline comment or a review body rather than a new top-level comment, or the command wasn’t at the start of the comment. Editing an earlier comment instead of posting a new one doesn’t count either, and the pull request has to be open. See the [conditions for comment commands](code-review-pull-requests.md#comment-commands) and post a new comment that meets them.
 - **You don’t have write access**: you need write, maintain, or admin permission on the repository. On a pull request from a fork, the permission that counts is on the base repository. Unless the pull request is yours, Claude can reply with a [tip](code-review-setup.md#turn-tip-comments-on-or-off): “No review was started: manual reviews can only be requested by someone with write access to this repository.” Ask someone with write access to comment instead.
 - **The budget ran out**: Claude posts a comment that begins with “⚠️ Code review skipped”. See [Review didn’t run and the PR shows a budget message](#review-didn%E2%80%99t-run-and-the-pr-shows-a-budget-message).
 
+### [](#code-review-not-run-no-policy-rule-uses-it)Code review not run: no policy rule uses it
 
-[​](#review-didn’t-run-and-the-pr-shows-a-budget-message)
+This title on the **Claude Code Review** check means that the repository has a [Claude Approvals](approvals.md) policy file, and the policy asks for no review on this pull request. To get a review anyway, comment `@claude review` on the pull request. To bring automatic reviews back, [name Code Review in a rule that has a `verdict` and matches the changed files](approvals-policy.md#advisory).
 
-Review didn’t run and the PR shows a budget message
+### [](#review-didn’t-run-and-the-pr-shows-a-budget-message)Review didn’t run and the PR shows a budget message
 
 When your organization’s budget can’t cover a review, Code Review skips the review and Claude posts a comment on the pull request that begins with “⚠️ Code review skipped”. In some of these cases a check run titled **Code review declined** also appears. The comment links [claude.ai/admin-settings/usage](https://claude.ai/admin-settings/usage), where an admin restores the budget. Its wording tells you which limit was reached:
 
@@ -85,31 +79,23 @@ When your organization’s budget can’t cover a review, Code Review skips the 
 
 After the budget is restored, comment `@claude review` on the pull request to get the review that was skipped. The [conditions for comment commands](code-review-pull-requests.md#comment-commands) apply, so the commenter needs write access.
 
-
-[​](#retrigger-a-failed-or-timed-out-review)
-
-Retrigger a failed or timed-out review
+## [](#retrigger-a-failed-or-timed-out-review)Retrigger a failed or timed-out review
 
 If the check run’s summary says “The review session was interrupted before it could finish. A new review of this commit has been queued automatically.”, you don’t need to do anything. That review is retried once automatically. Otherwise, when the check run’s title is **Code review failed** or **Code review timed out**, run the review again with a comment or a re-run:
 
 - **Comment `@claude review`**: post it as a top-level comment on the pull request. This starts a fresh review without subscribing the pull request to future pushes.
 - **Click Re-run**: if the pull request isn’t [from a fork](code-review-pull-requests.md#review-drafts-and-pull-requests-from-forks), click **Re-run** on the **Claude Code Review** check in GitHub’s **Checks** tab. The re-run covers the pull request’s current head commit and doesn’t subscribe the pull request either.
 
-
-[​](#find-issues-that-aren’t-showing-as-inline-comments)
-
-Find issues that aren’t showing as inline comments
+## [](#find-issues-that-aren’t-showing-as-inline-comments)Find issues that aren’t showing as inline comments
 
 If the check run title says issues were found but you don’t see inline review comments on the diff, look in these other locations where findings are surfaced:
 
 - **Check run Details**: click **Details** next to the **Claude Code Review** check in the **Checks** tab. The severity table lists findings with their file, line, and summary regardless of whether the inline comment was accepted.
 - **Files changed annotations**: open the **Files changed** tab on the PR. A finding that has a line but wasn’t posted as an inline comment appears there as an annotation on the lines concerned.
-- **Review body**: findings that have no inline location, or that fall outside the current diff, appear under an **Additional findings** heading in the review body.
+- **Whole-file comments**: open the **Conversation** tab on the PR and look for a comment from Claude on a whole file instead of on a line
+- **Review body**: in the **Conversation** tab, look for an **Additional findings** heading in Claude’s review
 
-
-[​](#the-check-run-mentions-review-md)
-
-The check run mentions REVIEW.md
+## [](#the-check-run-mentions-review-md)The check run mentions REVIEW.md
 
 These are four of the messages a check run can carry about `REVIEW.md`:
 
@@ -121,33 +107,27 @@ These are four of the messages a check run can carry about `REVIEW.md`:
   - **A link to a changed file**: it links to a file or folder this pull request changes, and the review couldn’t leave out only the lines with that link. Write the rule in `REVIEW.md` itself.
 - **“include line(s) in the root REVIEW.md were skipped on this review”**: your root `REVIEW.md` applied, but the files those lines name didn’t. Check the lists under [Include other files in REVIEW.md](code-review-customize.md#include-other-files-in-review-md) and, for a skill, under [Include a skill file](code-review-customize.md#include-a-skill-file).
 
-
-[​](#setup-problems)
-
-Setup problems
+## [](#setup-problems)Setup problems
 
 These cases come up for an Owner while [setting up Code Review](code-review-setup.md).
 
-
-[​](#a-repository-isn’t-listed-in-add-a-repository)
-
-A repository isn’t listed in Add a repository
+### [](#a-repository-isn’t-listed-in-add-a-repository)A repository isn’t listed in Add a repository
 
 Search for the repository by name first, because the dialog doesn’t load a long list in full. The dialog lists a repository only if the Claude GitHub App can access it. Click **Install GitHub App** and give the app access to the repository. When no repositories are listed, **Install GitHub App** is a button in the dialog. Otherwise, it’s at the bottom of the dialog’s GitHub organization filter menu.
 
+### [](#no-check-run-appears-on-the-test-pull-request)No check run appears on the test pull request
 
-[​](#no-check-run-appears-on-the-test-pull-request)
+In [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review), confirm that the switch under **Review** is on and that the repository is listed under **Repositories**. Also confirm that the Claude GitHub App has access to it. Automatic reviews skip draft pull requests, and a repository set to **Manual (@claude review)** needs an `@claude review` comment to start the first review.
 
-No check run appears on the test pull request
-
-Confirm that **Allow code review** is on, that the repository is listed under **Repositories** in the **Code review** section, and that the Claude GitHub App has access to it. Automatic reviews skip draft pull requests, and a repository set to **Manual (@claude review)** needs an `@claude review` comment to start the first review.
-
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Read and request reviews on a pull request](code-review-pull-requests.md): what the findings and the check run mean, and the comment commands
 - [Set up Code Review](code-review-setup.md): for Owners, turn on Code Review and manage repositories
 - [Code Review costs and usage](code-review-costs.md): the spend limits behind a budget message
 - [Customize Code Review](code-review-customize.md): which copy of `REVIEW.md` a review reads
+
+
+Costs and usage
+
+
+Overview

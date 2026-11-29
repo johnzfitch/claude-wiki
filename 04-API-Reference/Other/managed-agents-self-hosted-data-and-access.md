@@ -2,7 +2,7 @@
 title: "Data and access in self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-13T06:35:10Z"
+fetched_at: "2026-11-28T06:37:29Z"
 tags: ["agents", "api"]
 ---
 
@@ -20,7 +20,7 @@ What self-hosted Claude Managed Agents sends outside your network, where its log
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
 
 With [self-hosted Claude Managed Agents](managed-agents-self-hosted.md), you run the server, its database, and the sandboxes where workers run the agent’s shell and file tools. This page answers the questions of a security review. The server’s inference provider is the service that answers its model calls. The server connects to Anthropic only when that provider is the Claude API. Anthropic has no remote access to the server or its log.
 
@@ -93,7 +93,7 @@ Your log pipeline, your collector, and your tracing backend determine how long t
 
 The server stores everything else, such as agents, sessions, and session history, in your database. If you set up no database, which is the default, the server holds that data in memory, and a restart erases it. If you configure a secret manager, the server keeps the secret of each new [vault credential](managed-agents-vaults.md) there instead of in the database. Secrets that it stored earlier stay in the database.
 
-Sessions and their history stay in your database until you delete them. The server doesn’t delete a session because of its age, archived or not. Deleting a session through the API removes the session and its history from your database, though the server keeps the session’s ID. The server can refuse the delete while a session is running. The delete doesn’t reach copies elsewhere, such as database backups, exported logs and traces, or what the agent wrote to a [memory store](managed-agents-memory.md). On Kubernetes, the delete also leaves the session’s `/workspace` volume in place, as [Free a session’s volume](managed-agents-self-hosted-kubernetes.md#free-a-sessions-volume) describes.
+Sessions and their history stay in your database until you delete them. The server doesn’t delete a session because of its age, archived or not. Deleting a session through the API removes the session and its history from your database, though the server keeps the session’s ID. The server can refuse the delete while a session is running. The delete doesn’t reach copies elsewhere, such as database backups, exported logs and traces, or what the agent wrote to a [memory store](managed-agents-memory.md). On Kubernetes, the session’s `/workspace` volume can stay after the delete, as [Free a session’s volume](managed-agents-self-hosted-kubernetes.md#free-a-sessions-volume) describes.
 
 What the server sends to the model, and what the model returns, fall under your organization’s agreement with the provider that serves the model. The agreement’s data retention terms apply. When the Claude API serves the model, the data retention agreement and settings that your organization has with Anthropic apply. If your organization has a [zero data retention (ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) arrangement, it covers these model calls in the same way as other Messages API calls.
 

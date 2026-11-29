@@ -2,7 +2,7 @@
 title: "Action URLs - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles/action_urls"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-14T06:24:57Z"
+fetched_at: "2026-11-22T06:26:16Z"
 tags: ["api"]
 ---
 

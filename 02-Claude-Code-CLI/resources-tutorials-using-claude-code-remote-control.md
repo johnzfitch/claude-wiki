@@ -2,13 +2,13 @@
 title: "Using Claude Code Remote Control · Claude Academy"
 source_url: "https://www.claude.com/resources/tutorials/using-claude-code-remote-control"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-18T06:27:27Z"
+fetched_at: "2026-11-24T06:25:05Z"
 tags: ["claude-code"]
 ---
 
 # Using Claude Code Remote Control
 
-Learn more about using Claude Code remote control to access Claude Code sessions on the go.
+Steer a Claude Code session from your phone, so you can leave your desk.
 
 3 minClaude Code
 

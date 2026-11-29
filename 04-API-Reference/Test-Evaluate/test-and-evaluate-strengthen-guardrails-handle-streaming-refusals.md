@@ -2,7 +2,7 @@
 title: "Handle streaming refusals - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-11-13T06:34:18Z"
+fetched_at: "2026-11-28T06:37:02Z"
 tags: ["api"]
 ---
 
@@ -28,12 +28,7 @@ Streaming refusals
 - Managed Agents[\* Beta](#availability-beta-on-claude-api)
 
 [Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- All platforms
 
 Usage differs by product
 
@@ -45,7 +40,7 @@ The stream ends with `stop_reason` `"refusal"`, and `stop_details` (`category` a
 
 A refused turn ends, and the session goes idle. Treat a turn as refused if `stop_details.type` or `stop_reason.type` is `"refusal"`.
 
-Starting with Claude 4 models, streaming responses from Claude’s API return **`stop_reason`: `"refusal"`** when streaming classifiers intervene to handle potential policy violations. This safety feature helps maintain content compliance during real-time streaming.
+On Claude 4 and later models, streaming responses from the Claude API return **`stop_reason`: `"refusal"`** when streaming classifiers intervene to handle potential policy violations. This safety feature helps maintain content compliance during real-time streaming.
 
 
 
@@ -94,6 +89,8 @@ Usage metrics are still provided in the response, even when the response is refu
 
 
 Resetting context is not the only way to recover. You can also retry the refused request on a different Claude model, and the [Refusals and fallback](../Guides/build-with-claude-refusals-and-fallback.md) page shows how to set that up with server-side fallback, the SDK middleware, or a manual retry.
+
+A `reasoning_extraction` refusal is an exception: change the prompt instead of retrying on another model, as [Keep reasoning in thinking blocks](../Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) says.
 
 ## Implementation guide
 
@@ -170,13 +167,13 @@ The API currently handles refusals in three different ways:
 
 ## Migration notes
 
-If you built refusal handling when this feature first shipped, or you’re adding it to an existing integration, check the following:
+If you’re adding refusal handling to an existing integration, check the following:
 
 - **Refusals are responses, not errors.** A refusal arrives as a successful HTTP 200 response with `stop_reason`: `"refusal"`, so monitoring built only on error rates won’t surface it. Track refusals as their own signal.
 - **Refusals include structured detail.** On every model, a refusal also includes a `stop_details` object that identifies the policy category behind the decline. See [What a refusal looks like](../Guides/build-with-claude-refusals-and-fallback.md#refusal-response) for the full response shape.
 - **Retry on a different model.** Re-sending a refused request to the same model usually results in another refusal. Instead of only resetting context, retry on a fallback model with [server-side fallback, the SDK middleware, or a manual retry](../Guides/build-with-claude-refusals-and-fallback.md), and redeem [fallback credit](../Guides/build-with-claude-fallback-credit.md) when you build the retry yourself. Claude Haiku 5.5 has no server-side fallback, and its refusals carry no fallback credit, so set up its retry in your client.
 - **Check batch results for refusals.** A refused request in a [Message Batch](../Guides/build-with-claude-batch-processing.md) is returned as a succeeded result with `stop_reason`: `"refusal"`, not as an errored result.
-- **Centralize handling on `stop_reason`.** The API continues to consolidate refusal handling around `stop_reason`: `"refusal"`, so branch on the stop reason rather than on model-specific behavior.
+- **Centralize handling on `stop_reason`.** Branch on `stop_reason`: `"refusal"` rather than on model-specific behavior.
 
 ## Next steps
 
@@ -242,6 +239,14 @@ Claude Platform on AWS
 APIs  
 - Messages API
 - Managed Agents Beta
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
+
+API  
+- Messages API
 
 Models  
 - All models

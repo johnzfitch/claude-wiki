@@ -2,7 +2,7 @@
 title: "Messages - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/messages"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-14T06:25:00Z"
+fetched_at: "2026-11-22T06:26:40Z"
 tags: ["api"]
 ---
 
@@ -61,8 +61,6 @@ role: "assistant"
 AvailableToolsLimitExceededErrorDetails object{ error_code }
 
 
-
-The tools available after a message exceed a limit on their number or their size.
 
 error_code: "available_tools_limit_exceeded"
 
@@ -258,21 +256,7 @@ BashCodeExecutionToolResultBlockParam object{ type: "bash_code_execution_tool_re
 
 
 
-BashCodeExecutionToolResultError object{ type: "bash_code_execution_tool_result_error", error_code }
-
-
-
-
-
-type: "bash_code_execution_tool_result_error"
-
-
-
-defaultbash_code_execution_tool_result_error
-
-
-
-error_code: [BashCodeExecutionToolResultErrorCode](https://platform.claude.com/docs/en/api/http/messages#bash_code_execution_tool_result_error_code)
+BashCodeExecutionToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or 2 more
 
 
 
@@ -300,7 +284,21 @@ One of the following:
 
 
 
-BashCodeExecutionToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or 2 more
+BashCodeExecutionToolResultErrorObject object{ type: "bash_code_execution_tool_result_error", error_code }
+
+
+
+
+
+type: "bash_code_execution_tool_result_error"
+
+
+
+defaultbash_code_execution_tool_result_error
+
+
+
+error_code: [BashCodeExecutionToolResultErrorCode](https://platform.claude.com/docs/en/api/http/messages#bash_code_execution_tool_result_error_code)
 
 
 
@@ -3273,7 +3271,7 @@ pattern^srvtoolu\_\[a-zA-Z0-9\_\]+\$
 
 
 
-CodeExecutionToolResultBlockContent = [CodeExecutionToolResultError](https://platform.claude.com/docs/en/api/http/messages#code_execution_tool_result_error) or [CodeExecutionResultBlock](https://platform.claude.com/docs/en/api/http/messages#code_execution_result_block) or [EncryptedCodeExecutionResultBlock](https://platform.claude.com/docs/en/api/http/messages#encrypted_code_execution_result_block)
+CodeExecutionToolResultBlockContent = [CodeExecutionToolResultErrorObject](https://platform.claude.com/docs/en/api/http/messages#code_execution_tool_result_error_object) or [CodeExecutionResultBlock](https://platform.claude.com/docs/en/api/http/messages#code_execution_result_block) or [EncryptedCodeExecutionResultBlock](https://platform.claude.com/docs/en/api/http/messages#encrypted_code_execution_result_block)
 
 
 
@@ -3352,21 +3350,7 @@ One of the following:
 
 
 
-CodeExecutionToolResultError object{ type: "code_execution_tool_result_error", error_code }
-
-
-
-
-
-type: "code_execution_tool_result_error"
-
-
-
-defaultcode_execution_tool_result_error
-
-
-
-error_code: [CodeExecutionToolResultErrorCode](https://platform.claude.com/docs/en/api/http/messages#code_execution_tool_result_error_code)
+CodeExecutionToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or "execution_time_exceeded"
 
 
 
@@ -3390,7 +3374,21 @@ One of the following:
 
 
 
-CodeExecutionToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or "execution_time_exceeded"
+CodeExecutionToolResultErrorObject object{ type: "code_execution_tool_result_error", error_code }
+
+
+
+
+
+type: "code_execution_tool_result_error"
+
+
+
+defaultcode_execution_tool_result_error
+
+
+
+error_code: [CodeExecutionToolResultErrorCode](https://platform.claude.com/docs/en/api/http/messages#code_execution_tool_result_error_code)
 
 
 
@@ -3452,8 +3450,6 @@ CompactionBlockAmbiguousErrorDetails object{ error_code }
 
 
 
-`messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
-
 error_code: "compaction_block_ambiguous"
 
 
@@ -3463,8 +3459,6 @@ error_code: "compaction_block_ambiguous"
 CompactionBlockMisplacedErrorDetails object{ error_code }
 
 
-
-The `compaction` block is not the first block of the conversation, or is in a `system` message.
 
 error_code: "compaction_block_misplaced"
 
@@ -3476,8 +3470,6 @@ CompactionContentMismatchErrorDetails object{ error_code }
 
 
 
-The `compaction` block's `content` differs from the text its `signature` recorded.
-
 error_code: "compaction_content_mismatch"
 
 
@@ -3487,8 +3479,6 @@ error_code: "compaction_content_mismatch"
 CompactionIncompleteTurnErrorDetails object{ error_code }
 
 
-
-The compaction request ends on an `assistant` turn that is not finished.
 
 error_code: "compaction_incomplete_turn"
 
@@ -3500,8 +3490,6 @@ CompactionNothingToSummarizeErrorDetails object{ error_code }
 
 
 
-`messages` holds no `user` or `assistant` content to summarize or adopt.
-
 error_code: "compaction_nothing_to_summarize"
 
 
@@ -3511,8 +3499,6 @@ error_code: "compaction_nothing_to_summarize"
 CompactionSignatureInvalidErrorDetails object{ error_code }
 
 
-
-The `compaction` block's `signature` does not verify.
 
 error_code: "compaction_signature_invalid"
 
@@ -3524,8 +3510,6 @@ CompactionTooManyToolReferencesErrorDetails object{ error_code }
 
 
 
-The conversation references more distinct tools than a `compaction` block can record.
-
 error_code: "compaction_too_many_tool_references"
 
 
@@ -3536,8 +3520,6 @@ CompactionToolChangesMismatchErrorDetails object{ error_code }
 
 
 
-The `compaction` block's `tool_changes` differs from what was returned with the block.
-
 error_code: "compaction_tool_changes_mismatch"
 
 
@@ -3547,8 +3529,6 @@ error_code: "compaction_tool_changes_mismatch"
 CompactionUnavailableErrorDetails object{ error_code }
 
 
-
-The compaction could not be completed for a transient server reason. Retry the request.
 
 error_code: "compaction_unavailable"
 
@@ -4939,6 +4919,28 @@ ImageBlockParam object{ type: "image", source, cache_control, transformations }
 
 
 
+ImageDimensionsTooLargeErrorDetails object{ error_code, max_side_length_pixels, paths }
+
+
+
+error_code: "image_dimensions_too_large"
+
+
+
+max_side_length_pixels: number
+
+
+
+The limit the images exceeded: the largest width or height, in pixels, that an image on this request may have.
+
+paths: array of string
+
+
+
+The position of every image over the limit, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for an image in a `tool_result` block.
+
+
+
 ImageTransformationsParam object{ oversized_image }
 
 
@@ -5867,7 +5869,35 @@ TextEditorCodeExecutionToolResultBlockParam object{ type: "text_editor_code_exec
 
 
 
-TextEditorCodeExecutionToolResultError object{ type: "text_editor_code_execution_tool_result_error", error_code, error_message }
+TextEditorCodeExecutionToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or 2 more
+
+
+
+One of the following:
+
+"invalid_tool_input"
+
+
+
+"unavailable"
+
+
+
+"too_many_requests"
+
+
+
+"execution_time_exceeded"
+
+
+
+"file_not_found"
+
+
+
+
+
+TextEditorCodeExecutionToolResultErrorObject object{ type: "text_editor_code_execution_tool_result_error", error_code, error_message }
 
 
 
@@ -5908,34 +5938,6 @@ One of the following:
 
 
 error_message: string or null
-
-
-
-
-
-TextEditorCodeExecutionToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or 2 more
-
-
-
-One of the following:
-
-"invalid_tool_input"
-
-
-
-"unavailable"
-
-
-
-"too_many_requests"
-
-
-
-"execution_time_exceeded"
-
-
-
-"file_not_found"
 
 
 
@@ -6265,8 +6267,6 @@ ThreadAlreadyContinuedErrorDetails object{ error_code }
 
 
 
-The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
-
 error_code: "thread_already_continued"
 
 
@@ -6276,8 +6276,6 @@ error_code: "thread_already_continued"
 ThreadContinueInFlightErrorDetails object{ error_code }
 
 
-
-Another request is still continuing from the same `previous_message_id`. Wait for it to complete and continue from its response `id`, or replay the full conversation with `thread: {"type": "create"}`.
 
 error_code: "thread_continue_in_flight"
 
@@ -6289,8 +6287,6 @@ ThreadFingerprintMismatchErrorDetails object{ error_code }
 
 
 
-A field that must stay the same across a Thread's turns differs from the value stored with the Thread; the message names each such field. Send the stored values, or replay the full conversation with `thread: {"type": "create"}` to change them.
-
 error_code: "thread_fingerprint_mismatch"
 
 
@@ -6300,8 +6296,6 @@ error_code: "thread_fingerprint_mismatch"
 ThreadNotFoundErrorDetails object{ error_code }
 
 
-
-No usable Thread state was found for `previous_message_id`. Replay the full conversation with `thread: {"type": "create"}` to start a new Thread.
 
 error_code: "thread_not_found"
 
@@ -6344,8 +6338,6 @@ One of the following:
 ThreadUnsupportedRequestErrorDetails object{ error_code, unsupported }
 
 
-
-The request combines `thread` with a request field or an organization setting that Threads do not support; `unsupported`, when present, names it. Send the full conversation without `thread`, or change that field.
 
 error_code: "thread_unsupported_request"
 
@@ -6497,8 +6489,6 @@ ToolNameConflictErrorDetails object{ error_code }
 
 
 
-A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
-
 error_code: "tool_name_conflict"
 
 
@@ -6596,8 +6586,6 @@ ToolReferenceUnresolvedErrorDetails object{ error_code }
 
 
 
-A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
-
 error_code: "tool_reference_unresolved"
 
 
@@ -6634,7 +6622,31 @@ ToolSearchToolResultBlockParam object{ type: "tool_search_tool_result", content,
 
 
 
-ToolSearchToolResultError object{ type: "tool_search_tool_result_error", error_code, error_message }
+ToolSearchToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or "execution_time_exceeded"
+
+
+
+One of the following:
+
+"invalid_tool_input"
+
+
+
+"unavailable"
+
+
+
+"too_many_requests"
+
+
+
+"execution_time_exceeded"
+
+
+
+
+
+ToolSearchToolResultErrorObject object{ type: "tool_search_tool_result_error", error_code, error_message }
 
 
 
@@ -6671,30 +6683,6 @@ One of the following:
 
 
 error_message: string or null
-
-
-
-
-
-ToolSearchToolResultErrorCode = "invalid_tool_input" or "unavailable" or "too_many_requests" or "execution_time_exceeded"
-
-
-
-One of the following:
-
-"invalid_tool_input"
-
-
-
-"unavailable"
-
-
-
-"too_many_requests"
-
-
-
-"execution_time_exceeded"
 
 
 
@@ -7442,7 +7430,7 @@ WebSearchTool20260318 object{ type: "web_search_20260318", name, allowed_callers
 
 
 
-WebSearchToolRequestError object{ type: "web_search_tool_result_error", error_code }
+WebSearchToolRequestErrorObject object{ type: "web_search_tool_result_error", error_code }
 
 
 
@@ -7490,7 +7478,7 @@ WebSearchToolResultBlock object{ type: "web_search_tool_result", caller, content
 
 
 
-WebSearchToolResultBlockContent = [WebSearchToolResultError](https://platform.claude.com/docs/en/api/http/messages#web_search_tool_result_error) or array of [WebSearchResultBlock](https://platform.claude.com/docs/en/api/http/messages#web_search_result_block)
+WebSearchToolResultBlockContent = [WebSearchToolResultErrorObject](https://platform.claude.com/docs/en/api/http/messages#web_search_tool_result_error_object) or array of [WebSearchResultBlock](https://platform.claude.com/docs/en/api/http/messages#web_search_result_block)
 
 
 
@@ -7504,7 +7492,7 @@ WebSearchToolResultBlockParam object{ type: "web_search_tool_result", content, t
 
 
 
-WebSearchToolResultBlockParamContent = array of [WebSearchResultBlockParam](https://platform.claude.com/docs/en/api/http/messages#web_search_result_block_param) or [WebSearchToolRequestError](https://platform.claude.com/docs/en/api/http/messages#web_search_tool_request_error)
+WebSearchToolResultBlockParamContent = array of [WebSearchResultBlockParam](https://platform.claude.com/docs/en/api/http/messages#web_search_result_block_param) or [WebSearchToolRequestErrorObject](https://platform.claude.com/docs/en/api/http/messages#web_search_tool_request_error_object)
 
 
 
@@ -7512,7 +7500,39 @@ One of the following:
 
 
 
-WebSearchToolResultError object{ type: "web_search_tool_result_error", error_code }
+WebSearchToolResultErrorCode = "invalid_tool_input" or "unavailable" or "max_uses_exceeded" or 3 more
+
+
+
+One of the following:
+
+"invalid_tool_input"
+
+
+
+"unavailable"
+
+
+
+"max_uses_exceeded"
+
+
+
+"too_many_requests"
+
+
+
+"query_too_long"
+
+
+
+"request_too_large"
+
+
+
+
+
+WebSearchToolResultErrorObject object{ type: "web_search_tool_result_error", error_code }
 
 
 
@@ -7556,35 +7576,375 @@ One of the following:
 
 
 
+##### Errors
+
 
 
-WebSearchToolResultErrorCode = "invalid_tool_input" or "unavailable" or "max_uses_exceeded" or 3 more
+"available_tools_limit_exceeded"⁠HTTP status 400
 
 
+
+The tools available after a message exceed a limit on their number or their size.
+
+
+
+details: [AvailableToolsLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/messages#available_tools_limit_exceeded_error_details) { error_code }
+
+
+
+error_code: "available_tools_limit_exceeded"
+
+
+
+
+
+"compaction_block_ambiguous"⁠HTTP status 400
+
+
+
+`messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
+
+
+
+details: [CompactionBlockAmbiguousErrorDetails](https://platform.claude.com/docs/en/api/http/messages#compaction_block_ambiguous_error_details) { error_code }
+
+
+
+error_code: "compaction_block_ambiguous"
+
+
+
+
+
+"compaction_block_misplaced"⁠HTTP status 400
+
+
+
+The `compaction` block is not the first block of the conversation, or is in a `system` message.
+
+
+
+details: [CompactionBlockMisplacedErrorDetails](https://platform.claude.com/docs/en/api/http/messages#compaction_block_misplaced_error_details) { error_code }
+
+
+
+error_code: "compaction_block_misplaced"
+
+
+
+
+
+"compaction_content_mismatch"⁠HTTP status 400
+
+
+
+The `compaction` block's `content` differs from the text its `signature` recorded.
+
+
+
+details: [CompactionContentMismatchErrorDetails](https://platform.claude.com/docs/en/api/http/messages#compaction_content_mismatch_error_details) { error_code }
+
+
+
+error_code: "compaction_content_mismatch"
+
+
+
+
+
+"compaction_incomplete_turn"⁠HTTP status 400
+
+
+
+The compaction request ends on an `assistant` turn that is not finished.
+
+
+
+details: [CompactionIncompleteTurnErrorDetails](https://platform.claude.com/docs/en/api/http/messages#compaction_incomplete_turn_error_details) { error_code }
+
+
+
+error_code: "compaction_incomplete_turn"
+
+
+
+
+
+"compaction_nothing_to_summarize"⁠HTTP status 400
+
+
+
+`messages` holds no `user` or `assistant` content to summarize or adopt.
+
+
+
+details: [CompactionNothingToSummarizeErrorDetails](https://platform.claude.com/docs/en/api/http/messages#compaction_nothing_to_summarize_error_details) { error_code }
+
+
+
+error_code: "compaction_nothing_to_summarize"
+
+
+
+
+
+"compaction_signature_invalid"⁠HTTP status 400
+
+
+
+The `compaction` block's `signature` does not verify.
+
+
+
+details: [CompactionSignatureInvalidErrorDetails](https://platform.claude.com/docs/en/api/http/messages#compaction_signature_invalid_error_details) { error_code }
+
+
+
+error_code: "compaction_signature_invalid"
+
+
+
+
+
+"compaction_too_many_tool_references"⁠HTTP status 400
+
+
+
+The conversation references more distinct tools than a `compaction` block can record.
+
+
+
+details: [CompactionTooManyToolReferencesErrorDetails](https://platform.claude.com/docs/en/api/http/messages#compaction_too_many_tool_references_error_details) { error_code }
+
+
+
+error_code: "compaction_too_many_tool_references"
+
+
+
+
+
+"compaction_tool_changes_mismatch"⁠HTTP status 400
+
+
+
+The `compaction` block's `tool_changes` differs from what was returned with the block.
+
+
+
+details: [CompactionToolChangesMismatchErrorDetails](https://platform.claude.com/docs/en/api/http/messages#compaction_tool_changes_mismatch_error_details) { error_code }
+
+
+
+error_code: "compaction_tool_changes_mismatch"
+
+
+
+
+
+"image_dimensions_too_large"⁠HTTP status 400
+
+
+
+The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
+
+
+
+details: [ImageDimensionsTooLargeErrorDetails](https://platform.claude.com/docs/en/api/http/messages#image_dimensions_too_large_error_details) { error_code, max_side_length_pixels, paths }
+
+
+
+error_code: "image_dimensions_too_large"
+
+
+
+max_side_length_pixels: number
+
+
+
+The limit the images exceeded: the largest width or height, in pixels, that an image on this request may have.
+
+paths: array of string
+
+
+
+The position of every image over the limit, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for an image in a `tool_result` block.
+
+
+
+"thread_already_continued"⁠HTTP status 400
+
+
+
+The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
+
+
+
+details: [ThreadAlreadyContinuedErrorDetails](https://platform.claude.com/docs/en/api/http/messages#thread_already_continued_error_details) { error_code }
+
+
+
+error_code: "thread_already_continued"
+
+
+
+
+
+"thread_continue_in_flight"⁠HTTP status 400
+
+
+
+Another request is still continuing from the same `previous_message_id`. Wait for it to complete and continue from its response `id`, or replay the full conversation with `thread: {"type": "create"}`.
+
+
+
+details: [ThreadContinueInFlightErrorDetails](https://platform.claude.com/docs/en/api/http/messages#thread_continue_in_flight_error_details) { error_code }
+
+
+
+error_code: "thread_continue_in_flight"
+
+
+
+
+
+"thread_fingerprint_mismatch"⁠HTTP status 400
+
+
+
+A field that must stay the same across a Thread's turns differs from the value stored with the Thread; the message names each such field. Send the stored values, or replay the full conversation with `thread: {"type": "create"}` to change them.
+
+
+
+details: [ThreadFingerprintMismatchErrorDetails](https://platform.claude.com/docs/en/api/http/messages#thread_fingerprint_mismatch_error_details) { error_code }
+
+
+
+error_code: "thread_fingerprint_mismatch"
+
+
+
+
+
+"thread_unsupported_request"⁠HTTP status 400
+
+
+
+The request combines `thread` with a request field or an organization setting that Threads do not support; `unsupported`, when present, names it. Send the full conversation without `thread`, or change that field.
+
+
+
+details: [ThreadUnsupportedRequestErrorDetails](https://platform.claude.com/docs/en/api/http/messages#thread_unsupported_request_error_details) { error_code, unsupported }
+
+
+
+error_code: "thread_unsupported_request"
+
+
+
+
+
+unsupported: optional array of [ThreadUnsupportedFeatureName](https://platform.claude.com/docs/en/api/http/messages#thread_unsupported_feature_name) or null
+
+
+
+Each entry names a request field or an organization setting that Threads do not support. On a value you do not recognize, send the full conversation without `thread`.
 
 One of the following:
 
-"invalid_tool_input"
+"cache_control"
 
 
 
-"unavailable"
+"context_management"
 
 
 
-"max_uses_exceeded"
+"fallbacks"
 
 
 
-"too_many_requests"
+"hipaa"
 
 
 
-"query_too_long"
+"inference_hooks"
 
 
 
-"request_too_large"
+"thinking"
+
+
+
+
+
+"tool_name_conflict"⁠HTTP status 400
+
+
+
+A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
+
+
+
+details: [ToolNameConflictErrorDetails](https://platform.claude.com/docs/en/api/http/messages#tool_name_conflict_error_details) { error_code }
+
+
+
+error_code: "tool_name_conflict"
+
+
+
+
+
+"tool_reference_unresolved"⁠HTTP status 400
+
+
+
+A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+
+
+details: [ToolReferenceUnresolvedErrorDetails](https://platform.claude.com/docs/en/api/http/messages#tool_reference_unresolved_error_details) { error_code }
+
+
+
+error_code: "tool_reference_unresolved"
+
+
+
+
+
+"thread_not_found"⁠HTTP status 404
+
+
+
+No usable Thread state was found for `previous_message_id`. Replay the full conversation with `thread: {"type": "create"}` to start a new Thread.
+
+
+
+details: [ThreadNotFoundErrorDetails](https://platform.claude.com/docs/en/api/http/messages#thread_not_found_error_details) { error_code }
+
+
+
+error_code: "thread_not_found"
+
+
+
+
+
+"compaction_unavailable"⁠HTTP status 529
+
+
+
+The compaction could not be completed for a transient server reason. Retry the request.
+
+
+
+details: [CompactionUnavailableErrorDetails](https://platform.claude.com/docs/en/api/http/messages#compaction_unavailable_error_details) { error_code }
+
+
+
+error_code: "compaction_unavailable"
 
 
 

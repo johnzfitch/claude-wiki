@@ -2,7 +2,7 @@
 title: "Epic Systems Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/epic-systems"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-18T06:28:53Z"
+fetched_at: "2026-11-29T06:24:45Z"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -103,6 +103,9 @@ Beyond that, we’re building medical event models internally at Epic—AI train
 ## Related stories
 
 
+### Speeding up new medicine discovery
+
+
 ### How League went all in on Claude in a regulated industry
 
 
@@ -110,6 +113,3 @@ Beyond that, we’re building medical event models internally at Epic—AI train
 
 
 ### How can a medical lab keep patients at the center of its work while the caseload keeps growing?
-
-
-### How Zingage automates care coordination for 400+ home care agencies with Claude
