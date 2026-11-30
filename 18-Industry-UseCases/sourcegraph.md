@@ -2,8 +2,8 @@
 title: "Sourcegraph Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/sourcegraph"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:15Z"
-last_modified: "Sun, 29 Nov 2026 06:22:35 GMT"
+fetched_at: "2026-11-30T06:32:49Z"
+last_modified: "Mon, 30 Nov 2026 06:26:26 GMT"
 tags: ["api", "case-studies"]
 ---
 
@@ -62,6 +62,23 @@ Claude 3 Sonnet delivers chat and command responses at twice the speed of its pr
 Sourcegraph plans to expand Cody’s capabilities even further. The company has launched an experimental project to bring more context sources into its integrated development environment, such as system monitoring metrics, to enhance the accuracy and relevancy of the code suggestions. This improvement will take advantage of the large 200K context window available in every Claude 3 model, which will set the stage for even more sophisticated AI interactions. “Our users will soon have the ability to reliably generate code changes, especially with the Claude 3 Haiku model,” says Spiess. “Before, no model offered the latency required to make code edits. We’re now prototyping features with this use case so that we can make the most out of these capabilities.”
 
 These advancements will help solidify Cody as an essential tool in a developer’s repository, and Anthropic is working closely with Sourcegraph to make these upgrades possible. “We’re very happy with our partnership with Anthropic,” says Liu. “The team has been absolutely a delight to work with—super helpful and super sharp. We’re looking forward to continuing to build with Claude to push the frontier of AI coding capabilities.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

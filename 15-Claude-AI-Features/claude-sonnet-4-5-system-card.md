@@ -2,7 +2,7 @@
 title: "Claude Sonnet 4 5 System Card 77D24E8D14"
 source_url: "https://www.anthropic.com/claude-sonnet-4-5-system-card"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:24:02Z"
+fetched_at: "2026-11-30T06:32:17Z"
 tags: ["claude-ai"]
 ---
 

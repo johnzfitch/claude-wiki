@@ -2,7 +2,7 @@
 title: "Lazy AI Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lazy-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:06Z"
+fetched_at: "2026-11-30T06:32:38Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -67,6 +67,23 @@ The impact extends beyond individual developers to entire organizations. With La
 As Lazy AI looks to the future, their vision extends beyond just making coding accessible. They’re pioneering a new paradigm in software development, where AI collaborates with humans of all skill levels. “We’re leading the way towards more creative coding experiences, more powerful LLM abilities and community features that make building software fun for all.” Szalontay explains, “With Claude, the future of Lazy AI is brighter!”
 
 Lazy AI is poised to unlock new levels of creativity and innovation. The goal isn’t just to lower barriers, but to eliminate them, fostering a global community where anyone can bring their digital ideas to life. Szalontay says, “With Claude powering our code generation, we’re opening up a new world of possibilities in software creation.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

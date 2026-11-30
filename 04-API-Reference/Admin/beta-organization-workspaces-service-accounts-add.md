@@ -2,7 +2,7 @@
 title: "Create Service Account Workspace Member - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/add"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:26:02Z"
+fetched_at: "2026-11-30T06:31:13Z"
 tags: ["api"]
 ---
 
@@ -254,6 +254,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -464,7 +468,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/service
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "service_account_id": "service_account_id",
+          "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
           "workspace_role": "workspace_admin"
         }'
 ```

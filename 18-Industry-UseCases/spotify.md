@@ -2,8 +2,7 @@
 title: "Spotify Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/spotify"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:24Z"
-last_modified: "Sun, 29 Nov 2026 06:15:29 GMT"
+fetched_at: "2026-11-30T06:32:47Z"
 tags: ["agents", "case-studies", "sdk"]
 ---
 

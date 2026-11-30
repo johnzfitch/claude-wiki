@@ -2,7 +2,7 @@
 title: "User Profiles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-22T06:26:21Z"
+fetched_at: "2026-11-30T06:30:46Z"
 tags: ["api"]
 ---
 
@@ -24,25 +24,37 @@ API version 2026-10-21
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
+Register the end customers that your platform serves, so each request can name who it's for. To get started, see the [User profiles guide](../Other/manage-claude-user-profiles.md).
+
 ##### [Create User Profile](https://platform.claude.com/docs/en/api/http/user_profiles/create)
 
 POST/v1/user_profiles
+
+Register one of your end customers and get the ID to send on the requests you make for them.
 
 ##### [List User Profiles](https://platform.claude.com/docs/en/api/http/user_profiles/list)
 
 GET/v1/user_profiles
 
+List the user profiles in your organization, newest first by default.
+
 ##### [Get User Profile](https://platform.claude.com/docs/en/api/http/user_profiles/retrieve)
 
 GET/v1/user_profiles/{user_profile_id}
+
+Get a user profile by ID to check the details stored for it.
 
 ##### [Update User Profile](https://platform.claude.com/docs/en/api/http/user_profiles/update)
 
 POST/v1/user_profiles/{user_profile_id}
 
+Change the details of a user profile, leaving the fields that you don't send as they are.
+
 ##### [Delete User Profile](https://platform.claude.com/docs/en/api/http/user_profiles/delete)
 
 DELETE/v1/user_profiles/{user_profile_id}
+
+Delete a user profile, for example when the end customer closes their account.
 
 ##### Models
 
@@ -667,3 +679,5 @@ error_code: "user_profile_not_billable"
 ##### [Create Action URL](https://platform.claude.com/docs/en/api/http/user_profiles/action_urls/create)
 
 POST/v1/user_profiles/{user_profile_id}/action_urls
+
+Create a link that sends the profile's end customer to the Verification Portal.

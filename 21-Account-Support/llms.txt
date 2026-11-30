@@ -404,6 +404,8 @@ Path: 21-Account-Support/can-i-have-a-claude-account-and-a-console-account.md
 
 # Can I have a Claude account and a Console account?
 
+October 30, 2026
+
 
 Yes. You can have a Claude account (free, Pro, Max, Ultra, Team, or Enterprise) and a Console account (to access the Claude API) with the same email address. These two accounts will operate independently.
 
@@ -785,6 +787,8 @@ Path: 21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans
 
 # Claude Design admin guide for Team and Enterprise plans
 
+October 30, 2026
+
 
 Claude Design lets your team create on-brand designs, prototypes, and interactive microsites through conversation with Claude. Presentations now have their own tool, Claude Slides.
 
@@ -970,7 +974,7 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 1.  **Security Contact.** Customer must provide Anthropic with a named security contact who may receive security and misuse alerts and is able to act on them.
 
-2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#99eafcfaecebf0ede0d9f8f7edf1ebf6e9f0fab7faf6f4) or your Account team contact.
+2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f380969086819a878ab3929d879b819c839a90dd909c9e) or your Account team contact.
 
 3.  **Cooperation.** Customer must investigate any abuse that Anthropic identifies within 48 hours, work with Anthropic to remediate it, and respond to misuse inquiries within seven (7) days.
 
@@ -1316,6 +1320,8 @@ Source: https://support.claude.com/en/articles/8452276-how-do-i-change-the-email
 Path: 21-Account-Support/how-do-i-change-the-email-address-associated-with-my-account.md
 
 # How do I change the email address associated with my account?
+
+October 30, 2026
 
 
 It's not possible to change the email address associated with your Claude account at this time. When creating an account, please make sure you use an email you'll have long-term access to.
@@ -2968,6 +2974,8 @@ Path: 21-Account-Support/set-up-your-design-system-in-claude-design.md
 
 # Set up your design system in Claude Design
 
+October 30, 2026
+
 
 A design system captures your colors, typography, components, and layout patterns, so Claude applies them to every new design and deck. Claude extracts them from the assets you provide, like codebases, slide decks, or other design references.
 
@@ -3630,6 +3638,8 @@ Source: https://support.claude.com/en/articles/11732894-who-owns-and-manages-the
 Path: 21-Account-Support/who-owns-and-manages-the-data-of-my-claude-for-education-account.md
 
 # Who owns and manages the data of my Claude for Education account?
+
+October 30, 2026
 
 
 This article provides important information about your Claude for Education account associated with your university’s Claude for Education partnership. It includes details about data access and control that were shared with you when your Claude for Education account was set up.

@@ -2,11 +2,13 @@
 title: "Claude in Chrome troubleshooting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:27Z"
+fetched_at: "2026-11-30T06:32:06Z"
 tags: ["claude-ai", "claude-code", "desktop"]
 ---
 
 # Claude in Chrome troubleshooting
+
+October 30, 2026
 
 
 This article helps you resolve common issues with Claude in Chrome and explains how to provide feedback.
@@ -91,7 +93,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#87f2f4e2f5f4e6e1e2f3fec7e6e9f3eff5e8f7eee4a9e4e8ea)** to report any safety issues or unexpected behaviors.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#532620362120323536272a13323d273b213c233a307d303c3e)** to report any safety issues or unexpected behaviors.
 
 - **[Contact Support](how-to-get-support.md)** for technical issues or account problems.
 

@@ -2,7 +2,7 @@
 title: "OffDeal Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/offdeal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:10Z"
+fetched_at: "2026-11-30T06:32:43Z"
 tags: ["agents", "case-studies", "sdk", "subagents"]
 ---
 
@@ -93,6 +93,23 @@ With reliability solved, the accuracy gains followed. “Just switching to the S
 Each OffDeal banker now manages five to eight concurrent deals and meets two to three new potential clients per day, supported by Archie’s ability to rapidly prepare materials and generate analysis. In its first year, the firm closed eight deals totaling \$91M in transaction value with a team of two, in a market where a single deal typically takes 9 to 12 months. In 2026, OffDeal’s average deal size climbed from \$11M to over \$20M. The team can now prototype new capabilities in Claude Code and push them to production almost overnight, because both environments run on the same SDK.
 
 A year in, the new process is working. Businesses that historically couldn’t attract investment banking coverage now get the same rigor of process, from buyer sourcing to deal execution, that was once reserved for much larger transactions. OffDeal plans to expand beyond its current focus on sell-side M&A, adding buy-side advisory, capital raises, and debt origination as it works toward becoming a full-service investment bank. “Effectively, Archie is your deal team,” Eldarov said. “You basically get the hive mind of the firm available to you.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

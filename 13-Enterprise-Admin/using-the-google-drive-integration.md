@@ -2,7 +2,7 @@
 title: "Use Google Workspace connectors | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10166901-using-the-google-drive-integration"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-29T06:23:02Z"
+fetched_at: "2026-11-30T06:31:05Z"
 tags: ["connectors", "enterprise"]
 ---
 

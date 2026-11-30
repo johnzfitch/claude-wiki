@@ -2,7 +2,7 @@
 title: "Manage resources as code with ant apply - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-22T06:26:22Z"
+fetched_at: "2026-11-30T06:30:49Z"
 tags: ["agents", "api"]
 ---
 

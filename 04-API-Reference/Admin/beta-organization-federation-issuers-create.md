@@ -2,7 +2,7 @@
 title: "Create Federation Issuer - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/create"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:26:22Z"
+fetched_at: "2026-11-30T06:30:17Z"
 tags: ["api"]
 ---
 
@@ -243,6 +243,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -498,8 +502,8 @@ curl https://api.anthropic.com/v1/organizations/federation_issuers \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "issuer_url": "x",
-          "name": "x"
+          "issuer_url": "https://token.actions.githubusercontent.com",
+          "name": "github-actions"
         }'
 ```
 

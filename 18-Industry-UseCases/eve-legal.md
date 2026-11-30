@@ -2,7 +2,7 @@
 title: "Eve Legal Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/eve-legal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:45Z"
+fetched_at: "2026-11-30T06:33:08Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -89,6 +89,23 @@ Firms on Eve settle cases up to 60 days faster, case life cycles run 50% faster,
 The platform processes more than 12.5 million documents a month. The capacity Eve frees up lets lawyers, in Madheswaran’s words, “get back to practicing law.” Firms take on up to 30 additional cases per lawyer per year across personal injury, immigration, and labor and employment. At a firm of 100 or 1,000 people, that compounds into thousands more people represented than before. That reclaimed time goes to the clients themselves. “Eve’s taking on those tasks so that they can actually deal with the human element of what is oftentimes the worst thing that’s ever happened to a client,” Madheswaran said. “It’s nice when altruism and a business model work hand in hand.”
 
 None of it is left to chance: a dedicated AI outcomes team guides every new firm through its first 90 days, automating 80% of the work the firm previously did manually. Last month, Eve expanded from managing cases to optimizing firms: attorney workloads, case prioritization, and revenue projections. Next on the roadmap are deeper agentic workflows, multi-step drafting, and agents that learn from a firm’s feedback on everything from writing style to case strategy. “Personalizing it per case, per lawyer, and per organization,” Noe said. “Those are all the areas where we are pushing towards.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Claude Opus 5 System Card E961E54083"
 source_url: "https://www.anthropic.com/claude-opus-5-system-card"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:24:05Z"
+fetched_at: "2026-11-30T06:31:51Z"
 tags: ["claude-ai"]
 ---
 

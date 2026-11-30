@@ -2,7 +2,7 @@
 title: "Action URLs - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/action_urls"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-22T06:26:10Z"
+fetched_at: "2026-11-30T06:31:22Z"
 tags: ["api"]
 ---
 
@@ -28,6 +28,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 ##### [Create Action URL](https://platform.claude.com/docs/en/api/http/user_profiles/action_urls/create)
 
 POST/v1/user_profiles/{user_profile_id}/action_urls
+
+Create a link that sends the profile's end customer to the Verification Portal.
 
 ##### Models
 

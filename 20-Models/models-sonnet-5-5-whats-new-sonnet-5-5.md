@@ -2,7 +2,7 @@
 title: "What's new in Claude Sonnet 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5"
 category: "20-Models"
-fetched_at: "2026-11-23T06:25:50Z"
+fetched_at: "2026-11-30T06:31:29Z"
 tags: ["billing", "models"]
 ---
 

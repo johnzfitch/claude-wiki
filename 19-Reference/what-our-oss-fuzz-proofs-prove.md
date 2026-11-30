@@ -2,7 +2,7 @@
 title: "What our OSS-Fuzz proofs prove​"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/6867eadf760258fa8b42a504600cd3c036d16358.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:33Z"
+fetched_at: "2026-11-30T06:32:03Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Optimizing for cost and intelligence - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
 category: "20-Models"
-fetched_at: "2026-11-22T06:25:59Z"
+fetched_at: "2026-11-30T06:30:22Z"
 tags: ["models"]
 ---
 

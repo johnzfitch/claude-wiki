@@ -2,11 +2,13 @@
 title: "Set break reminders and quiet hours | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15672868-set-break-reminders-and-quiet-hours"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:53Z"
+fetched_at: "2026-11-30T06:31:45Z"
 tags: ["claude-ai"]
 ---
 
 # Set break reminders and quiet hours
+
+October 30, 2026
 
 
 Break reminders and quiet hours are optional controls you can enable in your Claude settings. A break reminder gives you a gentle nudge after you’ve spent a set amount of time with Claude in a day. Quiet hours add light friction during windows you’ve set aside for something else. Neither is a hard lock, so you can always continue past them.

@@ -9831,6 +9831,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -48488,6 +48492,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -60955,7 +60963,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles/{user_profile_id}/action_urls
 
-Create Action URL
+Create a link that sends the profile's end customer to the Verification Portal.
+
+See [Send an end customer a link to the Verification Portal](../Other/manage-claude-user-profiles-verification-portal.md) for when to create the link and what the end customer sees.
 
 ##### Path parameters
 
@@ -61176,6 +61186,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -61403,6 +61417,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles/{user_profile_id}/action_urls
 
+Create a link that sends the profile's end customer to the Verification Portal.
+
 ##### Models
 
 
@@ -61490,7 +61506,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 DELETE/v1/user_profiles/{user_profile_id}
 
-Delete User Profile
+Delete a user profile, for example when the end customer closes their account.
+
+Stop sending the profile's ID first. See the [User profiles guide](../Other/manage-claude-user-profiles.md#delete-a-profile) for what happens after a delete.
 
 ##### Path parameters
 
@@ -61711,6 +61729,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 

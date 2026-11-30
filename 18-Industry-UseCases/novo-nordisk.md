@@ -2,8 +2,8 @@
 title: "Novo Nordisk Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/novo-nordisk"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:25Z"
-last_modified: "Sun, 29 Nov 2026 06:14:00 GMT"
+fetched_at: "2026-11-30T06:32:12Z"
+last_modified: "Mon, 30 Nov 2026 06:23:14 GMT"
 tags: ["case-studies", "claude-code"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Enabling and using the desktop extension allowlist | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12592343-enabling-and-using-the-desktop-extension-allowlist"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-29T06:23:36Z"
+fetched_at: "2026-11-30T06:31:32Z"
 tags: ["desktop"]
 ---
 

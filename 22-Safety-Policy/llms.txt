@@ -579,7 +579,7 @@ There is no single correct architecture for a child safety program. The viable a
 
 **Detection & blocking services.** If your deployment allows users to upload or generate images or videos, or interact with other users, you can implement detection on your own infrastructure. Organizations may choose to build custom classifiers tailored to their threat model, though for many, a vendor or partner solution may be the more practical path. There are several providers that offer hash-matching, image, video, or text classifier solutions. For example, one widely deployed option is **[Thorn's Safer](https://safer.io/solutions/)**, which provides hash-matching against known CSAM and classifiers for novel material and grooming signals. The **[Internet Watch Foundation](https://www.iwf.org.uk/our-technology/our-services/)** (IWF) offers its member companies a **[suite of services](https://www.iwf.org.uk/our-technology/our-services/)** for detecting, blocking, and responding to CSAM on their platforms, including hash lists and a URL blocklist. The Tech Coalition's Pathways program (described below) can help companies evaluate and access detection options suited to their platform.
 
-**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#7c11183c08191f14121310131b051f131d10150815131252130e1b)** for an initial consultation.
+**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#69040d291d0c0a01070605060e100a060805001d00060747061b0e)** for an initial consultation.
 
 **Reporting.** US-based platforms with actual knowledge of apparent CSAM are legally required to report to **[NCMEC's CyberTipline](https://report.cybertip.org/)**. Platforms can **[register with NCMEC](https://esp.ncmec.org/registration)** to gain access to the CyberTipline reporting system, and NCMEC publishes additional **[legal resources](https://www.missingkids.org/gethelpnow/support/legalresources)** on reporting obligations. Platforms operating in other jurisdictions should consult local reporting requirements; INHOPE maintains a **[directory of national hotlines](https://www.inhope.org/EN#hotlineReferral)**. As you build your program, consider incorporating logging for the purposes of transparency reporting.
 
@@ -593,6 +593,8 @@ Source: https://support.claude.com/en/articles/12157520-claude-code-usage-analyt
 Path: 22-Safety-Policy/claude-code-usage-analytics.md
 
 # Claude Code usage analytics
+
+October 30, 2026
 
 
 This feature allows Console users and owners of Team and Enterprise plans to monitor how their organization uses Claude Code, tracking productivity metrics and adoption patterns across teams.
@@ -1470,7 +1472,7 @@ Anthropic strictly prohibits Child Sexual Abuse Material (CSAM) on our services.
 
 As just one example of how we are combatting CSAM distribution: on our first-party services, we use a hash-matching tool to detect and report known CSAM that is included in a user or organization’s inputs. This tool provides access to NCMEC’s database of known CSAM hash values. When an image is sent in an input to our services, we will calculate a perceptual hash of the image. This hash will be automatically compared against the database. In the case of a match, we will notify and provide NCMEC information about the input and the related Account.
 
-As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d1a4a2b4a3a2b0b7b4a5a891b0bfa5b9a3bea1b8b2ffb2bebc).
+As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5e2b2d3b2c2d3f383b2a271e3f302a362c312e373d703d3133).
 
 ---
 
@@ -2389,7 +2391,7 @@ Written claims concerning copyright infringement must contain the following info
 
 - A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.
 
-For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#ed89808e8cad8c8399859f829d848ec38e8280) or call (415) 326-6303.
+For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b9ddd4dad8f9d8d7cdd1cbd6c9d0da97dad6d4) or call (415) 326-6303.
 
 ---
 
@@ -2417,7 +2419,7 @@ Path: 22-Safety-Policy/law-enforcement-requests.md
 March 16, 2026
 
 
-Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fc909d8bd199929a938e9f9991999288d18e998d89998f888fbc9d9288948e938c959fd29f9391).
+Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5438352379313a323b26373139313a2079263125213127202714353a203c263b243d377a373b39).
 
 Please include the following information with your request:
 
@@ -3395,7 +3397,7 @@ User safety is core to Anthropic’s mission of creating reliable, interpretable
 
 - Enhanced safety filters, which allow us to increase the sensitivity of our detection models. We may temporarily apply enhanced safety filters to users who repeatedly violate our policies, and remove these controls after a period of no or few violations.
 
-These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#067375637475676063727f466768726e7469766f652865696b) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
+These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fe8b8d9b8c8d9f989b8a87be9f908a968c918e979dd09d9193) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
 
 ---
 
@@ -3411,7 +3413,7 @@ October 15, 2026
 
 # Designated Point of Contact for Authorities and Regulators
 
-Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b9cbdcdeccd5d8cdd6cb94d0d7c8ccd0cbd0dccaf9d8d7cdd1cbd6c9d0da97dad6d4). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
+Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#99ebfcfeecf5f8edf6ebb4f0f7e8ecf0ebf0fcead9f8f7edf1ebf6e9f0fab7faf6f4). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
 
  For other types of inquiries, please use the mechanisms described below. ￼
 
@@ -3492,7 +3494,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#126761776061737477666b52737c667a607d627b713c717d7f) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7f0a0c1a0d0c1e191a0b063f1e110b170d100f161c511c1012) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 
@@ -3526,7 +3528,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f58086908786949390818cb5949b819d879a859c96db969a98) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#047177617677656261707d44656a706c766b746d672a676b69) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 
@@ -3822,6 +3824,8 @@ Source: https://support.claude.com/en/articles/12466728-understanding-claude-err
 Path: 22-Safety-Policy/understanding-claude-error-messages.md
 
 # Troubleshoot Claude error messages
+
+October 30, 2026
 
 
 This article explains common error messages and warnings you may encounter when using Claude and provides guidance on how to address them.

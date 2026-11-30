@@ -2,7 +2,7 @@
 title: "How to update Claude for Android | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11825394-how-to-update-claude-for-android"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-29T06:23:10Z"
+fetched_at: "2026-11-30T06:31:11Z"
 tags: ["desktop"]
 ---
 

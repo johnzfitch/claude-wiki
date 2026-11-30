@@ -2,7 +2,7 @@
 title: "List Federation Rules - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/federation/rules/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:25:53Z"
+fetched_at: "2026-11-30T06:31:04Z"
 tags: ["api"]
 ---
 
@@ -281,6 +281,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 

@@ -2,11 +2,13 @@
 title: "Who owns and manages the data of my team? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9265372"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-29T06:23:43Z"
+fetched_at: "2026-11-30T06:32:28Z"
 tags: ["enterprise"]
 ---
 
 # Who owns and manages the data of my team?
+
+October 30, 2026
 
 
 This article provides important information about your Claude for Work account associated with your organization's Claude for Work plan (Team or Enterprise plans). It includes details about data access and control that were shared with you when your Claude for Work plan account was set up.

@@ -2,7 +2,7 @@
 title: "Switzerland, the UK, or a member state of the European Union, and you are:"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/a9d372d660e3de4e3a0abfc0a19fa15f507d078d.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:26Z"
+fetched_at: "2026-11-30T06:32:50Z"
 tags: ["news-research"]
 ---
 

@@ -2,11 +2,13 @@
 title: "Use Claude with iOS apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11869619-using-claude-with-ios-apps"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-29T06:23:22Z"
+fetched_at: "2026-11-30T06:32:01Z"
 tags: ["desktop"]
 ---
 
 # Use Claude with iOS apps
+
+October 30, 2026
 
 
 Claude can now connect with your iOS device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft messages, emails, or calendar events, find locations, manage reminders, and analyze your health and fitness data — all seamlessly integrated with your mobile apps.

@@ -2,7 +2,7 @@
 title: "Manage Anthropic email updates for your organization members | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18520573-manage-anthropic-email-updates-for-your-organization-members"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-29T06:24:07Z"
+fetched_at: "2026-11-30T06:31:19Z"
 tags: ["safety"]
 ---
 

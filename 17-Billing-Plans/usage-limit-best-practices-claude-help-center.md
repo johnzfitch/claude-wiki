@@ -2,11 +2,13 @@
 title: "Usage limit best practices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797557"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:45Z"
+fetched_at: "2026-11-30T06:32:31Z"
 tags: ["billing", "prompting", "search"]
 ---
 
 # Usage limit best practices
+
+October 30, 2026
 
 
 To learn how usage limits work, see **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753)**

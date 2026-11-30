@@ -2,7 +2,7 @@
 title: "Use Claude Security | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14661296-use-claude-security"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-29T06:23:34Z"
+fetched_at: "2026-11-30T06:32:15Z"
 tags: ["safety", "security"]
 ---
 

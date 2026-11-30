@@ -2,7 +2,7 @@
 title: "Get started with custom connectors using remote MCP | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
 category: "14-Connectors"
-fetched_at: "2026-11-29T06:23:21Z"
+fetched_at: "2026-11-30T06:31:59Z"
 tags: ["connectors", "mcp", "security"]
 ---
 

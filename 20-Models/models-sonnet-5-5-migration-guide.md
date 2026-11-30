@@ -2,7 +2,7 @@
 title: "Claude Sonnet 5.5 migration guide - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide"
 category: "20-Models"
-fetched_at: "2026-11-23T06:25:43Z"
+fetched_at: "2026-11-30T06:31:05Z"
 tags: ["models"]
 ---
 
@@ -22,7 +22,7 @@ This guide lists the code changes for moving to Claude Sonnet 5.5 from Claude So
 
 
 
-This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), no changes beyond updating the model name are required.
+This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../04-API-Reference/Other/managed-agents-migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
 
 Claude Code
 

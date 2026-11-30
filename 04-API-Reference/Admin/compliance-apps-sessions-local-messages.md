@@ -2,7 +2,7 @@
 title: "Messages - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance/apps/sessions/local/messages"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:26:35Z"
+fetched_at: "2026-11-30T06:30:33Z"
 tags: ["api"]
 ---
 

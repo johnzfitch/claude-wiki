@@ -2,7 +2,7 @@
 title: "Alexa+ Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/alexa-plus"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:07Z"
+fetched_at: "2026-11-30T06:32:24Z"
 tags: ["api", "case-studies"]
 ---
 

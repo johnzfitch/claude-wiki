@@ -2,7 +2,7 @@
 title: "Anthropic Software Directory Terms | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13145338-anthropic-software-directory-terms"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-29T06:23:28Z"
+fetched_at: "2026-11-30T06:32:08Z"
 tags: ["safety"]
 ---
 

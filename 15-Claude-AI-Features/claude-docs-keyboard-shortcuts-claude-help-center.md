@@ -2,11 +2,13 @@
 title: "Claude Docs keyboard shortcuts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17458093"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:38Z"
+fetched_at: "2026-11-30T06:32:22Z"
 tags: ["claude-ai"]
 ---
 
 # Claude Docs keyboard shortcuts
+
+October 30, 2026
 
 
 This article lists every keyboard shortcut in Claude Docs, along with the keys that work in tables, images, links, and the list of doc tabs. For step-by-step instructions, see "Use Claude Docs with a keyboard" in **[Get started with Claude Docs](get-started-with-claude-docs.md#h_3762015b90)**. To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**, which also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.

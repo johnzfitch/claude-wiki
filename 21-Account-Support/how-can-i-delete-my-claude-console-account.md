@@ -2,7 +2,7 @@
 title: "How can I delete my Claude Console account? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10366376-how-can-i-delete-my-claude-console-account"
 category: "21-Account-Support"
-fetched_at: "2026-11-29T06:23:26Z"
+fetched_at: "2026-11-30T06:31:24Z"
 tags: ["account"]
 ---
 

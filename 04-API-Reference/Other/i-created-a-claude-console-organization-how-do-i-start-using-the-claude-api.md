@@ -2,11 +2,13 @@
 title: "I created a Claude Console organization - how do I start using the Claude API? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114531-i-created-a-claude-console-organization-how-do-i-start-using-the-claude-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-29T06:24:03Z"
+fetched_at: "2026-11-30T06:31:54Z"
 tags: ["api"]
 ---
 
 # I created a Claude Console organization - how do I start using the Claude API?
+
+October 30, 2026
 
 
 To use the Claude API and the playground, add usage credits to your organization's balance. You’ll need to fill out some additional information about your organization and use case. Then, you’ll enter your payment details and fund your account.

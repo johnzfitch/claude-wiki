@@ -2,7 +2,7 @@
 title: "Brainlabs Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/brainlabs"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:38Z"
+fetched_at: "2026-11-30T06:33:02Z"
 tags: ["agents", "case-studies", "skills"]
 ---
 
@@ -94,6 +94,23 @@ Writing tasks see the same lift agency-wide, which matters because writing is a 
 Vincent uses Cowork as his own ideation tool. “I have a bunch of random ideas that I never have the time to explore,” Vincent explained. “Now I can write the idea down in Cowork, and Claude will go investigate, build me a document, and I have all the information I need.” With Managed Agents now firing inside Notion when work changes state, Brainlabs is seeing what proactive, not just reactive, automation looks like inside a working agency.
 
 For Vincent, this is the foundation, not the finish line. “I think it’s going to go so far beyond where we are now,” Vincent said. “We’re going to have a bunch of agents hosted in a variety of places, which will expand our team’s capabilities for the deep strategic work that grows our clients’ businesses.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

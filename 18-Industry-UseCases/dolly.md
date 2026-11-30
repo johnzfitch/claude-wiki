@@ -2,7 +2,7 @@
 title: "Dolly Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/dolly"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:15Z"
+fetched_at: "2026-11-30T06:32:01Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -87,6 +87,23 @@ Dolly’s ambitions extend beyond administrative efficiency. Morgan said, “Dol
 The team envisions Claude in Amazon Bedrock helping generate fully personalized assignments based on individual student ability, prior knowledge, and engagement patterns. They’re developing support for inquiry-based learning, with AI scaffolding open-ended questions and practical tasks aligned with proven educational frameworks.
 
 “Our goal is to help teachers do what only humans can do,” Morgan explained. He sees teachers focusing on insight, creativity, and genuine care while Dolly handles repetitive tasks. “With Anthropic as our AI partner, we’re reimagining what’s possible in education, giving teachers the tools to achieve more with less stress.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

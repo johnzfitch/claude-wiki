@@ -2,11 +2,13 @@
 title: "Use Claude in Xcode | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12293051-use-claude-in-xcode"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:24Z"
+fetched_at: "2026-11-30T06:32:03Z"
 tags: ["claude-ai"]
 ---
 
 # Use Claude in Xcode
+
+October 30, 2026
 
 
 Claude in Xcode is available for individuals with Pro, Max, and Ultra plans, and users with premium seats on Team and Enterprise plans.

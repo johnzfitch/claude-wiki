@@ -2,7 +2,7 @@
 title: "I'm getting an API connection error. How can I fix it? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10366432-i-m-getting-an-api-connection-error-how-can-i-fix-it"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-29T06:23:26Z"
+fetched_at: "2026-11-30T06:31:24Z"
 tags: ["api"]
 ---
 

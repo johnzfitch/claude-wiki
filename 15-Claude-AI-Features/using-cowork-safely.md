@@ -2,7 +2,7 @@
 title: "Use Claude Cowork safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13364135-using-cowork-safely"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:29Z"
+fetched_at: "2026-11-30T06:32:09Z"
 tags: ["claude-ai"]
 ---
 
@@ -169,7 +169,7 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#156066706766747370616c55747b617d677a657c763b767a78) or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5d282e382f2e3c3b3829241d3c3329352f322d343e733e3230) or use the in-app feedback button. Your reports help us improve our defenses.
 
 ------------------------------------------------------------------------
 

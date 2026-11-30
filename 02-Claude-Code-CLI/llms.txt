@@ -3914,6 +3914,8 @@ Path: 02-Claude-Code-CLI/automated-security-reviews-in-claude-code.md
 
 # Automated security reviews in Claude Code
 
+October 30, 2026
+
 
 Claude Code now includes automated security review features to help you identify and fix vulnerabilities in your code. This guide explains how to use the `/security-review` command and GitHub Actions to improve your code security.
 
@@ -22787,6 +22789,8 @@ Path: 02-Claude-Code-CLI/claude-code-faq.md
 
 # Claude Code FAQ
 
+October 30, 2026
+
 
 This article is a compilation of commonly-asked questions about Claude Code related to authentication, integrations, configuration, and more. If you're interested in learning more about Claude Code, please refer to our Claude Docs here: **[Claude Code overview](https://docs.claude.com/en/docs/claude-code/overview)**.
 
@@ -24062,6 +24066,8 @@ Path: 02-Claude-Code-CLI/claude-code-power-user-tips.md
 
 # Claude Code power user tips
 
+October 30, 2026
+
 
 This article collects workflow tips from the Claude Code team at Anthropic. These practices cover parallel execution, planning, automation, verification, and customization—the patterns the team uses every day to ship code faster. Everyone’s setup is different, so experiment to see what works for you.
 
@@ -24542,6 +24548,8 @@ Source: https://support.claude.com/en/articles/17040437
 Path: 02-Claude-Code-CLI/claude-code-wrap-up-allowance-claude-help-center.md
 
 # Claude Code Wrap-Up Allowance
+
+October 30, 2026
 
 
 ## What it is
@@ -35770,6 +35778,13 @@ Match the message you see to a section below.
 | `A message is still queued` / `A /clear is still queued`, when you rewind code in VS Code | Stop Claude, then follow the rest of the message. |
 | `Couldn’t load the diff view or code colors`, in VS Code | Click a diff to try again, or reload the window. |
 | `Settings file is empty, and another program may still be writing it: <path>`, in VS Code | Try again in a minute. If the message repeats, put `{}` in the file. |
+| `Session was interrupted`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Claude Code on <host> stopped when its sign-in expired`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Folder not found on <host>`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `<host> doesn’t have this conversation` / `<host> doesn’t have this conversation right now`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Claude no longer has the earlier messages`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Couldn’t create a worktree on <host>`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Couldn’t start Claude Code on the remote host` / `Claude Code is missing on the remote host`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
 | `Could not locate the Claude CLI on PATH` | [Wrapper and IDE errors](#could-not-locate-the-claude-cli-on-path) |
 | `Claude Code could not be started from <command>: it is the <system> build, and this computer needs the <build> build` | If you set [`claudeCode.claudeProcessWrapper`](../03-IDE-Integrations/vs-code.md#extension-settings), point it at a program built for `<build>`. Otherwise, install the VS Code extension package for `<build>`. |
 | `The Claude Code program for this computer, the <build> build, could not be found` | [Wrapper and IDE errors](#the-claude-code-program-for-this-computer-could-not-be-found) |
@@ -45789,6 +45804,8 @@ Source: https://support.claude.com/en/articles/12512198-how-to-create-custom-ski
 Path: 02-Claude-Code-CLI/how-to-create-custom-skills.md
 
 # How to create custom skills
+
+October 30, 2026
 
 
 Skills are available for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. This feature requires **[code execution to be enabled](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_1c99382190)**. Skills are also available in beta for Claude Code users and for all API users using the code execution tool.
@@ -56639,7 +56656,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`disabledMcpjsonServers`](#disabledmcpjsonservers) | Reject specific servers from a project’s [`.mcp.json`](../06-MCP-Tools/General/mcp.md#project-scope) | MCP | Any file |
 | [`disableMobileSimulatorTools`](#disablemobilesimulatortools) | Block Claude’s tools in the [desktop](../16-Mobile-Desktop/desktop.md) iOS Simulator pane | Tools | Managed |
 | [`disableRemoteControl`](#disableremotecontrol) | Turn off [Remote Control](remote-control.md) everywhere it can start | Remote, desktop, and notifications | Any file |
-| [`disableRemotePreviewScripts`](#disableremotepreviewscripts) | Turn off scripts in the Browser pane’s HTML previews in the [desktop](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) app’s SSH and WSL sessions | Remote, desktop, and notifications | Managed |
+| [`disableRemotePreviewScripts`](#disableremotepreviewscripts) | Turn off scripts in HTML files that people open in the [desktop](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) app’s SSH and WSL sessions | Remote, desktop, and notifications | Managed |
 | [`disableSideloadFlags`](#disablesideloadflags) | Reject the CLI flags that sideload [plugins](../08-Plugins-Skills/plugins.md), [subagents](../09-Agents-Patterns/sub-agents.md), and [MCP servers](../06-MCP-Tools/General/mcp.md) | Enterprise and managed settings | Managed |
 | [`disableSkillShellExecution`](#disableskillshellexecution) | Stop [skills](../08-Plugins-Skills/skills.md) and custom commands from running inline shell | Plugins and skills | Any file |
 | [`disableWorkflows`](#disableworkflows) | Turn [dynamic workflows](workflows.md) off for everyone; use `enableWorkflows` for yourself | Hooks and automation | Any file |
@@ -61763,11 +61780,11 @@ settings.json
 
 ### [](#disableremotepreviewscripts)`disableRemotePreviewScripts`
 
-Keep scripts from running when people [preview an HTML file](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) in the desktop app’s Browser pane from an SSH or WSL session. External browsing in that pane is unaffected. The desktop app reads this key; the terminal CLI ignores it. Requires Claude Desktop v5.1231.0 or later. Earlier versions ignore the key: to stop the scripts there, also set [`disableBrowserExternalNavigation`](#disablebrowserexternalnavigation), which turns off external browsing too.
+Keep scripts from running when people [open an HTML file](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) in an SSH or WSL session, in the desktop app’s Browser pane or [**Files** pane](../16-Mobile-Desktop/desktop.md#open-and-edit-files). With the key set to `true`, the file pane shows the file as code. External browsing in the Browser pane is unaffected. The desktop app reads this key; the terminal CLI ignores it. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane. To stop scripts in the Browser pane’s HTML previews on versions before v5.1231.0, also set [`disableBrowserExternalNavigation`](#disablebrowserexternalnavigation), which turns off external browsing too.
 
 - **Scope**: [`Managed`](#scopes). The desktop app doesn’t read the key from the remote machine or the WSL distribution.
 - **Type**: Boolean; only the JSON Boolean `true` takes effect
-  - `true`: in SSH and WSL sessions, HTML previews in the Browser pane don’t run scripts
+  - `true`: in SSH and WSL sessions, HTML previews in the Browser pane don’t run scripts. The file pane opens those sessions’ HTML files as code.
   - `false`: the key doesn’t turn scripts off
 - **Default**: unset, so the key has no effect
 
@@ -62089,7 +62106,7 @@ Restrict which kind of account people can log in with: `"claudeai"` for claude.a
 - **Scope**: [`Any file`](#scopes). Claude Code honors `"gateway"` from the same sources as [`forceLoginGatewayUrl`](#forcelogingatewayurl) and treats it as unset everywhere else.
 - **Type**: string, one of:
   - `"claudeai"`: claude.ai sign-in
-  - `"console"`: Claude Console sign-in
+  - `"console"`: Claude Console sign-in. For Claude Desktop’s own sign-in, see [Restrict sign-in to Claude Console](../16-Mobile-Desktop/desktop.md#restrict-sign-in-to-claude-console).
   - `"gateway"`: Claude Code sends people to a cloud gateway instead of a first-party login
 - **Default**: unset, so people pick a login method
 
@@ -62300,7 +62317,7 @@ Any other value leaves Claude’s tools on, and a non-empty string that isn’t 
 
 ### [](#disablebrowserexternalnavigation)`disableBrowserExternalNavigation`
 
-Turn off external browsing in the desktop app’s [Browser pane](../16-Mobile-Desktop/desktop.md#browse-external-sites) for people and Claude alike. Localhost dev server previews keep working. The Browser pane’s HTML previews in SSH and WSL sessions still open, but they [don’t run scripts](../16-Mobile-Desktop/desktop.md#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). The desktop app reads this key; the terminal CLI ignores it.
+Turn off external browsing in the desktop app’s [Browser pane](../16-Mobile-Desktop/desktop.md#browse-external-sites) for people and Claude alike. Localhost dev server previews keep working. The Browser pane’s HTML previews in SSH and WSL sessions still open, but they [don’t run scripts](../16-Mobile-Desktop/desktop.md#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). The desktop app reads this key; the terminal CLI ignores it. With the key set to `true`, in SSH and WSL sessions, the [**Files** pane](../16-Mobile-Desktop/desktop.md#open-and-edit-files) opens HTML files as code, which requires Claude Desktop v7.37095.0 or later.
 
 - **Scope**: [`Managed`](#scopes)
 - **Type**: Boolean; only the JSON Boolean `true` takes effect
@@ -69592,6 +69609,8 @@ Source: https://support.claude.com/en/articles/12512176-what-are-skills
 Path: 02-Claude-Code-CLI/what-are-skills.md
 
 # What are skills?
+
+October 30, 2026
 
 
 Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how to complete specific tasks in a repeatable way, whether that's creating documents with your company's brand guidelines, analyzing data using your organization's specific workflows, or automating personal tasks.

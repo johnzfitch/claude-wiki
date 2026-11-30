@@ -2,7 +2,7 @@
 title: "Skillfully Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/skillfully"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:31Z"
+fetched_at: "2026-11-30T06:32:18Z"
 tags: ["api", "case-studies", "evaluation"]
 ---
 

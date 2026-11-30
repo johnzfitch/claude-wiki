@@ -2,7 +2,7 @@
 title: "List Invites - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/invites/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:26:08Z"
+fetched_at: "2026-11-30T06:30:37Z"
 tags: ["api"]
 ---
 

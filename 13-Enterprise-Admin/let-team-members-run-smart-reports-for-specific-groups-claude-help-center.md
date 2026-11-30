@@ -2,7 +2,7 @@
 title: "Let team members run smart reports for specific groups | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16948886"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-29T06:23:37Z"
+fetched_at: "2026-11-30T06:32:20Z"
 tags: ["enterprise"]
 ---
 

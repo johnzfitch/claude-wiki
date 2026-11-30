@@ -2,7 +2,7 @@
 title: "Set up Code Review for Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:23Z"
+fetched_at: "2026-11-30T06:31:27Z"
 tags: ["claude-code"]
 ---
 

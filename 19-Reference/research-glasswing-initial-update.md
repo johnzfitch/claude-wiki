@@ -2,7 +2,7 @@
 title: "Project Glasswing: An initial update \\ Anthropic"
 source_url: "https://www.anthropic.com/research/glasswing-initial-update"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:06Z"
+fetched_at: "2026-11-30T06:32:22Z"
 tags: ["news-research"]
 ---
 

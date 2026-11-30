@@ -2,11 +2,13 @@
 title: "Automated security reviews in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:10Z"
+fetched_at: "2026-11-30T06:31:12Z"
 tags: ["claude-code", "git", "github", "security"]
 ---
 
 # Automated security reviews in Claude Code
+
+October 30, 2026
 
 
 Claude Code now includes automated security review features to help you identify and fix vulnerabilities in your code. This guide explains how to use the `/security-review` command and GitHub Actions to improve your code security.

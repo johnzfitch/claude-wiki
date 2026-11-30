@@ -2,11 +2,13 @@
 title: "Get started with Claude Design | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604416-get-started-with-claude-design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:49Z"
+fetched_at: "2026-11-30T06:31:42Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Design
+
+October 30, 2026
 
 
 **[Claude Design](product-design.md)** lets you create designs, interactive prototypes, one-pagers, and other visual work by chatting with Claude. It's one of the templates you can start an artifact from, so you can use it in any chat, in Claude Code, and from the **Artifacts** tab, with on-canvas editing and your design system included. This guide walks you through creating your first design, iterating on it, and getting the most out of it. Learn more about **[what artifacts are and how to use them](https://support.claude.com/en/articles/9487310)**.

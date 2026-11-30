@@ -62,7 +62,7 @@ Welcome to the Claude for nonprofits community. This guide is a pathway to help 
 ### Key resources[](#key-resources-3)
 
 - [Claude train the trainer program(opens in new tab)](https://anthropic.skilljar.com/enterprise-train-the-trainer) (includes a certificate of completion)
-- [Case studies hub(opens in new tab)](../18-Industry-UseCases/customers.md)
+- [Case studies hub(opens in new tab)](../18-Industry-UseCases/claude-com-customers.md)
 
 ### Recommended actions[](#recommended-actions-3)
 

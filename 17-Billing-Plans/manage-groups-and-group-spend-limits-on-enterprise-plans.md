@@ -2,7 +2,7 @@
 title: "Manage groups and group spend limits on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:44Z"
+fetched_at: "2026-11-30T06:31:38Z"
 tags: ["billing", "enterprise"]
 ---
 

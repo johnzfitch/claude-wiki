@@ -56,7 +56,7 @@ Detailed documentation of Claude Opus 5.
 
 
 
-[Claude Sonnet 5 System Card](../../15-Claude-AI-Features/claude-sonnet-5-system-card.md)
+[Claude Sonnet 5 System Card](../../19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md)
 
 Detailed documentation of Claude Sonnet 5.
 
@@ -116,7 +116,7 @@ Detailed documentation of Claude Sonnet 4.5.
 
 
 
-[Claude Opus 4.1 System Card](../../19-Reference/updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md)
+[Claude Opus 4.1 System Card](../../15-Claude-AI-Features/claude-opus-4-1-system-card.md)
 
 Detailed documentation of Claude Opus 4.1.
 

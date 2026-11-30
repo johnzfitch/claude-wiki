@@ -2,11 +2,13 @@
 title: "How can I get higher rate limits on the Claude API? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10366389-how-can-i-get-higher-rate-limits-on-the-claude-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-29T06:23:19Z"
+fetched_at: "2026-11-30T06:31:56Z"
 tags: ["api"]
 ---
 
 # How can I get higher rate limits on the Claude API?
+
+October 30, 2026
 
 
 Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.

@@ -2,7 +2,7 @@
 title: "Using Claude for Legal Work: Privilege, Confidentiality, and How to Think About Configuration | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15707726-using-claude-for-legal-work-privilege-confidentiality-and-how-to-think-about-configuration"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:59Z"
+fetched_at: "2026-11-30T06:31:12Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Use Claude Cowork on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13455879"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:29Z"
+fetched_at: "2026-11-30T06:32:10Z"
 tags: ["billing", "enterprise", "plugins", "security"]
 ---
 

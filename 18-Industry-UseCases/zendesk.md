@@ -2,7 +2,7 @@
 title: "Zendesk Claude and AWS case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zendesk"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:07Z"
+fetched_at: "2026-11-30T06:33:28Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -82,6 +82,23 @@ In the first seven weeks of early access, custom agents ran 1 million times. Gen
 Across customers running custom agents, automated resolution has gone up by as much as 10%. Zendesk calls its long-term goal an Autonomous Service Workforce, where AI handles 80% or more of customer and employee requests and people handle the rest with help from AI. Next, it plans to offer more specialized agents built for specific industries and types of work.
 
 “The era of generic, one-size-fits-all AI agents is over. The best agents are specialists: deeply grounded in the work, the industry, and the business they serve,” said Shashi Upadhyay, President of Product, Engineering and AI at Zendesk. “Our custom agents powered by Claude are taking on more complex work, earning trust, and driving more measurable impact for our customers.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

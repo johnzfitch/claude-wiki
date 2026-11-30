@@ -2,7 +2,7 @@
 title: "Update User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-22T06:26:43Z"
+fetched_at: "2026-11-30T06:31:02Z"
 tags: ["api"]
 ---
 
@@ -27,7 +27,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles/{user_profile_id}
 
-Update User Profile
+Change the details of a user profile, leaving the fields that you don't send as they are.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md#update-a-profile) for how each field is updated.
 
 ##### Path parameters
 

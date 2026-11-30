@@ -2,7 +2,7 @@
 title: "Get Token Usage By Dimension - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/usage/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-23T06:25:44Z"
+fetched_at: "2026-11-30T06:30:14Z"
 tags: ["api"]
 ---
 
@@ -30,7 +30,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Get token usage across a date range, broken out by dimension.
 
-Returns one row per combination of the requested `group_by[]` dimensions (and time bucket, when `time_bucket_width` is set) that has usage in the range, ranked by the `order_by` metric or ordered by time bucket; every combination is returned across pages. With no `group_by[]` and no `time_bucket_width`, a single row aggregates the whole range. Includes all usage, whether or not it is attributable to a seat user. Requires an API key with the `read:analytics` scope, or an Admin API key.
+Returns one row per combination of the requested `group_by[]` dimensions (and time bucket, when `time_bucket_width` is set) that has usage in the range, ranked by the `order_by` metric or ordered by time bucket; every combination is returned across pages. With no `group_by[]` and no `time_bucket_width`, a single row aggregates the whole range. Includes all usage, whether or not it is attributable to a seat user. Requires an API key with the `read:analytics` scope, or an Admin API key. This endpoint is in beta and is not available to organizations with HIPAA readiness enabled: their API requests return a 400 error. A parent organization's report across its child organizations leaves out the child organizations that have HIPAA readiness enabled. If the parent has child organizations and all of them have HIPAA readiness enabled, the request returns a 400 error.
 
 ##### Query parameters
 
@@ -88,7 +88,7 @@ agent_ids: optional array of string
 
 
 
-Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values. Claude Platform organizations only.
+Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values.
 
 maxItems100
 
@@ -98,7 +98,7 @@ api_key_ids: optional array of string
 
 
 
-Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. Claude Platform organizations only.
+Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`.
 
 maxItems100
 
@@ -170,7 +170,7 @@ deployment_ids: optional array of string
 
 
 
-Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. Claude Platform organizations only.
+Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values.
 
 maxItems100
 
@@ -190,7 +190,7 @@ environment_ids: optional array of string
 
 
 
-Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. Claude Platform organizations only.
+Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values.
 
 maxItems100
 
@@ -398,7 +398,7 @@ organization_ids: optional array of string
 
 
 
-Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
+Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. The report leaves out child organizations with HIPAA readiness enabled, and naming one returns a 400 error. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
 
 maxItems100
 
@@ -484,7 +484,7 @@ service_tiers: optional array of [BetaAnalyticsServiceTier](platform-claude-com-
 
 
 
-Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
+Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values.
 
 maxItems100
 
@@ -520,7 +520,7 @@ session_ids: optional array of string
 
 
 
-Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values. Claude Platform organizations only.
+Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values.
 
 maxItems100
 
@@ -582,7 +582,7 @@ user_profile_ids: optional array of string
 
 
 
-Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. Claude Platform organizations only.
+Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values.
 
 maxItems100
 
@@ -592,7 +592,7 @@ workspace_ids: optional array of string
 
 
 
-Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
+Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values.
 
 maxItems100
 
@@ -807,6 +807,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 

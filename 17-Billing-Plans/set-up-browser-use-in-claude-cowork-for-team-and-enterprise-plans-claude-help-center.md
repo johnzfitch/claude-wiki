@@ -2,7 +2,7 @@
 title: "Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16635803"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:36Z"
+fetched_at: "2026-11-30T06:32:19Z"
 tags: ["billing", "enterprise"]
 ---
 

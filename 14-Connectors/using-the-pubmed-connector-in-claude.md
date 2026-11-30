@@ -2,7 +2,7 @@
 title: "Using the PubMed Connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614801-using-the-pubmed-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-11-29T06:23:26Z"
+fetched_at: "2026-11-30T06:32:05Z"
 tags: ["api", "connectors", "mcp"]
 ---
 

@@ -2,11 +2,13 @@
 title: "Who owns and manages the data of my Claude for Education account? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11732894-who-owns-and-manages-the-data-of-my-claude-for-education-account"
 category: "21-Account-Support"
-fetched_at: "2026-11-29T06:23:38Z"
+fetched_at: "2026-11-30T06:30:54Z"
 tags: ["account"]
 ---
 
 # Who owns and manages the data of my Claude for Education account?
+
+October 30, 2026
 
 
 This article provides important information about your Claude for Education account associated with your university’s Claude for Education partnership. It includes details about data access and control that were shared with you when your Claude for Education account was set up.

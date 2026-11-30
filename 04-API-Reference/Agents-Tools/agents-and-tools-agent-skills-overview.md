@@ -2,7 +2,7 @@
 title: "Agent Skills - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-22T06:26:00Z"
+fetched_at: "2026-11-30T06:30:23Z"
 tags: ["agents", "api", "security", "skills"]
 ---
 

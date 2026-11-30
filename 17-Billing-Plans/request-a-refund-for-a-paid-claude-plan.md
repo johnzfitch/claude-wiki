@@ -2,7 +2,7 @@
 title: "Request a refund for a paid Claude plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:24Z"
+fetched_at: "2026-11-30T06:32:03Z"
 tags: ["billing"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/workspaces"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:26:30Z"
+fetched_at: "2026-11-30T06:30:28Z"
 tags: ["api"]
 ---
 
@@ -57,6 +57,54 @@ One of the following:
 
 
 "us"
+
+
+
+
+
+BetaAnthropicHumanReview object{ type }
+
+
+
+The Workspace's human review setting.
+
+
+
+type: "disabled" or "enabled"
+
+
+
+One of the following:
+
+"disabled"
+
+
+
+"enabled"
+
+
+
+
+
+BetaAnthropicHumanReviewParam object{ type }
+
+
+
+Whether Anthropic's human review applies to the Workspace's inference data.
+
+
+
+type: "disabled" or "enabled"
+
+
+
+One of the following:
+
+"disabled"
+
+
+
+"enabled"
 
 
 
@@ -236,6 +284,106 @@ One of the following:
 
 
 
+BetaExternalStorageMember object{ type: "external", external_storage_id }
+
+
+
+The organization's External Storage that `external_storage_id` names.
+
+
+
+type: "external"
+
+
+
+defaultexternal
+
+external_storage_id: string
+
+
+
+The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+
+
+BetaExternalStorageMemberParam object{ type: "external", external_storage_id }
+
+
+
+The organization's External Storage that `external_storage_id` names.
+
+type: "external"
+
+
+
+external_storage_id: string
+
+
+
+The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+
+
+BetaHumanReviewOnWithExternalStorageErrorDetails object{ error_code }
+
+
+
+error_code: "human_review_on_with_external_storage"
+
+
+
+
+
+BetaInferenceDataPrivacy object{ human_review, safeguards_storage, transcripts_storage }
+
+
+
+
+
+BetaInferenceDataPrivacyCreateParam object{ human_review, safeguards_storage, transcripts_storage }
+
+
+
+Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. A member cannot be null; omit it instead.
+
+
+
+BetaInferenceDataPrivacyUpdateParam object{ human_review, safeguards_storage, transcripts_storage }
+
+
+
+Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. An omitted member is unchanged; a member cannot be null.
+
+
+
+BetaInternalStorage object{ type: "internal" }
+
+
+
+No External Storage for this purpose.
+
+
+
+type: "internal"
+
+
+
+defaultinternal
+
+
+
+BetaInternalStorageParam object{ type: "internal" }
+
+
+
+No External Storage for this purpose.
+
+type: "internal"
+
+
+
+
+
 BetaNoBillingWorkspaceRole = "workspace_admin" or "workspace_developer" or "workspace_restricted_developer" or "workspace_user"
 
 
@@ -260,7 +408,121 @@ One of the following:
 
 
 
-BetaWorkspace object{ type: "workspace", id, archived_at, 8 more }
+BetaStorageMember = [BetaInternalStorage](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_internal_storage) or [BetaExternalStorageMember](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_external_storage_member)
+
+
+
+One of the following:
+
+
+
+BetaInternalStorage object{ type: "internal" }
+
+
+
+No External Storage for this purpose.
+
+
+
+type: "internal"
+
+
+
+defaultinternal
+
+
+
+BetaExternalStorageMember object{ type: "external", external_storage_id }
+
+
+
+The organization's External Storage that `external_storage_id` names.
+
+
+
+type: "external"
+
+
+
+defaultexternal
+
+external_storage_id: string
+
+
+
+The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+
+
+BetaStorageMemberParam = [BetaInternalStorageParam](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_internal_storage_param) or [BetaExternalStorageMemberParam](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_external_storage_member_param)
+
+
+
+One of the following:
+
+
+
+BetaInternalStorageParam object{ type: "internal" }
+
+
+
+No External Storage for this purpose.
+
+type: "internal"
+
+
+
+
+
+BetaExternalStorageMemberParam object{ type: "external", external_storage_id }
+
+
+
+The organization's External Storage that `external_storage_id` names.
+
+type: "external"
+
+
+
+external_storage_id: string
+
+
+
+The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+
+
+BetaTranscriptsStorageRequiredErrorDetails object{ error_code }
+
+
+
+error_code: "transcripts_storage_required"
+
+
+
+
+
+BetaWorkspace object{ type: "workspace", id, archived_at, 9 more }
+
+
+
+
+
+BetaWorkspaceChangedConcurrentlyErrorDetails object{ error_code, field }
+
+
+
+error_code: "workspace_changed_concurrently"
+
+
+
+field: [BetaWorkspaceChangedConcurrentlyField](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_workspace_changed_concurrently_field)
+
+
+
+The request field whose change was refused. Other values may be returned. The value is a name with no data of its own.
+
+BetaWorkspaceChangedConcurrentlyField = "inference_data_privacy.human_review"
 
 
 
@@ -351,6 +613,68 @@ One of the following:
 "workspace_user"
 
 
+
+##### Errors
+
+
+
+"human_review_on_with_external_storage"⁠HTTP status 400
+
+
+
+The request would leave the Workspace with `inference_data_privacy.safeguards_storage` set to External Storage and `inference_data_privacy.human_review` enabled. Anthropic doesn't offer human review of data in a customer's own storage. Set `human_review` to `disabled`, or `safeguards_storage` to `internal`.
+
+
+
+details: [BetaHumanReviewOnWithExternalStorageErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_human_review_on_with_external_storage_error_details) { error_code }
+
+
+
+error_code: "human_review_on_with_external_storage"
+
+
+
+
+
+"transcripts_storage_required"⁠HTTP status 400
+
+
+
+In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
+
+
+
+details: [BetaTranscriptsStorageRequiredErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_transcripts_storage_required_error_details) { error_code }
+
+
+
+error_code: "transcripts_storage_required"
+
+
+
+
+
+"workspace_changed_concurrently"⁠HTTP status 409
+
+
+
+Another request changed the Workspace, so this request left the setting named in `field` as it is. The error's `message` says which of this request's other changes are in place. Read the Workspace and send the request again if you still want the change.
+
+
+
+details: [BetaWorkspaceChangedConcurrentlyErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_workspace_changed_concurrently_error_details) { error_code, field }
+
+
+
+error_code: "workspace_changed_concurrently"
+
+
+
+field: [BetaWorkspaceChangedConcurrentlyField](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_workspace_changed_concurrently_field)
+
+
+
+The request field whose change was refused. Other values may be returned. The value is a name with no data of its own.
 
 #### Workspaces[Rate Limits](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces/rate_limits)
 

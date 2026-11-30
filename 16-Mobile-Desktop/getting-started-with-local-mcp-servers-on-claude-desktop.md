@@ -2,7 +2,7 @@
 title: "Getting Started with Local MCP Servers on Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-29T06:23:20Z"
+fetched_at: "2026-11-30T06:31:57Z"
 tags: ["desktop", "enterprise", "mcp"]
 ---
 

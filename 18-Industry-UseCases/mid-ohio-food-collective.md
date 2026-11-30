@@ -2,7 +2,7 @@
 title: "Mid-Ohio Food Collective Claude case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mid-ohio-food-collective"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:24Z"
+fetched_at: "2026-11-30T06:32:10Z"
 tags: ["case-studies"]
 ---
 

@@ -2,11 +2,13 @@
 title: "What is the Max plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11049741-what-is-the-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:35Z"
+fetched_at: "2026-11-30T06:30:51Z"
 tags: ["billing"]
 ---
 
 # What is the Max plan?
+
+October 30, 2026
 
 
 This article is about paid Max plans for individual consumers. If you're part of an organization looking to use Claude with your team, refer to **[Team and Enterprise plans](https://support.claude.com/en/collections/9387370-team-and-enterprise-plans)**.

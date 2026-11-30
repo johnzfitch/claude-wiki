@@ -2,7 +2,7 @@
 title: "Remove Federation Rule Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/remove"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:26:07Z"
+fetched_at: "2026-11-30T06:30:37Z"
 tags: ["api"]
 ---
 
@@ -258,6 +258,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 

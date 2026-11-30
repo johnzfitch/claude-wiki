@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:12Z"
-last_modified: "Sun, 29 Nov 2026 01:29:50 GMT"
+fetched_at: "2026-11-30T06:30:05Z"
+last_modified: "Mon, 30 Nov 2026 04:47:49 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -864,6 +864,13 @@ Match the message you see to a section below.
 | `A message is still queued` / `A /clear is still queued`, when you rewind code in VS Code | Stop Claude, then follow the rest of the message. |
 | `Couldn’t load the diff view or code colors`, in VS Code | Click a diff to try again, or reload the window. |
 | `Settings file is empty, and another program may still be writing it: <path>`, in VS Code | Try again in a minute. If the message repeats, put `{}` in the file. |
+| `Session was interrupted`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Claude Code on <host> stopped when its sign-in expired`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Folder not found on <host>`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `<host> doesn’t have this conversation` / `<host> doesn’t have this conversation right now`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Claude no longer has the earlier messages`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Couldn’t create a worktree on <host>`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Couldn’t start Claude Code on the remote host` / `Claude Code is missing on the remote host`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
 | `Could not locate the Claude CLI on PATH` | [Wrapper and IDE errors](#could-not-locate-the-claude-cli-on-path) |
 | `Claude Code could not be started from <command>: it is the <system> build, and this computer needs the <build> build` | If you set [`claudeCode.claudeProcessWrapper`](../03-IDE-Integrations/vs-code.md#extension-settings), point it at a program built for `<build>`. Otherwise, install the VS Code extension package for `<build>`. |
 | `The Claude Code program for this computer, the <build> build, could not be found` | [Wrapper and IDE errors](#the-claude-code-program-for-this-computer-could-not-be-found) |

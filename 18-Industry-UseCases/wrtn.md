@@ -2,7 +2,7 @@
 title: "WRTN Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/wrtn"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:06Z"
+fetched_at: "2026-11-30T06:33:27Z"
 tags: ["api", "case-studies", "git"]
 ---
 
@@ -71,6 +71,23 @@ These capabilities mark the beginning of WRTN’s vision of a fundamental transf
 ## Looking ahead to an AI-augmented future
 
 WRTN envisions a future where AI unlocks new realms of human creativity and connection, especially in tech-forward markets like South Korea. “AI enables deeply personal experiences at scale,” said Lee, emphasizing AI’s potential to enhance human interactions. Although urban life can challenge traditional connections, WRTN views AI as a tool to boost creativity, expression, and relationships. Expanding across Asia, WRTN plans to use Claude’s capabilities to realize these possibilities, creating new channels for imagination and connection. Their vision celebrates AI’s potential to amplify what makes us human—our creativity, our need for connection, and our drive to explore new frontiers of experience.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

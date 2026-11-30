@@ -2,7 +2,7 @@
 title: "Who’s Aligned to Whom? How AI Agents Shape Experts’"
 source_url: "https://www-cdn.anthropic.com/519c17a5d23a794e8b6d50a854048d0b61e0d73a.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:14Z"
+fetched_at: "2026-11-30T06:31:52Z"
 tags: ["agents", "news-research"]
 ---
 

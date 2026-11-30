@@ -2,7 +2,7 @@
 title: "Set up OpenTelemetry with the Anthropic SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-22T06:26:07Z"
+fetched_at: "2026-11-30T06:31:26Z"
 tags: ["agents", "api", "sdk"]
 ---
 

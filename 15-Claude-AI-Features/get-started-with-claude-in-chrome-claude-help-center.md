@@ -2,11 +2,13 @@
 title: "Get started with Claude in Chrome | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12012173"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:23Z"
+fetched_at: "2026-11-30T06:32:02Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Get started with Claude in Chrome
+
+October 30, 2026
 
 
 Claude in Chrome is a browser extension that allows Claude to read, click, and navigate websites alongside you. You can launch Claude in Chrome tasks from the side panel in your Chrome browser, or through Claude Cowork or Claude Code.

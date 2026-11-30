@@ -2,7 +2,7 @@
 title: "Use Claude’s chat search and memory to build on previous context | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11817273"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:22Z"
+fetched_at: "2026-11-30T06:32:00Z"
 tags: ["claude-ai", "enterprise", "search"]
 ---
 

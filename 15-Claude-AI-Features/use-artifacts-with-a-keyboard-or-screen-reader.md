@@ -2,11 +2,13 @@
 title: "Use artifacts with a keyboard or screen reader | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17457950-use-artifacts-with-a-keyboard-or-screen-reader"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:32Z"
+fetched_at: "2026-11-30T06:31:37Z"
 tags: ["claude-ai"]
 ---
 
 # Use artifacts with a keyboard or screen reader
+
+October 30, 2026
 
 
 This article shows you how to move in and out of an artifact, comment on it, and use the keys that Claude Docs, Claude Slides, and Claude Design share, with a keyboard alone or with a screen reader. Each template's own article covers the keys for its editor.

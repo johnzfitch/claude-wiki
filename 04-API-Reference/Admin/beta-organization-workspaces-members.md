@@ -2,7 +2,7 @@
 title: "Members - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/workspaces/members"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:26:31Z"
+fetched_at: "2026-11-30T06:30:28Z"
 tags: ["api"]
 ---
 

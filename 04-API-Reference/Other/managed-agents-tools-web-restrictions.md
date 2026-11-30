@@ -2,7 +2,7 @@
 title: "Restrict web search and web fetch domains - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-23T06:25:47Z"
+fetched_at: "2026-11-30T06:30:52Z"
 tags: ["agents", "api", "search"]
 ---
 

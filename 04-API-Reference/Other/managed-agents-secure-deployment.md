@@ -2,7 +2,7 @@
 title: "Secure your Managed Agents deployment - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-23T06:25:42Z"
+fetched_at: "2026-11-30T06:31:04Z"
 tags: ["agents", "api", "search", "security"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["agents", "api", "search", "security"]
 
 
 
-The settings that limit what your agents can reach and do, most important first.
+The settings that limit what your agents can reach and do, and that protect your Claude API credentials, most important first.
 
 Copy page
 
@@ -37,7 +37,7 @@ Beta
 [Data handling](managed-agents-overview.md#feature-data-handling)  
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
-This guide lists the settings that limit what an agent on Claude Managed Agents can reach and do, most important first. Each section links to the page that covers the setting in full.
+This guide lists the settings that limit what an agent on Claude Managed Agents can reach and do, and the settings that protect your Claude API credentials. The most important come first. Each section links to the page that covers the setting in full.
 
 | Section | Setting or decision | Recommended |
 |----|----|----|
@@ -50,10 +50,13 @@ This guide lists the settings that limit what an agent on Claude Managed Agents 
 | [Give the agent the smallest tool set](#give-the-agent-the-smallest-tool-set) | `default_config.enabled` on the agent toolset | `false`, then enable the tools the agent needs |
 | [Keep untrusted input away from powerful tools](#keep-untrusted-input-away-from-powerful-tools) | Which tools and credentials an agent holds when it reads untrusted input | No agent that reads untrusted input has a tool on `always_allow` that writes files, runs commands, or changes records |
 | [Set limits and a way to stop](#set-limits-and-a-way-to-stop) | `budget` on each session and deployment | A cap sized to what you expect a run to cost |
+| [Limit where your Claude API keys work](#limit-where-your-claude-api-keys-work) | Your organization’s IP allowlist, which limits where your requests can come from | Optional, if your requests come from fixed public IP addresses that you control. Add every network first, because one you leave off loses access to covered endpoints and the Claude Console |
 | [Optionally have an offline reviewer read every transcript](managed-agents-secure-deployment-monitoring.md#optionally-have-an-offline-reviewer-read-every-transcript) | An offline review job you run that reads each session’s events | Optional. A review of each session that went idle or terminated, on a schedule |
 | [Monitor sessions and review retention](managed-agents-secure-deployment-monitoring.md#monitor-sessions-and-review-retention) | Webhooks and session deletion | An alert when a session goes idle, reaches its budget, or terminates, and a check of why it went idle. Store the events you want to keep in your own logs, and delete sessions you no longer need |
 
 [Security risks and sandbox boundaries](managed-agents-secure-deployment-risks.md) explains why these settings matter and what they do not protect against. To review and monitor sessions, see [Review and monitor agent sessions](managed-agents-secure-deployment-monitoring.md).
+
+If you use Claude Models on Google Cloud (Anthropic managed), read [Access through Google Cloud IAM](#access-through-google-cloud-iam) before you rely on workspaces to limit access.
 
 The [Claude API skill](../Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code has a `managed-agents-secure` command that checks an agent, its environments, and its vaults against this guide:
 
@@ -466,6 +469,33 @@ You cannot add a budget to a session created without one. To change or remove a 
 A budget caps spending, but it does not limit what the agent does before the cap. To keep workloads with different trust levels apart, use separate [workspaces](manage-claude-workspaces.md). Limit each workload to one workspace: where you can, a [Workload Identity Federation](manage-claude-workload-identity-federation.md) rule enabled only in it, otherwise an API key scoped to it. Access to several workspaces lets the workload act in any of them.
 
 See [Session budgets](managed-agents-budgets.md), [Session operations](managed-agents-session-operations.md#archiving-a-session), and [Scheduled deployments](managed-agents-scheduled-deployments.md#managing-deployment-lifecycle).
+
+## Limit where your Claude API keys work
+
+If your requests come from fixed public IP addresses that you control, an organization admin can turn on [IP allowlisting](manage-claude-ip-allowlist.md), which is in beta. [Covered endpoints](manage-claude-ip-allowlist.md#where-the-allowlist-applies), including those for agents, sessions, and vaults, then reject API key and Workload Identity Federation requests from unlisted addresses. This makes a leaked key much harder to use.
+
+The allowlist covers your entire organization and the Claude Console, so the admin must first [add every network your organization uses](manage-claude-ip-allowlist.md#avoid-locking-yourself-out). These are easy to miss:
+
+| Add the addresses of | If they are left out |
+|----|----|
+| Servers that send tool results or approvals | Sessions that wait for them stay paused |
+| [Self-hosted sandbox](managed-agents-self-hosted-sandboxes.md) workers, and the sandboxes they launch | Sessions can [stay queued](managed-agents-self-hosted-sandboxes-operations.md#a-session-stays-queued) or stop making progress |
+| People and scripts that [stop an agent](#set-limits-and-a-way-to-stop) | They cannot interrupt a session, so it keeps running |
+
+Keep these points in mind:
+
+- **Agents:** The allowlist covers your requests, not the agents themselves. A session in a cloud environment has no address to add, even when a scheduled deployment starts it. You still need to [limit the network](#limit-the-network).
+- **Keys in a sandbox:** Do not rely on the allowlist to contain an agent that holds a Claude API key or Claude API access token. [Keep both away from the agent](#keep-credentials-in-vaults), even in a vault.
+- **Platforms:** IP allowlisting is not available on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS.
+
+See [IP allowlisting limitations](manage-claude-ip-allowlist.md#limitations).
+
+## Access through Google Cloud IAM
+
+On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#claude-managed-agents), Google Cloud IAM controls access. Keep these two points in mind:
+
+- **Separating workloads:** An IAM role applies to every workspace in the Google Cloud project. Keep vaults and workloads with different trust levels in separate Google Cloud projects. See [Access on cloud platforms](manage-claude-workspaces.md#access-on-cloud-platforms).
+- **Stopping an agent:** Revoking Google Cloud access does not stop a running session or a scheduled deployment. To stop them, follow the steps in [Set limits and a way to stop](#set-limits-and-a-way-to-stop).
 
 ## Next steps
 

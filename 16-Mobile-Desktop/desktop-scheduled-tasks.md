@@ -2,8 +2,8 @@
 title: "Schedule recurring tasks in Claude Code Desktop - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-scheduled-tasks"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-29T06:23:10Z"
-last_modified: "Sun, 29 Nov 2026 01:28:07 GMT"
+fetched_at: "2026-11-30T06:30:47Z"
+last_modified: "Mon, 30 Nov 2026 04:51:59 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -119,13 +119,13 @@ Choose the permission mode and model
 In the instructions box’s toolbar, select a [permission mode](#permissions-for-scheduled-tasks) and model.
 
 - **Permission mode**: if you leave it unchanged, runs use your Claude Code settings.
-- **Model**: if the model menu reads **Default · Set by admin** and you don’t pick another model, runs use the model your organization set in [managed settings](../13-Enterprise-Admin/managed-settings.md). A [catch-up run](#missed-runs) that starts as the app opens can use the [runtime default for your account](../02-Claude-Code-CLI/model-config.md#default-model-setting) instead.
+- **Model**: when **Only on this computer** is on and your account can use a model your organization set in [managed settings](../13-Enterprise-Admin/managed-settings.md), the menu button shows **Default** and that model’s name. For example, if your organization set Sonnet 4.6, you see **Default · Sonnet 4.6**. Where Desktop can’t name the model, the button reads **Default · Set by admin** instead. If you then keep **Default**, Desktop starts runs with your organization’s model. A [catch-up run](#missed-runs) that starts as the app opens can use the [runtime default for your account](../02-Claude-Code-CLI/model-config.md#default-model-setting) instead.
 
 9
 
 Create the task
 
-Click **Create**. If you haven’t trusted the folder yet, Desktop asks you to trust it at this point. The task’s detail page opens.To see which model **Default · Set by admin** stands for, click **Run now** on the detail page to run the task at once. Then [open the run’s session](#find-a-runs-session), where the row under the prompt box shows the model’s name.
+Click **Create**. If you haven’t trusted the folder yet, Desktop asks you to trust it at this point. The task’s detail page opens.If the model menu read **Default · Set by admin** and you want the model’s name, click **Run now** on the detail page to run the task at once. Then [open the run’s session](#find-a-runs-session), where the row under the prompt box shows the model’s name.
 
 On the detail page, click the pencil icon to open the [**Edit** form](#manage-scheduled-tasks). There you can change the **Description** that Desktop filled in from your instructions, select **Worktree**, or switch the schedule to **Manual** or **Custom**. You can also create a task by describing what you want in any session. For example, “set up a daily code review that runs every morning at 9am” creates a recurring task. A request like “remind me at 3pm tomorrow to check the deploy” creates a one-time task that disables itself after it fires.
 

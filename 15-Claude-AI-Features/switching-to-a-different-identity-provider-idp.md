@@ -2,7 +2,7 @@
 title: "Switching to a different Identity Provider (IdP) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:20Z"
+fetched_at: "2026-11-30T06:31:23Z"
 tags: ["claude-ai"]
 ---
 

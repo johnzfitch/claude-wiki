@@ -2,11 +2,13 @@
 title: "I would like to input sensitive data into my chats with Claude. Who can view my conversations? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:24:10Z"
+fetched_at: "2026-11-30T06:31:22Z"
 tags: ["claude-ai"]
 ---
 
 # I would like to input sensitive data into my chats with Claude. Who can view my conversations?
+
+October 30, 2026
 
 
 *This article is about our consumer products (e.g. Claude Free, Pro, Max, Ultra (and when using Claude Code with those accounts)).*

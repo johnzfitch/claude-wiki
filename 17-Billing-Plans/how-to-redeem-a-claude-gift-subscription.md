@@ -2,11 +2,13 @@
 title: "How to redeem a Claude gift subscription | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12938695-how-to-redeem-a-claude-gift-subscription"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:39Z"
+fetched_at: "2026-11-30T06:31:34Z"
 tags: ["billing", "mobile"]
 ---
 
 # How to redeem a Claude gift subscription
+
+October 30, 2026
 
 
 Someone sent you a Claude gift subscription—here's how to redeem it and start using Claude.

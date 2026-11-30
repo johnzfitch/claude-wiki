@@ -93,7 +93,7 @@ The framework below is flexible and self-paced. Move through the phases at whate
 #### Key resources
 
 - [Claude train the trainer program(opens in new tab)](https://anthropic.skilljar.com/enterprise-train-the-trainer) (self-paced course)
-- [Case studies hub(opens in new tab)](../18-Industry-UseCases/customers.md)
+- [Case studies hub(opens in new tab)](../18-Industry-UseCases/claude-com-customers.md)
 
 #### Recommended actions
 

@@ -2,7 +2,7 @@
 title: "Claude discovers a novel enzyme system \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-discovers-novel-enzyme-system"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:47Z"
+fetched_at: "2026-11-30T06:32:18Z"
 tags: ["news-research"]
 ---
 

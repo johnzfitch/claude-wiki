@@ -2,7 +2,7 @@
 title: "This System Card describes Claude Mythos Preview, a large language model from"
 source_url: "https://www-cdn.anthropic.com/8b8380204f74670be75e81c820ca8dda846ab289.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:23:54Z"
+fetched_at: "2026-11-30T06:31:36Z"
 tags: ["news-research"]
 ---
 

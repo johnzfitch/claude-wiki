@@ -697,6 +697,8 @@ Path: 17-Billing-Plans/add-or-update-your-paid-claude-account-s-tax-or-vat-id.md
 
 # Add or update your paid Claude account’s tax or VAT ID
 
+October 30, 2026
+
 
 ## Add your tax or VAT ID during signup
 
@@ -1174,6 +1176,8 @@ Path: 17-Billing-Plans/can-you-delete-data-that-i-sent-via-team-and-enterprise-p
 
 # Can you delete data that I sent via Team and Enterprise plans?
 
+October 30, 2026
+
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see [here](https://privacy.claude.com/en/collections/10663362-consumers).*
 
@@ -1493,6 +1497,8 @@ Source: https://support.claude.com/en/articles/16634237-claude-team-plan-for-sci
 Path: 17-Billing-Plans/claude-team-plan-for-scientists.md
 
 # Claude Team plan for scientists
+
+October 30, 2026
 
 
 ## What is the Claude Team plan for scientists?
@@ -2478,6 +2484,8 @@ Path: 17-Billing-Plans/how-do-i-cancel-my-organization-s-team-plan-subscription.
 
 # Cancel your organization's Team plan subscription
 
+October 30, 2026
+
 
 An Owner or Primary Owner can cancel Team plan access by navigating to **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. Canceling your Team plan subscription means that your organization won't be charged for the next billing cycle. Your team will continue to have access to Claude until the end of the current billing cycle.
 
@@ -2576,6 +2584,8 @@ Path: 17-Billing-Plans/how-do-i-sign-up-for-the-max-plan.md
 
 # How do I sign up for the Max plan?
 
+October 30, 2026
+
 
 This article applies to individual consumers signing up for paid Max plans. If you're part of an organization looking to use Claude with your team, refer to **[Team and Enterprise plans](https://support.claude.com/en/collections/9387370-team-and-enterprise-plans)**.
 
@@ -2633,6 +2643,8 @@ Source: https://support.claude.com/en/articles/9267289-how-is-my-team-plan-bill-
 Path: 17-Billing-Plans/how-is-my-team-plan-bill-calculated.md
 
 # How is my Team plan bill calculated?
+
+October 30, 2026
 
 
 Prices shown are for US customers and exclude applicable taxes. Pricing, currency, and tax handling vary by region. Visit **[claude.ai/upgrade](https://claude.ai/upgrade)** to see current pricing for your location.
@@ -2780,6 +2792,8 @@ Path: 17-Billing-Plans/how-to-gift-a-claude-subscription.md
 
 # How to gift a Claude subscription
 
+October 30, 2026
+
 
 **Important:** Gift subscriptions are currently unavailable to purchase. This applies to all accounts, so there’s nothing you need to fix on your end. We don’t have a date to share yet for when purchasing will be available again.
 
@@ -2821,6 +2835,8 @@ Source: https://support.claude.com/en/articles/12938695-how-to-redeem-a-claude-g
 Path: 17-Billing-Plans/how-to-redeem-a-claude-gift-subscription.md
 
 # How to redeem a Claude gift subscription
+
+October 30, 2026
 
 
 Someone sent you a Claude gift subscription—here's how to redeem it and start using Claude.
@@ -2895,7 +2911,7 @@ But we believe safety is a shared responsibility. Our features are not failsafe,
 
 - For sensitive information and decision making, have a qualified professional review content prior to dissemination to consumers.
 
-We encourage you to send us feedback or specific proposals to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#92e7e1f7e0e1f3f4f7e6ebd2f3fce6fae0fde2fbf1bcf1fdff). For existing commercial partners, we’d recommend [joining our Discord server](https://discord.com/invite/6PPFFzqPDZ) and exchanging ideas with fellow developers as well.
+We encourage you to send us feedback or specific proposals to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#364345534445575053424f765758425e4459465f551855595b). For existing commercial partners, we’d recommend [joining our Discord server](https://discord.com/invite/6PPFFzqPDZ) and exchanging ideas with fellow developers as well.
 
 ---
 
@@ -7316,6 +7332,8 @@ Path: 17-Billing-Plans/understanding-your-billing-address-and-tax-calculation.md
 
 # Understanding your billing address and tax calculation
 
+October 30, 2026
+
 
 Your billing address determines how taxes are calculated on your Claude purchases. This address should represent the primary place of business receiving the product.
 
@@ -7530,6 +7548,8 @@ Source: https://support.claude.com/en/articles/9797557
 Path: 17-Billing-Plans/usage-limit-best-practices-claude-help-center.md
 
 # Usage limit best practices
+
+October 30, 2026
 
 
 To learn how usage limits work, see **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753)**
@@ -7881,6 +7901,8 @@ Path: 17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan-claude-
 
 # Use Claude Code with your Team or Enterprise plan
 
+October 30, 2026
+
 
 This article applies to members of Team or Enterprise plan organizations using their subscription plans to access Claude Code. If you’re an individual consumer using a Pro, Max, or Ultra plan subscription, see **[Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838)**.
 
@@ -8169,6 +8191,8 @@ Path: 17-Billing-Plans/use-the-claude-agent-sdk-with-your-claude-plan.md
 
 # Use the Claude Agent SDK with your Claude plan
 
+October 30, 2026
+
 
 **Update October 7, 2026:** Claude Max, Ultra, and Team plans now include **[monthly API credits](https://support.claude.com/en/articles/17154008)**. They cover the Claude API, Claude Managed Agents, and the Claude Agent SDK and `claude -p` when you run them with an API key from your linked Claude Console organization. Nothing changes for your plan: when you’re signed in with your Claude plan, the Claude Agent SDK and `claude -p` still draw from your subscription limits.
 
@@ -8208,6 +8232,8 @@ Source: https://support.claude.com/en/articles/11145838-using-claude-code-with-y
 Path: 17-Billing-Plans/using-claude-code-with-your-pro-or-max-plan.md
 
 # Use Claude Code with your Pro, Max, or Ultra plan
+
+October 30, 2026
 
 
 This article applies to individual consumers using Pro, Max, or Ultra plan subscriptions to access Claude Code. If you’re a member of a Team or Enterprise plan organization, see **[Use Claude Code with your Team or Enterprise plan](use-claude-code-with-your-team-or-enterprise-plan-claude-help-center.md)**.
@@ -8882,6 +8908,8 @@ Path: 17-Billing-Plans/what-is-the-max-plan.md
 
 # What is the Max plan?
 
+October 30, 2026
+
 
 This article is about paid Max plans for individual consumers. If you're part of an organization looking to use Claude with your team, refer to **[Team and Enterprise plans](https://support.claude.com/en/collections/9387370-team-and-enterprise-plans)**.
 
@@ -8961,6 +8989,8 @@ Source: https://support.claude.com/en/articles/8325606-what-is-the-pro-plan
 Path: 17-Billing-Plans/what-is-the-pro-plan.md
 
 # What is the Pro plan?
+
+October 30, 2026
 
 
 This article is about paid Pro plans for individual consumers. If you're part of an organization looking to use Claude with your team, refer to **[Team and Enterprise Plans](https://support.claude.com/en/collections/9387370-team-and-enterprise-plans)**.
@@ -9259,6 +9289,8 @@ Source: https://support.claude.com/en/articles/9876003-why-is-claude-api-usage-b
 Path: 17-Billing-Plans/why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan.md
 
 # Why is Claude API usage billed separately from my paid Claude plan?
+
+October 30, 2026
 
 
 Claude paid plans and the Claude Console are separate products designed for different purposes:

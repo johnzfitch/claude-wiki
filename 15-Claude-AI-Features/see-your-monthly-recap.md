@@ -2,7 +2,7 @@
 title: "See your monthly recap | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15672559-see-your-monthly-recap"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:35Z"
+fetched_at: "2026-11-30T06:32:18Z"
 tags: ["claude-ai"]
 ---
 

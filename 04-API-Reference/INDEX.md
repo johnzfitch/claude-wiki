@@ -2021,7 +2021,6 @@
 - [Customer-managed encryption keys - Claude Platform Docs](Other/manage-claude-cmek.md) — Use a key you hold in your own cloud to encrypt data that Claude stores.
 - [Customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) — Keep data in a bucket in your own cloud account.
 - [Data and access in self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-data-and-access.md) — What self-hosted Claude Managed Agents sends outside your network, where its log, traces, and metrics go, how long data is kept, who can reach the server, and…
-- [Data privacy | Claude Platform](Other/playground.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Data residency - Claude Platform Docs](Other/manage-claude-data-residency.md) — Manage where model inference runs and where data is stored with geographic controls.
 - [Define outcomes](Other/managed-agents-output-patterns.md) — Tell the agent what 'done' looks like, and let it iterate until it gets there.
 - [Define outcomes - Claude Platform Docs](Other/managed-agents-define-outcomes.md) — Tell the agent what ‘done’ looks like, and let it iterate until it gets there.
@@ -2089,7 +2088,7 @@
 - [OAuth reference - Claude Platform Docs](Other/manage-claude-oauth-apps-oauth-reference.md) — Endpoints, client authentication, request parameters, scopes, token responses, revocation, lifetimes, redirect URI rules, and errors.
 - [OpenAI SDK compatibility - Claude Platform Docs](Other/cli-sdks-libraries-libraries-openai-sdk.md) — Anthropic provides a compatibility layer that lets you use the OpenAI SDK to test the Claude API. With a few code changes, you can evaluate Anthropic model…
 - [OpenTelemetry tracing for the Claude API - Claude Platform Docs](Other/manage-claude-opentelemetry.md) — Trace your Messages API requests, tool uses, and Managed Agents sessions with OpenTelemetry spans from the Anthropic SDK and the Claude API.
-- [Organization webhooks - Claude Platform Docs](Other/manage-claude-organization-webhooks.md) — Register webhook endpoints for events about your organization’s user profiles and customer-managed encryption keys, and respond to each event.
+- [Organization webhooks - Claude Platform Docs](Other/manage-claude-organization-webhooks.md) — Register webhook endpoints for events about your organization’s user profiles, customer-managed encryption keys, and customer-owned storage, and respond to…
 - [Partners | Claude by Anthropic](Other/partners.md) — Build the enterprise AI practice your customers are asking for — with the training, technical support, and co-investment to back it up.
 - [Permission policies - Claude Platform Docs](Other/managed-agents-permission-policies.md) — Control when agent and MCP tools run.
 - [PHP SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-php.md) — Install and configure the Anthropic PHP SDK with value objects and builder patterns
@@ -2102,6 +2101,7 @@
 - [Python SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-python.md) — Install and configure the Anthropic Python SDK with sync and async client support
 - [Query the Activity Feed - Claude Platform Docs](Other/manage-claude-compliance-activity-feed.md) — Retrieve, filter, and paginate your organization’s Compliance API Activity Feed.
 - [Rate Limits API - Claude Platform Docs](Other/manage-claude-rate-limits-api.md) — Programmatically read your organization’s API rate limits and set workspace rate limits with the Rate Limits API.
+- [Rate limits | Claude Platform](Other/playground.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Reference - Claude Platform Docs](Other/managed-agents-reference.md) — Event types, self-hosted worker CLI flags, supported MCP server types, rate limits, and branding guidelines for Claude Managed Agents.
 - [Remote MCP servers](Other/agents-remote-mcp-servers.md) — Several companies have deployed remote MCP servers that developers can connect to via the Anthropic MCP connector API. These servers expand the capabilities…
 - [Restrict web search and web fetch domains - Claude Platform Docs](Other/managed-agents-tools-web-restrictions.md) — Control which sites an agent’s web search and web fetch tools can reach, cap fetched content, and localize search results.
@@ -2116,7 +2116,7 @@
 - [Scheduled deployments - Claude Platform Docs](Other/managed-agents-scheduled-deployments.md) — Create and manage deployments with the Claude API: run an agent on a recurring cron schedule and inspect its run history.
 - [SDK middleware - Claude Platform Docs](Other/cli-sdks-libraries-middleware.md) — Intercept and modify the SDK’s requests and responses.
 - [SDKs, CLI, and libraries - Claude Platform Docs](Other/cli-sdks-libraries-overview.md) — Official tools for building with the Claude API: client SDKs in seven languages, the ant CLI, and framework-specific libraries.
-- [Secure your Managed Agents deployment - Claude Platform Docs](Other/managed-agents-secure-deployment.md) — The settings that limit what your agents can reach and do, most important first.
+- [Secure your Managed Agents deployment - Claude Platform Docs](Other/managed-agents-secure-deployment.md) — The settings that limit what your agents can reach and do, and that protect your Claude API credentials, most important first.
 - [Security model - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-security.md) — Shared responsibility model for self-hosted sandbox environments.
 - [Security posture events reference - Claude Platform Docs](Other/manage-claude-compliance-security-posture-events-reference.md) — Look up the Activity Feed activities that record changes on the Security posture page: their fields and values, an example of each, and what the feed does not…
 - [Security posture in the Compliance API - Claude Platform Docs](Other/manage-claude-compliance-security-posture-overview.md) — Understand what the Compliance API exposes about the Security posture page (Security Center) in claude.ai and where to start.

@@ -2,7 +2,7 @@
 title: "Graphite Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/graphite"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:48Z"
+fetched_at: "2026-11-30T06:33:10Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -82,6 +82,23 @@ The system currently provides actionable feedback on one in five pull requests, 
 Graphite envisions a fundamental transformation in software development over the next decade. Reimers said, “Our belief here at Graphite is 10 years from now, individuals aren’t going to write software. LLMs will write the majority of the code, and they’ll be guided by or collaborate with humans who connect their product to the outside world.”
 
 Through their partnership with Anthropic, Graphite is leading this transformation. By automating time-consuming reviews, catching subtle bugs, and enabling one-click fixes, they’re freeing developers to focus on what humans do best – making high-level architectural decisions that shape the future of software. Together, Graphite and Claude are transforming code review from a bottleneck into an accelerator of human creativity and engineering excellence.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

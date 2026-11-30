@@ -2,7 +2,7 @@
 title: "Get User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-22T06:26:05Z"
+fetched_at: "2026-11-30T06:30:38Z"
 tags: ["api"]
 ---
 
@@ -27,7 +27,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/user_profiles/{user_profile_id}
 
-Get User Profile
+Get a user profile by ID to check the details stored for it.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md) for how to set up and manage profiles.
 
 ##### Path parameters
 

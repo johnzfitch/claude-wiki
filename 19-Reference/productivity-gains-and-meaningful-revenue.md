@@ -2,7 +2,7 @@
 title: "productivity gains and meaningful revenue"
 source_url: "https://www-cdn.anthropic.com/e5c9de22bc8884089970bd262ca0c8b952cb9136.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:23:56Z"
+fetched_at: "2026-11-30T06:31:42Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Dust Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/dust"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:00Z"
+fetched_at: "2026-11-30T06:32:31Z"
 tags: ["agents", "api", "case-studies", "enterprise", "prompting"]
 ---
 
@@ -86,6 +86,23 @@ The caching work paid off first on the bill. Cache reads doubled from about 30% 
 Use cases like deep research and workflow orchestration have helped Dust spread across teams, driving an average of 70% weekly active usage across customer organizations. That same pattern is visible inside Dust’s own team, where engineers use their day-to-day work as a testing ground for what the platform can bring to customers. “The role of an engineer at Dust is evolving from writing code to directing, reviewing, and orchestrating AI-generated output,” Polu said. More attention now goes to architecture, product judgment, and quality.
 
 Claude Code is one of the tools driving that: a day-to-day coding partner, a GitHub Action reviewing pull requests, and a way to turn well-scoped tasks into ready-for-review PRs. One engineer built a skill that pulls company context from Dust mid-session. It is part of a broader move that took AI-written code at Dust from roughly 30% in early 2025 to between 60% and 90% today, depending on the engineer. The transition happened in weeks instead of months. “We’re still figuring out what it means to be a great engineer in this paradigm,” Polu said. “But we’re pushing the envelope of what a small, focused team can ship when AI handles more of the mechanical work and humans focus on the decisions that actually matter.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

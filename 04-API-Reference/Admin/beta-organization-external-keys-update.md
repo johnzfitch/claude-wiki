@@ -2,7 +2,7 @@
 title: "Update External Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_keys/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:25:50Z"
+fetched_at: "2026-11-30T06:30:16Z"
 tags: ["api"]
 ---
 

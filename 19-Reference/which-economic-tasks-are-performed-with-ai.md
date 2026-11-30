@@ -2,7 +2,7 @@
 title: "Which Economic Tasks are Performed with AI?"
 source_url: "https://www-cdn.anthropic.com/bf94fda13a76566aa55fceb3ca40cb79a50b6bcd.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:28Z"
+fetched_at: "2026-11-30T06:32:10Z"
 tags: ["news-research"]
 ---
 

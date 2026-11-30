@@ -2,7 +2,7 @@
 title: "Delete Skill Version - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/skills/versions/delete"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-22T06:26:20Z"
+fetched_at: "2026-11-30T06:30:45Z"
 tags: ["api"]
 ---
 

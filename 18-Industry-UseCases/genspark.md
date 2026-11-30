@@ -2,7 +2,7 @@
 title: "Genspark.ai Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/genspark"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:47Z"
+fetched_at: "2026-11-30T06:33:09Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -84,6 +84,23 @@ Users invented use cases nobody at Genspark had planned for. A New York real est
 Where Zhu sees model capability heading in 2026 shapes what Genspark is building next: effectively infinite context built through scaffolding around the model, long-horizon agents that can run for hours or days on complex tasks instead of minutes, and orchestration models capable of driving fleets of sub-agents in parallel. Genspark has internal experiments running against each.
 
 Genspark spells out the bet on a billboard along US-101 in San Francisco: a three-day work week. The premise is that AI can handle the busywork, aligning slide bullets, building pivot tables, formatting documents, so people can spend their time on what they actually value. “We want to bring the Claude Code experience that software engineers have to all white-collar workers,” Zhu said. “The model is so intelligent right now. The distribution is super uneven. Some people experience the latest capability and their lives change totally. A lot of people haven’t experienced that yet. We want to accelerate that transition.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

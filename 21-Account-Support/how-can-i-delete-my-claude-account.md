@@ -2,7 +2,7 @@
 title: "Delete your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-11-29T06:23:43Z"
+fetched_at: "2026-11-30T06:32:28Z"
 tags: ["account"]
 ---
 

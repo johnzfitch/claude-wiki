@@ -2,8 +2,8 @@
 title: "Carta Healthcare Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/carta-healthcare"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:10Z"
-last_modified: "Sun, 29 Nov 2026 06:16:13 GMT"
+fetched_at: "2026-11-30T06:32:28Z"
+last_modified: "Mon, 30 Nov 2026 06:23:35 GMT"
 tags: ["api", "case-studies", "cli"]
 ---
 

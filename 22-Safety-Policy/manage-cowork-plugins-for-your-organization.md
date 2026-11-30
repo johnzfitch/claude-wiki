@@ -2,7 +2,7 @@
 title: "Manage plugins for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837433-manage-cowork-plugins-for-your-organization"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-29T06:23:30Z"
+fetched_at: "2026-11-30T06:32:11Z"
 tags: ["plugins", "safety"]
 ---
 

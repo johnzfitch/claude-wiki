@@ -2,7 +2,7 @@
 title: "Roles and permissions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267276-roles-and-permissions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-29T06:23:44Z"
+fetched_at: "2026-11-30T06:32:29Z"
 tags: ["billing", "enterprise", "security"]
 ---
 

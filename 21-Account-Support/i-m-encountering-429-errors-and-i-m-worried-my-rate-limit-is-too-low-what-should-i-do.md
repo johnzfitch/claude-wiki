@@ -2,7 +2,7 @@
 title: "I’m encountering 429 errors, and I’m worried my rate limit is too low. What should I do? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114527-i-m-encountering-429-errors-and-i-m-worried-my-rate-limit-is-too-low-what-should-i-do"
 category: "21-Account-Support"
-fetched_at: "2026-11-29T06:24:09Z"
+fetched_at: "2026-11-30T06:31:21Z"
 tags: ["account"]
 ---
 

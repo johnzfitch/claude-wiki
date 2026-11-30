@@ -2,11 +2,13 @@
 title: "Can you delete data that I sent via Team and Enterprise plans? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9796617-can-you-delete-data-that-i-sent-via-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:45Z"
+fetched_at: "2026-11-30T06:32:30Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Can you delete data that I sent via Team and Enterprise plans?
+
+October 30, 2026
 
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see [here](https://privacy.claude.com/en/collections/10663362-consumers).*

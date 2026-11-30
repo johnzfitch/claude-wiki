@@ -2,7 +2,7 @@
 title: "What is the Team plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:24:13Z"
+fetched_at: "2026-11-30T06:31:24Z"
 tags: ["billing"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Add Federation Rule Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/add"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:25:54Z"
+fetched_at: "2026-11-30T06:31:04Z"
 tags: ["api"]
 ---
 
@@ -255,6 +255,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -419,7 +423,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "workspace_id": "workspace_id"
+          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
         }'
 ```
 

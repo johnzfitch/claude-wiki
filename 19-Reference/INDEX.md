@@ -791,6 +791,7 @@
 - [​This copy is for reference purposes only and may not be the current version of…](his-copy-is-for-reference-purposes-only-and-may-not-be-the-current-version-of.md) — ​This copy is for reference purposes only and may not be the current version of Anthropic’s​
 - [​This system card describes Claude Opus 4.7, a large language model from…](claude-opus-4-7-system-card.md) — ​This system card describes Claude Opus 4.7, a large language model from Anthropic.​
 - [​When someone asks for personal guidance, our goal for how Claude should behave…](when-someone-asks-for-personal-guidance-our-goal-for-how-claude-should-behave.md) — ​When someone asks for personal guidance, our goal for how Claude should behave follows​
+- [​●​ ​Added a footnote in 8.9.2 BrowseComp with a reproduction recipe via public​](added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md) — ​●​ ​Added a footnote in 8.9.2 BrowseComp with a reproduction recipe via public​
 - [‭ oday, we’re publishing our second periodic reports about requests for user…](oday-were-publishing-our-second-periodic-reports-about-requests-for-user.md) — ‭ oday, we’re publishing our second periodic reports about requests for user data by law‬
 - [‭Anthropic on Bedrock - Commercial Terms‬](anthropic-on-bedrock-commercial-terms.md) — ‭Anthropic on Bedrock - Commercial Terms‬
 - [‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬](supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md) — ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
@@ -804,7 +805,6 @@
 - [●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.](updated-all-instances-of-osworld-to-specify-osworld-verified.md) — ●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.
 - [●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.](www-cdn-anthropic-com-updated-all-instances-of-osworld-to-specify-osworld-verified.md) — ●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.
 - [●​ Updated language in the Executive Summary (p.3) to clarify our high…](updated-language-in-the-executive-summary-p-3-to-clarify-our-high.md) — ●​ Updated language in the Executive Summary (p.3) to clarify our high confidence in
-- [●​ Updated Section 6.3 to acknowledge partners that we worked with to develop…](updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md) — ●​ Updated Section 6.3 to acknowledge partners that we worked with to develop our
 - [●​ Updated sections 1 and 10.2 to clarify that the risks under discussion in…](updated-sections-1-and-10-2-to-clarify-that-the-risks-under-discussion-in.md) — ●​ Updated sections 1 and 10.2 to clarify that the risks under discussion in the updated
 - [下「データ主体」）には、本プライバシー通知が適用されます。](fbd906f6c7cc46644be89ea737e9b24acaf6f7bb.md) — 1.1​   日本、韓国、スイス、英国、または欧州連合加盟国に拠点を置き、かつ次のいずれかに該当する個人（以
 - [当する個人（以下「データ主体」）には、本プライバシー通知が適用されます。](4zrzovbb-website-884980e2694272dfe51e805a729e961bff1ac042.md) — 1.1​   日本、韓国、スイス、シンガポール、英国、または欧州連合加盟国に拠点を置き、かつ次のいずれかに該

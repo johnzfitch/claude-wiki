@@ -2,7 +2,7 @@
 title: "Release notes | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:23:12Z"
+fetched_at: "2026-11-30T06:31:14Z"
 tags: ["news-research"]
 ---
 

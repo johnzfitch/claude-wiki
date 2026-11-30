@@ -476,6 +476,8 @@ Path: 13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-custo
 
 # Business Associate Agreements (BAA) for Commercial Customers
 
+October 30, 2026
+
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*
 
@@ -6462,7 +6464,7 @@ The framework below is flexible and self-paced. Move through the phases at whate
 #### Key resources
 
 - [Claude train the trainer program(opens in new tab)](https://anthropic.skilljar.com/enterprise-train-the-trainer) (self-paced course)
-- [Case studies hub(opens in new tab)](../18-Industry-UseCases/customers.md)
+- [Case studies hub(opens in new tab)](../18-Industry-UseCases/claude-com-customers.md)
 
 #### Recommended actions
 
@@ -7883,6 +7885,8 @@ Source: https://support.claude.com/en/articles/9267385-does-anthropic-act-as-a-d
 Path: 13-Enterprise-Admin/does-anthropic-act-as-a-data-processor-or-controller.md
 
 # Does Anthropic Act as a Data Processor or Controller?
+
+October 30, 2026
 
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see [here](https://privacy.claude.com/en/collections/10663362-consumers).*
@@ -19296,7 +19300,7 @@ To remove instructions entirely, clear the text area and click “Save changes.�
 
 **Domain context.** “Our team works in healthcare claims processing. When users mention ‘claims,’ they’re referring to insurance claims, not legal claims.”
 
-**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8de5ffcdeceee0e8a3eee2e0) rather than giving specific policy advice.”
+**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#523a201233313f377c313d3f) rather than giving specific policy advice.”
 
 **Data handling reminders.** “Don’t include customer names, account numbers, or other personally identifiable information in responses or generated artifacts.”
 
@@ -20761,6 +20765,8 @@ Source: https://support.claude.com/en/articles/9265372
 Path: 13-Enterprise-Admin/who-owns-and-manages-the-data-of-my-team-claude-help-center.md
 
 # Who owns and manages the data of my team?
+
+October 30, 2026
 
 
 This article provides important information about your Claude for Work account associated with your organization's Claude for Work plan (Team or Enterprise plans). It includes details about data access and control that were shared with you when your Claude for Work plan account was set up.

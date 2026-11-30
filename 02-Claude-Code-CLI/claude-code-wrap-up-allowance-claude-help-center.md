@@ -2,11 +2,13 @@
 title: "Claude Code Wrap-Up Allowance | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17040437"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:56Z"
+fetched_at: "2026-11-30T06:31:48Z"
 tags: ["claude-code"]
 ---
 
 # Claude Code Wrap-Up Allowance
+
+October 30, 2026
 
 
 ## What it is

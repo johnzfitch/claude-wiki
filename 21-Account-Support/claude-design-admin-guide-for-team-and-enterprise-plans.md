@@ -2,11 +2,13 @@
 title: "Claude Design admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans"
 category: "21-Account-Support"
-fetched_at: "2026-11-29T06:23:33Z"
+fetched_at: "2026-11-30T06:32:15Z"
 tags: ["account", "enterprise"]
 ---
 
 # Claude Design admin guide for Team and Enterprise plans
+
+October 30, 2026
 
 
 Claude Design lets your team create on-brand designs, prototypes, and interactive microsites through conversation with Claude. Presentations now have their own tool, Claude Slides.

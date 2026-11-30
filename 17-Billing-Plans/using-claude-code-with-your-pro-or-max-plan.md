@@ -2,11 +2,13 @@
 title: "Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:06Z"
+fetched_at: "2026-11-30T06:31:09Z"
 tags: ["billing", "claude-code"]
 ---
 
 # Use Claude Code with your Pro, Max, or Ultra plan
+
+October 30, 2026
 
 
 This article applies to individual consumers using Pro, Max, or Ultra plan subscriptions to access Claude Code. If you’re a member of a Team or Enterprise plan organization, see **[Use Claude Code with your Team or Enterprise plan](use-claude-code-with-your-team-or-enterprise-plan-claude-help-center.md)**.

@@ -2,7 +2,7 @@
 title: "Create Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/workspaces/create"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:26:02Z"
+fetched_at: "2026-11-30T06:30:39Z"
 tags: ["api"]
 ---
 
@@ -241,6 +241,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -365,6 +369,18 @@ external_key_id: optional string or null
 
 ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same.
 
+
+
+inference_data_privacy: optional [BetaInferenceDataPrivacyCreateParam](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_inference_data_privacy_create_param) { human_review, safeguards_storage, transcripts_storage } or null
+
+⁠
+
+
+
+
+
+Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. When omitted, `safeguards_storage` and `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+
 tags: optional map\[string\] or null
 
 
@@ -381,7 +397,7 @@ ID of a user profile to attach to the Workspace. Every inference request through
 
 
 
-BetaWorkspace object{ type: "workspace", id, archived_at, 8 more }
+BetaWorkspace object{ type: "workspace", id, archived_at, 9 more }
 
 
 
@@ -391,6 +407,10 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
+error code [approval_required](platform-claude-com-http-beta-organization.md#beta_approval_required)HTTP status 400
+
+Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
+
 error code [external_key_validation_failed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed)HTTP status 400
 
 The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
@@ -399,9 +419,49 @@ error code [external_key_validation_timed_out](https://platform.claude.com/docs/
 
 Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
+error code [external_storage_not_available](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_external_storage_not_available)HTTP status 400
+
+External Storage isn't available for this Workspace, so only `internal` storage is accepted. The error's `message` says why.
+
+error code [grant_required](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_grant_required)HTTP status 400
+
+Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
+
+error code [human_review_not_available](platform-claude-com-http-beta-organization.md#beta_human_review_not_available)HTTP status 400
+
+Human review can't be set as requested on this Workspace, so the request changed nothing. The error's `message` says what to do instead.
+
+error code [human_review_on_with_external_storage](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_human_review_on_with_external_storage)HTTP status 400
+
+The request would leave the Workspace with `inference_data_privacy.safeguards_storage` set to External Storage and `inference_data_privacy.human_review` enabled. Anthropic doesn't offer human review of data in a customer's own storage. Set `human_review` to `disabled`, or `safeguards_storage` to `internal`.
+
+error code [invalid_storage_arn](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_invalid_storage_arn)HTTP status 400
+
+On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_` ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`, which responses return as its `id`.
+
 error code [key_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch)HTTP status 400
 
 After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+error code [organization_not_eligible](platform-claude-com-http-beta-organization.md#beta_organization_not_eligible)HTTP status 400
+
+The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+error code [storage_not_attachable](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_not_attachable)HTTP status 400
+
+This External Storage can't be attached to the setting named in `field`. The error's `message` says why.
+
+error code [storage_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_profile_mismatch)HTTP status 400
+
+The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
+
+error code [storage_verification_failed](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_verification_failed)HTTP status 400
+
+The External Storage failed verification, so the request changed nothing. `failed_checks` lists what to fix.
+
+error code [transcripts_storage_required](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_transcripts_storage_required)HTTP status 400
+
+In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
 
 error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
 
@@ -418,6 +478,14 @@ The request came from a Claude sandbox with restricted network access, which is 
 error code [external_key_changed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed)HTTP status 409
 
 The external key changed while the request was validating it. Send the request again.
+
+error code [authorization_check_unavailable](platform-claude-com-http-beta-organization.md#beta_authorization_check_unavailable)HTTP status 503
+
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+
+error code [workspace_created_incomplete](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_created_incomplete)HTTP status 503
+
+The Workspace was created, but some of what the request asked for did not take effect, or may not have. Don't send the create again. The error's `message` says what to do with the Workspace at `workspace_id`.
 
 Create Workspace
 
@@ -469,7 +537,18 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
+  "inference_data_privacy": {
+    "human_review": {
+      "type": "disabled"
+    },
+    "safeguards_storage": {
+      "type": "internal"
+    },
+    "transcripts_storage": {
+      "type": "internal"
+    }
+  }
 }
 ```
 
@@ -502,4 +581,4 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",

@@ -2,7 +2,8 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:14Z"
+fetched_at: "2026-11-30T06:33:33Z"
+last_modified: "Mon, 30 Nov 2026 06:26:23 GMT"
 tags: ["case-studies", "enterprise"]
 ---
 

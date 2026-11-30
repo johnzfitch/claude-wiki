@@ -2,7 +2,7 @@
 title: "Claude can now create and edit files | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/create-files"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:48Z"
+fetched_at: "2026-11-30T06:32:19Z"
 tags: ["news-research"]
 ---
 

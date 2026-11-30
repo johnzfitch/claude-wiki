@@ -2,7 +2,7 @@
 title: "Plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:23:02Z"
+fetched_at: "2026-11-30T06:30:00Z"
 tags: ["plugins"]
 ---
 

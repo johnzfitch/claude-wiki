@@ -2,7 +2,7 @@
 title: "Campfire Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/campfire"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:39Z"
+fetched_at: "2026-11-30T06:33:02Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -70,6 +70,23 @@ These improvements translate directly to business value for Campfire’s custome
 Campfire envisions a fundamental transformation of the accounting profession. Automation will eliminate tedious manual work, freeing accounting professionals to become true strategic partners to their businesses. Through their partnership with Anthropic, they’re revolutionizing accounting workflows by continuously finding new ways to make complex processes more efficient with Claude. Their roadmap extends beyond accounting, with plans to make Ember AI available to heads of departments of non-finance teams, such as sales, engineering, and marketing, through integrations with platforms like Slack, made possible because of its conversational interface.
 
 “Our ultimate goal is to elevate the accounting profession,” said Glasgow. By automating routine and repetitive aspects of accounting work, Campfire aims to transform accountants from number-crunchers to strategic advisors focused on driving business growth and making high-impact financial decisions. With the power of generative AI, they’re creating a future where accounting teams can dedicate their expertise to what they do best—providing the strategic insights that help businesses thrive.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

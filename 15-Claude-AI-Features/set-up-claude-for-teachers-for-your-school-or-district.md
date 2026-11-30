@@ -2,7 +2,7 @@
 title: "Set up Claude for Teachers for your school or district | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16559896-set-up-claude-for-teachers-for-your-school-or-district"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:36Z"
+fetched_at: "2026-11-30T06:32:18Z"
 tags: ["claude-ai"]
 ---
 

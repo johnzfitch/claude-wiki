@@ -54,6 +54,7 @@
 - [Claude is producing links that don’t work and falsely claiming that it has sent emails or produced external documents. What’s going on? | Claude Help Center](claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or.md) — In an attempt to be a helpful assistant, Claude can sometimes hallucinate its capabilities. Even if it claims otherwise, Claude does not have access to other…
 - [Claude is providing incorrect or misleading responses. What’s going on? | Claude Help Center](claude-is-providing-incorrect-or-misleading-responses-what-s-going-on.md) — In an attempt to be a helpful assistant, Claude can occasionally produce responses that are incorrect or misleading.
 - [Claude Mythos \ Anthropic](claude-mythos.md) — Our most capable model for cybersecurity and biology research.
+- [Claude Opus 4 1 System Card 702Ace3Ba0](claude-opus-4-1-system-card.md) — ●​ Updated Section 6.3 to acknowledge partners that we worked with to develop our
 - [Claude Opus 4 5 System Card Fba7840F30](claude-opus-4-5-system-card.md) — ●​ Replaced Figure 2.10.A (ARC-AGI-1 performance) which previously showed public
 - [Claude Opus 4 6 System Card 9Eff230A85](claude-opus-4-6-system-card.md) — ​●​ ​Updated all instances of “OSWorld” to specify “OSWorld-Verified”.​
 - [Claude Opus 5 System Card E961E54083](claude-opus-5-system-card.md) — ●​ Added bug bounty results for prompt injection in Section 5.2.2.1. The original system
@@ -65,7 +66,6 @@
 - [Claude Sonnet 4 5 System Card 77D24E8D14](claude-sonnet-4-5-system-card.md) — ●​ Updated footnote 24 (“Stress testing deliberative alignment…”) to correct the first
 - [Claude Sonnet 4 6 System Card 8E91D5E0C0](claude-sonnet-4-6-system-card.md) — ​●​ ​Sonnet 4.6’s BrowseComp scores updated due to running an improved cheating​
 - [Claude Sonnet 5 5 System Card Add74E2Fa0](claude-sonnet-5-5-system-card.md) — This system card describes Claude Sonnet 5.5, the latest Sonnet-class large language model
-- [Claude Sonnet 5 System Card 9E7091939D](claude-sonnet-5-system-card.md) — ​●​ ​Added a footnote in 8.9.2 BrowseComp with a reproduction recipe via public​
 - [Claude Sonnet \ Anthropic](claude-sonnet.md) — Hybrid reasoning model with fast, capable intelligence for real-time agents and high-volume work, featuring a 1M context window
 - [Claude Tag | Add @Claude in any Slack thread](product-tag.md) — @Claude reads threads, understands full context, and reacts in real time so your team moves forward together. Bring Claude into your channel.
 - [Claude Team plan for scientists | Claude by Anthropic](programs-claude-team-plan-for-research-labs.md) — Scientists at academic and nonprofit research institutions around the world can now get Claude at no cost to start.

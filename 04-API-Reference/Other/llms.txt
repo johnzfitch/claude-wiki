@@ -13674,6 +13674,8 @@ Path: 04-API-Reference/Other/how-can-i-get-higher-rate-limits-on-the-claude-api.
 
 # How can I get higher rate limits on the Claude API?
 
+October 30, 2026
+
 
 Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
 
@@ -13824,6 +13826,8 @@ Source: https://support.claude.com/en/articles/8114531-i-created-a-claude-consol
 Path: 04-API-Reference/Other/i-created-a-claude-console-organization-how-do-i-start-using-the-claude-api.md
 
 # I created a Claude Console organization - how do I start using the Claude API?
+
+October 30, 2026
 
 
 To use the Claude API and the playground, add usage credits to your organization's balance. You’ll need to fill out some additional information about your organization and use case. Then, you’ll enter your payment details and fund your account.
@@ -16194,7 +16198,7 @@ Apps use App Attest through the [Claude for Foundation Models](https://github.co
 
 Each installation of your app uses Apple’s [App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity) service to prove that it is a genuine, unmodified build of the app you registered. Anthropic then issues the device a short-lived access token that bills usage to your workspace. The app ships no API key, and there is no proxy for you to operate.
 
-App Attest authentication is available only when your app calls the Claude API directly. It is not available through Amazon Bedrock, Google Cloud, or Microsoft Foundry.
+App Attest authentication is available only when your app sends its requests to the Claude API at `api.anthropic.com`.
 
 The first time your app uses Claude on a device, the app requests a challenge from Anthropic, attests the device with Apple’s `DCAppAttestService`, and exchanges the verified attestation for an access token. The Claude for Foundation Models package runs this flow automatically and requests new tokens as they expire; there is no attestation code for you to write.
 
@@ -23755,7 +23759,7 @@ The following table maps each product, and where it runs, to the endpoint family
 
 Capture of local sessions is tied to the Compliance API being enabled for your organization and applies while users are signed in with their Claude Enterprise account. The session endpoints do not return the following:
 
-- Claude Code sessions authenticated with a Claude Console API key, or run through a third-party cloud platform such as Amazon Bedrock, Google Cloud, or Microsoft Foundry.
+- Claude Code sessions authenticated with a Claude Console API key, or run through a third-party cloud platform such as Amazon Bedrock, Claude Models on Google Cloud (Google managed), or Microsoft Foundry.
 - [Claude Code cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) (including [Claude Code cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md)), which run on cloud infrastructure instead of the user’s machine. These cloud sessions are not remote sessions, even though both run in the cloud; the remote session endpoints return Cowork and Claude Tag sessions only.
 - Local sessions from products other than Cowork and Claude Code in organizations with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) enabled. In those organizations, the local session endpoints return Cowork and Claude Code sessions only, and captured session content is stored for 30 days.
 - Local sessions for which [zero data retention (ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) is in effect. These sessions are excluded from list results, and the retrieve and messages endpoints return 404 for them.
@@ -23771,7 +23775,7 @@ Anthropic recommends the Compliance API for retrieving session content. The foll
 | `product_surface` values | `cowork`, `claude_code`, `claude_science`, `claude_in_chrome`, and values starting with `office_agents` | `cowork_remote`, `claude_tag` | N/A |
 | Retention | 6 years by default, or your organization’s custom conversation retention period when a finite one is set; 30 days in organizations with HIPAA readiness enabled; held by Anthropic | No default period; see [Retention and deletion](#retention-and-deletion); held by Anthropic | Your infrastructure, your policies |
 | User prompts and assistant responses | Yes | Yes | Yes, subject to content-capture settings |
-| Tool inputs | Truncated to 10,000 bytes per input by default; up to about 1 MiB on request | Truncated to 10,000 bytes per input by default; up to about 1 MiB on request | Truncated summaries |
+| Tool inputs | Truncated to 10,000 bytes for each input by default; up to about 1 MiB on request | Truncated to 10,000 bytes for each input by default; up to about 1 MiB on request | Truncated summaries |
 | Tool result content | Each text entry truncated to 10,000 bytes by default; up to about 1 MiB on request | Each text entry truncated to 10,000 bytes by default; up to about 1 MiB on request | Metadata such as size and success; Claude Code can also capture content with an optional, size-capped setting |
 | File contents | Yes, through transcript tool calls (text only; other content appears as a placeholder) | Yes, through transcript tool calls (text only; other content is omitted) | File paths; Claude Code can also capture contents with an optional, size-capped setting |
 | Host and device metadata (terminal type, workspace paths) | No | No | Yes |
@@ -23849,7 +23853,7 @@ Response
 
 Results are sorted in reverse chronological order (newest first) by `created_at`, with ties broken in a fixed server-side order, and capped at `limit` results for each response (default 100, max 500). The endpoint paginates forward only with `page` and `next_page` tokens (see [Paginate results](manage-claude-compliance-activity-feed.md#paginate-results)): pass the response’s `next_page` value back as the `page` query parameter on the next request, and stop when `next_page` is `null`. The response has no `has_more` field. Complete a list walk within 24 hours of starting it; an older list cursor is still accepted but is re-evaluated against the current retention boundary, so sessions whose oldest retained activity is about to age out of the retention period can be skipped.
 
-In each session object, `user.id` is always set and survives account deletion; `user.email_address` is `null` when the user’s account has been deleted or the user is no longer a member of an organization your key can read. `workspace_id` is `null` when the session was not associated with a workspace. A local session corresponds to one client session ID: opening a new conversation in the client, or clearing its context, starts a new session record. For Claude Science, the list can also include separate sessions for the app’s own background work (for example, naming the conversation; on newer app versions also its reviewer and delegation tracks), and on older app versions some of that background work appears as extra messages inside the conversation’s own transcript. A Claude Science conversation that continues across some app updates appears as two sessions. These behaviors are expected. Treat `id` values as opaque strings; the format may change without notice.
+In each session object, `user.id` is always set and survives account deletion. `user.email_address` is `null` when the user’s account has been deleted or the user is no longer a member of an organization your key can read. `workspace_id` is `null` when the session was not associated with a workspace. A local session corresponds to one client session ID: opening a new conversation in the client, or clearing its context, starts a new session record. For Claude Science, the list can also include separate sessions for the app’s own background work, such as naming the conversation. On newer app versions, that work includes the reviewer and delegation tracks. On older app versions, some of that work appears as extra messages inside the conversation’s own transcript. A Claude Science conversation that continues across some app updates appears as two sessions. These behaviors are expected. Treat `id` values as opaque strings; the format might change without notice.
 
 For Claude for Microsoft 365 and the Claude add-ins for Google Docs, Google Sheets, and Google Slides, deleting a conversation in the add-in occurs only on the client, so it is not reflected in the API: local sessions have no `deleted_at` field, and the session stays listed until retention removes it.
 
@@ -24121,7 +24125,7 @@ Each run of a Cowork scheduled task in the cloud takes place in a session that h
 
 `product_surface` (string or `null`) identifies the product that created the session. The endpoint currently returns sessions with one of two `product_surface` values. `cowork_remote` is for Cowork sessions in the cloud, including sessions started on claude.ai web or mobile and cloud runs of Cowork scheduled tasks. `claude_tag` is for Claude Tag sessions started in Slack.
 
-To retrieve a chat in the unified Claude experience, including the part that ran in the cloud, use the chat endpoints ([Get chat messages](../Admin/compliance-apps-chats-messages-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.), not the remote session endpoints. The remote session list also returns the sessions that such a chat continues in, as `cowork_remote`, so an export of both chats and remote sessions contains that work twice.
+To retrieve a chat in the unified Claude experience, including the part that ran in the cloud, use the chat endpoints ([Get chat messages](../Admin/compliance-apps-chats-messages-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.). The remote session list also returns the sessions that such a chat continues in, as `cowork_remote`, so an export of both chats and remote sessions contains most of that work twice. Each can hold content that the other does not, so keep both records. For example, user messages in the remote session do not include attached files or long pasted text, and usually do not indicate that they exist. The chat lists them in `files`. For content that the chat does not include, see [What chat messages do not return](manage-claude-compliance-content-data.md#what-chat-messages-do-not-return).
 
 
 
@@ -28187,7 +28191,7 @@ The following steps take a new configuration from off to enforcing.
 
     Then set **Prompt verdict timeout (ms)**: 1 to 10,000ms, with a default of 5,000ms. The budget covers the entire exchange, and a slower verdict counts as an unreachable server, so set the lowest value your server can reliably meet.
 
-    Changes in this section save as you make them. On first save, the defaults are **Allow the request** and 5,000ms.
+    **Mode** saves when you select an option. To save a new timeout, click **Save changes**. When you first save the endpoint, the defaults are **Allow the request** and 5,000ms.
 
 7.  7
 
@@ -33834,7 +33838,7 @@ Path: 04-API-Reference/Other/manage-claude-organization-webhooks.md
 
 
 
-Register webhook endpoints for events about your organization’s user profiles and customer-managed encryption keys, and respond to each event.
+Register webhook endpoints for events about your organization’s user profiles, customer-managed encryption keys, and customer-owned storage, and respond to each event.
 
 Copy page
 
@@ -33853,7 +33857,7 @@ You need the following:
 - An organization on the Claude API that has organization webhooks turned on. Without them, [requests return a `404`](#errors). The first case that fits your organization applies:
   - It has [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) enabled: it can’t use organization webhooks.
   - It can use [customer-managed encryption keys](manage-claude-cmek.md): it has organization webhooks.
-  - Any other organization: contact your Anthropic account team to request access.
+  - Any other organization, including one that has only [customer-owned storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md): contact your Anthropic account team to request access.
 - One of these credentials:
   - An [Admin API key](manage-claude-admin-api-keys.md).
   - An [OAuth bearer token](manage-claude-admin-api.md#oauth-bearer-token) with the `org:admin` scope.
@@ -33870,6 +33874,7 @@ An endpoint receives the event types that you list in its [`enabled_events`](#en
 
 - [User profile events](#user-profile-events): Anthropic restricts or bans one of your [user profiles](manage-claude-user-profiles.md), or the restriction or ban ends.
 - [Encryption key events](#encryption-key-events): your key management service (KMS) keeps refusing one of your customer-managed encryption keys, or the key works again.
+- [Customer-owned storage events](#customer-owned-storage-events): one of your buckets fails Anthropic’s daily check, or passes it again.
 
 For other event types, see `enabled_events` in the [API reference for creating an endpoint](../Admin/beta-organization-webhooks-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return..
 
@@ -33994,6 +33999,93 @@ In these cases, you might miss one or both events:
 
 Because you can miss either event, you might receive `external_key.failed` twice in a row, or `external_key.recovered` with no `external_key.failed` before it.
 
+## Customer-owned storage events
+
+These events are about the buckets that you use as [customer-owned storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md). The Admin API calls such a bucket External Storage, so the event types start with `external_storage`:
+
+| Event | Trigger |
+|----|----|
+| `external_storage.failed` | A bucket fails [Anthropic’s daily check](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#bucket-health). |
+| `external_storage.recovered` | After Anthropic sends `external_storage.failed`, the bucket passes a check again. |
+
+The check covers each bucket that a workspace uses for [Sealed Safety Data](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#what-is-stored). It also covers each bucket in the [`draining` status](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-check), which workspaces have stopped using. Don’t rely on these events for a bucket that receives only Transcripts and Safety Cases.
+
+Only the daily check starts these events. There’s no test event.
+
+When a bucket fails or recovers, Anthropic usually also emails the members of your organization whose role lets them manage encryption keys, such as `admin`. You don’t need a key to get these emails.
+
+To receive the events, your organization needs organization webhooks, as [Before you start](#before-you-begin) describes.
+
+The event names the bucket in `data.id`, which starts with `estrg_`:
+
+```python
+{
+  "type": "event",
+  "id": "whe_2b7e9d4c1a6f8035e2d9b6c3a0f51e84",
+  "created_at": "2026-12-02T06:41:19.305127Z",
+  "data": {
+    "type": "external_storage.failed",
+    "id": "estrg_01SDCCSbTxrXDpWc1phhtcfK",
+    "organization_id": "org_011CZkZBj9RsYd3wNcHvKq6t"
+  }
+}
+```
+
+
+
+- **Time:** `created_at` is when Anthropic first tried to send the event, not when the check ran. It can include fractional seconds.
+- **Cause and workspaces:** The event doesn’t say why the bucket failed or which workspaces use it.
+
+### Respond to a storage event
+
+After you return `2xx` for either event, [get the bucket](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-check) with `GET /v1/organizations/external_storage/{external_storage_id}`. Use `data.id` as the ID, and an Admin API key or an `org:admin` token. The requests in this section need the `anthropic-beta: efs-2026-10-01` header.
+
+The response isn’t a live test. `status.healthy` says whether the bucket passed the latest check that reached a result, and `status.last_checked_at` says when that check ran.
+
+If `status.healthy` is `false`:
+
+1.  Tell your Anthropic account team at once, one time for each failure. Sealed Safety Data that doesn’t reach your bucket might be lost.
+2.  Follow [If your bucket stops working](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#if-your-bucket-stops-working).
+3.  Get the bucket again about a day after `status.last_checked_at`. If `status.healthy` is still `false`, repeat from step 2.
+
+`status.healthy` usually stays `false` until the next check passes. Don’t wait for `external_storage.recovered`, which might not arrive. If writes still work, look for a changed setting, such as [an added lifecycle rule](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#what-removes-data), which also fails the check.
+
+If `status.healthy` is `true` after a failure, tell your Anthropic account team that the bucket works again. They can then confirm whether Anthropic needs to recover data from the time it failed.
+
+To see which workspaces a failure affects:
+
+1.  [List your workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with `include_default=true`.
+2.  Look for the bucket’s ID in the `external_storage_id` fields under [`inference_data_privacy`](manage-claude-enterprise-frontier-safeguards-external-storage.md#api-attach).
+
+### When storage events arrive
+
+The check runs once a day, so an event can arrive a day or more after the change in your bucket:
+
+- **`external_storage.failed`:** Usually about 15 minutes after the check that fails. While the bucket keeps failing, later checks don’t send it again.
+- **`external_storage.recovered`:** Usually within minutes of the next daily check that passes.
+
+### When a storage event might not arrive
+
+Don’t make these events your only signal. Also, [watch for objects arriving in your bucket](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#if-your-bucket-stops-working) while you send requests, and [catch up on missed events](#catch-up-on-missed-events) at a regular interval.
+
+In these cases, you might miss one or both events:
+
+| Case | What you might miss | `status.healthy` |
+|----|----|----|
+| Writes fail and work again between two checks | Both events | Unchanged |
+| Only the IAM roles for Transcripts and Safety Cases fail | Both events | Might not change |
+| The check reaches no result | Both events, until a check reaches a result | Unchanged |
+| The bucket failed before you added these events to an endpoint | `external_storage.failed` | `false` |
+| Buckets at several organizations, yours included, start failing on the same day | Both events and the emails | Usually `false` |
+| [Your Default Workspace’s key](#if-your-default-workspace-uses-an-encryption-key) fails, and it encrypts a value of your endpoint | Every event until the key works again | Up to date |
+
+Two of these cases need a check of your own:
+
+- **The IAM roles for Transcripts and Safety Cases:** The daily check can pass while they fail, so watch for those objects in your bucket.
+- **A check that reaches no result:** `status.last_checked_at` stops moving. A removed or changed IAM role can cause this, so check the roles that give Anthropic access.
+
+Because you can miss either event, you might receive `external_storage.failed` twice in a row, or `external_storage.recovered` with no `external_storage.failed` before it.
+
 ## Endpoint fields
 
 An organization webhook endpoint has these fields:
@@ -34062,6 +34154,9 @@ Each time, check that your endpoint’s `state` is `enabled`. Then, check the re
 
 - **User profiles:** List your profiles by enforcement status, as in [Before your first event](#before-your-first-event). A profile that’s missing from those lists has no open action.
 - **Encryption keys:** [List your keys](../Endpoints/organization-external-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., and [validate each one](#respond-to-an-encryption-key-event). If you received no event for the key, a `success` needs no more checks unless Messages API requests fail.
+- **Customer-owned storage:** [List your buckets](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-check), and look at each bucket that the daily check covers:
+  - If `status.healthy` is `false`, follow [Respond to a storage event](#respond-to-a-storage-event).
+  - If `status.last_checked_at` is more than 2 days old, tell your Anthropic account team.
 
 ## Manage endpoints
 
@@ -34169,7 +34264,7 @@ print(endpoint.id)
 
 The response is the new endpoint, as shown in [Endpoint fields](#endpoint-fields), plus its `signing_secret`.
 
-If you have the `admin` organization role, you can instead manage endpoints for encryption key events in the Claude Console. Use the **Organization** tab of the [Webhooks](https://platform.claude.com/settings/webhooks) page, which shows the signing secret once, when you create an endpoint or replace its secret.
+If you have the `admin` organization role, you can instead manage endpoints for encryption key events and customer-owned storage events in the Claude Console. Use the **Organization** tab of the [Webhooks](https://platform.claude.com/settings/webhooks) page, which shows the signing secret once, when you create an endpoint or replace its secret.
 
 ## If your Default Workspace uses an encryption key
 
@@ -54643,7 +54738,7 @@ Path: 04-API-Reference/Other/managed-agents-secure-deployment.md
 
 
 
-The settings that limit what your agents can reach and do, most important first.
+The settings that limit what your agents can reach and do, and that protect your Claude API credentials, most important first.
 
 Copy page
 
@@ -54668,7 +54763,7 @@ Beta
 [Data handling](managed-agents-overview.md#feature-data-handling)  
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
-This guide lists the settings that limit what an agent on Claude Managed Agents can reach and do, most important first. Each section links to the page that covers the setting in full.
+This guide lists the settings that limit what an agent on Claude Managed Agents can reach and do, and the settings that protect your Claude API credentials. The most important come first. Each section links to the page that covers the setting in full.
 
 | Section | Setting or decision | Recommended |
 |----|----|----|
@@ -54681,10 +54776,13 @@ This guide lists the settings that limit what an agent on Claude Managed Agents 
 | [Give the agent the smallest tool set](#give-the-agent-the-smallest-tool-set) | `default_config.enabled` on the agent toolset | `false`, then enable the tools the agent needs |
 | [Keep untrusted input away from powerful tools](#keep-untrusted-input-away-from-powerful-tools) | Which tools and credentials an agent holds when it reads untrusted input | No agent that reads untrusted input has a tool on `always_allow` that writes files, runs commands, or changes records |
 | [Set limits and a way to stop](#set-limits-and-a-way-to-stop) | `budget` on each session and deployment | A cap sized to what you expect a run to cost |
+| [Limit where your Claude API keys work](#limit-where-your-claude-api-keys-work) | Your organization’s IP allowlist, which limits where your requests can come from | Optional, if your requests come from fixed public IP addresses that you control. Add every network first, because one you leave off loses access to covered endpoints and the Claude Console |
 | [Optionally have an offline reviewer read every transcript](managed-agents-secure-deployment-monitoring.md#optionally-have-an-offline-reviewer-read-every-transcript) | An offline review job you run that reads each session’s events | Optional. A review of each session that went idle or terminated, on a schedule |
 | [Monitor sessions and review retention](managed-agents-secure-deployment-monitoring.md#monitor-sessions-and-review-retention) | Webhooks and session deletion | An alert when a session goes idle, reaches its budget, or terminates, and a check of why it went idle. Store the events you want to keep in your own logs, and delete sessions you no longer need |
 
 [Security risks and sandbox boundaries](managed-agents-secure-deployment-risks.md) explains why these settings matter and what they do not protect against. To review and monitor sessions, see [Review and monitor agent sessions](managed-agents-secure-deployment-monitoring.md).
+
+If you use Claude Models on Google Cloud (Anthropic managed), read [Access through Google Cloud IAM](#access-through-google-cloud-iam) before you rely on workspaces to limit access.
 
 The [Claude API skill](../Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code has a `managed-agents-secure` command that checks an agent, its environments, and its vaults against this guide:
 
@@ -55097,6 +55195,33 @@ You cannot add a budget to a session created without one. To change or remove a 
 A budget caps spending, but it does not limit what the agent does before the cap. To keep workloads with different trust levels apart, use separate [workspaces](manage-claude-workspaces.md). Limit each workload to one workspace: where you can, a [Workload Identity Federation](manage-claude-workload-identity-federation.md) rule enabled only in it, otherwise an API key scoped to it. Access to several workspaces lets the workload act in any of them.
 
 See [Session budgets](managed-agents-budgets.md), [Session operations](managed-agents-session-operations.md#archiving-a-session), and [Scheduled deployments](managed-agents-scheduled-deployments.md#managing-deployment-lifecycle).
+
+## Limit where your Claude API keys work
+
+If your requests come from fixed public IP addresses that you control, an organization admin can turn on [IP allowlisting](manage-claude-ip-allowlist.md), which is in beta. [Covered endpoints](manage-claude-ip-allowlist.md#where-the-allowlist-applies), including those for agents, sessions, and vaults, then reject API key and Workload Identity Federation requests from unlisted addresses. This makes a leaked key much harder to use.
+
+The allowlist covers your entire organization and the Claude Console, so the admin must first [add every network your organization uses](manage-claude-ip-allowlist.md#avoid-locking-yourself-out). These are easy to miss:
+
+| Add the addresses of | If they are left out |
+|----|----|
+| Servers that send tool results or approvals | Sessions that wait for them stay paused |
+| [Self-hosted sandbox](managed-agents-self-hosted-sandboxes.md) workers, and the sandboxes they launch | Sessions can [stay queued](managed-agents-self-hosted-sandboxes-operations.md#a-session-stays-queued) or stop making progress |
+| People and scripts that [stop an agent](#set-limits-and-a-way-to-stop) | They cannot interrupt a session, so it keeps running |
+
+Keep these points in mind:
+
+- **Agents:** The allowlist covers your requests, not the agents themselves. A session in a cloud environment has no address to add, even when a scheduled deployment starts it. You still need to [limit the network](#limit-the-network).
+- **Keys in a sandbox:** Do not rely on the allowlist to contain an agent that holds a Claude API key or Claude API access token. [Keep both away from the agent](#keep-credentials-in-vaults), even in a vault.
+- **Platforms:** IP allowlisting is not available on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS.
+
+See [IP allowlisting limitations](manage-claude-ip-allowlist.md#limitations).
+
+## Access through Google Cloud IAM
+
+On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#claude-managed-agents), Google Cloud IAM controls access. Keep these two points in mind:
+
+- **Separating workloads:** An IAM role applies to every workspace in the Google Cloud project. Keep vaults and workloads with different trust levels in separate Google Cloud projects. See [Access on cloud platforms](manage-claude-workspaces.md#access-on-cloud-platforms).
+- **Stopping an agent:** Revoking Google Cloud access does not stop a running session or a scheduled deployment. To stop them, follow the steps in [Set limits and a way to stop](#set-limits-and-a-way-to-stop).
 
 ## Next steps
 
@@ -65076,7 +65201,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 8
+Show all 7
 
 ### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
 
@@ -65087,15 +65212,6 @@ Zoho Mail MCP Server lets AI assistants access and manage emails using natural l
 
 Add Zoho Mail in Claude (opens in new tab)
 
-### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
-
-Anthropic verifiedTrending
-
-Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
-
-
-Add Zoho CRM in Claude (opens in new tab)
-
 ### [Zoho Books](https://www.claude.com/marketplace/connectors/zohobooks)
 
 Anthropic verifiedTrending
@@ -65104,6 +65220,15 @@ Zoho Books MCP Server lets AI assistants access and manage accounting data using
 
 
 Add Zoho Books in Claude (opens in new tab)
+
+### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
+
+Anthropic verifiedTrending
+
+Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
+
+
+Add Zoho CRM in Claude (opens in new tab)
 
 ### [Arca FDA, Trials & PubMed](https://www.claude.com/marketplace/connectors/arca-life-sciences)
 
@@ -65132,23 +65257,14 @@ Build and edit presentations
 
 Add Beautiful.ai MCP in Claude (opens in new tab)
 
-### [VistaPrint](https://www.claude.com/marketplace/connectors/vistaprint)
+### [Orla](https://www.claude.com/marketplace/connectors/orla)
 
 Anthropic verifiedTrending
 
-Create custom printed products
+Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
 
 
-Add VistaPrint in Claude (opens in new tab)
-
-### [WeInc](https://www.claude.com/marketplace/connectors/weinc)
-
-Anthropic verifiedTrending
-
-Publish any website from Claude and make it live: a site for any business, a store, blog, portfolio or event page, on its own address or your own domain.
-
-
-Add WeInc in Claude (opens in new tab)
+Add Orla in Claude (opens in new tab)
 
 ## New connectors
 
@@ -65230,15 +65346,6 @@ Manage your schedule and coordinate meetings effortlessly
 
 Add Google Calendar in Claude (opens in new tab)
 
-### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
-
-Anthropic verified
-
-Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
-
-
-Add Microsoft 365 in Claude (opens in new tab)
-
 ### [Canva](https://www.claude.com/marketplace/connectors/canva)
 
 Anthropic verified
@@ -65247,6 +65354,15 @@ Search, create, autofill, and export Canva designs
 
 
 Add Canva in Claude (opens in new tab)
+
+### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
+
+Anthropic verified
+
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+
+
+Add Microsoft 365 in Claude (opens in new tab)
 
 ### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
@@ -65293,15 +65409,6 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
-### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
-
-Anthropic verifiedTrending
-
-Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
-
-
-Add Zoho CRM in Claude (opens in new tab)
-
 ### [Zoho Books](https://www.claude.com/marketplace/connectors/zohobooks)
 
 Anthropic verifiedTrending
@@ -65310,6 +65417,15 @@ Zoho Books MCP Server lets AI assistants access and manage accounting data using
 
 
 Add Zoho Books in Claude (opens in new tab)
+
+### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
+
+Anthropic verifiedTrending
+
+Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
+
+
+Add Zoho CRM in Claude (opens in new tab)
 
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
@@ -65338,15 +65454,6 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 Add Asana in Claude (opens in new tab)
 
-### [VistaPrint](https://www.claude.com/marketplace/connectors/vistaprint)
-
-Anthropic verifiedTrending
-
-Create custom printed products
-
-
-Add VistaPrint in Claude (opens in new tab)
-
 ### [OpusClip](https://www.claude.com/marketplace/connectors/opusclip)
 
 Anthropic verified
@@ -65374,15 +65481,6 @@ Manage databases, authentication, and storage
 
 Add Supabase in Claude (opens in new tab)
 
-### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
-
-Anthropic verified
-
-Manage your ElevenAgents voice agents in your chat
-
-
-Add ElevenLabs in Claude (opens in new tab)
-
 ### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
 Anthropic verified
@@ -65401,6 +65499,15 @@ The AI notepad for meetings, now in Claude. Ask about your notes, transcripts an
 
 Add Granola in Claude (opens in new tab)
 
+### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
+
+Anthropic verified
+
+Manage your ElevenAgents voice agents in your chat
+
+
+Add ElevenLabs in Claude (opens in new tab)
+
 ### [Box](https://www.claude.com/marketplace/connectors/box)
 
 Anthropic verified
@@ -65410,14 +65517,23 @@ Search, edit and get insights on your Box content
 
 Add Box in Claude (opens in new tab)
 
-### [WeInc](https://www.claude.com/marketplace/connectors/weinc)
+### [VistaPrint](https://www.claude.com/marketplace/connectors/vistaprint)
+
+Anthropic verified
+
+Create custom printed products
+
+
+Add VistaPrint in Claude (opens in new tab)
+
+### [Orla](https://www.claude.com/marketplace/connectors/orla)
 
 Anthropic verifiedTrending
 
-Publish any website from Claude and make it live: a site for any business, a store, blog, portfolio or event page, on its own address or your own domain.
+Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
 
 
-Add WeInc in Claude (opens in new tab)
+Add Orla in Claude (opens in new tab)
 
 View more
 
@@ -66433,9 +66549,9 @@ Announcement
 
 ---
 
-## Data privacy | Claude Platform
+## Rate limits | Claude Platform
 
-Source: https://platform.claude.com/settings/data-privacy
+Source: https://platform.claude.com/usage/limits
 Path: 04-API-Reference/Other/playground.md
 
 # Build on the Claude Platform
@@ -66587,7 +66703,7 @@ Detailed documentation of Claude Opus 5.
 
 
 
-[Claude Sonnet 5 System Card](../../15-Claude-AI-Features/claude-sonnet-5-system-card.md)
+[Claude Sonnet 5 System Card](../../19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md)
 
 Detailed documentation of Claude Sonnet 5.
 
@@ -66647,7 +66763,7 @@ Detailed documentation of Claude Sonnet 4.5.
 
 
 
-[Claude Opus 4.1 System Card](../../19-Reference/updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md)
+[Claude Opus 4.1 System Card](../../15-Claude-AI-Features/claude-opus-4-1-system-card.md)
 
 Detailed documentation of Claude Opus 4.1.
 

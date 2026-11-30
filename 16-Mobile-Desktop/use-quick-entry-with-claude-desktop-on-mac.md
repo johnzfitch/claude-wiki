@@ -2,7 +2,7 @@
 title: "Use quick entry with Claude Desktop on Mac | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-29T06:23:26Z"
+fetched_at: "2026-11-30T06:32:05Z"
 tags: ["desktop"]
 ---
 

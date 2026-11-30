@@ -2,7 +2,7 @@
 title: "Stripe Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/stripe"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:16Z"
+fetched_at: "2026-11-30T06:32:50Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 
@@ -88,6 +88,23 @@ MacVicar frames the opportunity in four quadrants: humans only, humans with agen
 
 For now, Stripe continues learning what works across its suite of AI tools. The investment in broad enablement, secure deployment, and developer education has created a foundation for whatever comes next in this fast-moving space.
 
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

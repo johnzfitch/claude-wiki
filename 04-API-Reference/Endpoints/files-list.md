@@ -2,7 +2,7 @@
 title: "List Files - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/files/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-23T06:25:46Z"
+fetched_at: "2026-11-30T06:31:17Z"
 tags: ["api"]
 ---
 

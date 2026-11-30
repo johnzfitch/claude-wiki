@@ -2,11 +2,13 @@
 title: "What is the Pro plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:24:10Z"
+fetched_at: "2026-11-30T06:31:21Z"
 tags: ["billing"]
 ---
 
 # What is the Pro plan?
+
+October 30, 2026
 
 
 This article is about paid Pro plans for individual consumers. If you're part of an organization looking to use Claude with your team, refer to **[Team and Enterprise Plans](https://support.claude.com/en/collections/9387370-team-and-enterprise-plans)**.

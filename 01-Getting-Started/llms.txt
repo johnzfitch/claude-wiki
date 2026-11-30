@@ -717,6 +717,8 @@ Path: 01-Getting-Started/getting-started-with-claude.md
 
 # Get started with Claude
 
+October 30, 2026
+
 
 ## What is Claude?
 

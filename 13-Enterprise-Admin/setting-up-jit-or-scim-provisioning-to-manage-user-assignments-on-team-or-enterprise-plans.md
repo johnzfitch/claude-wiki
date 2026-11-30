@@ -2,7 +2,7 @@
 title: "Set up JIT or SCIM provisioning | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning-to-manage-user-assignments-on-team-or-enterprise-plans"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-29T06:23:28Z"
+fetched_at: "2026-11-30T06:32:08Z"
 tags: ["enterprise"]
 ---
 

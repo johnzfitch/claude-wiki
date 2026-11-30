@@ -2,11 +2,13 @@
 title: "How to gift a Claude subscription | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12938627-how-to-gift-a-claude-subscription"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:46Z"
+fetched_at: "2026-11-30T06:31:00Z"
 tags: ["billing"]
 ---
 
 # How to gift a Claude subscription
+
+October 30, 2026
 
 
 **Important:** Gift subscriptions are currently unavailable to purchase. This applies to all accounts, so there’s nothing you need to fix on your end. We don’t have a date to share yet for when purchasing will be available again.

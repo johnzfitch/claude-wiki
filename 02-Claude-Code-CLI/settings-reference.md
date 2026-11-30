@@ -2,8 +2,8 @@
 title: "All settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:26Z"
-last_modified: "Sun, 29 Nov 2026 01:32:10 GMT"
+fetched_at: "2026-11-30T06:30:11Z"
+last_modified: "Mon, 30 Nov 2026 04:47:45 GMT"
 tags: ["agents", "authentication", "claude-code", "desktop", "enterprise", "git", "hooks", "mcp"]
 ---
 
@@ -94,7 +94,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`disabledMcpjsonServers`](#disabledmcpjsonservers) | Reject specific servers from a project’s [`.mcp.json`](../06-MCP-Tools/General/mcp.md#project-scope) | MCP | Any file |
 | [`disableMobileSimulatorTools`](#disablemobilesimulatortools) | Block Claude’s tools in the [desktop](../16-Mobile-Desktop/desktop.md) iOS Simulator pane | Tools | Managed |
 | [`disableRemoteControl`](#disableremotecontrol) | Turn off [Remote Control](remote-control.md) everywhere it can start | Remote, desktop, and notifications | Any file |
-| [`disableRemotePreviewScripts`](#disableremotepreviewscripts) | Turn off scripts in the Browser pane’s HTML previews in the [desktop](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) app’s SSH and WSL sessions | Remote, desktop, and notifications | Managed |
+| [`disableRemotePreviewScripts`](#disableremotepreviewscripts) | Turn off scripts in HTML files that people open in the [desktop](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) app’s SSH and WSL sessions | Remote, desktop, and notifications | Managed |
 | [`disableSideloadFlags`](#disablesideloadflags) | Reject the CLI flags that sideload [plugins](../08-Plugins-Skills/plugins.md), [subagents](../09-Agents-Patterns/sub-agents.md), and [MCP servers](../06-MCP-Tools/General/mcp.md) | Enterprise and managed settings | Managed |
 | [`disableSkillShellExecution`](#disableskillshellexecution) | Stop [skills](../08-Plugins-Skills/skills.md) and custom commands from running inline shell | Plugins and skills | Any file |
 | [`disableWorkflows`](#disableworkflows) | Turn [dynamic workflows](workflows.md) off for everyone; use `enableWorkflows` for yourself | Hooks and automation | Any file |
@@ -5218,11 +5218,11 @@ settings.json
 
 ### [](#disableremotepreviewscripts)`disableRemotePreviewScripts`
 
-Keep scripts from running when people [preview an HTML file](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) in the desktop app’s Browser pane from an SSH or WSL session. External browsing in that pane is unaffected. The desktop app reads this key; the terminal CLI ignores it. Requires Claude Desktop v5.1231.0 or later. Earlier versions ignore the key: to stop the scripts there, also set [`disableBrowserExternalNavigation`](#disablebrowserexternalnavigation), which turns off external browsing too.
+Keep scripts from running when people [open an HTML file](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) in an SSH or WSL session, in the desktop app’s Browser pane or [**Files** pane](../16-Mobile-Desktop/desktop.md#open-and-edit-files). With the key set to `true`, the file pane shows the file as code. External browsing in the Browser pane is unaffected. The desktop app reads this key; the terminal CLI ignores it. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane. To stop scripts in the Browser pane’s HTML previews on versions before v5.1231.0, also set [`disableBrowserExternalNavigation`](#disablebrowserexternalnavigation), which turns off external browsing too.
 
 - **Scope**: [`Managed`](#scopes). The desktop app doesn’t read the key from the remote machine or the WSL distribution.
 - **Type**: Boolean; only the JSON Boolean `true` takes effect
-  - `true`: in SSH and WSL sessions, HTML previews in the Browser pane don’t run scripts
+  - `true`: in SSH and WSL sessions, HTML previews in the Browser pane don’t run scripts. The file pane opens those sessions’ HTML files as code.
   - `false`: the key doesn’t turn scripts off
 - **Default**: unset, so the key has no effect
 
@@ -5544,7 +5544,7 @@ Restrict which kind of account people can log in with: `"claudeai"` for claude.a
 - **Scope**: [`Any file`](#scopes). Claude Code honors `"gateway"` from the same sources as [`forceLoginGatewayUrl`](#forcelogingatewayurl) and treats it as unset everywhere else.
 - **Type**: string, one of:
   - `"claudeai"`: claude.ai sign-in
-  - `"console"`: Claude Console sign-in
+  - `"console"`: Claude Console sign-in. For Claude Desktop’s own sign-in, see [Restrict sign-in to Claude Console](../16-Mobile-Desktop/desktop.md#restrict-sign-in-to-claude-console).
   - `"gateway"`: Claude Code sends people to a cloud gateway instead of a first-party login
 - **Default**: unset, so people pick a login method
 
@@ -5755,7 +5755,7 @@ Any other value leaves Claude’s tools on, and a non-empty string that isn’t 
 
 ### [](#disablebrowserexternalnavigation)`disableBrowserExternalNavigation`
 
-Turn off external browsing in the desktop app’s [Browser pane](../16-Mobile-Desktop/desktop.md#browse-external-sites) for people and Claude alike. Localhost dev server previews keep working. The Browser pane’s HTML previews in SSH and WSL sessions still open, but they [don’t run scripts](../16-Mobile-Desktop/desktop.md#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). The desktop app reads this key; the terminal CLI ignores it.
+Turn off external browsing in the desktop app’s [Browser pane](../16-Mobile-Desktop/desktop.md#browse-external-sites) for people and Claude alike. Localhost dev server previews keep working. The Browser pane’s HTML previews in SSH and WSL sessions still open, but they [don’t run scripts](../16-Mobile-Desktop/desktop.md#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). The desktop app reads this key; the terminal CLI ignores it. With the key set to `true`, in SSH and WSL sessions, the [**Files** pane](../16-Mobile-Desktop/desktop.md#open-and-edit-files) opens HTML files as code, which requires Claude Desktop v7.37095.0 or later.
 
 - **Scope**: [`Managed`](#scopes)
 - **Type**: Boolean; only the JSON Boolean `true` takes effect

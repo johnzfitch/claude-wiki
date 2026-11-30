@@ -2,11 +2,13 @@
 title: "How do I change the email address associated with my account? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8452276-how-do-i-change-the-email-address-associated-with-my-account"
 category: "21-Account-Support"
-fetched_at: "2026-11-29T06:23:37Z"
+fetched_at: "2026-11-30T06:31:43Z"
 tags: ["account"]
 ---
 
 # How do I change the email address associated with my account?
+
+October 30, 2026
 
 
 It's not possible to change the email address associated with your Claude account at this time. When creating an account, please make sure you use an email you'll have long-term access to.

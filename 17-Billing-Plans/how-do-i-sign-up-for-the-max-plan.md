@@ -2,11 +2,13 @@
 title: "How do I sign up for the Max plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11049752-how-do-i-sign-up-for-the-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:05Z"
+fetched_at: "2026-11-30T06:31:07Z"
 tags: ["billing"]
 ---
 
 # How do I sign up for the Max plan?
+
+October 30, 2026
 
 
 This article applies to individual consumers signing up for paid Max plans. If you're part of an organization looking to use Claude with your team, refer to **[Team and Enterprise plans](https://support.claude.com/en/collections/9387370-team-and-enterprise-plans)**.

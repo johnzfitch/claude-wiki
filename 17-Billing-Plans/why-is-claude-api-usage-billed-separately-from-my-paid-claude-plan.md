@@ -2,11 +2,13 @@
 title: "Why is Claude API usage billed separately from my paid Claude plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9876003-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:24:10Z"
+fetched_at: "2026-11-30T06:31:59Z"
 tags: ["api", "billing"]
 ---
 
 # Why is Claude API usage billed separately from my paid Claude plan?
+
+October 30, 2026
 
 
 Claude paid plans and the Claude Console are separate products designed for different purposes:

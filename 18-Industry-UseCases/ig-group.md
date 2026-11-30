@@ -2,7 +2,7 @@
 title: "IG Group Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ig-group"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:49Z"
+fetched_at: "2026-11-30T06:33:11Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -91,6 +91,23 @@ IG Group’s AI implementation provides a blueprint for continued innovation in 
 Their partnership with Anthropic remains foundational to this success. Pirog notes, “Anthropic is the only generative AI company that delivered on time, all the time. For our organization driving business transformation, having a reliable partner is priceless.”
 
 As IG Group evolves their AI strategy, they’re focused on empowering teams to work smarter—enhancing collaboration, innovation, and value delivery. In an industry where speed, accuracy, and insight define competitive advantage, IG Group demonstrates how AI can help financial services firms not just adapt to change, but lead it.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

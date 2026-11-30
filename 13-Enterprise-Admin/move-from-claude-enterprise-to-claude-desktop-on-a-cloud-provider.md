@@ -2,7 +2,7 @@
 title: "Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-29T06:24:01Z"
+fetched_at: "2026-11-30T06:31:51Z"
 tags: ["desktop", "enterprise"]
 ---
 

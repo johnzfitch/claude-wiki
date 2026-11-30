@@ -2,7 +2,8 @@
 title: "Palo Alto Networks Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/palo-alto-networks"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:26Z"
+fetched_at: "2026-11-30T06:32:13Z"
+last_modified: "Mon, 30 Nov 2026 06:21:02 GMT"
 tags: ["api", "case-studies", "security"]
 ---
 

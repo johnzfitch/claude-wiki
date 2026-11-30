@@ -2,7 +2,7 @@
 title: "Tahoe Lead Removal Project Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tahoe-lead-removal-project"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:17Z"
+fetched_at: "2026-11-30T06:32:51Z"
 tags: ["case-studies", "enterprise", "search"]
 ---
 
@@ -84,6 +84,23 @@ The success of the Tahoe Lead Removal Project with Claude points to a shift in h
 “Claude transforms your ability to quickly develop expertise on complex issues,” said Dreyer. “For those curious about environmental challenges, these AI tools make sophisticated analysis accessible.” This capability allows communities to move beyond emotional appeals to data-driven advocacy, transforming them from protesters into informed stakeholders who can propose viable solutions.
 
 The project’s methodology—using Claude to synthesize historical documents, regulatory requirements, and technical specifications—creates a replicable framework for other communities. “Instead of getting mad, get involved,” said Dreyer. When communities can match corporate expertise with AI-enabled research, environmental challenges become opportunities for collaborative problem-solving rather than prolonged adversarial battles.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

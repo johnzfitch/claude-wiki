@@ -2,7 +2,7 @@
 title: "Caylent Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/caylent"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:40Z"
+fetched_at: "2026-11-30T06:33:03Z"
 tags: ["agents", "case-studies", "sdk"]
 ---
 
@@ -97,6 +97,23 @@ A software asset management company brought a smaller version of the same proble
 The architecture reaches past migration too: in Accelerate for Agentic Cloud Operations, Caylent’s new managed services offering, Claude on Amazon Bedrock AgentCore expedites 70% of remediation work and has cut mean time to resolution by 40%, while Caylent’s engineers focus on the work that moves the business forward.
 
 Caylent’s newest practice is Claude-powered from day one: in April 2026, the company launched ACE, its Anthropic Consulting and Engineering practice, advancing its role as a Preferred Services Partner in the Claude Partner Network. Forward-deployed teams embed inside customer organizations to build the integrations and internal capabilities that make AI adoption stick. Every stage of the engagement runs on Claude Code, and DevBench is now available to ACE customers. Demand for that work is concentrating among software-intensive enterprises, and the team sees the question changing: “They have stopped asking whether AI belongs in the software development lifecycle and started asking how to operationalize it.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761192-preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect-against-distillation"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-29T06:23:29Z"
+fetched_at: "2026-11-30T06:31:34Z"
 tags: ["api"]
 ---
 

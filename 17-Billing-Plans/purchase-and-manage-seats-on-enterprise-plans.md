@@ -2,7 +2,7 @@
 title: "Purchase and manage seats on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:29Z"
+fetched_at: "2026-11-30T06:32:09Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 

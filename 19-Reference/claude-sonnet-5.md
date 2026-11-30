@@ -151,7 +151,7 @@ We did not deliberately train Sonnet 5 on cybersecurity tasks. It can perform so
 
 Since Sonnet 5 is somewhat stronger than its predecessor on these tasks, we’ve launched it with cyber safeguards enabled by default. These [safeguards](../21-Account-Support/real-time-cyber-safeguards-on-claude.md)—which detect and block dangerous cyber usage in real time—are the same as those present in Claude Opus 4.7 and 4.8 (because we judged that the overall level of cybersecurity risk from Sonnet 5 was low, the safeguards are less strict than those launched with Fable 5, which block a much wider range of cybersecurity tasks).^([^1])
 
-Our full assessment of Sonnet 5 across many safety and capability evaluations is reported in the [Claude Sonnet 5 System Card](../15-Claude-AI-Features/claude-sonnet-5-system-card.md).
+Our full assessment of Sonnet 5 across many safety and capability evaluations is reported in the [Claude Sonnet 5 System Card](added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md).
 
 ## Availability and pricing
 

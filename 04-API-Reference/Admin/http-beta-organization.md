@@ -2,7 +2,7 @@
 title: "Organization - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:25:51Z"
+fetched_at: "2026-11-30T06:30:58Z"
 tags: ["api"]
 ---
 
@@ -28,6 +28,42 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 Retrieve information about the organization associated with the authenticated API key.
 
 ##### Models
+
+
+
+BetaApprovalRequiredErrorDetails object{ error_code, field }
+
+
+
+error_code: "approval_required"
+
+
+
+field: string
+
+
+
+The request field that needs the approval.
+
+
+
+BetaAuthorizationCheckUnavailableErrorDetails object{ error_code }
+
+
+
+error_code: "authorization_check_unavailable"
+
+
+
+
+
+BetaHumanReviewNotAvailableErrorDetails object{ error_code }
+
+
+
+error_code: "human_review_not_available"
+
+
 
 
 
@@ -62,6 +98,16 @@ name: string
 
 
 Name of the Organization.
+
+
+
+BetaOrganizationNotEligibleErrorDetails object{ error_code }
+
+
+
+error_code: "organization_not_eligible"
+
+
 
 
 
@@ -104,6 +150,86 @@ One of the following:
 
 
 "user"
+
+
+
+##### Errors
+
+
+
+"approval_required"⁠HTTP status 400
+
+
+
+Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
+
+
+
+details: [BetaApprovalRequiredErrorDetails](platform-claude-com-http-beta-organization.md#beta_approval_required_error_details) { error_code, field }
+
+
+
+error_code: "approval_required"
+
+
+
+field: string
+
+
+
+The request field that needs the approval.
+
+
+
+"human_review_not_available"⁠HTTP status 400
+
+
+
+Human review can't be set as requested on this Workspace, so the request changed nothing. The error's `message` says what to do instead.
+
+
+
+details: [BetaHumanReviewNotAvailableErrorDetails](platform-claude-com-http-beta-organization.md#beta_human_review_not_available_error_details) { error_code }
+
+
+
+error_code: "human_review_not_available"
+
+
+
+
+
+"organization_not_eligible"⁠HTTP status 400
+
+
+
+The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+
+
+details: [BetaOrganizationNotEligibleErrorDetails](platform-claude-com-http-beta-organization.md#beta_organization_not_eligible_error_details) { error_code }
+
+
+
+error_code: "organization_not_eligible"
+
+
+
+
+
+"authorization_check_unavailable"⁠HTTP status 503
+
+
+
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+
+
+
+details: [BetaAuthorizationCheckUnavailableErrorDetails](platform-claude-com-http-beta-organization.md#beta_authorization_check_unavailable_error_details) { error_code }
+
+
+
+error_code: "authorization_check_unavailable"
 
 
 
@@ -322,6 +448,56 @@ Delete a pending invite.
 DELETE/v1/organizations/service_accounts/{service_account_id}/workspaces/{workspace_id}
 
 **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](../Other/manage-claude-wif-admin-api.md).
+
+#### Organization[External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage)
+
+##### [Create External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/create)
+
+POST/v1/organizations/external_storage
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Register a bucket in the organization's own cloud account. It is saved as `pending_configuration` and verified when activated.
+
+##### [List External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/list)
+
+GET/v1/organizations/external_storage
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List the organization's External Storage, newest first.
+
+##### [Get External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/retrieve)
+
+GET/v1/organizations/external_storage/{external_storage_id}
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Get one External Storage in the organization.
+
+##### [Update External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/update)
+
+POST/v1/organizations/external_storage/{external_storage_id}
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Rename External Storage or clear its name, in any status.
+
+##### [Delete External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/delete)
+
+DELETE/v1/organizations/external_storage/{external_storage_id}
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Delete External Storage. Storage that is pending configuration, available, or active but never attached is deleted at once, unless an Enterprise Frontier Safeguards workspace policy lists it. Other storage gets a 400 that says what to do next. On `draining` storage that 400 can mean this delete started a removal that can't be undone. To check, get the storage: if `status.removal_started` is true, delete it again later to finish.
+
+##### [Activate External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/activate)
+
+POST/v1/organizations/external_storage/{external_storage_id}/activate
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Verify pending External Storage and make it available. Storage that is already available, active or draining comes back unchanged, without any check.
 
 #### Organization[Users](https://platform.claude.com/docs/en/api/http/beta/organization/users)
 
@@ -903,7 +1079,7 @@ Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
-Download one version's `.zip` archive, exactly as stored. Each download of a Plugin from a member's personal plugin marketplace is recorded on the Compliance API activity feed.
+Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed.
 
 #### OrganizationPlugins[Installation Settings](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/installation_settings)
 

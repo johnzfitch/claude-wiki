@@ -2,11 +2,13 @@
 title: "Use plugins in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837440-use-plugins-in-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:30Z"
+fetched_at: "2026-11-30T06:32:11Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 
 # Use plugins in Claude
+
+October 30, 2026
 
 
 Plugins are available to all paid plans (Pro, Max, Ultra, Team, Enterprise).

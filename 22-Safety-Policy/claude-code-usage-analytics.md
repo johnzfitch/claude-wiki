@@ -2,11 +2,13 @@
 title: "Claude Code usage analytics | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12157520-claude-code-usage-analytics"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-29T06:23:41Z"
+fetched_at: "2026-11-30T06:30:56Z"
 tags: ["claude-code", "safety"]
 ---
 
 # Claude Code usage analytics
+
+October 30, 2026
 
 
 This feature allows Console users and owners of Team and Enterprise plans to monitor how their organization uses Claude Code, tracking productivity metrics and adoption patterns across teams.

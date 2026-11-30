@@ -2,7 +2,7 @@
 title: "Get Tunnel - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:25:57Z"
+fetched_at: "2026-11-30T06:30:32Z"
 tags: ["api"]
 ---
 
@@ -252,6 +252,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 

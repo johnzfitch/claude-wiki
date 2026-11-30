@@ -2,11 +2,13 @@
 title: "Use research on Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11088861-using-research-on-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:20Z"
+fetched_at: "2026-11-30T06:31:58Z"
 tags: ["claude-ai", "search"]
 ---
 
 # Use research on Claude
+
+October 30, 2026
 
 
 With research, Claude investigates your question in depth. It runs multiple searches that build on each other and decides what to look into next based on what it finds. It explores different angles of your question and works through open questions systematically.

@@ -2,7 +2,7 @@
 title: "B ·B ≤ ·# UK (C0 ) ≤ ·5 d−1 m = 5 d−1 (1+o(1))."
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/6c28f488d07644c212e352014108c8ed23cc7f76.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:33Z"
+fetched_at: "2026-11-30T06:32:03Z"
 tags: ["news-research"]
 ---
 

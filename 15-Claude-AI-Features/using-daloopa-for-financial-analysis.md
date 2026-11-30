@@ -2,7 +2,7 @@
 title: "Using Daloopa for financial analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220011-using-daloopa-for-financial-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:12Z"
+fetched_at: "2026-11-30T06:31:14Z"
 tags: ["claude-ai"]
 ---
 

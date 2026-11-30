@@ -2,7 +2,7 @@
 title: "Chatbase Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/chatbase"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:56Z"
+fetched_at: "2026-11-30T06:32:28Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -66,6 +66,23 @@ The platform helps support teams identify and address issues more efficiently. M
 ## Reimagining customer service with AI
 
 While AI continues to transform customer service, Chatbase recognizes that human connection remains essential. They’re streamlining their human-in-the-loop approach to enable efficient oversight through simple one-click confirmations. They’re developing more sophisticated ways to evaluate and optimize AI interactions through their collaboration with Anthropic. As Elsaid notes, “You need humans for the human aspect. Customers want to know there is a human on the other side they can reach if they need to.” This balanced approach—combining AI capabilities with human insight—points toward a future where technology enhances rather than replaces meaningful customer relationships.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

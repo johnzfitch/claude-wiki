@@ -2,7 +2,7 @@
 title: "Invite members to the Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13443764-invite-members-to-the-claude-console"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-29T06:23:29Z"
+fetched_at: "2026-11-30T06:32:09Z"
 tags: ["api"]
 ---
 

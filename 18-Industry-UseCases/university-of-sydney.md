@@ -525,7 +525,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](customers.md)
+  [Customer stories](claude-com-customers.md)
   Customer stories
 
 - Engineering at Anthropic

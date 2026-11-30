@@ -2,7 +2,7 @@
 title: "Verify Access Transparency events with the transparency log - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/access-transparency-log"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-23T06:25:41Z"
+fetched_at: "2026-11-30T06:30:50Z"
 tags: ["api"]
 ---
 

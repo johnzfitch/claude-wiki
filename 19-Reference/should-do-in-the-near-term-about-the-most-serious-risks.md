@@ -2,7 +2,7 @@
 title: "should do in the near term about the most serious risks"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:24Z"
+fetched_at: "2026-11-30T06:32:49Z"
 tags: ["news-research"]
 ---
 

@@ -879,7 +879,7 @@ Claude Ship
 
 ## Claude for Microsoft 365 | Claude by Anthropic
 
-Source: https://www.claude.com/claude-for-powerpoint
+Source: https://www.claude.com/claude-for-excel
 Path: 14-Connectors/claude-for-excel.md
 
 # Claude for Microsoft 365
@@ -3868,6 +3868,8 @@ Source: https://support.claude.com/en/articles/16951679-use-claude-in-google-doc
 Path: 14-Connectors/use-claude-in-google-docs-sheets-and-slides.md
 
 # Use Claude in Google Docs, Sheets, and Slides
+
+October 30, 2026
 
 
 Claude for Google Workspace adds a Claude sidebar to Google Docs, Google Sheets, and Google Slides. Claude reads the file you have open and edits it directly, so you can draft, analyze, restructure, and restyle without copying content back and forth.

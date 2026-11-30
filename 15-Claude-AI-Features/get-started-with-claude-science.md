@@ -2,11 +2,13 @@
 title: "Get started with Claude Science | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16563838-get-started-with-claude-science"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:24:00Z"
+fetched_at: "2026-11-30T06:31:13Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Science
+
+October 30, 2026
 
 
 Claude Science is Anthropic's desktop app for scientific research, currently in beta.

@@ -2,7 +2,7 @@
 title: "Claude Code model configuration | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11940350-claude-code-model-configuration"
 category: "20-Models"
-fetched_at: "2026-11-29T06:23:23Z"
+fetched_at: "2026-11-30T06:32:01Z"
 tags: ["claude-code", "models"]
 ---
 

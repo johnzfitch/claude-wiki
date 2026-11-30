@@ -2,7 +2,7 @@
 title: "Get started with Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13345190-getting-started-with-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:28Z"
+fetched_at: "2026-11-30T06:32:08Z"
 tags: ["claude-ai", "plugins", "security"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Share and unshare chats | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10593882-sharing-and-unsharing-chats"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:27Z"
+fetched_at: "2026-11-30T06:31:25Z"
 tags: ["claude-ai"]
 ---
 

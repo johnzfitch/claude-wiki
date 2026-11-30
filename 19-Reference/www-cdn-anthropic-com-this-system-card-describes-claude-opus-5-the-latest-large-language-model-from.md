@@ -1,8 +1,8 @@
 ---
 title: "This system card describes Claude Opus 5, the latest large language model from…"
-source_url: "https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf"
+source_url: "https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%2520Opus%25205%2520System%2520Card.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:28Z"
+fetched_at: "2026-11-30T06:32:46Z"
 tags: ["news-research"]
 ---
 

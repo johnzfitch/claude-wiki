@@ -2,7 +2,7 @@
 title: "Set up OpenTelemetry with the Claude API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry/api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-23T06:25:45Z"
+fetched_at: "2026-11-30T06:30:50Z"
 tags: ["api"]
 ---
 

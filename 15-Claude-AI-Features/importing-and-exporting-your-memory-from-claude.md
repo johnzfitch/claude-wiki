@@ -2,7 +2,7 @@
 title: "Import and export your memory from Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:33Z"
+fetched_at: "2026-11-30T06:31:30Z"
 tags: ["claude-ai"]
 ---
 

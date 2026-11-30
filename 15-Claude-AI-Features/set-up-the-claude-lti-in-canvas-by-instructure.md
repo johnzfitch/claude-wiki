@@ -2,7 +2,7 @@
 title: "Set up the Claude LTI in Canvas by Instructure | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11725453-set-up-the-claude-lti-in-canvas-by-instructure"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:22Z"
+fetched_at: "2026-11-30T06:32:00Z"
 tags: ["claude-ai"]
 ---
 

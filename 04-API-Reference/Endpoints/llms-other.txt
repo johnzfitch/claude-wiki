@@ -20360,7 +20360,7 @@ The span has the [session attributes](#session-attributes). The SDK span also ha
 - **Parent:** The span that is current in the application when the environment worker or the work poller gets the work item, or none if no span is current. In `ant beta:worker poll`, the span is a root span.
 - **Children:** The spans for the requests that the environment worker sends while it handles the work item and the [tool span](#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) for each tool that it runs for the work item.
 
-The environment worker and the work poller are the [SDK helpers](../Other/managed-agents-self-hosted-sandboxes.md#sdk-helpers) that claim work items in a self-hosted sandbox. They emit one `anthropic.environment.work` span for each work item, from when a poll returns the work item until its handling ends.
+The environment worker and the work poller are the [SDK helpers](../Other/managed-agents-self-hosted-sandboxes-reference.md#sdk-helpers) that claim work items in a self-hosted sandbox. They emit one `anthropic.environment.work` span for each work item, from when a poll returns the work item until its handling ends.
 
 [TABLE]
 
@@ -29464,7 +29464,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles/{user_profile_id}/action_urls
 
-Create Action URL
+Create a link that sends the profile's end customer to the Verification Portal.
+
+See [Send an end customer a link to the Verification Portal](../Other/manage-claude-user-profiles-verification-portal.md) for when to create the link and what the end customer sees.
 
 ##### Path parameters
 
@@ -29628,6 +29630,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles/{user_profile_id}/action_urls
 
+Create a link that sends the profile's end customer to the Verification Portal.
+
 ##### Models
 
 
@@ -29718,7 +29722,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles
 
-Create User Profile
+Register one of your end customers and get the ID to send on the requests you make for them.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md#create-a-profile-for-each-end-customer) for what to send.
 
 ##### Headers
 
@@ -29954,7 +29960,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 DELETE/v1/user_profiles/{user_profile_id}
 
-Delete User Profile
+Delete a user profile, for example when the end customer closes their account.
+
+Stop sending the profile's ID first. See the [User profiles guide](../Other/manage-claude-user-profiles.md#delete-a-profile) for what happens after a delete.
 
 ##### Path parameters
 
@@ -30073,7 +30081,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/user_profiles
 
-List User Profiles
+List the user profiles in your organization, newest first by default.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md) for how to set up and manage profiles.
 
 ##### Query parameters
 
@@ -30537,7 +30547,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/user_profiles/{user_profile_id}
 
-Get User Profile
+Get a user profile by ID to check the details stored for it.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md) for how to set up and manage profiles.
 
 ##### Path parameters
 
@@ -30719,7 +30731,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles/{user_profile_id}
 
-Update User Profile
+Change the details of a user profile, leaving the fields that you don't send as they are.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md#update-a-profile) for how each field is updated.
 
 ##### Path parameters
 
@@ -30954,25 +30968,37 @@ API version 2026-10-21
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
+Register the end customers that your platform serves, so each request can name who it's for. To get started, see the [User profiles guide](../Other/manage-claude-user-profiles.md).
+
 ##### [Create User Profile](https://platform.claude.com/docs/en/api/http/user_profiles/create)
 
 POST/v1/user_profiles
+
+Register one of your end customers and get the ID to send on the requests you make for them.
 
 ##### [List User Profiles](https://platform.claude.com/docs/en/api/http/user_profiles/list)
 
 GET/v1/user_profiles
 
+List the user profiles in your organization, newest first by default.
+
 ##### [Get User Profile](https://platform.claude.com/docs/en/api/http/user_profiles/retrieve)
 
 GET/v1/user_profiles/{user_profile_id}
+
+Get a user profile by ID to check the details stored for it.
 
 ##### [Update User Profile](https://platform.claude.com/docs/en/api/http/user_profiles/update)
 
 POST/v1/user_profiles/{user_profile_id}
 
+Change the details of a user profile, leaving the fields that you don't send as they are.
+
 ##### [Delete User Profile](https://platform.claude.com/docs/en/api/http/user_profiles/delete)
 
 DELETE/v1/user_profiles/{user_profile_id}
+
+Delete a user profile, for example when the end customer closes their account.
 
 ##### Models
 
@@ -31597,6 +31623,8 @@ error_code: "user_profile_not_billable"
 ##### [Create Action URL](https://platform.claude.com/docs/en/api/http/user_profiles/action_urls/create)
 
 POST/v1/user_profiles/{user_profile_id}/action_urls
+
+Create a link that sends the profile's end customer to the Verification Portal.
 
 ---
 

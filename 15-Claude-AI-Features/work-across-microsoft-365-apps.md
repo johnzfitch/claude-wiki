@@ -2,8 +2,8 @@
 title: "Work across M365 apps - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/13892150-work-across-apps-with-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:30Z"
-last_modified: "Sat, 28 Nov 2026 19:03:44 GMT"
+fetched_at: "2026-11-30T06:32:11Z"
+last_modified: "Mon, 30 Nov 2026 01:15:11 GMT"
 tags: ["claude-ai", "skills"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Delete User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/delete"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-22T06:26:21Z"
+fetched_at: "2026-11-30T06:30:47Z"
 tags: ["api"]
 ---
 
@@ -27,7 +27,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 DELETE/v1/user_profiles/{user_profile_id}
 
-Delete User Profile
+Delete a user profile, for example when the end customer closes their account.
+
+Stop sending the profile's ID first. See the [User profiles guide](../Other/manage-claude-user-profiles.md#delete-a-profile) for what happens after a delete.
 
 ##### Path parameters
 

@@ -2,11 +2,13 @@
 title: "Retrieval augmented generation (RAG) for projects | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:37Z"
+fetched_at: "2026-11-30T06:30:53Z"
 tags: ["claude-ai", "rag"]
 ---
 
 # Retrieval augmented generation (RAG) for projects
+
+October 30, 2026
 
 
 RAG for projects is available on paid plans (Pro, Max, Ultra, Team, and Enterprise).

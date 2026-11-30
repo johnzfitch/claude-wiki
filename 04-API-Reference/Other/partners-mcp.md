@@ -2,7 +2,7 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-29T06:25:09Z"
+fetched_at: "2026-11-30T06:33:29Z"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -213,7 +213,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 8
+Show all 7
 
 ### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
 
@@ -224,15 +224,6 @@ Zoho Mail MCP Server lets AI assistants access and manage emails using natural l
 
 Add Zoho Mail in Claude (opens in new tab)
 
-### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
-
-Anthropic verifiedTrending
-
-Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
-
-
-Add Zoho CRM in Claude (opens in new tab)
-
 ### [Zoho Books](https://www.claude.com/marketplace/connectors/zohobooks)
 
 Anthropic verifiedTrending
@@ -241,6 +232,15 @@ Zoho Books MCP Server lets AI assistants access and manage accounting data using
 
 
 Add Zoho Books in Claude (opens in new tab)
+
+### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
+
+Anthropic verifiedTrending
+
+Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
+
+
+Add Zoho CRM in Claude (opens in new tab)
 
 ### [Arca FDA, Trials & PubMed](https://www.claude.com/marketplace/connectors/arca-life-sciences)
 
@@ -269,23 +269,14 @@ Build and edit presentations
 
 Add Beautiful.ai MCP in Claude (opens in new tab)
 
-### [VistaPrint](https://www.claude.com/marketplace/connectors/vistaprint)
+### [Orla](https://www.claude.com/marketplace/connectors/orla)
 
 Anthropic verifiedTrending
 
-Create custom printed products
+Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
 
 
-Add VistaPrint in Claude (opens in new tab)
-
-### [WeInc](https://www.claude.com/marketplace/connectors/weinc)
-
-Anthropic verifiedTrending
-
-Publish any website from Claude and make it live: a site for any business, a store, blog, portfolio or event page, on its own address or your own domain.
-
-
-Add WeInc in Claude (opens in new tab)
+Add Orla in Claude (opens in new tab)
 
 ## New connectors
 
@@ -367,15 +358,6 @@ Manage your schedule and coordinate meetings effortlessly
 
 Add Google Calendar in Claude (opens in new tab)
 
-### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
-
-Anthropic verified
-
-Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
-
-
-Add Microsoft 365 in Claude (opens in new tab)
-
 ### [Canva](https://www.claude.com/marketplace/connectors/canva)
 
 Anthropic verified
@@ -384,6 +366,15 @@ Search, create, autofill, and export Canva designs
 
 
 Add Canva in Claude (opens in new tab)
+
+### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
+
+Anthropic verified
+
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+
+
+Add Microsoft 365 in Claude (opens in new tab)
 
 ### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
@@ -430,15 +421,6 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
-### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
-
-Anthropic verifiedTrending
-
-Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
-
-
-Add Zoho CRM in Claude (opens in new tab)
-
 ### [Zoho Books](https://www.claude.com/marketplace/connectors/zohobooks)
 
 Anthropic verifiedTrending
@@ -447,6 +429,15 @@ Zoho Books MCP Server lets AI assistants access and manage accounting data using
 
 
 Add Zoho Books in Claude (opens in new tab)
+
+### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
+
+Anthropic verifiedTrending
+
+Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
+
+
+Add Zoho CRM in Claude (opens in new tab)
 
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
@@ -475,15 +466,6 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 Add Asana in Claude (opens in new tab)
 
-### [VistaPrint](https://www.claude.com/marketplace/connectors/vistaprint)
-
-Anthropic verifiedTrending
-
-Create custom printed products
-
-
-Add VistaPrint in Claude (opens in new tab)
-
 ### [OpusClip](https://www.claude.com/marketplace/connectors/opusclip)
 
 Anthropic verified
@@ -511,15 +493,6 @@ Manage databases, authentication, and storage
 
 Add Supabase in Claude (opens in new tab)
 
-### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
-
-Anthropic verified
-
-Manage your ElevenAgents voice agents in your chat
-
-
-Add ElevenLabs in Claude (opens in new tab)
-
 ### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
 Anthropic verified
@@ -538,6 +511,15 @@ The AI notepad for meetings, now in Claude. Ask about your notes, transcripts an
 
 Add Granola in Claude (opens in new tab)
 
+### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
+
+Anthropic verified
+
+Manage your ElevenAgents voice agents in your chat
+
+
+Add ElevenLabs in Claude (opens in new tab)
+
 ### [Box](https://www.claude.com/marketplace/connectors/box)
 
 Anthropic verified
@@ -547,13 +529,22 @@ Search, edit and get insights on your Box content
 
 Add Box in Claude (opens in new tab)
 
-### [WeInc](https://www.claude.com/marketplace/connectors/weinc)
+### [VistaPrint](https://www.claude.com/marketplace/connectors/vistaprint)
+
+Anthropic verified
+
+Create custom printed products
+
+
+Add VistaPrint in Claude (opens in new tab)
+
+### [Orla](https://www.claude.com/marketplace/connectors/orla)
 
 Anthropic verifiedTrending
 
-Publish any website from Claude and make it live: a site for any business, a store, blog, portfolio or event page, on its own address or your own domain.
+Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
 
 
-Add WeInc in Claude (opens in new tab)
+Add Orla in Claude (opens in new tab)
 
 View more

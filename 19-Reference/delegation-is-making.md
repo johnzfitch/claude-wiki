@@ -2,7 +2,7 @@
 title: "Delegation is making"
 source_url: "https://www-cdn.anthropic.com/735241c3b91699d1f4aa9422c081ae4eeefc2586.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:23:53Z"
+fetched_at: "2026-11-30T06:31:34Z"
 tags: ["news-research"]
 ---
 

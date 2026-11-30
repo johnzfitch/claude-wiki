@@ -2,7 +2,7 @@
 title: "Nevis Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/nevis"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:54Z"
+fetched_at: "2026-11-30T06:33:15Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -81,6 +81,23 @@ Nevis’s implementation demonstrates that AI can address wealth management’s 
 Looking ahead, Nevis plans to bring AI closer to their end clients. The company started with back-office applications and has moved to the middle-office, where advisors and relationship managers interact with AI-powered tools for internal purposes. As they continue this journey, Nevis may soon expose end consumers to AI-powered experiences directly.
 
 “As we scale, we expect Claude to power an increasing share of our platform, from meeting intelligence to agentic processes,” says Swan. “We see Claude powering some of our most advanced AI agents, enabling fully autonomous operational pipelines that support thousands of financial advisors across the US.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

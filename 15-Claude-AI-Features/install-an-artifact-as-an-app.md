@@ -2,7 +2,7 @@
 title: "Install an artifact as an app | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:23:40Z"
+fetched_at: "2026-11-30T06:32:24Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,7 +2,7 @@
 title: "OpenTelemetry span reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/opentelemetry/spans"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-22T06:26:07Z"
+fetched_at: "2026-11-30T06:31:19Z"
 tags: ["api"]
 ---
 
@@ -293,7 +293,7 @@ The span has the [session attributes](#session-attributes). The SDK span also ha
 - **Parent:** The span that is current in the application when the environment worker or the work poller gets the work item, or none if no span is current. In `ant beta:worker poll`, the span is a root span.
 - **Children:** The spans for the requests that the environment worker sends while it handles the work item and the [tool span](#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) for each tool that it runs for the work item.
 
-The environment worker and the work poller are the [SDK helpers](../Other/managed-agents-self-hosted-sandboxes.md#sdk-helpers) that claim work items in a self-hosted sandbox. They emit one `anthropic.environment.work` span for each work item, from when a poll returns the work item until its handling ends.
+The environment worker and the work poller are the [SDK helpers](../Other/managed-agents-self-hosted-sandboxes-reference.md#sdk-helpers) that claim work items in a self-hosted sandbox. They emit one `anthropic.environment.work` span for each work item, from when a poll returns the work item until its handling ends.
 
 [TABLE]
 

@@ -1,9 +1,9 @@
 ---
-title: "●​ Updated Section 6.3 to acknowledge partners that we worked with to develop…"
-source_url: "https://www-cdn.anthropic.com/9fa30625273bafdf5af82c93719d7ca606485a16.pdf"
-category: "19-Reference"
-fetched_at: "2026-11-29T06:24:27Z"
-tags: ["news-research"]
+title: "Claude Opus 4 1 System Card 702Ace3Ba0"
+source_url: "https://www.anthropic.com/claude-opus-4-1-system-card"
+category: "15-Claude-AI-Features"
+fetched_at: "2026-11-30T06:32:16Z"
+tags: ["claude-ai"]
 ---
 
 ●​ Updated Section 6.3 to acknowledge partners that we worked with to develop our

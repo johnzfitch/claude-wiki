@@ -58266,6 +58266,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -73566,6 +73570,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -74004,6 +74012,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -74256,8 +74268,8 @@ curl https://api.anthropic.com/v1/organizations/federation_issuers \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "issuer_url": "x",
-          "name": "x"
+          "issuer_url": "https://token.actions.githubusercontent.com",
+          "name": "github-actions"
         }'
 ```
 
@@ -74609,6 +74621,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -75276,6 +75292,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -75710,6 +75730,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -76482,6 +76506,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -76941,6 +76969,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -77197,14 +77229,22 @@ curl https://api.anthropic.com/v1/organizations/federation_rules \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "issuer_id": "issuer_id",
-          "match": {},
-          "name": "x",
-          "oauth_scope": "x",
+          "issuer_id": "fdis_01SDCCSbTxrXDpWc1phhtcfK",
+          "match": {
+            "claims": {
+              "event_name": "push",
+              "ref": "refs/heads/main",
+              "repository_id": "123456789",
+              "repository_owner_id": "987654321"
+            }
+          },
+          "name": "prod-deploy-pipeline",
+          "oauth_scope": "workspace:developer",
           "target": {
             "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
             "type": "service_account"
-          }
+          },
+          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
         }'
 ```
 
@@ -77583,6 +77623,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -78239,6 +78283,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -78692,6 +78740,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -79296,6 +79348,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -79460,7 +79516,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "workspace_id": "workspace_id"
+          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
         }'
 ```
 
@@ -79773,6 +79829,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -80232,6 +80292,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -83195,6 +83259,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -101306,6 +101374,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -101712,6 +101784,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -102198,6 +102274,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -102710,6 +102790,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -103113,6 +103197,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -103562,6 +103650,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -104091,6 +104183,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -104566,6 +104662,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -110998,6 +111098,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -111694,6 +111798,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -113183,6 +113291,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -118402,6 +118514,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -118490,7 +118606,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-enabled_events: array of "external_key.failed" or "external_key.recovered" or "user_profile.enforcement_action_opened" or 2 more
+enabled_events: array of "external_key.failed" or "external_key.recovered" or "external_storage.failed" or 4 more
 
 
 
@@ -118503,6 +118619,14 @@ One of the following:
 
 
 "external_key.recovered"
+
+
+
+"external_storage.failed"
+
+
+
+"external_storage.recovered"
 
 
 
@@ -118876,6 +119000,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -119333,6 +119461,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -119457,7 +119589,7 @@ Why Anthropic disabled the endpoint automatically. An empty string when the endp
 
 
 
-enabled_events: array of "external_key.failed" or "external_key.recovered" or "user_profile.enforcement_action_opened" or 2 more
+enabled_events: array of "external_key.failed" or "external_key.recovered" or "external_storage.failed" or 4 more
 
 
 
@@ -119470,6 +119602,14 @@ One of the following:
 
 
 "external_key.recovered"
+
+
+
+"external_storage.failed"
+
+
+
+"external_storage.recovered"
 
 
 
@@ -119867,6 +120007,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -120273,6 +120417,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -120688,6 +120836,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -120782,7 +120934,7 @@ Notes about the endpoint.
 
 
 
-enabled_events: optional array of "external_key.failed" or "external_key.recovered" or "user_profile.enforcement_action_opened" or 2 more
+enabled_events: optional array of "external_key.failed" or "external_key.recovered" or "external_storage.failed" or 4 more
 
 
 
@@ -120795,6 +120947,14 @@ One of the following:
 
 
 "external_key.recovered"
+
+
+
+"external_storage.failed"
+
+
+
+"external_storage.recovered"
 
 
 
@@ -121097,11 +121257,301 @@ The version of the Claude API you want to use.
 
 Read more about versioning and our version history [here](../Endpoints/versioning.md).
 
+
+
+"anthropic-beta": optional array of [AnthropicBeta](../Endpoints/platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta features: additional parameters, accepted values and response fields.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
 ##### Returns
 
 
 
-BetaWorkspace object{ type: "workspace", id, archived_at, 8 more }
+BetaWorkspace object{ type: "workspace", id, archived_at, 9 more }
 
 
 
@@ -121114,6 +121564,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+error code [storage_attached_during_archive](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_attached_during_archive)HTTP status 409
+
+The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
 
 Archive Workspace
 
@@ -121155,7 +121609,18 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
+  "inference_data_privacy": {
+    "human_review": {
+      "type": "disabled"
+    },
+    "safeguards_storage": {
+      "type": "internal"
+    },
+    "transcripts_storage": {
+      "type": "internal"
+    }
+  }
 }
 ```
 
@@ -121188,7 +121653,7 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
 
 ---
 
@@ -121432,6 +121897,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -121556,6 +122025,18 @@ external_key_id: optional string or null
 
 ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same.
 
+
+
+inference_data_privacy: optional [BetaInferenceDataPrivacyCreateParam](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_inference_data_privacy_create_param) { human_review, safeguards_storage, transcripts_storage } or null
+
+⁠
+
+
+
+
+
+Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. When omitted, `safeguards_storage` and `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+
 tags: optional map\[string\] or null
 
 
@@ -121572,7 +122053,7 @@ ID of a user profile to attach to the Workspace. Every inference request through
 
 
 
-BetaWorkspace object{ type: "workspace", id, archived_at, 8 more }
+BetaWorkspace object{ type: "workspace", id, archived_at, 9 more }
 
 
 
@@ -121582,6 +122063,10 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
+error code [approval_required](platform-claude-com-http-beta-organization.md#beta_approval_required)HTTP status 400
+
+Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
+
 error code [external_key_validation_failed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed)HTTP status 400
 
 The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
@@ -121590,9 +122075,49 @@ error code [external_key_validation_timed_out](https://platform.claude.com/docs/
 
 Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
+error code [external_storage_not_available](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_external_storage_not_available)HTTP status 400
+
+External Storage isn't available for this Workspace, so only `internal` storage is accepted. The error's `message` says why.
+
+error code [grant_required](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_grant_required)HTTP status 400
+
+Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
+
+error code [human_review_not_available](platform-claude-com-http-beta-organization.md#beta_human_review_not_available)HTTP status 400
+
+Human review can't be set as requested on this Workspace, so the request changed nothing. The error's `message` says what to do instead.
+
+error code [human_review_on_with_external_storage](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_human_review_on_with_external_storage)HTTP status 400
+
+The request would leave the Workspace with `inference_data_privacy.safeguards_storage` set to External Storage and `inference_data_privacy.human_review` enabled. Anthropic doesn't offer human review of data in a customer's own storage. Set `human_review` to `disabled`, or `safeguards_storage` to `internal`.
+
+error code [invalid_storage_arn](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_invalid_storage_arn)HTTP status 400
+
+On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_` ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`, which responses return as its `id`.
+
 error code [key_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch)HTTP status 400
 
 After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+error code [organization_not_eligible](platform-claude-com-http-beta-organization.md#beta_organization_not_eligible)HTTP status 400
+
+The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+error code [storage_not_attachable](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_not_attachable)HTTP status 400
+
+This External Storage can't be attached to the setting named in `field`. The error's `message` says why.
+
+error code [storage_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_profile_mismatch)HTTP status 400
+
+The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
+
+error code [storage_verification_failed](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_verification_failed)HTTP status 400
+
+The External Storage failed verification, so the request changed nothing. `failed_checks` lists what to fix.
+
+error code [transcripts_storage_required](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_transcripts_storage_required)HTTP status 400
+
+In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
 
 error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
 
@@ -121609,6 +122134,14 @@ The request came from a Claude sandbox with restricted network access, which is 
 error code [external_key_changed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed)HTTP status 409
 
 The external key changed while the request was validating it. Send the request again.
+
+error code [authorization_check_unavailable](platform-claude-com-http-beta-organization.md#beta_authorization_check_unavailable)HTTP status 503
+
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+
+error code [workspace_created_incomplete](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_created_incomplete)HTTP status 503
+
+The Workspace was created, but some of what the request asked for did not take effect, or may not have. Don't send the create again. The error's `message` says what to do with the Workspace at `workspace_id`.
 
 Create Workspace
 
@@ -121660,7 +122193,18 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
+  "inference_data_privacy": {
+    "human_review": {
+      "type": "disabled"
+    },
+    "safeguards_storage": {
+      "type": "internal"
+    },
+    "transcripts_storage": {
+      "type": "internal"
+    }
+  }
 }
 ```
 
@@ -121693,7 +122237,7 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
 
 ---
 
@@ -121791,11 +122335,301 @@ The version of the Claude API you want to use.
 
 Read more about versioning and our version history [here](../Endpoints/versioning.md).
 
+
+
+"anthropic-beta": optional array of [AnthropicBeta](../Endpoints/platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta features: additional parameters, accepted values and response fields.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
 ##### Returns
 
 
 
-data: array of [BetaWorkspace](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_workspace) { type: "workspace", id, archived_at, 8 more }
+data: array of [BetaWorkspace](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_workspace) { type: "workspace", id, archived_at, 9 more }
 
 
 
@@ -121935,6 +122769,18 @@ user_profile_id: string or null
 
 ID of the user profile attached to the Workspace, or null if it has none. Every inference request through a Workspace that has a user profile must name that profile.
 
+
+
+inference_data_privacy: optional [BetaInferenceDataPrivacy](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_inference_data_privacy) { human_review, safeguards_storage, transcripts_storage }
+
+⁠
+
+
+
+
+
+Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+
 first_id: string or null
 
 
@@ -121994,7 +122840,18 @@ Response 200
         "team": "platform"
       },
       "type": "workspace",
-      "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+      "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
+      "inference_data_privacy": {
+        "human_review": {
+          "type": "disabled"
+        },
+        "safeguards_storage": {
+          "type": "internal"
+        },
+        "transcripts_storage": {
+          "type": "internal"
+        }
+      }
     }
   ],
   "first_id": "first_id",
@@ -122034,7 +122891,7 @@ Response 200
         "team": "platform"
       },
       "type": "workspace",
-      "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+      "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
 
 ---
 
@@ -123974,11 +124831,301 @@ The version of the Claude API you want to use.
 
 Read more about versioning and our version history [here](../Endpoints/versioning.md).
 
+
+
+"anthropic-beta": optional array of [AnthropicBeta](../Endpoints/platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta features: additional parameters, accepted values and response fields.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
 ##### Returns
 
 
 
-BetaWorkspace object{ type: "workspace", id, archived_at, 8 more }
+BetaWorkspace object{ type: "workspace", id, archived_at, 9 more }
 
 
 
@@ -124021,7 +125168,18 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
+  "inference_data_privacy": {
+    "human_review": {
+      "type": "disabled"
+    },
+    "safeguards_storage": {
+      "type": "internal"
+    },
+    "transcripts_storage": {
+      "type": "internal"
+    }
+  }
 }
 ```
 
@@ -124054,7 +125212,7 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
 
 ---
 
@@ -124311,6 +125469,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -124521,7 +125683,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/service
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "service_account_id": "service_account_id",
+          "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
           "workspace_role": "workspace_admin"
         }'
 ```
@@ -124834,6 +125996,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -125315,6 +126481,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -125730,6 +126900,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -126194,6 +127368,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -126564,6 +127742,296 @@ The version of the Claude API you want to use.
 
 Read more about versioning and our version history [here](../Endpoints/versioning.md).
 
+
+
+"anthropic-beta": optional array of [AnthropicBeta](../Endpoints/platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta features: additional parameters, accepted values and response fields.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
 ##### Body
 
 
@@ -126642,6 +128110,18 @@ ID of the customer-managed encryption key (CMEK) configuration to use for this W
 
 
 
+inference_data_privacy: optional [BetaInferenceDataPrivacyUpdateParam](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_inference_data_privacy_update_param) { human_review, safeguards_storage, transcripts_storage } or null
+
+⁠
+
+
+
+
+
+Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+
+
+
 name: optional string
 
 
@@ -126668,7 +128148,7 @@ ID of a user profile to attach to the Workspace. Every inference request through
 
 
 
-BetaWorkspace object{ type: "workspace", id, archived_at, 8 more }
+BetaWorkspace object{ type: "workspace", id, archived_at, 9 more }
 
 
 
@@ -126678,6 +128158,10 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
+error code [approval_required](platform-claude-com-http-beta-organization.md#beta_approval_required)HTTP status 400
+
+Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
+
 error code [external_key_validation_failed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed)HTTP status 400
 
 The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
@@ -126686,9 +128170,57 @@ error code [external_key_validation_timed_out](https://platform.claude.com/docs/
 
 Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
+error code [external_storage_not_available](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_external_storage_not_available)HTTP status 400
+
+External Storage isn't available for this Workspace, so only `internal` storage is accepted. The error's `message` says why.
+
+error code [grant_required](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_grant_required)HTTP status 400
+
+Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
+
+error code [human_review_not_available](platform-claude-com-http-beta-organization.md#beta_human_review_not_available)HTTP status 400
+
+Human review can't be set as requested on this Workspace, so the request changed nothing. The error's `message` says what to do instead.
+
+error code [human_review_on_with_external_storage](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_human_review_on_with_external_storage)HTTP status 400
+
+The request would leave the Workspace with `inference_data_privacy.safeguards_storage` set to External Storage and `inference_data_privacy.human_review` enabled. Anthropic doesn't offer human review of data in a customer's own storage. Set `human_review` to `disabled`, or `safeguards_storage` to `internal`.
+
+error code [invalid_storage_arn](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_invalid_storage_arn)HTTP status 400
+
+On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_` ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`, which responses return as its `id`.
+
 error code [key_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch)HTTP status 400
 
 After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+error code [organization_not_eligible](platform-claude-com-http-beta-organization.md#beta_organization_not_eligible)HTTP status 400
+
+The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+error code [storage_attach_limit_reached](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_attach_limit_reached)HTTP status 400
+
+The Workspace has reached its limit of 100 different External Storage resources attached over its lifetime. Detached storage counts toward the limit until it is deleted.
+
+error code [storage_not_attachable](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_not_attachable)HTTP status 400
+
+This External Storage can't be attached to the setting named in `field`. The error's `message` says why.
+
+error code [storage_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_profile_mismatch)HTTP status 400
+
+The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
+
+error code [storage_profile_still_required](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_profile_still_required)HTTP status 400
+
+This storage is bound to a different user profile from storage the Workspace has attached, or from active or draining storage it once had for safeguards data. Detaching storage the Workspace uses only for transcripts clears this. Detaching safeguards storage doesn't, so use a new Workspace instead.
+
+error code [storage_verification_failed](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_verification_failed)HTTP status 400
+
+The External Storage failed verification, so the request changed nothing. `failed_checks` lists what to fix.
+
+error code [transcripts_storage_required](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_transcripts_storage_required)HTTP status 400
+
+In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
 
 error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
 
@@ -126705,6 +128237,22 @@ The request came from a Claude sandbox with restricted network access, which is 
 error code [external_key_changed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed)HTTP status 409
 
 The external key changed while the request was validating it. Send the request again.
+
+error code [storage_changed_concurrently](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_changed_concurrently)HTTP status 409
+
+Another request changed this storage setting while this one was running, so this request left it as it is. Read the Workspace and send the request again if you still want the change.
+
+error code [workspace_changed_concurrently](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_workspace_changed_concurrently)HTTP status 409
+
+Another request changed the Workspace, so this request left the setting named in `field` as it is. The error's `message` says which of this request's other changes are in place. Read the Workspace and send the request again if you still want the change.
+
+error code [authorization_check_unavailable](platform-claude-com-http-beta-organization.md#beta_authorization_check_unavailable)HTTP status 503
+
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+
+error code [change_outcome_unknown](https://platform.claude.com/docs/en/api/http/organization#change_outcome_unknown)HTTP status 503
+
+Some of the request's changes may have been saved and others not. Send the same request again to finish it; changes already saved aren't repeated.
 
 Update Workspace
 
@@ -126756,7 +128304,18 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
+  "inference_data_privacy": {
+    "human_review": {
+      "type": "disabled"
+    },
+    "safeguards_storage": {
+      "type": "internal"
+    },
+    "transcripts_storage": {
+      "type": "internal"
+    }
+  }
 }
 ```
 
@@ -126789,7 +128348,7 @@ Response 200
     "team": "platform"
   },
   "type": "workspace",
-  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+  "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK",
 
 ---
 
@@ -126849,6 +128408,54 @@ One of the following:
 
 
 "us"
+
+
+
+
+
+BetaAnthropicHumanReview object{ type }
+
+
+
+The Workspace's human review setting.
+
+
+
+type: "disabled" or "enabled"
+
+
+
+One of the following:
+
+"disabled"
+
+
+
+"enabled"
+
+
+
+
+
+BetaAnthropicHumanReviewParam object{ type }
+
+
+
+Whether Anthropic's human review applies to the Workspace's inference data.
+
+
+
+type: "disabled" or "enabled"
+
+
+
+One of the following:
+
+"disabled"
+
+
+
+"enabled"
 
 
 
@@ -127028,6 +128635,106 @@ One of the following:
 
 
 
+BetaExternalStorageMember object{ type: "external", external_storage_id }
+
+
+
+The organization's External Storage that `external_storage_id` names.
+
+
+
+type: "external"
+
+
+
+defaultexternal
+
+external_storage_id: string
+
+
+
+The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+
+
+BetaExternalStorageMemberParam object{ type: "external", external_storage_id }
+
+
+
+The organization's External Storage that `external_storage_id` names.
+
+type: "external"
+
+
+
+external_storage_id: string
+
+
+
+The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+
+
+BetaHumanReviewOnWithExternalStorageErrorDetails object{ error_code }
+
+
+
+error_code: "human_review_on_with_external_storage"
+
+
+
+
+
+BetaInferenceDataPrivacy object{ human_review, safeguards_storage, transcripts_storage }
+
+
+
+
+
+BetaInferenceDataPrivacyCreateParam object{ human_review, safeguards_storage, transcripts_storage }
+
+
+
+Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. A member cannot be null; omit it instead.
+
+
+
+BetaInferenceDataPrivacyUpdateParam object{ human_review, safeguards_storage, transcripts_storage }
+
+
+
+Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. An omitted member is unchanged; a member cannot be null.
+
+
+
+BetaInternalStorage object{ type: "internal" }
+
+
+
+No External Storage for this purpose.
+
+
+
+type: "internal"
+
+
+
+defaultinternal
+
+
+
+BetaInternalStorageParam object{ type: "internal" }
+
+
+
+No External Storage for this purpose.
+
+type: "internal"
+
+
+
+
+
 BetaNoBillingWorkspaceRole = "workspace_admin" or "workspace_developer" or "workspace_restricted_developer" or "workspace_user"
 
 
@@ -127052,7 +128759,121 @@ One of the following:
 
 
 
-BetaWorkspace object{ type: "workspace", id, archived_at, 8 more }
+BetaStorageMember = [BetaInternalStorage](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_internal_storage) or [BetaExternalStorageMember](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_external_storage_member)
+
+
+
+One of the following:
+
+
+
+BetaInternalStorage object{ type: "internal" }
+
+
+
+No External Storage for this purpose.
+
+
+
+type: "internal"
+
+
+
+defaultinternal
+
+
+
+BetaExternalStorageMember object{ type: "external", external_storage_id }
+
+
+
+The organization's External Storage that `external_storage_id` names.
+
+
+
+type: "external"
+
+
+
+defaultexternal
+
+external_storage_id: string
+
+
+
+The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+
+
+BetaStorageMemberParam = [BetaInternalStorageParam](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_internal_storage_param) or [BetaExternalStorageMemberParam](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_external_storage_member_param)
+
+
+
+One of the following:
+
+
+
+BetaInternalStorageParam object{ type: "internal" }
+
+
+
+No External Storage for this purpose.
+
+type: "internal"
+
+
+
+
+
+BetaExternalStorageMemberParam object{ type: "external", external_storage_id }
+
+
+
+The organization's External Storage that `external_storage_id` names.
+
+type: "external"
+
+
+
+external_storage_id: string
+
+
+
+The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+
+
+BetaTranscriptsStorageRequiredErrorDetails object{ error_code }
+
+
+
+error_code: "transcripts_storage_required"
+
+
+
+
+
+BetaWorkspace object{ type: "workspace", id, archived_at, 9 more }
+
+
+
+
+
+BetaWorkspaceChangedConcurrentlyErrorDetails object{ error_code, field }
+
+
+
+error_code: "workspace_changed_concurrently"
+
+
+
+field: [BetaWorkspaceChangedConcurrentlyField](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_workspace_changed_concurrently_field)
+
+
+
+The request field whose change was refused. Other values may be returned. The value is a name with no data of its own.
+
+BetaWorkspaceChangedConcurrentlyField = "inference_data_privacy.human_review"
 
 
 
@@ -127143,6 +128964,68 @@ One of the following:
 "workspace_user"
 
 
+
+##### Errors
+
+
+
+"human_review_on_with_external_storage"⁠HTTP status 400
+
+
+
+The request would leave the Workspace with `inference_data_privacy.safeguards_storage` set to External Storage and `inference_data_privacy.human_review` enabled. Anthropic doesn't offer human review of data in a customer's own storage. Set `human_review` to `disabled`, or `safeguards_storage` to `internal`.
+
+
+
+details: [BetaHumanReviewOnWithExternalStorageErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_human_review_on_with_external_storage_error_details) { error_code }
+
+
+
+error_code: "human_review_on_with_external_storage"
+
+
+
+
+
+"transcripts_storage_required"⁠HTTP status 400
+
+
+
+In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
+
+
+
+details: [BetaTranscriptsStorageRequiredErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_transcripts_storage_required_error_details) { error_code }
+
+
+
+error_code: "transcripts_storage_required"
+
+
+
+
+
+"workspace_changed_concurrently"⁠HTTP status 409
+
+
+
+Another request changed the Workspace, so this request left the setting named in `field` as it is. The error's `message` says which of this request's other changes are in place. Read the Workspace and send the request again if you still want the change.
+
+
+
+details: [BetaWorkspaceChangedConcurrentlyErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_workspace_changed_concurrently_error_details) { error_code, field }
+
+
+
+error_code: "workspace_changed_concurrently"
+
+
+
+field: [BetaWorkspaceChangedConcurrentlyField](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces#beta_workspace_changed_concurrently_field)
+
+
+
+The request field whose change was refused. Other values may be returned. The value is a name with no data of its own.
 
 #### Workspaces[Rate Limits](https://platform.claude.com/docs/en/api/http/beta/organization/workspaces/rate_limits)
 
@@ -167607,7 +169490,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Get cost in USD across a date range, broken out by dimension.
 
-Returns one row per combination of the requested `group_by[]` dimensions (and time bucket, when `time_bucket_width` is set) that has cost in the range, ranked by spend or ordered by time bucket; every combination is returned across pages. With no `group_by[]` and no `time_bucket_width`, a single row aggregates the whole range. Includes all cost, whether or not it is attributable to a seat user. Requires an API key with the `read:analytics` scope, or an Admin API key.
+Returns one row per combination of the requested `group_by[]` dimensions (and time bucket, when `time_bucket_width` is set) that has cost in the range, ranked by spend or ordered by time bucket; every combination is returned across pages. With no `group_by[]` and no `time_bucket_width`, a single row aggregates the whole range. Includes all cost, whether or not it is attributable to a seat user. Requires an API key with the `read:analytics` scope, or an Admin API key. This endpoint is in beta and is not available to organizations with HIPAA readiness enabled: their API requests return a 400 error. A parent organization's report across its child organizations leaves out the child organizations that have HIPAA readiness enabled. If the parent has child organizations and all of them have HIPAA readiness enabled, the request returns a 400 error.
 
 ##### Query parameters
 
@@ -167665,7 +169548,7 @@ agent_ids: optional array of string
 
 
 
-Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values. Claude Platform organizations only.
+Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values.
 
 maxItems100
 
@@ -167675,7 +169558,7 @@ api_key_ids: optional array of string
 
 
 
-Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. Claude Platform organizations only.
+Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`.
 
 maxItems100
 
@@ -167747,7 +169630,7 @@ deployment_ids: optional array of string
 
 
 
-Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. Claude Platform organizations only.
+Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values.
 
 maxItems100
 
@@ -167767,7 +169650,7 @@ environment_ids: optional array of string
 
 
 
-Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. Claude Platform organizations only.
+Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values.
 
 maxItems100
 
@@ -167975,7 +169858,7 @@ organization_ids: optional array of string
 
 
 
-Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
+Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. The report leaves out child organizations with HIPAA readiness enabled, and naming one returns a 400 error. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
 
 maxItems100
 
@@ -168061,7 +169944,7 @@ service_tiers: optional array of [BetaAnalyticsServiceTier](platform-claude-com-
 
 
 
-Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
+Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values.
 
 maxItems100
 
@@ -168097,7 +169980,7 @@ session_ids: optional array of string
 
 
 
-Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values. Claude Platform organizations only.
+Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values.
 
 maxItems100
 
@@ -168159,7 +170042,7 @@ user_profile_ids: optional array of string
 
 
 
-Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. Claude Platform organizations only.
+Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values.
 
 maxItems100
 
@@ -168169,7 +170052,7 @@ workspace_ids: optional array of string
 
 
 
-Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
+Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values.
 
 maxItems100
 
@@ -168384,6 +170267,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -172645,7 +174532,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Get token usage across a date range, broken out by dimension.
 
-Returns one row per combination of the requested `group_by[]` dimensions (and time bucket, when `time_bucket_width` is set) that has usage in the range, ranked by the `order_by` metric or ordered by time bucket; every combination is returned across pages. With no `group_by[]` and no `time_bucket_width`, a single row aggregates the whole range. Includes all usage, whether or not it is attributable to a seat user. Requires an API key with the `read:analytics` scope, or an Admin API key.
+Returns one row per combination of the requested `group_by[]` dimensions (and time bucket, when `time_bucket_width` is set) that has usage in the range, ranked by the `order_by` metric or ordered by time bucket; every combination is returned across pages. With no `group_by[]` and no `time_bucket_width`, a single row aggregates the whole range. Includes all usage, whether or not it is attributable to a seat user. Requires an API key with the `read:analytics` scope, or an Admin API key. This endpoint is in beta and is not available to organizations with HIPAA readiness enabled: their API requests return a 400 error. A parent organization's report across its child organizations leaves out the child organizations that have HIPAA readiness enabled. If the parent has child organizations and all of them have HIPAA readiness enabled, the request returns a 400 error.
 
 ##### Query parameters
 
@@ -172703,7 +174590,7 @@ agent_ids: optional array of string
 
 
 
-Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values. Claude Platform organizations only.
+Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values.
 
 maxItems100
 
@@ -172713,7 +174600,7 @@ api_key_ids: optional array of string
 
 
 
-Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. Claude Platform organizations only.
+Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`.
 
 maxItems100
 
@@ -172785,7 +174672,7 @@ deployment_ids: optional array of string
 
 
 
-Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. Claude Platform organizations only.
+Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values.
 
 maxItems100
 
@@ -172805,7 +174692,7 @@ environment_ids: optional array of string
 
 
 
-Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. Claude Platform organizations only.
+Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values.
 
 maxItems100
 
@@ -173013,7 +174900,7 @@ organization_ids: optional array of string
 
 
 
-Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
+Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. The report leaves out child organizations with HIPAA readiness enabled, and naming one returns a 400 error. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
 
 maxItems100
 
@@ -173099,7 +174986,7 @@ service_tiers: optional array of [BetaAnalyticsServiceTier](platform-claude-com-
 
 
 
-Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
+Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values.
 
 maxItems100
 
@@ -173135,7 +175022,7 @@ session_ids: optional array of string
 
 
 
-Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values. Claude Platform organizations only.
+Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values.
 
 maxItems100
 
@@ -173197,7 +175084,7 @@ user_profile_ids: optional array of string
 
 
 
-Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. Claude Platform organizations only.
+Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values.
 
 maxItems100
 
@@ -173207,7 +175094,7 @@ workspace_ids: optional array of string
 
 
 
-Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values. Claude Platform organizations only; matches nothing for a Claude Enterprise organization.
+Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values.
 
 maxItems100
 
@@ -173422,6 +175309,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 
@@ -180192,6 +182083,42 @@ Retrieve information about the organization associated with the authenticated AP
 
 
 
+BetaApprovalRequiredErrorDetails object{ error_code, field }
+
+
+
+error_code: "approval_required"
+
+
+
+field: string
+
+
+
+The request field that needs the approval.
+
+
+
+BetaAuthorizationCheckUnavailableErrorDetails object{ error_code }
+
+
+
+error_code: "authorization_check_unavailable"
+
+
+
+
+
+BetaHumanReviewNotAvailableErrorDetails object{ error_code }
+
+
+
+error_code: "human_review_not_available"
+
+
+
+
+
 BetaOrganization object{ type: "organization", id, name }
 
 
@@ -180223,6 +182150,16 @@ name: string
 
 
 Name of the Organization.
+
+
+
+BetaOrganizationNotEligibleErrorDetails object{ error_code }
+
+
+
+error_code: "organization_not_eligible"
+
+
 
 
 
@@ -180265,6 +182202,86 @@ One of the following:
 
 
 "user"
+
+
+
+##### Errors
+
+
+
+"approval_required"⁠HTTP status 400
+
+
+
+Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
+
+
+
+details: [BetaApprovalRequiredErrorDetails](platform-claude-com-http-beta-organization.md#beta_approval_required_error_details) { error_code, field }
+
+
+
+error_code: "approval_required"
+
+
+
+field: string
+
+
+
+The request field that needs the approval.
+
+
+
+"human_review_not_available"⁠HTTP status 400
+
+
+
+Human review can't be set as requested on this Workspace, so the request changed nothing. The error's `message` says what to do instead.
+
+
+
+details: [BetaHumanReviewNotAvailableErrorDetails](platform-claude-com-http-beta-organization.md#beta_human_review_not_available_error_details) { error_code }
+
+
+
+error_code: "human_review_not_available"
+
+
+
+
+
+"organization_not_eligible"⁠HTTP status 400
+
+
+
+The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+
+
+details: [BetaOrganizationNotEligibleErrorDetails](platform-claude-com-http-beta-organization.md#beta_organization_not_eligible_error_details) { error_code }
+
+
+
+error_code: "organization_not_eligible"
+
+
+
+
+
+"authorization_check_unavailable"⁠HTTP status 503
+
+
+
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+
+
+
+details: [BetaAuthorizationCheckUnavailableErrorDetails](platform-claude-com-http-beta-organization.md#beta_authorization_check_unavailable_error_details) { error_code }
+
+
+
+error_code: "authorization_check_unavailable"
 
 
 
@@ -180483,6 +182500,56 @@ Delete a pending invite.
 DELETE/v1/organizations/service_accounts/{service_account_id}/workspaces/{workspace_id}
 
 **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](../Other/manage-claude-wif-admin-api.md).
+
+#### Organization[External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage)
+
+##### [Create External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/create)
+
+POST/v1/organizations/external_storage
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Register a bucket in the organization's own cloud account. It is saved as `pending_configuration` and verified when activated.
+
+##### [List External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/list)
+
+GET/v1/organizations/external_storage
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List the organization's External Storage, newest first.
+
+##### [Get External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/retrieve)
+
+GET/v1/organizations/external_storage/{external_storage_id}
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Get one External Storage in the organization.
+
+##### [Update External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/update)
+
+POST/v1/organizations/external_storage/{external_storage_id}
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Rename External Storage or clear its name, in any status.
+
+##### [Delete External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/delete)
+
+DELETE/v1/organizations/external_storage/{external_storage_id}
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Delete External Storage. Storage that is pending configuration, available, or active but never attached is deleted at once, unless an Enterprise Frontier Safeguards workspace policy lists it. Other storage gets a 400 that says what to do next. On `draining` storage that 400 can mean this delete started a removal that can't be undone. To check, get the storage: if `status.removal_started` is true, delete it again later to finish.
+
+##### [Activate External Storage](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage/activate)
+
+POST/v1/organizations/external_storage/{external_storage_id}/activate
+
+Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Verify pending External Storage and make it available. Storage that is already available, active or draining comes back unchanged, without any check.
 
 #### Organization[Users](https://platform.claude.com/docs/en/api/http/beta/organization/users)
 
@@ -181064,7 +183131,7 @@ Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
 Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
-Download one version's `.zip` archive, exactly as stored. Each download of a Plugin from a member's personal plugin marketplace is recorded on the Compliance API activity feed.
+Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed.
 
 #### OrganizationPlugins[Installation Settings](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/installation_settings)
 

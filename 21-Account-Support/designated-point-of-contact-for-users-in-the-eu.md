@@ -2,7 +2,7 @@
 title: "Designated point of contact for users in the EU | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11595103-designated-point-of-contact-for-users-in-the-eu"
 category: "21-Account-Support"
-fetched_at: "2026-11-29T06:23:09Z"
+fetched_at: "2026-11-30T06:31:10Z"
 tags: ["account"]
 ---
 

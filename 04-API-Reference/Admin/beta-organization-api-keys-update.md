@@ -2,7 +2,7 @@
 title: "Update API Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/api_keys/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:25:49Z"
+fetched_at: "2026-11-30T06:30:15Z"
 tags: ["api"]
 ---
 

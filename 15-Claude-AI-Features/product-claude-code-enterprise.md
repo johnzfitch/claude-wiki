@@ -2,7 +2,7 @@
 title: "Claude Code for Enterprise | The AI coding agent for businesses"
 source_url: "https://www.claude.com/product/claude-code/enterprise"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-29T06:25:23Z"
+fetched_at: "2026-11-30T06:32:57Z"
 tags: ["agents", "claude-ai", "claude-code", "enterprise"]
 ---
 
@@ -40,7 +40,7 @@ employee adoption, 800+ AI agents deployed, 10x app usage growth
 
 Simon Last, Co-founder
 
-[Read story](../18-Industry-UseCases/notion.md)
+[Read story](../18-Industry-UseCases/customers-notion.md)
 
 1.5x
 
@@ -90,7 +90,7 @@ employee adoption, 800+ AI agents deployed, 10x app usage growth
 
 Simon Last, Co-founder
 
-[Read story](../18-Industry-UseCases/notion.md)
+[Read story](../18-Industry-UseCases/customers-notion.md)
 
 1.5x
 

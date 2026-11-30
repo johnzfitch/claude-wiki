@@ -2,7 +2,7 @@
 title: "Doctolib Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/doctolib"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:44Z"
+fetched_at: "2026-11-30T06:33:06Z"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -84,6 +84,23 @@ The work itself looks different. By Doctolib’s own estimates, writing code too
 Doctolib’s next priorities follow the bottleneck. The team is replacing line-by-line code review with a risk-based model, where AI assesses how much scrutiny each change requires, and then turning to the stages after review: deploying and validating code.
 
 “Our vision is a software factory where engineers build and maintain the agentic loops,” said Mike Aidane, VP of Platform Engineering at Doctolib. “Agents write most of the code. Engineers decide when to step in, steer, or raise a concern. The next step is focusing human attention where it matters most.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

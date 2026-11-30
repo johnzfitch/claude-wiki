@@ -2,7 +2,7 @@
 title: "Retrieve a Telemetry Destination - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-23T06:25:36Z"
+fetched_at: "2026-11-30T06:30:41Z"
 tags: ["api"]
 ---
 
@@ -250,6 +250,10 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
 
 
 

@@ -2,11 +2,13 @@
 title: "How is my Team plan bill calculated? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267289-how-is-my-team-plan-bill-calculated"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:24:13Z"
+fetched_at: "2026-11-30T06:31:24Z"
 tags: ["billing"]
 ---
 
 # How is my Team plan bill calculated?
+
+October 30, 2026
 
 
 Prices shown are for US customers and exclude applicable taxes. Pricing, currency, and tax handling vary by region. Visit **[claude.ai/upgrade](https://claude.ai/upgrade)** to see current pricing for your location.

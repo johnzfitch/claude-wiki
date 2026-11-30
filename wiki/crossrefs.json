@@ -5358,7 +5358,8 @@
       "05-Agent-SDK/agent-sdk-sessions.md",
       "07-Hooks/hooks.md",
       "09-Agents-Patterns/agent-view.md",
-      "13-Enterprise-Admin/monitoring-usage.md"
+      "13-Enterprise-Admin/monitoring-usage.md",
+      "16-Mobile-Desktop/desktop.md"
     ],
     "external_links": 0
   },
@@ -12956,7 +12957,7 @@
       "04-API-Reference/Endpoints/versioning.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 3
   },
   "04-API-Reference/Admin/beta-organization-workspaces-create.md": {
     "outlinks": [
@@ -12967,7 +12968,7 @@
       "04-API-Reference/Endpoints/versioning.md"
     ],
     "backlinks": [],
-    "external_links": 9
+    "external_links": 19
   },
   "04-API-Reference/Admin/beta-organization-workspaces-list.md": {
     "outlinks": [
@@ -12977,7 +12978,7 @@
       "04-API-Reference/Endpoints/versioning.md"
     ],
     "backlinks": [],
-    "external_links": 5
+    "external_links": 6
   },
   "04-API-Reference/Admin/beta-organization-workspaces-members-add.md": {
     "outlinks": [
@@ -13158,7 +13159,7 @@
       "04-API-Reference/Endpoints/versioning.md"
     ],
     "backlinks": [],
-    "external_links": 11
+    "external_links": 25
   },
   "04-API-Reference/Admin/beta-organization-workspaces.md": {
     "outlinks": [
@@ -13168,7 +13169,7 @@
       "04-API-Reference/Other/manage-claude-wif-admin-api.md"
     ],
     "backlinks": [],
-    "external_links": 27
+    "external_links": 36
   },
   "04-API-Reference/Admin/compliance-activities-list.md": {
     "outlinks": [
@@ -15788,6 +15789,7 @@
       "04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics-usage.md",
       "04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics-users-list.md",
       "04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics-users.md",
+      "04-API-Reference/Admin/platform-claude-com-http-beta-organization.md",
       "04-API-Reference/Endpoints/beta-headers.md",
       "04-API-Reference/Endpoints/http-beta-tunnels.md",
       "04-API-Reference/Endpoints/http.md",
@@ -15805,7 +15807,7 @@
       "04-API-Reference/Other/manage-claude-workload-identity-federation.md",
       "20-Models/release-notes-overview.md"
     ],
-    "external_links": 188
+    "external_links": 195
   },
   "04-API-Reference/Admin/platform-claude-com-beta-organization-invites-create.md": {
     "outlinks": [
@@ -16722,6 +16724,7 @@
       "04-API-Reference/Admin/http-beta-organization-analytics-users.md",
       "04-API-Reference/Admin/http-beta-organization-analytics.md",
       "04-API-Reference/Admin/http-beta-organization-retrieve.md",
+      "04-API-Reference/Admin/http-beta-organization.md",
       "04-API-Reference/Admin/platform-claude-com-beta-organization-invites-create.md",
       "04-API-Reference/Admin/platform-claude-com-beta-organization-invites-delete.md",
       "04-API-Reference/Admin/platform-claude-com-beta-organization-users-remove.md",
@@ -20351,7 +20354,8 @@
       "04-API-Reference/Endpoints/http.md",
       "04-API-Reference/Endpoints/platform-claude-com-http-beta-user-profiles.md",
       "04-API-Reference/Endpoints/platform-claude-com-http-beta.md",
-      "04-API-Reference/Endpoints/versioning.md"
+      "04-API-Reference/Endpoints/versioning.md",
+      "04-API-Reference/Other/manage-claude-user-profiles-verification-portal.md"
     ],
     "backlinks": [],
     "external_links": 2
@@ -20370,7 +20374,8 @@
       "04-API-Reference/Endpoints/http.md",
       "04-API-Reference/Endpoints/platform-claude-com-http-beta-user-profiles.md",
       "04-API-Reference/Endpoints/platform-claude-com-http-beta.md",
-      "04-API-Reference/Endpoints/versioning.md"
+      "04-API-Reference/Endpoints/versioning.md",
+      "04-API-Reference/Other/manage-claude-user-profiles.md"
     ],
     "backlinks": [],
     "external_links": 0
@@ -26006,7 +26011,6 @@
       "04-API-Reference/Other/managed-agents-permission-policies.md",
       "04-API-Reference/Other/managed-agents-scheduled-deployments.md",
       "04-API-Reference/Other/managed-agents-self-hosted-sandboxes-reference.md",
-      "04-API-Reference/Other/managed-agents-self-hosted-sandboxes.md",
       "04-API-Reference/Other/managed-agents-sessions.md",
       "04-API-Reference/Other/managed-agents-tools.md",
       "04-API-Reference/Other/managed-agents-workflow-runs.md"
@@ -32845,7 +32849,8 @@
   "04-API-Reference/Endpoints/user-profiles-action-urls-create.md": {
     "outlinks": [
       "04-API-Reference/Endpoints/http.md",
-      "04-API-Reference/Endpoints/versioning.md"
+      "04-API-Reference/Endpoints/versioning.md",
+      "04-API-Reference/Other/manage-claude-user-profiles-verification-portal.md"
     ],
     "backlinks": [
       "04-API-Reference/Other/manage-claude-user-profiles-verification-portal.md"
@@ -32863,7 +32868,8 @@
     "outlinks": [
       "04-API-Reference/Endpoints/http.md",
       "04-API-Reference/Endpoints/platform-claude-com-http-beta-user-profiles-create.md",
-      "04-API-Reference/Endpoints/versioning.md"
+      "04-API-Reference/Endpoints/versioning.md",
+      "04-API-Reference/Other/manage-claude-user-profiles.md"
     ],
     "backlinks": [
       "04-API-Reference/Other/manage-claude-user-profiles.md"
@@ -32873,7 +32879,8 @@
   "04-API-Reference/Endpoints/user-profiles-delete.md": {
     "outlinks": [
       "04-API-Reference/Endpoints/http.md",
-      "04-API-Reference/Endpoints/versioning.md"
+      "04-API-Reference/Endpoints/versioning.md",
+      "04-API-Reference/Other/manage-claude-user-profiles.md"
     ],
     "backlinks": [
       "04-API-Reference/Other/manage-claude-user-profiles.md"
@@ -32884,7 +32891,8 @@
     "outlinks": [
       "04-API-Reference/Endpoints/http.md",
       "04-API-Reference/Endpoints/platform-claude-com-http-beta-user-profiles-list.md",
-      "04-API-Reference/Endpoints/versioning.md"
+      "04-API-Reference/Endpoints/versioning.md",
+      "04-API-Reference/Other/manage-claude-user-profiles.md"
     ],
     "backlinks": [
       "04-API-Reference/Other/manage-claude-organization-webhooks.md",
@@ -32897,7 +32905,8 @@
     "outlinks": [
       "04-API-Reference/Endpoints/http.md",
       "04-API-Reference/Endpoints/platform-claude-com-http-beta-user-profiles-retrieve.md",
-      "04-API-Reference/Endpoints/versioning.md"
+      "04-API-Reference/Endpoints/versioning.md",
+      "04-API-Reference/Other/manage-claude-user-profiles.md"
     ],
     "backlinks": [
       "04-API-Reference/Other/manage-claude-organization-webhooks.md",
@@ -32910,7 +32919,8 @@
     "outlinks": [
       "04-API-Reference/Endpoints/http.md",
       "04-API-Reference/Endpoints/platform-claude-com-http-beta-user-profiles-update.md",
-      "04-API-Reference/Endpoints/versioning.md"
+      "04-API-Reference/Endpoints/versioning.md",
+      "04-API-Reference/Other/manage-claude-user-profiles.md"
     ],
     "backlinks": [
       "04-API-Reference/Other/manage-claude-user-profiles.md"
@@ -32920,7 +32930,8 @@
   "04-API-Reference/Endpoints/user-profiles.md": {
     "outlinks": [
       "04-API-Reference/Endpoints/http.md",
-      "04-API-Reference/Endpoints/platform-claude-com-http-beta-user-profiles.md"
+      "04-API-Reference/Endpoints/platform-claude-com-http-beta-user-profiles.md",
+      "04-API-Reference/Other/manage-claude-user-profiles.md"
     ],
     "backlinks": [
       "20-Models/release-notes-overview.md"
@@ -34288,6 +34299,7 @@
       "04-API-Reference/Other/managed-agents-overview.md",
       "04-API-Reference/Other/managed-agents-quickstart.md",
       "04-API-Reference/Other/managed-agents-scheduled-deployments.md",
+      "04-API-Reference/Other/managed-agents-secure-deployment.md",
       "04-API-Reference/Other/managed-agents-self-hosted-sandboxes-workers.md",
       "04-API-Reference/Other/managed-agents-self-hosted-sandboxes.md",
       "04-API-Reference/Other/partners-google-cloud.md",
@@ -39837,6 +39849,7 @@
       "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-overview.md",
       "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md",
       "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-console.md",
+      "04-API-Reference/Other/manage-claude-organization-webhooks.md",
       "20-Models/release-notes-overview.md"
     ],
     "external_links": 2
@@ -39864,7 +39877,8 @@
       "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md",
       "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-safety-case-files.md",
       "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md",
-      "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-console.md"
+      "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-console.md",
+      "04-API-Reference/Other/manage-claude-organization-webhooks.md"
     ],
     "external_links": 2
   },
@@ -39897,7 +39911,8 @@
       "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-safety-case-files.md",
       "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md",
       "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md",
-      "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-console.md"
+      "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-console.md",
+      "04-API-Reference/Other/manage-claude-organization-webhooks.md"
     ],
     "external_links": 8
   },
@@ -40260,6 +40275,7 @@
     ],
     "backlinks": [
       "04-API-Reference/Other/manage-claude-authentication.md",
+      "04-API-Reference/Other/managed-agents-secure-deployment.md",
       "13-Enterprise-Admin/restrict-access-to-claude-with-ip-allowlisting.md",
       "20-Models/release-notes-overview.md"
     ],
@@ -40690,6 +40706,9 @@
       "04-API-Reference/Other/manage-claude-cmek-key-lifecycle.md",
       "04-API-Reference/Other/manage-claude-cmek-troubleshooting.md",
       "04-API-Reference/Other/manage-claude-cmek.md",
+      "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md",
+      "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-external-storage-manage.md",
+      "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-external-storage.md",
       "04-API-Reference/Other/manage-claude-user-profiles.md",
       "04-API-Reference/Other/manage-claude-workspaces.md"
     ],
@@ -40962,7 +40981,9 @@
       "04-API-Reference/Other/manage-claude-user-profiles.md"
     ],
     "backlinks": [
+      "04-API-Reference/Endpoints/beta-user-profiles-action-urls-create.md",
       "04-API-Reference/Endpoints/http-beta-user-profiles-create-enrollment-url.md",
+      "04-API-Reference/Endpoints/user-profiles-action-urls-create.md",
       "04-API-Reference/Other/manage-claude-user-profiles.md"
     ],
     "external_links": 0
@@ -40998,12 +41019,19 @@
       "04-API-Reference/Other/manage-claude-user-profiles-verification-portal.md"
     ],
     "backlinks": [
+      "04-API-Reference/Endpoints/beta-user-profiles-delete.md",
       "04-API-Reference/Endpoints/http-beta-user-profiles-create.md",
       "04-API-Reference/Endpoints/http-beta-user-profiles-list.md",
       "04-API-Reference/Endpoints/http-beta-user-profiles-retrieve.md",
       "04-API-Reference/Endpoints/http-beta-user-profiles-update.md",
       "04-API-Reference/Endpoints/http-beta-user-profiles.md",
       "04-API-Reference/Endpoints/http-beta.md",
+      "04-API-Reference/Endpoints/user-profiles-create.md",
+      "04-API-Reference/Endpoints/user-profiles-delete.md",
+      "04-API-Reference/Endpoints/user-profiles-list.md",
+      "04-API-Reference/Endpoints/user-profiles-retrieve.md",
+      "04-API-Reference/Endpoints/user-profiles-update.md",
+      "04-API-Reference/Endpoints/user-profiles.md",
       "04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md",
       "04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md",
       "04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md",
@@ -41939,6 +41967,8 @@
       "04-API-Reference/Other/managed-agents-agent-setup.md",
       "04-API-Reference/Other/managed-agents-scheduled-deployments.md",
       "20-Models/models-fable-5-2-migration-guide.md",
+      "20-Models/models-opus-5-5-migration-guide.md",
+      "20-Models/models-sonnet-5-5-migration-guide.md",
       "20-Models/release-notes-api.md"
     ],
     "external_links": 0
@@ -42565,7 +42595,9 @@
     "outlinks": [
       "04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md",
       "04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md",
+      "04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md",
       "04-API-Reference/Other/cli-sdks-libraries-cli-quickstart.md",
+      "04-API-Reference/Other/manage-claude-ip-allowlist.md",
       "04-API-Reference/Other/manage-claude-workload-identity-federation.md",
       "04-API-Reference/Other/manage-claude-workspaces.md",
       "04-API-Reference/Other/managed-agents-agent-setup.md",
@@ -42582,6 +42614,7 @@
       "04-API-Reference/Other/managed-agents-scheduled-deployments.md",
       "04-API-Reference/Other/managed-agents-secure-deployment-monitoring.md",
       "04-API-Reference/Other/managed-agents-secure-deployment-risks.md",
+      "04-API-Reference/Other/managed-agents-self-hosted-sandboxes-operations.md",
       "04-API-Reference/Other/managed-agents-self-hosted-sandboxes-security.md",
       "04-API-Reference/Other/managed-agents-self-hosted-sandboxes.md",
       "04-API-Reference/Other/managed-agents-session-operations.md",
@@ -42954,6 +42987,7 @@
     ],
     "backlinks": [
       "04-API-Reference/Endpoints/claude-platform-on-aws-iam-actions.md",
+      "04-API-Reference/Other/managed-agents-secure-deployment.md",
       "04-API-Reference/Other/managed-agents-self-hosted-sandboxes-custom-tools.md",
       "04-API-Reference/Other/managed-agents-self-hosted-sandboxes-memory.md",
       "04-API-Reference/Other/managed-agents-self-hosted-sandboxes-per-session.md",
@@ -43091,7 +43125,6 @@
     "backlinks": [
       "04-API-Reference/Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md",
       "04-API-Reference/Endpoints/claude-platform-on-aws-iam-actions.md",
-      "04-API-Reference/Endpoints/opentelemetry-spans.md",
       "04-API-Reference/Guides/build-with-claude-api-and-data-retention.md",
       "04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md",
       "04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md",
@@ -43687,7 +43720,7 @@
       "19-Reference/team-economic-research.md",
       "19-Reference/the-anthropic-economic-index.md"
     ],
-    "external_links": 58
+    "external_links": 57
   },
   "04-API-Reference/Other/partners-microsoft-foundry.md": {
     "outlinks": [
@@ -44313,19 +44346,19 @@
     "outlinks": [
       "15-Claude-AI-Features/claude-fable-5-1-mythos-5-1-system-card.md",
       "15-Claude-AI-Features/claude-fable-5-mythos-5-system-card.md",
+      "15-Claude-AI-Features/claude-opus-4-1-system-card.md",
       "15-Claude-AI-Features/claude-opus-4-5-system-card.md",
       "15-Claude-AI-Features/claude-opus-4-6-system-card.md",
       "15-Claude-AI-Features/claude-opus-5-system-card.md",
       "15-Claude-AI-Features/claude-sonnet-4-5-system-card.md",
       "15-Claude-AI-Features/claude-sonnet-4-6-system-card.md",
-      "15-Claude-AI-Features/claude-sonnet-5-system-card.md",
+      "19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md",
       "19-Reference/claude-opus-4-7-system-card.md",
       "19-Reference/claude-opus-5-5-system-card.md",
       "19-Reference/correction-to-opus-4-8s-reported-performance-on-long-form-virology-task-2-in.md",
       "19-Reference/fixed-some-minor-formatting-errors-e-g-changed-a-semicolon-to-a-comma.md",
       "19-Reference/model-card-addendum-claude-3-5-haiku-and-upgraded.md",
-      "19-Reference/this-system-card-introduces-claude-haiku-4-5-a-new-hybrid-reasoning-large.md",
-      "19-Reference/updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md"
+      "19-Reference/this-system-card-introduces-claude-haiku-4-5-a-new-hybrid-reasoning-large.md"
     ],
     "backlinks": [
       "20-Models/about-claude-models-introducing-claude-fable-5-and-claude-mythos-5.md",
@@ -53935,7 +53968,7 @@
       "04-API-Reference/Other/partners-mcp.md",
       "13-Enterprise-Admin/getting-started-with-claude-for-enterprise.md",
       "17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md",
-      "18-Industry-UseCases/customers.md"
+      "18-Industry-UseCases/claude-com-customers.md"
     ],
     "backlinks": [],
     "external_links": 9
@@ -55898,10 +55931,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -55951,11 +55984,11 @@
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/commerce.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -56014,11 +56047,11 @@
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/commerce.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -56220,10 +56253,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -56366,7 +56399,7 @@
       "04-API-Reference/Other/partners-mcp.md",
       "13-Enterprise-Admin/getting-started-with-claude-for-enterprise.md",
       "15-Claude-AI-Features/create-and-edit-files-with-claude.md",
-      "18-Industry-UseCases/customers.md"
+      "18-Industry-UseCases/claude-com-customers.md"
     ],
     "backlinks": [],
     "external_links": 10
@@ -56455,11 +56488,11 @@
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/commerce.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -56541,10 +56574,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -56607,6 +56640,14 @@
     ],
     "external_links": 34
   },
+  "15-Claude-AI-Features/claude-opus-4-1-system-card.md": {
+    "outlinks": [],
+    "backlinks": [
+      "04-API-Reference/Other/resources-overview.md",
+      "19-Reference/claude-opus-4-1.md"
+    ],
+    "external_links": 0
+  },
   "15-Claude-AI-Features/claude-opus-4-5-system-card.md": {
     "outlinks": [],
     "backlinks": [
@@ -56661,11 +56702,11 @@
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/commerce.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -56742,10 +56783,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -56837,11 +56878,11 @@
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/commerce.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -56874,16 +56915,6 @@
     ],
     "external_links": 32
   },
-  "15-Claude-AI-Features/claude-sonnet-5-system-card.md": {
-    "outlinks": [],
-    "backlinks": [
-      "04-API-Reference/Other/resources-overview.md",
-      "15-Claude-AI-Features/claude-sonnet.md",
-      "19-Reference/claude-sonnet-5.md",
-      "20-Models/models-sonnet-5-overview.md"
-    ],
-    "external_links": 0
-  },
   "15-Claude-AI-Features/claude-sonnet.md": {
     "outlinks": [
       "04-API-Reference/Guides/build-with-claude-prompt-caching.md",
@@ -56900,7 +56931,6 @@
       "15-Claude-AI-Features/claude-corps.md",
       "15-Claude-AI-Features/claude-fable.md",
       "15-Claude-AI-Features/claude-mythos.md",
-      "15-Claude-AI-Features/claude-sonnet-5-system-card.md",
       "15-Claude-AI-Features/product-claude-code-enterprise.md",
       "15-Claude-AI-Features/product-claude-code.md",
       "15-Claude-AI-Features/product-claude-science.md",
@@ -56913,10 +56943,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -56928,6 +56958,7 @@
       "18-Industry-UseCases/nonprofits.md",
       "18-Industry-UseCases/small-business.md",
       "18-Industry-UseCases/teachers.md",
+      "19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md",
       "19-Reference/announcing-our-updated-responsible-scaling-policy.md",
       "19-Reference/anthropic-com-research.md",
       "19-Reference/company.md",
@@ -57589,7 +57620,7 @@
       "15-Claude-AI-Features/product-code-review.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/code-modernization.md",
-      "18-Industry-UseCases/notion.md",
+      "18-Industry-UseCases/customers-notion.md",
       "18-Industry-UseCases/palo-alto-networks.md",
       "18-Industry-UseCases/rakuten.md",
       "18-Industry-UseCases/spotify.md",
@@ -58262,8 +58293,8 @@
       "15-Claude-AI-Features/programs-startups.md",
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -59222,6 +59253,7 @@
       "02-Claude-Code-CLI/platforms.md",
       "02-Claude-Code-CLI/remote-control.md",
       "02-Claude-Code-CLI/sandboxing.md",
+      "02-Claude-Code-CLI/sessions.md",
       "02-Claude-Code-CLI/settings-reference.md",
       "02-Claude-Code-CLI/settings.md",
       "02-Claude-Code-CLI/third-party-integrations.md",
@@ -59321,7 +59353,7 @@
       "16-Mobile-Desktop/mobile.md",
       "16-Mobile-Desktop/resources-tutorials-navigating-the-claude-desktop-app.md"
     ],
-    "external_links": 45
+    "external_links": 53
   },
   "16-Mobile-Desktop/enabling-and-using-the-desktop-extension-allowlist.md": {
     "outlinks": [],
@@ -60559,7 +60591,7 @@
     "backlinks": [
       "19-Reference/bengaluru-office-partnerships-across-india.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/advantage-solutions.md": {
     "outlinks": [
@@ -60568,7 +60600,7 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/advolve.md": {
     "outlinks": [],
@@ -60585,7 +60617,7 @@
       "04-API-Reference/Other/playground.md",
       "15-Claude-AI-Features/product-claude-code-enterprise.md",
       "15-Claude-AI-Features/product-claude-code.md",
-      "18-Industry-UseCases/customers.md"
+      "18-Industry-UseCases/claude-com-customers.md"
     ],
     "backlinks": [
       "15-Claude-AI-Features/claude-corps-fellow.md",
@@ -60624,7 +60656,7 @@
   "18-Industry-UseCases/aig-case-study.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 0
+    "external_links": 4
   },
   "18-Industry-UseCases/airops.md": {
     "outlinks": [
@@ -60632,14 +60664,14 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 5
+    "external_links": 9
   },
   "18-Industry-UseCases/airtree.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-cowork.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/alexa-plus.md": {
     "outlinks": [],
@@ -60649,12 +60681,12 @@
   "18-Industry-UseCases/amazon-q-in-connect.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/amira.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/anything.md": {
     "outlinks": [],
@@ -60669,12 +60701,12 @@
   "18-Industry-UseCases/appfolio.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/armanino.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/artemis.md": {
     "outlinks": [],
@@ -60688,7 +60720,7 @@
       "18-Industry-UseCases/asana.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/asana.md": {
     "outlinks": [],
@@ -60700,7 +60732,7 @@
   "18-Industry-UseCases/asapp.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/assembled.md": {
     "outlinks": [],
@@ -60720,14 +60752,14 @@
     "backlinks": [
       "04-API-Reference/Other/partners-google-cloud.md"
     ],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/attention.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-cowork.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/audience-strategies.md": {
     "outlinks": [],
@@ -60742,7 +60774,7 @@
   "18-Industry-UseCases/aura.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/banner-health.md": {
     "outlinks": [
@@ -60752,7 +60784,7 @@
     "backlinks": [
       "18-Industry-UseCases/healthcare.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/base44.md": {
     "outlinks": [],
@@ -60769,7 +60801,7 @@
     "backlinks": [
       "19-Reference/trustworthy-agents.md"
     ],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/biomni.md": {
     "outlinks": [],
@@ -60777,7 +60809,7 @@
       "18-Industry-UseCases/life-sciences-ai-adoption-index.md",
       "18-Industry-UseCases/life-sciences.md"
     ],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/bito.md": {
     "outlinks": [],
@@ -60801,12 +60833,12 @@
     "backlinks": [
       "09-Agents-Patterns/building-ai-agents-in-financial-services.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/blueflame.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/bluenote.md": {
     "outlinks": [],
@@ -60826,7 +60858,7 @@
   "18-Industry-UseCases/box.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 8
   },
   "18-Industry-UseCases/brainlabs.md": {
     "outlinks": [
@@ -60834,7 +60866,7 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 8
   },
   "18-Industry-UseCases/braintrust.md": {
     "outlinks": [],
@@ -60852,12 +60884,12 @@
       "09-Agents-Patterns/building-ai-agents-in-financial-services.md",
       "18-Industry-UseCases/finance.md"
     ],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/brian-impact-foundation.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/bristol-myers-squibb.md": {
     "outlinks": [],
@@ -60874,14 +60906,14 @@
   "18-Industry-UseCases/bunq.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/campfire.md": {
     "outlinks": [],
     "backlinks": [
       "09-Agents-Patterns/building-ai-agents-in-financial-services.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/canva.md": {
     "outlinks": [
@@ -60918,14 +60950,14 @@
     "backlinks": [
       "15-Claude-AI-Features/product-tag.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/caylent.md": {
     "outlinks": [],
     "backlinks": [
       "18-Industry-UseCases/local-falcon.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/charm-industrial.md": {
     "outlinks": [],
@@ -60940,14 +60972,14 @@
   "18-Industry-UseCases/chatbase.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/chatplace.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/chronograph.md": {
     "outlinks": [
@@ -60969,14 +61001,14 @@
       "18-Industry-UseCases/sendbird.md",
       "18-Industry-UseCases/stackblitz.md"
     ],
-    "external_links": 4
+    "external_links": 8
   },
   "18-Industry-UseCases/classdojo.md": {
     "outlinks": [],
     "backlinks": [
       "18-Industry-UseCases/university-of-sydney.md"
     ],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/classmethod.md": {
     "outlinks": [],
@@ -60984,6 +61016,48 @@
       "19-Reference/opening-our-tokyo-office.md"
     ],
     "external_links": 1
+  },
+  "18-Industry-UseCases/claude-com-customers.md": {
+    "outlinks": [
+      "18-Industry-UseCases/stripe.md"
+    ],
+    "backlinks": [
+      "13-Enterprise-Admin/claude-for-nonprofits-partnership-success-guide-for-admins.md",
+      "15-Claude-AI-Features/claude-corps-fellow.md",
+      "15-Claude-AI-Features/claude-corps-host.md",
+      "15-Claude-AI-Features/claude-corps.md",
+      "15-Claude-AI-Features/claude-fable.md",
+      "15-Claude-AI-Features/claude-for-nonprofits-partnership-guide-for-all-users.md",
+      "15-Claude-AI-Features/claude-haiku.md",
+      "15-Claude-AI-Features/claude-mythos.md",
+      "15-Claude-AI-Features/claude-opus-5-5.md",
+      "15-Claude-AI-Features/claude-opus.md",
+      "15-Claude-AI-Features/claude-sonnet-5-5.md",
+      "15-Claude-AI-Features/claude-sonnet.md",
+      "15-Claude-AI-Features/programs-claude-team-plan-for-research-labs.md",
+      "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/local-falcon.md",
+      "18-Industry-UseCases/mercy-corps-qa.md",
+      "18-Industry-UseCases/mercy-corps.md",
+      "18-Industry-UseCases/sendbird.md",
+      "18-Industry-UseCases/stackblitz.md",
+      "18-Industry-UseCases/university-of-sydney.md",
+      "18-Industry-UseCases/vega-security.md",
+      "19-Reference/2028-ai-leadership.md",
+      "19-Reference/anthropic-economic-index-insights-from-claude-sonnet-3-7.md",
+      "19-Reference/anthropic-education-report-how-educators-use-claude.md",
+      "19-Reference/anthropic-education-report-how-university-students-use-claude.md",
+      "19-Reference/anthropic-interviewer.md",
+      "19-Reference/anthropic-public-record.md",
+      "19-Reference/company-leadership.md",
+      "19-Reference/deprecation-updates-opus-3.md",
+      "19-Reference/golden-gate-claude.md",
+      "19-Reference/long-running-claude.md",
+      "19-Reference/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.md",
+      "19-Reference/team-economic-research.md",
+      "19-Reference/the-anthropic-economic-index.md"
+    ],
+    "external_links": 3
   },
   "18-Industry-UseCases/clay.md": {
     "outlinks": [],
@@ -61035,12 +61109,12 @@
   "18-Industry-UseCases/coderabbit.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/codewords.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/coding.md": {
     "outlinks": [
@@ -61096,7 +61170,7 @@
   "18-Industry-UseCases/coinbase.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/commerce.md": {
     "outlinks": [
@@ -61119,7 +61193,7 @@
   "18-Industry-UseCases/copy-ai.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/cove.md": {
     "outlinks": [],
@@ -61137,7 +61211,7 @@
   "18-Industry-UseCases/cox-automotive.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/cox-communications-qa.md": {
     "outlinks": [
@@ -61146,7 +61220,7 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/cred.md": {
     "outlinks": [],
@@ -61164,7 +61238,7 @@
   "18-Industry-UseCases/cubic.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/cursor-qa.md": {
     "outlinks": [
@@ -61172,12 +61246,12 @@
       "18-Industry-UseCases/agents.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/customer-support.md": {
     "outlinks": [
       "04-API-Reference/Other/playground.md",
-      "18-Industry-UseCases/intercom.md",
+      "18-Industry-UseCases/customers-intercom.md",
       "18-Industry-UseCases/lyft.md"
     ],
     "backlinks": [
@@ -61217,49 +61291,42 @@
     ],
     "external_links": 1
   },
+  "18-Industry-UseCases/customers-gitlab.md": {
+    "outlinks": [],
+    "backlinks": [],
+    "external_links": 1
+  },
+  "18-Industry-UseCases/customers-intercom.md": {
+    "outlinks": [],
+    "backlinks": [
+      "18-Industry-UseCases/customer-support.md"
+    ],
+    "external_links": 5
+  },
+  "18-Industry-UseCases/customers-notion.md": {
+    "outlinks": [
+      "18-Industry-UseCases/notion-qa.md"
+    ],
+    "backlinks": [
+      "15-Claude-AI-Features/product-claude-code-enterprise.md",
+      "18-Industry-UseCases/notion-qa.md"
+    ],
+    "external_links": 6
+  },
+  "18-Industry-UseCases/customers-zoom.md": {
+    "outlinks": [],
+    "backlinks": [],
+    "external_links": 1
+  },
   "18-Industry-UseCases/customers.md": {
     "outlinks": [],
     "backlinks": [
-      "13-Enterprise-Admin/claude-for-nonprofits-partnership-success-guide-for-admins.md",
-      "15-Claude-AI-Features/claude-corps-fellow.md",
-      "15-Claude-AI-Features/claude-corps-host.md",
-      "15-Claude-AI-Features/claude-corps.md",
-      "15-Claude-AI-Features/claude-fable.md",
-      "15-Claude-AI-Features/claude-for-nonprofits-partnership-guide-for-all-users.md",
-      "15-Claude-AI-Features/claude-haiku.md",
-      "15-Claude-AI-Features/claude-mythos.md",
-      "15-Claude-AI-Features/claude-opus-5-5.md",
-      "15-Claude-AI-Features/claude-opus.md",
-      "15-Claude-AI-Features/claude-sonnet-5-5.md",
-      "15-Claude-AI-Features/claude-sonnet.md",
       "15-Claude-AI-Features/product-claude-cowork.md",
       "15-Claude-AI-Features/product-enterprise.md",
       "15-Claude-AI-Features/product-security.md",
-      "15-Claude-AI-Features/programs-claude-team-plan-for-research-labs.md",
-      "18-Industry-UseCases/agents.md",
-      "18-Industry-UseCases/local-falcon.md",
-      "18-Industry-UseCases/mercy-corps-qa.md",
-      "18-Industry-UseCases/mercy-corps.md",
-      "18-Industry-UseCases/sendbird.md",
-      "18-Industry-UseCases/stackblitz.md",
-      "18-Industry-UseCases/university-of-sydney.md",
-      "18-Industry-UseCases/vega-security.md",
-      "19-Reference/2028-ai-leadership.md",
-      "19-Reference/anthropic-economic-index-insights-from-claude-sonnet-3-7.md",
-      "19-Reference/anthropic-education-report-how-educators-use-claude.md",
-      "19-Reference/anthropic-education-report-how-university-students-use-claude.md",
-      "19-Reference/anthropic-interviewer.md",
-      "19-Reference/anthropic-public-record.md",
-      "19-Reference/build-ai-in-america.md",
-      "19-Reference/company-leadership.md",
-      "19-Reference/deprecation-updates-opus-3.md",
-      "19-Reference/golden-gate-claude.md",
-      "19-Reference/long-running-claude.md",
-      "19-Reference/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.md",
-      "19-Reference/team-economic-research.md",
-      "19-Reference/the-anthropic-economic-index.md"
+      "19-Reference/build-ai-in-america.md"
     ],
-    "external_links": 4
+    "external_links": 6
   },
   "18-Industry-UseCases/cybersecurity.md": {
     "outlinks": [
@@ -61342,7 +61409,7 @@
   "18-Industry-UseCases/decagon.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/deepgram.md": {
     "outlinks": [
@@ -61351,7 +61418,7 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/delightai-qa.md": {
     "outlinks": [
@@ -61375,7 +61442,7 @@
       "18-Industry-UseCases/sendbird.md",
       "18-Industry-UseCases/stackblitz.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/doctolib.md": {
     "outlinks": [],
@@ -61383,14 +61450,14 @@
       "09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md",
       "19-Reference/new-offices-in-paris-and-munich-expand-european-presence.md"
     ],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/dolly.md": {
     "outlinks": [],
     "backlinks": [
       "18-Industry-UseCases/university-of-sydney.md"
     ],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/doordash-boris-office-hours.md": {
     "outlinks": [
@@ -61404,12 +61471,12 @@
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/duvo.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/dxc.md": {
     "outlinks": [],
@@ -61480,7 +61547,7 @@
   "18-Industry-UseCases/emergent.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/enterprise.md": {
     "outlinks": [
@@ -61576,7 +61643,7 @@
       "19-Reference/healthcare-life-sciences.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/epilepsy-foundation-qa.md": {
     "outlinks": [
@@ -61605,7 +61672,7 @@
       "09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md",
       "19-Reference/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/eve-legal.md": {
     "outlinks": [
@@ -61613,7 +61680,7 @@
       "15-Claude-AI-Features/programs-startups.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/evenup.md": {
     "outlinks": [
@@ -61633,7 +61700,7 @@
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 5
+    "external_links": 9
   },
   "18-Industry-UseCases/finance.md": {
     "outlinks": [
@@ -61706,7 +61773,7 @@
       "15-Claude-AI-Features/product-tag.md"
     ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/fountain.md": {
     "outlinks": [],
@@ -61728,14 +61795,14 @@
       "18-Industry-UseCases/life-sciences-ai-adoption-index.md",
       "18-Industry-UseCases/life-sciences.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/gambit.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/gamma.md": {
     "outlinks": [],
@@ -61755,14 +61822,14 @@
   "18-Industry-UseCases/gc-ai.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/genspark.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/gitlab-enterprise.md": {
     "outlinks": [
@@ -61778,7 +61845,7 @@
   "18-Industry-UseCases/gitlab.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/government.md": {
     "outlinks": [
@@ -61831,7 +61898,7 @@
   "18-Industry-UseCases/grab.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/gradial.md": {
     "outlinks": [
@@ -61840,7 +61907,7 @@
       "19-Reference/claude-opus-4-7.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/gradient-labs.md": {
     "outlinks": [],
@@ -61855,12 +61922,12 @@
   "18-Industry-UseCases/graph.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/graphite.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/greptile.md": {
     "outlinks": [
@@ -61877,12 +61944,12 @@
   "18-Industry-UseCases/harvey.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 5
+    "external_links": 9
   },
   "18-Industry-UseCases/headstart.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/healthcare.md": {
     "outlinks": [
@@ -61954,7 +62021,7 @@
     "backlinks": [
       "18-Industry-UseCases/hubspot.md"
     ],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/hubspot.md": {
     "outlinks": [
@@ -61964,7 +62031,7 @@
     "backlinks": [
       "18-Industry-UseCases/hubspot-qa.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/humach.md": {
     "outlinks": [],
@@ -61979,14 +62046,14 @@
   "18-Industry-UseCases/ifs.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/ig-group.md": {
     "outlinks": [
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/impel.md": {
     "outlinks": [
@@ -62006,8 +62073,7 @@
     "outlinks": [],
     "backlinks": [
       "15-Claude-AI-Features/claude-com-product-claude-code.md",
-      "15-Claude-AI-Features/product-claude-code.md",
-      "18-Industry-UseCases/customer-support.md"
+      "15-Claude-AI-Features/product-claude-code.md"
     ],
     "external_links": 1
   },
@@ -62016,7 +62082,7 @@
     "backlinks": [
       "09-Agents-Patterns/building-ai-agents-in-financial-services.md"
     ],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/irc-qa.md": {
     "outlinks": [],
@@ -62034,7 +62100,7 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/jamf-qa.md": {
     "outlinks": [
@@ -62049,7 +62115,7 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/jane-street-capital.md": {
     "outlinks": [],
@@ -62059,12 +62125,12 @@
   "18-Industry-UseCases/jetbrains-2.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/jetbrains.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/jumpcut.md": {
     "outlinks": [],
@@ -62084,7 +62150,7 @@
     "backlinks": [
       "18-Industry-UseCases/vega-security.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/kindora.md": {
     "outlinks": [
@@ -62092,7 +62158,7 @@
       "18-Industry-UseCases/nonprofits.md"
     ],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 8
   },
   "18-Industry-UseCases/kodif.md": {
     "outlinks": [],
@@ -62111,7 +62177,7 @@
   "18-Industry-UseCases/lazy-ai.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/league-qa.md": {
     "outlinks": [
@@ -62130,7 +62196,7 @@
     "backlinks": [
       "18-Industry-UseCases/league-qa.md"
     ],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/legal.md": {
     "outlinks": [
@@ -62177,7 +62243,7 @@
   "18-Industry-UseCases/lex.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/lg-cns.md": {
     "outlinks": [
@@ -62187,7 +62253,7 @@
     "backlinks": [
       "18-Industry-UseCases/local-falcon.md"
     ],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/life-sciences-ai-adoption-index.md": {
     "outlinks": [
@@ -62285,10 +62351,10 @@
       "18-Industry-UseCases/agents.md",
       "18-Industry-UseCases/blank-metal-qa.md",
       "18-Industry-UseCases/caylent.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -62318,12 +62384,12 @@
       "09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md",
       "19-Reference/new-offices-in-paris-and-munich-expand-european-presence.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/lotte-homeshopping.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/lovable.md": {
     "outlinks": [],
@@ -62346,14 +62412,14 @@
       "18-Industry-UseCases/magicschool.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/magicschool.md": {
     "outlinks": [],
     "backlinks": [
       "18-Industry-UseCases/magicschool-qa.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/manufacturing.md": {
     "outlinks": [
@@ -62384,7 +62450,7 @@
   "18-Industry-UseCases/mercado-libre.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 0
+    "external_links": 4
   },
   "18-Industry-UseCases/mercy-corps-qa.md": {
     "outlinks": [
@@ -62413,8 +62479,8 @@
       "15-Claude-AI-Features/programs-startups.md",
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -62466,8 +62532,8 @@
       "15-Claude-AI-Features/programs-startups.md",
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -62495,7 +62561,7 @@
   "18-Industry-UseCases/micro1.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/mid-ohio-food-collective.md": {
     "outlinks": [
@@ -62521,14 +62587,14 @@
       "19-Reference/claude-opus-5.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/money-forward.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/montgomery-county-food-bank.md": {
     "outlinks": [],
@@ -62549,14 +62615,14 @@
     "backlinks": [
       "19-Reference/new-offices-in-paris-and-munich-expand-european-presence.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/n8n.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/national-domestic-workers-alliance-qa.md": {
     "outlinks": [
@@ -62585,14 +62651,14 @@
     "backlinks": [
       "09-Agents-Patterns/building-ai-agents-in-financial-services.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/nevis.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/newfront.md": {
     "outlinks": [],
@@ -62670,12 +62736,13 @@
   },
   "18-Industry-UseCases/notion-qa.md": {
     "outlinks": [
-      "18-Industry-UseCases/notion.md"
+      "18-Industry-UseCases/customers-notion.md"
     ],
     "backlinks": [
+      "18-Industry-UseCases/customers-notion.md",
       "18-Industry-UseCases/notion.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/notion.md": {
     "outlinks": [
@@ -62683,9 +62750,7 @@
     ],
     "backlinks": [
       "15-Claude-AI-Features/claude-com-product-claude-code.md",
-      "15-Claude-AI-Features/product-claude-code-enterprise.md",
-      "15-Claude-AI-Features/product-claude-code.md",
-      "18-Industry-UseCases/notion-qa.md"
+      "15-Claude-AI-Features/product-claude-code.md"
     ],
     "external_links": 2
   },
@@ -62709,14 +62774,14 @@
       "18-Industry-UseCases/finance.md"
     ],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 8
   },
   "18-Industry-UseCases/opusclip.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 8
   },
   "18-Industry-UseCases/orange.md": {
     "outlinks": [],
@@ -62763,12 +62828,12 @@
   "18-Industry-UseCases/panther.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/parcha.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/paypal.md": {
     "outlinks": [],
@@ -62786,12 +62851,12 @@
       "18-Industry-UseCases/agents.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/pensive.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/perplexity.md": {
     "outlinks": [],
@@ -62810,7 +62875,7 @@
   "18-Industry-UseCases/pjmf.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/postman.md": {
     "outlinks": [],
@@ -62818,7 +62883,7 @@
       "18-Industry-UseCases/sendbird.md",
       "18-Industry-UseCases/stackblitz.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/pratham-international.md": {
     "outlinks": [
@@ -62838,12 +62903,12 @@
   "18-Industry-UseCases/presien.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/pressmaster.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/prosper-global-qa.md": {
     "outlinks": [
@@ -62866,7 +62931,7 @@
   "18-Industry-UseCases/pulpit-ai.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/pwc-qa.md": {
     "outlinks": [
@@ -62874,7 +62939,7 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 8
   },
   "18-Industry-UseCases/qodo.md": {
     "outlinks": [],
@@ -62894,7 +62959,7 @@
     "backlinks": [
       "18-Industry-UseCases/healthcare.md"
     ],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/quantium-qa.md": {
     "outlinks": [
@@ -62908,7 +62973,7 @@
   "18-Industry-UseCases/quantium.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/quillit.md": {
     "outlinks": [],
@@ -62944,14 +63009,14 @@
       "18-Industry-UseCases/rakuten-qa.md",
       "19-Reference/opening-our-tokyo-office.md"
     ],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/ramp-boris-office-hours.md": {
     "outlinks": [
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 5
+    "external_links": 9
   },
   "18-Industry-UseCases/ramp.md": {
     "outlinks": [],
@@ -62961,7 +63026,7 @@
   "18-Industry-UseCases/replit.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/reversia.md": {
     "outlinks": [],
@@ -62978,7 +63043,7 @@
   "18-Industry-UseCases/rising-academies.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/rocket-money-qa.md": {
     "outlinks": [
@@ -63006,14 +63071,14 @@
     "backlinks": [
       "19-Reference/bengaluru-office-partnerships-across-india.md"
     ],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/rogo.md": {
     "outlinks": [
       "18-Industry-UseCases/finance.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/sales.md": {
     "outlinks": [
@@ -63034,7 +63099,7 @@
   "18-Industry-UseCases/salesforce.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 0
+    "external_links": 4
   },
   "18-Industry-UseCases/satispay.md": {
     "outlinks": [
@@ -63053,12 +63118,12 @@
   "18-Industry-UseCases/section.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/semgrep.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/sendbird.md": {
     "outlinks": [
@@ -63084,10 +63149,10 @@
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
       "18-Industry-UseCases/circleci.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/descript.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/finance.md",
@@ -63116,12 +63181,12 @@
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 8
   },
   "18-Industry-UseCases/shortcut.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/skillfully.md": {
     "outlinks": [],
@@ -63145,7 +63210,7 @@
       "18-Industry-UseCases/sendbird.md",
       "18-Industry-UseCases/stackblitz.md"
     ],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/small-business.md": {
     "outlinks": [
@@ -63192,7 +63257,7 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/snowflake.md": {
     "outlinks": [
@@ -63215,14 +63280,14 @@
       "18-Industry-UseCases/sourcegraph.md"
     ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/sourcegraph.md": {
     "outlinks": [],
     "backlinks": [
       "18-Industry-UseCases/sourcegraph-claude-for-work.md"
     ],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/spellbook.md": {
     "outlinks": [
@@ -63236,7 +63301,7 @@
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 8
   },
   "18-Industry-UseCases/spotify.md": {
     "outlinks": [
@@ -63251,7 +63316,7 @@
   "18-Industry-UseCases/spring-new.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/stackblitz.md": {
     "outlinks": [
@@ -63277,10 +63342,10 @@
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
       "18-Industry-UseCases/circleci.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/descript.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/finance.md",
@@ -63309,13 +63374,15 @@
       "15-Claude-AI-Features/product-claude-code.md",
       "18-Industry-UseCases/enterprise.md"
     ],
-    "backlinks": [],
-    "external_links": 3
+    "backlinks": [
+      "18-Industry-UseCases/claude-com-customers.md"
+    ],
+    "external_links": 7
   },
   "18-Industry-UseCases/stubhub.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/studyfetch.md": {
     "outlinks": [],
@@ -63335,7 +63402,7 @@
       "15-Claude-AI-Features/product-cowork.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/syracuse-university.md": {
     "outlinks": [
@@ -63353,7 +63420,7 @@
       "18-Industry-UseCases/syracuse-university.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/tabnine.md": {
     "outlinks": [],
@@ -63363,12 +63430,12 @@
   "18-Industry-UseCases/tahoe-lead-removal-project.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/tasklet.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/teachers.md": {
     "outlinks": [
@@ -63426,7 +63493,7 @@
       "18-Industry-UseCases/thomson-reuters.md"
     ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/thomson-reuters.md": {
     "outlinks": [],
@@ -63440,7 +63507,7 @@
   "18-Industry-UseCases/tidio.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/tines.md": {
     "outlinks": [],
@@ -63455,12 +63522,12 @@
   "18-Industry-UseCases/tome.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/travelers.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 0
+    "external_links": 4
   },
   "18-Industry-UseCases/trellix.md": {
     "outlinks": [],
@@ -63477,12 +63544,12 @@
   "18-Industry-UseCases/triple-whale.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/try.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/twilio-qa.md": {
     "outlinks": [
@@ -63515,10 +63582,10 @@
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
       "18-Industry-UseCases/classdojo.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/dolly.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/finance.md",
@@ -63542,12 +63609,12 @@
       "15-Claude-AI-Features/product-claude-code.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/vanta.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/vapi.md": {
     "outlinks": [
@@ -63581,10 +63648,10 @@
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
       "18-Industry-UseCases/artemis.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/cyera-qa.md",
       "18-Industry-UseCases/cyera.md",
@@ -63616,12 +63683,12 @@
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 6
+    "external_links": 10
   },
   "18-Industry-UseCases/vibecode.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/warp.md": {
     "outlinks": [
@@ -63638,7 +63705,7 @@
   "18-Industry-UseCases/windsurf.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/wiz.md": {
     "outlinks": [
@@ -63647,7 +63714,7 @@
     "backlinks": [
       "15-Claude-AI-Features/product-claude-code-enterprise.md"
     ],
-    "external_links": 3
+    "external_links": 7
   },
   "18-Industry-UseCases/wondr-health.md": {
     "outlinks": [
@@ -63665,14 +63732,14 @@
   "18-Industry-UseCases/workato.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/wrtn.md": {
     "outlinks": [],
     "backlinks": [
       "19-Reference/seoul-office-partnerships-korean-ai-ecosystem.md"
     ],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/ymca-south-australia.md": {
     "outlinks": [
@@ -63689,12 +63756,12 @@
   "18-Industry-UseCases/you-dot-com.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "18-Industry-UseCases/zapia.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/zapier-cowork-qa.md": {
     "outlinks": [
@@ -63717,12 +63784,12 @@
   "18-Industry-UseCases/zencoder.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/zendesk.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 6
   },
   "18-Industry-UseCases/zingage.md": {
     "outlinks": [],
@@ -63732,7 +63799,7 @@
   "18-Industry-UseCases/zoom.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 5
   },
   "19-Reference/0-re-2.md": {
     "outlinks": [],
@@ -63888,10 +63955,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -64149,6 +64216,16 @@
       "19-Reference/thoughts-on-america-s-ai-action-plan.md"
     ],
     "external_links": 13
+  },
+  "19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md": {
+    "outlinks": [],
+    "backlinks": [
+      "04-API-Reference/Other/resources-overview.md",
+      "15-Claude-AI-Features/claude-sonnet.md",
+      "19-Reference/claude-sonnet-5.md",
+      "20-Models/models-sonnet-5-overview.md"
+    ],
+    "external_links": 0
   },
   "19-Reference/advanced-tool-use.md": {
     "outlinks": [
@@ -64899,10 +64976,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -65001,11 +65078,11 @@
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/commerce.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -65063,10 +65140,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -65179,10 +65256,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -65373,10 +65450,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -66688,12 +66765,12 @@
   },
   "19-Reference/claude-opus-4-1.md": {
     "outlinks": [
+      "15-Claude-AI-Features/claude-opus-4-1-system-card.md",
       "15-Claude-AI-Features/claude-opus.md",
       "19-Reference/claude-3-7-sonnet.md",
       "19-Reference/claude-4.md",
       "19-Reference/claude-opus-5.md",
       "19-Reference/models.md",
-      "19-Reference/updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md",
       "20-Models/about-claude-models-overview.md"
     ],
     "backlinks": [
@@ -67018,7 +67095,7 @@
       "04-API-Reference/Endpoints/rate-limits.md",
       "04-API-Reference/Guides/build-with-claude-effort.md",
       "04-API-Reference/Other/playground.md",
-      "15-Claude-AI-Features/claude-sonnet-5-system-card.md",
+      "19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md",
       "19-Reference/claude-sonnet-4-6.md",
       "19-Reference/models.md",
       "19-Reference/n-days.md",
@@ -67256,10 +67333,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -67677,11 +67754,11 @@
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/commerce.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -69023,10 +69100,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -69860,11 +69937,11 @@
       "15-Claude-AI-Features/programs-team-plan-for-scientists.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/commerce.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -72389,10 +72466,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -72653,10 +72730,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -73010,10 +73087,10 @@
       "15-Claude-AI-Features/programs-startups.md",
       "17-Billing-Plans/pricing.md",
       "18-Industry-UseCases/agents.md",
+      "18-Industry-UseCases/claude-com-customers.md",
       "18-Industry-UseCases/code-modernization.md",
       "18-Industry-UseCases/coding.md",
       "18-Industry-UseCases/customer-support.md",
-      "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/cybersecurity.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md",
@@ -73527,14 +73604,6 @@
   "19-Reference/updated-language-in-the-executive-summary-p-3-to-clarify-our-high.md": {
     "outlinks": [],
     "backlinks": [],
-    "external_links": 0
-  },
-  "19-Reference/updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md": {
-    "outlinks": [],
-    "backlinks": [
-      "04-API-Reference/Other/resources-overview.md",
-      "19-Reference/claude-opus-4-1.md"
-    ],
     "external_links": 0
   },
   "19-Reference/updated-sections-1-and-10-2-to-clarify-that-the-risks-under-discussion-in.md": {
@@ -75774,6 +75843,7 @@
       "04-API-Reference/Guides/build-with-claude-token-counting.md",
       "04-API-Reference/Guides/build-with-claude-vision.md",
       "04-API-Reference/Guides/build-with-claude-working-with-messages.md",
+      "04-API-Reference/Other/managed-agents-migration.md",
       "04-API-Reference/Other/managed-agents-overview.md",
       "04-API-Reference/Test-Evaluate/test-and-evaluate-strengthen-guardrails-handle-streaming-refusals.md",
       "10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md",
@@ -76121,6 +76191,7 @@
       "04-API-Reference/Guides/build-with-claude-token-counting.md",
       "04-API-Reference/Guides/build-with-claude-vision.md",
       "04-API-Reference/Guides/build-with-claude-working-with-messages.md",
+      "04-API-Reference/Other/managed-agents-migration.md",
       "04-API-Reference/Other/managed-agents-overview.md",
       "10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md",
       "10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-sonnet-5-5.md",
@@ -76290,8 +76361,8 @@
       "04-API-Reference/Guides/build-with-claude-prompt-caching.md",
       "04-API-Reference/Guides/build-with-claude-thinking.md",
       "10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-sonnet-5.md",
-      "15-Claude-AI-Features/claude-sonnet-5-system-card.md",
       "17-Billing-Plans/about-claude-pricing.md",
+      "19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md",
       "19-Reference/claude-sonnet-5.md",
       "20-Models/about-claude-model-deprecations.md",
       "20-Models/about-claude-models-model-ids-and-versions.md",

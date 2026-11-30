@@ -2,7 +2,7 @@
 title: "Claude Opus 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/opus-5-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-23T06:25:49Z"
+fetched_at: "2026-11-30T06:31:28Z"
 tags: ["models"]
 ---
 

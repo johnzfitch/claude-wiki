@@ -2,7 +2,7 @@
 title: "Browser use tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-22T06:25:48Z"
+fetched_at: "2026-11-30T06:30:12Z"
 tags: ["api", "security"]
 ---
 

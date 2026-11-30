@@ -2,7 +2,7 @@
 title: "Semgrep Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/semgrep"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:25:00Z"
+fetched_at: "2026-11-30T06:33:21Z"
 tags: ["api", "bedrock", "case-studies", "enterprise", "mcp", "security"]
 ---
 
@@ -103,6 +103,23 @@ This vision drove Semgrep to develop an open-source Model Context Protocol (MCP)
 The company is also developing organizational memory features to enhance contextual security. “We’re building systems that learn from developer comments and decisions to understand non-obvious facts about a codebase,” explained Nagy. By capturing this institutional knowledge, security assessments become more intelligent over time.
 
 Through these innovations, Semgrep aims to ensure AI accelerates development while maintaining security—benefiting the entire software industry with both speed and safety.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Create User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-22T06:26:42Z"
+fetched_at: "2026-11-30T06:31:02Z"
 tags: ["api"]
 ---
 
@@ -27,7 +27,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/user_profiles
 
-Create User Profile
+Register one of your end customers and get the ID to send on the requests you make for them.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md#create-a-profile-for-each-end-customer) for what to send.
 
 ##### Headers
 

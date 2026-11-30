@@ -2,9 +2,11 @@
 title: "Writing effective tools for AI agents \\ Anthropic"
 source_url: "https://www.anthropic.com/research/writing-tools-for-agents"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:13Z"
+fetched_at: "2026-11-30T06:32:22Z"
 tags: ["agents", "news-research"]
 ---
+
+### 01What is a tool?
 
 # Writing effective tools for agents — with agents
 
@@ -13,24 +15,21 @@ tags: ["agents", "news-research"]
 - [03Principles for writing effective tools](#principles-for-writing-effective-tools)
 - [04Looking ahead](#looking-ahead)
 
-- Published
+Published  
+Sep 11, 2025
 
-  Sep 11, 2025
+Team  
+[Engineering](https://www.anthropic.com/engineering)
 
-- Team
+Topics  
+- [Tool use](https://www.anthropic.com/search?topic=tool-use)
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
+- [Claude Code](https://www.anthropic.com/search?topic=claude-code)
+- [Context engineering](https://www.anthropic.com/search?topic=context-engineering)
+- [Measurement and mitigation](https://www.anthropic.com/search?topic=measurement-and-mitigation)
 
-  [Engineering](https://www.anthropic.com/engineering)
-
-- Topics
-
-  - [Tool use](https://www.anthropic.com/search?topic=tool-use)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-  - [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
-  - [Claude Code](https://www.anthropic.com/search?topic=claude-code)
-  - [Context engineering](https://www.anthropic.com/search?topic=context-engineering)
-  - [Measurement and mitigation](https://www.anthropic.com/search?topic=measurement-and-mitigation)
-
-  See more...
+See more...
 
 Related articles
 
@@ -190,7 +189,7 @@ You can add more formats for even greater flexibility, similar to GraphQL where 
 
 Copy
 
-``` CodeBlock-module-scss-module__PbWBnq__code
+``` PbWBnq_code
 enum ResponseFormat {
    DETAILED = "detailed",
    CONCISE = "concise"
@@ -235,10 +234,10 @@ Through the iterative, evaluation-driven process we’ve described in this post,
 
 In the future, we expect the specific mechanisms through which agents interact with the world to evolve—from updates to the MCP protocol to upgrades to the underlying LLMs themselves. With a systematic, evaluation-driven approach to improving tools for agents, we can ensure that as agents become more capable, the tools they use will evolve alongside them.
 
-## Authors & Acknowledgments
+## Authors & acknowledgements
 
 ### Acknowledgements
 
-Written by Ken Aizawa with valuable contributions from colleagues across Research (Barry Zhang, Zachary Witten, Daniel Jiang, Sami Al-Sheikh, Matt Bell, Maggie Vo), MCP (Theodora Chu, John Welsh, David Soria Parra, Adam Jones), Product Engineering (Santiago Seira), Marketing (Molly Vorwerck), Design (Drew Roper), and Applied AI (Christian Ryan, Alexander Bricken).
+Written by Ken A with valuable contributions from colleagues across Research (Barry Zhang, Zachary Witten, Daniel Jiang, Matt Bell, Maggie Vo), MCP (Theodora Chu, John Welsh, David Soria Parra, Adam Jones), Product Engineering (Santiago Seira), Marketing (Molly Vorwerck), Design (Drew Roper), and Applied AI (Christian Ryan, Alexander Bricken).
 
 ¹Beyond training the underlying LLMs themselves.

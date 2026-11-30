@@ -2,8 +2,8 @@
 title: "Plans & pricing | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:25:10Z"
-last_modified: "Sun, 29 Nov 2026 06:21:22 GMT"
+fetched_at: "2026-11-30T06:33:30Z"
+last_modified: "Mon, 30 Nov 2026 06:24:45 GMT"
 tags: ["billing"]
 ---
 

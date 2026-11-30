@@ -2,7 +2,7 @@
 title: "List User Profiles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-22T06:26:11Z"
+fetched_at: "2026-11-30T06:31:23Z"
 tags: ["api"]
 ---
 
@@ -27,7 +27,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/user_profiles
 
-List User Profiles
+List the user profiles in your organization, newest first by default.
+
+See the [User profiles guide](../Other/manage-claude-user-profiles.md) for how to set up and manage profiles.
 
 ##### Query parameters
 

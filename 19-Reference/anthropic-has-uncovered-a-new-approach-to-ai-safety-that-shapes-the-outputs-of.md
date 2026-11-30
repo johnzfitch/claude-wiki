@@ -1,8 +1,8 @@
 ---
 title: "Anthropic has uncovered a new approach to AI safety that shapes the outputs of…"
-source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/7512771452629584566b6303311496c262da1006.pdf"
+source_url: "https://www-cdn.anthropic.com/7512771452629584566b6303311496c262da1006/Anthropic_ConstitutionalAI_v2.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:00Z"
+fetched_at: "2026-11-30T06:32:43Z"
 tags: ["news-research"]
 ---
 

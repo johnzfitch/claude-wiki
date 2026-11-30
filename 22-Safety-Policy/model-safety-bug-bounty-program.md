@@ -2,7 +2,7 @@
 title: "Model Safety Bug Bounty Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12119250-model-safety-bug-bounty-program"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-29T06:23:24Z"
+fetched_at: "2026-11-30T06:32:02Z"
 tags: ["safety"]
 ---
 

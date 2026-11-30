@@ -2,11 +2,13 @@
 title: "Use Claude with Android apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11869629-using-claude-with-android-apps"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-29T06:23:31Z"
+fetched_at: "2026-11-30T06:31:28Z"
 tags: ["desktop"]
 ---
 
 # Use Claude with Android apps
+
+October 30, 2026
 
 
 Claude can now connect with your Android device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft messages, emails, calendar events, set alarms and timers, find locations, and more—all through your everyday apps without copy-paste.

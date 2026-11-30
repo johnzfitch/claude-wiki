@@ -2,7 +2,7 @@
 title: "We prove Ehrhart’s volume conjecture together with its equality case: if K ⊂ Rn…"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/cfcc6aabc79542930d3a37fec61db8f5bdc35fe4.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:01Z"
+fetched_at: "2026-11-30T06:32:16Z"
 tags: ["news-research"]
 ---
 

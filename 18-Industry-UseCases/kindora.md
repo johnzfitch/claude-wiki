@@ -2,7 +2,7 @@
 title: "Kindora Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/kindora"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-29T06:24:51Z"
+fetched_at: "2026-11-30T06:33:12Z"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -90,6 +90,23 @@ Steele has also started using the platform to expand beyond grant prospecting. I
 For Steele, the broader significance is about who gets to build technology. He has a chemical engineering degree, but he had never built web applications before starting to code with AI tools a few years ago. Claude Code made it possible for someone with deep domain expertise in philanthropy to build a product that serves that community directly. “If you have a little bit of computational thinking mindset, you can do this,” he said.
 
 The social impact sector, Steele argues, has the most to gain from AI but has been the slowest to engage. Kindora’s roadmap keeps expanding based on what nonprofit users ask for, and Steele sees the current moment as urgent. “There’s such a unique opportunity right now for people who understand their problem space, who understand their communities,” he said. “The people who are closest to the problem have the best solutions. This window won’t be open forever.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+\$20
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Update Organization Webhook Endpoint - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/webhooks/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-22T06:25:59Z"
+fetched_at: "2026-11-30T06:31:10Z"
 tags: ["api"]
 ---
 
@@ -257,6 +257,10 @@ string
 
 
 
+"efs-2026-10-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -351,7 +355,7 @@ Notes about the endpoint.
 
 
 
-enabled_events: optional array of "external_key.failed" or "external_key.recovered" or "user_profile.enforcement_action_opened" or 2 more
+enabled_events: optional array of "external_key.failed" or "external_key.recovered" or "external_storage.failed" or 4 more
 
 
 
@@ -364,6 +368,14 @@ One of the following:
 
 
 "external_key.recovered"
+
+
+
+"external_storage.failed"
+
+
+
+"external_storage.recovered"
 
 
 

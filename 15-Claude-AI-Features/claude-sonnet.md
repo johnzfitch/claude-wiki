@@ -85,7 +85,7 @@ Sonnet 5 delivers strong results across the benchmarks that matter most for real
 
 ## Trust & Safety
 
-We’ve conducted extensive testing and evaluation of Sonnet 5, working with external experts to ensure it meets our standards for safety, security, and reliability. The accompanying [system card](claude-sonnet-5-system-card.md) covers safety results in depth.
+We’ve conducted extensive testing and evaluation of Sonnet 5, working with external experts to ensure it meets our standards for safety, security, and reliability. The accompanying [system card](../19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md) covers safety results in depth.
 
 ## Hear from our customers
 
@@ -251,7 +251,7 @@ Pricing depends on how you want to use Sonnet 5. To learn more, check out our [p
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://www.anthropic.com/learn)
-- [Customer stories](../18-Industry-UseCases/customers.md)
+- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)

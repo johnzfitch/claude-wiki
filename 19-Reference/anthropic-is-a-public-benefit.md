@@ -2,7 +2,7 @@
 title: "Anthropic is a public benefit"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/45bc6adf039848841ed9e47051fb1209d6bb2b26.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-29T06:24:33Z"
+fetched_at: "2026-11-30T06:32:03Z"
 tags: ["news-research"]
 ---
 

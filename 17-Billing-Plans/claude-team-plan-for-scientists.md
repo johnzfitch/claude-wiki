@@ -2,11 +2,13 @@
 title: "Claude Team plan for scientists | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16634237-claude-team-plan-for-scientists"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-29T06:23:29Z"
+fetched_at: "2026-11-30T06:31:33Z"
 tags: ["billing"]
 ---
 
 # Claude Team plan for scientists
+
+October 30, 2026
 
 
 ## What is the Claude Team plan for scientists?
