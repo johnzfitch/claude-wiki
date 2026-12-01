@@ -2,7 +2,7 @@
 title: "Get started with Claude Science | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16563838-get-started-with-claude-science"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:31:13Z"
+fetched_at: "2026-12-01T06:26:13Z"
 tags: ["claude-ai"]
 ---
 

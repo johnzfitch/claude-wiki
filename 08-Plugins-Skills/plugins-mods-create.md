@@ -2,8 +2,8 @@
 title: "Create a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/create"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-25T06:24:46Z"
-last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
+fetched_at: "2026-12-01T06:25:49Z"
+last_modified: "Tue, 01 Dec 2026 04:42:28 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -63,7 +63,7 @@ Approve the mod
 
 When Claude saves the first file, Claude Code asks whether to enable hot reloading for the session. Hot reloading runs the mods Claude writes in this session and picks up each later change. You don’t see this question in a session that [loads new mods without asking](#sessions-that-skip-the-approval) or [can’t load them](#sessions-that-cant-load).Choose one of these answers:
 
-- **Turn them on**: the mods in the session’s mods folder load when the turn ends, and reload at the end of each turn that changes them. Your answer lasts for the session, including after you resume it.
+- **Turn them on**: the mods in the session’s mods folder load when the turn ends, and reload at the end of each turn that changes their code. Your answer lasts for the session, including after you resume it.
 - **Not now**: nothing loads for now. The files stay where Claude wrote them, and the mods load the next time that session starts. To keep a mod from ever loading, delete its directory.
 
 3
@@ -76,7 +76,7 @@ Run `/plugin` at the Claude Code prompt and press Tab until the **Installed** ta
 
 Try the mod
 
-Use what you asked for. For the example prompt, the current branch name appears above the prompt box. If the mod doesn’t do what you wanted, tell Claude what to change. The mod reloads at the end of each turn that changes its files, so you can try the change as soon as Claude finishes.If a transcript line that starts with the mod’s name says the [change didn’t load](plugins-mods-troubleshoot.md#this-mods-change-didnt-load), paste that line into your next message when you ask Claude for a fix. Claude doesn’t see the line unless you paste it.
+Use what you asked for. For the example prompt, the current branch name appears above the prompt box. To adjust the mod, tell Claude what to change. The mod reloads at the end of each turn that changes its code, so you can try the change as soon as Claude finishes.If a transcript line that starts with the mod’s name says the [change didn’t load](plugins-mods-troubleshoot.md#this-mods-change-didnt-load), paste that line into your next message when you ask Claude for a fix. Claude doesn’t see the line unless you paste it.
 
 ### [](#use-the-mod-in-other-sessions)Use the mod in other sessions
 
@@ -170,7 +170,7 @@ first-mod/hooks/hooks.json
 
 Write the code
 
-This file is the mod’s code, called the hooks module. When the mod loads, Claude Code calls the `register` function the file exports and passes it a function named [`on`](plugins-mods-reference.md#the-hook-function). Each call to `on` registers an event handler, called a hook, for the event it names.Save this as `first-mod/hooks/register.js`:
+This file is the mod’s code, called the hooks module. When the mod loads, Claude Code calls the `register` function the file exports and passes it a function named [`on`](plugins-mods-events.md#how-a-hook-handles-an-event). Each call to `on` registers an event handler, called a hook, for the event it names.Save this as `first-mod/hooks/register.js`:
 
 first-mod/hooks/register.js
 
@@ -216,10 +216,10 @@ export function register(on) {
 
 The file keeps a count in `calls` and registers four hooks:
 
-- **[`session.start`](plugins-mods-reference.md#session)** runs when the session starts, before your first prompt, and again each time the mod reloads. It adds the `/tally` command to Claude Code.
-- **[`tool.call`](plugins-mods-reference.md#tools)** runs each time Claude is about to use a tool. It adds one to `calls` and asks Claude Code to draw the interface again.
-- **[`command.run`](plugins-mods-reference.md#commands-and-configuration)** runs when you type `/tally`. It returns the text to print.
-- **[`ui.render`](plugins-mods-reference.md#interface)** runs each time Claude Code draws the spinner. It adds the count after the spinner’s word.
+- **[`session.start`](plugins-mods-api.md#add-a-command-or-a-tool)** runs when the session starts, before your first prompt, and again each time the mod reloads. It adds the `/tally` command to Claude Code.
+- **[`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call)** runs each time Claude is about to use a tool. It adds one to `calls` and asks Claude Code to draw the interface again.
+- **[`command.run`](plugins-mods-api.md#add-a-command)** runs when you type `/tally`. It returns the text to print.
+- **[`ui.render`](plugins-mods-interface.md#pick-where-to-draw)** runs each time Claude Code draws the spinner. It adds the count after the spinner’s word.
 
 [How the example mod works](#how-the-example-mod-works) explains the three arguments each hook takes and what each one returns.
 
@@ -271,8 +271,8 @@ A line in the transcript says `first-mod` reloaded and lists its hooks, and the 
 
 Each function you pass to `on` is a hook, which is an event handler. Claude Code passes every hook the same three arguments:
 
-- **The mods API**, named `$`: every method a mod can call to reach outside itself, in [namespaces](plugins-mods-reference.md#mods-api-methods) such as `$.ui` and `$.command`
-- **The event**, named `e`: the [event’s input](plugins-mods-reference.md#events) as plain data, such as a tool call’s name and arguments
+- **The mods API**, named `$`: every method a mod can call to reach outside itself, in [namespaces](plugins-mods-api.md) such as `$.ui` and `$.command`
+- **The event**, named `e`: the [event’s input](plugins-mods-events.md#how-a-hook-handles-an-event) as plain data, such as a tool call’s name and arguments
 - **The next handler**, named [`next`](plugins-mods-events.md#how-a-hook-handles-an-event): a function that passes the event on to the other mods and then to Claude Code’s own behavior, and returns the result
 
 The hooks in `first-mod` handle their events in these ways:
@@ -281,7 +281,7 @@ The hooks in `first-mod` handle their events in these ways:
 - **Answer**: the `command.run` hook returns its own result and never calls `next`. The second argument to `on`, `{ command: 'tally' }`, is a filter, called a [matcher](plugins-mods-events.md#filter-which-events-a-hook-handles), so the hook runs only for `/tally`.
 - **Rewrite**: the `ui.render` hook calls `next` with a copy of `e` whose `suffix` holds the count, so Claude Code draws its usual spinner with your text after the word
 
-Claude Code watches a directory loaded with `--plugin-dir` and hot-reloads the hooks module when a file in it changes. Each reload runs `register` again, so `calls` resets to `0` and `/tally` starts counting again. To keep a value across reloads, see [Keep state](plugins-mods-interface.md#keep-state).
+When you change the hooks module’s code during an interactive `--plugin-dir` session, Claude Code hot-reloads the module. Each reload runs `register` again, so `calls` resets to `0` and `/tally` starts counting again. To keep a value across reloads, see [Keep state](plugins-mods-interface.md#keep-state).
 
 ## [](#keep-working-on-a-mod)Keep working on a mod
 
@@ -295,7 +295,7 @@ To change a mod you already have, start the session with `--plugin-dir` pointed 
 claude --plugin-dir ./first-mod
 ```
 
-Then ask for the change, for example `add a /tally-reset command to this mod that sets the tally back to zero`. Claude edits the hooks module, runs `claude plugin validate`, and fixes what it reports. A directory you load with `--plugin-dir` is a [protected path](../02-Claude-Code-CLI/permission-modes.md#protected-paths), so in `default` and `acceptEdits` modes you’re asked to approve each of Claude’s edits to the mod. The protected paths table gives the result for the other permission modes. Files Claude saves during its turn reload when the turn ends, so you can try `/tally-reset` as soon as Claude finishes.
+Then ask for the change, for example `add a /tally-reset command to this mod that sets the tally back to zero`. Claude edits the hooks module, runs `claude plugin validate`, and fixes what it reports. A directory you load with `--plugin-dir` is a [protected path](../02-Claude-Code-CLI/permission-modes.md#protected-paths), so in `default` and `acceptEdits` modes you’re asked to approve each of Claude’s edits to the mod. The protected paths table gives the result for the other permission modes. The mod reloads when Claude’s turn ends, so you can try `/tally-reset` as soon as Claude finishes.
 
 ### [](#get-the-types-for-your-build)Get type definitions for your version
 
@@ -305,11 +305,11 @@ When Claude Code loads a mod from `--plugin-dir` in an interactive session, or a
 |:---|:---|
 | `claude-code/index.d.ts` | Every event and its input and result, every mods API namespace and method, and the elements each surface can draw |
 | `claude-code-tools/index.d.ts` | The built-in tools’ inputs and results, so that checking `e.tool === 'Bash'` narrows `e` |
-| `claude-code-mcp/index.d.ts` | The inputs of the MCP tools that were connected the last time you saved a file in the mod |
+| `claude-code-mcp/index.d.ts` | The inputs of the session’s MCP tools, updated when the mod hot-reloads with a server connected |
 | `index.d.ts` in a directory named for a plugin | What that plugin adds to the mods API. There’s one directory for each plugin your `plugin.json` lists under `dependencies`. |
 | `tsconfig.json` | Compiler options that fit a hooks module |
 
-If your mod has no `tsconfig.json` of its own, Claude Code adds one at the mod’s root that extends the generated one, so your editor and `tsc -p ./first-mod` type-check the mod without more setup. The events and methods can change between releases, so trust these files over any page, this one included, when they disagree. `claude-code/index.d.ts` is the fullest reference for your build, with a comment and an example for every mods API method. To look something up, search the file for its name, such as `'tool.call'`.
+If your mod has no `tsconfig.json` of its own, Claude Code adds one at the mod’s root that extends the generated one, so your editor and `tsc -p ./first-mod` type-check the mod without more setup. Events and methods can change between releases, so use these files as the reference for your version. To look up an event or method, [search `claude-code/index.d.ts`](plugins-mods-reference.md#look-up) for its name, such as `'tool.call'`.
 
 ### [](#check-what-claude-code-reads-from-your-mod)Check what Claude Code reads from your mod
 

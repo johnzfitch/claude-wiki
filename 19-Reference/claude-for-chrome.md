@@ -2,7 +2,7 @@
 title: "Piloting Claude in Chrome | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/claude-for-chrome"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:19Z"
+fetched_at: "2026-12-01T06:27:21Z"
 tags: ["news-research"]
 ---
 
@@ -93,13 +93,29 @@ For the pilot, we’re looking for trusted testers who are comfortable with Clau
 
 **If you’d like to take part, you can join the Claude in Chrome research preview waitlist at [claude.ai/chrome](http://claude.ai/chrome).** Once you have access, you can install the extension from the Chrome Web Store and authenticate with your Claude credentials.
 
-We recommend starting with trusted sites—always be mindful of the data that’s visible to Claude—and avoiding use of Claude in Chrome for sites that involve financial, legal, medical, or other types of sensitive information. You can find a detailed safety guide [in our Help Center](https://support.anthropic.com/en/articles/12012173-getting-started-with-claude-for-chrome).
+We recommend starting with trusted sites—always be mindful of the data that’s visible to Claude—and avoiding use of Claude in Chrome for sites that involve financial, legal, medical, or other types of sensitive information. You can find a detailed safety guide [in our Help Center](../15-Claude-AI-Features/getting-started-with-claude-for-chrome.md).
 
 We hope that you’ll share your feedback to help us continue to improve both the capabilities and safeguards for Claude in Chrome—and help us take an important step towards a fundamentally new way to integrate AI into our lives.
 
 ## Related articles
 
 Explore more product news and best practices for teams building with Claude.
+
+
+ArticleNov 30, 2026
+
+### Claude projects are now in beta on Team and Enterprise plans
+
+Start one conversation, and Claude runs the work in parallel threads.
+
+
+ArticleNov 30, 2026
+
+### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
+
+Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
+
+Claude Platform
 
 
 ArticleNov 24, 2026
@@ -116,19 +132,3 @@ ArticleNov 24, 2026
 ### MCP servers can now ship skills, run tasks, and more with Claude
 
 Claude appsClaude Platform
-
-
-ArticleNov 23, 2026
-
-### Zero data retention with Enterprise Frontier Safeguards is now in beta
-
-Claude Platform
-
-
-ArticleNov 23, 2026
-
-### Introducing Claude Ship
-
-Open a pull request and get back to building. Claude can now review pull requests, fix them, and approve the ones that a team's policy allows.
-
-Claude Ship

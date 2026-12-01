@@ -2,7 +2,7 @@
 title: "Headstart Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/headstart"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:10Z"
+fetched_at: "2026-12-01T06:27:54Z"
 tags: ["api", "case-studies", "cli"]
 ---
 
@@ -71,23 +71,6 @@ For Headstart, the goal is to remain “AI-native” as they grow, using tools l
 > I think Claude is the greatest thing in the world. I can’t believe more people don’t use it. I really am shocked.
 
 — Nicole Hedley, Headstart Co-founder
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

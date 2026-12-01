@@ -2,8 +2,8 @@
 title: "Automate actions with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks-guide"
 category: "07-Hooks"
-fetched_at: "2026-11-29T06:23:15Z"
-last_modified: "Sun, 29 Nov 2026 01:33:59 GMT"
+fetched_at: "2026-12-01T06:25:58Z"
+last_modified: "Tue, 01 Dec 2026 04:42:54 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting"]
 ---
 
@@ -753,7 +753,13 @@ The `SessionEnd` event supports matchers on the reason the session ended. This h
 
 #### [](#filter-by-tool-name-and-arguments-with-the-if-field)Filter by tool name and arguments with the `if` field
 
-The `if` field uses [permission rule syntax](../02-Claude-Code-CLI/permissions.md) to filter hooks by tool name and arguments together. For example, this configuration runs a hook only when Claude uses `git` commands rather than all Bash commands:
+The `if` field uses [permission rule syntax](../02-Claude-Code-CLI/permissions.md) to filter hooks by tool name and arguments together. Add a pattern in parentheses, such as `Bash(git *)`, after these tool names:
+
+- **`Bash`, `PowerShell`, [`Monitor`](hooks.md#match-monitor-commands)**: matches the command
+- **`Read`, `Edit`, `Write`, `NotebookEdit`**: matches the file path. To cover `Edit` and `Write`, use two handlers: `"Edit(*.ts)"` and `"Write(*.ts)"`
+- **`Grep`, `Glob`**: matches the call’s `pattern` argument
+
+For other tools, use the tool’s full name alone and check the input in your script. The following configuration runs a hook when Claude uses `git` commands:
 
 ```python
 {
@@ -784,7 +790,7 @@ Whether your hook command runs depends on the shape of your `if` pattern and the
 | `Bash(git *)` | `echo $(date)` | no | no subcommand matches `git *` |
 | `Bash(git push *)` | `echo $(date)` | yes | patterns that specify more than the command name run the hook anyway on `$()`, backticks, or `$VAR` |
 
-When Claude Code can’t split the Bash input into subcommands, it runs your hook regardless of the pattern. The [Bash matching table](hooks.md#bash-if-matching) covers the command shapes Claude Code can and can’t narrow by subcommand. Because the filter is best-effort, use the [permission system](../02-Claude-Code-CLI/permissions.md) rather than a hook to enforce a hard allow or deny. The `if` field accepts the same patterns as permission rules: `"Bash(git *)"`, `"Edit(*.ts)"`, and so on. To match multiple tool names, use separate handlers each with its own `if` value, or match at the `matcher` level where pipe alternation is supported.
+When Claude Code can’t split the Bash input into subcommands, it runs your hook regardless of the pattern. The [Bash matching table](hooks.md#bash-if-matching) covers the command shapes Claude Code can and can’t narrow by subcommand. Because the filter is best-effort, use the [permission system](../02-Claude-Code-CLI/permissions.md) rather than a hook to enforce a hard allow or deny. To match multiple tool names, use separate handlers each with its own `if` value, or match at the `matcher` level where pipe alternation is supported.
 
 `if` only works on `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`, and `PreSkillShellCommand`. If you add it on any other event, the hook doesn’t run.
 
@@ -808,7 +814,7 @@ Run [`/hooks`](hooks.md#the-%2Fhooks-menu) in Claude Code to browse all configur
 
 For decisions that require judgment rather than deterministic rules, use `type: "prompt"` hooks. Instead of running a shell command, Claude Code sends your prompt and the hook’s input data to a Claude model to make the decision. You can specify a different model with the `model` field if you need more capability. The model’s only job is to return its decision as JSON:
 
-- `"ok": true`: the action proceeds
+- `"ok": true`: the action passes this hook
 - `"ok": false`: what happens depends on the event:
   - `Stop` and `SubagentStop`: the `reason` is fed back to Claude so it keeps working, unless the response also sets `"impossible": true` to mark the condition as one that can never be satisfied, in which case Claude Code allows the stop and the turn ends
   - `PreToolUse`: the tool call is denied; by default the turn ends and the deny `reason` appears in the chat as a warning line. Set `continueOnBlock: true` on the hook to instead return the `reason` to Claude as the tool error, so it can adjust and continue

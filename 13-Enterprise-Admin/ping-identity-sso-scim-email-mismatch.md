@@ -2,7 +2,7 @@
 title: "Ping Identity SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917875-ping-identity-sso-scim-email-mismatch"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-30T06:31:05Z"
+fetched_at: "2026-12-01T06:26:06Z"
 tags: ["enterprise"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Bluenote Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/bluenote"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:31:57Z"
+fetched_at: "2026-12-01T06:27:30Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -89,6 +89,21 @@ The future promises agents that not only process documents and execute operation
 “We envision Bluenote as a deeply embedded layer of intelligence that supports life sciences from discovery through development and delivery, and evolves alongside the science itself.” says Sabar. “Partnering with Anthropic means we can bring the most advanced AI capabilities into life sciences operations—while holding to the highest standards of accuracy, traceability, and quality.”
 
 For patients waiting for life-saving treatments, this collaboration represents hope. Every hour saved from administrative tasks is an hour that scientists can dedicate to innovation. In this vision of the future, AI augments human expertise, creating a world where medical breakthroughs happen faster and reach those who need them most.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

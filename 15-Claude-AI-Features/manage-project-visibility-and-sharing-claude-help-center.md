@@ -2,14 +2,16 @@
 title: "Manage project visibility and sharing | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519189"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:30Z"
+fetched_at: "2026-12-01T06:26:41Z"
 tags: ["claude-ai"]
 ---
 
 # Manage project visibility and sharing
 
+Updated today
 
-Project visibility and sharing features are available to users on Team or Enterprise plans. This article assumes that public projects and project sharing are enabled for your organization. Admins can turn either off. For more information, see **[Control project sharing for your organization](control-project-sharing-for-your-organization-claude-help-center.md)**.
+
+Project visibility and sharing features are available to users on Team or Enterprise plans. This article assumes that public projects and project sharing are enabled for your organization. Admins can turn either off. For more information, see **[Control project sharing for your organization](control-project-sharing-for-your-organization-claude-help-center.md)**. This article covers classic projects. The new version of projects (beta) are private to the user who creates them and can't be shared.
 
 Sharing a project with a group requires an Enterprise plan and is currently in beta.
 

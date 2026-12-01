@@ -2,7 +2,7 @@
 title: "This system card describes Claude Mythos 5 and Claude Fable 5, two…"
 source_url: "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:31:41Z"
+fetched_at: "2026-12-01T06:27:24Z"
 tags: ["news-research"]
 ---
 

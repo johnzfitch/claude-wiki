@@ -2,7 +2,7 @@
 title: "Who owns and manages the data of my Claude for Education account? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11732894-who-owns-and-manages-the-data-of-my-claude-for-education-account"
 category: "21-Account-Support"
-fetched_at: "2026-11-30T06:30:54Z"
+fetched_at: "2026-12-01T06:25:54Z"
 tags: ["account"]
 ---
 

@@ -2,7 +2,7 @@
 title: "What are skills? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512176-what-are-skills"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-30T06:31:31Z"
+fetched_at: "2026-12-01T06:26:09Z"
 tags: ["agents", "claude-code", "skills"]
 ---
 
@@ -57,7 +57,7 @@ For Team and Enterprise plans, organization Owners can provision skills for all 
 
 - Deploy new capabilities without requiring individual uploads
 
-Learn more about provisioning skills in **[Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-managing-skills-as-an-admin)**.
+Learn more about provisioning skills in **[Provision and manage skills for your organization](../15-Claude-AI-Features/managing-skills-as-an-admin.md)**.
 
 ### Partner skills
 
@@ -95,7 +95,7 @@ MCP connects Claude to external services and data sources. Skills provide proced
 
 ### Skills vs. custom instructions
 
-**[Custom instructions](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)** apply broadly to all your conversations. Skills are task-specific and only load when relevant, making them better for specialized workflows.
+**[Custom instructions](../15-Claude-AI-Features/understanding-claude-s-personalization-features.md)** apply broadly to all your conversations. Skills are task-specific and only load when relevant, making them better for specialized workflows.
 
 ------------------------------------------------------------------------
 
@@ -103,6 +103,6 @@ MCP connects Claude to external services and data sources. Skills provide proced
 
 To discover available skills, check out the directory by clicking "Customize" in your account and navigating to "Skills." You can click "+" then "Browse skills" to open the directory. For more information, see **[Browse skills, connectors, and plugins in one directory](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md)**.
 
-On the Enterprise plan, organizations can turn on skill scanning to check uploaded skills and plugins for malicious content. Learn more about **[skill and plugin scanning](../15-Claude-AI-Features/get-started-with-skill-and-plugin-scanning-claude-help-center.md)**.
+On the Enterprise plan, organizations can turn on skill scanning to check uploaded skills and plugins for malicious content. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
 
 For more details about how skills work, see **[Agent Skills](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-overview.md)** in our Claude Docs.

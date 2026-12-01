@@ -2,7 +2,7 @@
 title: "Snowflake Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/snowflake"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:18Z"
+fetched_at: "2026-12-01T06:27:54Z"
 tags: ["api", "case-studies", "enterprise", "security"]
 ---
 
@@ -73,6 +73,21 @@ Composable customer data platform provider Simon Data has seen particularly comp
 Snowflake aims to transform how organizations interact with their data—moving from code-based queries to natural conversations that unlock insights for everyone. Harshal Pimpalkhute, Principal Product Manager for Cortex AI at Snowflake, said, “By combining Claude’s reasoning, planning, and problem-solving with Snowflake’s platform trusted by over 10,000 organizations worldwide, enterprises can unlock their data’s potential with [Cortex Agents](https://www.snowflake.com/en/blog/ai-data-agents-snowflake-cortex/) and large-scale data processing.”
 
 This partnership represents more than just technological advancement. By combining Claude’s advanced capabilities with Snowflake’s trusted platform, customers are creating a future where data insights aren’t confined to technical specialists. Instead, every employee can engage with their organization’s data naturally and confidently, unlocking new possibilities for innovation, decision-making, and growth. Together, Snowflake and Anthropic are democratizing data intelligence and, as AI technology advances, extending its benefits across [every level of the enterprise](enterprise.md).
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

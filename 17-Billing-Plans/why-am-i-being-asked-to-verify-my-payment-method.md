@@ -2,13 +2,13 @@
 title: "Why am I being asked to verify my payment method? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11818288-why-am-i-being-asked-to-verify-my-payment-method"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-30T06:32:00Z"
+fetched_at: "2026-12-01T06:26:17Z"
 tags: ["billing", "cli"]
 ---
 
 # Why am I being asked to verify my payment method?
 
-March 16, 2026
+Updated today
 
 
 If you see the following pop-up when you log in to your Claude account, you’ll need to click the “Verify now” button to verify your payment method:

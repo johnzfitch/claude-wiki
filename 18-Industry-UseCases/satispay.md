@@ -2,7 +2,7 @@
 title: "Satispay Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/satispay"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:17Z"
+fetched_at: "2026-12-01T06:27:52Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 
@@ -89,6 +89,21 @@ Across the organization, more than 75% of code committed each month is generated
 ## Looking ahead: From task automation to agentic workflows
 
 Two pilots already running point to what comes next. Issue-to-PR automation has Claude draft pull requests from tickets filed by other teams, with engineers owning the review and the merge. Agentic fraud investigation moves a workflow tied directly to financial loss from human-in-every-step to agent-led, with people kept in the loop on the decisions that warrant it. “Right now we’re focused on automating the task and keeping a human in the loop for critical decisions,” Rapposelli said. “The work ahead is understanding which decisions genuinely need a person, and which ones we’ve simply been used to making ourselves.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

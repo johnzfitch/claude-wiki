@@ -2,7 +2,7 @@
 title: "Vibe hacking: how cybercriminals are using AI coding agents to scale data"
 source_url: "https://www-cdn.anthropic.com/b2a76c6f6992465c09a6f2fce282f6c0cea8c200.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:31:37Z"
+fetched_at: "2026-12-01T06:27:20Z"
 tags: ["agents", "news-research"]
 ---
 

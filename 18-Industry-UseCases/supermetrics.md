@@ -2,7 +2,7 @@
 title: "Supermetrics: manage ad campaigns in a Claude conversation | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/supermetrics"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:50Z"
+fetched_at: "2026-12-01T06:27:40Z"
 tags: ["case-studies"]
 ---
 
@@ -76,23 +76,6 @@ Before rolling the integration out to clients, Layer’s Morten Kleven, a digita
 Supermetrics sees the same shift across its customer base: daily pacing checks arrive in Slack instead of marketing or data teams facing a monthly scramble, and anomaly alerts catch a click-through drop before a client asks. Teams that optimized weekly now optimize daily, freeing time for strategy and creative work. Solo marketers and small teams, who never had a data specialist to turn to, get the same capabilities as everyone else. Retention and expansion have followed, and customers now consistently ask Supermetrics how and where else they can take advantage of these capabilities.
 
 Their recent product release Supermetrics Studio turns the same analysis into something clients can share and edit. Next, their customers will also have the ability to monitor performance across every channel, form recommendations, and act within guardrails that the marketer sets, rather than Claude waiting to be asked. “That’s the expansion from insight to action we’ve been building toward,” Mikael explained.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

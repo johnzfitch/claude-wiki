@@ -2,7 +2,7 @@
 title: "Sourcegraph Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/sourcegraph-claude-for-work"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:22Z"
+fetched_at: "2026-12-01T06:28:08Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -68,23 +68,6 @@ Claude has also created a feedback loop between community input and product deve
 Sourcegraph plans to further integrate Claude for Work across their teams and into their workflows. They seek to explore new AI capabilities, strengthen their partnership with Anthropic, and continue focusing on open-source sustainability and community engagement.
 
 When reflecting on what’s next, Dorfman adds, “we look forward to pushing the limits of Claude 3.5 Sonnet to deliver high-value action items for our product team. This will improve the chat-oriented programming experience for Sourcegraph customers.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Using S&P Global data for financial analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220135-using-s-p-global-data-for-financial-analysis"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-30T06:30:56Z"
+fetched_at: "2026-12-01T06:25:56Z"
 tags: ["safety"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Four interconnected competencies necessary to ensure our"
 source_url: "https://www-cdn.anthropic.com/b383cf6baddbfc72fdf8b0ed533a518e2872d531.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:10Z"
+fetched_at: "2026-12-01T06:27:09Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Block Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/block"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:26Z"
+fetched_at: "2026-12-01T06:27:15Z"
 tags: ["agents", "api", "case-studies", "security"]
 ---
 
@@ -85,23 +85,6 @@ While Block aims to save 30% of employee time through AI in 2025, their vision g
 While focused on internal productivity today, Block is strategically developing customer-facing AI products. “We’re learning what works and how to make it easier for people to pick it up,” explains Axen. Though some agentic products already exist in their ecosystem, Block is prioritizing quality before wider deployment. Their internal implementation of codename goose serves as both a productivity tool and a vital testing ground, developing the infrastructure and design principles that will power their next generation of customer offerings.
 
 Block is creating a future where every employee can unlock the full potential of their company’s data by combining Claude’s advanced reasoning capabilities with the Databricks Data Intelligence Platform through codename goose. This partnership enables Block’s workforce to embrace AI-assisted workflows, turning their vision of economic empowerment into reality through technology that makes sophisticated data analysis accessible to all.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -35,7 +35,7 @@ Related articles
 
 For the United States to lead the world in AI, we must make substantial investments in computing power and electricity that make it possible to build AI in America. As technology evolves, the required resources, infrastructure, and regulatory conditions need to change too. That’s why we are releasing a set of policy recommendations to support building the necessary domestic infrastructure to train the world’s most capable AI models in the U.S. and support the broad deployment of AI across sectors. 
 
-Advances in AI, driven by cutting-edge American companies, are reshaping our economy and society. At Anthropic, we see our AI models used every day by American [businesses](../18-Industry-UseCases/customers.md), [scientists](ai-for-science-program.md), [educators](https://www.anthropic.com/education), [governments](claude-gov-models-for-u-s-national-security-customers.md), and others—in ways that make workers more productive, our economy more prosperous, and our nation more secure.
+Advances in AI, driven by cutting-edge American companies, are reshaping our economy and society. At Anthropic, we see our AI models used every day by American [businesses](../18-Industry-UseCases/claude-com-customers.md), [scientists](ai-for-science-program.md), [educators](https://www.anthropic.com/education), [governments](claude-gov-models-for-u-s-national-security-customers.md), and others—in ways that make workers more productive, our economy more prosperous, and our nation more secure.
 
 By acting decisively now we can ensure that the future is built here in America.
 

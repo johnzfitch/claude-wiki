@@ -2,7 +2,7 @@
 title: "L’Oréal Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/loreal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:39Z"
+fetched_at: "2026-12-01T06:27:29Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -72,23 +72,6 @@ The shift in how employees can work with data is equally significant. Rather tha
 L’Oréal’s internal AI platform has achieved broad adoption, with 15,000 daily unique users, 33,000 weekly unique users, and 44,000 monthly unique users generating 2.5 million messages per month across multiple models. Early testing of Claude Code with 30 to 50 developers is also showing promising results for engineering productivity.
 
 Looking ahead, L’Oréal sees agentic AI as still in early stages within the company. “The rise of Agentic is starting to be built and we count on Anthropic models to put us at the forefront of Beauty Tech,” said Menard. The company plans to expand its agentic capabilities and deepen its partnership with Anthropic to maintain its position as a Beauty Tech leader in the competitive cosmetics industry.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "LG CNS Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lg-cns"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:13Z"
+fetched_at: "2026-12-01T06:27:58Z"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -106,23 +106,6 @@ For customers, the most meaningful change is not speed. Migrations they had defe
 LG CNS plans to develop LG CNS Build Factory into a rigorous, verifiable modernization discipline, investing in deterministic validation through decision-making, automated quality measurement against golden datasets, and a harness that improves itself over time. As the team sees it, the two layers compound.
 
 “The model gets more capable, the harness becomes more sophisticated, and as the two evolve together, the quality and scale of modernization outcomes we can deliver to customers will continue to improve,” Bae said.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

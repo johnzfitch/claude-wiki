@@ -2,7 +2,7 @@
 title: "Okta SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917840-okta-sso-scim-email-mismatch"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-30T06:31:25Z"
+fetched_at: "2026-12-01T06:26:41Z"
 tags: ["enterprise"]
 ---
 

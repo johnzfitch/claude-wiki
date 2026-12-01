@@ -2,7 +2,7 @@
 title: "Assembled Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/assembled"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:31:55Z"
+fetched_at: "2026-12-01T06:27:28Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -79,6 +79,21 @@ Their approach has gained traction with industry leaders. For these companies, m
 Assembled is developing features to help companies deploy the right resource at the right time, using Claude 3.5 Sonnet for complex reasoning tasks and Claude 3 Haiku for high-speed operations. Their platform analyzes the skills required for different types of issues and automatically routes cases to the optimal handler—whether that’s an AI agent or a human with specific expertise.
 
 Wang concludes, “We’re not just playing a deflection game, because support is more complicated than that. It’s also time-consuming and expensive work, especially at a global scale. We’re building something that actually powers better, faster work for support teams and their customers; for example, we’re working on leveraging LLMs to take language barriers out of the global support delivery. Through their work with Anthropic, Assembled aims to make this vision a reality—transforming customer support from a cost center into a strategic advantage that builds stronger relationships between companies and their customers.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

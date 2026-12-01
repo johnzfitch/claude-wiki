@@ -2,7 +2,7 @@
 title: "Install an artifact as an app | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:24Z"
+fetched_at: "2026-12-01T06:26:48Z"
 tags: ["claude-ai"]
 ---
 
@@ -111,7 +111,7 @@ Uninstalling removes the permissions you allowed, it doesn't delete the artifact
 
 ## Usage limits
 
-Building an app, and any requests an app makes to Claude, count toward your plan's usage limits. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
+Building an app, and any requests an app makes to Claude, count toward your plan's usage limits. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**.
 
 ## Current limitations
 

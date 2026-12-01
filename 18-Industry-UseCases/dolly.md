@@ -2,7 +2,7 @@
 title: "Dolly Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/dolly"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:01Z"
+fetched_at: "2026-12-01T06:27:35Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -92,7 +92,7 @@ The team envisions Claude in Amazon Bedrock helping generate fully personalized 
 
 Security, compliance and admin controls for your whole team.
 
-\$20
+US\$20 + tax
 
 Per seat / month, billed annually.  
 Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
@@ -102,8 +102,6 @@ Usage is billed as you go at API rates, based on what your team uses. Annual com
 Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 
 [Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

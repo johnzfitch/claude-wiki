@@ -2,7 +2,7 @@
 title: "This system card describes Claude Sonnet 5, the latest model in Anthropic’s…"
 source_url: "https://www-cdn.anthropic.com/9e6a1044980d8c4ed85669faf9c2a8342e2e9f1e/Claude Sonnet 5 System Card.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:31:37Z"
+fetched_at: "2026-12-01T06:27:19Z"
 tags: ["news-research"]
 ---
 

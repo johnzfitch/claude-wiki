@@ -2,7 +2,7 @@
 title: "How do I use the playground? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8606378-how-do-i-use-the-workbench"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:31:43Z"
+fetched_at: "2026-12-01T06:26:21Z"
 tags: ["claude-ai"]
 ---
 

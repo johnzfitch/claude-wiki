@@ -2,8 +2,8 @@
 title: "Feature availability - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/feature-availability"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:27Z"
-last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
+fetched_at: "2026-12-01T06:25:30Z"
+last_modified: "Tue, 01 Dec 2026 04:42:29 GMT"
 tags: ["claude-code"]
 ---
 
@@ -79,7 +79,7 @@ These require signing in with a claude.ai account and are not reachable with an 
 - [Claude Approvals](approvals.md): Team and Enterprise plans
 - [Remote Control](remote-control.md)
 - [Chrome extension](../03-IDE-Integrations/chrome.md)
-- [Computer use](computer-use.md): Pro, Max, and Ultra plans
+- [Computer use](computer-use.md)
 - [Artifacts](artifacts.md): Pro, Max, Ultra, Team, and Enterprise plans
 - [Voice dictation](voice-dictation.md)
 
@@ -92,7 +92,7 @@ These features work in the local CLI but depend on a server-side capability that
 | Feature | Claude subscription | Anthropic Console | Amazon Bedrock | Claude Platform on AWS | Google Cloud (Anthropic managed) | Google Cloud (Google managed) | Microsoft Foundry |
 |----|----|----|----|----|----|----|----|
 | [Web search](tools-reference.md#websearch-tool-behavior) | ✓ | ✓ | ✗ | ✓ | ✓ | See note ^([1](#fn1)) | ✓ |
-| [Fast mode](fast-mode.md) | ✓ ([Owner-enabled](fast-mode.md#enable-fast-mode-for-your-organization) on Team and Enterprise) | ✓ (Opus 5 and 4.8 need provisioning) | ✗ | ✗ | ✗ | ✓ ([Fable 5.2, with conditions](fast-mode.md#use-fast-mode-on-agent-platform)) | ✗ |
+| [Fast mode](fast-mode.md) | ✓ ([Owner-enabled](fast-mode.md#enable-fast-mode-for-your-organization) on Team and Enterprise) | ✓ (Opus 5 needs provisioning) | ✗ | ✗ | ✗ | ✓ ([Fable 5.2, with conditions](fast-mode.md#use-fast-mode-on-agent-platform)) | ✗ |
 | [Auto mode](auto-mode-config.md) | ✓ | ✓ | See note ^([2](#fn2)) | ✓ | ✓ | See note ^([2](#fn2)) | See note ^([2](#fn2)) |
 | [Advisor](advisor.md) | ✓ | ✓ | ✗ | ✓ (Claude Code v2.1.300 or later) | ✓ (Claude Code v2.1.300 or later) | ✗ | ✗ |
 | [Code Mode](code-mode.md) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) |
@@ -177,7 +177,7 @@ If you set `CLAUDE_CODE_USE_VERTEX` to use Claude Code with Google Cloud’s Age
 
 **Alternatives:** for scheduling, use [`/loop`](scheduled-tasks.md) instead of `/schedule`. For cloud sessions, use [GitHub Actions](github-actions.md).
 
-**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription).Everything in [CLI capabilities that vary by provider](#cli-capabilities-that-vary-by-provider) is available, except that [fast mode](fast-mode.md) with Claude Opus 5 or Claude Opus 4.8 requires [provisioned access](fast-mode.md#enable-fast-mode-for-your-organization). [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) that you configure in a claude.ai Team or Enterprise organization don’t reach a session that authenticates with a Console API key. See [Platform availability](../13-Enterprise-Admin/server-managed-settings.md#platform-availability) for how to cover those sessions.**Partial support:**
+**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription).Everything in [CLI capabilities that vary by provider](#cli-capabilities-that-vary-by-provider) is available, except that [fast mode](fast-mode.md) with Claude Opus 5 requires [provisioned access](fast-mode.md#enable-fast-mode-for-your-organization). [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) that you configure in a claude.ai Team or Enterprise organization don’t reach a session that authenticates with a Console API key. See [Platform availability](../13-Enterprise-Admin/server-managed-settings.md#platform-availability) for how to cover those sessions.**Partial support:**
 
 - [Desktop](../16-Mobile-Desktop/desktop.md): via [Claude Desktop on 3P with the Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api)
 
@@ -192,8 +192,8 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 | [Remote Control](remote-control.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Channels](channels.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Skills from MCP servers](../06-MCP-Tools/General/mcp.md#requirements-for-skills-from-mcp-servers) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
-| [Computer use](computer-use.md) | ✓ | ✓ | ✓ | ✗ | ✗ |
-| Dispatch ([Desktop](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)) | Not available to new users | Not available to new users | Not available to new users | ✗ | ✗ |
+| Computer use ([CLI](computer-use.md)) | ✓ | ✓ | ✓ | Owner-enabled, rolling out | Owner-enabled, rolling out |
+| Dispatch ([Desktop](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)) | Not available to new users | Not available to new users | Not available to new users | Not available to new users | Not available to new users |
 | [Code Review](code-review.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [PR Steward](pr-steward.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [Claude Approvals](approvals.md) | ✗ | ✗ | ✗ | ✓ | ✓ |

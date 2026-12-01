@@ -2,7 +2,7 @@
 title: "November 5, 2026"
 source_url: "https://www-cdn.anthropic.com/6e7c6446c0d8405dba73b91dabd36aac069dea2e/AI-for-Scientific-Discovery.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:43Z"
+fetched_at: "2026-12-01T06:26:54Z"
 tags: ["news-research"]
 ---
 

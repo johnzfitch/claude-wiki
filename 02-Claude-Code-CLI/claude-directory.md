@@ -2,8 +2,8 @@
 title: "Explore the .claude directory - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-directory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:04Z"
-last_modified: "Sun, 29 Nov 2026 01:34:18 GMT"
+fetched_at: "2026-12-01T06:25:50Z"
+last_modified: "Tue, 01 Dec 2026 04:51:21 GMT"
 tags: ["claude-code"]
 ---
 

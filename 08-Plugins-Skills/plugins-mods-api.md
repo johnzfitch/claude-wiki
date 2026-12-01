@@ -2,8 +2,8 @@
 title: "Use the mods API - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/api"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:22:57Z"
-last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
+fetched_at: "2026-12-01T06:25:34Z"
+last_modified: "Tue, 01 Dec 2026 04:42:30 GMT"
 tags: ["api", "claude-code", "plugins"]
 ---
 
@@ -46,11 +46,11 @@ Call the mods API from a Claude Code mod to add commands and tools, call a model
 
 Copy pageCopy page
 
-The mods API is the set of methods a mod calls to act: add commands and tools, call a model, run work between events, and reach the file system, processes, and the network. Every hook receives it as its first argument, `$`, with the methods grouped in namespaces such as `$.ui` and `$.fs`. [Events](plugins-mods-events.md) decide when a hook runs, and the mods API is what the hook calls once it does. Build your [first mod](plugins-mods-create.md) before you start here. For every method, see [mods API methods](plugins-mods-reference.md#mods-api-methods) or read [the types for your build](plugins-mods-create.md#get-the-types-for-your-build).
+The mods API is the set of methods a mod calls to act: add commands and tools, call a model, run work between events, and reach the file system, processes, and the network. Every hook receives it as its first argument, `$`, with the methods grouped in namespaces such as `$.ui` and `$.fs`. [Events](plugins-mods-events.md) decide when a hook runs, and the mods API is what the hook calls once it does. Build your [first mod](plugins-mods-create.md) before you start here. For every method, see the [type declarations](plugins-mods-reference.md#look-up).
 
 ## [](#add-a-command-or-a-tool)Add a command or a tool
 
-A mod can add a command for the user to run and a tool for Claude to call. Register both in a [`session.start`](plugins-mods-reference.md#session) hook. Claude Code waits for that hook before the first prompt, so what you register is available from the first turn.
+A mod can add a command for the user to run and a tool for Claude to call. Register both in a `session.start` hook. Claude Code waits for that hook before the first prompt, so what you register is available from the first turn.
 
 ### [](#add-a-command)Add a command
 
@@ -262,7 +262,7 @@ When a background job finds something that needs Claude’s attention, it can st
 
 ### [](#stop-background-work)Stop background work
 
-Timers stop after the module reloads. For long-running work inside a hook, [`next.signal`](plugins-mods-reference.md#the-hook-function) is an `AbortSignal` that aborts when the event your hook is handling is abandoned, for example when the user interrupts. Pass it to anything long-running.
+Timers stop after the module reloads. For long-running work inside a hook, `next.signal` is an `AbortSignal` that aborts when the event your hook is handling is abandoned, for example when the user interrupts. Pass it to anything long-running.
 
 ### [](#calls-and-background-work-after-the-user-interrupts-a-turn)Calls and background work after the user interrupts a turn
 
@@ -443,7 +443,7 @@ For `key`, pass the exact name of one top-level key, not a dotted path into a ne
 - [React to events](plugins-mods-events.md): hook tool calls, prompts, and turns
 - [Draw in the interface](plugins-mods-interface.md): show what your mod collects in a pane or above the prompt
 - [Test a mod](plugins-mods-test.md): stub any of these calls in a test
-- [Mods reference](plugins-mods-reference.md): events, mods API methods, and limits
+- [Mods reference](plugins-mods-reference.md): where to look up a method, and the limits
 
 
 React to events

@@ -166,7 +166,7 @@ SSH URLs work if the machine already trusts your GHES host:
 /plugin marketplace add git@github.example.com:platform/claude-plugins.git
 ```
 
-Claude Code runs git non-interactively and rejects SSH connections to hosts that are not in the machine’s `known_hosts` file. An HTTPS URL with a git credential helper avoids the `known_hosts` requirement. See [Create and distribute a plugin marketplace](../08-Plugins-Skills/plugins-create-marketplace.md) for the full guide to building marketplaces.
+Claude Code runs git non-interactively and rejects SSH connections to hosts that are not in the machine’s `known_hosts` file. An HTTPS URL with a git credential helper avoids the `known_hosts` requirement. See [Create and distribute a plugin marketplace](../08-Plugins-Skills/plugin-marketplaces.md) for the full guide to building marketplaces.
 
 ### [](#pre-register-ghes-marketplaces-with-managed-settings)Pre-register GHES marketplaces with managed settings
 

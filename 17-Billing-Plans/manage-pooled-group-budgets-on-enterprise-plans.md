@@ -2,11 +2,13 @@
 title: "Manage pooled group budgets on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17005973-manage-pooled-group-budgets-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-30T06:31:35Z"
+fetched_at: "2026-12-01T06:26:51Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Manage pooled group budgets on Enterprise plans
+
+Updated today
 
 
 A **[pooled group budget](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)** gives a group one shared monthly amount that all its members draw from, on top of each user's own monthly spend limit. This article explains how pooled budgets work and how to set, prioritize, and monitor them.
@@ -20,6 +22,8 @@ A group spend limit applies to each group member separately, so every member get
 Every request counts against both the user's own monthly spend limit and the group's pooled budget. The user stops when their own limit runs out, or when every pooled budget they can use is used up. When the pooled budget is used up, usage pauses for group members with no other pooled budget left until you raise the budget or it resets for the new month. After you raise it, group members can send messages again right away.
 
 On Standard and Premium seat plans, pooled budgets only apply to **[usage credits](https://support.claude.com/en/articles/12005970)**. Seat-included usage does not count against a pooled budget. When a member's pooled budgets are used up, they can still use what their seat includes but are unable to use usage credits.
+
+If the **When members have more than one limit** setting is "Lowest limit," the seat-type default limit isn't counted for members of a group with an active pooled budget above \$0, unless that default is \$0. Those members can spend past the seat limit, up to any other limit that applies to them, such as the pooled budget. The seat-type default limit counts again if you pause or remove the budget and the member has no other such budget.
 
 **Note:** A pooled budget isn't an equal share for each person. If you set the member monthly limit to the pooled budget divided by the number of group members, you're back to one-person limits and lose the benefit of a shared budget. Set the member monthly limit as a guard rail against unusually high use by one person.
 
@@ -90,7 +94,7 @@ If a user belongs to more than one group with a pooled budget, the largest poole
 With a custom order, the first pooled budget in your list with budget remaining pays.
 
 
-**Note:** Budget priority only decides the order in which pooled budgets pay. To choose which group's member monthly limit applies to a user in more than one group, use the **Member limit from groups** setting under **Spending defaults**.
+**Note:** Budget priority only decides the order in which pooled budgets pay. To choose which group's member monthly limit applies to a user in more than one group, use the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults**.
 
 ## Monitor pooled budgets
 

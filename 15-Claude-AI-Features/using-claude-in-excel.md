@@ -2,8 +2,8 @@
 title: "Use Claude for Excel - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/12650343-using-claude-in-excel"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:31:32Z"
-last_modified: "Mon, 30 Nov 2026 01:15:12 GMT"
+fetched_at: "2026-12-01T06:26:10Z"
+last_modified: "Tue, 01 Dec 2026 04:59:29 GMT"
 tags: ["claude-ai", "connectors", "prompting", "skills"]
 ---
 
@@ -125,7 +125,7 @@ After deployment, users can activate the Claude add-in from Tools, Add-ins on Ma
 
 ### [](#connect-through-a-third-party-platform)Connect through a third-party platform
 
-If your organization routes AI traffic through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an LLM gateway, your admin can deploy the add-in without individual Claude accounts. See [Use Claude for M365 with third-party platforms](https://support.claude.com/docs/office-agents/third-party-platforms).
+If your organization routes AI traffic through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an LLM gateway, your admin can deploy the add-in without individual Claude accounts. See [Use Claude for M365 with third-party platforms](https://support.claude.com/docs/office-agents/third-party-platforms).
 
 ## [](#key-features)Key features
 
@@ -177,14 +177,14 @@ Claude for Excel shares context with Claude for PowerPoint, Word, and Outlook, s
 
 The add-in handles long sessions and protects against accidental overwrites for you.
 
-- **Auto-compaction**: longer conversations are automatically compacted into new conversations to avoid running out of context. See [Understanding usage and length limits](../22-Safety-Policy/understanding-usage-and-length-limits.md).
+- **Auto-compaction**: longer conversations are automatically compacted into new conversations to avoid running out of context. See [Understanding usage and length limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits).
 - **Overwrite protection**: Claude warns you before overwriting existing data to avoid accidental data loss.
 
 Your use of Claude for Excel is associated with your existing Claude account and is subject to the same usage limits.
 
 ## [](#models-available)Models available
 
-Claude for M365 offers a curated subset of the Claude models: the ones that work best for Office tasks, so the list you see in the add-in can be shorter than what you see in Claude.ai. Your organization’s model access settings also apply, and a model appears here only if your role permits it. See [Manage model access for your organization](../13-Enterprise-Admin/manage-model-access-for-your-organization.md) for how those settings interact with each product. If you connect through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an LLM gateway, the available models come from that platform and your admin’s configuration instead of your Claude.ai model access settings. See [Use Claude for M365 with third-party platforms](https://support.claude.com/docs/office-agents/third-party-platforms) for details.
+Claude for M365 offers a curated subset of the Claude models: the ones that work best for Office tasks, so the list you see in the add-in can be shorter than what you see in Claude.ai. Your organization’s model access settings also apply, and a model appears here only if your role permits it. See [Manage model access for your organization](../13-Enterprise-Admin/manage-model-access-for-your-organization.md) for how those settings interact with each product. If you connect through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an LLM gateway, the available models come from that platform and your admin’s configuration instead of your Claude.ai model access settings. See [Use Claude for M365 with third-party platforms](https://support.claude.com/docs/office-agents/third-party-platforms) for details.
 
 ## [](#data-handling)Data handling
 

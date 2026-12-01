@@ -2,7 +2,7 @@
 title: "Mid-Ohio Food Collective Claude case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mid-ohio-food-collective"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:10Z"
+fetched_at: "2026-12-01T06:27:45Z"
 tags: ["case-studies"]
 ---
 
@@ -100,6 +100,21 @@ The next build is for neighbors themselves. The FreshTrak mobile app will carry 
 For Mollenkopf, the measure of all of it is the same as it was on his first day in a pantry. “The idea that we can achieve the things that were never achievable, that I can feed more people, find more food, help more people,” he said. “That’s a big thing.”
 
 “Hunger is an income and root cause problem, and software is how we get at the problem one household at a time,” Davis said. “Claude did not change what we believe. It changed how fast we can act on it.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

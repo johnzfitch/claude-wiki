@@ -2,7 +2,7 @@
 title: "Using the Synapse.org Connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614798-using-the-synapse-org-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-11-30T06:31:17Z"
+fetched_at: "2026-12-01T06:26:32Z"
 tags: ["connectors"]
 ---
 

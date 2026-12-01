@@ -2,7 +2,7 @@
 title: "Set break reminders and quiet hours | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15672868-set-break-reminders-and-quiet-hours"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:31:45Z"
+fetched_at: "2026-12-01T06:26:26Z"
 tags: ["claude-ai"]
 ---
 

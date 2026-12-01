@@ -2,8 +2,8 @@
 title: "Hooks reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks"
 category: "07-Hooks"
-fetched_at: "2026-11-29T06:23:13Z"
-last_modified: "Sun, 29 Nov 2026 01:28:06 GMT"
+fetched_at: "2026-12-01T06:25:45Z"
+last_modified: "Tue, 01 Dec 2026 04:42:26 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting", "security"]
 ---
 
@@ -571,7 +571,7 @@ These fields apply to all hook types:
 | Field | Required | Description |
 |:---|:---|:---|
 | `type` | yes | `"command"`, `"http"`, `"mcp_tool"`, `"prompt"`, or `"agent"` |
-| `if` | no | [Permission rule syntax](../02-Claude-Code-CLI/permissions.md#permission-rule-syntax) to filter when this hook runs, such as `"Bash(git *)"` or `"Edit(*.ts)"`. The hook command only runs if the tool call matches the pattern. See the [Bash matching table](#bash-if-matching) for how Bash patterns evaluate against subcommands, `$()`, and backticks. Only evaluated on `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`, and `PreSkillShellCommand`. On other events, a hook with `if` set doesn’t run |
+| `if` | no | [Permission rule syntax](../02-Claude-Code-CLI/permissions.md#permission-rule-syntax) to filter when this hook runs, such as `"Bash(git *)"` or `"Edit(*.ts)"`. See [which tools accept a pattern](hooks-guide.md#filter-by-tool-name-and-arguments-with-the-if-field). See the [Bash matching table](#bash-if-matching) for how Bash patterns evaluate against subcommands, `$()`, and backticks. Only evaluated on `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`, and `PreSkillShellCommand`. On other events, a hook with `if` set doesn’t run |
 | `timeout` | no | Seconds before canceling. Claude Code doesn’t enforce it on a command hook you run with [`async: true`](#run-hooks-in-the-background). Defaults: 600 for `command`, `http`, and `mcp_tool`; 30 for `prompt`; 60 for `agent`. Claude Code lowers the `command`, `http`, and `mcp_tool` default to 30 on [`UserPromptSubmit`](#userpromptsubmit), [`PreModelSwitch`](#premodelswitch), and [`PostModelSwitch`](#postmodelswitch), and to 10 on [`MessageDisplay`](#messagedisplay). [`SessionEnd`](#sessionend) hooks share a 1.5-second budget; if your settings set a longer per-hook `timeout`, Claude Code raises the budget to match, up to 60 seconds |
 | `statusMessage` | no | Custom spinner message displayed while the hook runs |
 | `once` | no | If `true`, Claude Code removes the hook after its first successful run. A run that fails, blocks with exit code 2, or times out leaves the hook in place, so it runs again on the next matching event. Only honored for hooks declared in [skill frontmatter](#hooks-in-skills-and-agents); ignored in settings files and agent frontmatter |
@@ -828,7 +828,7 @@ When a skill’s frontmatter hooks don’t fire after you or Claude invoke the s
 
 - **Plugin-only lock**: if you’re in an organization, your administrator can lock hooks to plugins and managed settings with the [`strictPluginOnlyCustomization`](../02-Claude-Code-CLI/settings-reference.md#strictpluginonlycustomization-hooks) managed setting. A skill keeps its frontmatter hooks under that lock only if it’s a plugin skill, a [bundled skill](../08-Plugins-Skills/skills.md#bundled-skills), or a skill in the [managed settings directory](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms). The hooks in your own settings files don’t run either.
   - **Check**: type `/status` in a Claude Code session. If the [`Setting sources` line](../02-Claude-Code-CLI/settings.md#check-what-your-organization-enforces) includes `Enterprise managed settings`, ask your administrator whether `strictPluginOnlyCustomization` locks hooks.
-  - **Fix**: move the skill into a [plugin](../08-Plugins-Skills/plugins-create.md#convert-an-existing-claude-setup), because plugin skills keep their frontmatter hooks. List the plugin in a [marketplace](../08-Plugins-Skills/plugins-create-marketplace.md#create-a-marketplace), then install it from there. If Claude Code refuses the marketplace with [`is blocked by enterprise policy`](../08-Plugins-Skills/plugins-troubleshooting.md#marketplace-source-is-blocked-by-enterprise-policy), ask your administrator to allow that marketplace.
+  - **Fix**: move the skill into a [plugin](../08-Plugins-Skills/plugins-create.md#convert-an-existing-claude-setup), because plugin skills keep their frontmatter hooks. List the plugin in a [marketplace](../08-Plugins-Skills/plugin-marketplaces.md#create-a-marketplace), then install it from there. If Claude Code refuses the marketplace with [`is blocked by enterprise policy`](../08-Plugins-Skills/plugins-troubleshooting.md#marketplace-source-is-blocked-by-enterprise-policy), ask your administrator to allow that marketplace.
 - **Hook limit**: in Claude Code v2.1.304 or later, each source of skills has its own limit per session. Your project, your personal skills folder, and each plugin count as separate sources. The skills from one source can register at most 1,024 hooks. Those hooks’ matchers can total at most 16,384 characters. A matcher with several hooks under it counts once for each hook.
   - **Check**: repeat the session where the hook didn’t fire, with debug logging on:
     1.  Start a new session from your shell with `claude --debug`. If you don’t start sessions from a shell, type [`/debug`](../02-Claude-Code-CLI/commands.md#all-commands) first in the new session instead.
@@ -3885,7 +3885,7 @@ The LLM must respond with JSON containing:
 
 | Field | Description |
 |:---|:---|
-| `ok` | `true` to allow. For `false`, see the per-event behavior below |
+| `ok` | For `true`, the action passes this hook and permission prompts still apply. For `false`, see the per-event behavior below |
 | `reason` | Required when `ok` is `false` |
 | `impossible` | Optional. The model returns it with `ok: false` when it judges the condition can never be satisfied. On `Stop` and `SubagentStop`, Claude Code then lets the turn end instead of feeding the reason back. Agent hooks and other events ignore it |
 
@@ -3938,13 +3938,13 @@ When an agent hook fires:
 1.  Claude Code spawns a subagent with your prompt and the hook’s JSON input
 2.  The subagent can use tools like Read, Grep, and Glob to investigate
 3.  After up to 50 turns, the subagent returns a structured `{ "ok": true/false }` decision
-4.  Claude Code allows the action if `ok` is `true`. If `ok` is `false`, Claude Code handles the block the same way as a prompt hook with `continueOnBlock: true` on that event, as listed under [Response schema](#response-schema)
+4.  If `ok` is `false`, Claude Code handles the block as it does for a prompt hook with `continueOnBlock: true` on that event, as listed under [Response schema](#response-schema)
 
 Agent hooks are useful when verification requires inspecting actual files or test output, not just evaluating the hook input data alone.
 
 ### [](#agent-hook-configuration)Agent hook configuration
 
-Set `type` to `"agent"` and provide a `prompt` string, using `$ARGUMENTS` as a placeholder for the hook input JSON. The configuration fields are the same as [prompt hooks](#prompt-hook-configuration), except that agent hooks have a longer default timeout of 60 seconds and no `continueOnBlock` field. The response schema is `{ "ok": true }` to allow or `{ "ok": false, "reason": "..." }` to block. On `ok: false`, Claude Code handles an agent hook the way it handles a [prompt hook with `continueOnBlock: true`](#response-schema) on the same event; agent hooks have no `continueOnBlock` field, and don’t support the prompt-hook `impossible` field. This `Stop` hook verifies that all unit tests pass before allowing Claude to finish:
+Set `type` to `"agent"` and provide a `prompt` string, using `$ARGUMENTS` as a placeholder for the hook input JSON. The configuration fields are the same as [prompt hooks](#prompt-hook-configuration), except that agent hooks have a longer default timeout of 60 seconds and no `continueOnBlock` field. The response schema is `{ "ok": true }` to pass the action or `{ "ok": false, "reason": "..." }` to block it. On `ok: false`, Claude Code handles an agent hook the way it handles a [prompt hook with `continueOnBlock: true`](#response-schema) on the same event. This `Stop` hook verifies that all unit tests pass before allowing Claude to finish:
 
 ```python
 {

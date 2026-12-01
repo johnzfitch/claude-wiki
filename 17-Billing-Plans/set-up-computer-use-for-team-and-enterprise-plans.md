@@ -2,7 +2,7 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-30T06:31:40Z"
+fetched_at: "2026-12-01T06:26:57Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -41,13 +41,13 @@ Organizations that can't turn on computer use include those with:
 
 ## Before you turn on computer use
 
-Review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)** and keep the following in mind:
+Review **[Use Claude Cowork safely](../15-Claude-AI-Features/use-claude-cowork-safely.md)** and keep the following in mind:
 
 - Computer use has no sandbox between Claude and a user's applications. Content on the screen, such as web pages or emails, could cause Claude to take unintended actions.
 
 - Computer use isn't limited to the folders a user has connected. Through the apps a user approves, Claude can open, change, or delete files outside those folders.
 
-- If you **[limit which folders users can connect](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
+- If you **[limit which folders users can connect](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
 
 - If you're on an Enterprise plan and want to keep computer use from some users, read **Limit computer use to certain users** below before you turn it on.
 
@@ -205,7 +205,7 @@ If you manage your users' computers with an MDM tool such as Jamf or Intune, you
 
 ### Keep computer use off on a computer
 
-To keep computer use off on a computer, whichever account is signed in, set Claude Desktop's policy key computerUseEnabled to false. To learn how to deploy policy keys, see **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop-claude-help-center.md)**.
+To keep computer use off on a computer, whichever account is signed in, set Claude Desktop's policy key computerUseEnabled to false. To learn how to deploy policy keys, see **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667)**.
 
 **Before you deploy the key**
 
@@ -292,4 +292,4 @@ Preparing these permissions doesn't turn computer use on.
 
 Users who can use computer use see this under the **Computer use** heading in **Settings** in Claude Desktop: "For your organization, computer use works in the new Claude experience. It isn’t available in Cowork tasks or Claude Code."
 
-For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)**.
+For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md)**.

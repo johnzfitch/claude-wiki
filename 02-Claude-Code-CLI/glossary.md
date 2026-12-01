@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:22:55Z"
-last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
+fetched_at: "2026-12-01T06:25:31Z"
+last_modified: "Tue, 01 Dec 2026 04:42:24 GMT"
 tags: ["claude-code"]
 ---
 
@@ -184,7 +184,7 @@ The working memory for a session, holding conversation history, file contents, c
 
 ### [](#dispatch)Dispatch
 
-A phone-initiated task router that spawns a Claude Code session in the Desktop app when you send a coding task from the Claude mobile app. Your prompt routes to the right tool automatically. Not available to new users. Learn more: [Sessions from Dispatch](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)
+A phone-initiated task router that spawns a Claude Code session in the Desktop app when you send a coding task from the Claude mobile app. Your prompt routes to the right tool automatically. Being retired and not available to new users. Learn more: [Sessions from Dispatch](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)
 
 ## [](#e)E
 

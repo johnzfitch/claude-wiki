@@ -2,8 +2,8 @@
 title: "How Claude remembers your project - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/memory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:25:01Z"
-last_modified: "Wed, 25 Nov 2026 06:19:16 GMT"
+fetched_at: "2026-12-01T06:26:00Z"
+last_modified: "Tue, 01 Dec 2026 04:44:33 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -424,7 +424,7 @@ If you set Claude Code up to read `AGENTS.md` before it did so on its own, here�
 
 ### [](#share-one-file-with-other-coding-tools)Share one file with other coding tools
 
-When Claude isn’t reading your `AGENTS.md` directly, you can still keep it as the one file every tool shares by putting an `@AGENTS.md` import in a `CLAUDE.md` next to it. Do this when your project also has a `CLAUDE.md`, when you’ve set **Project instructions** to `claude-md`, or in sessions that [can’t load `AGENTS.md`](#when-agents-md-support-is-unavailable). Add any Claude-specific instructions below the import, and Claude reads the imported file first, then the rest:
+When Claude isn’t reading your `AGENTS.md` directly, you can still keep it as the one file every tool shares by putting an `@AGENTS.md` import in a `CLAUDE.md` next to it. Do this when your project also has a `CLAUDE.md`, when you’ve set **Project instructions** to `claude-md`, or in sessions that [can’t load `AGENTS.md`](#when-agents-md-support-is-unavailable). Add any Claude-specific instructions below the import:
 
 CLAUDE.md
 

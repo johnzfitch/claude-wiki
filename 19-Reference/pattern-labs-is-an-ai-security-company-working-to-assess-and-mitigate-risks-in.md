@@ -2,7 +2,7 @@
 title: "Pattern Labs is an AI security company working to assess and mitigate risks in…"
 source_url: "https://www-cdn.anthropic.com/8bdb51c584ff7c2eaa286e44311b0a45b57c3ec4.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:09Z"
+fetched_at: "2026-12-01T06:27:08Z"
 tags: ["news-research", "security"]
 ---
 

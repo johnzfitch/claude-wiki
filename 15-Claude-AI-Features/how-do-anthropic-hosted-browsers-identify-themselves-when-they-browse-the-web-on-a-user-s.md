@@ -1,8 +1,8 @@
 ---
 title: "How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf? | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/18234133"
+source_url: "https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:23Z"
+fetched_at: "2026-12-01T06:26:17Z"
 tags: ["agents", "claude-ai"]
 ---
 

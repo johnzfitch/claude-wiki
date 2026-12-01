@@ -2,7 +2,7 @@
 title: "AirOps Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/airops"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:58Z"
+fetched_at: "2026-12-01T06:27:41Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -108,23 +108,6 @@ For customers on the AirOps platform, Chime saw a 3x citation increase with a 89
 AirOps’ agent runtime is currently in alpha with customers including Ramp, Carta, Klaviyo, LegalZoom, Xero, Vanta, and AssemblyAI, with general availability planned for May 2026. AirOps is building toward a future where their agents move from surfacing gaps in AI search visibility to acting on them autonomously, with the right human checkpoints built in.
 
 “We’re building toward a world where an agent identifies an underperforming page, drafts updated content grounded in brand voice, and publishes it, with a human only needing to confirm strategy and provide edits when needed,” Halliday added. “Claude is central to that vision.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Usage limit best practices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797557"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-30T06:32:31Z"
+fetched_at: "2026-12-01T06:26:42Z"
 tags: ["billing", "prompting", "search"]
 ---
 
@@ -119,7 +119,7 @@ Projects offer significant caching benefits:
 
 - If you're using a Pro, Max, Ultra, Team, or seat-based Enterprise plan, you can navigate to **[Settings \> Usage](https://claude.ai/settings/usage)** to view progress bars showing how much of your five-hour session and weekly usage limits you’ve consumed.
 
-  - On the Ultra plan, verified accounts won’t see a five-hour session limit. **[Learn more](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**.
+  - On the Ultra plan, verified accounts won’t see a five-hour session limit. **[Learn more](what-is-the-ultra-plan.md#h_ff4fcea367)**.
 
 - The **Plan usage limits** section at the top shows your progress towards both your session limit and weekly limits.
 
@@ -129,7 +129,7 @@ Projects offer significant caching benefits:
 
 - **Usage credits:** If you are using a Pro, Max, Ultra, Team, or seat-based Enterprise plan, your usage settings page will also show how much of your plan's limit you've used. Refer to these articles for more information about enabling usage credits depending on your plan:
 
-  - **[Manage usage credits for paid Claude plans](12429409.md)**
+  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
 
   - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 

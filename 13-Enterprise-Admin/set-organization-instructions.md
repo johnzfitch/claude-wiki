@@ -2,7 +2,7 @@
 title: "Set organization instructions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14546867-set-organization-instructions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-30T06:31:28Z"
+fetched_at: "2026-12-01T06:26:44Z"
 tags: ["enterprise"]
 ---
 
@@ -73,6 +73,6 @@ To remove instructions entirely, clear the text area and click “Save changes.�
 
 **Domain context.** “Our team works in healthcare claims processing. When users mention ‘claims,’ they’re referring to insurance claims, not legal claims.”
 
-**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#523a201233313f377c313d3f) rather than giving specific policy advice.”
+**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#39514b79585a545c175a5654) rather than giving specific policy advice.”
 
 **Data handling reminders.** “Don’t include customer names, account numbers, or other personally identifiable information in responses or generated artifacts.”

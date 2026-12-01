@@ -2,7 +2,7 @@
 title: "Claude for Teachers: your data and our terms | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-30T06:31:32Z"
+fetched_at: "2026-12-01T06:26:49Z"
 tags: ["safety"]
 ---
 
@@ -77,7 +77,7 @@ Your district's admins can also delete any member's data through the Compliance 
 
 When you verify, your account moves onto a Claude for Teachers plan—a free Claude for Teams plan for verified educators. It comes with educator-specific terms and a data processing agreement, your chats and files aren't used to train our models, and student-data protections are built in. Your usage limits are higher than a standard free account—enough for everyday classroom work like lesson planning, quizzes, and parent communication.
 
-Some Team plan features are turned off for Claude for Teachers. You won't see billing and seat purchasing, **[member invitations and management](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, roles and permissions, SSO and domain capture, or premium seats. For questions, **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)**.
+Some Team plan features are turned off for Claude for Teachers. You won't see billing and seat purchasing, **[member invitations and management](../17-Billing-Plans/manage-members-on-team-and-enterprise-plans.md)**, roles and permissions, SSO and domain capture, or premium seats. For questions, **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)**.
 
 ### School and district organizations
 

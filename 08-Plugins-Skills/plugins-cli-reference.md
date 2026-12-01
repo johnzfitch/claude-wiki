@@ -2,8 +2,8 @@
 title: "Plugin commands reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/cli-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:23:15Z"
-last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
+fetched_at: "2026-12-01T06:25:54Z"
+last_modified: "Tue, 01 Dec 2026 04:59:31 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -304,7 +304,7 @@ If you omit `--scope`, the command updates the plugin at the most specific scope
 
 #### [](#update-by-bare-name)Update by bare name
 
-You can pass a bare plugin name, which the command matches against your installed plugins. When installed plugins from different marketplaces share the name, the command refuses the update and lists the qualified `plugin-name@marketplace-name` commands to run instead. Updating by bare name requires Claude Code v2.1.246 or later.
+You can pass a bare plugin name, which the command matches against your installed plugins. When installed plugins from different marketplaces share the name, the command refuses the update and lists the qualified `plugin-name@marketplace-name` commands to run instead.
 
 #### [](#retry-an-unfinished-dependency-install)Retry an unfinished dependency install
 

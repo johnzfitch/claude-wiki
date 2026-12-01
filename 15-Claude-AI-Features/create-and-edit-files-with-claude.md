@@ -2,7 +2,7 @@
 title: "Create and edit files with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:31:14Z"
+fetched_at: "2026-12-01T06:26:28Z"
 tags: ["claude-ai", "enterprise", "security"]
 ---
 
@@ -118,7 +118,7 @@ Claude can create Excel spreadsheets (.xlsx), PowerPoint presentations (.pptx), 
 
 With this feature, Claude can also do more advanced data analysis and data science work. Claude can create Python scripts for data analysis. Claude can create data visualizations in image files like PNG. You can also upload CSV, TSV, and other files for data analysis and visualization.
 
-The maximum file size is 30MB per file for both uploads and downloads. Files you send to or save from connected apps have different limits. Learn more about **[file limits for connected apps](https://support.claude.com/en/articles/18534325)**.
+The maximum file size is 30MB per file for both uploads and downloads. Files you send to or save from connected apps have different limits. Learn more about **[file limits for connected apps](send-files-to-connected-apps-and-save-files-from-them-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

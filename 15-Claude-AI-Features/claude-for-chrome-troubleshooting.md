@@ -2,7 +2,7 @@
 title: "Claude in Chrome troubleshooting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:06Z"
+fetched_at: "2026-12-01T06:26:25Z"
 tags: ["claude-ai", "claude-code", "desktop"]
 ---
 
@@ -21,11 +21,11 @@ Claude in Chrome is available on paid plans (Pro, Max, Ultra, Team, and Enterpri
 
 On Pro, Max, Ultra, and Team plans, and on Enterprise plans where an admin has enabled it, the side panel now runs as a Claude Cowork session, so it uses the same interface as Cowork on the web and desktop. Your conversations are saved to your history and can be reopened on your other devices. The Cowork side panel also defaults to "Automatically approve" mode, so Claude works continuously and pauses only when an action needs your approval.
 
-If you'd rather use the previous side panel, click the three dots in the upper right corner and select "Switch back to classic." For details, see **[Get started with Claude in Chrome](get-started-with-claude-in-chrome-claude-help-center.md)**.
+If you'd rather use the previous side panel, click the three dots in the upper right corner and select "Switch back to classic." For details, see **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
 
 ## I don't see the Cowork side panel
 
-If you're on an Enterprise plan, the Cowork side panel requires your admin to enable Cowork in the cloud and Claude in Chrome for your organization. Contact your admin, or see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
+If you're on an Enterprise plan, the Cowork side panel requires your admin to enable Cowork in the cloud and Claude in Chrome for your organization. Contact your admin, or see **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls-claude-help-center.md)**.
 
 ## Claude can't see the webpage
 
@@ -61,7 +61,7 @@ If you're on an Enterprise plan, the Cowork side panel requires your admin to en
 
 ## Claude can't access a website
 
-- Check that you've granted permission for the site (see **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)**).
+- Check that you've granted permission for the site (see **[Claude in Chrome permissions guide](claude-for-chrome-permissions-guide.md)**).
 
 - The site may be in Claude's default blocked categories (financial services, banking, investment platforms, cryptocurrency exchanges, adult content, pirated content).
 
@@ -93,7 +93,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#532620362120323536272a13323d273b213c233a307d303c3e)** to report any safety issues or unexpected behaviors.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5e2b2d3b2c2d3f383b2a271e3f302a362c312e373d703d3133)** to report any safety issues or unexpected behaviors.
 
 - **[Contact Support](how-to-get-support.md)** for technical issues or account problems.
 

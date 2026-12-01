@@ -2,8 +2,8 @@
 title: "Run parallel sessions with worktrees - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/worktrees"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:20Z"
-last_modified: "Sun, 29 Nov 2026 01:29:11 GMT"
+fetched_at: "2026-12-01T06:26:02Z"
+last_modified: "Tue, 01 Dec 2026 04:45:16 GMT"
 tags: ["agents", "claude-code", "git", "subagents"]
 ---
 
@@ -144,7 +144,7 @@ These checks read the path an edit targets, the directory a command runs in, and
 
 ## [](#isolate-subagents-with-worktrees)Isolate subagents with worktrees
 
-Subagents can run in their own worktrees so parallel edits don’t conflict. Ask Claude to “use worktrees for your agents”, or make the isolation permanent for a [custom subagent](../09-Agents-Patterns/sub-agents.md#supported-frontmatter-fields) by adding `isolation: worktree` to its frontmatter. This subagent in `.claude/agents/` always runs in its own worktree:
+Subagents can run in their own worktrees so parallel edits don’t conflict. Ask Claude to “use worktrees for your agents”, or add `isolation: worktree` to the frontmatter of a [custom subagent](../09-Agents-Patterns/sub-agents.md#supported-frontmatter-fields). This subagent in `.claude/agents/` sets the field:
 
 ```python
 ---

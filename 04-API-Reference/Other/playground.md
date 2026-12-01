@@ -1,9 +1,9 @@
 ---
-title: "Rate limits | Claude Platform"
-source_url: "https://platform.claude.com/usage/limits"
+title: "Billing | Claude Platform"
+source_url: "https://platform.claude.com/settings/billing"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:31:54Z"
-tags: ["api"]
+fetched_at: "2026-12-01T06:25:48Z"
+tags: ["api", "billing"]
 ---
 
 # Build on the Claude Platform

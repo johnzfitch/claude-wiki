@@ -2,7 +2,7 @@
 title: "Artemis Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/artemis"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:31:55Z"
+fetched_at: "2026-12-01T06:27:28Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -86,6 +86,21 @@ Analysts can also query their security data in English, asking to see suspicious
 ## Looking to the future
 
 What’s less visible but equally important: Artemis uses Claude not just in the product, but to build the product. 100% of the engineers work with Claude Code as a core part of their development workflow. Over 300 custom Claude skills encode the team’s operational playbook, from creating new detectors to managing infrastructure and reviewing code. Internal tools become product features. The engineering team ships faster the more it builds.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,16 +2,16 @@
 title: "Claude Console roles and permissions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10186004-claude-console-roles-and-permissions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-30T06:31:05Z"
+fetched_at: "2026-12-01T06:26:19Z"
 tags: ["enterprise"]
 ---
 
 # Claude Console roles and permissions
 
-August 18, 2026
+Updated today
 
 
-The Claude Console uses a role-based access system with six distinct roles: User, Claude Code User, Limited Developer, Developer, Billing, and Admin. Each role has specific permissions and capabilities designed to help teams manage their API access securely.
+The Claude Console uses a role-based access system with five organization roles: User, Claude Code User, Developer, Billing, and Admin. Each role has specific permissions and capabilities designed to help teams manage their API access securely.
 
 ## Role types and permissions
 
@@ -30,19 +30,6 @@ The Claude Console uses a role-based access system with six distinct roles: User
 - Can access Claude Code workspace in your org
 
 - Can view MCP tunnels
-
-### Limited Developer
-
-- Can use the playground and Claude Code
-
-- Can manage API keys and webhook endpoints
-
-- Can view usage and cost data
-
-- Can manage vaults and credentials
-
-- Can view MCP tunnels  
-  ​
 
 ### Developer
 
@@ -91,6 +78,8 @@ The Claude Console uses a role-based access system with six distinct roles: User
 - Organization-level roles serve as a baseline, while Workspace roles can grant additional permissions.
 
   - For example, a User at the organization level can be granted Admin permissions within specific Workspaces
+
+- Workspace Limited Developer is a Workspace role. It can create and manage API keys and use the API. In the Console, it can't open or start Managed Agents sessions, open memory stores, manage deployments, or download or delete files. These limits apply only to the Console, not to the API.
 
 ## Important Notes
 

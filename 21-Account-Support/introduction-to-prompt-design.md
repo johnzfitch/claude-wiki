@@ -2,7 +2,7 @@
 title: "Introduction to prompt design | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
 category: "21-Account-Support"
-fetched_at: "2026-11-30T06:32:25Z"
+fetched_at: "2026-12-01T06:26:35Z"
 tags: ["account", "prompting"]
 ---
 

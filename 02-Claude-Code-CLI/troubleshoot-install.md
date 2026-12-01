@@ -2,8 +2,8 @@
 title: "Troubleshoot installation and login - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshoot-install"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:46Z"
-last_modified: "Wed, 25 Nov 2026 06:19:29 GMT"
+fetched_at: "2026-12-01T06:26:01Z"
+last_modified: "Tue, 01 Dec 2026 04:45:31 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -393,19 +393,23 @@ An install that fails on permissions names the path it couldn’t create or writ
 - `~/.cache/claude/`: staged downloads
 - [`~/.claude.json`](claude-directory.md): your global config file, where the installer records the install method
 
-If you set `XDG_DATA_HOME`, `XDG_STATE_HOME`, or `XDG_CACHE_HOME`, the install uses those in place of `~/.local/share`, `~/.local/state`, and `~/.cache`. If you set [`CLAUDE_CONFIG_DIR`](env-vars.md), the global config file lives under that directory instead of your home directory. Check whether the directories are writable:
+If you set `XDG_DATA_HOME`, `XDG_STATE_HOME`, or `XDG_CACHE_HOME`, the install uses those in place of `~/.local/share`, `~/.local/state`, and `~/.cache`. If you set [`CLAUDE_CONFIG_DIR`](env-vars.md), the global config file lives under that directory instead of your home directory. In Bash or Zsh, create missing directories and check whether each one is writable:
 
 ```python
-test -w ~/.local/bin && echo "writable" || echo "not writable"
-test -w ~/.claude && echo "writable" || echo "not writable"
+for dir in ~/.claude/downloads ~/.local/bin ~/.local/share/claude ~/.local/state/claude ~/.cache/claude; do
+  mkdir -p "$dir" && test -w "$dir" && echo "writable: $dir" || echo "not writable: $dir"
+done
 ```
 
-If either directory isn’t writable, create the install directory and set your user as the owner:
+If a directory isn’t writable, or the install error names a path inside one, take ownership of all these directories. The first `chown` is for `~/.local/bin` and the parent directories, and the second is for the install directories and their contents:
 
 ```python
-sudo mkdir -p ~/.local/bin
-sudo chown -R $(whoami) ~/.local
+sudo mkdir -p ~/.claude/downloads ~/.local/bin ~/.local/share/claude ~/.local/state/claude ~/.cache/claude
+sudo chown -h $(whoami) ~/.claude ~/.local ~/.local/bin ~/.local/share ~/.local/state ~/.cache
+sudo chown -R $(whoami) ~/.claude/downloads ~/.local/share/claude ~/.local/state/claude ~/.cache/claude
 ```
+
+Then run the [install command](../01-Getting-Started/setup.md#install-claude-code) again.
 
 ### [](#verify-the-binary-works)Verify the binary works
 

@@ -2,7 +2,7 @@
 title: "Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-30T06:31:51Z"
+fetched_at: "2026-12-01T06:26:33Z"
 tags: ["desktop", "enterprise"]
 ---
 
@@ -39,12 +39,12 @@ You'll need:
 
 - **Your cloud provider bills you.** You pay for the tokens you use, and there are no seat licenses. See **[the feature comparison](https://claude.com/docs/third-party/claude-desktop/feature-matrix)**.
 
-- **Your provider determines who processes your data.** On Amazon Bedrock and Google Cloud, the cloud provider processes conversation data in the region or routing option you choose, and the app **[doesn't send user data, prompts, or completions to Anthropic](https://claude.com/docs/third-party/claude-desktop/overview)**. On Microsoft Foundry, **[Anthropic operates the Claude models](https://claude.com/docs/third-party/claude-desktop/foundry)** as an independent processor for Microsoft. Some models add their own data retention and data sharing requirements. See **[Compare cloud providers](https://support.claude.com/en/articles/18466110)**.
+- **Your provider determines who processes your data.** On Amazon Bedrock and Google Cloud, the cloud provider processes conversation data in the region or routing option you choose, and the app **[doesn't send user data, prompts, or completions to Anthropic](https://claude.com/docs/third-party/claude-desktop/overview)**. On Microsoft Foundry, **[Anthropic operates the Claude models](https://claude.com/docs/third-party/claude-desktop/foundry)** as an independent processor for Microsoft. Some models add their own data retention and data sharing requirements. See **[Compare cloud providers](../15-Claude-AI-Features/compare-cloud-providers-claude-help-center.md)**.
 
 
 You can run Claude Enterprise and Claude Desktop on 3P side by side during the move. Claude Desktop on 3P keeps its application data in a separate directory, **[so the two can coexist on one computer](https://claude.com/docs/third-party/claude-desktop/data-storage)**. They share a few folders, such as `~/Claude/` and `~/.claude/`. If you need to go back later, see **[Migrate Claude Desktop from a cloud provider to Claude Enterprise](https://claude.com/docs/third-party/claude-desktop/move-to-claude-enterprise)**.
 
-Most of this guide applies to every provider. For details specific to Amazon Bedrock, Google Cloud, or Microsoft Foundry, see **[Compare cloud providers](https://support.claude.com/en/articles/18466110)**.
+Most of this guide applies to every provider. For details specific to Amazon Bedrock, Google Cloud, or Microsoft Foundry, see **[Compare cloud providers](../15-Claude-AI-Features/compare-cloud-providers-claude-help-center.md)**.
 
 **Note:** Settings and version requirements change between releases. Check the linked page before you change a setting.
 
@@ -176,13 +176,13 @@ To learn how we approach prompt injection, see **[Mitigating the risk of prompt 
 
 Read these if they apply to you:
 
-- **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
+- **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
 
-- **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091):** Every sign-in your users will see, and what to do if you're also changing identity providers (IdPs).
+- **[Plan identity and sign-in](../21-Account-Support/plan-identity-and-sign-in-claude-help-center.md):** Every sign-in your users will see, and what to do if you're also changing identity providers (IdPs).
 
-- **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md):** For organizations in the Cyber Verification Program or another access program, or that use custom roles to limit models.
+- **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097):** For organizations in the Cyber Verification Program or another access program, or that use custom roles to limit models.
 
-- **[Compare cloud providers](https://support.claude.com/en/articles/18466110):** How Amazon Bedrock, Google Cloud, and Microsoft Foundry differ on data handling, sign-in, web search, and public sector needs.
+- **[Compare cloud providers](../15-Claude-AI-Features/compare-cloud-providers-claude-help-center.md):** How Amazon Bedrock, Google Cloud, and Microsoft Foundry differ on data handling, sign-in, web search, and public sector needs.
 
 ## Decisions to make before your pilot
 
@@ -230,15 +230,15 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Count who uses the Claude Code CLI. Note the server-managed settings, cloud sessions, and claude.ai connectors they depend on.
 
-- List every sign-in your users will see, and note any IdP change planned for the same period. See **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091)**.
+- List every sign-in your users will see, and note any IdP change planned for the same period. See **[Plan identity and sign-in](../21-Account-Support/plan-identity-and-sign-in-claude-help-center.md)**.
 
-- List the access programs, restricted models, and custom roles you use today. See **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md)**.
+- List the access programs, restricted models, and custom roles you use today. See **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097)**.
 
 ### Phase 2: Set up the new environment
 
 **Who's involved:** cloud, device management, network, and identity admins
 
-- Enable or deploy the models with your provider, grant the inference role, and request enough quota for your users. Follow your provider's setup guide, linked in **[Compare cloud providers](https://support.claude.com/en/articles/18466110)**.
+- Enable or deploy the models with your provider, grant the inference role, and request enough quota for your users. Follow your provider's setup guide, linked in **[Compare cloud providers](../15-Claude-AI-Features/compare-cloud-providers-claude-help-center.md)**.
 
 - Connect your IdP to the cloud provider and test sign-in with a small group.
 
@@ -258,7 +258,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Set budget alerts with your provider, and turn on cost attribution before the first user signs in.
 
-- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md)**.
+- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061)**.
 
 - If you hold an access program grant, link the cloud account in the Verification Portal and turn on access. Allow for the lead time.
 
@@ -312,7 +312,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Some work may have to stay on Claude Enterprise, for example under an access program your cloud provider doesn't support yet, or for users who need the mobile apps. If so, keep those seats and reduce the size of the organization instead of closing it.
 
-- Remove users. With SCIM, users you remove from your IdP app **[are removed automatically](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**. With JIT, they stay in your member list until an admin removes them. A user you remove only in Claude is added again the next time they log in with SSO. If your Enterprise Admin Console organization shares the SCIM directory, check how removing users from the IdP app affects it first. Removed users **[lose access immediately](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, but removal **[doesn't delete their account or data](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
+- Remove users. With SCIM, users you remove from your IdP app **[are removed automatically](set-up-jit-or-scim-provisioning.md)**. With JIT, they stay in your member list until an admin removes them. A user you remove only in Claude is added again the next time they log in with SSO. If your Enterprise Admin Console organization shares the SCIM directory, check how removing users from the IdP app affects it first. Removed users **[lose access immediately](../17-Billing-Plans/manage-members-on-team-and-enterprise-plans.md)**, but removal **[doesn't delete their account or data](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
 
 - To clear stored data sooner, you can shorten your **[custom data retention period](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans)**. Anything outside the new period is scheduled for permanent deletion as soon as you save, so finish your exports first. The minimum period is 30 days, and it doesn't cover the memory of users you've already removed. Chats in projects follow the project retention period instead, and artifacts published with a public link aren't deleted.
 

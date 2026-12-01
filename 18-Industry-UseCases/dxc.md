@@ -2,7 +2,7 @@
 title: "DXC Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/dxc"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:02Z"
+fetched_at: "2026-12-01T06:27:36Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -90,6 +90,21 @@ The workers’ comp Smart App running on Claude was 80% right on the first pass.
 The hours matter because of who’s waiting on them. “These are injured people,” Pieroni added. “This is making a real difference. These people need this money. They can’t wait for it. It’s not about compliance. It’s about doing the right thing for the insured.”
 
 Regulatory change is getting the same treatment. Across the industry, embedding a new rule has historically taken 12 to 18 months. Claude ingests complex legislation in seconds to minutes, and “stuff that took months now is days,” Pieroni said. Speed like that is capacity, and in an industry facing a talent crisis, Pieroni argues carriers “should be clamoring to increase capacity and competency of their workers.” His yardstick for where this goes is autonomy. “Right now in the insurance industry, about 1% of decisions are autonomous,” he said. “I’m talking no one touches, no one thinks about it. My vision is that it goes to 50%.” That would be a fifty-fold jump in a business that makes millions of judgment calls per carrier. And in Pieroni’s vision, the friction goes away at the source: regulation itself becomes “living code” that updates itself as the rules change.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

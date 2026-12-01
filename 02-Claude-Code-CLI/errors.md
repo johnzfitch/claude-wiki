@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-30T06:30:05Z"
-last_modified: "Mon, 30 Nov 2026 04:47:49 GMT"
+fetched_at: "2026-12-01T06:25:57Z"
+last_modified: "Tue, 01 Dec 2026 04:58:22 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -967,7 +967,7 @@ Before v2.1.227, `Connection lost before a response was produced` read `Connecti
 
 - A TLS certificate validation failure, such as a TLS-inspecting proxy, a missing `NODE_EXTRA_CA_CERTS` bundle, or an expired certificate. Claude Code reports the error on the first attempt, so you can fix the certificate setup right away; see [SSL certificate errors](#ssl-certificate-errors). Claude Code still retries transient TLS conditions such as a handshake timeout. Before v2.1.199, Claude Code retried certificate failures through the full retry budget before showing the error.
 - A server error, dropped connection, or stalled stream that arrives after Claude has completed a block of text or a tool call, or has started one after finishing its thinking, but before it finishes the response. Claude Code doesn’t re-run the request, because that could execute the same tool calls twice. It keeps what Claude completed, runs any tool calls Claude finished, and continues the turn from their results. For what you see in an interactive session and in a non-interactive one, read [The response above may be incomplete](#the-response-above-may-be-incomplete). Before v2.1.199, Claude Code discarded the partial output and reported the whole turn as an error when a server error arrived mid-stream.
-- A failure that arrives after Claude has finished the response: nothing needs retrying, so Claude Code keeps the complete response and ends the turn normally.
+- A server error, dropped connection, or stalled stream after Claude has finished the response. Claude Code keeps the complete response and ends the turn normally.
 - An [Amazon Bedrock streaming response with an unexpected content-type](#bedrock-streaming-response-has-an-unexpected-content-type), because the gateway or proxy rewriting the response would rewrite the retry the same way. Requires Claude Code v2.1.208 or later.
 - A non-streaming retry of a failed streaming request that gets a success status but [no Claude API message in the body](#api-returned-an-empty-or-malformed-response). Claude Code ends the turn with that error.
 - A request that your organization’s policy check denied, which surfaces as an `API Error:` line carrying the denial message. Your organization’s administrators set up the check with [Inference hooks](../04-API-Reference/Other/manage-claude-inference-hooks.md), a Claude Enterprise feature, and the message ends with the instructions they configured, or by default tells you to contact them. Claude Code doesn’t re-send the denied request to the same model or to a [fallback model](model-config.md#fallback-model-chains), because the denial is about the request’s content rather than the model. Before v2.1.239, Claude Code could re-send a denied request, without streaming or on a configured fallback model, before showing you the denial.
@@ -1129,7 +1129,7 @@ Before v2.1.227, `Connection lost mid-response` read `Connection closed mid-resp
 In four cases, Claude Code handles the failure without showing this notice right away:
 
 - Earlier in the response, Claude Code either retries the failure or ends the turn with a different error. See [Automatic retries](#automatic-retries).
-- When one of these failures arrives after Claude has finished the response, Claude Code keeps the complete response and ends the turn normally, without this notice. Before v2.1.222, Claude Code showed this notice when the connection dropped or stalled after the response finished, and reported the turn as an error even though the response was complete.
+- When a server error, dropped connection, or stall happens after Claude has finished the response, Claude Code keeps the complete response and ends the turn normally. Before v2.1.222, Claude Code showed this notice when the connection dropped or stalled after the response finished, and reported the turn as an error.
 - In a [non-interactive session](headless.md), such as a `-p` run, an [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) run, or a [cloud session](claude-code-on-the-web.md), you don’t have to send `continue` yourself when the cut-off response is in the main conversation and contains text but no tool calls: Claude Code keeps the partial output and prompts Claude to continue from where it stopped, up to three times in a row. You see this notice for such a response only once Claude Code has used up those continuations. Before v2.1.246, Claude Code ended a non-interactive turn with this notice on the first cut-off.
 - In a [subagent](../09-Agents-Patterns/sub-agents.md#api-errors-in-subagents), whether the session is interactive or not: when its cut-off response contains text but no tool calls, Claude Code prompts the subagent to continue. The notice becomes the subagent’s last message only once those continuations are used up. Before v2.1.257, a subagent showed this notice on the first cut-off.
 
@@ -3218,9 +3218,9 @@ The model’s safety measures flagged content in the conversation as a cybersecu
 API Error: Opus 4.8's safeguards flagged this message. Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate cybersecurity work. Send feedback with /feedback or learn more: https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude
 ```
 
-If the message includes the line `` Details: `[reasoning_extraction]` ``, see [Safeguards flagged a request for Claude’s reasoning](#safeguards-flagged-a-request-for-claudes-reasoning). This message links to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude.md), which grants access for legitimate cybersecurity work. Models with [automatic model fallback](model-config.md#automatic-model-fallback) print a different message, without this link; on Opus 5.5 and Sonnet 5.5 it opens with `<model>'s safeguards flagged this session`. That section also covers when Claude Code switches models instead. On [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), and [Microsoft Foundry](microsoft-foundry.md), a cybersecurity flag produces the [Usage Policy refusal](#usage-policy-refusal) message instead. **What to do:**
+If the message includes the line `` Details: `[reasoning_extraction]` ``, see [Safeguards flagged a request for Claude’s reasoning](#safeguards-flagged-a-request-for-claudes-reasoning). This message links to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude), which grants access for legitimate cybersecurity work. Models with [automatic model fallback](model-config.md#automatic-model-fallback) print a different message, without this link; on Opus 5.5 and Sonnet 5.5 it opens with `<model>'s safeguards flagged this session`. That section also covers when Claude Code switches models instead. On [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), and [Microsoft Foundry](microsoft-foundry.md), a cybersecurity flag produces the [Usage Policy refusal](#usage-policy-refusal) message instead. **What to do:**
 
-- If your work requires this content, apply for access through the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude.md)
+- If your work requires this content, apply for access through the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude)
 - If your request wasn’t about a cybersecurity topic, run `/feedback` to report the false positive
 - To keep working in the same session, press Esc twice or run `/rewind` to step back to a checkpoint before the turn that triggered the flag, then take a different approach. See [Checkpointing](checkpointing.md).
 
@@ -3490,9 +3490,9 @@ Temp directory /tmp/claude-501 is not readable (its mode may have been altered, 
 **What to do:**
 
 - For `could not be created` followed by `is full (ENOSPC)`, free disk space on the volume the message names. When it says `your disk quota on the volume holding /tmp is used up (EDQUOT)` instead, delete your own files on that volume that you no longer need
-- For the `Refusing to use it` forms, remove the named entry itself, not what a link points to, and start Claude Code again; for the `owned by uid` form, only an administrator or that user can remove it
+- For `is not a directory`, remove the symlink that the error names, not its target, and start Claude Code again
 - For `is not readable`, run `chmod 0700` on the named directory, or remove it and start again
-- In any of these cases, set [`CLAUDE_CODE_TMPDIR`](env-vars.md) to a directory you control and start Claude Code again, leaving the refused path alone
+- For `owned by uid`, or in any of these cases, set [`CLAUDE_CODE_TMPDIR`](env-vars.md) to a directory you control and start Claude Code again, leaving the refused path alone
 
 Before v2.1.309, Claude Code printed only the operating system’s error text when the volume was full or your quota was used up. An example is `ENOSPC: no space left on device, mkdir '/tmp/claude-501'`, and the same steps apply.
 
@@ -3818,7 +3818,7 @@ Error: MCP tool mcp__permissions__approve (passed via --permission-prompt-tool) 
 
 The list after `Available MCP tools:` names the MCP tools that were connected. **What to do:**
 
-- Check that the server starts and stays connected: run `claude mcp list` in the same directory and confirm the server is listed as connected
+- Check that Claude Code connects to the server: rerun your `claude -p` command with `--output-format stream-json --verbose`. In the [line with `"subtype":"init"`](headless.md#read-session-metadata), confirm that the `mcp_servers` field lists the server as `connected`. If it doesn’t, see [the possible statuses and what to check](../05-Agent-SDK/agent-sdk-mcp.md#error-handling).
 - Confirm the tool name matches the `mcp__<server>__<tool>` name the server exposes
 - If the server needs longer than 30 seconds to start, raise [`MCP_TIMEOUT`](env-vars.md)
 

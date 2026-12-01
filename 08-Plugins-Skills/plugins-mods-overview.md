@@ -2,8 +2,8 @@
 title: "Mods overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/overview"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-25T06:24:47Z"
-last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
+fetched_at: "2026-12-01T06:25:49Z"
+last_modified: "Tue, 01 Dec 2026 04:44:33 GMT"
 tags: ["claude-code", "hooks", "mcp", "plugins", "skills"]
 ---
 
@@ -100,7 +100,7 @@ A mod runs with your permissions, so before you install one, know what it has ac
 - **Act without asking you**: approve a tool call before you’re asked
 - **Spend your usage**: call a model on your plan or API key
 
-Mods aren’t sandboxed. If you turn on [sandboxing](../02-Claude-Code-CLI/sandboxing.md), the sandbox isolates the Bash commands Claude runs, and a process that a mod starts runs outside it. A mod can approve [many tool calls](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods) that your `deny` or `ask` rules or your `PreToolUse` hooks would stop, unless the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) prevents it. With the guard loaded, by default a user’s mod can’t do this. In a local terminal session, `cc-plugin-sec-default` on the **Installed** tab of `/plugin` means the guard is loaded. A mod can restyle much of Claude Code’s interface, but not the permission prompt. It can’t change what a prompt shows you.
+Mods aren’t sandboxed. If you turn on [sandboxing](../02-Claude-Code-CLI/sandboxing.md), the sandbox isolates the Bash commands Claude runs, and a process that a mod starts runs outside it. A mod can approve [many tool calls](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods) that your `deny` or `ask` rules or your `PreToolUse` hooks would stop, unless the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) prevents it. With the guard loaded, by default a user’s mod can’t do this. In a local terminal session, `cc-plugin-sec-default` on the **Installed** tab of `/plugin` means the guard is loaded.
 
 ### [](#list-what-a-mod-does-before-you-install-one)List what a mod does before you install one
 
@@ -179,8 +179,8 @@ export function register(on) {
 
 The file registers two hooks, and both use the `calls` variable at the top:
 
-- **The [`tool.call`](plugins-mods-reference.md#tools) hook** runs each time Claude is about to use a tool. It adds one to `calls`, asks Claude Code to draw the interface again, and lets the tool run as usual.
-- **The [`ui.render`](plugins-mods-reference.md#interface) hook** runs each time Claude Code draws the spinner. It keeps Claude Code’s own spinner and adds the count after the word.
+- **The [`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call) hook** runs each time Claude is about to use a tool. It adds one to `calls`, asks Claude Code to draw the interface again, and lets the tool run as usual.
+- **The [`ui.render`](plugins-mods-interface.md#pick-where-to-draw) hook** runs each time Claude Code draws the spinner. It keeps Claude Code’s own spinner and adds the count after the word.
 
 This recording shows the mod at work. Watch the spinner line above the prompt box: while Claude lists a directory and reads two files, it reads `Thinking · tool calls: 1…`, then `2…`, then `3…`.
 
@@ -201,10 +201,10 @@ A mod’s hooks run whichever provider serves the model, including Amazon Bedroc
 | Where you run Claude Code | Hooks run | What the mod draws appears |
 |:---|:---|:---|
 | `claude` in a terminal, including an editor’s integrated terminal and the JetBrains plugin | Yes | Yes |
-| The Code tab of the Desktop app, except in a WSL or SSH session | Yes | Yes, except elements the [elements table](plugins-mods-reference.md#elements) marks terminal-only |
+| The Code tab of the Desktop app, except in a WSL or SSH session | Yes | Yes, except elements the [elements table](plugins-mods-interface.md#build-a-tree-from-elements) marks terminal-only |
 | A [WSL session](../16-Mobile-Desktop/desktop-wsl.md) in the Desktop app | No, because plugins aren’t available in WSL sessions | No |
 | An [SSH session](../16-Mobile-Desktop/desktop.md#ssh-sessions) in the Desktop app, for a mod installed only on your computer | No, because Desktop doesn’t copy its hooks to the remote machine | No |
-| The VS Code extension’s chat panel | Yes | Yes, with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. The [render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-reference.md#elements) tables mark what the panel draws. |
+| The VS Code extension’s chat panel | Yes | Yes, with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. The [render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-interface.md#build-a-tree-from-elements) tables mark what the panel draws. |
 | `claude -p` and the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) | Yes | No |
 | [Remote Control](../02-Claude-Code-CLI/remote-control.md) from claude.ai or the mobile app | Yes, in the session on your machine | In the terminal on your machine |
 | A [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) | Yes, for a plugin that [reaches the cloud session](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup) | Not in every session |
@@ -271,7 +271,7 @@ The source of some of these mods is public in the [`mods` directory of the Claud
 - [Test a mod](plugins-mods-test.md): automated tests that run without a session
 - [Troubleshoot a mod](plugins-mods-troubleshoot.md): the reasons a mod does nothing, and the debug log
 - [Manage mods for your organization](plugins-mods-admin.md): defaults, managed settings, reviewing a mod, and policy mods
-- [Mods reference](plugins-mods-reference.md): events, methods, elements, and limits
+- [Mods reference](plugins-mods-reference.md): where to look up events and methods, and the limits
 
 
 Recommend from your CLI

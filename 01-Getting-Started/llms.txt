@@ -771,13 +771,13 @@ You can also choose how much effort Claude puts into each response and whether i
 
 Claude has extensive training in English and performs well in many other common languages. It also has some ability to communicate in less common languages and has extensive knowledge of programming languages.
 
-For instructions to select a language in your settings, see **[How to use Claude in your preferred language](../15-Claude-AI-Features/how-to-use-claude-in-your-preferred-language.md).**
+For instructions to select a language in your settings, see **[How to use Claude in your preferred language](https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language).**
 
 ### Are there any usage limits or limits on chat length?
 
 While using the free Claude plan, there is a session-based usage limit that will reset every five hours. Also, the number of messages you can send will vary based on demand, and we may impose other types of usage limits to ensure fair access to all users. Claude will notify you when you’ve reached your limit, or if your prompt exceeds the available context window.
 
-For more information about usage and length limits, refer to **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**
+For more information about usage and length limits, refer to **[How do usage and length limits work?](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**
 
 ### How do I increase my usage limits?
 
@@ -807,7 +807,7 @@ Once you've started using Claude, you can:
 
 - **[Customize your appearance settings](../15-Claude-AI-Features/customizing-your-appearance-settings.md)**
 
-- **[Explore Claude’s personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)**
+- **[Explore Claude’s personalization features](../15-Claude-AI-Features/understanding-claude-s-personalization-features.md)**
 
 - Learn more about designing effective prompts in our **[prompt engineering documentation](../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md)**.
 

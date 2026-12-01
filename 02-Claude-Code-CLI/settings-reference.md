@@ -2,8 +2,8 @@
 title: "All settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-30T06:30:11Z"
-last_modified: "Mon, 30 Nov 2026 04:47:45 GMT"
+fetched_at: "2026-12-01T06:26:08Z"
+last_modified: "Tue, 01 Dec 2026 05:26:37 GMT"
 tags: ["agents", "authentication", "claude-code", "desktop", "enterprise", "git", "hooks", "mcp"]
 ---
 
@@ -454,7 +454,7 @@ Unlike most array settings, this key doesn’t merge across settings files: the 
 
 ### [](#fastmode)`fastMode`
 
-Turn [fast mode](fast-mode.md) on for sessions where it’s available, for interactive work such as rapid iteration or live debugging where you want speed at a higher cost per token. You don’t usually edit this key yourself. Running `/fast` writes `fastMode: true` to `~/.claude/settings.json`, and running it again to turn fast mode off removes the key. On the Anthropic API, only Fable 5.2, Opus 5.5, Opus 5, and Opus 4.8 support fast mode. Running `/fast` from another model switches you to Opus, and switching to an unsupported model turns fast mode off. See [Switch models while fast mode is on](fast-mode.md#switch-models-while-fast-mode-is-on). On Google Cloud’s Agent Platform, [`/fast` switches you to Fable 5.2](fast-mode.md#use-fast-mode-on-agent-platform) instead and doesn’t write this key, and Claude Code ignores a saved `true`.
+Turn [fast mode](fast-mode.md) on for sessions where it’s available, for interactive work such as rapid iteration or live debugging where you want speed at a higher cost per token. You don’t usually edit this key yourself. Running `/fast` writes `fastMode: true` to `~/.claude/settings.json`, and running it again to turn fast mode off removes the key. On the Anthropic API, only Fable 5.2, Opus 5.5, and Opus 5 support fast mode. Running `/fast` from an unsupported model other than Opus 4.8 switches you to Opus. See [Switch models while fast mode is on](fast-mode.md#switch-models-while-fast-mode-is-on). On Google Cloud’s Agent Platform, [`/fast` switches you to Fable 5.2](fast-mode.md#use-fast-mode-on-agent-platform) instead and doesn’t write this key, and Claude Code ignores a saved `true`.
 
 - **Scope**: [`Any file`](#scopes)
 - **Type**: Boolean
@@ -1192,7 +1192,7 @@ settings.json
 }
 ```
 
-The key applies in `-p` runs, interactive terminal sessions, the [VS Code extension](../03-IDE-Integrations/vs-code.md), local sessions in the [Desktop app](../16-Mobile-Desktop/desktop.md), [subagents](../09-Agents-Patterns/sub-agents.md), and [agent teams](../09-Agents-Patterns/agent-teams.md). To deny what would prompt in a single [non-interactive](headless.md) run instead, pass [`--permission-prompts none`](headless.md#turn-off-permission-prompts-in-unattended-runs) with `-p`.
+The key applies in `-p` runs, interactive terminal sessions, the [VS Code extension](../03-IDE-Integrations/vs-code.md), local sessions and [SSH sessions](../16-Mobile-Desktop/desktop.md#why-a-task-waits-in-auto-mode-or-bypass-permissions) in the [Desktop app](../16-Mobile-Desktop/desktop.md), [subagents](../09-Agents-Patterns/sub-agents.md), and [agent teams](../09-Agents-Patterns/agent-teams.md). To deny what would prompt in a single [non-interactive](headless.md) run instead, pass [`--permission-prompts none`](headless.md#turn-off-permission-prompts-in-unattended-runs) with `-p`.
 
 #### [](#what-else-denyinsteadofprompting-stops)What else `denyInsteadOfPrompting` stops
 
@@ -3148,7 +3148,7 @@ settings.json
 
 ### [](#spellcheck)`spellcheck`
 
-Underline misspelled words in the prompt input as you type, using a spell checker you install. Claude Code checks only the text in the input box. [Check spelling as you type](interactive-mode.md#check-spelling-as-you-type) covers installing aspell, hunspell, or ispell and what the checker covers. Requires Claude Code v2.1.235 or later.
+Underline misspelled words in the prompt input as you type, using a spell checker you install. Claude Code checks only the text in the input box. [Check spelling as you type](interactive-mode.md#check-spelling-as-you-type) covers installing aspell, hunspell, or ispell and what the checker covers.
 
 - **Scope**: [`User or managed`](#scopes). The block from the highest tier that sets it applies as a whole.
 - **Type**: object with `enabled` (Boolean), `checker` (`"aspell"`, `"hunspell"`, `"ispell"`, or `"auto"`), `language` (string, passed to the checker as its dictionary name), and `color` (string, a terminal color name, `#rrggbb`, `rgb(r,g,b)`, `ansi256(n)`, or `ansi:<name>`)

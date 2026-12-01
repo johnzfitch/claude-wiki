@@ -2,7 +2,7 @@
 title: "Workato Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/workato"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:54Z"
+fetched_at: "2026-12-01T06:27:43Z"
 tags: ["agents", "api", "case-studies", "enterprise"]
 ---
 
@@ -78,23 +78,6 @@ Looking ahead, Workato is expanding how Claude and other AI agents can interact 
 
 Enterprise governance is already built in: verified user access with role-based controls, rate limiting, and full recipe lifecycle management ensure Claude can operate safely at scale. The goal: making AI agents powered by Claude a natural extension of how enterprises already orchestrate their operations.
 
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tribe-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:49Z"
+fetched_at: "2026-12-01T06:27:18Z"
 tags: ["case-studies"]
 ---
 

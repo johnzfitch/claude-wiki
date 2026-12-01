@@ -2,8 +2,8 @@
 title: "Fullscreen rendering - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/fullscreen"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:13Z"
-last_modified: "Sun, 29 Nov 2026 01:28:07 GMT"
+fetched_at: "2026-12-01T06:25:57Z"
+last_modified: "Tue, 01 Dec 2026 05:29:46 GMT"
 tags: ["claude-code", "search"]
 ---
 
@@ -68,7 +68,7 @@ In that case Claude Code prints [`Cannot switch renderers in this session`](erro
 CLAUDE_CODE_NO_FLICKER=1 claude
 ```
 
-For how the [`tui`](settings-reference.md#tui) setting and the variable combine when both are set, see the setting’s entry. After a [failed fullscreen start](#fullscreen-renderer-didnt-finish-starting), Claude Code still honors the variable but not the setting. The `/tui` command clears `CLAUDE_CODE_NO_FLICKER` from the relaunched process so the setting it writes takes effect.
+For how the [`tui`](settings-reference.md#tui) setting and the variable combine when both are set, see the setting’s entry. After a [failed fullscreen start](#fullscreen-renderer-didnt-finish-starting), Claude Code still honors the variable but not the setting. If you set the variable in your shell, you can still run `/tui default` to switch to the classic renderer.
 
 ### [](#fullscreen-by-default)Fullscreen by default
 

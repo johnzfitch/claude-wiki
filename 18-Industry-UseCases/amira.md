@@ -2,7 +2,7 @@
 title: "Amira Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/amira"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:59Z"
+fetched_at: "2026-12-01T06:27:41Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -79,23 +79,6 @@ Liu envisions AI supporting educators rather than replacing human teaching, noti
 Amira plans to continue enhancing their technology with Claude’s capabilities, particularly by training the LLM to exercise more Science of Reading expertise. Liu shared, “Developing a Claude model with deep science of reading expertise would be transformative,” noting this could significantly enhance multiple aspects of the product.
 
 By combining the science of reading with the power of AI, Amira and Claude are equalizing access to effective literacy instruction and opening doors for millions of young students. In a world where literacy is fundamental to success, this collaboration embodies the promise of educational equity through the thoughtful application of AI.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,8 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:33:29Z"
+fetched_at: "2026-12-01T06:28:15Z"
+last_modified: "Tue, 01 Dec 2026 06:18:13 GMT"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -61,7 +62,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1229
+Show all 1245
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -173,7 +174,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 547](https://www.claude.com/marketplace/plugins)
+[Show all 558](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -280,7 +281,16 @@ Add Orla in Claude (opens in new tab)
 
 ## New connectors
 
-Show all 5
+Show all 6
+
+### [Capital Group](https://www.claude.com/marketplace/connectors/capital-group)
+
+Anthropic verifiedNew
+
+Investment and portfolio insights, right in your workflow
+
+
+Add Capital Group in Claude (opens in new tab)
 
 ### [Harvest](https://www.claude.com/marketplace/connectors/harvest-mcp)
 
@@ -329,7 +339,7 @@ Add Raindrop in Claude (opens in new tab)
 
 ## All connectors
 
-1229 connectors
+1245 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -385,15 +395,6 @@ Connect your Notion workspace to search, update, and power workflows across tool
 
 Add Notion in Claude (opens in new tab)
 
-### [Slack](https://www.claude.com/marketplace/connectors/slack)
-
-Anthropic verified
-
-Send messages, create canvases, and fetch Slack data
-
-
-Add Slack in Claude (opens in new tab)
-
 ### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
 
 Anthropic verifiedTrending
@@ -402,6 +403,15 @@ Zoho Mail MCP Server lets AI assistants access and manage emails using natural l
 
 
 Add Zoho Mail in Claude (opens in new tab)
+
+### [Slack](https://www.claude.com/marketplace/connectors/slack)
+
+Anthropic verified
+
+Send messages, create canvases, and fetch Slack data
+
+
+Add Slack in Claude (opens in new tab)
 
 ### [Atlassian MCP](https://www.claude.com/marketplace/connectors/atlassian)
 
@@ -502,15 +512,6 @@ Build, manage, and analyze your Shopify store
 
 Add Shopify in Claude (opens in new tab)
 
-### [Granola](https://www.claude.com/marketplace/connectors/granola)
-
-Anthropic verified
-
-The AI notepad for meetings, now in Claude. Ask about your notes, transcripts and meeting context.
-
-
-Add Granola in Claude (opens in new tab)
-
 ### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
 
 Anthropic verified
@@ -529,14 +530,14 @@ Search, edit and get insights on your Box content
 
 Add Box in Claude (opens in new tab)
 
-### [VistaPrint](https://www.claude.com/marketplace/connectors/vistaprint)
+### [Granola](https://www.claude.com/marketplace/connectors/granola)
 
 Anthropic verified
 
-Create custom printed products
+The AI notepad for meetings, now in Claude. Ask about your notes, transcripts and meeting context.
 
 
-Add VistaPrint in Claude (opens in new tab)
+Add Granola in Claude (opens in new tab)
 
 ### [Orla](https://www.claude.com/marketplace/connectors/orla)
 
@@ -546,5 +547,14 @@ Your books, open to Claude: accounts and balances, transactions, budgets, net wo
 
 
 Add Orla in Claude (opens in new tab)
+
+### [Vercel](https://www.claude.com/marketplace/connectors/vercel)
+
+Anthropic verified
+
+Analyze, debug, and manage projects and deployments
+
+
+Add Vercel in Claude (opens in new tab)
 
 View more

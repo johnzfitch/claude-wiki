@@ -2,7 +2,7 @@
 title: "Amazon Connect Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/amazon-q-in-connect"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:23Z"
+fetched_at: "2026-12-01T06:27:12Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -83,23 +83,6 @@ For end-customers seeking support, this means faster and more consistent experie
 Amazon Q in Connect is transforming customer service by handling routine inquiries while enabling human agents to focus on complex problem-solving and relationship building. “Businesses will use generative AI, Q included, to tackle ambiguous and highly-fluid self-service use cases. This enables human agents to focus on complex issues that require expertise, enhancing customer satisfaction and employee development,” said Hutton.
 
 Through this dual focus on empowering agents and serving end-customers directly, Amazon Q in Connect with Claude is transforming how businesses deliver customer service, making it more efficient and effective for everyone involved.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

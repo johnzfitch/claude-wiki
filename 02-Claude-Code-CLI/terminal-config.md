@@ -2,8 +2,8 @@
 title: "Configure your terminal for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-24T06:25:47Z"
-last_modified: "Mon, 23 Nov 2026 23:03:05 GMT"
+fetched_at: "2026-12-01T06:25:59Z"
+last_modified: "Tue, 01 Dec 2026 04:44:01 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -164,7 +164,7 @@ set -s extended-keys on
 set -as terminal-features 'xterm*:extkeys'
 ```
 
-To use Shift+Enter, keep the last two lines, then detach from tmux, attach again, and restart Claude Code. To send notifications from a visible pane to Ghostty, Kitty, or iTerm2, keep the `allow-passthrough` line and restart Claude Code. With this sample, a pane in a window you aren’t viewing sends none. Before v2.1.326 or inside tmux older than 3.3, which has no `allow-passthrough`, set [`preferredNotifChannel`](settings-reference.md#preferrednotifchannel) to `"iterm2"`, `"kitty"`, or `"ghostty"`. A [mod’s `Image`](../08-Plugins-Skills/plugins-mods-reference.md#elements) needs the `allow-passthrough` and `focus-events` lines, along with the other [requirements for drawing inside tmux](../08-Plugins-Skills/plugins-mods-gallery.md#draw-an-image-inside-tmux). After you add the lines, also detach from tmux, attach again, and restart Claude Code.
+To use Shift+Enter, keep the last two lines, then detach from tmux, attach again, and restart Claude Code. To send notifications from a visible pane to Ghostty, Kitty, or iTerm2, keep the `allow-passthrough` line and restart Claude Code. With this sample, a pane in a window you aren’t viewing sends none. Before v2.1.326 or inside tmux older than 3.3, which has no `allow-passthrough`, set [`preferredNotifChannel`](settings-reference.md#preferrednotifchannel) to `"iterm2"`, `"kitty"`, or `"ghostty"`. A [mod’s `Image`](../08-Plugins-Skills/plugins-mods-gallery.md#image-and-client) needs the `allow-passthrough` and `focus-events` lines, along with the other [requirements for drawing inside tmux](../08-Plugins-Skills/plugins-mods-gallery.md#draw-an-image-inside-tmux). After you add the lines, also detach from tmux, attach again, and restart Claude Code.
 
 ## [](#fix-backspace-deleting-a-whole-word-on-windows)Fix Backspace deleting a whole word on Windows
 

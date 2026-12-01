@@ -2,8 +2,8 @@
 title: "Manage mods for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/admin"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-25T06:24:42Z"
-last_modified: "Wed, 25 Nov 2026 06:19:12 GMT"
+fetched_at: "2026-12-01T06:25:55Z"
+last_modified: "Tue, 01 Dec 2026 04:59:14 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -316,7 +316,7 @@ Your organization’s mods load where users’ mods don’t and can run ahead of
 A mod in a directory on the user’s machine counts as yours only when all of these are true:
 
 - Managed `enabledPlugins` sets the mod’s plugin to `true`
-- Managed settings name the plugin’s [marketplace](plugins-create-marketplace.md) as a directory on the user’s machine, by absolute path. An `extraKnownMarketplaces` entry does that and registers the marketplace for the user too.
+- Managed settings name the plugin’s [marketplace](plugin-marketplaces.md) as a directory on the user’s machine, by absolute path. An `extraKnownMarketplaces` entry does that and registers the marketplace for the user too.
 - The marketplace lists the plugin by a relative path, so Claude Code [loads it in place](plugins-loading.md#in-place-and-copied-plugins) from that directory
 
 To meet them, have your device management copy the marketplace directory to the same path on every machine. Make the directory and every directory above it writable only by an administrator, as the managed settings file is. Anyone who can write there can rewrite your mod. Managed settings you deliver from the claude.ai admin console can carry the keys, but they can’t put the directory on a machine. The directory holds the marketplace’s manifest and the plugin:
@@ -486,7 +486,7 @@ With the handler in place, a user’s mod doesn’t load when the check throws. 
 - [Plugin security](plugins-security.md): what any plugin can do on a user’s machine, and how to review one before it’s installed
 - [Mods overview](plugins-mods-overview.md): what a mod is and how it compares to hooks, skills, and MCP servers
 - [The order mods run in](plugins-mods-events.md#the-order-mods-run-in): how `prependPlugins` and `appendPlugins` fit with users’ mods
-- [Settings and environment variables](plugins-mods-reference.md#settings-and-environment-variables): every setting named on this page in one table
+- [Settings reference](../02-Claude-Code-CLI/settings-reference.md): scope, type, and default for each settings key
 
 
 Manage plugins for your organization

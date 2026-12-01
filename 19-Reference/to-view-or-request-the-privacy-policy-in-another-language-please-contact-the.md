@@ -2,7 +2,7 @@
 title: "To view or request the Privacy Policy in another language, please contact the…"
 source_url: "https://www-cdn.anthropic.com/7a1fade66083090457bb5d220ac95cc9b94f245f.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:07Z"
+fetched_at: "2026-12-01T06:27:05Z"
 tags: ["news-research"]
 ---
 

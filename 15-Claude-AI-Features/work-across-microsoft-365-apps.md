@@ -2,8 +2,8 @@
 title: "Work across M365 apps - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/13892150-work-across-apps-with-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:11Z"
-last_modified: "Mon, 30 Nov 2026 01:15:11 GMT"
+fetched_at: "2026-12-01T06:26:32Z"
+last_modified: "Tue, 01 Dec 2026 04:50:43 GMT"
 tags: ["claude-ai", "skills"]
 ---
 
@@ -39,7 +39,7 @@ After the September and October 2026 Microsoft 365 updates on Windows, some user
 
 Claude can coordinate between the Excel, PowerPoint, Word, and Outlook add-ins in your Microsoft 365 suite. Instead of switching between apps and re-providing context each time, Claude can read from one app and make changes in another.
 
-Working across apps is available when you sign in with your Claude account directly. It is not supported when connecting through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an LLM gateway.
+Working across apps is available when you sign in with your Claude account directly. It is not supported when connecting through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an LLM gateway.
 
 ## [](#requirements)Requirements
 
@@ -96,7 +96,7 @@ Claude carries relevant context forward when working across multiple files. If y
 
 ## [](#skills-work-across-apps)Skills work across apps
 
-Skills you’ve enabled in your Claude settings apply when Claude is working in Excel, PowerPoint, Word, or Outlook during a cross-app task. If you have a Skill that enforces your team’s modeling conventions in Excel and another that matches your slide template in PowerPoint, Claude uses each one in the right app as it moves through the workflow. For more on Skills, see [Use Skills in Claude](../02-Claude-Code-CLI/use-skills-in-claude.md).
+Skills you’ve enabled in your Claude settings apply when Claude is working in Excel, PowerPoint, Word, or Outlook during a cross-app task. If you have a Skill that enforces your team’s modeling conventions in Excel and another that matches your slide template in PowerPoint, Claude uses each one in the right app as it moves through the workflow. For more on Skills, see [Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ## [](#manage-access-as-an-admin)Manage access as an admin
 

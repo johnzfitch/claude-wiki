@@ -2,8 +2,8 @@
 title: "Manage Claude Code plugins for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/org"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:23:16Z"
-last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
+fetched_at: "2026-12-01T06:25:50Z"
+last_modified: "Tue, 01 Dec 2026 04:44:33 GMT"
 tags: ["claude-code", "containers", "plugins"]
 ---
 
@@ -204,7 +204,7 @@ The table lists each plugin policy key, what it enforces, and what it can’t do
 | `blockedMarketplaces` | Blocklist of marketplace sources, checked before the allowlist | Doesn’t block a marketplace already registered from a source it doesn’t match |
 | `syncClaudeAiPlugins` | Set `false` to stop Claude Code downloading and loading the plugins [synced from claude.ai](plugins-loading.md#synced-plugins) for each user’s account. Requires Claude Code v2.1.273 or later | Doesn’t turn off one synced plugin. For that, set `"<name>@synced": false` in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) |
 | `enabledPlugins` | `true` force-enables, `false` blocks at every scope and hides the plugin | Doesn’t install a plugin whose marketplace isn’t registered or allowed |
-| `disableSideloadFlags` | Rejects `--plugin-dir`, `--plugin-url`, `--agents`, the Agent SDK `plugins` option, and folders named in the [`CLAUDE_CODE_PLUGIN_DIRS`](../02-Claude-Code-CLI/env-vars.md#variables) variable at startup, and `--mcp-config` too unless every server in it is an in-process `type: "sdk"` entry. Refuses plugin folders an Agent SDK application adds mid-session with [`addPlugins`](../05-Agent-SDK/agent-sdk-typescript.md#load-more-plugin-folders-with-addplugins) | Doesn’t restrict `.mcp.json`, `claude mcp add`, or SDK-provided servers. Pair it with [`allowedMcpServers`](../06-MCP-Tools/General/managed-mcp.md) |
+| `disableSideloadFlags` | Rejects `--plugin-dir`, `--plugin-url`, `--agents`, the Agent SDK `plugins` option, and folders named in the [`CLAUDE_CODE_PLUGIN_DIRS`](../02-Claude-Code-CLI/env-vars.md#variables) variable at startup, and `--mcp-config` too unless every server in it is an in-process `type: "sdk"` entry. Refuses plugin folders an Agent SDK application adds mid-session with the [`addPlugins`](../05-Agent-SDK/agent-sdk-typescript.md#load-more-plugin-folders-with-addplugins) option | Doesn’t restrict `.mcp.json`, `claude mcp add`, or servers a local Agent SDK application adds with the [`setMcpServers()`](../05-Agent-SDK/agent-sdk-typescript.md#mcpsetserversresult) method. Pair it with the [`allowedMcpServers`](../06-MCP-Tools/General/managed-mcp.md) setting |
 | `disableCommandPluginSources` | Blocks plugins with a `command` source from installing, updating, or loading. A `command` source is one whose plugin directory is produced by running a command on the machine. When unset, it takes the value of `allowManagedHooksOnly` | Doesn’t affect other source types |
 | `allowManagedHooksOnly` | Restricts which hooks run. See [`allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedhooksonly) | Doesn’t trust hooks from plugins users enable themselves |
 | `strictPluginOnlyCustomization` | Blocks skills, agents, hooks, and MCP servers from user and project sources. It also stops [skills-directory plugins](#keep-skills-directory-plugins-loading) loading. Set `true` to cover all four types, or an array of `skills`, `agents`, `hooks`, and `mcp` values such as `["skills", "hooks"]` to cover some | Doesn’t restrict which plugins users install, or reject the CLI flags that sideload plugins, agents, and MCP servers. Pair it with `strictKnownMarketplaces` and `disableSideloadFlags` |

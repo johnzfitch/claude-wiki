@@ -2,7 +2,7 @@
 title: "Kodif Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/kodif"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:08Z"
+fetched_at: "2026-12-01T06:27:42Z"
 tags: ["api", "bedrock", "case-studies"]
 ---
 
@@ -83,6 +83,21 @@ Kodif sees AI fundamentally transforming how customer service teams operate. Dzh
 The company emphasizes building explainable interfaces for human operators to understand and monitor AI decisions. Kodif shows detailed reasoning for every AI action, enabling support teams to debug issues and improve their knowledge base in real time. This transparency transforms support agents from repetitive task handlers into strategic operators who enhance AI systems while focusing on complex customer needs.
 
 “Every company is a customer experience company,” said Dzhumanazarov. “We’re building for the best companies to have personalized conversations with their customers, with an interface that makes it easy for humans to manage these AI agents. We don’t want to eliminate customer service jobs—we want to elevate them.” With Anthropic and AWS, Kodif aims to transform customer support from a cost center into a strategic driver of business value, empowering teams to deliver exceptional experiences at scale.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

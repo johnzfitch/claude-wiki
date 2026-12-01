@@ -2,8 +2,8 @@
 title: "Use Claude for M365 with third-party platforms - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/13945233-use-claude-in-excel-and-powerpoint-with-an-llm-gateway"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:12Z"
-last_modified: "Mon, 30 Nov 2026 01:15:13 GMT"
+fetched_at: "2026-12-01T06:26:33Z"
+last_modified: "Tue, 01 Dec 2026 05:45:45 GMT"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -77,13 +77,13 @@ Administration
 
 Copy pageCopy page
 
-Deploy the Office add-ins through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an LLM gateway, without individual Claude accounts.
+Deploy the Office add-ins through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an LLM gateway, without individual Claude accounts.
 
 Copy pageCopy page
 
 After the September and October 2026 Microsoft 365 updates on Windows, some users are missing their chat history and uploaded skills in the Claude add-in. Anthropic is working with Microsoft to solve this issue. In the meantime, see [what you and your IT team can do](https://support.claude.com/docs/office-agents/data-storage#chat-history-and-skills-missing-after-a-microsoft-365-update-on-windows).
 
-Organizations using Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an LLM gateway can deploy Claude’s Office add-ins without requiring individual Claude accounts. The add-in connects through your organization’s infrastructure, sends prompts to the provider your organization chooses, and receives Claude’s responses from it. See [What Anthropic collects](#what-anthropic-collects) for what reaches Anthropic on Amazon Bedrock, Google Cloud Vertex AI, and Azure AI Foundry.
+Organizations using Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an LLM gateway can deploy Claude’s Office add-ins without requiring individual Claude accounts. The add-in connects through your organization’s infrastructure, sends prompts to the provider your organization chooses, and receives Claude’s responses from it. See [What Anthropic collects](#what-anthropic-collects) for what reaches Anthropic on Amazon Bedrock, Google Cloud Vertex AI, and Microsoft Foundry. Azure AI Foundry is the former name of Microsoft Foundry.
 
 ## [](#connection-paths)Connection paths
 
@@ -94,7 +94,7 @@ Four connection paths are available. Your IT admin selects one during deployment
 | LLM gateway | Requests route through your gateway (LiteLLM, Portkey, Kong, and others) to your chosen provider. Matches the pattern used by Claude Code. |
 | Bedrock direct | The add-in authenticates via Microsoft Entra ID and calls Amazon Bedrock directly without intermediaries. |
 | Vertex AI direct | The add-in authenticates through Google OAuth and calls Vertex AI directly. |
-| Foundry direct | The add-in calls your Azure AI Foundry resource directly, authenticating with each user’s Microsoft Entra ID token (keyless) or with the resource API key. |
+| Foundry direct | The add-in calls your Microsoft Foundry resource directly, authenticating with each user’s Microsoft Entra ID token (keyless) or with the resource API key. |
 
 ## [](#requirements-by-connection-path)Requirements by connection path
 
@@ -110,7 +110,7 @@ All paths need:
 | LLM gateway | Gateway URL and API token from your IT team. |
 | Bedrock direct | AWS account with Claude model access enabled in target region. IAM OIDC identity provider and role configured to trust Microsoft Entra ID tokens. |
 | Vertex AI direct | Google Cloud project with Vertex AI API enabled and Claude model access. Google OAuth client configured with the add-in’s redirect URI. |
-| Foundry direct | Azure AI Foundry resource with at least one Claude model deployed. Deployment names must use default model IDs (for example, `claude-opus-4-8`), not custom names. Then one credential path: **keyless**, your own Entra app registration with the Azure Cognitive Services `user_impersonation` delegated permission (admin-consented) and users holding the Cognitive Services User role on the resource (see [Foundry direct without an API key](#foundry-direct-without-an-api-key)); or the resource API key from Azure Portal, your Foundry resource, Keys and Endpoint, KEY 1. |
+| Foundry direct | Microsoft Foundry resource with at least one Claude model deployed. Deployment names must use default model IDs (for example, `claude-opus-4-8`), not custom names. Then one credential path: **keyless**, your own Entra app registration with the Azure Cognitive Services `user_impersonation` delegated permission (admin-consented) and users holding the Cognitive Services User role on the resource (see [Foundry direct without an API key](#foundry-direct-without-an-api-key)); or the resource API key from Azure Portal, your Foundry resource, Keys and Endpoint, KEY 1. |
 
 Your organization’s IT team manages these resources. Anthropic cannot provide or reset credentials.
 
@@ -143,7 +143,7 @@ If your organization has [IP allowlisting](../13-Enterprise-Admin/restrict-acces
 
 ### [](#third-party-platforms-3p)Third-party platforms (3P)
 
-Use this table if your organization signs in with Microsoft Entra ID and inference goes to your LLM gateway, Bedrock, Vertex AI, or Azure AI Foundry.
+Use this table if your organization signs in with Microsoft Entra ID and inference goes to your LLM gateway, Bedrock, Vertex AI, or Microsoft Foundry.
 
 | Domain | Required when | Purpose |
 |----|----|----|
@@ -160,7 +160,7 @@ Use this table if your organization signs in with Microsoft Entra ID and inferen
 | `aiplatform.googleapis.com` | If using Vertex AI direct | Vertex AI global inference endpoint. |
 | `<region>-aiplatform.googleapis.com` | If using Vertex AI direct | Vertex AI regional inference endpoint; replace `<region>` with your GCP region. |
 | `aiplatform.us.rep.googleapis.com`, `aiplatform.eu.rep.googleapis.com` | If using Vertex AI direct with region `us` or `eu` | Vertex AI multi-region inference endpoints. |
-| `<resource>.services.ai.azure.com` | If using Foundry direct | Azure AI Foundry inference endpoint; replace `<resource>` with your resource name. |
+| `<resource>.services.ai.azure.com` | If using Foundry direct | Microsoft Foundry inference endpoint; replace `<resource>` with your resource name. |
 | Your Vertex AI gateway URL | If using Vertex AI direct through your own gateway | The gateway or proxy set in `gcp_base_url`. Connections made while it is set do not call `aiplatform.googleapis.com` or `<region>-aiplatform.googleapis.com`. Google sign-in still uses `accounts.google.com` and `oauth2.googleapis.com`. |
 | Your Foundry gateway URL | If using Foundry direct through your own gateway | The gateway or proxy set in `azure_base_url`. Connections made while it is set do not call `<resource>.services.ai.azure.com`. |
 | Your MCP server URLs | If using connectors | The remote MCP servers listed in `mcp_servers`. The task pane calls them directly from the user’s machine, so each must allow CORS for `https://pivot.claude.ai`. For servers that use OAuth sign-in, the same applies to their authorization server. |
@@ -270,7 +270,7 @@ The `disabled_features` configuration key turns off individual add-in features f
 | `permission_mode.accept_all_edits` | Keeps users in “Ask before edits”: “Accept all edits” and “Skip all permissions” can’t be turned on, and users already in either mode go back to “Ask before edits”. Connector “Always allow” choices and Outlook’s “Always allow mailbox search” are unaffected. |
 | `permission_mode.dangerously_always_allow` | Removes the “Dangerously always allow” button from approval cards. It switches users to the mode shown as “Skip all permissions”; users already in that mode are moved to “Accept all edits”. |
 
-Unknown slugs are ignored, so setting a slug from a newer add-in version on an older deployment is safe. Disabling `web_search` pairs with the `mcp_servers` key: attach your own search tool from a server inside your network, and with the built-in search disabled the model uses the tool you provide. This keeps search queries on infrastructure you control. For document-scoped control, such as disabling a feature only on files carrying certain sensitivity labels, use the `access_policies` key instead; a statement without a resource behaves exactly like `disabled_features`. The setup wizard’s `/claude-for-msft-365-install:manifest` and `/claude-for-msft-365-install:access-policies` commands document both keys in full.
+Unknown slugs are ignored, so setting a slug from a newer add-in version on an older deployment is safe. Disabling `web_search` pairs with the `mcp_servers` key: attach your own search tool from a server inside your network, and with the built-in search disabled the model uses the tool you provide. This keeps search queries on infrastructure you control. For document-scoped control, such as disabling a feature only on files carrying certain sensitivity labels, use the `access_policies` key instead; a statement without a resource behaves exactly like `disabled_features`. The setup wizard’s `/claude-for-msft-365-install:manifest` and `/claude-for-msft-365-install:access-policies` commands document both keys in full. In `access_policies` statements, identify sensitivity labels with `mip_label_guid`, not `mip_label_name`. Office for the web, Office for Mac, and SharePoint can save only the label’s ID in a file, so a `deny` statement that compares a label’s name to a value does not block such a file. A label ID matches that one label and not its sublabels, so list the ID of each sublabel you want to cover.
 
 ### [](#skill-limits-for-a-bootstrap-endpoint)Skill limits for a bootstrap endpoint
 
@@ -283,17 +283,17 @@ A bootstrap endpoint can return a `skills` array of admin-provisioned skills. Th
 | Skill `url` | HTTPS, no redirects, CORS for `https://pivot.claude.ai`, and 15 seconds for each download, including the time that it waits for a connection. The add-in downloads up to 20 files at a time. |
 | Bootstrap call | 10 seconds in total to get the user’s Microsoft Entra token, when the add-in uses one, and to receive the response. This limit applies to each bootstrap call, except the call made when the add-in sets up a new connection, for example at first use or after a sign-out. |
 
-If a skill fails to load, the add-in doesn’t replace it with a later skill. To see which skills failed to load, select the + button at the bottom of the chat pane, and then select Skills. A note at the top of the list names up to three of those skills and gives the number of any others. The note leaves out a skill that still has a copy from an earlier load. If a response holds more than 200 different skill names, a note at the top of the same list tells the user how many skills the organization has and that Claude can use only 200 of them. If a bootstrap call takes more than 10 seconds when the add-in loads with an existing connection, the add-in has no admin-provisioned skills until a later bootstrap call succeeds. To stay within these limits:
+If a skill fails to load, the add-in doesn’t replace it with a later skill. To see which skills failed to load, select the + button at the bottom of the chat pane, and then select Skills. A note at the top of the list names up to three of those skills and gives the number of any others. The note leaves out a skill that still has a copy from an earlier load. If a bootstrap call takes more than 10 seconds when the add-in loads with an existing connection, the add-in has no admin-provisioned skills until a later bootstrap call succeeds. To stay within these limits:
 
 - Put the most important skills first.
 - Keep each `description` short. The add-in sends the name and description of every skill that it keeps to the model with each request, so long descriptions add to its size and cost.
-- Give each `url` entry a `sha256`. Without one, the add-in downloads every file again each time a user opens a list of skills. See [Publish a new or changed skill](#publish-a-new-or-changed-skill).
+- Give each `url` entry a `sha256`. A pane that holds a copy of the file then downloads it again only when its `sha256` changes. Without a `sha256`, the pane downloads the file again each time it loads the array, which includes each time a user opens a list of skills. See [Publish a new or changed skill](#publish-a-new-or-changed-skill).
 - Keep skill files small. The add-in holds every skill that it loads in memory.
 - Serve a long list of skill files over HTTP/2. Over HTTP/1.1, a browser opens about six connections to a host, and the other downloads wait for one. That wait counts toward the 15 seconds.
 - Return a different list for each app. The `X-Claude-User-Agent` header on each bootstrap call starts with `claude-word`, `claude-excel`, `claude-powerpoint`, or `claude-outlook`.
 - Use `url` instead of inline `content` for large skills. Inline content is part of the bootstrap response, so it counts toward the 10 seconds. The add-in downloads skill URLs after the bootstrap call, and only for the skills that it keeps.
 
-If a response holds more than 200 different skill names, the add-in sends the warning log record `Bootstrap skill count exceeds cap — truncating` to your [OpenTelemetry collector](https://support.claude.com/docs/office-agents/opentelemetry) at `{your_url}/v1/logs`. Your collector might not receive this record for the bootstrap call made when the add-in sets up a new connection. On that record, `count` is the number of different skill names in the response, and `cap` is the limit, 200.
+If a response holds more than 200 different skill names, a note at the top of the list under Skills tells the user how many skills the organization has and that Claude can use only 200 of them. The add-in also sends the warning log record `Bootstrap skill count exceeds cap — truncating` to your [OpenTelemetry collector](https://support.claude.com/docs/office-agents/opentelemetry) at `{your_url}/v1/logs`. Your collector might not receive this record for the bootstrap call made when the add-in sets up a new connection. On that record, `count` is the number of different skill names in the response, and `cap` is the limit, 200.
 
 ### [](#publish-a-new-or-changed-skill)Publish a new or changed skill
 
@@ -311,7 +311,12 @@ At New chat and at a first message, that extra call happens at most once every 3
 | Inline `content`, no `sha256` | The `content`, `name`, or `description` differs. |
 | `url`, no `sha256` | Always. The add-in can’t tell whether the file changed. |
 
-An added, removed, or reordered entry also counts as a change, and so does an entry that failed to load the last time. For entries past the limit of 200, only a change in their number counts. When the add-in loads the array again, it downloads the `url` of each skill within the limit of 200, unless the entry has inline `content`. It does the same when the pane loads and at each scheduled bootstrap call. To avoid downloads on that extra call when nothing changed, give each `url` entry a `sha256`: the SHA-256 of the file, as 64 hexadecimal characters. Update the `sha256` whenever the file changes: the add-in refuses a file that doesn’t match it. The load runs in the background and a chat never waits for it:
+An added, removed, or reordered entry also counts as a change, and so does an entry that failed to load the last time. For entries past the limit of 200, only a change in their number counts. When the add-in loads the array again, it downloads the `url` of each skill within the limit of 200, except for these entries:
+
+- An entry with inline `content`.
+- An entry whose `sha256` is the same as when the pane last loaded that skill. The pane keeps its copy.
+
+The add-in does this at each scheduled bootstrap call too. When the pane loads, it holds no copies, so it downloads the `url` of each skill within the limit of 200. To avoid downloads of files that haven’t changed, give each `url` entry a `sha256`: the SHA-256 of the file, as 64 hexadecimal characters. Update the `sha256` whenever the file changes. The add-in refuses a downloaded file that doesn’t match it. If you change or remove a file and leave its `sha256` as it was, panes that already hold the skill don’t notice. Each keeps the copy that matched the `sha256`, and sends no warning log record, until the pane loads again. The load runs in the background and a chat never waits for it:
 
 - A message sent before the load ends goes without the new skill. A message sent after the load ends has it.
 - The skills of a load become available together, when its last download ends.
@@ -349,7 +354,7 @@ Finish deployment
 
 Accept permissions and finish deployment.
 
-Propagation to users takes up to 24 hours, usually faster. The add-in appears under Tools, Add-ins on Mac or Home, Add-ins on Windows in Excel, PowerPoint, and Word once deployed. In Outlook it appears in the message ribbon when an email is open. Custom manifest deployment is where most issues surface: the add-in does not appear, users see old configuration after an update, or sign-in fails. Run `/claude-for-msft-365-install:debug` to diagnose these, or to sideload and validate a manifest locally before a tenant-wide upload.
+The add-in can take up to 72 hours to appear for the users you assigned, and they may need to restart Excel, PowerPoint, Word, or Outlook to see it. It appears under Tools, Add-ins on Mac or Home, Add-ins on Windows in Excel, PowerPoint, and Word once deployed. In Outlook it appears in the message ribbon when an email is open. Custom manifest deployment is where most issues surface: the add-in does not appear, users see old configuration after an update, or sign-in fails. Run `/claude-for-msft-365-install:debug` to diagnose these, or to sideload and validate a manifest locally before a tenant-wide upload.
 
 Start with a pilot group to confirm functionality, then widen assignment. You can change assignment later without redeploying.
 
@@ -431,7 +436,7 @@ When `gateway_auth_source=entra` is set, the add-in ignores any `azure_api_key` 
 
 ### [](#route-foundry-direct-through-your-own-gateway)Route Foundry direct through your own gateway
 
-If your organization reaches Azure AI Foundry through a gateway or proxy it operates, such as Azure API Management, set `azure_base_url` to that gateway’s base URL, path included. The add-in then sends every Foundry request to `<azure_base_url>/v1/messages` instead of `https://<resource>.services.ai.azure.com/anthropic/v1/messages`, with the same credential and headers it would send to the resource: the API key as `x-api-key`, or each user’s Microsoft Entra ID token as `Authorization: Bearer` with keyless sign-in. `azure_resource_name` is still required and names the resource behind the gateway. Use the same value you would set as Claude Code’s `ANTHROPIC_FOUNDRY_BASE_URL`. The URL must use HTTPS. Because the add-in calls the gateway from the browser, the gateway must meet the [CORS requirements](#cors-requirements), and your network must allow its domain as listed in the [network allowlist](#network-allowlist). On this path the add-in also sends the `anthropic-beta` header, and with keyless sign-in the `authorization` header, so the gateway’s CORS preflight must allow both and the gateway must forward `anthropic-beta` to Foundry. Users who connected before you set `azure_base_url` keep their direct connection until they log out and sign in again, as described in [Change or update your gateway connection](#change-or-update-your-gateway-connection). Until the setup wizard accepts this key, add `azure_base_url` to the generated manifest URL by hand, or deliver it per user through a bootstrap endpoint. The following manifest parameters configure this path.
+If your organization reaches Microsoft Foundry through a gateway or proxy it operates, such as Azure API Management, set `azure_base_url` to that gateway’s base URL, path included. The add-in then sends every Foundry request to `<azure_base_url>/v1/messages` instead of `https://<resource>.services.ai.azure.com/anthropic/v1/messages`, with the same credential and headers it would send to the resource: the API key as `x-api-key`, or each user’s Microsoft Entra ID token as `Authorization: Bearer` with keyless sign-in. `azure_resource_name` is still required and names the resource behind the gateway. Use the same value you would set as Claude Code’s `ANTHROPIC_FOUNDRY_BASE_URL`. The URL must use HTTPS. Because the add-in calls the gateway from the browser, the gateway must meet the [CORS requirements](#cors-requirements), and your network must allow its domain as listed in the [network allowlist](#network-allowlist). On this path the add-in also sends the `anthropic-beta` header, and with keyless sign-in the `authorization` header, so the gateway’s CORS preflight must allow both and the gateway must forward `anthropic-beta` to Foundry. Users who connected before you set `azure_base_url` keep their direct connection until they log out and sign in again, as described in [Change or update your gateway connection](#change-or-update-your-gateway-connection). Until the setup wizard accepts this key, add `azure_base_url` to the generated manifest URL by hand, or deliver it per user through a bootstrap endpoint. The following manifest parameters configure this path.
 
 | Parameter | Value |
 |----|----|
@@ -565,7 +570,7 @@ litellm_settings:
 
 ### [](#route-to-azure)Route to Azure
 
-Use this `config.yaml` to route requests through Azure AI Foundry.
+Use this `config.yaml` to route requests through Microsoft Foundry.
 
 ```python
 model_list:
@@ -585,7 +590,7 @@ For detailed setup instructions, see [LiteLLM’s Anthropic format documentation
 
 ## [](#what-anthropic-collects)What Anthropic collects
 
-Even when inference goes through your own infrastructure, the add-in communicates with `pivot.claude.ai` to load its interface and with `claude.ai/api/` to evaluate feature flags. These connections transmit operational telemetry such as which features are used, performance timings, and error rates, so Anthropic can maintain and improve the add-in experience. They do not transmit your prompts or Claude’s responses. For members of an organization that manages the add-in from the Enterprise Admin Console, they also carry account details, as [What leaves the device](https://support.claude.com/docs/office-agents/data-storage#what-leaves-the-device) describes. When the add-in uses Amazon Bedrock or Google Cloud Vertex AI, directly or through a gateway, Anthropic collects information in accordance with that platform’s terms, consistent with Anthropic’s arrangements with customers. Anthropic does not have access to a customer’s AWS or Google instance, including prompts or outputs it contains. Anthropic does not train generative models with such content or use it for other purposes. Anthropic can access metadata such as tool use and token counts, and uses such metadata for analytic and product-improvement purposes. When the add-in uses Azure AI Foundry, directly or through a gateway, Anthropic operates the Claude models as an independent processor for Microsoft, and Anthropic’s data use terms apply. For deployments hosted on Azure, Anthropic processes prompts and completions on Azure infrastructure and stores retained content there. Retained content includes content flagged by Anthropic’s safety systems for Anthropic to review. Operational data that contains no prompts or completions is stored on Anthropic’s systems outside Azure. Examples include safety classifier scores, identifiers, and usage and billing data. For deployments hosted on Anthropic, prompts and responses are processed on Anthropic’s infrastructure. See [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) for details. For details on what your organization’s gateway or cloud provider logs, contact your IT team. To route a full audit trail, including prompts, tool inputs, tool outputs, and document references, to your own infrastructure, see [Configure a custom OpenTelemetry collector](https://support.claude.com/docs/office-agents/opentelemetry). That page covers the `otlp_endpoint`, `otlp_headers`, and `otlp_attr_max_chars` configuration keys, the CORS requirements for the collector endpoint, and the full span reference.
+Even when inference goes through your own infrastructure, the add-in communicates with `pivot.claude.ai` to load its interface and with `claude.ai/api/` to evaluate feature flags. These connections transmit operational telemetry such as which features are used, performance timings, and error rates, so Anthropic can maintain and improve the add-in experience. They do not transmit your prompts or Claude’s responses. For members of an organization that manages the add-in from the Enterprise Admin Console, they also carry account details, as [What leaves the device](https://support.claude.com/docs/office-agents/data-storage#what-leaves-the-device) describes. When the add-in uses Amazon Bedrock or Google Cloud Vertex AI, directly or through a gateway, Anthropic collects information in accordance with that platform’s terms, consistent with Anthropic’s arrangements with customers. Anthropic does not have access to a customer’s AWS or Google instance, including prompts or outputs it contains. Anthropic does not train generative models with such content or use it for other purposes. Anthropic can access metadata such as tool use and token counts, and uses such metadata for analytic and product-improvement purposes. When the add-in uses Microsoft Foundry, directly or through a gateway, Anthropic operates the Claude models as an independent processor for Microsoft, and Anthropic’s data use terms apply. For deployments hosted on Azure, Anthropic processes prompts and completions on Azure infrastructure and stores retained content there. Retained content includes content flagged by Anthropic’s safety systems for Anthropic to review. Operational data that contains no prompts or completions is stored on Anthropic’s systems outside Azure. Examples include safety classifier scores, identifiers, and usage and billing data. For deployments hosted on Anthropic, prompts and responses are processed on Anthropic’s infrastructure. See [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) for details. For details on what your organization’s gateway or cloud provider logs, contact your IT team. To route an audit trail, including prompts, tool inputs, tool outputs, and document references, to your own infrastructure, see [Configure a custom OpenTelemetry collector](https://support.claude.com/docs/office-agents/opentelemetry). That page covers the `otlp_endpoint`, `otlp_headers`, `otlp_resource_attributes`, and `otlp_attr_max_chars` configuration keys, the CORS requirements for the collector endpoint, and the full span reference.
 
 ## [](#why-sign-in-redirects-through-pivot-claude-ai)Why sign-in redirects through pivot.claude.ai
 
@@ -770,7 +775,7 @@ These steps are for your IT team.
 
 Deploy a supported model under its default name
 
-In Azure AI Foundry, deploy a supported model and keep its default deployment name, which is one of the following:
+In Microsoft Foundry, deploy a supported model and keep its default deployment name, which is one of the following:
 
 - `claude-opus-4-7`
 - `claude-opus-4-8`

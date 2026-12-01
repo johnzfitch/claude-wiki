@@ -2,7 +2,7 @@
 title: "How is my Team plan bill calculated? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267289-how-is-my-team-plan-bill-calculated"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-30T06:31:24Z"
+fetched_at: "2026-12-01T06:27:03Z"
 tags: ["billing"]
 ---
 

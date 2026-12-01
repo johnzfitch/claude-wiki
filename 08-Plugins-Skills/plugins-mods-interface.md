@@ -2,8 +2,8 @@
 title: "Draw in the interface with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/interface"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:22:58Z"
-last_modified: "Sun, 29 Nov 2026 01:28:09 GMT"
+fetched_at: "2026-12-01T06:25:35Z"
+last_modified: "Tue, 01 Dec 2026 04:42:27 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -73,11 +73,11 @@ Draw panes, a band above the prompt, buttons, and text fields from a Claude Code
 
 Copy pageCopy page
 
-A mod can draw its own interface in Claude Code and change parts of the interface Claude Code already draws. Each place a mod can draw is called a [render site](plugins-mods-reference.md#render-sites), such as a pane, the band above the prompt, or the spinner. Claude Code fires the [`ui.render`](plugins-mods-reference.md#interface) event each time it’s about to draw a render site, and your hook for that event returns what to draw there. This map shows where a mod can draw in a terminal session:
+A mod can draw its own interface in Claude Code and change parts of the interface Claude Code already draws. Each place a mod can draw is called a [render site](plugins-mods-reference.md#render-sites), such as a pane, the band above the prompt, or the spinner. Claude Code fires the [`ui.render`](#pick-where-to-draw) event each time it’s about to draw a render site, and your hook for that event returns what to draw there. This map shows where a mod can draw in a terminal session:
 
 In a narrower terminal, the pane sits above the prompt instead of beside the transcript. Build your [first mod](plugins-mods-create.md) before you start here. Begin with the worked example, which builds a pane with two tabs and a counter, then read the section for each piece you want to change.
 
-To look up one prop or limit, see the [reference](plugins-mods-reference.md#render-sites).
+To look up one prop or limit, see the [reference](plugins-mods-reference.md).
 
 ## [](#build-a-pane-with-tabs)Build a pane with tabs
 
@@ -331,11 +331,11 @@ on('ui.render', { component: 'Spinner' }, async ($, e, next) => {
 })
 ```
 
-While Claude works, the spinner animates as before, and `under the spinner` appears below it. The permission prompt isn’t a render site, so a mod can’t change what it shows. The question dialog, `AskUserQuestion`, is one, so a mod can change that dialog when Claude asks a question. A tree for the dialog has to hold the reference exactly once, with your elements above it. Otherwise, Claude Code draws its own dialog.
+While Claude works, the spinner animates as before, and `under the spinner` appears below it. To add to the question dialog, `AskUserQuestion`, return a tree that holds the reference exactly once, with your elements above it. Otherwise, Claude Code draws its own dialog.
 
 ### [](#open-a-pane-at-the-right-time)Open a pane at the right time
 
-A pane appears only when your mod opens it. How and when you open it decides whether it takes keyboard focus, how much room it asks for, and whether it shows at all in a narrow terminal. To open a pane, call [`$.ui.open`](plugins-mods-reference.md#mods-api-methods) with an `id` you choose. The `id` is the pane’s name: your `ui.render` hook checks for it, and you pass it again to close the pane. If another mod has a pane open with that `id`, the call rejects.
+A pane appears only when your mod opens it. How and when you open it decides whether it takes keyboard focus, how much room it asks for, and whether it shows at all in a narrow terminal. To open a pane, call `$.ui.open` with an `id` you choose. The `id` is the pane’s name: your `ui.render` hook checks for it, and you pass it again to close the pane. If another mod has a pane open with that `id`, the call rejects.
 
 ```python
 await $.ui.open({ id: 'hello-tabs', title: 'Hello tabs', focus: true })
@@ -382,7 +382,7 @@ When the pane appears, `$.ui.open` resolves to `{ isPlaced: true }`. When the pa
 
 ### [](#draw-in-the-vs-code-extension)Draw in the VS Code extension
 
-In the VS Code extension, what a mod draws appears in the chat panel with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. In a `ui.render` hook for the panel, `e.surface` is `vscode`. To check which sites and elements the panel draws, and which props it ignores, see the [render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-reference.md#elements) tables. To make a mod work in the panel as well as the terminal, account for these differences:
+In the VS Code extension, what a mod draws appears in the chat panel with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. In a `ui.render` hook for the panel, `e.surface` is `vscode`. To check what the panel draws, see the [render sites](plugins-mods-reference.md#render-sites) and [elements](#build-a-tree-from-elements) tables and the [props it ignores](plugins-mods-reference.md#vs-code-ignored-props). To make a mod work in the panel as well as the terminal, account for these differences:
 
 - **Panes**: in a panel 800 pixels or wider, panes dock beside the conversation, `e.props.placement` is `'dock'`, and `e.viewport.isFullscreen` is `true`. In a narrower panel, panes draw above the prompt box, `placement` is `'inline'`, and a pane shows 12 rows before it scrolls.
 - **Toasts and status lines**: these sit in one stack directly above the prompt box, together with the panes when the panel is narrow, with one status line per mod. The stack is hidden while a permission request or a dialog shows.
@@ -401,7 +401,7 @@ A row is a line your mod adds to the transcript in the terminal, after the lates
 
 Place the row
 
-Call [`$.ui.place`](plugins-mods-reference.md#mods-api-methods) with an `id`. The `id` is a name you make up for the row, such as `build-status`. It can be 1 to 64 letters, digits, `_`, or `-`, and each row your mod has in the transcript needs its own.
+Call `$.ui.place` with an `id`. The `id` is a name you make up for the row, such as `build-status`. It can be 1 to 64 letters, digits, `_`, or `-`, and each row your mod has in the transcript needs its own.
 
 2
 
@@ -981,6 +981,8 @@ The [interface gallery](plugins-mods-gallery.md) has samples and screenshots of 
 | `Client` | A region drawn by a second file of yours, for animation and pointer input. That file gets no mods API. It reaches your hooks by posting data, which arrives as a `ui.message` event. If it fails to load, draw, or run, your hooks receive a [`ui.fault`](plugins-mods-reference.md#interface) event. | Terminal, Desktop |
 | `Raster`, `Image` | A [grid of colored cells](#draw-a-grid-of-colored-cells), and a picture | Terminal |
 
+Spacing step names and the `Text` props `size`, `weight`, `mono`, and `tabular` require Claude Code v2.1.299 or later. On an earlier release, a tree that uses one doesn’t draw.
+
 If your module is a `.tsx` or `.jsx` file, you can write the tree as JSX. Destructure the elements from `$.ui.resolve(e)` first. If your drawing doesn’t show up, check its tree for a prop an element doesn’t take or a child where none goes. A hook that returns such a tree [fails](plugins-mods-events.md#handle-a-hook-that-fails), and a [`hook skipped` line](plugins-mods-troubleshoot.md#a-pane-or-band-is-empty) names your mod and the rule the tree broke. For a `Text` in a pane with a prop named `bogusProp`, that line reads:
 
 ```python
@@ -999,7 +1001,7 @@ In the terminal, these requirements don’t apply.
 
 ### [](#when-a-client-fails)When a `Client` fails
 
-In the terminal, when the file a `Client` runs fails, a dimmed line such as `my-mod: Client client/spinner.js: boom` takes the `Client`’s place, and the rest of your drawing still shows. If your mod handles [`ui.fault`](plugins-mods-reference.md#interface), Claude Code then [draws the site again](#when-claude-code-redraws-without-being-asked).
+In the terminal, when the file a `Client` runs fails, a dimmed line such as `my-mod: Client client/spinner.js: boom` takes the `Client`’s place, and the rest of your drawing still shows. If your mod handles `ui.fault`, Claude Code then [draws the site again](#when-claude-code-redraws-without-being-asked). The event requires Claude Code v2.1.289 or later.
 
 ### [](#draw-a-grid-of-colored-cells)Draw a grid of colored cells
 
@@ -1058,7 +1060,7 @@ If a message says `needs a key` or `is drawn twice`, [find the cause by that mes
 
 ### [](#know-which-keys-your-mod-can-receive)Keyboard focus and hotkeys
 
-Your mod never reads the keyboard itself. The user presses a key, Claude Code decides which of your controls it’s for, and that control’s callback runs. Apart from a [digit hotkey on the band or an `action` binding](plugins-mods-reference.md#elements), that happens only while your pane or band has keyboard focus. The rest of the time, keys go to the prompt. In the [VS Code extension](#draw-in-the-vs-code-extension), buttons have no hotkeys: the user clicks a button or presses Enter on it, and types into fields.
+The user presses a key, Claude Code decides which of your controls it’s for, and that control’s callback runs. Apart from a [digit hotkey on the band or an `action` binding](plugins-mods-reference.md#look-up), that happens only while your pane or band has keyboard focus. In the [VS Code extension](#draw-in-the-vs-code-extension), buttons have no hotkeys: the user clicks a button or presses Enter on it, and types into fields.
 
 #### [](#how-a-pane-gets-keyboard-focus)How a pane gets keyboard focus
 
@@ -1100,7 +1102,7 @@ How a hotkey shows depends on the button and the app:
 | With brackets, the default | `[ Add one ]`, with no hotkey shown | The label with a small key beside it | The label, and the hotkey does nothing |
 | With `plain: true` | `1: One` | The label with a small key beside it | The label, and the hotkey does nothing |
 
-In the terminal, name the key in a bracketed button’s label, or use `plain: true`, so the user can see what to press. The [elements reference](plugins-mods-reference.md#elements) has the other `Button` rules: `action`, digit hotkeys on the band, and two buttons on one hotkey.
+In the terminal, name the key in a bracketed button’s label, or use `plain: true`, so the user can see what to press. The [type declarations](plugins-mods-reference.md#look-up) have the other `Button` rules: `action`, digit hotkeys on the band, and two buttons on one hotkey.
 
 #### [](#when-the-user-collapses-the-band)When the user collapses the band
 
@@ -1115,7 +1117,7 @@ A collapsed band hides everything the mods draw there and shows one dim row inst
 ▸ plugin panel hidden · ctrl+x ctrl+a or click to show
 ```
 
-The same keys, or in fullscreen rendering a click on the row, expand the band again. Until then, nothing presses a button in it: no hotkey, no digit typed into an empty prompt, and no keybinding for a button’s [`action`](plugins-mods-reference.md#elements). If the band has keyboard focus when the user collapses it, the focus returns to the prompt, and Ctrl+X then Tab skips the band while it’s collapsed. The band stays collapsed until the user expands it, even after `/clear`, and is expanded again the next time Claude Code starts. Your mod can’t expand it. Don’t make the band the only place your mod shows something the user has to answer. To show that elsewhere only while the band is collapsed, read `e.props.isCollapsed` in your `ui.render` hook, which keeps running. `isCollapsed` requires Claude Code v2.1.321 or later.
+The same keys, or in fullscreen rendering a click on the row, expand the band again. Until then, nothing presses a button in it. If the band has keyboard focus when the user collapses it, the focus returns to the prompt, and Ctrl+X then Tab skips the band while it’s collapsed. The band stays collapsed until the user expands it, even after `/clear`, and is expanded again the next time Claude Code starts. Your mod can’t expand it. Don’t make the band the only place your mod shows something the user has to answer. To show that elsewhere only while the band is collapsed, read `e.props.isCollapsed` in your `ui.render` hook, which keeps running. `isCollapsed` requires Claude Code v2.1.321 or later.
 
 ### [](#take-typed-input-and-draw-a-row-for-each-item)Take typed input and draw a row for each item
 
@@ -1214,7 +1216,7 @@ A drawing is a snapshot: it shows what your `ui.render` hook returned the last t
 
 ### [](#when-claude-code-redraws-without-being-asked)When Claude Code redraws without being asked
 
-Claude Code runs your `ui.render` hook again when the site’s props change or the terminal’s width changes. When a `Client` in the site fails and your mod handles [`ui.fault`](plugins-mods-reference.md#interface), Claude Code runs the hook once more after your `ui.fault` hooks return, so your `ui.render` hook can leave the `Client` out. It doesn’t run the hook on a timer, and it can’t tell when a variable in your module changes.
+Claude Code runs your `ui.render` hook again when the site’s props change or the terminal’s width changes. When a `Client` in the site fails and your mod handles [`ui.fault`](#when-a-client-fails), Claude Code runs the hook once more after your `ui.fault` hooks return, so your `ui.render` hook can omit the `Client`. It doesn’t run the hook on a timer, and it can’t tell when a variable in your module changes.
 
 ### [](#redraw-when-your-data-changes)Redraw when your data changes
 
@@ -1271,7 +1273,7 @@ Where a mod keeps a value decides how long the value lasts: until the module rel
 
 | Keep it in | It lasts until | Use it for |
 |:---|:---|:---|
-| A module-level variable | The module reloads, which happens every time you save a file during development | Values you can lose, as `tab` is in `hello-tabs` |
+| A module-level variable | The module reloads, such as when you edit the module during development | Values you can lose, such as `tab` in `hello-tabs` |
 | `$.state` | The session ends, or the user runs `/clear`, `/resume`, or `/branch` | Values a drawing depends on that should survive a reload |
 | `$.store` | Your mod deletes it, or no session reads or writes the store for [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays). In an Anthropic-hosted cloud session, [values can be missing sooner](#store-in-cloud-sessions). | Settings, history, anything the user expects to find next time |
 
@@ -1408,7 +1410,7 @@ If a second session has pressed its own button three times since this session st
 - [React to events](plugins-mods-events.md): feed your drawing from tool calls and turns
 - [Use the mods API](plugins-mods-api.md): feed your drawing from timers and model calls
 - [Test a drawing](plugins-mods-test.md#test-a-drawing): press your buttons from a test, on more than one surface
-- [Render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-reference.md#elements): each site’s props and each element’s props
+- [Mods reference](plugins-mods-reference.md): where to look up a prop, which app draws each site, and the limits
 
 
 Create a mod

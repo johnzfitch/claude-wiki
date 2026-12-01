@@ -2,7 +2,7 @@
 title: "Collaborate with your team in Claude artifacts · Claude Academy"
 source_url: "https://support.claude.com/en/articles/9945615-intro-to-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-24T06:26:29Z"
+fetched_at: "2026-12-01T06:27:07Z"
 tags: ["claude-ai"]
 ---
 

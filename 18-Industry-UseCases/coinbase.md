@@ -2,7 +2,7 @@
 title: "Coinbase Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/coinbase"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:29Z"
+fetched_at: "2026-12-01T06:27:19Z"
 tags: ["api", "case-studies", "security"]
 ---
 
@@ -88,23 +88,6 @@ Coinbase sees Claude as a key partner in achieving their mission.
 > Once in three decades a technology emerges that impacts every function in an enterprise. I’m optimistic about this and excited to bring this power to Coinbase. We think Claude will help Coinbase build solutions for different customer segments and bring a billion customers to the crypto economy.
 
 — Varsha Mahadevan, Senior Engineering Manager at Coinbase
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

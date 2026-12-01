@@ -5897,8 +5897,8 @@ Company
 
 ## Data retention practices for Covered Models | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models
-Path: 20-Models/data-retention-practices-for-mythos-class-models.md
+Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models
+Path: 20-Models/data-retention-practices-for-covered-models.md
 
 # Data retention practices for Covered Models
 
@@ -6028,7 +6028,7 @@ By the way, if you want to learn more about best practices for working with AI m
 
 As you work with Sonnet 4.5 you may notice a few other differences from past models. These “personality quirks” are steerable based on your prompting and personal preferences.
 
-- **Sonnet 4.5 is more direct** — it gets straight to the point with less unnecessary commentary, and gives you factual progress updates rather than overly enthusiastic status reports. If you prefer a different tone (more detailed explanations, more enthusiasm, or step-by-step narration of its work), just tell Claude how you'd like it to communicate, or add it to your [personal preferences](../15-Claude-AI-Features/understanding-claude-s-personalization-features-claude-help-center.md) in settings. **‍**
+- **Sonnet 4.5 is more direct** — it gets straight to the point with less unnecessary commentary, and gives you factual progress updates rather than overly enthusiastic status reports. If you prefer a different tone (more detailed explanations, more enthusiasm, or step-by-step narration of its work), just tell Claude how you'd like it to communicate, or add it to your [personal preferences](../15-Claude-AI-Features/understanding-claude-s-personalization-features.md) in settings. **‍**
 - **Sonnet 4.5 asks more questions —** this version of Claude is more likely to ask clarifying questions when it's unsure about your task. You can chat with it to refine your ask, or simply tell it to attempt the task if you don’t want to engage. **‍**
 - **Sonnet 4.5 can do more, faster** — when researching a topic or gathering information, Claude can search for several things simultaneously rather than one at a time. If Claude's speed feels overwhelming or you prefer a more step-by-step approach, simply tell it "work on one thing at a time" in your instructions.
 
@@ -7231,7 +7231,7 @@ The system prompt Claude Fable 5.1 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../15-Claude-AI-Features/claude-fable-5-1-mythos-5-1-system-card.md)
+[System card](../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md)
 
 Safety evaluations and deployment decisions for Claude Fable 5.1 and Claude Mythos 5.1.
 
@@ -10064,7 +10064,7 @@ The current Mythos model: overview, specs, and resources.
 
 
 
-[System card](../15-Claude-AI-Features/claude-fable-5-1-mythos-5-1-system-card.md)
+[System card](../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md)
 
 Safety evaluations and deployment decisions for Claude Fable 5.1 and Claude Mythos 5.1.
 
@@ -10557,7 +10557,7 @@ The system prompt Claude Opus 4.5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md)
+[System card](../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md)
 
 Safety evaluations and deployment decisions for Claude Opus 4.5.
 
@@ -10732,7 +10732,7 @@ The system prompt Claude Opus 4.6 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md)
+[System card](../19-Reference/updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md)
 
 Safety evaluations and deployment decisions for Claude Opus 4.6.
 
@@ -11276,7 +11276,7 @@ Work down the groups and stop after the one that names your current model: every
 - If your application sends images, re-budget for [high-resolution image support](../04-API-Reference/Guides/build-with-claude-vision.md#high-resolution-image-support-on-claude-opus-4-7) (up to approximately 3x more image tokens per full-resolution image). Downsample before sending if you do not need the additional fidelity.
 - If you consume pointing or bounding-box coordinates from the model, remove any scale-factor conversion; coordinates are 1:1 with actual image pixels on Claude Opus 4.7 and later models.
 - Review the [behavior changes](#behavior-changes) that started in Claude Opus 4.7.
-- If your product does legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) for access to lower restrictions on cyber content.
+- If your product does legitimate security work, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md) for access to lower restrictions on cyber content.
 
 ### Claude Opus 4.5 or earlier
 
@@ -11708,7 +11708,7 @@ Claude Opus 4.7 introduced behavioral differences from Claude Opus 4.6 that are 
 
 1.  **Built-in progress updates in agentic traces:** Claude Opus 4.7 provides more regular, higher-quality updates to the user throughout long agentic traces. If you’ve added scaffolding to force interim status messages (“After every 3 tool calls, summarize progress”), try removing it. On Claude Opus 5.5 these updates arrive in `thinking` blocks, which are empty at the default `thinking.display`. To receive them, see [Text between tool calls is returned in thinking blocks](#text-between-tool-calls). To shape their length and contents, see [User-facing progress updates](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#user-facing-progress-updates).
 
-2.  **Real-time cybersecurity safeguards:** These safeguards are new in Claude Opus 4.7: requests that involve prohibited or high-risk topics might lead to refusals. For legitimate security work such as penetration testing, vulnerability research, or red-teaming, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) to request reduced restrictions. The application route depends on how you access Claude.
+2.  **Real-time cybersecurity safeguards:** These safeguards are new in Claude Opus 4.7: requests that involve prohibited or high-risk topics might lead to refusals. For legitimate security work such as penetration testing, vulnerability research, or red-teaming, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md) to request reduced restrictions. The application route depends on how you access Claude.
 
 3.  **High-resolution image support:** Claude Opus 4.7 is the first Claude model with high-resolution image support. Maximum image resolution is 2,576 pixels on the long edge, up from 1,568 pixels on prior models. This unlocks gains on vision-heavy workloads and is particularly valuable for computer use, screenshot understanding, and document analysis.
 
@@ -13707,7 +13707,7 @@ The system prompt Claude Sonnet 4.5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md)
+[System card](../19-Reference/updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md)
 
 Safety evaluations and deployment decisions for Claude Sonnet 4.5.
 
@@ -13882,7 +13882,7 @@ The system prompt Claude Sonnet 4.6 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../15-Claude-AI-Features/claude-sonnet-4-6-system-card.md)
+[System card](../19-Reference/sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md)
 
 Safety evaluations and deployment decisions for Claude Sonnet 4.6.
 
@@ -14277,7 +14277,7 @@ Claude Sonnet 5.5 declines in more categories than Claude Sonnet 5. A decline re
 
 [Server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) (`fallbacks: "default"`), in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), retries `"cyber"` and `"frontier_llm"` declines on Claude Sonnet 5. It doesn’t retry `"bio"`, `"reasoning_extraction"`, or `"general_harms"` declines. See [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md) and [How refusals are billed](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#how-refusals-are-billed).
 
-Real-time cyber safeguards are new for code from Claude Sonnet 4.6, Claude Sonnet 4.5, and Claude Haiku 4.5. For legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet).
+Real-time cyber safeguards are new for code from Claude Sonnet 4.6, Claude Sonnet 4.5, and Claude Haiku 4.5. For legitimate security work, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md).
 
 ### Other changes
 
@@ -15343,7 +15343,7 @@ The system prompt Claude Sonnet 5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md)
+[System card](../15-Claude-AI-Features/claude-sonnet-5-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Sonnet 5.
 

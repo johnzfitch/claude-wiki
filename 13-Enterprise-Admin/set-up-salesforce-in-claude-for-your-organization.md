@@ -2,13 +2,13 @@
 title: "Set up Salesforce in Claude for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16952184-set-up-salesforce-in-claude-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-30T06:31:35Z"
+fetched_at: "2026-12-01T06:26:51Z"
 tags: ["enterprise"]
 ---
 
 # Set up Salesforce in Claude for your organization
 
-September 25, 2026
+Updated today
 
 
 Salesforce in Claude is a plugin built by Salesforce that brings your organization's Salesforce data and workflows into Claude. This article walks admins through enabling the plugin and connecting Salesforce for your organization.
@@ -51,11 +51,11 @@ To choose your installation preference:
 
 2.  Find **Salesforce Marketplace**.
 
-3.  Choose an installation preference for the groups you want to use it: "Installed by default," "Available to install," or "Required." Learn more about **[controlling plugin distribution](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization#h_cef6a5f497)**.
+3.  Choose an installation preference for the groups you want to use it: "Installed by default," "Available to install," or "Required." Learn more about **[controlling plugin distribution](../22-Safety-Policy/manage-plugins-for-your-organization.md#h_cef6a5f497)**.
 
 To activate and configure the Salesforce MCP Connector:
 
-1.  Your Salesforce admin follows Salesforce's setup guide to turn on the Salesforce MCP server.
+1.  Your Salesforce admin follows Salesforce's setup guide to turn on the Salesforce MCP server, which is off by default, and create an External Client App. The app needs the callback URL `https://claude.ai/api/mcp/auth_callback`, the `mcp_api` and `refresh_token` scopes, and "Issue JSON Web Token (JWT)-based access tokens for named users" selected. A new app can take up to 30 minutes to work.
 
 2.  The admin sends you the External Client App's consumer key and consumer secret.
 

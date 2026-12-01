@@ -2,16 +2,18 @@
 title: "Claude Enterprise Admin API reference guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15330651-claude-enterprise-admin-api-reference-guide"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-30T06:31:43Z"
+fetched_at: "2026-12-01T06:26:24Z"
 tags: ["api", "authentication", "enterprise"]
 ---
 
 # Claude Enterprise Admin API reference guide
 
+Updated today
+
 
 This guide covers **spend limits** and **spend limit increase requests** for your Claude Enterprise organization using the Claude Enterprise Admin API. Spend limits let you cap each member's usage credit spending over a recurring period, see where each member's limit is inherited from, and review or act on members' requests for a higher limit.
 
-For per-user and time-bucketed usage and cost reporting, see the **[Analytics API reference guide](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md)**. To set project tags (beta) with the Admin API, see **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
+For per-user and time-bucketed usage and cost reporting, see the **[Analytics API reference guide](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md)**. To set project tags (beta) with the Admin API, see **[Track spend by cost code with project tags](../15-Claude-AI-Features/track-spend-by-project-with-tags.md)**.
 
 Claude Enterprise Admin API is currently in public beta and available to organizations on Enterprise plans with usage credits enabled.
 
@@ -41,7 +43,7 @@ Pass the key in the **`x-api-key`** header on every request.
 
 ## Create an Admin API key for your Claude Enterprise organization
 
-1.  **Sign in as the Primary Owner**—Only the Primary Owner of your Claude Enterprise parent organization can create these keys.
+1.  **Sign in as the Primary Owner**—Only your organization's own Primary Owner can create these keys, even if your organization is linked to a parent organization.
 
 2.  **Open API settings**—Go to **[Organization settings \> API](https://claude.ai/admin-settings/api-access)** and find the **Keys** section.
 

@@ -2,7 +2,7 @@
 title: "The IRC turns fragmented health data into faster decisions with Claude | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/irc"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:07Z"
+fetched_at: "2026-12-01T06:27:41Z"
 tags: ["case-studies", "rag"]
 ---
 
@@ -84,6 +84,21 @@ Another outcome of the dashboard was multi-month trend analysis. This used to be
 The pilot in Burkina Faso ran about six months from onboarding to active use, and the Burkina Faso teams have no intention of stopping. “The teams were clear that the pilot will conclude, but they want to keep going,” Crabtree said. “They can no longer do without the insights these analyses provide.” The nutrition and economic recovery teams have asked for the same approach to visualization, and the regional measurement advisor is planning to deploy dashboards to other countries in West and Central Africa. “We’ve given a lot of thought to the best approaches and options for adopting and integrating artificial intelligence into our workplace,” Attiey said. “Now that adoption seems to be moving so quickly, we’re focusing on how to better guide its use and ensure its security, reliability, and integrity,” Attiey says.
 
 “The lesson from Burkina Faso is not simply that AI can make analysis faster,” Crabtree added. “It’s that, when paired with local expertise and appropriate safeguards, it can help teams turn existing information into earlier action—strengthening how programs respond to the needs of the people and communities they serve.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

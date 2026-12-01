@@ -2,7 +2,7 @@
 title: "Vercel Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/vercel-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:53Z"
+fetched_at: "2026-12-01T06:27:42Z"
 tags: ["agents", "case-studies", "claude-code", "mcp", "skills"]
 ---
 
@@ -95,23 +95,6 @@ Build richer, more customized frontend interfaces with Claude. Learn how Skills 
 ## Where do you see this heading? Are teams starting to build whole agents out of skills?
 
 **Qu:** Internally, yes, though it still feels new. We’re releasing a framework for building agents, based on everything we’ve learned building agents at Vercel and shipping these experiences ourselves. It’s called [eve](http://eve.dev), and one of the core pieces is skills. There are really four things that make up an agent: tools, the initial system instructions, skills, and channels, which are the interfaces for communicating with the agent. Skills are probably the biggest thing people customize. The system prompt will be dense, but the way people actually iterate, we think, is by adding and removing skills. A lot of what we’re doing is skill-based, building more markdown and resource-heavy agents. I don’t think it’s a big industry-wide thing yet, but I think it will be.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

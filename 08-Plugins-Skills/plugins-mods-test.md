@@ -2,8 +2,8 @@
 title: "Test a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/test"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-25T06:24:42Z"
-last_modified: "Wed, 25 Nov 2026 06:23:38 GMT"
+fetched_at: "2026-12-01T06:25:56Z"
+last_modified: "Tue, 01 Dec 2026 06:24:41 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -32,7 +32,7 @@ Write automated tests for a Claude Code mod that fire events, stub Claude Code�
 
 Copy pageCopy page
 
-You can write automated tests for a mod and run them from your shell with [`claude plugin test`](plugins-mods-reference.md#commands). A test fires the events your hooks handle and checks what the hooks did, so you catch a problem before it reaches a session. The first example tests the mod from [Create a mod](plugins-mods-create.md).
+You can write automated tests for a mod and run them from your shell with [`claude plugin test`](plugins-cli-reference.md#plugin-test). A test fires the events your hooks handle and checks what the hooks did, so you catch a problem before it reaches a session. The first example tests the mod from [Create a mod](plugins-mods-create.md).
 
 ## [](#write-a-test)Write a test
 
@@ -74,7 +74,7 @@ tests/first-mod.test.ts:
 Ran 1 test across 1 file. [0.19s]
 ```
 
-Each `$.tool.call` went through the mod’s [`tool.call`](plugins-mods-reference.md#tools) hook, which added one to its count and passed the call on to the stub. No `ls` ran and no file was read. `$.command.run` then went to the mod’s [`command.run`](plugins-mods-reference.md#commands-and-configuration) hook, and `answer` is the object that hook returned. The command exits with status 1 when a test fails, so it works in CI. If your own mods can’t load in the shell that runs it, it prints a line starting `claude plugin test: hooks modules are turned off` with the reason, and exits with status 1.
+Each `$.tool.call` went through the mod’s [`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call) hook, which added one to its count and passed the call on to the stub. No `ls` ran and no file was read. `$.command.run` then went to the mod’s [`command.run`](plugins-mods-api.md#add-a-command) hook, and `answer` is the object that hook returned. The command exits with status 1 when a test fails, so it works in CI. If your own mods can’t load in the shell that runs it, it prints a line starting `claude plugin test: hooks modules are turned off` with the reason, and exits with status 1.
 
 ### [](#stub-what-claude-code-would-answer)Stub what Claude Code would answer
 
@@ -140,7 +140,7 @@ The kit also exports ready-made mocks for the clock, the store, environment vari
 ### [](#follow-the-test-kit’s-rules)Follow the test kit’s rules
 
 - **Register every stub before the test’s first call on `$`.** Calling `on` after that throws an error such as `on("ui.render") after the test first called $`.
-- **[`session.start`](plugins-mods-reference.md#session) doesn’t run by itself.** Each test starts with your module freshly loaded and none of its hooks called, so module-level variables hold their initial values. If a hook depends on what `session.start` sets up, fire it first:
+- **[`session.start`](plugins-mods-api.md#add-a-command-or-a-tool) doesn’t run by itself.** Each test starts with your module freshly loaded and none of its hooks called, so module-level variables hold their initial values. If a hook depends on what `session.start` sets up, fire it first:
 
   ``` shiki
   // Answer the event after your hook passes it on with next(e)
@@ -152,7 +152,7 @@ The kit also exports ready-made mocks for the clock, the store, environment vari
   ```
 
   The second stub answers the `$.command.register` call that a `session.start` hook such as the [tutorial’s](plugins-mods-create.md#write-a-mod-yourself) makes. Without it, that call rejects with `no implementation for command.register` and the kit skips your hook, so nothing after the call in the hook runs. The test doesn’t fail at that point. The skipped hook is listed under `the engine reported:` only if a later check fails.
-- **Register a `ui.render` stub to choose what `next(e)` returns.** When your [`ui.render`](plugins-mods-reference.md#interface) hook returns `next(e)`, for example to draw nothing while Claude is idle, the [mount](#test-a-drawing) succeeds with no stub. To make `next(e)` return an element you pick, register a stub that returns it as plain data:
+- **Register a `ui.render` stub to choose what `next(e)` returns.** When your [`ui.render`](plugins-mods-interface.md#pick-where-to-draw) hook returns `next(e)`, for example to draw nothing while Claude is idle, the [mount](#test-a-drawing) succeeds with no stub. To make `next(e)` return an element you pick, register a stub that returns it as plain data:
 
   ``` shiki
   // Stands for what Claude Code would draw at the site
@@ -339,7 +339,7 @@ In your shell, run `claude plugin test` from the `hello-tabs` directory. The tes
 | `drawn()` | Returns the whole tree as last drawn |
 | `unmount()` | Removes the drawing |
 
-Each method resolves after your handler has finished, so you can check the result on the next line. Set `props` to what Claude Code would pass for that site. The [render sites table](plugins-mods-reference.md#render-sites) lists each site’s props, and [the types for your build](plugins-mods-create.md#get-the-types-for-your-build) have their types. To catch an [element tree](plugins-mods-interface.md#build-a-tree-from-elements) that isn’t valid for the app you named in `surface`, check with `find` for an element your hook adds. The test doesn’t check how the app paints a tree, so look at a new layout in a real session too.
+Each method resolves after your handler has finished, so you can check the result on the next line. Set `props` to what Claude Code would pass for that site. The [type declarations](plugins-mods-reference.md#look-up) list each site’s props. To catch an [element tree](plugins-mods-interface.md#build-a-tree-from-elements) that isn’t valid for the app you named in `surface`, check with `find` for an element your hook adds. The test doesn’t check how the app paints a tree, so look at a new layout in a real session too.
 
 ### [](#test-a-drawing-after-clear)Test a drawing after `/clear`
 
@@ -430,7 +430,7 @@ In your shell, run `claude plugin test` from the `acme-guard` directory. Both te
 ## [](#next-steps)Next steps
 
 - [Troubleshoot a mod](plugins-mods-troubleshoot.md): find out why a mod does nothing in a session
-- [Mods reference](plugins-mods-reference.md): every event’s input and result, for writing stubs
+- [Type definitions for your version](plugins-mods-create.md#get-the-types-for-your-build): every event’s input and result, for writing stubs
 
 
 Use the mods API

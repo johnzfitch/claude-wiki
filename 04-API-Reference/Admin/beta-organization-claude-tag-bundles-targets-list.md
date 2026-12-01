@@ -2,7 +2,7 @@
 title: "List Bundle Targets - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-23T06:26:32Z"
+fetched_at: "2026-12-01T06:26:06Z"
 tags: ["api"]
 ---
 
@@ -268,6 +268,14 @@ string
 
 
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 

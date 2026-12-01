@@ -2,7 +2,7 @@
 title: "Claude Sonnet 4.6 is the latest large language model from Anthropic. In this…"
 source_url: "https://www-cdn.anthropic.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:31:55Z"
+fetched_at: "2026-12-01T06:26:31Z"
 tags: ["news-research"]
 ---
 

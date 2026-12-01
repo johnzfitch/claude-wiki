@@ -2,8 +2,8 @@
 title: "Install and manage plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/discover-plugins"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-30T06:30:14Z"
-last_modified: "Mon, 30 Nov 2026 04:47:50 GMT"
+fetched_at: "2026-12-01T06:25:30Z"
+last_modified: "Tue, 01 Dec 2026 04:42:26 GMT"
 tags: ["claude-code", "plugins"]
 ---
 

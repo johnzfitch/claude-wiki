@@ -2,7 +2,7 @@
 title: "Manage model access for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-30T06:32:18Z"
+fetched_at: "2026-12-01T06:26:40Z"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -15,7 +15,7 @@ This guide explains how to control which Claude models members of your organizat
 
 Model access settings are available for Enterprise plan organizations. Primary Owners, Owners, and members whose custom role grants the Identity & Access permission can manage them in **[Organization settings \> Models](https://claude.ai/admin-settings/models)**.
 
-To set the model new conversations start on, see **[Set a default model for your organization](set-a-default-model-for-your-organization-claude-help-center.md)**.
+To set the model new conversations start on, see **[Set a default model for your organization](https://support.claude.com/en/articles/15330088)**.
 
 ------------------------------------------------------------------------
 
@@ -116,7 +116,7 @@ If a member belongs to multiple groups with different custom roles, model settin
 
 - **Effort limits take the highest cap.** For each model, the member gets the highest maximum effort level any of their roles allows, never exceeding the organization's cap for that model.
 
-For how default models are chosen across multiple roles, see **[Set a default model for your organization](set-a-default-model-for-your-organization-claude-help-center.md)**.
+For how default models are chosen across multiple roles, see **[Set a default model for your organization](https://support.claude.com/en/articles/15330088)**.
 
 For details on creating roles and assigning them to groups, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
 

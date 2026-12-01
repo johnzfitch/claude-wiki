@@ -2,7 +2,7 @@
 title: "Claude for nonprofits partnership guide for all users · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923901-claude-for-nonprofits-partnership-guide-for-all-users"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-24T06:26:36Z"
+fetched_at: "2026-12-01T06:26:25Z"
 tags: ["claude-ai"]
 ---
 
@@ -55,7 +55,7 @@ Welcome to the Claude for nonprofits community. This guide is a pathway to help 
 
 - Use library prompts as templates for formatting and organizing information
 - Upload organizational documents to projects for persistent context
-- Turn on [memory(opens in new tab)](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) to allow Claude to remember relevant context across conversations
+- Turn on [memory(opens in new tab)](use-claude-s-chat-search-and-memory-to-build-on-previous-context.md) to allow Claude to remember relevant context across conversations
 
 ## Reaching new levels with Claude[](#reaching-new-levels-with-claude)
 

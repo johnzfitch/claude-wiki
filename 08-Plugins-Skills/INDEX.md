@@ -1,6 +1,6 @@
 # Plugins & Skills
 
-98 pages. The full text of every page is in [llms.txt](llms.txt).
+97 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [Add components to a plugin - Claude Code Docs](plugins-components.md) — Add skills, hooks, MCP servers, and other component types to a Claude Code plugin, with an example that validates for each.
 - [Advanced Plugin Example](claude-code-plugins-plugin-dev-skills-plugin-structure-examples-advanced-plugin.md) — A complex, enterprise-grade plugin with MCP integration and advanced organization.
@@ -31,7 +31,6 @@
 - [Conversation Analyzer](claude-code-plugins-hookify-agents-conversation-analyzer.md) — You are a conversation analysis specialist that identifies problematic behaviors in Claude Code sessions that could be prevented with hooks.
 - [Create a Claude Code plugin - Claude Code Docs](plugins-create.md) — Build your first Claude Code plugin from an empty directory, test it without a marketplace, and convert an existing .claude/ setup.
 - [Create a marketplace - Claude Code Docs](plugin-marketplaces.md) — Build a plugin marketplace from a marketplace.json file and test it locally before you host it.
-- [Create a marketplace - Claude Code Docs](plugins-create-marketplace.md) — Build a plugin marketplace from a marketplace.json file and test it locally before you host it.
 - [Create a mod - Claude Code Docs](plugins-mods-create.md) — Have Claude write a Claude Code mod from a description, or write one yourself that counts tool calls and adds a command. Learn the reload and validate loop.
 - [Create Plugin Settings](claude-code-plugins-plugin-dev-skills-plugin-settings-examples-create-settings-command.md) — This command helps users create a .claude/my-plugin.local.md settings file.
 - [Draw in the interface with a mod - Claude Code Docs](plugins-mods-interface.md) — Draw panes, a band above the prompt, buttons, and text fields from a Claude Code mod, handle presses and input, and keep state between redraws and sessions.
@@ -56,7 +55,7 @@
 - [Measure plugin cost and usage - Claude Code Docs](plugins-measure.md) — Measure a Claude Code plugin’s token cost, find out whether people still use it, and pick the telemetry events for organization-wide plugin questions.
 - [Minimal Plugin Example](claude-code-plugins-plugin-dev-skills-plugin-structure-examples-minimal-plugin.md) — A bare-bones plugin with a single command.
 - [Mods overview - Claude Code Docs](plugins-mods-overview.md) — Add panes, commands, and tool call rules to Claude Code with a mod. See what a mod can do, how to make or install one, and where mods run.
-- [Mods reference - Claude Code Docs](plugins-mods-reference.md) — Complete reference for Claude Code mods: hooks module layout, events, mods API methods, render sites, elements by surface, limits, and settings.
+- [Mods reference - Claude Code Docs](plugins-mods-reference.md) — Find the type declarations that list every mod event, method, and prop, and look up file layout, which app draws what, and limits.
 - [New Sdk App](claude-code-plugins-agent-sdk-dev-commands-new-sdk-app.md) — You are tasked with helping the user create a new Claude Agent SDK application. Follow these steps carefully:
 - [Optimizing skill descriptions - Agent Skills](skill-creation-optimizing-descriptions.md) — How to improve your skill’s description so it triggers reliably on relevant prompts.
 - [Playwright | Claude by Anthropic](plugins-playwright.md) — Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and…

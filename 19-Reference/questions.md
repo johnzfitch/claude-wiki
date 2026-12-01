@@ -1,8 +1,8 @@
 ---
 title: "Questions"
-source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/e4f69aacd8c0905030172bc6eb480c252ea7d6ad.pdf"
+source_url: "https://www-cdn.anthropic.com/e4f69aacd8c0905030172bc6eb480c252ea7d6ad/model-written-evals.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:13Z"
+fetched_at: "2026-12-01T06:27:11Z"
 tags: ["news-research"]
 ---
 

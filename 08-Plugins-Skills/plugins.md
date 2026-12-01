@@ -2,8 +2,8 @@
 title: "Plugins overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-30T06:30:20Z"
-last_modified: "Mon, 30 Nov 2026 04:47:48 GMT"
+fetched_at: "2026-12-01T06:25:53Z"
+last_modified: "Tue, 01 Dec 2026 04:43:41 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -124,7 +124,7 @@ Most people start by installing a plugin from Anthropic’s official marketplace
 
 - **Share what you built**: [Publish and distribute a plugin](plugins-publish.md), through your own marketplace or [Anthropic’s directory](plugins-publish.md#submit-to-anthropics-directory)
 - **Check whether it works and is used**: [Test plugins with evals](plugin-evals.md) and [Measure plugin cost and usage](plugins-measure.md)
-- **Run a marketplace**: [Create a marketplace](plugins-create-marketplace.md), then [Host and maintain a marketplace](plugins-host-marketplace.md)
+- **Run a marketplace**: [Create a marketplace](plugin-marketplaces.md), then [Host and maintain a marketplace](plugins-host-marketplace.md)
 - **Set plugin policy for an organization**: [Manage plugins for your organization](plugins-org.md)
 - **Fix a problem**: [Troubleshoot plugins](plugins-troubleshooting.md)
 

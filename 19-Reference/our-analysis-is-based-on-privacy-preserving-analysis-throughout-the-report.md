@@ -2,7 +2,7 @@
 title: "Our analysis is based on privacy-preserving analysis. Throughout the report"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/f065d6e6f92c65df8244042c83d48872ea308c3a.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:16Z"
+fetched_at: "2026-12-01T06:27:17Z"
 tags: ["news-research"]
 ---
 

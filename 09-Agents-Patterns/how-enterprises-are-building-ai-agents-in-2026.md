@@ -2,7 +2,7 @@
 title: "How enterprises are building AI agents in 2026 | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-enterprises-are-building-ai-agents-in-2026"
 category: "09-Agents-Patterns"
-fetched_at: "2026-11-30T06:30:10Z"
+fetched_at: "2026-12-01T06:25:25Z"
 tags: ["agents", "enterprise"]
 ---
 
@@ -71,6 +71,16 @@ We're also finding that while coding has been the proving ground for AI agents,
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleNov 25, 2026
+
+### Migrating our Messages API to Rust
+
+How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
+
+Claude Platform
+
+(opens in new tab)[](../19-Reference/building-strong-safety-evaluations.md)
+
 ArticleNov 13, 2026
 
 ### Building strong safety evaluations
@@ -94,13 +104,5 @@ ArticleNov 6, 2026
 For Claude to learn from experience, it has to decide what's worth remembering before it knows what's next. Here's how "dreaming" helps it organize memory and correct mistakes.
 
 Claude Platform
-
-(opens in new tab)[](../19-Reference/formal-verification.md)
-
-ArticleOct 22, 2026
-
-### LLMs are making formal software verification feasible at a much larger scale
-
-We need ways to prove that code is free of bugs. Formal software verification could provide this guarantee.
 
 (opens in new tab)

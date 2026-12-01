@@ -2,7 +2,7 @@
 title: "How Anthropic teams use Claude Code | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:21Z"
+fetched_at: "2026-12-01T06:27:22Z"
 tags: ["claude-code", "news-research"]
 ---
 
@@ -113,6 +113,16 @@ Get started with Claude Code.
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleNov 25, 2026
+
+### Migrating our Messages API to Rust
+
+How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
+
+Claude Platform
+
+(opens in new tab)[](https://www.anthropic.com/resources/articles/enterprise-guide-to-securing-coding-agents)
+
 ArticleNov 23, 2026
 
 ### The enterprise guide to securing coding agents
@@ -140,12 +150,4 @@ How end-to-end, property and differential tests let coding agents verify their w
 
 Claude Code
 
-(opens in new tab)[](https://www.anthropic.com/resources/articles/building-always-on-agents)
-
-ArticleNov 13, 2026
-
-### Building always-on agents
-
-Always-on agents run indefinitely, deciding how and when to act across many sessions. This guide walks through their core primitives and how they fit together.
-
-Claude Platform
+(opens in new tab)

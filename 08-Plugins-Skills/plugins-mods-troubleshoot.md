@@ -2,8 +2,8 @@
 title: "Troubleshoot a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/troubleshoot"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-25T06:24:30Z"
-last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
+fetched_at: "2026-12-01T06:25:36Z"
+last_modified: "Tue, 01 Dec 2026 04:42:28 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -233,7 +233,7 @@ Fix what the reason names and save your change. A `reloaded` line shows that it 
 
 ### [](#$-agent-register-refused-the-hooks-module-that-made-the-call-is-no-longer-loaded)`$.agent.register refused: the hooks module that made the call is no longer loaded`
 
-The line starts with your mod’s name, as in `first-mod: $.agent.register refused: the hooks module that made the call is no longer loaded (it was reloaded or removed)`, and the agent isn’t registered. Your mod was reloaded or unloaded before the call. A reload loads a fresh copy of the hooks module, and this call came from code still running in the old copy, such as a hook that hadn’t returned yet. If that hook doesn’t catch the rejection, it fails and Claude Code [skips it](#hook-skipped). To register the agent from the copy that stays loaded, make the call in your [`session.start`](plugins-mods-reference.md#session) hook, which runs again in each fresh copy after a reload.
+The line starts with your mod’s name, as in `first-mod: $.agent.register refused: the hooks module that made the call is no longer loaded (it was reloaded or removed)`, and the agent isn’t registered. Your mod was reloaded or unloaded before the call. A reload loads a fresh copy of the hooks module, and this call came from code still running in the old copy, such as a hook that hadn’t returned yet. If that hook doesn’t catch the rejection, it fails and Claude Code [skips it](#hook-skipped). To register the agent from the copy that stays loaded, make the call in your [`session.start`](plugins-mods-api.md#add-a-command-or-a-tool) hook, which runs again in each fresh copy after a reload.
 
 ### [](#mods-that-run-in-the-hooks-worker-are-off-for-this-session)`mods that run in the hooks worker are off for this session`
 
@@ -245,7 +245,7 @@ The mod loaded and its hooks run, and a tool call it touched is refused.
 
 ### [](#a-hook-changed-this-calls-input-after-the-model-wrote-it)`a hook changed this call's input after the model wrote it`
 
-In auto mode, a denied tool call gives this reason. A hook changed the tool call’s input after the [server-side classifier](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) reviewed it, so that review doesn’t cover what would run. The hook can be a mod’s [`tool.call`](plugins-mods-reference.md#tools) or [`turn.step`](plugins-mods-reference.md#turns) hook, or a [`PreToolUse`](../07-Hooks/hooks.md#pretooluse) settings hook. The message doesn’t say which. The message tells Claude to issue the call once more as recorded. If that’s denied too, the hook changes the input every time, so turn off the mod or hook, or leave auto mode and approve the call yourself.
+In auto mode, a denied tool call gives this reason. A hook changed the tool call’s input after the [server-side classifier](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) reviewed it, so that review doesn’t cover what would run. The hook can be a mod’s [`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call) or [`turn.step`](plugins-mods-events.md#follow-a-turn) hook, or a [`PreToolUse`](../07-Hooks/hooks.md#pretooluse) settings hook. The message doesn’t say which. The message tells Claude to issue the call once more as recorded. If that’s denied too, the hook changes the input every time, so turn off the mod or hook, or leave auto mode and approve the call yourself.
 
 In [some interactive terminal sessions and VS Code sessions](../07-Hooks/hooks.md#pretooluse-updatedinput-in-auto-mode), the same denial gives the reason `a hook changed this call's input after auto mode reviewed it`. The repeated call there carries the mod’s first change, and a `tool.call` hook still runs on it, but a further change is dropped. You don’t need to change your mod unless Claude tells you in its reply that [auto mode couldn’t check the call](../02-Claude-Code-CLI/errors.md#hook-changed-input-after-review).
 
@@ -307,7 +307,7 @@ An element in the tree your `ui.render` hook returns has no valid [`key`](plugin
 
 ### [](#a-ui-render-line-says-threw-while-drawn)A `ui.render` line says `threw while drawn`
 
-The line names the [render site](plugins-mods-reference.md#render-sites), then says `threw while drawn:` and the error, as in `first-mod: ui.render (ToolUse) threw while drawn: <error>; the engine drew its own`. Claude Code hit that error while drawing the tree your [`ui.render`](plugins-mods-reference.md#interface) hook returned, or while drawing the site from the [`props` your hook passed to `next`](plugins-mods-interface.md#change-what-claude-code-already-draws). The ending `the engine drew its own` means the site shows Claude Code’s usual content. Read the error and fix the value in your hook that caused it. Before v2.1.289, this error in a transcript row ended the session with [`Claude Code exited after an unrecoverable interface error`](../02-Claude-Code-CLI/errors.md#exited-after-an-unrecoverable-interface-error).
+The line names the [render site](plugins-mods-reference.md#render-sites), then says `threw while drawn:` and the error, as in `first-mod: ui.render (ToolUse) threw while drawn: <error>; the engine drew its own`. Claude Code hit that error while drawing the tree your [`ui.render`](plugins-mods-interface.md#pick-where-to-draw) hook returned, or while drawing the site from the [`props` your hook passed to `next`](plugins-mods-interface.md#change-what-claude-code-already-draws). The ending `the engine drew its own` means the site shows Claude Code’s usual content. Read the error and fix the value in your hook that caused it. Before v2.1.289, this error in a transcript row ended the session with [`Claude Code exited after an unrecoverable interface error`](../02-Claude-Code-CLI/errors.md#exited-after-an-unrecoverable-interface-error).
 
 ### [](#the-module-failed-without-a-message)`the module failed without a message`
 
@@ -349,7 +349,7 @@ Your pane or band doesn’t have keyboard focus, your button is in a collapsed b
 
 Either that app doesn’t draw the site or element, or the session is one where the VS Code extension draws nothing for mods. The mod’s other hooks still run. Check for these causes:
 
-- **The site or element isn’t drawn in that app**: look up your site in the [render sites](plugins-mods-reference.md#render-sites) table and your elements in the [elements](plugins-mods-reference.md#elements) table. For an element the app lacks, check `e.surface` in the hook and return a tree the app can draw.
+- **The site or element isn’t drawn in that app**: look up your site in the [render sites](plugins-mods-reference.md#render-sites) table and your elements in the [elements](plugins-mods-interface.md#build-a-tree-from-elements) table. For an element the app lacks, check `e.surface` in the hook and return a tree the app can draw.
 - **The VS Code extension is older than 2.1.299**: the chat panel draws for mods from [extension version](../03-IDE-Integrations/vs-code.md#install-the-extension) 2.1.299. Check the version in VS Code’s Extensions view and update the extension there.
 - **The extension is older than 2.1.304 and the session doesn’t fetch feature flags**: update the extension, or run `claude` in VS Code’s integrated terminal instead. Sessions on Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry skip the fetch. For the others that skip it, such as a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) session, see [Features that need feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching).
 
@@ -359,7 +359,7 @@ The mod runs, and a change you made or a value it kept isn’t there.
 
 ### [](#your-edits-don’t-take-effect)Your edits don’t take effect
 
-If your plugin was [copied at install](plugins-loading.md#in-place-and-copied-plugins), Claude Code runs that copy. Develop with `--plugin-dir` pointed at your working copy, as in `claude --plugin-dir ./first-mod`, which reloads when you save.
+If your plugin was [copied at install](plugins-loading.md#in-place-and-copied-plugins), Claude Code runs that copy. Develop with `--plugin-dir` pointed at your working copy, as in `claude --plugin-dir ./first-mod`.
 
 ### [](#a-value-resets-when-the-module-reloads)A value resets when the module reloads
 

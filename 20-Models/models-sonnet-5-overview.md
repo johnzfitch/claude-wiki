@@ -180,7 +180,7 @@ The system prompt Claude Sonnet 5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md)
+[System card](../15-Claude-AI-Features/claude-sonnet-5-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Sonnet 5.
 

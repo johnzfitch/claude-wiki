@@ -2,7 +2,7 @@
 title: "Atlassian Claude and Google Cloud case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/atlassian"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:24Z"
+fetched_at: "2026-12-01T06:27:14Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -90,23 +90,6 @@ More than 5 million agents ran in customer business workflows in a single month,
 What that looks like in practice came through in an internal Rovo Max demo. Someone handed the agent a Jira board and asked it to “create me an Instagram reel” for everything the team had shipped. It had no access to Instagram and no built-in way to make a video. The agent read the board, used Teamwork Graph to follow the linked context, and pulled in connected Figma designs and Google Docs. It found libraries to generate video, wrote its own script, and produced a reel with the right announcements, stopping only where it needed an Instagram account, which a human provided. “All of that is powered by Claude,” Mansour said.
 
 Where Atlassian takes this next rests on two problems it wants to keep solving for customers: their workflows and their context. The workflows already exist. “Our customers run billions, with a B, of workflows in Jira and Confluence,” Mansour said, and the opportunity is finding the steps inside them where an agent can deflect a ticket, surface a lead, or cut the time a task takes. Context is the more durable problem, and the one Teamwork Graph is built to solve. “If you assume that every customer, including ourselves, has access to more and more intelligence every year, and the cost also drops at the same time, then what is the most sustainable differentiation any company can have?” Mansour asked. “It’s just the context. It sounds like an abstract term, but the context is really just the knowledge they have everywhere.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

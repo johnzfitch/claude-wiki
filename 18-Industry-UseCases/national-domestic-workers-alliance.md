@@ -2,7 +2,7 @@
 title: "National Domestic Workers Alliance Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/national-domestic-workers-alliance"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:12Z"
+fetched_at: "2026-12-01T06:27:46Z"
 tags: ["case-studies"]
 ---
 

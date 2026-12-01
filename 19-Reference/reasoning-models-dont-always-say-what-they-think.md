@@ -2,7 +2,7 @@
 title: "Reasoning Models Don’t Always Say What They Think"
 source_url: "https://www-cdn.anthropic.com/b9ca6db27f02a9ddf0d4fdb51b26432c99a27be0.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:31:57Z"
+fetched_at: "2026-12-01T06:26:32Z"
 tags: ["news-research"]
 ---
 

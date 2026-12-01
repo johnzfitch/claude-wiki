@@ -2,8 +2,8 @@
 title: "Review locally with /code-review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-local"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:51Z"
-last_modified: "Wed, 25 Nov 2026 06:23:45 GMT"
+fetched_at: "2026-12-01T06:25:51Z"
+last_modified: "Tue, 01 Dec 2026 05:05:15 GMT"
 tags: ["claude-code"]
 ---
 
@@ -168,7 +168,7 @@ To run a cloud review from a script or CI job, use the [`claude ultrareview` sub
 
 `/code-review` is a [bundled skill](../08-Plugins-Skills/skills.md#bundled-skills): its instructions are built into Claude Code, so there is no `SKILL.md` file on disk to open or edit. To give every review project rules to follow, add them to your `CLAUDE.md`. To go further, start from one of these pages:
 
-- **Replace the command**: a project or personal skill named `code-review` runs in place of the bundled one, and the `/review` alias keeps running the bundled review. See [Resolve skills that share a name](../08-Plugins-Skills/skills.md#resolve-skills-that-share-a-name).
+- **Replace the command**: write a project or personal skill named `code-review` to replace `/code-review`. See [Resolve skills that share a name](../08-Plugins-Skills/skills.md#resolve-skills-that-share-a-name).
 - **Build your own reviewer**: write a reviewer [subagent](../09-Agents-Patterns/sub-agents.md) or a review [skill](../08-Plugins-Skills/skills.md)
 - **Use a neighboring command**: [`/simplify`](commands.md) reviews for cleanup only and applies its fixes, and [`/verify`](commands.md) runs your app to confirm a change works
 

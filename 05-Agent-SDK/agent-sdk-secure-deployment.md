@@ -2,8 +2,8 @@
 title: "Securely deploying AI agents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-17T06:24:23Z"
-last_modified: "Tue, 17 Nov 2026 06:23:49 GMT"
+fetched_at: "2026-12-01T06:25:37Z"
+last_modified: "Tue, 01 Dec 2026 05:53:42 GMT"
 tags: ["agents", "claude-code", "sdk", "security"]
 ---
 
@@ -242,7 +242,7 @@ export HTTP_PROXY="http://localhost:8080"
 export HTTPS_PROXY="http://localhost:8080"
 ```
 
-Claude Code and the Agent SDK respect these standard environment variables, routing all HTTP traffic through the proxy. For HTTPS, the proxy creates an encrypted CONNECT tunnel: it cannot see or modify request contents without TLS interception.
+Claude Code and the Agent SDK then route HTTP traffic through the proxy. For HTTPS, the proxy creates an encrypted CONNECT tunnel: it cannot see or modify request contents without TLS interception.
 
 ### [](#implementing-a-proxy)Implementing a proxy
 
@@ -332,3 +332,9 @@ If you want to review changes before persisting them, an overlay filesystem lets
 - [Docker Security Best Practices](https://docs.docker.com/engine/security/)
 - [gVisor Documentation](https://gvisor.dev/docs/)
 - [Firecracker Documentation](https://firecracker-microvm.github.io/)
+
+
+Hosting the Agent SDK
+
+
+TypeScript SDK

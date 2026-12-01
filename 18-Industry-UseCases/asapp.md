@@ -2,7 +2,7 @@
 title: "ASAPP Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/asapp"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:00Z"
+fetched_at: "2026-12-01T06:27:42Z"
 tags: ["api", "case-studies", "security"]
 ---
 
@@ -70,23 +70,6 @@ Customers quickly transition from terse, command-like interactions to full, natu
 While technology advances rapidly, ASAPP recognizes that organizational adoption takes time, creating a business process transformation involving millions of people requires careful, thoughtful implementation. “Claude fundamentally changes what’s possible in automated customer care,” explains Griffiths. “The ability to have nuanced, context-aware conversations through secure enterprise channels opens up entirely new possibilities for how companies and customers interact.”
 
 Through their partnership with Anthropic, ASAPP isn’t just automating interactions, but entirely reimagining them. Their vision is a future where customer service roles evolve to focus on higher-leverage, uniquely human skills while AI handles routine conversations with unprecedented efficiency and humanity. As each natural, trust-building interaction demonstrates, they’re not just transforming technology—they’re transforming how millions of people experience customer service.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Gradient Labs Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/gradient-labs"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:05Z"
+fetched_at: "2026-12-01T06:27:39Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -73,6 +73,21 @@ For customers, the experience feels seamless and professional. The AI handles co
 Gradient Labs envisions AI transforming customer support by handling repetitive tasks while enabling human agents to focus on complex, relationship-building work. “AI handles the repetitive and often tedious aspects of customer support, freeing human agents to focus on more complex issues and providing exceptional, above-and-beyond service, similar to the early days of Monzo,” said Masin.
 
 Gradient Labs continues refining its platform to handle complex scenarios while maintaining the regulatory compliance and quality standards that financial services demand. With Claude as their core AI foundation, they can tackle advanced customer operations use cases, such as money laundering and fraud investigations, transforming how financial services deliver customer support.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

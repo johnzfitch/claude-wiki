@@ -2,7 +2,7 @@
 title: "micro1 Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/micro1"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:14Z"
+fetched_at: "2026-12-01T06:27:59Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -80,23 +80,6 @@ Most importantly, the system creates fairer opportunities for candidates. Almeid
 micro1 envisions a future where every qualified candidate gets a fair chance, regardless of their background or ability to craft the perfect resume. They continue pushing the boundaries of what’s possible in technical recruiting through their partnership with Anthropic.
 
 micro1 aims to transform lives by democratizing access to opportunities. By combining Claude’s AI capabilities with their commitment to fair evaluation, micro1 works to create a future where exceptional talent never goes undiscovered. Together with Anthropic, they’re not just changing how companies hire—they’re changing who gets the chance to be hired in the first place.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Responsible Use of Anthropic's Models: Guidelines for Organizations Serving Minors | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9307344"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-30T06:32:29Z"
+fetched_at: "2026-12-01T06:26:41Z"
 tags: ["enterprise"]
 ---
 

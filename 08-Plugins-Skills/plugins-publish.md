@@ -91,7 +91,7 @@ Install it from a local marketplace
 
 In your shell, add a local marketplace that lists the plugin with `claude plugin marketplace add ./path-to-marketplace`, install the plugin from it, and start a session to confirm it loads.
 
-- For the smallest marketplace that works, see [Create a marketplace](plugins-create-marketplace.md).
+- For the smallest marketplace that works, see [Create a marketplace](plugin-marketplaces.md).
 - To know whether an install loads your source directory or a cached copy, see [In-place and copied plugins](plugins-loading.md#in-place-and-copied-plugins).
 
 5
@@ -125,7 +125,7 @@ Your own marketplace is a `.claude-plugin/marketplace.json` file that lists your
 
 ### [](#add-the-marketplace-file-to-your-repository)Add the marketplace file to your repository
 
-To publish from the plugin’s own repository, save the marketplace file beside `plugin.json` in `.claude-plugin/`, with one entry whose `source` is `"./"`, the repository root. Give the entry the same `name` as `plugin.json`, per [Keep the entry name and the manifest name the same](plugins-create-marketplace.md#keep-the-entry-name-and-the-manifest-name-the-same):
+To publish from the plugin’s own repository, save the marketplace file beside `plugin.json` in `.claude-plugin/`, with one entry whose `source` is `"./"`, the repository root. Give the entry the same `name` as `plugin.json`, per [Keep the entry name and the manifest name the same](plugin-marketplaces.md#keep-the-entry-name-and-the-manifest-name-the-same):
 
 .claude-plugin/marketplace.json
 
@@ -139,7 +139,7 @@ To publish from the plugin’s own repository, save the marketplace file beside 
 }
 ```
 
-Replace `your-marketplace` with a name that other authors are unlikely to pick, because a user [can’t have two marketplaces with the same name](plugins-marketplace-reference.md#marketplace-file). In your shell, run `claude plugin validate .` in the repository before you push. For what the run checks, see [Validate a directory](plugins-cli-reference.md#validate-a-directory). [Create a marketplace](plugins-create-marketplace.md) covers the layout with several plugins in one repository.
+Replace `your-marketplace` with a name that other authors are unlikely to pick, because a user [can’t have two marketplaces with the same name](plugins-marketplace-reference.md#marketplace-file). In your shell, run `claude plugin validate .` in the repository before you push. For what the run checks, see [Validate a directory](plugins-cli-reference.md#validate-a-directory). [Create a marketplace](plugin-marketplaces.md) covers the layout with several plugins in one repository.
 
 ### [](#control-who-can-install)Control who can install
 

@@ -2,7 +2,7 @@
 title: "Pensive Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pensive"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:18Z"
+fetched_at: "2026-12-01T06:28:02Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -93,23 +93,6 @@ Pensive envisions AI teaching assistants as integral partners in higher educatio
 Pensive aims to build a comprehensive learning record system. Yang explained, “The best tutor should understand a student’s complete assessment history.” This would enable personalized guidance based on each student’s demonstrated strengths and weaknesses.
 
 Pensive is creating a future where AI enhances education without replacing essential learning skills with Anthropic’s partnership. “We view AI as a powerful technology that amplifies human creativity and motivation,” said Yang. “Our mission is to design AI systems that advance students’ critical thinking, not do the work for them.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

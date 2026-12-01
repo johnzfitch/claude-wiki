@@ -453,6 +453,40 @@ This offer has no cash value and isn’t transferable. Anthropic may change or e
 
 ---
 
+## Report, block, and remove content from Claude | Claude Help Center
+
+Source: https://support.claude.com/en/articles/10684638-blocking-and-removing-content-from-claude
+Path: 22-Safety-Policy/blocking-and-removing-content-from-claude.md
+
+# Report, block, and remove content from Claude
+
+September 3, 2026
+
+
+Anthropic supports a variety of ways to allow people to control their content and personal information. As a site owner, you can control what shows up in Claude outputs that use web search. As a user or member of the public, you can report problematic content that another user shares publicly or that you receive in a Claude output. For each type of concern, follow the reporting instructions below.
+
+Please note, we reserve the right to suspend users who frequently provide manifestly illegal content and suspend the processing of notices for users who frequently submit notices which are manifestly unfounded. We will provide a warning before suspension.
+
+## How to report safety issues
+
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8ffafceafdfceee9eafbf6cfeee1fbe7fde0ffe6eca1ece0e2) with enough detail for us to replicate the issue.
+
+## How to block or remove content
+
+### Block or remove websites from Claude web search
+
+[TABLE]
+
+### Block or remove content from shared Claude content
+
+[TABLE]
+
+### Block or remove content from Claude outputs or shared Claude content
+
+[TABLE]
+
+---
+
 ## Buy usage bundles | Claude Help Center
 
 Source: https://support.claude.com/en/articles/14246112-buy-usage-bundles
@@ -489,9 +523,9 @@ Price and plans are subject to change at Anthropic's discretion.
 
 You'll need usage credits enabled before you can purchase bundles. If you haven't set up usage credits yet, see the relevant guide for your plan:
 
-- **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-manage-extra-usage-for-paid-claude-plans)** (Pro, Max, and Ultra)
+- **[Manage usage credits for paid Claude plans](../17-Billing-Plans/manage-extra-usage-for-paid-claude-plans.md)** (Pro, Max, and Ultra)
 
-- **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-manage-extra-usage-for-team-and-seat-based-enterprise-plans)** (Team)
+- **[Manage usage credits for Team and seat-based Enterprise plans](../17-Billing-Plans/manage-extra-usage-for-team-and-seat-based-enterprise-plans.md)** (Team)
 
 Once usage credits are enabled:
 
@@ -579,7 +613,7 @@ There is no single correct architecture for a child safety program. The viable a
 
 **Detection & blocking services.** If your deployment allows users to upload or generate images or videos, or interact with other users, you can implement detection on your own infrastructure. Organizations may choose to build custom classifiers tailored to their threat model, though for many, a vendor or partner solution may be the more practical path. There are several providers that offer hash-matching, image, video, or text classifier solutions. For example, one widely deployed option is **[Thorn's Safer](https://safer.io/solutions/)**, which provides hash-matching against known CSAM and classifiers for novel material and grooming signals. The **[Internet Watch Foundation](https://www.iwf.org.uk/our-technology/our-services/)** (IWF) offers its member companies a **[suite of services](https://www.iwf.org.uk/our-technology/our-services/)** for detecting, blocking, and responding to CSAM on their platforms, including hash lists and a URL blocklist. The Tech Coalition's Pathways program (described below) can help companies evaluate and access detection options suited to their platform.
 
-**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#69040d291d0c0a01070605060e100a060805001d00060747061b0e)** for an initial consultation.
+**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#fd9099bd89989e95939291929a849e929c919489949293d3928f9a)** for an initial consultation.
 
 **Reporting.** US-based platforms with actual knowledge of apparent CSAM are legally required to report to **[NCMEC's CyberTipline](https://report.cybertip.org/)**. Platforms can **[register with NCMEC](https://esp.ncmec.org/registration)** to gain access to the CyberTipline reporting system, and NCMEC publishes additional **[legal resources](https://www.missingkids.org/gethelpnow/support/legalresources)** on reporting obligations. Platforms operating in other jurisdictions should consult local reporting requirements; INHOPE maintains a **[directory of national hotlines](https://www.inhope.org/EN#hotlineReferral)**. As you build your program, consider incorporating logging for the purposes of transparency reporting.
 
@@ -812,7 +846,7 @@ Your district's admins can also delete any member's data through the Compliance 
 
 When you verify, your account moves onto a Claude for Teachers plan—a free Claude for Teams plan for verified educators. It comes with educator-specific terms and a data processing agreement, your chats and files aren't used to train our models, and student-data protections are built in. Your usage limits are higher than a standard free account—enough for everyday classroom work like lesson planning, quizzes, and parent communication.
 
-Some Team plan features are turned off for Claude for Teachers. You won't see billing and seat purchasing, **[member invitations and management](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, roles and permissions, SSO and domain capture, or premium seats. For questions, **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)**.
+Some Team plan features are turned off for Claude for Teachers. You won't see billing and seat purchasing, **[member invitations and management](../17-Billing-Plans/manage-members-on-team-and-enterprise-plans.md)**, roles and permissions, SSO and domain capture, or premium seats. For questions, **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)**.
 
 ### School and district organizations
 
@@ -1472,7 +1506,7 @@ Anthropic strictly prohibits Child Sexual Abuse Material (CSAM) on our services.
 
 As just one example of how we are combatting CSAM distribution: on our first-party services, we use a hash-matching tool to detect and report known CSAM that is included in a user or organization’s inputs. This tool provides access to NCMEC’s database of known CSAM hash values. When an image is sent in an input to our services, we will calculate a perceptual hash of the image. This hash will be automatically compared against the database. In the case of a match, we will notify and provide NCMEC information about the input and the related Account.
 
-As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5e2b2d3b2c2d3f383b2a271e3f302a362c312e373d703d3133).
+As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1b6e687e69687a7d7e6f625b7a756f7369746b727835787476).
 
 ---
 
@@ -1792,7 +1826,7 @@ Before you create anything, connect the data you want to ask about:
 
 - **Other apps you’ve connected to Claude:** For example, ask for a dashboard of your Salesforce opportunities.
 
-Learn more about **[connecting your apps to Claude](https://support.claude.com/en/articles/11176164)**.
+Learn more about **[connecting your apps to Claude](../14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md)**.
 
 ## Create with Claude Data
 
@@ -2025,8 +2059,12 @@ Path: 22-Safety-Policy/how-can-i-create-and-manage-projects.md
 
 # How can I create and manage projects?
 
+Updated today
+
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
+
+This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**.
 
 ## How to create a project
 
@@ -2034,7 +2072,7 @@ Projects are available to all users, including those with free Claude accounts. 
 
 2.  Click "+ New Project" in the upper right corner.
 
-3.  Give your project a name and description (note that Claude will not have access to these details).
+3.  Give your project a name and description (note that Claude will not have access to these details). If you see **Project coordinator**, turn it off to create a classic project.
 
 4.  If you are on a Team or Enterprise plan, choose the visibility settings:
 
@@ -2042,7 +2080,7 @@ Projects are available to all users, including those with free Claude accounts. 
 
     - **Share with your broader organization:** Everyone in your organization can view and use this project (where enabled by administrators).
 
-5.  If you're on an Enterprise plan and your organization requires project tags (beta), set a value for each required tag. See **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
+5.  If you're on an Enterprise plan and your organization requires project tags (beta), set a value for each required tag. See **[Track spend by cost code with project tags](../15-Claude-AI-Features/track-spend-by-project-with-tags.md)**. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
 
 Once your project is set up, you can initiate chats with Claude within the project.
 
@@ -2074,7 +2112,7 @@ You'll find the project knowledge base on the right side of your project's main 
 
 ## Share projects
 
-If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing#h_d5a68ef397)** for what to expect.
+If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing#h_d5a68ef397)** for what to expect. The new version of projects (beta) can't be shared.
 
 ### To share a project
 
@@ -2149,7 +2187,7 @@ Each project has its own memory. While working in a project, Claude uses the pro
 
 You can turn memory off for a single chat, inside or outside a project, by turning off "Memory" in the "+" menu before you send your first message. A project chat started this way doesn't use or add to the project's memory.
 
-Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_82126ebcc9)**
+Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](../15-Claude-AI-Features/use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_82126ebcc9)**
 
 ------------------------------------------------------------------------
 
@@ -2249,7 +2287,7 @@ If you run out of credits, you can no longer call the API or use the playground 
 
 ## Monthly API credits for Max, Ultra, and Team plans
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**.
 
 If your organization is invoiced through Anthropic sales, usage beyond the credits is billed as usual. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
@@ -2308,6 +2346,110 @@ If you need custom rate limits, monthly invoicing, or hands-on support, **[conta
 3.  Click the pencil icon next to your current payment method.
 
 4.  Enter your new card details in the **Update payment method** modal, then click "Update."
+
+---
+
+## How do usage and length limits work? | Claude Help Center
+
+Source: https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
+Path: 22-Safety-Policy/how-do-usage-and-length-limits-work.md
+
+# How do usage and length limits work?
+
+
+When working with Claude, you may encounter two different types of limits that work in distinct ways: **usage limits** and **length limits**. Understanding the difference between these can help you use Claude more effectively. For more information on your plan’s usage, refer to the following resources.
+
+- **[Free Claude](../01-Getting-Started/getting-started-with-claude.md#h_57262af5ae)**
+
+- **[Pro plan](../17-Billing-Plans/what-is-the-pro-plan.md#h_62ccc00135)**
+
+- **[Max plan](../17-Billing-Plans/what-is-the-max-plan.md#h_cfd2904008)**
+
+- **[Ultra plan](https://support.claude.com/en/articles/17154008)**
+
+- **[Team plan](../17-Billing-Plans/what-is-the-team-plan.md#h_b59203dff2)**
+
+- **[Enterprise plan](../17-Billing-Plans/what-is-the-enterprise-plan.md#h_8294bce903)**
+
+## What are usage limits?
+
+Usage limits control how much you can interact with Claude over a specific time period. Think of this as your "conversation budget" that determines how many messages you can send to Claude, or how long you can work with Claude Code, before needing to wait for your limit to reset. Paid plans have two types of usage limits: a session limit that resets every five hours, and weekly limits that reset once every week.
+
+Your usage is affected by several factors, including the length and complexity of your conversations, the features you use, which Claude model you're chatting with, and the effort level you've selected. Different subscription plans (Pro, Max, Ultra, Team, etc.) have different usage allowances, with paid plans offering higher limits.
+
+Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit.
+
+Learn more about **[changing model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+
+### How does the five-hour limit work?
+
+The five-hour limit controls how much you can use Claude within a five-hour period. The period starts when you send your first message, and your limit resets in full five hours later. If you reach the limit before then, you can use Claude again once it resets.
+
+You can see how much you've used and the time remaining under Current session in **[Settings \> Usage](https://claude.ai/settings/usage)**.
+
+Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](../17-Billing-Plans/what-is-the-ultra-plan.md#h_ff4fcea367)**.
+
+### How do weekly limits work?
+
+Weekly limits apply across all models, and some plans also have a separate weekly limit for Fable. Weekly limits reset at a fixed time each week that is assigned to your account. Your reset day and time stay the same regardless of when you start using Claude or when your subscription begins, and you receive your full weekly allowance each cycle. You can see your next reset time in **[Settings \> Usage](https://claude.ai/settings/usage)**.
+
+### Can usage limits change?
+
+Yes. We may adjust usage limits at our discretion to manage capacity and ensure fair access to all users. For example, we may limit your usage with weekly and monthly caps or model and feature usage. We don't guarantee uninterrupted service.
+
+## How can I get unlimited usage?
+
+There are a couple of different ways to increase your usage depending on your plan:
+
+- If you're using a paid plan, including Pro, Max, Ultra, Team, or seat-based Enterprise plans, see these articles for details about purchasing usage credits:
+
+  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
+
+  - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
+
+- If your organization has a usage-based Enterprise plan, your usage is based on consumption. See this article for additional information: **[How am I billed for my Enterprise plan?](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
+
+For strategies to maximize your message allotment, see **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+
+## What are length limits?
+
+Length limits relate to Claude's context window—the amount of information Claude can work with in a single chat. Think of the context window as Claude's working memory that determines how much content it can process and remember at once.
+
+**Note**: The context window size depends on which model you're using. On paid plans, the newest models support up to a 1M token context window, while others support 500K or 200K tokens. A portion of the context window is always reserved for Claude's response, so the longest possible conversation is slightly smaller than the full window. For the current per-model breakdown, refer to **[How large is the context window on paid Claude plans?](../17-Billing-Plans/how-large-is-the-context-window-on-paid-claude-plans.md)**
+
+## Automatic context management
+
+For users with code execution enabled, Claude now automatically manages long conversations. When your conversation approaches the context window limit, Claude summarizes earlier messages to continue the conversation seamlessly. This means you can have longer, more natural conversations with fewer interruptions.
+
+Your full chat history is preserved so Claude can reference it even after summarization. You may occasionally see that Claude is "organizing its thoughts" during long conversations—this indicates automatic context management is working.
+
+Longer conversations that trigger automatic context management consume more of your usage limit. Try starting a new conversation if you're approaching your usage limit in a longer chat.
+
+**Note:** **[Code execution must be enabled](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_1c99382190)** for automatic context management. Rare edge cases (such as very large first messages) may still encounter context limits.
+
+## How can I increase the size of Claude’s context window?
+
+While you can't increase the fixed context window size for your plan, you can use these strategies to maximize available context space and optimize both your context window and usage limits:
+
+- **Utilize projects effectively:** Projects use retrieval-augmented generation (RAG), which allows Claude to work with larger amounts of information more efficiently by only loading relevant content into the context window.
+
+- **Shorten project instructions:** Keep your project instructions concise and focused on essential information. Claude performs best when you use project instructions for general context around your project, key guidelines, and Claude's role. Reserve task-specific instructions for the chat itself.
+
+- **Remove unused project files:** Regularly clean up files you're no longer actively using in your projects.
+
+- **Turn thinking off:** On models that offer a thinking toggle, turn it off when you don’t need Claude’s enhanced reasoning. On models where thinking is always on, such as Claude Opus 5.5 and Sonnet 5.5, choose a lower effort level instead.
+
+- **Lower the effort level:** Choose a lower effort level for routine tasks that don't need Claude's most thorough responses. Higher effort uses more tokens.
+
+- **Turn off tools you don't need:** Turn off apps you've connected when a conversation doesn't need them, and ask Claude not to search the web when you don't need current information.
+
+**Note:** Tools and connectors are token-intensive, so managing them helps both maximize your available context window and optimize your usage limits.
+
+## Key differences
+
+The main distinction is that usage limits control *how much* you can use Claude across all your conversations, while length limits control *how long* any single conversation can become. Usage limits are about quantity over time, while length limits are about the depth and complexity of individual conversations.
+
+If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you hit a length limit, you can start a new conversation or use **[features like projects](https://support.claude.com/en/articles/9517075-what-are-projects)** to work with larger amounts of information more efficiently.
 
 ---
 
@@ -2391,7 +2533,7 @@ Written claims concerning copyright infringement must contain the following info
 
 - A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.
 
-For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b9ddd4dad8f9d8d7cdd1cbd6c9d0da97dad6d4) or call (415) 326-6303.
+For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#11757c727051707f6579637e6178723f727e7c) or call (415) 326-6303.
 
 ---
 
@@ -2419,7 +2561,7 @@ Path: 22-Safety-Policy/law-enforcement-requests.md
 March 16, 2026
 
 
-Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5438352379313a323b26373139313a2079263125213127202714353a203c263b243d377a373b39).
+Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#86eae7f1abe3e8e0e9f4e5e3ebe3e8f2abf4e3f7f3e3f5f2f5c6e7e8f2eef4e9f6efe5a8e5e9eb).
 
 Please include the following information with your request:
 
@@ -2609,12 +2751,12 @@ In “On demand” mode, Claude searches for the right tool before using it. Thi
 
 ## Manage plugins for your organization | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13837433-manage-cowork-plugins-for-your-organization
-Path: 22-Safety-Policy/manage-cowork-plugins-for-your-organization.md
+Source: https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization
+Path: 22-Safety-Policy/manage-plugins-for-your-organization.md
 
 # Manage plugins for your organization
 
-October 16, 2026
+Updated today
 
 
 Plugin marketplaces let Team and Enterprise plan owners distribute curated plugins to everyone in their organization. You create a marketplace, add plugins to it, and control exactly which plugins your team members can see and use. Plugins you distribute appear in chat (on the web and the Chat tab in Claude Desktop), in Claude Cowork, and in Claude Code sessions where members sign in with the same Claude account.
@@ -2733,7 +2875,7 @@ For details on plugin structure and formatting, see the **[plugin manifest refer
 
 Additional resources:
 
-- **[Create a marketplace](../08-Plugins-Skills/plugins-create-marketplace.md)**
+- **[Create a marketplace](../08-Plugins-Skills/plugin-marketplaces.md)**
 
 - **[Create a plugin](../08-Plugins-Skills/plugins-create.md)**
 
@@ -2921,7 +3063,7 @@ If a member belongs to two or more groups with different settings for the same p
 
 For example, if Group A sets a plugin to "Not available" and Group B sets it to "Installed by default," a member in both groups gets the plugin installed by default.
 
-**Note:** This differs from how group spend limits resolve. Spend limits apply either the higher or lower group value depending on your **Multi-group spend limit** setting. Plugin access applies the most permissive value, because groups here are meant to enable access for teams that need a tool, not to act as a security boundary. If you need to hard-block a plugin, set its org-wide preference to "Not available" and only grant access to the groups that should have it.
+**Note:** This differs from how group spend limits resolve. Spend limits apply either the highest or lowest group value depending on your **When members have more than one limit** setting (previously **Member limit from groups**). Plugin access applies the most permissive value, because groups here are meant to enable access for teams that need a tool, not to act as a security boundary. If you need to hard-block a plugin, set its org-wide preference to "Not available" and only grant access to the groups that should have it.
 
 ### What happens when a group is deleted
 
@@ -3163,8 +3305,8 @@ To enable Plugins, you'll need to be an owner:
 
 ## Manage user feedback settings on Claude Console | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10504853-manage-user-feedback-settings-on-claude-console
-Path: 22-Safety-Policy/manage-user-feedback-settings-on-claude-console.md
+Source: https://support.claude.com/en/articles/10504853-managing-user-feedback-settings-on-claude-console
+Path: 22-Safety-Policy/managing-user-feedback-settings-on-claude-console.md
 
 # Manage user feedback settings on Claude Console
 
@@ -3397,7 +3539,7 @@ User safety is core to Anthropic’s mission of creating reliable, interpretable
 
 - Enhanced safety filters, which allow us to increase the sensitivity of our detection models. We may temporarily apply enhanced safety filters to users who repeatedly violate our policies, and remove these controls after a period of no or few violations.
 
-These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fe8b8d9b8c8d9f989b8a87be9f908a968c918e979dd09d9193) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
+These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#6c191f091e1f0d0a0918152c0d0218041e031c050f420f0301) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
 
 ---
 
@@ -3413,13 +3555,13 @@ October 15, 2026
 
 # Designated Point of Contact for Authorities and Regulators
 
-Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#99ebfcfeecf5f8edf6ebb4f0f7e8ecf0ebf0fcead9f8f7edf1ebf6e9f0fab7faf6f4). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
+Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b4c6d1d3c1d8d5c0dbc699dddac5c1ddc6ddd1c7f4d5dac0dcc6dbc4ddd79ad7dbd9). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
 
  For other types of inquiries, please use the mechanisms described below. ￼
 
 # **Illegal Content Reporting**
 
- For user requests for content removal, please use the mechanisms described **[here](https://support.anthropic.com/en/articles/10684638-blocking-and-removing-content-from-claude)**. ￼
+ For user requests for content removal, please use the mechanisms described **[here](blocking-and-removing-content-from-claude.md)**. ￼
 
 ---
 
@@ -3494,41 +3636,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7f0a0c1a0d0c1e191a0b063f1e110b170d100f161c511c1012) with enough detail for us to replicate the issue.
-
-## How to block or remove content
-
-### Block or remove websites from Claude web search
-
-[TABLE]
-
-### Block or remove content from shared Claude content
-
-[TABLE]
-
-### Block or remove content from Claude outputs or shared Claude content
-
-[TABLE]
-
----
-
-## Report, block, and remove content from Claude | Claude Help Center
-
-Source: https://support.claude.com/en/articles/10684638-reporting-blocking-and-removing-content-from-claude
-Path: 22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md
-
-# Report, block, and remove content from Claude
-
-September 3, 2026
-
-
-Anthropic supports a variety of ways to allow people to control their content and personal information. As a site owner, you can control what shows up in Claude outputs that use web search. As a user or member of the public, you can report problematic content that another user shares publicly or that you receive in a Claude output. For each type of concern, follow the reporting instructions below.
-
-Please note, we reserve the right to suspend users who frequently provide manifestly illegal content and suspend the processing of notices for users who frequently submit notices which are manifestly unfounded. We will provide a warning before suspension.
-
-## How to report safety issues
-
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#047177617677656261707d44656a706c766b746d672a676b69) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8efbfdebfcfdefe8ebfaf7ceefe0fae6fce1fee7eda0ede1e3) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 
@@ -3692,7 +3800,7 @@ This new version of the RSP involves the publication of [Frontier Safety Roadmap
 
 Our RSP requires that once models cross the AI R&D-4 capability threshold, we develop an affirmative case identifying the most immediate and relevant misalignment risks from models pursuing misaligned goals and explaining how we have mitigated them. Our determination is that Claude Opus 4.6 does not cross this threshold.  
   
-However, as we noted in the [Claude Opus 4.5 System Card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md) and the [Claude Opus 4.6 System Card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md), confidently ruling out this threshold is becoming increasingly difficult, and doing so requires assessments that are more subjective than we would like. Rather than rely solely on those assessments, we committed during the launch of Claude Opus 4.5 to writing sabotage risk reports for all future frontier models clearly exceeding Opus 4.5's capabilities. Today, consistent with that commitment, we are publishing the external-facing version of the Sabotage Risk Report we prepared for Claude Opus 4.6.
+However, as we noted in the [Claude Opus 4.5 System Card](../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md) and the [Claude Opus 4.6 System Card](../19-Reference/updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md), confidently ruling out this threshold is becoming increasingly difficult, and doing so requires assessments that are more subjective than we would like. Rather than rely solely on those assessments, we committed during the launch of Claude Opus 4.5 to writing sabotage risk reports for all future frontier models clearly exceeding Opus 4.5's capabilities. Today, consistent with that commitment, we are publishing the external-facing version of the Sabotage Risk Report we prepared for Claude Opus 4.6.
 
 [Read the Sabotage Risk Report](https://anthropic.com/claude-opus-4-6-risk-report)
 
@@ -3846,7 +3954,7 @@ If you’re on a paid Claude plan with usage credits enabled in Usage settings, 
 
 Refer to these articles for more information about this feature depending on your plan:
 
-- **[Manage usage credits for paid Claude plans](../17-Billing-Plans/12429409.md)**
+- **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
 
 - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
@@ -3890,110 +3998,6 @@ Service incidents are disruptions where Claude is unavailable or significantly d
 
 ---
 
-## How do usage and length limits work? | Claude Help Center
-
-Source: https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits
-Path: 22-Safety-Policy/understanding-usage-and-length-limits.md
-
-# How do usage and length limits work?
-
-
-When working with Claude, you may encounter two different types of limits that work in distinct ways: **usage limits** and **length limits**. Understanding the difference between these can help you use Claude more effectively. For more information on your plan’s usage, refer to the following resources.
-
-- **[Free Claude](../01-Getting-Started/getting-started-with-claude.md#h_57262af5ae)**
-
-- **[Pro plan](../17-Billing-Plans/what-is-the-pro-plan.md#h_62ccc00135)**
-
-- **[Max plan](../17-Billing-Plans/what-is-the-max-plan.md#h_cfd2904008)**
-
-- **[Ultra plan](https://support.claude.com/en/articles/17154008)**
-
-- **[Team plan](../17-Billing-Plans/what-is-the-team-plan.md#h_b59203dff2)**
-
-- **[Enterprise plan](../17-Billing-Plans/what-is-the-enterprise-plan.md#h_8294bce903)**
-
-## What are usage limits?
-
-Usage limits control how much you can interact with Claude over a specific time period. Think of this as your "conversation budget" that determines how many messages you can send to Claude, or how long you can work with Claude Code, before needing to wait for your limit to reset. Paid plans have two types of usage limits: a session limit that resets every five hours, and weekly limits that reset once every week.
-
-Your usage is affected by several factors, including the length and complexity of your conversations, the features you use, which Claude model you're chatting with, and the effort level you've selected. Different subscription plans (Pro, Max, Ultra, Team, etc.) have different usage allowances, with paid plans offering higher limits.
-
-Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit.
-
-Learn more about **[changing model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
-
-### How does the five-hour limit work?
-
-The five-hour limit controls how much you can use Claude within a five-hour period. The period starts when you send your first message, and your limit resets in full five hours later. If you reach the limit before then, you can use Claude again once it resets.
-
-You can see how much you've used and the time remaining under Current session in **[Settings \> Usage](https://claude.ai/settings/usage)**.
-
-Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**.
-
-### How do weekly limits work?
-
-Weekly limits apply across all models, and some plans also have a separate weekly limit for Fable. Weekly limits reset at a fixed time each week that is assigned to your account. Your reset day and time stay the same regardless of when you start using Claude or when your subscription begins, and you receive your full weekly allowance each cycle. You can see your next reset time in **[Settings \> Usage](https://claude.ai/settings/usage)**.
-
-### Can usage limits change?
-
-Yes. We may adjust usage limits at our discretion to manage capacity and ensure fair access to all users. For example, we may limit your usage with weekly and monthly caps or model and feature usage. We don't guarantee uninterrupted service.
-
-## How can I get unlimited usage?
-
-There are a couple of different ways to increase your usage depending on your plan:
-
-- If you're using a paid plan, including Pro, Max, Ultra, Team, or seat-based Enterprise plans, see these articles for details about purchasing usage credits:
-
-  - **[Manage usage credits for paid Claude plans](../17-Billing-Plans/12429409.md)**
-
-  - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
-
-- If your organization has a usage-based Enterprise plan, your usage is based on consumption. See this article for additional information: **[How am I billed for my Enterprise plan?](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
-
-For strategies to maximize your message allotment, see **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
-
-## What are length limits?
-
-Length limits relate to Claude's context window—the amount of information Claude can work with in a single chat. Think of the context window as Claude's working memory that determines how much content it can process and remember at once.
-
-**Note**: The context window size depends on which model you're using. On paid plans, the newest models support up to a 1M token context window, while others support 500K or 200K tokens. A portion of the context window is always reserved for Claude's response, so the longest possible conversation is slightly smaller than the full window. For the current per-model breakdown, refer to **[How large is the context window on paid Claude plans?](../17-Billing-Plans/how-large-is-the-context-window-on-paid-claude-plans.md)**
-
-## Automatic context management
-
-For users with code execution enabled, Claude now automatically manages long conversations. When your conversation approaches the context window limit, Claude summarizes earlier messages to continue the conversation seamlessly. This means you can have longer, more natural conversations with fewer interruptions.
-
-Your full chat history is preserved so Claude can reference it even after summarization. You may occasionally see that Claude is "organizing its thoughts" during long conversations—this indicates automatic context management is working.
-
-Longer conversations that trigger automatic context management consume more of your usage limit. Try starting a new conversation if you're approaching your usage limit in a longer chat.
-
-**Note:** **[Code execution must be enabled](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_1c99382190)** for automatic context management. Rare edge cases (such as very large first messages) may still encounter context limits.
-
-## How can I increase the size of Claude’s context window?
-
-While you can't increase the fixed context window size for your plan, you can use these strategies to maximize available context space and optimize both your context window and usage limits:
-
-- **Utilize projects effectively:** Projects use retrieval-augmented generation (RAG), which allows Claude to work with larger amounts of information more efficiently by only loading relevant content into the context window.
-
-- **Shorten project instructions:** Keep your project instructions concise and focused on essential information. Claude performs best when you use project instructions for general context around your project, key guidelines, and Claude's role. Reserve task-specific instructions for the chat itself.
-
-- **Remove unused project files:** Regularly clean up files you're no longer actively using in your projects.
-
-- **Turn thinking off:** On models that offer a thinking toggle, turn it off when you don’t need Claude’s enhanced reasoning. On models where thinking is always on, such as Claude Opus 5.5 and Sonnet 5.5, choose a lower effort level instead.
-
-- **Lower the effort level:** Choose a lower effort level for routine tasks that don't need Claude's most thorough responses. Higher effort uses more tokens.
-
-- **Turn off tools you don't need:** Turn off apps you've connected when a conversation doesn't need them, and ask Claude not to search the web when you don't need current information.
-
-**Note:** Tools and connectors are token-intensive, so managing them helps both maximize your available context window and optimize your usage limits.
-
-## Key differences
-
-The main distinction is that usage limits control *how much* you can use Claude across all your conversations, while length limits control *how long* any single conversation can become. Usage limits are about quantity over time, while length limits are about the depth and complexity of individual conversations.
-
-If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you hit a length limit, you can start a new conversation or use **[features like projects](https://support.claude.com/en/articles/9517075-what-are-projects)** to work with larger amounts of information more efficiently.
-
----
-
 ## Updates to our Acceptable Use Policy (now “Usage Policy”), Consumer Terms of Service, and Privacy Policy | Claude Help Center
 
 Source: https://support.claude.com/en/articles/9301722-updates-to-our-acceptable-use-policy-now-usage-policy-consumer-terms-of-service-and-privacy-policy
@@ -4001,7 +4005,7 @@ Path: 22-Safety-Policy/updates-to-our-acceptable-use-policy-now-usage-policy-con
 
 # Updates to our Acceptable Use Policy (now “Usage Policy”), Consumer Terms of Service, and Privacy Policy
 
-March 16, 2026
+Updated today
 
 
 At Anthropic, we periodically review our policies and terms to ensure we’re providing the highest level of protection and clarity for our users. As our products evolve, we also want to keep you informed about our latest updates:
@@ -4685,7 +4689,7 @@ Before you start, ask a Databricks workspace admin to turn on **Managed MCP Serv
 
 4.  Name the integration. Remember that each Databricks server is added separately, so consider naming each uniquely (e.g., "Databricks UC", "Databricks Genie Agent", "Databricks Search")
 
-5.  Follow any prompts to finish. If asked how people sign in, see [Get started with custom connectors using remote MCP(opens in new tab)](../14-Connectors/get-started-with-custom-connectors-using-remote-mcp.md).
+5.  Follow any prompts to finish. If asked how people sign in, see [Get started with custom connectors using remote MCP(opens in new tab)](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
 ### For Individual Users[](#for-individual-users)
 
@@ -5324,8 +5328,8 @@ Business relationship mapping through Kensho provides insights into operational 
 
 ## What are customer-managed encryption keys (CMEK)? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15505325-what-are-customer-managed-encryption-keys-cmek
-Path: 22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek.md
+Source: https://support.claude.com/en/articles/15505325
+Path: 22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek-claude-help-center.md
 
 # What are customer-managed encryption keys (CMEK)?
 
@@ -5381,7 +5385,7 @@ Path: 22-Safety-Policy/why-am-i-receiving-an-output-blocked-by-content-filtering
 
 # Why am I receiving an 'Output blocked by content filtering policy' error?
 
-March 16, 2026
+Updated today
 
 
 Some Claude users may encounter refusals or errors with the message ‘Output blocked by content filtering policy’. These refusals do not reflect Anthropic’s judgments about the propriety of any content. Instead, they generally arise from Anthropic’s efforts to prevent Claude from being used to replicate or regurgitate pre-existing materials. Anthropic takes these steps because Claude’s purpose is to generate new content and ideas, not to reproduce content that already exists. We also prohibit in our terms and policies use of our services in ways that infringe, misappropriate, or violate intellectual property or other legal rights.

@@ -2,7 +2,8 @@
 title: "Claude Design | More than an AI design assistant"
 source_url: "https://www.claude.com/product/design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:54Z"
+fetched_at: "2026-12-01T06:27:23Z"
+last_modified: "Tue, 01 Dec 2026 06:21:50 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -177,7 +178,7 @@ From your Claude Code session on desktop or from the terminal, ask Claude to tur
 
 ### How do I bring in my company's design system?
 
-The new, integrated Claude Design has a revamped Design Systems feature, which you can manage in Settings \> Design Systems. To bring an existing design system over, open the Design tab at the bottom of the sidebar and click Migrate team design systems in the banner. Each design system becomes an artifact Claude can use in any conversation, including in Claude Code. Migrated systems aren't perfect, so each one shows a banner: click Let Claude clean it up and Claude tidies the guide, the tokens and the components. You can create a design system using Claude Code, which works best for organizations with existing React design systems, or in any conversation with Claude, which works best for brand design systems with fonts, colors and brand guidelines. [Learn more](../21-Account-Support/set-up-your-design-system-in-claude-design.md).
+The new, integrated Claude Design has a revamped Design Systems feature, which you can manage in Settings \> Design Systems. To bring an existing design system over, open the Design tab at the bottom of the sidebar and click Migrate team design systems in the banner. Each design system becomes an artifact Claude can use in any conversation, including in Claude Code. Migrated systems aren't perfect, so each one shows a banner: click Let Claude clean it up and Claude tidies the guide, the tokens and the components. You can create a design system using Claude Code, which works best for organizations with existing React design systems, or in any conversation with Claude, which works best for brand design systems with fonts, colors and brand guidelines. [Learn more](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design).
 
 ### What’s included in my plan?
 

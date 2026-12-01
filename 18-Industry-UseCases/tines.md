@@ -2,7 +2,7 @@
 title: "Tines Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tines"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:20Z"
+fetched_at: "2026-12-01T06:27:56Z"
 tags: ["api", "case-studies", "security"]
 ---
 
@@ -78,6 +78,21 @@ Tines envisions their automation platform as the backbone of enterprise AI opera
 Beyond platform expansion, Tines is exploring ways to embed their capabilities directly into AI tools teams already use. “Right now, one trend is MCP, and we’re looking at how we might offer the connectivity power of Tines in more remote places, like Claude Code or third-party AI chat tools that teams have adopted,” O’Brien explained. This approach would help bring Tines’ workflow automation to wherever teams are having AI conversations, making powerful automation as accessible as a chat interface. Their collaboration with Anthropic enables this ambitious vision.
 
 “Our work with Anthropic is essential in this regard and we can’t wait to see where it goes next.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

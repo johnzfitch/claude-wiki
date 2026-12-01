@@ -1,6 +1,6 @@
 # Industry Use Cases
 
-330 pages. The full text of every page is in [llms.txt](llms.txt).
+327 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [A conversation with IRC on frontline health data | Claude by Anthropic](irc-qa.md) — health facilities across 40 countries
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](adalat-ai.md) — 50–200% productivity gains
@@ -93,7 +93,6 @@
 - [Cubic Claude Platform (API) case study | Claude by Anthropic](cubic.md) — feedback cycle - 2 min vs 2 hours
 - [Cursor Claude case study | Claude by Anthropic](cursor-qa.md) — builds software with Cursor
 - [Customer stories | Claude by Anthropic](claude-com-customers.md) — \$1.9 trillion a year counts on Stripe Stripe counts on Claude
-- [Customer stories | Claude by Anthropic](customers.md) — \$1.9 trillion a year counts on Stripe Stripe counts on Claude
 - [Customer story | Sendbird | Claude](sendbird.md) — competitive win rate increase
 - [Customer story | Spring.new | Claude | Claude by Anthropic](spring-new.md) — time savings on R&D projects
 - [Customer story | StackBlitz | Claude](stackblitz.md) — in application development costs
@@ -155,7 +154,6 @@
 - [IG Group Claude Enterprise case study | Claude by Anthropic](ig-group.md) — increase in certain cases
 - [Impel Claude case study | Claude by Anthropic](impel.md) — down from the 3 to 6 months reps once needed per new product
 - [Inscribe Claude Platform (API) case study | Claude by Anthropic](inscribe.md) — in output for one client example
-- [Intercom Claude Platform (API) case study | Claude by Anthropic](customers-intercom.md) — rate with human-quality support responses
 - [Intercom Claude Platform (API) case study | Claude by Anthropic](intercom.md) — rate with human-quality support responses
 - [Intuit Claude Platform (API) case study | Claude by Anthropic](intuit.md) — TurboTax customers during peak season
 - [JAKALA Claude case study | Claude by Anthropic](jakala.md) — ~70% reduction in time spent
@@ -331,4 +329,3 @@
 - [Zendesk Claude and AWS case study | Claude by Anthropic](zendesk.md) — 1 million custom agent executions
 - [Zingage Claude Platform (API) case study | Claude by Anthropic](zingage.md) — in after-hours labor costs at one Medicaid agency
 - [Zoom Claude Platform (API) case study | Claude by Anthropic](customers-zoom.md) — in meeting summary accuracy
-- [Zoom Claude Platform (API) case study | Claude by Anthropic](zoom.md) — in meeting summary accuracy

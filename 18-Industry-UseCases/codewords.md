@@ -2,7 +2,7 @@
 title: "CodeWords Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/codewords"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:04Z"
+fetched_at: "2026-12-01T06:27:47Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -78,23 +78,6 @@ This combination of technical capability and conversational quality drives reten
 
 Looking ahead, Agemo aims to disrupt the workflow automation space by building AI-native products that remove technical barriers. “We want to be known for making automation accessible to everyone,” said Zhuo. “Everyone should be able to build an automation, whether from WhatsApp, for personal productivity, time management, or things related to work. Lovable managed to make accessible website creation—everyone can build a website now. We want to do that for automation.”
 
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

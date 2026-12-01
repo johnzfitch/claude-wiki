@@ -1,8 +1,8 @@
 ---
 title: "Build and share tools in Claude with custom artifacts · Claude Academy"
-source_url: "https://support.claude.com/en/articles/11649438-prototype-ai-powered-apps-with-claude-artifacts"
+source_url: "https://support.claude.com/en/articles/11649427-use-artifacts-to-visualize-and-create-ai-apps-without-ever-writing-a-line-of-code"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-24T06:32:25Z"
+fetched_at: "2026-12-01T06:26:16Z"
 tags: ["claude-ai"]
 ---
 
@@ -29,11 +29,11 @@ Claude has named kinds of artifacts for common work, like documents, presentatio
 
 | Kind of artifact | Best for |
 |----|----|
-| [Claude Docs(opens in new tab)](get-started-with-claude-docs.md) | A document that you, your teammates, and Claude all write in at the same time |
+| [Claude Docs(opens in new tab)](https://support.claude.com/en/articles/16923645-get-started-with-claude-docs) | A document that you, your teammates, and Claude all write in at the same time |
 | [Claude Slides(opens in new tab)](https://support.claude.com/tutorials/using-claude-design-for-presentations-and-slide-decks) | A deck built from your conversation, to edit slide by slide and present from inside Claude |
 | [Claude Design(opens in new tab)](https://support.claude.com/tutorials/using-claude-design-for-prototypes-and-ux) | A design or clickable prototype in your brand's colors and type |
-| [Claude Sheets(opens in new tab)](get-started-with-claude-sheets.md) (beta, paid plans) | A spreadsheet with formulas that you, your teammates, and Claude edit together, like a budget or a forecast |
-| [Claude Whiteboards(opens in new tab)](https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards) (beta, paid plans) | A shared board for mapping out ideas with your team and Claude, like planning a launch or running a retro |
+| [Claude Sheets(opens in new tab)](https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets) (beta, paid plans) | A spreadsheet with formulas that you, your teammates, and Claude edit together, like a budget or a forecast |
+| [Claude Whiteboards(opens in new tab)](get-started-with-claude-whiteboards.md) (beta, paid plans) | A shared board for mapping out ideas with your team and Claude, like planning a launch or running a retro |
 | [Claude Data(opens in new tab)](../22-Safety-Policy/get-started-with-claude-data.md) (paid plans) | A dashboard of charts and numbers from your data, for quick, exploratory questions |
 | [Claude Motion(opens in new tab)](get-started-with-claude-motion.md) (beta, Team and Enterprise) | An animated explainer, chart, or product walkthrough |
 | **Custom artifact** | An interactive page built for your request, like a tracker or an intake form, that can save what people enter |

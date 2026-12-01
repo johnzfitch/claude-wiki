@@ -2,7 +2,7 @@
 title: "MagicSchool Q&A | Claude Platform (API) | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/magicschool-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:14Z"
+fetched_at: "2026-12-01T06:27:58Z"
 tags: ["api", "case-studies", "claude-code"]
 ---
 
@@ -98,23 +98,6 @@ Education
 Trusted, responsible AI tools for students and educators, from personalized learning to research assistance.
 
 [Read more](education.md)
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

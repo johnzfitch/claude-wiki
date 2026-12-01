@@ -145,7 +145,7 @@ If a plugin folder in `~/.claude/skills/` or a project’s `.claude/skills/` did
 `/plugin` and `claude plugin list` show no plugin and no error for a skipped folder. Its `/<name>:<skill>` commands and agents are missing, as are its hooks and MCP servers. Unless skills are among the locked kinds, a `SKILL.md` at the folder’s root still loads as a plain skill. In that case `/<name>` keeps working, and the `/plugin` **Installed** tab lists that skill under **Skills**.
 
 - **Confirm the cause**: run `/status` in a Claude Code session. If the `Setting sources` line lists `Enterprise managed settings`, ask your administrator whether one of these settings applies to you. If it doesn’t, see [Check why a repository plugin didn’t load](#check-why-a-repository-plugin-didnt-load) for other causes.
-- **Load the whole plugin**: add it to a [marketplace](plugins-create-marketplace.md#create-a-marketplace) your organization allows and install it from there. To load it for one session instead, start `claude` from your shell with [`--plugin-dir`](plugins-cli-reference.md#flags-that-load-a-plugin-for-one-session) and the folder’s path, which works unless your administrator has also turned off that flag.
+- **Load the whole plugin**: add it to a [marketplace](plugin-marketplaces.md#create-a-marketplace) your organization allows and install it from there. To load it for one session instead, start `claude` from your shell with [`--plugin-dir`](plugins-cli-reference.md#flags-that-load-a-plugin-for-one-session) and the folder’s path, which works unless your administrator has also turned off that flag.
 
 ### [](#synced-plugins)Plugins synced from claude.ai
 

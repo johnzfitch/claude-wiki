@@ -2,7 +2,7 @@
 title: "Adapt to new model personas after deprecations | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations"
 category: "20-Models"
-fetched_at: "2026-11-30T06:31:33Z"
+fetched_at: "2026-12-01T06:26:11Z"
 tags: ["models"]
 ---
 

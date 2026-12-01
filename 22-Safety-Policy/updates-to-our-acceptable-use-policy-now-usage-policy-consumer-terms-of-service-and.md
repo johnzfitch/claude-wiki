@@ -2,13 +2,13 @@
 title: "Updates to our Acceptable Use Policy (now “Usage Policy”), Consumer Terms of Service, and Privacy Policy | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9301722-updates-to-our-acceptable-use-policy-now-usage-policy-consumer-terms-of-service-and-privacy-policy"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-30T06:31:45Z"
+fetched_at: "2026-12-01T06:26:23Z"
 tags: ["safety"]
 ---
 
 # Updates to our Acceptable Use Policy (now “Usage Policy”), Consumer Terms of Service, and Privacy Policy
 
-March 16, 2026
+Updated today
 
 
 At Anthropic, we periodically review our policies and terms to ensure we’re providing the highest level of protection and clarity for our users. As our products evolve, we also want to keep you informed about our latest updates:

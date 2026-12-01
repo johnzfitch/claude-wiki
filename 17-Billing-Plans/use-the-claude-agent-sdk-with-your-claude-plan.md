@@ -2,7 +2,7 @@
 title: "Use the Claude Agent SDK with your Claude plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-30T06:31:10Z"
+fetched_at: "2026-12-01T06:26:10Z"
 tags: ["agents", "billing", "sdk"]
 ---
 

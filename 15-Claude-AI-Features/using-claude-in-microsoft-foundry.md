@@ -2,11 +2,13 @@
 title: "Use Claude in Microsoft Foundry | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12864745-using-claude-in-microsoft-foundry"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:06Z"
+fetched_at: "2026-12-01T06:26:25Z"
 tags: ["claude-ai"]
 ---
 
 # Use Claude in Microsoft Foundry
+
+Updated today
 
 
 Claude is generally available in Microsoft Foundry, where Azure customers can build production applications and enterprise agents. You choose a hosting option for each deployment: Hosted on Azure, which offers some Opus, Sonnet, and Haiku models with Global Standard or US Data Zone Standard deployments, or Hosted on Anthropic, which offers a wider range of Claude models with Global Standard deployments only. For the current models, see **[our Claude Docs](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md#api-model-ids-and-deployments)**.
@@ -19,6 +21,6 @@ This integration enables developers to:
 
 - **Build in your preferred language:** Access Claude using Python, TypeScript, C#, Go, Java, PHP, and Ruby SDKs with Microsoft Entra authentication.
 
-If you need support while using Claude through Microsoft Foundry, review the **[Azure AI services support and help options](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-agent/ask-foundry-agent)**. For specific details, including support channels, SLAs, escalation protocols, etc., please consult your Foundry agreement.
+If you need support while using Claude through Microsoft Foundry, review the **[Azure AI services support and help options](https://learn.microsoft.com/en-us/azure/ai-services/cognitive-services-support-options)**. For specific details, including support channels, SLAs, escalation protocols, etc., please consult your Foundry agreement.
 
 Refer to **[our Claude Docs](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)** for more information.

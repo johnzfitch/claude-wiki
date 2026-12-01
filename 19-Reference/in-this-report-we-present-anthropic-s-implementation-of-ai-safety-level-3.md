@@ -2,7 +2,7 @@
 title: "In this report, we present Anthropic's implementation of AI Safety Level 3…"
 source_url: "https://www-cdn.anthropic.com/807c59454757214bfd37592d6e048079cd7a7728.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:43Z"
+fetched_at: "2026-12-01T06:26:55Z"
 tags: ["news-research"]
 ---
 

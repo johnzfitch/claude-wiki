@@ -2,7 +2,7 @@
 title: "Manage plugins, skills, and connectors from one Plugins page | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-30T06:31:50Z"
+fetched_at: "2026-12-01T06:26:32Z"
 tags: ["connectors", "plugins", "safety", "skills"]
 ---
 

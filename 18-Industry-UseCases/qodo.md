@@ -2,7 +2,7 @@
 title: "Qodo Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/qodo"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:15Z"
+fetched_at: "2026-12-01T06:27:50Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 
@@ -81,6 +81,21 @@ Qodo’s vision extends beyond traditional AI pair programming to reimagining ho
 “Our focus moving forward is expanding how we ensure code quality—not just in newly generated code, but across the entire codebase, including legacy and existing systems,” explained Bikowsky.
 
 In the future, the company sees additional opportunities to leverage Claude for continuous validation of architectural patterns, automated refactoring at scale and proactive detection of quality risks before they reach production. “Claude’s ability to reason deeply and respect organizational constraints makes it a strong foundation for enterprise-grade development,” said Bikowsky. By putting code quality at the center of AI-assisted development, Qodo and Claude are ensuring that the future of software is both fast and reliable, proving that enterprises no longer need to choose between speed and quality.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

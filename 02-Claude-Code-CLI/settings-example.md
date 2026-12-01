@@ -2,8 +2,8 @@
 title: "Example settings files - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-example"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:48Z"
-last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
+fetched_at: "2026-12-01T06:25:51Z"
+last_modified: "Tue, 01 Dec 2026 05:22:28 GMT"
 tags: ["claude-code"]
 ---
 
@@ -151,7 +151,7 @@ Save this as `.claude/settings.json` at the top of the repository and commit it.
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh"
+            "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/block-rm.sh"
           }
         ]
       }
@@ -216,7 +216,7 @@ The same file with a comment above each key. Read it here; copy from the other t
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh"
+            "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/block-rm.sh"
           }
         ]
       }

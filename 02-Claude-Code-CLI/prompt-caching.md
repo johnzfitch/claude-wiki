@@ -2,8 +2,8 @@
 title: "How Claude Code uses prompt caching - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/prompt-caching"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:30Z"
-last_modified: "Wed, 25 Nov 2026 06:19:14 GMT"
+fetched_at: "2026-12-01T06:25:36Z"
+last_modified: "Tue, 01 Dec 2026 04:42:30 GMT"
 tags: ["agents", "claude-code", "prompting", "subagents"]
 ---
 
@@ -126,7 +126,7 @@ On most models, changing the [effort level](model-config.md#adjust-effort-level)
 [Fast mode](fast-mode.md) and standard speed keep separate caches, so after you turn fast mode on or off, the next request can’t use what the other speed cached. The first time you turn fast mode on in a conversation, the next request reads the whole conversation so far uncached at [fast mode rates](fast-mode.md#understand-the-cost-tradeoff). To keep that cost small, turn it on at the start of a session.
 
 - If you turn it on while Claude is working, that turn finishes at standard speed, and you pay for any uncached read on your next turn’s first request.
-- If your current model doesn’t support fast mode, running `/fast` also [switches your model](fast-mode.md#toggle-fast-mode). That [model switch](#switching-models) starts a fresh cache on its own from the next request in the running turn.
+- If running `/fast` also [switches your model](fast-mode.md#toggle-fast-mode), that [model switch](#switching-models) starts a fresh cache on its own from the next request in the running turn.
 
 Each later toggle reads uncached whatever the speed you switch to doesn’t have cached. Speed changes Claude Code makes on its own, such as the [fallback to standard speed](fast-mode.md#handle-rate-limits) after a rate limit and the return to fast mode later, count as toggles too.
 

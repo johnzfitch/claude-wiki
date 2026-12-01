@@ -2,14 +2,18 @@
 title: "How can I create and manage projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-30T06:31:46Z"
+fetched_at: "2026-12-01T06:26:24Z"
 tags: ["safety"]
 ---
 
 # How can I create and manage projects?
 
+Updated today
+
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
+
+This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**.
 
 ## How to create a project
 
@@ -17,7 +21,7 @@ Projects are available to all users, including those with free Claude accounts. 
 
 2.  Click "+ New Project" in the upper right corner.
 
-3.  Give your project a name and description (note that Claude will not have access to these details).
+3.  Give your project a name and description (note that Claude will not have access to these details). If you see **Project coordinator**, turn it off to create a classic project.
 
 4.  If you are on a Team or Enterprise plan, choose the visibility settings:
 
@@ -25,7 +29,7 @@ Projects are available to all users, including those with free Claude accounts. 
 
     - **Share with your broader organization:** Everyone in your organization can view and use this project (where enabled by administrators).
 
-5.  If you're on an Enterprise plan and your organization requires project tags (beta), set a value for each required tag. See **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
+5.  If you're on an Enterprise plan and your organization requires project tags (beta), set a value for each required tag. See **[Track spend by cost code with project tags](../15-Claude-AI-Features/track-spend-by-project-with-tags.md)**. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
 
 Once your project is set up, you can initiate chats with Claude within the project.
 
@@ -57,7 +61,7 @@ You'll find the project knowledge base on the right side of your project's main 
 
 ## Share projects
 
-If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing#h_d5a68ef397)** for what to expect.
+If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing#h_d5a68ef397)** for what to expect. The new version of projects (beta) can't be shared.
 
 ### To share a project
 
@@ -132,7 +136,7 @@ Each project has its own memory. While working in a project, Claude uses the pro
 
 You can turn memory off for a single chat, inside or outside a project, by turning off "Memory" in the "+" menu before you send your first message. A project chat started this way doesn't use or add to the project's memory.
 
-Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_82126ebcc9)**
+Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](../15-Claude-AI-Features/use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_82126ebcc9)**
 
 ------------------------------------------------------------------------
 

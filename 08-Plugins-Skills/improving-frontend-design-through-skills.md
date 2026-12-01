@@ -2,7 +2,7 @@
 title: "Improving frontend design through Skills | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/improving-frontend-design-through-skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-30T06:30:42Z"
+fetched_at: "2026-12-01T06:25:23Z"
 tags: ["plugins", "prompting", "skills"]
 ---
 
@@ -215,6 +215,16 @@ Start using Skills with Claude to build more powerful applications today.
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleNov 25, 2026
+
+### Migrating our Messages API to Rust
+
+How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
+
+Claude Platform
+
+(opens in new tab)[](https://www.claude.com/resources/articles/enterprise-guide-to-securing-coding-agents)
+
 ArticleNov 23, 2026
 
 ### The enterprise guide to securing coding agents
@@ -242,12 +252,4 @@ How end-to-end, property and differential tests let coding agents verify their w
 
 Claude Code
 
-(opens in new tab)[](https://www.claude.com/resources/articles/building-always-on-agents)
-
-ArticleNov 13, 2026
-
-### Building always-on agents
-
-Always-on agents run indefinitely, deciding how and when to act across many sessions. This guide walks through their core primitives and how they fit together.
-
-Claude Platform
+(opens in new tab)

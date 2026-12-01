@@ -6409,6 +6409,3934 @@ Configuration override for the write tool.
 
 ---
 
+## List Review Cases - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance/review/cases/list
+Path: 04-API-Reference/Endpoints/beta-compliance-review-cases-list.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [Compliance](https://platform.claude.com/docs/en/api/http/beta/compliance)
+4.  [Review](https://platform.claude.com/docs/en/api/http/beta/compliance/review)
+5.  [Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases)
+
+# List Review Cases
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+GET/v1/compliance/review/cases
+
+List the review cases of every organization that the API key can reach, newest first by default. Both open and closed cases are returned unless `status` is set.
+
+To sync, store the largest `updated_at` you have read, and send it as the at-or-after filter on `updated_at`, sorted by `updated_at` ascending. That finds new cases, newly closed cases, and cases with a new notice. Read every page, match results by `id`, and store the new largest value after the last page.
+
+A request with the `anthropic-user-profile-id` header and no `user_profile_id` parameter returns a 400 error.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+##### Query parameters
+
+
+
+"created_at\[gt\]": optional string
+
+
+
+Return only cases whose `created_at` is after this time.
+
+formatdate-time
+
+
+
+"created_at\[gte\]": optional string
+
+
+
+Return only cases whose `created_at` is at or after this time.
+
+formatdate-time
+
+
+
+"created_at\[lt\]": optional string
+
+
+
+Return only cases whose `created_at` is before this time.
+
+formatdate-time
+
+
+
+"created_at\[lte\]": optional string
+
+
+
+Return only cases whose `created_at` is at or before this time.
+
+formatdate-time
+
+
+
+limit: optional number
+
+
+
+Number of cases to return per page, between 1 and 100. Defaults to 20.
+
+formatint32
+
+
+
+order: optional [BetaComplianceReviewOrder](https://platform.claude.com/docs/en/api/http/beta/compliance/review#beta_compliance_review_order)
+
+
+
+Sort direction, by `order_by` and then by `id`. Defaults to `desc`.
+
+One of the following:
+
+"asc"
+
+
+
+Oldest first.
+
+"desc"
+
+
+
+Newest first.
+
+
+
+order_by: optional [BetaComplianceReviewCaseOrderBy](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_case_order_by)
+
+
+
+The field to sort by. Defaults to `created_at`.
+
+One of the following:
+
+"created_at"
+
+
+
+Sort by when Anthropic sent the case.
+
+"updated_at"
+
+
+
+Sort by when the case last changed.
+
+page: optional string
+
+
+
+Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it.
+
+
+
+status: optional [BetaComplianceReviewCaseStatusFilter](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_case_status_filter)
+
+
+
+Return only cases with this status. Leave it out to get both open and closed cases.
+
+One of the following:
+
+"open"
+
+
+
+Cases that Anthropic is waiting for a response to.
+
+"closed"
+
+
+
+Cases that Anthropic has stopped waiting on.
+
+
+
+"updated_at\[gt\]": optional string
+
+
+
+Return only cases whose `updated_at` is after this time.
+
+formatdate-time
+
+
+
+"updated_at\[gte\]": optional string
+
+
+
+Return cases whose `updated_at` is at or after this time. Cases slightly older than this time are also returned, so that a sync misses no change.
+
+formatdate-time
+
+
+
+"updated_at\[lt\]": optional string
+
+
+
+Return only cases whose `updated_at` is before this time.
+
+formatdate-time
+
+
+
+"updated_at\[lte\]": optional string
+
+
+
+Return only cases whose `updated_at` is at or before this time.
+
+formatdate-time
+
+user_profile_id: optional string
+
+
+
+Return only cases where a message's `user_profile_id` is this ID, including cases that also have messages of other user profiles. A case stops matching once its messages' `user_profile_id` is null. An ID that matches no reachable case returns no cases. A request that sends the `anthropic-user-profile-id` header without this parameter returns a 400 error.
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](versioning.md).
+
+
+
+"anthropic-beta": optional array of [AnthropicBeta](platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+Optional header to specify the beta version(s) you want to use.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+##### Returns
+
+
+
+data: array of [BetaComplianceReviewCase](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_case) { type: "compliance_review_case", id, created_at, 7 more }
+
+
+
+The cases on this page.
+
+type: "compliance_review_case"
+
+
+
+The object type, always `compliance_review_case`.
+
+id: string
+
+
+
+The unique ID of the case (`rvc_...`).
+
+
+
+created_at: string
+
+
+
+When Anthropic sent the case. The time you have to respond starts here.
+
+formatdate-time
+
+
+
+enforcement_action: [BetaComplianceReviewEnforcementAction](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_enforcement_action) { type } or null
+
+
+
+The action that Anthropic took before it sent the case. Null when it took none.
+
+type: string
+
+
+
+The kind of action. New values can appear, so accept a value that you don't know.
+
+organization_id: string
+
+
+
+The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+
+
+policy_categories: array of [BetaComplianceReviewPolicyCategory](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_policy_category)
+
+
+
+Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+One of the following:
+
+"cyber"
+
+
+
+"bio"
+
+
+
+"chem"
+
+
+
+"radnuc"
+
+
+
+"cgw"
+
+
+
+"mgw"
+
+
+
+"io"
+
+
+
+"fraud"
+
+
+
+"violent_extremism"
+
+
+
+"surveillance"
+
+
+
+"human_exploitation"
+
+
+
+"self_harm"
+
+
+
+"adult_content"
+
+
+
+"reasoning_extraction"
+
+
+
+"frontier_llm"
+
+
+
+"compromised_key"
+
+
+
+"benign"
+
+
+
+"other"
+
+
+
+"undetermined"
+
+
+
+
+
+status: [BetaComplianceReviewCaseStatus](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_case_status)
+
+
+
+Whether Anthropic is still waiting for a response.
+
+One of the following:
+
+
+
+transcripts: array of [BetaComplianceReviewTranscript](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_transcript) { item_id, user_profile_id }
+
+
+
+The flagged messages. There is at least one, and the list isn't paginated.
+
+item_id: string
+
+
+
+The ID of the flagged message.
+
+user_profile_id: string or null
+
+
+
+The ID of the user profile that the message belongs to. Null when the message belongs to none, or when the profile can no longer be looked up.
+
+
+
+updated_at: string
+
+
+
+When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+formatdate-time
+
+workspace_id: string or null
+
+
+
+The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+next_page: string or null
+
+
+
+Cursor for the next page. Null on the last page. A page can be short or empty while this is set.
+
+List Review Cases
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/compliance/review/cases \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "enforcement_action": {
+        "type": "type"
+      },
+      "organization_id": "organization_id",
+      "policy_categories": [
+        "cyber"
+      ],
+      "status": {
+        "type": "open"
+      },
+      "transcripts": [
+        {
+          "item_id": "item_id",
+          "user_profile_id": "user_profile_id"
+        }
+      ],
+      "type": "compliance_review_case",
+      "updated_at": "2019-12-27T18:11:19.117Z",
+      "workspace_id": "workspace_id"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+##### Returns Examples
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "enforcement_action": {
+        "type": "type"
+      },
+      "organization_id": "organization_id",
+      "policy_categories": [
+        "cyber"
+      ],
+      "status": {
+        "type": "open"
+      },
+      "transcripts": [
+        {
+          "item_id": "item_id",
+          "user_profile_id": "user_profile_id"
+        }
+      ],
+      "type": "compliance_review_case",
+      "updated_at": "2019-12-27T18:11:19.117Z",
+      "workspace_id": "workspace_id"
+
+---
+
+## Respond to Review Case - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance/review/cases/respond
+Path: 04-API-Reference/Endpoints/beta-compliance-review-cases-respond.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [Compliance](https://platform.claude.com/docs/en/api/http/beta/compliance)
+4.  [Review](https://platform.claude.com/docs/en/api/http/beta/compliance/review)
+5.  [Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases)
+
+# Respond to Review Case
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+POST/v1/compliance/review/cases/{case_id}/respond
+
+Send your conclusion on a review case. A response closes the case, and a closed case can't be reopened.
+
+Only the first response counts. A request is safe to send again: if the closed case has a response with the same field values, in any list order, the API returns 200 and changes nothing. If the closed case has a different response, or none, the API returns a 400 with `case_closed` in `error.details.error_code`.
+
+If your end customer reviews this case instead of you, the API returns a 403 with `case_reviewed_by_end_customer` in `error.details.error_code`.
+
+An Admin API key with the `write:compliance_review_cases` scope can call this endpoint.
+
+##### Path parameters
+
+case_id: string
+
+
+
+The ID of the case (`rvc_...`).
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](versioning.md).
+
+
+
+"anthropic-beta": optional array of [AnthropicBeta](platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+Optional header to specify the beta version(s) you want to use.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+##### Body
+
+
+
+determination: [BetaComplianceReviewDetermination](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_determination)
+
+
+
+Your conclusion on the case as a whole. Anthropic doesn't check it against `verdicts`.
+
+One of the following:
+
+"violation"
+
+
+
+The messages violated a policy.
+
+"no_violation"
+
+
+
+The messages violated no policy.
+
+
+
+policy_categories: optional array of [BetaComplianceReviewViolatedPolicyCategory](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_violated_policy_category)
+
+
+
+The policy categories that you found were violated. Send one to four with `violation`, and none with `no_violation`. They need not match the case's own. Each value is one of `cyber`, `bio`, `chem`, `radnuc` (radiological or nuclear weapons), `cgw` (conventional weapons), `mgw` (military-grade weapons systems), `io` (influence operations), `fraud`, `violent_extremism`, `surveillance`, `human_exploitation`, `self_harm`, `adult_content`, `reasoning_extraction`, `frontier_llm` (use of the model to accelerate frontier AI research and development in restricted ways), `compromised_key` or `other`, and can appear once.
+
+One of the following:
+
+"cyber"
+
+
+
+"bio"
+
+
+
+"chem"
+
+
+
+"radnuc"
+
+
+
+"cgw"
+
+
+
+"mgw"
+
+
+
+"io"
+
+
+
+"fraud"
+
+
+
+"violent_extremism"
+
+
+
+"surveillance"
+
+
+
+"human_exploitation"
+
+
+
+"self_harm"
+
+
+
+"adult_content"
+
+
+
+"reasoning_extraction"
+
+
+
+"frontier_llm"
+
+
+
+"compromised_key"
+
+
+
+"other"
+
+
+
+
+
+verdicts: optional array of [BetaComplianceReviewVerdictParam](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_verdict_param) { determination, item_id, policy_category }
+
+
+
+Your conclusions on individual messages of the case. They need not cover every message, and each `item_id` can appear once.
+
+
+
+determination: [BetaComplianceReviewDetermination](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_determination)
+
+
+
+Your conclusion on this message.
+
+One of the following:
+
+"violation"
+
+
+
+The messages violated a policy.
+
+"no_violation"
+
+
+
+The messages violated no policy.
+
+item_id: string
+
+
+
+The `item_id` of one of the case's `transcripts`.
+
+
+
+policy_category: optional [BetaComplianceReviewViolatedPolicyCategory](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_violated_policy_category) or null
+
+
+
+The policy category that this message violated, from the values that the request's `policy_categories` accepts. Optional with `violation`. Leave it out with `no_violation`.
+
+One of the following:
+
+"cyber"
+
+
+
+"bio"
+
+
+
+"chem"
+
+
+
+"radnuc"
+
+
+
+"cgw"
+
+
+
+"mgw"
+
+
+
+"io"
+
+
+
+"fraud"
+
+
+
+"violent_extremism"
+
+
+
+"surveillance"
+
+
+
+"human_exploitation"
+
+
+
+"self_harm"
+
+
+
+"adult_content"
+
+
+
+"reasoning_extraction"
+
+
+
+"frontier_llm"
+
+
+
+"compromised_key"
+
+
+
+"other"
+
+
+
+##### Returns
+
+
+
+BetaComplianceReviewCase object{ type: "compliance_review_case", id, created_at, 7 more }
+
+
+
+A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content.
+
+Respond to Review Case
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d '{
+          "determination": "no_violation"
+        }'
+```
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+##### Returns Examples
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+
+---
+
+## Get Review Case - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance/review/cases/retrieve
+Path: 04-API-Reference/Endpoints/beta-compliance-review-cases-retrieve.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [Compliance](https://platform.claude.com/docs/en/api/http/beta/compliance)
+4.  [Review](https://platform.claude.com/docs/en/api/http/beta/compliance/review)
+5.  [Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases)
+
+# Get Review Case
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+GET/v1/compliance/review/cases/{case_id}
+
+Read one review case.
+
+A case that the API key can't reach, or that Anthropic hasn't sent, returns the same 404 as a case that doesn't exist.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+##### Path parameters
+
+case_id: string
+
+
+
+The ID of the case (`rvc_...`).
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](versioning.md).
+
+
+
+"anthropic-beta": optional array of [AnthropicBeta](platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+Optional header to specify the beta version(s) you want to use.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+##### Returns
+
+
+
+BetaComplianceReviewCase object{ type: "compliance_review_case", id, created_at, 7 more }
+
+
+
+A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content.
+
+Get Review Case
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+##### Returns Examples
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+
+---
+
+## Cases - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance/review/cases
+Path: 04-API-Reference/Endpoints/beta-compliance-review-cases.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [Compliance](https://platform.claude.com/docs/en/api/http/beta/compliance)
+4.  [Review](https://platform.claude.com/docs/en/api/http/beta/compliance/review)
+
+# Cases
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+##### [List Review Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/list)
+
+GET/v1/compliance/review/cases
+
+List the review cases of every organization that the API key can reach, newest first by default. Both open and closed cases are returned unless `status` is set.
+
+##### [Get Review Case](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/retrieve)
+
+GET/v1/compliance/review/cases/{case_id}
+
+Read one review case.
+
+##### [Respond to Review Case](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/respond)
+
+POST/v1/compliance/review/cases/{case_id}/respond
+
+Send your conclusion on a review case. A response closes the case, and a closed case can't be reopened.
+
+##### Models
+
+
+
+BetaComplianceReviewCase object{ type: "compliance_review_case", id, created_at, 7 more }
+
+
+
+A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content.
+
+
+
+BetaComplianceReviewCaseCloseReason object{ type }
+
+
+
+Why a review case closed.
+
+
+
+type: "responded" or "window_ended" or "ended_by_anthropic"
+
+
+
+`responded` means that Anthropic recorded a response. `window_ended` means that the time to respond ended with no response. `ended_by_anthropic` means that Anthropic ended the case before that time was over. New values can appear, so accept a value that you don't know.
+
+One of the following:
+
+"responded"
+
+
+
+"window_ended"
+
+
+
+"ended_by_anthropic"
+
+
+
+
+
+BetaComplianceReviewCaseClosed object{ type: "closed", reason }
+
+
+
+Anthropic has stopped waiting for a response. A closed case stays closed.
+
+type: "closed"
+
+
+
+
+
+reason: [BetaComplianceReviewCaseCloseReason](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_case_close_reason) { type }
+
+
+
+Why the case closed. It doesn't change afterwards.
+
+
+
+type: "responded" or "window_ended" or "ended_by_anthropic"
+
+
+
+`responded` means that Anthropic recorded a response. `window_ended` means that the time to respond ended with no response. `ended_by_anthropic` means that Anthropic ended the case before that time was over. New values can appear, so accept a value that you don't know.
+
+One of the following:
+
+"responded"
+
+
+
+"window_ended"
+
+
+
+"ended_by_anthropic"
+
+
+
+
+
+BetaComplianceReviewCaseOpen object{ type: "open" }
+
+
+
+Anthropic is waiting for a response to the case.
+
+type: "open"
+
+
+
+
+
+BetaComplianceReviewCaseOrderBy = "created_at" or "updated_at"
+
+
+
+The field that a list of review cases is sorted by: `created_at` or `updated_at`.
+
+One of the following:
+
+"created_at"
+
+
+
+Sort by when Anthropic sent the case.
+
+"updated_at"
+
+
+
+Sort by when the case last changed.
+
+
+
+BetaComplianceReviewCaseStatus = [BetaComplianceReviewCaseOpen](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_case_open) or [BetaComplianceReviewCaseClosed](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases#beta_compliance_review_case_closed)
+
+
+
+The status of a review case.
+
+One of the following:
+
+
+
+BetaComplianceReviewCaseStatusFilter = "open" or "closed"
+
+
+
+A review case status to filter by: `open` or `closed`.
+
+One of the following:
+
+"open"
+
+
+
+Cases that Anthropic is waiting for a response to.
+
+"closed"
+
+
+
+Cases that Anthropic has stopped waiting on.
+
+
+
+BetaComplianceReviewDetermination = "violation" or "no_violation"
+
+
+
+A conclusion on flagged messages: `violation` or `no_violation`.
+
+One of the following:
+
+"violation"
+
+
+
+The messages violated a policy.
+
+"no_violation"
+
+
+
+The messages violated no policy.
+
+
+
+BetaComplianceReviewEnforcementAction object{ type }
+
+
+
+An action that Anthropic took on the flagged traffic.
+
+type: string
+
+
+
+The kind of action. New values can appear, so accept a value that you don't know.
+
+
+
+BetaComplianceReviewPolicyCategory = "cyber" or "bio" or "chem" or 16 more
+
+
+
+One of the following:
+
+"cyber"
+
+
+
+"bio"
+
+
+
+"chem"
+
+
+
+"radnuc"
+
+
+
+"cgw"
+
+
+
+"mgw"
+
+
+
+"io"
+
+
+
+"fraud"
+
+
+
+"violent_extremism"
+
+
+
+"surveillance"
+
+
+
+"human_exploitation"
+
+
+
+"self_harm"
+
+
+
+"adult_content"
+
+
+
+"reasoning_extraction"
+
+
+
+"frontier_llm"
+
+
+
+"compromised_key"
+
+
+
+"benign"
+
+
+
+"other"
+
+
+
+"undetermined"
+
+
+
+
+
+BetaComplianceReviewTranscript object{ item_id, user_profile_id }
+
+
+
+One flagged message of a review case.
+
+item_id: string
+
+
+
+The ID of the flagged message.
+
+user_profile_id: string or null
+
+
+
+The ID of the user profile that the message belongs to. Null when the message belongs to none, or when the profile can no longer be looked up.
+
+
+
+BetaComplianceReviewVerdictParam object{ determination, item_id, policy_category }
+
+
+
+Your conclusion on one message of a review case.
+
+
+
+BetaComplianceReviewViolatedPolicyCategory = "cyber" or "bio" or "chem" or 14 more
+
+---
+
+## Get Review Item - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance/review/items/retrieve
+Path: 04-API-Reference/Endpoints/beta-compliance-review-items-retrieve.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [Compliance](https://platform.claude.com/docs/en/api/http/beta/compliance)
+4.  [Review](https://platform.claude.com/docs/en/api/http/beta/compliance/review)
+5.  [Items](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items)
+
+# Get Review Item
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+GET/v1/compliance/review/items/{item_id}
+
+Read one message that Anthropic flagged for your organization to review, with its request and response.
+
+A message that the API key can't read, or that isn't flagged, returns the same 404 as one that doesn't exist. For a message recorded with a user profile, send that profile's ID in the `anthropic-user-profile-id` header. A flagged message can also return 404 if it belongs to another organization than the key's own, or to your end customer's user profile or Workspace.
+
+If your encryption key or storage bucket refuses the read, the API returns a 400 with `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed` in `error.details.error_code`.
+
+The API key must have the `read:compliance_review_items`, `read:compliance_user_data` or `read:org_audit` scope. A key of an organization with no parent organization must have `read:compliance_review_items`.
+
+##### Path parameters
+
+item_id: string
+
+
+
+The ID of the item. For a message, its ID as the client received it or as a review case lists it, such as `msg_...`.
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](versioning.md).
+
+
+
+"anthropic-beta": optional array of [AnthropicBeta](platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+Optional header to specify the beta version(s) you want to use.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+"anthropic-user-profile-id": optional string
+
+
+
+The ID of the user profile that the message was recorded with (`uprof_...`). Send it for a message recorded with a user profile, and leave it out for a message recorded with none.
+
+##### Returns
+
+
+
+BetaComplianceReviewItem object{ type: "compliance_review_item", id, actor, 7 more }
+
+
+
+One stored item that the organization it belongs to can read for review.
+
+Get Review Item
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "id": "id",
+  "actor": {
+    "email_address": "email_address",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "content_expires_at": "2019-12-27T18:11:19.117Z",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "details": {
+    "content": {
+      "request": {
+        "foo": "bar"
+      },
+      "response": {
+        "id": "msg_013Zva2CMHLNnXjNJJKqJ2EF",
+        "container": {
+          "id": "container_011CpZohnwH4vuy7gazohgSP",
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "skills": [
+            {
+              "skill_id": "pdf",
+              "type": "anthropic",
+              "version": "latest"
+            }
+          ]
+        },
+        "content": [
+          {
+            "citations": null,
+            "text": "Hi! My name is Claude.",
+            "type": "text"
+          }
+        ],
+        "context_management": {
+          "applied_edits": [
+            {
+              "cleared_input_tokens": 0,
+              "cleared_tool_uses": 0,
+              "type": "clear_tool_uses_20250919"
+            }
+          ]
+        },
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 2051,
+          "cache_read_input_tokens": 2051,
+          "fallback_credit": {
+            "status": {
+              "type": "redeemed"
+            }
+          },
+          "inference_geo": "global",
+          "input_tokens": 2095,
+          "iterations": [
+            {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 0,
+              "model": "claude-fable-5-2",
+              "output_tokens": 0,
+              "type": "message"
+            }
+          ],
+          "output_tokens": 503,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_fetch_requests": 2,
+            "web_search_requests": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "input_transformations": [
+          {
+            "path": "path",
+            "reason": "model_binding_mismatch",
+            "type": "thinking_dropped"
+          }
+        ]
+      },
+      "type": "create_message"
+    },
+    "content_unavailable_reason": {
+      "type": "not_captured"
+    },
+    "model": "model",
+    "type": "message"
+  },
+  "organization_id": "organization_id",
+  "read_reason": {
+    "type": "safeguards_review"
+  },
+  "type": "compliance_review_item",
+  "user_profile_id": "user_profile_id",
+  "workspace_id": "workspace_id"
+}
+```
+
+##### Returns Examples
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "id": "id",
+  "actor": {
+    "email_address": "email_address",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "content_expires_at": "2019-12-27T18:11:19.117Z",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "details": {
+    "content": {
+      "request": {
+        "foo": "bar"
+      },
+      "response": {
+        "id": "msg_013Zva2CMHLNnXjNJJKqJ2EF",
+        "container": {
+          "id": "container_011CpZohnwH4vuy7gazohgSP",
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "skills": [
+            {
+              "skill_id": "pdf",
+              "type": "anthropic",
+              "version": "latest"
+            }
+          ]
+        },
+        "content": [
+          {
+            "citations": null,
+            "text": "Hi! My name is Claude.",
+            "type": "text"
+          }
+        ],
+        "context_management": {
+          "applied_edits": [
+            {
+              "cleared_input_tokens": 0,
+              "cleared_tool_uses": 0,
+              "type": "clear_tool_uses_20250919"
+            }
+          ]
+        },
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 2051,
+          "cache_read_input_tokens": 2051,
+          "fallback_credit": {
+            "status": {
+              "type": "redeemed"
+            }
+          },
+          "inference_geo": "global",
+          "input_tokens": 2095,
+          "iterations": [
+            {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 0,
+              "model": "claude-fable-5-2",
+              "output_tokens": 0,
+              "type": "message"
+            }
+          ],
+          "output_tokens": 503,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_fetch_requests": 2,
+            "web_search_requests": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "input_transformations": [
+          {
+            "path": "path",
+            "reason": "model_binding_mismatch",
+            "type": "thinking_dropped"
+          }
+        ]
+      },
+      "type": "create_message"
+    },
+    "content_unavailable_reason": {
+      "type": "not_captured"
+    },
+    "model": "model",
+    "type": "message"
+  },
+  "organization_id": "organization_id",
+  "read_reason": {
+    "type": "safeguards_review"
+  },
+  "type": "compliance_review_item",
+  "user_profile_id": "user_profile_id",
+  "workspace_id": "workspace_id"
+
+---
+
+## Items - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance/review/items
+Path: 04-API-Reference/Endpoints/beta-compliance-review-items.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [Compliance](https://platform.claude.com/docs/en/api/http/beta/compliance)
+4.  [Review](https://platform.claude.com/docs/en/api/http/beta/compliance/review)
+
+# Items
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+##### [Get Review Item](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items/retrieve)
+
+GET/v1/compliance/review/items/{item_id}
+
+Read one message that Anthropic flagged for your organization to review, with its request and response.
+
+##### Models
+
+
+
+BetaComplianceReviewActor = [BetaComplianceReviewUserActor](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items#beta_compliance_review_user_actor) or [BetaComplianceReviewAPIActor](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items#beta_compliance_review_api_actor) or [BetaComplianceReviewServiceAccountActor](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items#beta_compliance_review_service_account_actor)
+
+
+
+Who sent a message.
+
+One of the following:
+
+
+
+BetaComplianceReviewAPIActor object{ type: "api_actor", api_key_id }
+
+
+
+An API key.
+
+type: "api_actor"
+
+
+
+api_key_id: string
+
+
+
+The ID of the API key (`apikey_...`).
+
+
+
+BetaComplianceReviewContentNotCaptured object{ type: "not_captured" }
+
+
+
+No copy of the message was stored.
+
+type: "not_captured"
+
+
+
+
+
+BetaComplianceReviewContentUnavailableReason = [BetaComplianceReviewContentNotCaptured](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items#beta_compliance_review_content_not_captured) or [BetaComplianceReviewStoredCopyUnavailable](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items#beta_compliance_review_stored_copy_unavailable)
+
+
+
+Why a message's content isn't returned.
+
+One of the following:
+
+
+
+BetaComplianceReviewContentNotCaptured object{ type: "not_captured" }
+
+
+
+No copy of the message was stored.
+
+type: "not_captured"
+
+
+
+
+
+BetaComplianceReviewStoredCopyUnavailable object{ type: "stored_copy_unavailable" }
+
+
+
+A copy of the message was stored and can't be returned.
+
+type: "stored_copy_unavailable"
+
+
+
+
+
+BetaComplianceReviewCreateMessageContent object{ type: "create_message", request, response }
+
+
+
+A request to create a message, and its response.
+
+type: "create_message"
+
+
+
+request: map\[unknown\]
+
+
+
+The `POST /v1/messages` request body, without thinking blocks or unpublished fields. For a user's message from an Anthropic app, such as Claude Code, `system` is a placeholder.
+
+
+
+response: [BetaMessage](platform-claude-com-http-beta-messages.md#beta_message) { type: "message", id, container, 10 more } or null
+
+
+
+The model's `Message`, without thinking blocks or unpublished fields. Null when no response was stored, for example because the client disconnected.
+
+
+
+BetaComplianceReviewItem object{ type: "compliance_review_item", id, actor, 7 more }
+
+
+
+One stored item that the organization it belongs to can read for review.
+
+
+
+BetaComplianceReviewItemDetails = [BetaComplianceReviewMessageDetails](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items#beta_compliance_review_message_details)
+
+
+
+What is particular to one kind of review item.
+
+One of the following:
+
+
+
+BetaComplianceReviewMessageDetails object{ type: "message", content, content_unavailable_reason, model }
+
+
+
+A message sent to Claude.
+
+
+
+BetaComplianceReviewMessageContent = [BetaComplianceReviewCreateMessageContent](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items#beta_compliance_review_create_message_content)
+
+
+
+The stored copy of one call.
+
+One of the following:
+
+
+
+BetaComplianceReviewCreateMessageContent object{ type: "create_message", request, response }
+
+
+
+A request to create a message, and its response.
+
+type: "create_message"
+
+
+
+request: map\[unknown\]
+
+
+
+The `POST /v1/messages` request body, without thinking blocks or unpublished fields. For a user's message from an Anthropic app, such as Claude Code, `system` is a placeholder.
+
+
+
+response: [BetaMessage](platform-claude-com-http-beta-messages.md#beta_message) { type: "message", id, container, 10 more } or null
+
+
+
+The model's `Message`, without thinking blocks or unpublished fields. Null when no response was stored, for example because the client disconnected.
+
+
+
+BetaComplianceReviewMessageDetails object{ type: "message", content, content_unavailable_reason, model }
+
+
+
+A message sent to Claude.
+
+
+
+BetaComplianceReviewReadReason = [BetaComplianceReviewSafeguardsReason](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items#beta_compliance_review_safeguards_reason)
+
+
+
+Why a review item is readable.
+
+One of the following:
+
+
+
+BetaComplianceReviewSafeguardsReason object{ type: "safeguards_review" }
+
+
+
+Anthropic flagged the item for your organization to review.
+
+type: "safeguards_review"
+
+
+
+
+
+BetaComplianceReviewSafeguardsReason object{ type: "safeguards_review" }
+
+
+
+Anthropic flagged the item for your organization to review.
+
+type: "safeguards_review"
+
+
+
+
+
+BetaComplianceReviewServiceAccountActor object{ type: "service_account_actor", service_account_id }
+
+
+
+A service account.
+
+type: "service_account_actor"
+
+
+
+service_account_id: string
+
+
+
+The ID of the service account (`svac_...`).
+
+
+
+BetaComplianceReviewStoredCopyUnavailable object{ type: "stored_copy_unavailable" }
+
+
+
+A copy of the message was stored and can't be returned.
+
+type: "stored_copy_unavailable"
+
+
+
+
+
+BetaComplianceReviewUserActor object{ type: "user_actor", email_address, user_id }
+
+
+
+A signed-in user.
+
+type: "user_actor"
+
+
+
+email_address: string or null
+
+
+
+The user's email address. Set only for a current member of an organization that the API key can read.
+
+user_id: string
+
+
+
+The ID of the user (`user_...`).
+
+---
+
+## List Review Notices - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance/review/notices/list
+Path: 04-API-Reference/Endpoints/beta-compliance-review-notices-list.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [Compliance](https://platform.claude.com/docs/en/api/http/beta/compliance)
+4.  [Review](https://platform.claude.com/docs/en/api/http/beta/compliance/review)
+5.  [Notices](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices)
+
+# List Review Notices
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+GET/v1/compliance/review/notices
+
+List Anthropic's notices to the organizations that the API key can reach, newest first by default. A notice is returned only if the API key can read every case in its `case_ids`.
+
+To poll, store the largest `created_at` you have read, and send it as the at-or-after filter on `created_at`. Read every page, match results by `id`, and store the new largest value after the last page.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+##### Query parameters
+
+case_id: optional string
+
+
+
+Return only notices whose `case_ids` include this case (`rvc_...`). A case that the API key can't read returns an empty list.
+
+
+
+"created_at\[gt\]": optional string
+
+
+
+Return only notices whose `created_at` is after this time.
+
+formatdate-time
+
+
+
+"created_at\[gte\]": optional string
+
+
+
+Return notices whose `created_at` is at or after this time. Notices slightly older than this time are also returned, so that a poll misses no notice.
+
+formatdate-time
+
+
+
+"created_at\[lt\]": optional string
+
+
+
+Return only notices whose `created_at` is before this time.
+
+formatdate-time
+
+
+
+"created_at\[lte\]": optional string
+
+
+
+Return only notices whose `created_at` is at or before this time.
+
+formatdate-time
+
+
+
+limit: optional number
+
+
+
+Number of notices to return per page, between 1 and 100. Defaults to 20.
+
+formatint32
+
+
+
+order: optional [BetaComplianceReviewOrder](https://platform.claude.com/docs/en/api/http/beta/compliance/review#beta_compliance_review_order)
+
+
+
+Sort direction, by `created_at` and then by `id`. Defaults to `desc`.
+
+One of the following:
+
+"asc"
+
+
+
+Oldest first.
+
+"desc"
+
+
+
+Newest first.
+
+page: optional string
+
+
+
+Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it.
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](versioning.md).
+
+
+
+"anthropic-beta": optional array of [AnthropicBeta](platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+Optional header to specify the beta version(s) you want to use.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+##### Returns
+
+
+
+data: array of [BetaComplianceReviewNotice](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices#beta_compliance_review_notice) { type: "compliance_review_notice", id, case_ids, 5 more }
+
+
+
+The notices on this page.
+
+type: "compliance_review_notice"
+
+
+
+The object type, always `compliance_review_notice`.
+
+id: string
+
+
+
+The unique ID of the notice (`rvn_...`).
+
+case_ids: array of string
+
+
+
+The IDs of the cases that the notice is about (`rvc_...`). Empty when the notice is about the whole organization.
+
+
+
+created_at: string
+
+
+
+When Anthropic sent the notice.
+
+formatdate-time
+
+
+
+kind: [BetaComplianceReviewNoticeKind](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices#beta_compliance_review_notice_kind) { type }
+
+
+
+What kind of notice this is.
+
+
+
+type: "response_requested" or "warning" or "question"
+
+
+
+`response_requested` asks you to respond to the cases in `case_ids`. For `warning` and `question`, `message` explains how to answer if an answer is needed. New values can appear, so accept a value that you don't know.
+
+One of the following:
+
+"response_requested"
+
+
+
+"warning"
+
+
+
+"question"
+
+
+
+message: string
+
+
+
+The text of the notice.
+
+organization_id: string
+
+
+
+The UUID of the organization that the notice is for.
+
+
+
+respond_by: string or null
+
+
+
+The time by which Anthropic asks for an answer. Null when there is no deadline. Missing it changes nothing on a case, and the time to respond to a case can end before it.
+
+formatdate-time
+
+next_page: string or null
+
+
+
+Cursor for the next page. Null on the last page.
+
+List Review Notices
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/compliance/review/notices \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "data": [
+    {
+      "id": "id",
+      "case_ids": [
+        "string"
+      ],
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "kind": {
+        "type": "response_requested"
+      },
+      "message": "message",
+      "organization_id": "organization_id",
+      "respond_by": "2019-12-27T18:11:19.117Z",
+      "type": "compliance_review_notice"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+##### Returns Examples
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "data": [
+    {
+      "id": "id",
+      "case_ids": [
+        "string"
+      ],
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "kind": {
+        "type": "response_requested"
+      },
+      "message": "message",
+      "organization_id": "organization_id",
+      "respond_by": "2019-12-27T18:11:19.117Z",
+      "type": "compliance_review_notice"
+
+---
+
+## Notices - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance/review/notices
+Path: 04-API-Reference/Endpoints/beta-compliance-review-notices.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [Compliance](https://platform.claude.com/docs/en/api/http/beta/compliance)
+4.  [Review](https://platform.claude.com/docs/en/api/http/beta/compliance/review)
+
+# Notices
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+##### [List Review Notices](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices/list)
+
+GET/v1/compliance/review/notices
+
+List Anthropic's notices to the organizations that the API key can reach, newest first by default. A notice is returned only if the API key can read every case in its `case_ids`.
+
+##### Models
+
+
+
+BetaComplianceReviewNotice object{ type: "compliance_review_notice", id, case_ids, 5 more }
+
+
+
+A message from Anthropic to an organization about its review cases or about the organization as a whole, such as a request to respond by a date, a warning, or a question. A notice doesn't change after Anthropic sends it.
+
+
+
+BetaComplianceReviewNoticeKind object{ type }
+
+
+
+The kind of a review notice.
+
+
+
+type: "response_requested" or "warning" or "question"
+
+
+
+`response_requested` asks you to respond to the cases in `case_ids`. For `warning` and `question`, `message` explains how to answer if an answer is needed. New values can appear, so accept a value that you don't know.
+
+---
+
+## Review - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance/review
+Path: 04-API-Reference/Endpoints/beta-compliance-review.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [Compliance](https://platform.claude.com/docs/en/api/http/beta/compliance)
+
+# Review
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+##### Models
+
+
+
+BetaComplianceReviewOrder = "asc" or "desc"
+
+
+
+A sort direction: `asc` or `desc`.
+
+One of the following:
+
+"asc"
+
+
+
+Oldest first.
+
+"desc"
+
+
+
+Newest first.
+
+#### Review[Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases)
+
+##### [List Review Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/list)
+
+GET/v1/compliance/review/cases
+
+List the review cases of every organization that the API key can reach, newest first by default. Both open and closed cases are returned unless `status` is set.
+
+##### [Get Review Case](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/retrieve)
+
+GET/v1/compliance/review/cases/{case_id}
+
+Read one review case.
+
+##### [Respond to Review Case](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/respond)
+
+POST/v1/compliance/review/cases/{case_id}/respond
+
+Send your conclusion on a review case. A response closes the case, and a closed case can't be reopened.
+
+#### Review[Notices](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices)
+
+##### [List Review Notices](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices/list)
+
+GET/v1/compliance/review/notices
+
+List Anthropic's notices to the organizations that the API key can reach, newest first by default. A notice is returned only if the API key can read every case in its `case_ids`.
+
+#### Review[Items](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items)
+
+##### [Get Review Item](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items/retrieve)
+
+GET/v1/compliance/review/items/{item_id}
+
+Read one message that Anthropic flagged for your organization to review, with its request and response.
+
+---
+
+## Compliance - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/compliance
+Path: 04-API-Reference/Endpoints/beta-compliance.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+
+# Compliance
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+#### ComplianceReview[Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases)
+
+##### [List Review Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/list)
+
+GET/v1/compliance/review/cases
+
+List the review cases of every organization that the API key can reach, newest first by default. Both open and closed cases are returned unless `status` is set.
+
+##### [Get Review Case](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/retrieve)
+
+GET/v1/compliance/review/cases/{case_id}
+
+Read one review case.
+
+##### [Respond to Review Case](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/respond)
+
+POST/v1/compliance/review/cases/{case_id}/respond
+
+Send your conclusion on a review case. A response closes the case, and a closed case can't be reopened.
+
+#### ComplianceReview[Notices](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices)
+
+##### [List Review Notices](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices/list)
+
+GET/v1/compliance/review/notices
+
+List Anthropic's notices to the organizations that the API key can reach, newest first by default. A notice is returned only if the API key can read every case in its `case_ids`.
+
+#### ComplianceReview[Items](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items)
+
+##### [Get Review Item](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items/retrieve)
+
+GET/v1/compliance/review/items/{item_id}
+
+Read one message that Anthropic flagged for your organization to review, with its request and response.
+
+---
+
 ## List Deployment Runs - Claude API Reference
 
 Source: https://platform.claude.com/docs/en/api/beta/deployment_runs/list
@@ -61889,6 +65817,1701 @@ Response 200
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
   "type": "user_profile_deleted"
+
+---
+
+## Get Google-Managed Data Controls - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/retrieve
+Path: 04-API-Reference/Endpoints/beta-user-profiles-providers-google-data-controls-retrieve.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [User Profiles](platform-claude-com-http-beta-user-profiles.md)
+4.  [Providers](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers)
+5.  [Google](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google)
+6.  [Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls)
+
+# Get Google-Managed Data Controls
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+GET/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+##### Path parameters
+
+user_profile_id: string
+
+
+
+The ID of the user profile whose Google-managed data controls to retrieve (`uprof_...`).
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](versioning.md).
+
+
+
+"anthropic-beta": optional array of [AnthropicBeta](platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"anthropic-workspace-id": optional string
+
+
+
+Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+##### Returns
+
+
+
+BetaGoogleManagedDataControls object{ type: "google_managed_data_controls", bucket_label_value, cmek, 3 more }
+
+
+
+A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+Get Google-Managed Data Controls
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/providers/google/data_controls \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: user-profiles-2026-09-04,google-managed-data-controls-2026-09-01' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
+##### Returns Examples
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+
+---
+
+## Update Google-Managed Data Controls - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/update
+Path: 04-API-Reference/Endpoints/beta-user-profiles-providers-google-data-controls-update.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [User Profiles](platform-claude-com-http-beta-user-profiles.md)
+4.  [Providers](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers)
+5.  [Google](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google)
+6.  [Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls)
+
+# Update Google-Managed Data Controls
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+POST/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+##### Path parameters
+
+user_profile_id: string
+
+
+
+The ID of the user profile whose Google-managed data controls to update (`uprof_...`).
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](versioning.md).
+
+
+
+"anthropic-beta": optional array of [AnthropicBeta](platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"anthropic-workspace-id": optional string
+
+
+
+Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+##### Body
+
+
+
+cmek: optional [BetaGoogleManagedCMEKControlParams](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_cmek_control_params)
+
+
+
+The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+One of the following:
+
+
+
+BetaGoogleManagedCMEKDisabledParams object{ type: "disabled" }
+
+
+
+Turns the control off and removes every region's key.
+
+type: "disabled"
+
+
+
+
+
+BetaGoogleManagedCMEKEnabledParams object{ type: "enabled", external_key_ids }
+
+
+
+Turns the control on, or changes its keys while it is on.
+
+type: "enabled"
+
+
+
+external_key_ids: optional map\[string\] or null
+
+
+
+The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key.
+
+
+
+storage: optional [BetaGoogleManagedStorageControlParams](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_storage_control_params)
+
+
+
+The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+One of the following:
+
+##### Returns
+
+
+
+BetaGoogleManagedDataControls object{ type: "google_managed_data_controls", bucket_label_value, cmek, 3 more }
+
+
+
+A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+Update Google-Managed Data Controls
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/providers/google/data_controls \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: user-profiles-2026-09-04,google-managed-data-controls-2026-09-01' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d '{
+          "cmek": {
+            "type": "enabled",
+            "external_key_ids": {
+              "us": "ekey_01SDCCSbTxrXDpWc1phhtcfK"
+            }
+          }
+        }'
+```
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
+##### Returns Examples
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+
+---
+
+## Data Controls - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls
+Path: 04-API-Reference/Endpoints/beta-user-profiles-providers-google-data-controls.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [User Profiles](platform-claude-com-http-beta-user-profiles.md)
+4.  [Providers](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers)
+5.  [Google](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google)
+
+# Data Controls
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+##### [Get Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/retrieve)
+
+GET/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+##### [Update Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/update)
+
+POST/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+##### Models
+
+
+
+BetaGoogleManagedBucketReference object{ bucket_name, project_number }
+
+
+
+A Cloud Storage bucket, named by the project that holds it and by its own name.
+
+bucket_name: string
+
+
+
+The bucket's Cloud Storage name.
+
+project_number: string
+
+
+
+The number of the Google Cloud project that holds the bucket, in decimal.
+
+
+
+BetaGoogleManagedCMEKControl = [BetaGoogleManagedCMEKDisabled](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_cmek_disabled) or [BetaGoogleManagedCMEKEnabled](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_cmek_enabled)
+
+
+
+The customer-managed encryption key control, discriminated by `type`.
+
+One of the following:
+
+
+
+BetaGoogleManagedCMEKControlParams = [BetaGoogleManagedCMEKDisabledParams](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_cmek_disabled_params) or [BetaGoogleManagedCMEKEnabledParams](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_cmek_enabled_params)
+
+
+
+How to set the `cmek` control, discriminated by `type`.
+
+One of the following:
+
+
+
+BetaGoogleManagedCMEKDisabledParams object{ type: "disabled" }
+
+
+
+Turns the control off and removes every region's key.
+
+type: "disabled"
+
+
+
+
+
+BetaGoogleManagedCMEKEnabledParams object{ type: "enabled", external_key_ids }
+
+
+
+Turns the control on, or changes its keys while it is on.
+
+type: "enabled"
+
+
+
+external_key_ids: optional map\[string\] or null
+
+
+
+The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key.
+
+
+
+BetaGoogleManagedCMEKDisabled object{ type: "disabled", retired_keys }
+
+
+
+The control is off and has no keys.
+
+type: "disabled"
+
+
+
+
+
+retired_keys: array of [BetaGoogleManagedRetiredKey](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_retired_key) { expires_at, external_key_id, region }
+
+
+
+Keys that a region has retired, earliest `expires_at` first.
+
+
+
+expires_at: string
+
+
+
+When this entry is removed, in RFC 3339 format.
+
+formatdate-time
+
+external_key_id: string
+
+
+
+The ID of the retired External Key (`ekey_...`).
+
+region: string
+
+
+
+The code of the region that retired the key.
+
+
+
+BetaGoogleManagedCMEKDisabledParams object{ type: "disabled" }
+
+
+
+Turns the control off and removes every region's key.
+
+type: "disabled"
+
+
+
+
+
+BetaGoogleManagedCMEKEnabled object{ type: "enabled", external_key_ids, retired_keys, status }
+
+
+
+The control is on and has a key for at least one region.
+
+
+
+BetaGoogleManagedCMEKEnabledParams object{ type: "enabled", external_key_ids }
+
+
+
+Turns the control on, or changes its keys while it is on.
+
+type: "enabled"
+
+
+
+external_key_ids: optional map\[string\] or null
+
+
+
+The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key.
+
+
+
+BetaGoogleManagedCMEKRegionActive object{ type: "active", effective_external_key_id, error, 2 more }
+
+
+
+The configured key passed validation, and the region applies it.
+
+type: "active"
+
+
+
+effective_external_key_id: string or null
+
+
+
+The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+error: string or null
+
+
+
+Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+
+
+last_checked_at: string or null
+
+
+
+When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+formatdate-time
+
+
+
+validated_at: string
+
+
+
+When the status last became `active`, in RFC 3339 format.
+
+formatdate-time
+
+
+
+BetaGoogleManagedCMEKRegionFailed object{ type: "failed", effective_external_key_id, error }
+
+
+
+The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+type: "failed"
+
+
+
+effective_external_key_id: string or null
+
+
+
+The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+error: string
+
+
+
+Why the region cannot use the configured key.
+
+
+
+BetaGoogleManagedCMEKRegionNotConfigured object{ type: "not_configured", effective_external_key_id }
+
+
+
+No key is set for this region.
+
+type: "not_configured"
+
+
+
+effective_external_key_id: string or null
+
+
+
+The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+
+
+BetaGoogleManagedCMEKRegionPending object{ type: "pending", effective_external_key_id, error }
+
+
+
+The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+type: "pending"
+
+
+
+effective_external_key_id: string or null
+
+
+
+The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+error: string or null
+
+
+
+Why the latest validation attempt failed. `null` when no attempt has failed.
+
+
+
+BetaGoogleManagedCMEKRegionStatus = [BetaGoogleManagedCMEKRegionNotConfigured](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_cmek_region_not_configured) or [BetaGoogleManagedCMEKRegionPending](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_cmek_region_pending) or [BetaGoogleManagedCMEKRegionActive](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_cmek_region_active) or 2 more
+
+
+
+One region's status for the `cmek` control, discriminated by `type`.
+
+One of the following:
+
+
+
+BetaGoogleManagedCMEKRegionSuspended object{ type: "suspended", effective_external_key_id }
+
+
+
+Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control.
+
+type: "suspended"
+
+
+
+effective_external_key_id: string or null
+
+
+
+The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+
+
+BetaGoogleManagedDataControls object{ type: "google_managed_data_controls", bucket_label_value, cmek, 3 more }
+
+
+
+A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+
+
+BetaGoogleManagedRetiredBucket object{ bucket_name, expires_at, project_number, region }
+
+
+
+A bucket that a region has retired. Until `expires_at`, keep the bucket and Anthropic's access to it as they were when the bucket passed verification.
+
+bucket_name: string
+
+
+
+The bucket's Cloud Storage name.
+
+
+
+expires_at: string
+
+
+
+When this entry is removed, in RFC 3339 format.
+
+formatdate-time
+
+project_number: string
+
+
+
+The number of the Google Cloud project that holds the bucket, in decimal.
+
+region: string
+
+
+
+The code of the region that retired the bucket.
+
+
+
+BetaGoogleManagedRetiredKey object{ expires_at, external_key_id, region }
+
+
+
+A key that a region has retired. Keep the key usable until `expires_at`.
+
+
+
+expires_at: string
+
+
+
+When this entry is removed, in RFC 3339 format.
+
+formatdate-time
+
+external_key_id: string
+
+
+
+The ID of the retired External Key (`ekey_...`).
+
+region: string
+
+
+
+The code of the region that retired the key.
+
+
+
+BetaGoogleManagedStorageBucket object{ bucket_name, kms_key_name, location, 2 more }
+
+
+
+The bucket configured for a region.
+
+bucket_name: string
+
+
+
+The bucket's Cloud Storage name.
+
+kms_key_name: string or null
+
+
+
+The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+location: string or null
+
+
+
+The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+project_id: string or null
+
+
+
+The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+project_number: string
+
+
+
+The number of the Google Cloud project that holds the bucket, in decimal.
+
+
+
+BetaGoogleManagedStorageControl = [BetaGoogleManagedStorageDisabled](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_storage_disabled) or [BetaGoogleManagedStorageEnabled](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_storage_enabled)
+
+
+
+The customer-owned storage control, discriminated by `type`.
+
+One of the following:
+
+
+
+BetaGoogleManagedStorageControlParams = [BetaGoogleManagedStorageDisabledParams](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_storage_disabled_params) or [BetaGoogleManagedStorageEnabledParams](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_storage_enabled_params)
+
+
+
+How to set the `storage` control, discriminated by `type`.
+
+One of the following:
+
+
+
+BetaGoogleManagedStorageDisabled object{ type: "disabled", retired_buckets }
+
+
+
+The control is off and has no buckets.
+
+type: "disabled"
+
+
+
+
+
+retired_buckets: array of [BetaGoogleManagedRetiredBucket](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_retired_bucket) { bucket_name, expires_at, project_number, region }
+
+
+
+Buckets that a region has retired, earliest `expires_at` first.
+
+bucket_name: string
+
+
+
+The bucket's Cloud Storage name.
+
+
+
+expires_at: string
+
+
+
+When this entry is removed, in RFC 3339 format.
+
+formatdate-time
+
+project_number: string
+
+
+
+The number of the Google Cloud project that holds the bucket, in decimal.
+
+region: string
+
+
+
+The code of the region that retired the bucket.
+
+
+
+BetaGoogleManagedStorageDisabledParams object{ type: "disabled" }
+
+
+
+Turns the control off and removes every region's bucket.
+
+type: "disabled"
+
+
+
+
+
+BetaGoogleManagedStorageEnabled object{ type: "enabled", buckets, retired_buckets, status }
+
+
+
+The control is on and has a bucket for at least one region.
+
+
+
+BetaGoogleManagedStorageEnabledParams object{ type: "enabled", buckets }
+
+
+
+Turns the control on, or changes its buckets while it is on.
+
+type: "enabled"
+
+
+
+
+
+buckets: optional map\[[BetaGoogleManagedBucketReference](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_bucket_reference) { bucket_name, project_number }\]
+
+
+
+The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket.
+
+bucket_name: string
+
+
+
+The bucket's Cloud Storage name.
+
+project_number: string
+
+
+
+The number of the Google Cloud project that holds the bucket, in decimal.
+
+
+
+BetaGoogleManagedStorageFailedCheck object{ check, message, role }
+
+
+
+One check that a verification attempt failed.
+
+
+
+BetaGoogleManagedStorageRegionActive object{ type: "active", effective_bucket, failed_checks, validated_at }
+
+
+
+The configured bucket passed verification, and the region applies it.
+
+
+
+BetaGoogleManagedStorageRegionFailed object{ type: "failed", effective_bucket, failed_checks }
+
+
+
+The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+
+
+BetaGoogleManagedStorageRegionNotConfigured object{ type: "not_configured", effective_bucket }
+
+
+
+No bucket is set for this region.
+
+type: "not_configured"
+
+
+
+
+
+effective_bucket: [BetaGoogleManagedBucketReference](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_bucket_reference) { bucket_name, project_number } or null
+
+
+
+The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+bucket_name: string
+
+
+
+The bucket's Cloud Storage name.
+
+project_number: string
+
+
+
+The number of the Google Cloud project that holds the bucket, in decimal.
+
+
+
+BetaGoogleManagedStorageRegionPending object{ type: "pending", effective_bucket, failed_checks }
+
+
+
+The region is verifying the configured bucket.
+
+
+
+BetaGoogleManagedStorageRegionStatus = [BetaGoogleManagedStorageRegionNotConfigured](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_storage_region_not_configured) or [BetaGoogleManagedStorageRegionPending](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_storage_region_pending) or [BetaGoogleManagedStorageRegionActive](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_storage_region_active) or 2 more
+
+
+
+One region's status for the `storage` control, discriminated by `type`.
+
+One of the following:
+
+
+
+BetaGoogleManagedStorageRegionSuspended object{ type: "suspended", effective_bucket }
+
+
+
+Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control.
+
+type: "suspended"
+
+
+
+
+
+effective_bucket: [BetaGoogleManagedBucketReference](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls#beta_google_managed_bucket_reference) { bucket_name, project_number } or null
+
+
+
+The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+bucket_name: string
+
+
+
+The bucket's Cloud Storage name.
+
+project_number: string
+
+
+
+The number of the Google Cloud project that holds the bucket, in decimal.
+
+---
+
+## Google - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google
+Path: 04-API-Reference/Endpoints/beta-user-profiles-providers-google.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [User Profiles](platform-claude-com-http-beta-user-profiles.md)
+4.  [Providers](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers)
+
+# Google
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+#### Google[Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls)
+
+##### [Get Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/retrieve)
+
+GET/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+##### [Update Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/update)
+
+POST/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+---
+
+## Providers - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/user_profiles/providers
+Path: 04-API-Reference/Endpoints/beta-user-profiles-providers.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](http.md)
+2.  [Beta](platform-claude-com-http-beta.md)
+3.  [User Profiles](platform-claude-com-http-beta-user-profiles.md)
+
+# Providers
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+#### ProvidersGoogle[Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls)
+
+##### [Get Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/retrieve)
+
+GET/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+##### [Update Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/update)
+
+POST/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
 
 ---
 

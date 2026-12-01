@@ -366,7 +366,7 @@ Enterprise customers can request access to Enterprise Frontier Safeguards by con
 
 Claude Fable 5.2 is available today on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure. Developers can [get started](../20-Models/about-claude-models-overview.md) with `claude-fable-5-2` on the Claude Platform.
 
-This week, we’re giving subscribers on eligible paid plans extra Fable usage. Plans and seats that include Fable models get one to three Fable resets based on how long they’ve subscribed, and Fable is included for up to 50% of weekly usage limits for Pro plans and standard seats on the Team plan. Learn more about the Fable 5.2 launch promotion [here](https://support.claude.com/en/articles/17506494).
+This week, we’re giving subscribers on eligible paid plans extra Fable usage. Plans and seats that include Fable models get one to three Fable resets based on how long they’ve subscribed, and Fable is included for up to 50% of weekly usage limits for Pro plans and standard seats on the Team plan. Learn more about the Fable 5.2 launch promotion [here](claude-fable-5-2-launch-offers-claude-help-center.md).
 
 Cybersecurity professionals can apply for access to Claude Mythos 5.2 through the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program). Claude Enterprise customers can also use [Claude Security](product-claude-security.md), powered by our full family of models, including Claude Mythos 5.2. Life sciences researchers can also [apply](https://claude.com/form/life-sciences-verification-program) for access through the [Life Sciences Verification Program](https://claude.com/form/life-sciences-verification-program).
 

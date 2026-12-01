@@ -2,13 +2,13 @@
 title: "API key best practices: keep your keys safe and secure | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:31:59Z"
+fetched_at: "2026-12-01T06:26:56Z"
 tags: ["api", "git", "github", "security"]
 ---
 
 # API key best practices: keep your keys safe and secure
 
-October 19, 2026
+Updated today
 
 
 API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account. Much like a credit card number, if someone obtains and uses your API key, they incur charges on your behalf. This article outlines best practices for managing API keys to ensure they remain secure and prevent unauthorized access and charges to your Claude Console account.
@@ -118,7 +118,7 @@ Anthropic has partnered directly with GitHub to provide an extra layer of protec
 
 - To prevent potential abuse, Anthropic automatically deactivates the exposed API key.
 
-- The affected user receives a detailed email notification from Anthropic about the incident.
+- The affected user receives a detailed email notification from Anthropic about the incident. If you get this email, delete that key instead of turning it back on, create a new one, and update any apps that used it.
 
 ## What should I do if I suspect my API key has been compromised?
 

@@ -2,8 +2,8 @@
 title: "Run agents in parallel - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agents"
 category: "09-Agents-Patterns"
-fetched_at: "2026-11-13T06:34:50Z"
-last_modified: "Fri, 13 Nov 2026 06:15:34 GMT"
+fetched_at: "2026-12-01T06:25:38Z"
+last_modified: "Tue, 01 Dec 2026 04:42:54 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -32,7 +32,7 @@ Claude Code has five ways to work on several tasks at once: [subagents](sub-agen
 | [Subagents](sub-agents.md) | Delegated workers inside one session that do a side task in their own context and return a summary | A side task would flood your main conversation with search results, logs, or file contents you won’t reference again |
 | [Agent view](agent-view.md) | One screen to dispatch and monitor sessions running in the background, opened with `claude agents`. Research preview | You have several independent tasks and want to hand them off, check status at a glance, and step in only when one needs you |
 | [Agent teams](agent-teams.md) | Multiple coordinated sessions with a shared task list and inter-agent messaging, managed by a lead. Experimental and disabled by default | You want Claude to split a project into pieces, assign them, and keep the workers in sync |
-| [Projects](../02-Claude-Code-CLI/claude-projects.md) | One ongoing conversation at claude.ai/code or in the desktop app. Claude starts parallel sessions called threads, in the cloud or, when you ask, on your computer through Remote Control. It gives each one the project’s instructions and shows you which ones need you. Public beta on Pro, Max, and Ultra | The work spans many tasks over days or weeks, should keep running when your machine is off, and you’d rather describe it once than dispatch and track each session |
+| [Projects](../02-Claude-Code-CLI/claude-projects.md) | One ongoing conversation at claude.ai/code or in the desktop app. Claude starts parallel sessions called threads, gives each one the project’s instructions, and shows you which ones need you. Threads run in the cloud, or on your computer through Remote Control when you ask. Public beta on Pro, Max, Ultra, Team, and Enterprise | The work spans many tasks over days or weeks, should keep running when your machine is off, and you’d rather describe it once than dispatch and track each session |
 | [Dynamic workflows](../02-Claude-Code-CLI/workflows.md) | A script that runs many subagents and cross-checks their results, for work too big to coordinate one turn at a time or that needs more than a single pass | A job outgrows a handful of subagents, or you want findings verified against each other: a codebase-wide audit, a 500-file migration, cross-checked research, or a plan drafted from several angles |
 
 In every approach the workers are Claude sessions. To involve a different tool, expose it to Claude as an [MCP server](../06-MCP-Tools/General/mcp.md). Three more tools support this work without being a way to run agents themselves:
@@ -49,10 +49,7 @@ A few other features run Claude without you driving each step, but they solve a 
 
 Running several sessions or subagents at once multiplies token usage. See [Costs](../17-Billing-Plans/costs.md) for usage and rate limit details.
 
-
-[​](#choose-an-approach)
-
-Choose an approach
+## [](#choose-an-approach)Choose an approach
 
 The right approach depends on who coordinates the work, whether the workers need to communicate, and whether they edit the same files:
 
@@ -64,10 +61,7 @@ The right approach depends on who coordinates the work, whether the workers need
 - **Do the workers need to talk to each other?** Claude can pass findings with [cross-session messaging](../02-Claude-Code-CLI/cross-session-messaging.md) between sessions you run yourself, including the sessions you dispatch from agent view. Subagents report results back to the conversation that spawned them, and agent view sessions report results only to you. Teammates in an agent team message each other directly and, when they [have the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability), share a task list.
 - **Do the tasks touch the same files?** Isolate the work with [worktrees](../02-Claude-Code-CLI/worktrees.md). Subagents and sessions you run yourself can each use a separate worktree. Agent teams don’t isolate teammates in worktrees, so [partition the work](agent-teams.md#avoid-file-conflicts) so each teammate owns a different set of files.
 
-
-[​](#check-on-running-work)
-
-Check on running work
+## [](#check-on-running-work)Check on running work
 
 The command for checking on running work depends on which approach you used:
 
@@ -78,10 +72,7 @@ The command for checking on running work depends on which approach you used:
 
 For a desktop view of all your sessions, see [parallel sessions in the desktop app](../16-Mobile-Desktop/desktop.md#work-in-parallel-with-sessions).
 
-
-[​](#learn-more)
-
-Learn more
+## [](#learn-more)Learn more
 
 Each guide below covers setup and configuration for one approach:
 
@@ -90,3 +81,6 @@ Each guide below covers setup and configuration for one approach:
 - [Orchestrate agent teams](agent-teams.md): set up a lead and teammates, assign tasks, and review their work.
 - [Orchestrate dynamic workflows](../02-Claude-Code-CLI/workflows.md): run a bundled workflow or have Claude write one that runs many subagents and verifies their findings against each other.
 - [Run parallel sessions with worktrees](../02-Claude-Code-CLI/worktrees.md): start Claude in an isolated checkout, control what gets copied in, and clean up afterward.
+
+
+Create custom subagents

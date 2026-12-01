@@ -2,8 +2,8 @@
 title: "Use Claude Code in VS Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/vs-code"
 category: "03-IDE-Integrations"
-fetched_at: "2026-11-29T06:23:20Z"
-last_modified: "Sun, 29 Nov 2026 01:28:19 GMT"
+fetched_at: "2026-12-01T06:26:02Z"
+last_modified: "Tue, 01 Dec 2026 04:43:43 GMT"
 tags: ["claude-code", "cli", "git", "ide", "mcp", "plugins", "prompting"]
 ---
 
@@ -821,7 +821,6 @@ Claude Code is available as both a VS Code extension (graphical panel) and a CLI
 | MCP server config | Yes | Yes: [add and manage servers](#connect-to-external-tools-with-mcp) with `/mcp` in the chat panel |
 | Checkpoints | Yes | Yes |
 | `!` Bash shortcut | Yes | No |
-| Tab completion | Yes | No |
 
 ### [](#run-cli-in-vs-code)Run CLI in VS Code
 

@@ -2,13 +2,13 @@
 title: "Add or update your Team plan's tax or VAT ID | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9927624-i-need-to-add-or-update-my-team-plan-s-tax-or-vat-id"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-30T06:32:31Z"
+fetched_at: "2026-12-01T06:26:43Z"
 tags: ["billing"]
 ---
 
 # Add or update your Team plan's tax or VAT ID
 
-March 16, 2026
+Updated today
 
 
 ## Add your tax or VAT ID during signup

@@ -57,7 +57,7 @@ Hosting a marketplace means putting your `marketplace.json` catalog where other 
 
 These cases are covered on other pages:
 
-- **You haven’t written the catalog file yet**: start with [Create a marketplace](plugins-create-marketplace.md)
+- **You haven’t written the catalog file yet**: start with [Create a marketplace](plugin-marketplaces.md)
 - **You want to require, restrict, or pre-install marketplaces across an organization’s machines**: read [Manage plugins for your organization](plugins-org.md)
 
 Start with [Host your marketplace](#host-your-marketplace) to pick a host and the command your users run. Read [Keep users up to date](#keep-users-up-to-date) before your first release. Read [Rename or remove a plugin](#rename-or-remove-a-plugin) before you change a plugin’s `name`.

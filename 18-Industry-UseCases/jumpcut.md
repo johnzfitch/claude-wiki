@@ -2,7 +2,7 @@
 title: "Jumpcut Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jumpcut"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:07Z"
+fetched_at: "2026-12-01T06:27:42Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -63,6 +63,21 @@ After integrating Claude, Jumpcut observed a dramatic increase in both the quali
 With the increased quality of script coverage, Jumpcut was able to close several key enterprise deals. To date, users at 200+ companies are using ScriptSense and have saved 35,000+ hours in reading scripts to save time in finding their next big hit. As a creative executive at a leading production company put it, “ScriptSense gives me a superpower — it helps me kiss all the toads to find the diamond in the rough”.
 
 Even better, building Claude into ScriptSense was a smooth and straightforward process for Jumpcut. “The workbench in the Anthropic Console made it easy for the team to collaborate, iterate, and test the various prompts involved in the script breakdown process,” says Rajan. “The prompt engineering process was faster than with other LLMs that Jumpcut had previously tested—and the team found Claude to be more responsive to detailed instructions and easier to steer.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,8 +2,7 @@
 title: "Wondr Health Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/wondr-health"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:23Z"
-last_modified: "Mon, 30 Nov 2026 06:22:48 GMT"
+fetched_at: "2026-12-01T06:27:59Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -103,6 +102,21 @@ The deeper result echoes what the Zendesk data first revealed: evaluators told W
 The design also keeps coaches at the center: every repetitive onboarding question Wonda takes on is meant to free a coach for the conversations that require a human. The coaches’ expertise, empathy, and clinical judgment remain the core of the program. “The hybrid model was the design principle from day one: AI handles scale, humans handle depth,” the team said.
 
 Phase 1 was scoped to prove the experience works before putting it in front of real participants. Phase 2 does exactly that: a beta rollout measuring retention and activation. The published research behind Wonda’s design suggests what’s possible: in comparable programs, AI onboarding has shown 13.6 percentage points higher completion than traditional onboarding, and roughly 2x retention with empathetic persona design. Those are the outcomes Wonda is being built toward.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

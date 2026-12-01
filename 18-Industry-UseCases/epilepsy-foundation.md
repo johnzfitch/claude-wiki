@@ -2,7 +2,7 @@
 title: "Epilepsy Foundation Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/epilepsy-foundation"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:02Z"
+fetched_at: "2026-12-01T06:27:37Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -98,6 +98,21 @@ The conversations that stay with the team are the ones the count does not captur
 Another user had lived with uncontrolled seizures for two years, along with severe anxiety and worsening ADHD, and had just left an appointment where her neurologist waved off her symptoms. She spent an hour with Sage working through her history, then asked it to save the chat as a reference for her next visit, because she did not want to forget anything and knew she would. Sage generated a structured document organized by symptom, with a timeline and her questions. “This is actually spectacular,” she wrote back. “I’m so glad I found this feature.” Jost added that this wasn’t actually a feature, but Sage’s behavior adjusting in real time. “This is Sage creating a tool based on the need of that user,” Jost said.
 
 That pattern points to where the Foundation is headed. Power users are treating Sage as a diary, which matters most for community members with cognitive challenges, and the current version cannot carry memory across sessions yet. The next iteration, Sage Next, is being built on [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) with authentication and short-term and long-term memory, so Sage can carry what someone shared weeks ago into a later conversation. “The vision for Sage was to really help you navigate all of that content,” Jost said. “But now Sage is more than this. It’s your companion in your epilepsy journey.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

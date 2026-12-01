@@ -2,7 +2,7 @@
 title: "RileyBot Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rileybot"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:45Z"
+fetched_at: "2026-12-01T06:27:14Z"
 tags: ["api", "case-studies"]
 ---
 

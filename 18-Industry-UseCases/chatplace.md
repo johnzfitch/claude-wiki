@@ -2,7 +2,7 @@
 title: "ChatPlace Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/chatplace"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:03Z"
+fetched_at: "2026-12-01T06:27:46Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -89,23 +89,6 @@ User growth doubled after Virale launched, including reactivation of users who h
 Internally, ChatPlace runs on the same AI it sells. Engineering velocity is roughly 3x faster, with Claude Code working across architecture, code generation, debugging, and documentation. The marketing team uses Virale to produce ChatPlace’s content. Customer support runs on Claude connected to the live backend. “We built the tools, and we run on them ourselves,” said Pankratov.
 
 Next is video. The natural extension of the script-to-publication pipeline is generating short-form Reels from the same conversation that today produces a carousel post, completing the loop from idea to published video. ChatPlace is also working on knowledge retrieval architectures as the AI Agent scales across thousands of concurrent accounts and millions of conversations. “We’re figuring out how to surface the most relevant context from large, multi-account databases without sacrificing response quality or speed,” said Pankratov.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

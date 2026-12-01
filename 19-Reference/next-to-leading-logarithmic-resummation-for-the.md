@@ -2,7 +2,7 @@
 title: "Next-to-Leading Logarithmic Resummation for the"
 source_url: "https://www-cdn.anthropic.com/f6381ceefdfb6ead62ae185c4bd4b555c8a584fc.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:13Z"
+fetched_at: "2026-12-01T06:27:13Z"
 tags: ["news-research"]
 ---
 

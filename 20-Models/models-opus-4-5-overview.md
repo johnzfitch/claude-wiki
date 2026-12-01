@@ -153,7 +153,7 @@ The system prompt Claude Opus 4.5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md)
+[System card](../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md)
 
 Safety evaluations and deployment decisions for Claude Opus 4.5.
 

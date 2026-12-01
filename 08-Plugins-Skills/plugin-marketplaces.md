@@ -2,8 +2,8 @@
 title: "Create a marketplace - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugin-marketplaces"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-30T06:30:06Z"
-last_modified: "Mon, 30 Nov 2026 04:47:46 GMT"
+fetched_at: "2026-12-01T06:26:01Z"
+last_modified: "Tue, 01 Dec 2026 04:42:53 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -215,7 +215,7 @@ As you add plugins, run `claude plugin validate ./my-marketplace` in your shell 
 - Unknown fields at the top level or in a plugin entry, as warnings
 - Problems in the `plugin.json` of each relative-path plugin, as `plugins[N] plugin.json → <field>: <message>`
 
-For every message `validate` can print, see [Validation messages](plugins-marketplace-reference.md#validation-messages). For its flags and exit codes, see [`plugin validate`](plugins-cli-reference.md#plugin-validate).
+To look up a message, see [Validation messages](plugins-marketplace-reference.md#validation-messages). For flags and exit codes, see [`plugin validate`](plugins-cli-reference.md#plugin-validate).
 
 ### [](#problems-that-surface-when-you-add-or-install)Problems that surface when you add or install
 

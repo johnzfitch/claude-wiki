@@ -2,8 +2,8 @@
 title: "Zero data retention - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/zero-data-retention"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-15T06:24:13Z"
-last_modified: "Sat, 14 Nov 2026 19:09:36 GMT"
+fetched_at: "2026-12-01T06:25:38Z"
+last_modified: "Tue, 01 Dec 2026 04:42:24 GMT"
 tags: ["claude-code"]
 ---
 
@@ -65,8 +65,8 @@ ZDR does not extend to the following, even for organizations with ZDR enabled. E
 |----|----|
 | Chat on claude.ai | Chat conversations through the Claude for Enterprise web interface are not covered by ZDR. |
 | Cowork | Cowork sessions are not covered by ZDR. |
-| Artifacts | Artifacts in chat conversations and Cowork sessions are not covered by ZDR, and are kept until deleted unless your organization sets a retention period for them. Artifacts are not available in Claude Code with ZDR. |
-| Claude in Chrome | The [Claude in Chrome](../13-Enterprise-Admin/claude-for-chrome-admin-controls.md) browser extension is not covered by ZDR. It is [not available in Claude Code](../03-IDE-Integrations/chrome.md#chrome-availability-with-hipaa-or-zero-data-retention) with ZDR, but members can still use it outside Claude Code where your organization allows it. |
+| Artifacts | Artifacts in chat conversations and Cowork sessions are not covered by ZDR, and are kept until deleted unless your organization sets a retention period for them. This includes [Claude Docs](https://support.claude.com/en/articles/16923645-get-started-with-claude-docs) and [Claude Sheets](https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets). Artifacts are not available in Claude Code with ZDR. |
+| Claude in Chrome | The [Claude in Chrome](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls) browser extension is not covered by ZDR. It is [not available in Claude Code](../03-IDE-Integrations/chrome.md#chrome-availability-with-hipaa-or-zero-data-retention) with ZDR, but members can still use it outside Claude Code where your organization allows it. |
 | Claude Code Analytics | Does not store prompts or model responses, but collects productivity metadata such as account emails and usage statistics. Contribution metrics are not available for ZDR organizations; the [analytics dashboard](../13-Enterprise-Admin/analytics.md) shows usage metrics only. |
 | User and seat management | Administrative data such as account emails and seat assignments is retained under standard policies. |
 | Third-party integrations | Data processed by third-party tools, MCP servers, or other external integrations is not covered by ZDR. Review those services’ data handling practices independently. |
@@ -80,8 +80,7 @@ When ZDR is enabled for a Claude Code organization on Claude for Enterprise, cer
 | [Cloud sessions](claude-code-on-the-web.md), including those started from the [Desktop app](../16-Mobile-Desktop/desktop.md#cloud-sessions) | Requires server-side storage of session data, including conversation history with prompts and completions. |
 | [Chat and Cowork unified](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md) | Requires cloud sessions. |
 | [Claude Tag](https://claude.com/docs/claude-tag) | Retains channel memory and session transcripts. |
-| [Artifacts](artifacts.md) in Claude Code | Requires storing published page content on Anthropic-operated infrastructure. |
-| [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) | Requires storing document content on Anthropic-operated infrastructure. |
+| [Artifacts](artifacts.md) in Claude Code, including [Claude Docs](https://support.claude.com/en/articles/16923645-get-started-with-claude-docs) and [Claude Sheets](https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets) | Requires storing their content on Anthropic-operated infrastructure. |
 | Feedback submission (`/feedback`, `/bug`, `/share`) | Submitting feedback sends conversation data to Anthropic. |
 | [Remote Control](remote-control.md) | Stores the session transcript on Anthropic servers to sync the conversation across devices. |
 
@@ -98,3 +97,9 @@ Even with ZDR enabled, Anthropic may retain data where required by law or to add
 ## [](#request-zdr)Request ZDR
 
 To request ZDR for Claude Code on Claude for Enterprise, [contact sales](https://www.anthropic.com/contact-sales?utm_source=claude_code&utm_medium=docs&utm_content=zero_data_retention_request) or your Anthropic account team. Your account team will submit the request internally, and Anthropic will review and enable ZDR on your organization after confirming eligibility. All enablement actions are audit-logged. If you are currently using ZDR for Claude Code via pay-as-you-go API keys, you can transition to Claude for Enterprise to gain access to administrative features while maintaining ZDR for Claude Code. Contact your account team to coordinate the migration.
+
+
+Data usage
+
+
+HIPAA setup

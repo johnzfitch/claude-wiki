@@ -2,7 +2,7 @@
 title: "Money Forward Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/money-forward"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:15Z"
+fetched_at: "2026-12-01T06:27:59Z"
 tags: ["case-studies", "claude-code", "evaluation"]
 ---
 
@@ -80,23 +80,6 @@ The team also built two internal tools: Sherlock, which helps investigate incide
 Money Forward plans to extend Claude Code across the full software development lifecycle—from product discovery and test generation to SRE operations and multilingual code explanations for distributed teams in Japan, India, and Vietnam.
 
 “Speed is our core value and moat,” said Tran Ba Vinh Son, Group Company CTO and Manager of MEPAR. “Developer productivity is therefore a business strategy: the faster we turn ideas into reliable products, the stronger our competitive position. Claude Code compresses cycle times, elevates code quality, and lets small teams ship bigger features with confidence. Our vision is an AI-assisted development model where Claude is an integral teammate across planning, implementation, testing, and operations. That’s how we scale innovation across Money Forward.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

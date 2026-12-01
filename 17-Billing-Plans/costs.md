@@ -2,8 +2,8 @@
 title: "Manage costs effectively - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/costs"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-25T06:24:26Z"
-last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
+fetched_at: "2026-12-01T06:25:29Z"
+last_modified: "Tue, 01 Dec 2026 04:42:27 GMT"
 tags: ["billing", "claude-code", "cli"]
 ---
 
@@ -387,6 +387,7 @@ A session that has been open for hours can use far more of your plan limits than
 - **Long context**: Claude Code sends your full conversation with every request, and each time Claude uses tools it sends another request carrying that batch of tool results. With [prompt caching](../02-Claude-Code-CLI/prompt-caching.md), Claude Code re-reads that history at the [cached token rate](about-claude-pricing.md), so a one-line question in a session that has been open all day still draws usage for the whole conversation. See [Manage context proactively](#manage-context-proactively) for ways to keep your context small
 - **Cache misses**: your first message after a break longer than the [cache lifetime](../02-Claude-Code-CLI/prompt-caching.md#cache-lifetime) misses the cache and reprocesses your full context. See [which lifetime your requests get](../02-Claude-Code-CLI/prompt-caching.md#which-ttl-each-request-gets) and [the controls for setting it](../02-Claude-Code-CLI/prompt-caching.md#choose-the-ttl-yourself)
 - **Scheduled tasks**: a [session-scoped scheduled task](../02-Claude-Code-CLI/scheduled-tasks.md) fires on its interval even while the session is idle, sending your full context each time
+- **Background command check-ins**: on some accounts, Claude checks on a [background command](../02-Claude-Code-CLI/interactive-mode.md#background-bash-commands) that stops producing output while you’re away from the terminal. Each check-in is a turn that sends the full context. To end the check-ins, stop the command from `/tasks`. For a command the main conversation started, you see `Background command "<description>" is still running`, and you can send any message to end the check-ins and keep it running
 - **Cross-session messages**: Claude Code delivers a [message from another of your sessions](../02-Claude-Code-CLI/cross-session-messaging.md) as a new turn when this session sits idle, sending your full context each time. To hold inbound messages instead of delivering them, set [`crossSessionInbound`](../02-Claude-Code-CLI/settings-reference.md#crosssessioninbound) to `hold`
 - **Goal check-ins**: while background work keeps an active [goal](../02-Claude-Code-CLI/goal.md) waiting, Claude Code [asks Claude to check on that work](../02-Claude-Code-CLI/goal.md#background-work-defers-evaluation) even when the session sits idle, starting a new turn that sends your full context. Claude Code starts at most three idle check-ins per goal between your prompts. Before v2.1.246, idle check-ins were uncapped. To turn check-ins off, set [`CLAUDE_CODE_GOAL_CHECKIN_MINUTES`](../02-Claude-Code-CLI/env-vars.md) to `0`. Idle check-ins require Claude Code v2.1.236 or later
 - **Subagents and workflows**: every subagent, and every agent a [dynamic workflow](../02-Claude-Code-CLI/workflows.md#cost) spawns, sends its own requests on top of the main conversation’s. The [attribution breakdown](#plan-usage-breakdown) shows the subagent share

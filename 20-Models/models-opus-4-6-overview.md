@@ -150,7 +150,7 @@ The system prompt Claude Opus 4.6 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md)
+[System card](../19-Reference/updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md)
 
 Safety evaluations and deployment decisions for Claude Opus 4.6.
 

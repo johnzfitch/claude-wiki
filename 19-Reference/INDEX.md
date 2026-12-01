@@ -1,6 +1,6 @@
 # News, Research & Reference
 
-806 pages. The full text of every page is in [llms.txt](llms.txt).
+811 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [$100 million for the Claude Partner Network \ Anthropic](claude-partner-network.md) — We’re launching the Claude Partner Network, a program for partner organizations helping enterprises adopt Claude. We’re committing an initial \$100 million to…
 - [1 Introduction and executive summary​](1-introduction-and-executive-summary-da96a150.md) — 1 Introduction and executive summary​                                                      5
@@ -231,10 +231,11 @@
 - [Claude Model Pricing — List Prices by Platform](www-cdn-anthropic-com-claude-model-pricing-list-prices-by-platform.md) — Claude Model Pricing — List Prices by Platform
 - [Claude Mythos Preview](2026-mythos-preview.md) — Claude Mythos Preview is a new general-purpose language model announced April 7, 2026, that is strikingly capable at computer security tasks. It is not an…
 - [Claude Mythos Preview's cybersecurity capabilities \ Anthropic](mythos-preview.md) — Nicholas Carlini, Newton Cheng, Keane Lucas, Michael Moore, Milad Nasr, Vinay Prabhushankar, Winnie Xiao
+- [Claude Opus 4 7 System Card Bac05932B0](claude-opus-4-7-system-card.md) — ​This system card describes Claude Opus 4.7, a large language model from Anthropic.​
+- [Claude Opus 4 8 System Card E3783Fada3](correction-to-opus-4-8s-reported-performance-on-long-form-virology-task-2-in.md) — ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
 - [Claude Opus 4 and 4.1 can end certain conversations \ Anthropic](end-subset-conversations.md) — We recently gave Claude Opus 4 and 4.1 the ability to end conversations in our consumer chat interfaces. This ability is intended for use in rare, extreme…
 - [Claude Opus 4.1 \ Anthropic](claude-opus-4-1.md) — Today we're releasing Claude Opus 4.1, an upgrade to Claude Opus 4 on agentic tasks, real-world coding, and reasoning. We plan to release substantially larger…
 - [Claude Opus 4.6 \ Anthropic](claude-opus-4-6.md) — We’re upgrading our smartest model.
-- [Claude Opus 5 5 System Card B473Df8343](claude-opus-5-5-system-card.md) — This system card describes Claude Opus 5.5, the latest Opus-class large language model
 - [Claude Partner Network Services Track and Partner Hub \ Anthropic](services-track-partner-hub.md) — Almost every large enterprise is moving AI into production, and many have discovered something important: a successful pilot is not the same as a system a…
 - [Claude reveals ECDSA curve origins \ Anthropic](ecdsa-curve-origins.md) — “It’s just timestamps”: the decades-old mystery of the origins of one of the most popular cryptographic standards has been explained.
 - [Claude Science, an AI workbench for scientists \ Anthropic](claude-science-ai-workbench.md) — AI has the potential to dramatically accelerate the pace of scientific discovery and the development of healthcare interventions. Since launching our efforts…
@@ -366,6 +367,7 @@
 - [Features \ Anthropic](features.md) — A rare Ebola strain is spreading in the DRC, with no confirmed vaccine. Global health organizations are using Claude to respond as fast as possible.
 - [Federal agencies can purchase Claude via GSA \ Anthropic](federal-government-departments-and-agencies-can-now-purchase-claude-through-the-gsa.md) — Claude is now available for purchase through the General Services Administration (GSA) schedule, making it easier for all U.S. federal government departments…
 - [Files 4Zrzovbb Website E2Ae0C997653Dfd8A7Cf23D06F5F06Fd84Ccfd58 Pdf 4697Af85F5](files-4zrzovbb-website-e2ae0c997653dfd8a7cf23d06f5f06fd84ccfd58-pdf-4697af85f5.md)
+- [Finding and fixing an 18-year-old vulnerability in server firmware \ Anthropic](server-firmware-vulnerability.md) — In early September, we used an unreleased, internal research model to analyze the networking code in EDK II, an open-source project that underpins most server…
 - [Finding bugs with Claude and property-based testing \ Anthropic](property-based-testing.md) — Muhammad Maaz^(1,2), Liam DeVoe³, Zac Hatfield-Dodds², Nicholas Carlini²
 - [Fine-tune Claude 3 Haiku in Amazon Bedrock | Claude by Anthropic](fine-tune-claude-3-haiku.md) — Claude 3 Haiku can now be fine-tuned in Amazon Bedrock with custom training data, enabling faster, more accurate performance at lower cost.
 - [Focus areas for The Anthropic Institute \ Anthropic](research-anthropic-institute-agenda.md) — At The Anthropic Institute (TAI), we’ll be using the information we can access from within a frontier lab to investigate AI’s impact on the world, and sharing…
@@ -628,7 +630,7 @@
 - [Reed Hastings appointed to Anthropic's board \ Anthropic](reed-hastings.md) — Today we announced that Reed Hastings, Chairman and co-founder of Netflix who served as its CEO for over 25 years, has been appointed to Anthropic's board of…
 - [Reflections on our Responsible Scaling Policy \ Anthropic](reflections-on-our-responsible-scaling-policy.md) — Last summer we published our first Responsible Scaling Policy (RSP), which focuses on addressing catastrophic safety failures and misuse of frontier models. In…
 - [Reflections on qualitative research \ Anthropic](transformer-circuits.md) — This note offers some opinionated thoughts on why interpretability research may have qualitative aspects be more central than we're used to in other fields. It…
-- [Release notes | Claude Help Center](release-notes.md) — Monthly recap is out of beta
+- [Release notes | Claude Help Center](release-notes.md) — Projects (beta) for Team and Enterprise plans
 - [Releasing Claude Instant 1.2 \ Anthropic](releasing-claude-instant-1-2.md) — Businesses working with Claude can now access our latest version of Claude Instant, version 1.2, available through our API. Claude Instant is our faster…
 - [Report a concern: Australian DIS Standard compliance | Claude Help Center](report-a-concern-australian-dis-standard-compliance.md) — Users in Australia can report concerns about Anthropic's compliance with the Digital Industry Standard (DIS Standard) by submitting this form.
 - [represents a significant milestone in pharmaceutical](represents-a-significant-milestone-in-pharmaceutical.md) — Claude’s                                                        Pfizer’s integration of Claude in Amazon Bedrock
@@ -713,11 +715,13 @@
 - [This memo is a summary of research conducted at Anthropic. Ganguli, D., et al.…](this-memo-is-a-summary-of-research-conducted-at-anthropic-ganguli-d-et-al.md) — This memo is a summary of research conducted at Anthropic. Ganguli, D., et al. (2022). Predictability and Surprise in
 - [This memo is a summary of research conducted at Anthropic. Ganguli, D., et al.…](www-cdn-anthropic-com-this-memo-is-a-summary-of-research-conducted-at-anthropic-ganguli-d-et-al.md) — This memo is a summary of research conducted at Anthropic. Ganguli, D., et al. (2023).
 - [This memo is a summary of research conducted by the Alignment Science team at…](this-memo-is-a-summary-of-research-conducted-by-the-alignment-science-team-at.md) — This memo is a summary of research conducted by the Alignment Science team at Anthropic and by
+- [This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two…](this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md) — This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two configurations of
 - [This system card describes Claude Mythos 5 and Claude Fable 5, two…](this-system-card-describes-claude-mythos-5-and-claude-fable-5-two.md) — This system card describes Claude Mythos 5 and Claude Fable 5, two configurations of a
 - [This System Card describes Claude Mythos Preview, a large language model from](this-system-card-describes-claude-mythos-preview-a-large-language-model-from.md) — This System Card describes Claude Mythos Preview, a large language model from
 - [This system card describes Claude Opus 4.6, a large language model from…](this-system-card-describes-claude-opus-4-6-a-large-language-model-from.md) — This system card describes Claude Opus 4.6, a large language model from Anthropic.
 - [This system card describes Claude Opus 5, the latest large language model from…](this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md) — This system card describes Claude Opus 5, the latest large language model from Anthropic.
 - [This system card describes Claude Opus 5, the latest large language model from…](www-cdn-anthropic-com-this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md) — This system card describes Claude Opus 5, the latest large language model from Anthropic.
+- [This system card describes Claude Opus 5.5, the latest Opus-class large…](claude-opus-5-5-system-card.md) — This system card describes Claude Opus 5.5, the latest Opus-class large language model
 - [This system card describes Claude Sonnet 5, the latest model in Anthropic’s…](this-system-card-describes-claude-sonnet-5-the-latest-model-in-anthropics.md) — This system card describes Claude Sonnet 5, the latest model in Anthropic’s Sonnet family.
 - [This system card describes Claude Sonnet 5, the latest model in Anthropic’s…](www-cdn-anthropic-com-this-system-card-describes-claude-sonnet-5-the-latest-model-in-anthropics.md) — This system card describes Claude Sonnet 5, the latest model in Anthropic’s Sonnet family.
 - [This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We…](this-system-card-introduces-claude-3-7-sonnet-a-hybrid-reasoning-model-we.md) — This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We focus pri-
@@ -789,21 +793,22 @@
 - [​For more information, see​​w ww.anthropic.com/responsible-scaling-policy​](for-more-information-seew-ww-anthropic-com-responsible-scaling-policy.md) — ​For more information, see​​w ww.anthropic.com/responsible-scaling-policy​
 - [​For more information, see​​w ww.anthropic.com/responsible-scaling-policy​](www-cdn-anthropic-com-for-more-information-seew-ww-anthropic-com-responsible-scaling-policy.md) — ​For more information, see​​w ww.anthropic.com/responsible-scaling-policy​
 - [​This copy is for reference purposes only and may not be the current version of…](his-copy-is-for-reference-purposes-only-and-may-not-be-the-current-version-of.md) — ​This copy is for reference purposes only and may not be the current version of Anthropic’s​
-- [​This system card describes Claude Opus 4.7, a large language model from…](claude-opus-4-7-system-card.md) — ​This system card describes Claude Opus 4.7, a large language model from Anthropic.​
 - [​When someone asks for personal guidance, our goal for how Claude should behave…](when-someone-asks-for-personal-guidance-our-goal-for-how-claude-should-behave.md) — ​When someone asks for personal guidance, our goal for how Claude should behave follows​
-- [​●​ ​Added a footnote in 8.9.2 BrowseComp with a reproduction recipe via public​](added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md) — ​●​ ​Added a footnote in 8.9.2 BrowseComp with a reproduction recipe via public​
+- [​●​ ​Sonnet 4.6’s BrowseComp scores updated due to running an improved cheating​](sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md) — ​●​ ​Sonnet 4.6’s BrowseComp scores updated due to running an improved cheating​
+- [​●​ ​Updated all instances of “OSWorld” to specify “OSWorld-Verified”.​](updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md) — ​●​ ​Updated all instances of “OSWorld” to specify “OSWorld-Verified”.​
 - [‭ oday, we’re publishing our second periodic reports about requests for user…](oday-were-publishing-our-second-periodic-reports-about-requests-for-user.md) — ‭ oday, we’re publishing our second periodic reports about requests for user data by law‬
 - [‭Anthropic on Bedrock - Commercial Terms‬](anthropic-on-bedrock-commercial-terms.md) — ‭Anthropic on Bedrock - Commercial Terms‬
 - [‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬](supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md) — ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
 - [‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬](www-cdn-anthropic-com-supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md) — ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
 - [‭This appendix contains additional details, analyses, and results for…](this-appendix-contains-additional-details-analyses-and-results-for.md) — ‭This appendix contains additional details, analyses, and results for “‬‭Agentic Misalignment:‬
-- [●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in](correction-to-opus-4-8s-reported-performance-on-long-form-virology-task-2-in.md) — ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
 - [●​ Correction: “a 1M token limit” -> “an unlimited token budget” in section…](correction-a-1m-token-limit-an-unlimited-token-budget-in-section.md) — ●​ Correction: “a 1M token limit” -> “an unlimited token budget” in section 8.11.3.
 - [●​ Fixed some minor formatting errors, e.g. changed a semicolon to a comma](fixed-some-minor-formatting-errors-e-g-changed-a-semicolon-to-a-comma.md) — ●​ Fixed some minor formatting errors, e.g. changed a semicolon to a comma
 - [●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos…](removed-a-quote-from-section-7-9-that-was-attributed-to-claude-mythos.md) — ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos Preview but
 - [●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos…](www-cdn-anthropic-com-removed-a-quote-from-section-7-9-that-was-attributed-to-claude-mythos.md) — ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos Preview but
+- [●​ Replaced Figure 2.10.A (ARC-AGI-1 performance) which previously showed public](replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md) — ●​ Replaced Figure 2.10.A (ARC-AGI-1 performance) which previously showed public
 - [●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.](updated-all-instances-of-osworld-to-specify-osworld-verified.md) — ●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.
 - [●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.](www-cdn-anthropic-com-updated-all-instances-of-osworld-to-specify-osworld-verified.md) — ●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.
+- [●​ Updated footnote 24 (“Stress testing deliberative alignment…”) to correct…](updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md) — ●​ Updated footnote 24 (“Stress testing deliberative alignment…”) to correct the first
 - [●​ Updated language in the Executive Summary (p.3) to clarify our high…](updated-language-in-the-executive-summary-p-3-to-clarify-our-high.md) — ●​ Updated language in the Executive Summary (p.3) to clarify our high confidence in
 - [●​ Updated sections 1 and 10.2 to clarify that the risks under discussion in…](updated-sections-1-and-10-2-to-clarify-that-the-risks-under-discussion-in.md) — ●​ Updated sections 1 and 10.2 to clarify that the risks under discussion in the updated
 - [下「データ主体」）には、本プライバシー通知が適用されます。](fbd906f6c7cc46644be89ea737e9b24acaf6f7bb.md) — 1.1​   日本、韓国、スイス、英国、または欧州連合加盟国に拠点を置き、かつ次のいずれかに該当する個人（以

@@ -2,8 +2,8 @@
 title: "Marketplace reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/marketplace-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:23:15Z"
-last_modified: "Sun, 29 Nov 2026 01:28:09 GMT"
+fetched_at: "2026-12-01T06:25:48Z"
+last_modified: "Tue, 01 Dec 2026 04:42:27 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -55,7 +55,7 @@ Copy pageCopy page
 
 These cases are covered on other pages:
 
-- **Building or hosting a marketplace**: see [Create a marketplace](plugins-create-marketplace.md) and [Host and maintain a marketplace](plugins-host-marketplace.md)
+- **Building or hosting a marketplace**: see [Create a marketplace](plugin-marketplaces.md) and [Host and maintain a marketplace](plugins-host-marketplace.md)
 - **Allowlist and blocklist recipes**: see [Manage plugins for your organization](plugins-org.md)
 
 Find the section for what you’re writing or reading:
@@ -63,7 +63,7 @@ Find the section for what you’re writing or reading:
 - **The marketplace file**: [Top-level fields](#top-level-fields) and [Plugin entries](#plugin-entries)
 - **An entry’s `source`**: [Plugin sources](#plugin-sources)
 - **A `source` object in settings**: [Marketplace sources](#marketplace-sources)
-- **Output from [`claude plugin validate <path>`](plugins-cli-reference.md)**: [Validation messages](#validation-messages), which maps each message to the field it names
+- **Output from [`claude plugin validate <path>`](plugins-cli-reference.md)**: [Validation messages](#validation-messages)
 
 ## [](#marketplace-file)Marketplace file
 
@@ -98,7 +98,7 @@ The table lists every key Claude Code reads from `marketplace.json`. `name`, `ow
 | `description` | string | Marketplace description shown to users. `claude plugin validate` warns when it’s missing |
 | `version` | string | Marketplace manifest version |
 | `metadata.description`, `metadata.version` | string | Alternate location for `description` and `version` |
-| `metadata.pluginRoot` | string | Directory that bare plugin source names resolve under. See [Relative path plugin source](#relative-path-plugin-source). Requires Claude Code v2.1.239 or later |
+| `metadata.pluginRoot` | string | Directory that bare plugin source names resolve under. See [Relative path plugin source](#relative-path-plugin-source) |
 | `forceRemoveDeletedPlugins` | boolean | When `true`, a plugin you remove from `plugins` is uninstalled on users’ machines. See [Host and maintain a marketplace](plugins-host-marketplace.md) |
 | `allowCrossMarketplaceDependenciesOn` | array of strings | Marketplace names whose plugins may be installed as dependencies of this marketplace’s plugins. When you install a plugin, only the list in that plugin’s own marketplace applies, for its whole dependency chain. See [Plugin dependencies](plugins-dependencies.md) |
 | `renames` | object | Map from a former plugin `name` to its current name, or to `null` for a plugin you removed. See [Host and maintain a marketplace](plugins-host-marketplace.md) |
@@ -211,11 +211,11 @@ When none of them does, Claude Code fetches no submodule for that plugin. A repo
 - **A `SKILL.md` at the root**: the whole repository is then one skill’s directory
 - **A file Claude Code can’t read**: the marketplace file, one of the plugin’s config files, or `.gitmodules`
 
-If you add a marketplace with `--sparse`, or its source sets `sparsePaths`, Claude Code checks out only the directories named there and fetches no submodule. Earlier versions do the same. To keep a submodule your plugins don’t use out of the clone, see [Keep unused submodules out of the clone](plugins-create-marketplace.md#keep-unused-submodules-out-of-the-clone).
+If you add a marketplace with `--sparse`, or its source sets `sparsePaths`, Claude Code checks out only the directories named there and fetches no submodule. Earlier versions do the same. To keep a submodule your plugins don’t use out of the clone, see [Keep unused submodules out of the clone](plugin-marketplaces.md#keep-unused-submodules-out-of-the-clone).
 
 #### [](#bare-names-under-pluginroot)Bare names under pluginRoot
 
-A bare name is a single directory name with no `/`, such as `"formatter"`. To write bare names instead of `./` paths, set [`metadata.pluginRoot`](#top-level-fields) to the directory they resolve under. With `"pluginRoot": "./plugins"`, `"source": "formatter"` resolves to `./plugins/formatter`. Requires Claude Code v2.1.239 or later. `metadata.pluginRoot` has these limits:
+A bare name is a single directory name with no `/`, such as `"formatter"`. To write bare names instead of `./` paths, set [`metadata.pluginRoot`](#top-level-fields) to the directory they resolve under. With `"pluginRoot": "./plugins"`, `"source": "formatter"` resolves to `./plugins/formatter`. `metadata.pluginRoot` has these limits:
 
 - It must itself be a relative path inside the marketplace.
 - It has no effect on a source that already starts with `./`.
@@ -522,7 +522,7 @@ A relative path that doesn’t start with `./`, other than `"."` or a [bare name
 
 ## [](#next-steps)Next steps
 
-- [Create a marketplace](plugins-create-marketplace.md): build a marketplace from these fields and install from it locally
+- [Create a marketplace](plugin-marketplaces.md): build a marketplace from these fields and install from it locally
 - [Host and maintain a marketplace](plugins-host-marketplace.md): where to put the file and how users receive changes
 - [Plugin manifest reference](plugins-reference.md): the `plugin.json` fields an entry can override
 - [Manage plugins for your organization](plugins-org.md): allowlist and blocklist recipes that use these source values

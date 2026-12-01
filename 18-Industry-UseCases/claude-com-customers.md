@@ -2,7 +2,8 @@
 title: "Customer stories | Claude by Anthropic"
 source_url: "https://www.claude.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:23Z"
+fetched_at: "2026-12-01T06:26:53Z"
+last_modified: "Tue, 01 Dec 2026 06:22:56 GMT"
 tags: ["case-studies"]
 ---
 

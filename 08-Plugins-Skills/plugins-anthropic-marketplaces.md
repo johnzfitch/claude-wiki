@@ -114,4 +114,4 @@ Next steps
 - [Install and manage plugins](discover-plugins.md): install a plugin from one of these marketplaces and choose a scope
 - [Plugin security and trust](plugins-security.md): what a plugin can do on your machine and how to review one before you install it
 - [Code intelligence plugins](plugins-code-intelligence.md): install one of the official marketplace’s language-server plugins
-- [Create a marketplace](plugins-create-marketplace.md): run your own marketplace alongside Anthropic’s
+- [Create a marketplace](plugin-marketplaces.md): run your own marketplace alongside Anthropic’s

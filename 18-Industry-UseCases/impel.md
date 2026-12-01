@@ -2,7 +2,7 @@
 title: "Impel Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/impel"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:06Z"
+fetched_at: "2026-12-01T06:27:41Z"
 tags: ["case-studies"]
 ---
 
@@ -92,3 +92,18 @@ Ramp time on new products, which used to run 3 to 6 months, now averages 1 month
 Other clusters show results too. Support reps handle 20% more cases with Claude-based triage agents that read open cases against account history and draft resolution notes, and the reclaimed time goes to platform migrations and what DeJohn calls “plenty of side quests.” Account teams build monthly business reviews in about 30 minutes, with Claude drafting each brief straight from Snowflake and surfacing the moments worth spotlighting, which helped the team deliver close to 1,000 reviews in a single week, a company record.
 
 Leadership re-scores the portfolio each month against whatever new problems the company is seeing, with the team aiming for an agent for every job, department, role, and process. Rob Murphy, Impel CMO, sees the whole effort as a mirror of Impel’s own pitch to dealers. “Our entire business is about bringing highly specialized vertical AI solutions to dealers and OEMs,” he said. “The things we’ve done with Anthropic’s models and tools have delivered the same impact that we have with dealers: making the employee experience better, driving business results, and improving relationships with our customers.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.

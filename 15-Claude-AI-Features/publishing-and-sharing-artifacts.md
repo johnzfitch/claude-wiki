@@ -2,7 +2,7 @@
 title: "Share artifacts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9547008-publishing-and-sharing-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:30Z"
+fetched_at: "2026-12-01T06:26:42Z"
 tags: ["claude-ai"]
 ---
 
@@ -83,7 +83,7 @@ On Team and Enterprise plans, if you type the address of someone in your organiz
 
 ### What people you invite can do
 
-People you invite from outside your organization with "Can edit" access can invite others, the same as people in your organization who can edit the artifact. The artifact’s owner is notified of any sharing changes. Parts of the artifact that use Claude or your connectors don't work for them. Docs are different: people you invite to a doc can ask their own Claude to work on it. Learn more about **[how people you invite can use Claude in a doc](https://support.claude.com/en/articles/16923645)**. People with "Can edit" access can't delete the artifact, and they can upload only images and videos to it.
+People you invite from outside your organization with "Can edit" access can invite others, the same as people in your organization who can edit the artifact. The artifact’s owner is notified of any sharing changes. Parts of the artifact that use Claude or your connectors don't work for them. Docs are different: people you invite to a doc can ask their own Claude to work on it. Learn more about **[how people you invite can use Claude in a doc](get-started-with-claude-docs-claude-help-center.md)**. People with "Can edit" access can't delete the artifact, and they can upload only images and videos to it.
 
 People you invite with “Commenter” or "Can edit" access can comment, but they can't mention people, and they don’t get email notifications about comments. They can’t ask Claude in a comment, except in a doc, where people with "Can edit" access can. They can't comment on a sheet, or on any artifact that's also shared with "Anyone with the link."
 
@@ -157,7 +157,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f39d9cde8196839f8ade909f92869796b39e929a9fdd929d879b819c839a90dd909c9e)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7719185a0512071b0e5a141b16021312371a161e1b591619031f0518071e145914181a)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser with the address the invitation was sent to.
 

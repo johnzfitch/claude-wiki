@@ -2,7 +2,7 @@
 title: "Cyera Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cyera"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:01Z"
+fetched_at: "2026-12-01T06:27:35Z"
 tags: ["agents", "case-studies", "enterprise"]
 ---
 
@@ -112,6 +112,21 @@ The broadest effect runs through Snowflake. “Everyone in the company is doing 
 The same reallocation shows up company-wide. “People are finding it’s not that it was never part of their job, but they never had time to do that part of their job,” Tustin explained. “Once people get to that point where they’re like, now I’m creating things because I’m having fun, I think people are enjoying it a lot more.”
 
 With access solved, attention turns to what teams do with it. “Learning these tools requires time in them, so we have to invest in enablement.” Klementowski said. “Now we’re focusing on the most strategic projects that we can take on, and how we can help level up our teams.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

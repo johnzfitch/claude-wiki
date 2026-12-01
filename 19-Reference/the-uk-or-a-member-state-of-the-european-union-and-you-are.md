@@ -2,7 +2,7 @@
 title: "the UK, or a member state of the European Union, and you are:"
 source_url: "https://www-cdn.anthropic.com/8fd65f023a39d74220c5ebff85c788875c05533f.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:31:56Z"
+fetched_at: "2026-12-01T06:26:32Z"
 tags: ["news-research"]
 ---
 

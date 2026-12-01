@@ -2,7 +2,8 @@
 title: "A conversation with IRC on frontline health data | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/irc-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:36Z"
+fetched_at: "2026-12-01T06:27:05Z"
+last_modified: "Tue, 01 Dec 2026 06:22:30 GMT"
 tags: ["case-studies", "testing"]
 ---
 

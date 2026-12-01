@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-547 plugins
+558 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -12587,6 +12587,16 @@ Start using Skills with Claude to build more powerful applications today.
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleNov 25, 2026
+
+### Migrating our Messages API to Rust
+
+How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
+
+Claude Platform
+
+(opens in new tab)[](https://www.claude.com/resources/articles/enterprise-guide-to-securing-coding-agents)
+
 ArticleNov 23, 2026
 
 ### The enterprise guide to securing coding agents
@@ -12614,15 +12624,7 @@ How end-to-end, property and differential tests let coding agents verify their w
 
 Claude Code
 
-(opens in new tab)[](https://www.claude.com/resources/articles/building-always-on-agents)
-
-ArticleNov 13, 2026
-
-### Building always-on agents
-
-Always-on agents run indefinitely, deciding how and when to act across many sessions. This guide walks through their core primitives and how they fit together.
-
-Claude Platform
+(opens in new tab)
 
 ---
 
@@ -14047,7 +14049,7 @@ As you add plugins, run `claude plugin validate ./my-marketplace` in your shell 
 - Unknown fields at the top level or in a plugin entry, as warnings
 - Problems in the `plugin.json` of each relative-path plugin, as `plugins[N] plugin.json → <field>: <message>`
 
-For every message `validate` can print, see [Validation messages](plugins-marketplace-reference.md#validation-messages). For its flags and exit codes, see [`plugin validate`](plugins-cli-reference.md#plugin-validate).
+To look up a message, see [Validation messages](plugins-marketplace-reference.md#validation-messages). For flags and exit codes, see [`plugin validate`](plugins-cli-reference.md#plugin-validate).
 
 ### [](#problems-that-surface-when-you-add-or-install)Problems that surface when you add or install
 
@@ -14392,7 +14394,7 @@ Next steps
 - [Install and manage plugins](discover-plugins.md): install a plugin from one of these marketplaces and choose a scope
 - [Plugin security and trust](plugins-security.md): what a plugin can do on your machine and how to review one before you install it
 - [Code intelligence plugins](plugins-code-intelligence.md): install one of the official marketplace’s language-server plugins
-- [Create a marketplace](plugins-create-marketplace.md): run your own marketplace alongside Anthropic’s
+- [Create a marketplace](plugin-marketplaces.md): run your own marketplace alongside Anthropic’s
 
 ---
 
@@ -14849,7 +14851,7 @@ If you omit `--scope`, the command updates the plugin at the most specific scope
 
 #### [](#update-by-bare-name)Update by bare name
 
-You can pass a bare plugin name, which the command matches against your installed plugins. When installed plugins from different marketplaces share the name, the command refuses the update and lists the qualified `plugin-name@marketplace-name` commands to run instead. Updating by bare name requires Claude Code v2.1.246 or later.
+You can pass a bare plugin name, which the command matches against your installed plugins. When installed plugins from different marketplaces share the name, the command refuses the update and lists the qualified `plugin-name@marketplace-name` commands to run instead.
 
 #### [](#retry-an-unfinished-dependency-install)Retry an unfinished dependency install
 
@@ -15544,12 +15546,11 @@ If a language server binary is already on your `PATH` and the plugin that uses i
 
 ### [](#when-the-recommendation-dialog-appears)When the recommendation dialog appears
 
-The **LSP plugin recommendation** dialog can appear after Claude edits a file. These conditions decide whether it appears and which plugin it offers:
+The **LSP plugin recommendation** dialog can appear after Claude edits a file. These conditions affect whether it appears and which plugin it offers:
 
 - **A plugin matches the file**: one of the marketplaces you’ve added, or the official marketplace Claude Code registered for you, lists a code intelligence plugin for that file’s extension, and the plugin’s binary is installed.
 - **Official first**: when more than one marketplace offers a plugin for the extension, the dialog offers the official marketplace’s plugin.
 - **Once per session**: the dialog appears at most once in a session, for the first matching file Claude edits.
-- **Not for cloud sessions**: the dialog never appears when your terminal is attached to a cloud session, such as one you started with [`claude --cloud`](../02-Claude-Code-CLI/claude-code-on-the-web.md#from-terminal-to-cloud).
 
 ### [](#respond-to-the-recommendation-dialog)Respond to the recommendation dialog
 
@@ -15618,7 +15619,7 @@ Automated code review for pull requests using multiple specialized agents with c
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/0fbfda5a91f4adc311daca25acc99132f40f0b6e/plugins/code-review)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/code-review)
 - 
 
   Installs438,525
@@ -15686,7 +15687,7 @@ Agent that simplifies and refines code for clarity, consistency, and maintainabi
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/0fbfda5a91f4adc311daca25acc99132f40f0b6e/plugins/code-simplifier)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/code-simplifier)
 - 
 
   Installs346,763
@@ -16018,7 +16019,7 @@ An LSP server gives Claude diagnostics and code navigation for a language. If an
 }
 ```
 
-The file maps each server name directly to its configuration, with no wrapper object around the map. `command` is the binary’s name, with its arguments in `args`. `extensionToLanguage` needs at least one extension, each starting with `.`. `claude plugin validate` doesn’t read this file. When any entry is invalid, the whole file is skipped at load and `Invalid LSP server config for ".lsp.json"` appears in the `/plugin` **Errors** tab. Your plugin configures the connection but doesn’t install the server binary, and each file extension gets one server:
+The file maps each server name directly to its configuration, with no wrapper object around the map. `command` is the binary’s name, with its arguments in `args`. `extensionToLanguage` needs at least one extension, each starting with `.`. An invalid `.lsp.json` file still passes the `claude plugin validate` command. To check the file, load the plugin and open the `/plugin` **Errors** tab. If any entry is invalid, you see `Invalid LSP server config for ".lsp.json"` and Claude Code skips the file. Your plugin configures the connection but doesn’t install the server binary, and each file extension gets one server:
 
 - **Missing binary**: Claude Code starts `command` by name from the user’s `PATH`. When the binary isn’t there, the server fails to start and `claude --debug` logs `LSP server <name> failed to start`
 - **Extension conflicts**: when two enabled servers claim the same extension, the first registered handles those files and the other isn’t used for them, whether the servers come from one plugin or two. The `/plugin` **Errors** tab shows the warning `LSP server "<name>" is not used for <ext> files`
@@ -16271,251 +16272,6 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 Anthropic verified
 
 Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
-
----
-
-## Create a marketplace - Claude Code Docs
-
-Source: https://code.claude.com/docs/en/plugins/create-marketplace
-Path: 08-Plugins-Skills/plugins-create-marketplace.md
-
-## On this page
-
-Back to top
-
-- [Create a marketplace](#create-a-marketplace)
-- [Add plugin entries](#add-plugin-entries)
-- [Rules for plugin entries](#rules-for-plugin-entries)
-  - [Write relative paths from the marketplace root](#write-relative-paths-from-the-marketplace-root)
-  - [Keep the entry name and the manifest name the same](#keep-the-entry-name-and-the-manifest-name-the-same)
-  - [Keep unused submodules out of the clone](#keep-unused-submodules-out-of-the-clone)
-- [Choose a plugin source](#choose-a-plugin-source)
-- [Validate and test](#validate-and-test)
-  - [Problems that validation reports](#problems-that-validation-reports)
-  - [Problems that surface when you add or install](#problems-that-surface-when-you-add-or-install)
-  - [Test an edit to a plugin](#test-an-edit-to-a-plugin)
-  - [Remove the marketplace to start over](#remove-the-marketplace-to-start-over)
-- [Host your marketplace](#host-your-marketplace)
-- [Next steps](#next-steps)
-
-Run a marketplace
-
-# Create a marketplace
-
-Copy pageCopy page
-
-Build a plugin marketplace from a marketplace.json file and test it locally before you host it.
-
-Copy pageCopy page
-
-A plugin marketplace is a directory or repository with a `.claude-plugin/marketplace.json` file that lists your plugins and where to fetch each one. You push the directory to a git host, and anyone with access registers it in Claude Code with one command and installs your plugins from it. Create your own marketplace when you want a group you choose, such as your team or your organization, to install your plugins and keep receiving your updates from a catalog you control. The repository can be private, it can list as many plugins as you like, and an administrator can [require it on every machine](plugins-org.md).
-
-These cases are covered on other pages:
-
-- **Sharing one plugin with a few people**: send them the plugin’s directory or a `.zip` of it. See [Share a plugin without a marketplace](plugins-publish.md#share-a-plugin-without-a-marketplace).
-- **Offering a plugin to everyone**: submit it to Anthropic’s directory. See [Submit to Anthropic’s directory](plugins-publish.md#submit-to-anthropics-directory).
-- **Using a plugin yourself**: load it with `--plugin-dir` or save it in your skills directory. See [Develop without a marketplace](plugins-create.md#develop-without-a-marketplace).
-
-Start with [Create a marketplace](#create-a-marketplace) to build one on your own machine and install a plugin from it, then [add more plugin entries](#add-plugin-entries).
-
-## [](#create-a-marketplace)Create a marketplace
-
-The following steps create a marketplace on your machine, add a plugin to it, register it in Claude Code, and install the plugin from it. That is the whole loop, and it’s the same loop your users go through once you host the marketplace somewhere they can reach. Run every command in your shell, from the directory where you want `my-marketplace/` created. You need a plugin to list. The example uses `my-first-plugin` from [Create your first plugin](plugins-create.md#create-your-first-plugin), a plugin with one skill that you run as `/my-first-plugin:hello`; build it first if you don’t have a plugin yet. To use a plugin of your own instead, substitute its directory and its `name` wherever the steps say `my-first-plugin`. For what a plugin directory can contain, see the [plugin directory explorer](plugins-components.md#explore-the-plugin-directory).
-
-1
-
-Set up the marketplace directory
-
-A marketplace is a directory with a `.claude-plugin/marketplace.json` file, plus the plugins it lists. Create the marketplace directory and its `.claude-plugin/` folder, then copy your plugin in under `plugins/`:
-
-```python
-mkdir -p my-marketplace/.claude-plugin my-marketplace/plugins
-cp -r my-first-plugin my-marketplace/plugins/
-```
-
-Check that the plugin is valid where it now sits, so that any later error is about the marketplace and not the plugin:
-
-```python
-claude plugin validate ./my-marketplace/plugins/my-first-plugin
-```
-
-The last line of the output reads `✔ Validation passed`.
-
-2
-
-Create the marketplace file
-
-Save `marketplace.json` at `my-marketplace/.claude-plugin/marketplace.json`. The file requires a `name`, an `owner`, and a `plugins` array.Each object in `plugins` is a plugin entry and needs a `name` and a `source`. Write the entry’s `source` as a path from the marketplace root. The root is `my-marketplace/`, the directory that contains `.claude-plugin/`.
-
-my-marketplace/.claude-plugin/marketplace.json
-
-```python
-{
-  "name": "my-marketplace",
-  "description": "Plugins for my team",
-  "owner": {
-    "name": "Your Name"
-  },
-  "plugins": [
-    {
-      "name": "my-first-plugin",
-      "source": "./plugins/my-first-plugin",
-      "description": "A greeting plugin to learn the basics"
-    }
-  ]
-}
-```
-
-3
-
-Validate the marketplace
-
-Run `claude plugin validate` on the marketplace directory to check the JSON syntax, the required fields, and each plugin entry in its `.claude-plugin/marketplace.json`.
-
-```python
-claude plugin validate ./my-marketplace
-```
-
-For the file as written in step 2, the last line of the output reads `✔ Validation passed`.
-
-4
-
-Add the marketplace and install the plugin
-
-Register the directory as a marketplace.
-
-```python
-claude plugin marketplace add ./my-marketplace
-```
-
-In a terminal, the command prints `✔ Added marketplace: my-marketplace (declared in user settings)`, which means the marketplace is recorded in your user settings file.Install the plugin. The install id is the entry’s `name`, an `@`, and the marketplace `name`.
-
-```python
-claude plugin install my-first-plugin@my-marketplace
-```
-
-In a terminal, the command prints `✔ Installed plugin: my-first-plugin@my-marketplace (scope: user)`.Inside a session, `/plugin marketplace add ./my-marketplace` registers the marketplace the same way. `/plugin install my-first-plugin@my-marketplace` opens the plugin’s details in the `/plugin` panel, where you install it. For that flow, see [Install and manage plugins](discover-plugins.md).
-
-5
-
-Confirm the plugin loaded
-
-List installed plugins.
-
-```python
-claude plugin list
-```
-
-The output lists `my-first-plugin@my-marketplace` with `Status: ✔ enabled`.To see what the plugin loaded, show its details.
-
-```python
-claude plugin details my-first-plugin
-```
-
-The `Component inventory` section reads `Skills (1) hello`.To run the skill, start a session and enter `/my-first-plugin:hello`. Claude greets you. The command has the plugin’s name as a prefix, as every plugin skill’s name does.
-
-## [](#add-plugin-entries)Add plugin entries
-
-Every plugin you distribute is one object in the `plugins` array of `marketplace.json`. To add a second plugin, add a second object. These fields cover most entries:
-
-- `name`: the identifier people type before `@` when they install. [Plugin entries](plugins-marketplace-reference.md#plugin-entries) gives the characters a name can use.
-- `source`: where Claude Code fetches the plugin from. Write a relative path string for a plugin inside the marketplace directory, as in [the walkthrough](#create-a-marketplace), or a source object for a plugin outside it. See [Choose a plugin source](#choose-a-plugin-source).
-- `description`: the line people see next to the plugin when they browse your marketplace in `/plugin`.
-
-For the full field list, see [Plugin entries](plugins-marketplace-reference.md#plugin-entries), which also covers the [`plugin.json`](plugins-reference.md) fields an entry can set and when they apply.
-
-## [](#rules-for-plugin-entries)Rules for plugin entries
-
-Most failed installs from a new marketplace come from a relative path written from the wrong directory, or from an entry name that differs from the `name` in the plugin’s `plugin.json`.
-
-### [](#write-relative-paths-from-the-marketplace-root)Write relative paths from the marketplace root
-
-The marketplace root is the directory that contains `.claude-plugin/`. In [the walkthrough](#create-a-marketplace), that’s `my-marketplace/`, so the entry’s `source` is `"./plugins/my-first-plugin"`. The path doesn’t start inside `.claude-plugin/`, so don’t use `..` to leave it. A path with `..` and a path to a missing directory fail at different commands:
-
-- **A path with `..`**: `claude plugin validate` reports the entry as invalid. The message begins `Path contains "..": ./../plugins/my-first-plugin`.
-- **A path to a directory that doesn’t exist**: `claude plugin validate` passes. `claude plugin install` fails with `Source path does not exist: <path>`, and `<path>` is the absolute location Claude Code checked.
-
-### [](#keep-the-entry-name-and-the-manifest-name-the-same)Keep the entry name and the manifest name the same
-
-A marketplace plugin has an entry `name` in `marketplace.json` and a `name` in its own `plugin.json`, called the manifest name. Each name appears in different places:
-
-- **Entry name**: the install id, `<entry-name>@<marketplace>`. It’s what people type to install, what `claude plugin list` shows, and the key Claude Code writes under [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) in their settings file.
-- **Manifest name**: the prefix on the plugin’s skills, and the name `claude plugin details` takes.
-
-When the two names differ and someone installs by the manifest name, Claude Code reports `Plugin "<manifest-name>" not found in marketplace "<marketplace>"`. Keep the two names the same. For more on how Claude Code uses the two names, see [Plugin loading reference](plugins-loading.md#find-where-a-plugin-came-from).
-
-### [](#keep-unused-submodules-out-of-the-clone)Keep unused submodules out of the clone
-
-When someone adds your marketplace, Claude Code clones the repository and fetches only the git submodules that hold plugin files. Requires Claude Code v2.1.295 or later. You decide which submodules Claude Code fetches by where you put each plugin:
-
-- **A plugin in a subdirectory**: Claude Code fetches the submodules inside the plugin’s directory and a submodule that contains it. Put a submodule your plugin needs inside the plugin’s directory, and keep one it doesn’t need outside
-- **A plugin at the marketplace root**: Claude Code fetches every submodule in the repository as soon as one of the plugin’s files refers to a path inside any of them. If your repository has a large submodule that only your build uses, move the plugin into a subdirectory
-
-If a plugin at the root runs a file from a submodule, write the file’s path out in the plugin’s hook or server configuration, such as `${CLAUDE_PLUGIN_ROOT}/vendor/tool/run.sh`. Claude Code reads those paths to find out whether the plugin needs the submodules. It can’t see a path that a script builds while it runs. For the full rule, see [Git submodules in the marketplace repository](plugins-marketplace-reference.md#git-submodules-in-the-marketplace-repository).
-
-## [](#choose-a-plugin-source)Choose a plugin source
-
-Each plugin entry in `marketplace.json` has a `source` that tells Claude Code where to fetch that one plugin. Pick the source by where the plugin’s files are stored. The table lists the sources most marketplace owners use.
-
-| Source | Use it when | Minimal `source` value |
-|:---|:---|:---|
-| Relative path | The plugin’s files are inside the marketplace directory itself | `"./plugins/my-first-plugin"` |
-| `github` | The plugin is a GitHub repository of its own | `{ "source": "github", "repo": "your-org/my-first-plugin" }` |
-| `git-subdir` | The plugin is a subdirectory of some other repository, such as a monorepo | `{ "source": "git-subdir", "url": "your-org/monorepo", "path": "tools/my-first-plugin" }` |
-
-In a `git-subdir` source, `url` takes a git URL or an `owner/repo` GitHub shorthand. A plugin can also come from one of these source types:
-
-- `url`: a git repository by URL, on any host
-- `archive`: a zip file downloaded over HTTPS
-- `npm`: an npm package
-- `command`: a directory produced by running a command on the machine where the plugin is installed
-
-For the fields of every source type, and for pinning a git-based source to a `ref` or `sha`, see [Plugin sources](plugins-marketplace-reference.md#plugin-sources).
-
-## [](#validate-and-test)Validate and test
-
-As you add plugins, run `claude plugin validate ./my-marketplace` in your shell after every edit, and install from the marketplace on your own machine before you share it. Validation and installation catch different problems.
-
-### [](#problems-that-validation-reports)Problems that validation reports
-
-`claude plugin validate` reads only files inside the marketplace directory. It reports:
-
-- JSON syntax errors, as `json: Invalid JSON syntax: <reason>`
-- Missing required fields, such as `owner: Invalid input`
-- A marketplace or plugin name that breaks the naming rules in the [marketplace reference](plugins-marketplace-reference.md#top-level-fields)
-- A relative `source` that contains `..`
-- Unknown fields at the top level or in a plugin entry, as warnings
-- Problems in the `plugin.json` of each relative-path plugin, as `plugins[N] plugin.json → <field>: <message>`
-
-For every message `validate` can print, see [Validation messages](plugins-marketplace-reference.md#validation-messages). For its flags and exit codes, see [`plugin validate`](plugins-cli-reference.md#plugin-validate).
-
-### [](#problems-that-surface-when-you-add-or-install)Problems that surface when you add or install
-
-Problems that `claude plugin validate` doesn’t report appear when you add the marketplace or install from it:
-
-- **When you add the marketplace**: the exact [official marketplace names](plugins-marketplace-reference.md#reserved-names), such as `claude-plugins-official`, pass validation. When you add a marketplace with one of those names, Claude Code refuses it with a message that starts `The name '<name>' is reserved for official Anthropic marketplaces`.
-- **When you install a plugin**:
-  - Claude Code first fetches a `github`, `git-subdir`, or other remote source when you install the plugin, so a wrong `repo` or `path` appears then.
-  - A relative `source` whose directory doesn’t exist also fails at install, with `Source path does not exist: <path>`.
-
-### [](#test-an-edit-to-a-plugin)Test an edit to a plugin
-
-In [the walkthrough](#create-a-marketplace), you added `my-marketplace` from a local directory with a relative-path `source`. With that setup, Claude Code reads the plugin’s files directly from `my-marketplace/plugins/`. Your edits take effect at the next session start or when you run `/reload-plugins` in a session, with no change to the plugin’s `version`. People who install from your hosted marketplace get a copy in the plugin cache instead. For how they receive a new version, see [Keep users up to date](plugins-host-marketplace.md#keep-users-up-to-date).
-
-### [](#remove-the-marketplace-to-start-over)Remove the marketplace to start over
-
-To remove everything and start over, run `claude plugin marketplace remove my-marketplace` in your shell. The command removes the marketplace and uninstalls its plugins.
-
-## [](#host-your-marketplace)Host your marketplace
-
-Once you can install a plugin from the marketplace on your own machine, as in [Create a marketplace](#create-a-marketplace), push the marketplace directory to a git host. Before you push, give the marketplace a top-level `name` that other authors are unlikely to pick, because a user [can’t have two marketplaces with the same name](plugins-marketplace-reference.md#marketplace-file). Your teammates then run `claude plugin marketplace add <owner>/<repo>` in their shell for a GitHub repository, or the same command with the repository URL. They then install a plugin by name as in [the walkthrough](#create-a-marketplace). For private-repository access, updates, versioning, and renaming or removing entries, see [Host and maintain a marketplace](plugins-host-marketplace.md).
-
-## [](#next-steps)Next steps
-
-- [Host and maintain a marketplace](plugins-host-marketplace.md): pick a host, keep users up to date, and rename or remove plugins safely
-- [Marketplace reference](plugins-marketplace-reference.md): `marketplace.json` fields and source types
-- [Manage plugins for your organization](plugins-org.md): require your marketplace and its plugins on every machine
-- [Suggest plugins by relevance](plugins-relevance.md): have Claude Code suggest a plugin from your marketplace when a session matches
 
 ---
 
@@ -17180,7 +16936,7 @@ Comprehensive feature development workflow with specialized agents for codebase 
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/0fbfda5a91f4adc311daca25acc99132f40f0b6e/plugins/feature-dev)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/feature-dev)
 - 
 
   Installs256,017
@@ -17248,7 +17004,7 @@ Frontend design skill for UI/UX implementation
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/0fbfda5a91f4adc311daca25acc99132f40f0b6e/plugins/frontend-design)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/frontend-design)
 - 
 
   Installs1,134,112
@@ -17318,7 +17074,7 @@ Official GitHub MCP server for repository management. Create issues, manage pull
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/a2e251d9b97b909bf728b3e84fc8d17e6aba0063/external_plugins/github)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/external_plugins/github)
 - 
 
   Installs319,381
@@ -17424,7 +17180,7 @@ Hosting a marketplace means putting your `marketplace.json` catalog where other 
 
 These cases are covered on other pages:
 
-- **You haven’t written the catalog file yet**: start with [Create a marketplace](plugins-create-marketplace.md)
+- **You haven’t written the catalog file yet**: start with [Create a marketplace](plugin-marketplaces.md)
 - **You want to require, restrict, or pre-install marketplaces across an organization’s machines**: read [Manage plugins for your organization](plugins-org.md)
 
 Start with [Host your marketplace](#host-your-marketplace) to pick a host and the command your users run. Read [Keep users up to date](#keep-users-up-to-date) before your first release. Read [Rename or remove a plugin](#rename-or-remove-a-plugin) before you change a plugin’s `name`.
@@ -17932,7 +17688,7 @@ If a plugin folder in `~/.claude/skills/` or a project’s `.claude/skills/` did
 `/plugin` and `claude plugin list` show no plugin and no error for a skipped folder. Its `/<name>:<skill>` commands and agents are missing, as are its hooks and MCP servers. Unless skills are among the locked kinds, a `SKILL.md` at the folder’s root still loads as a plain skill. In that case `/<name>` keeps working, and the `/plugin` **Installed** tab lists that skill under **Skills**.
 
 - **Confirm the cause**: run `/status` in a Claude Code session. If the `Setting sources` line lists `Enterprise managed settings`, ask your administrator whether one of these settings applies to you. If it doesn’t, see [Check why a repository plugin didn’t load](#check-why-a-repository-plugin-didnt-load) for other causes.
-- **Load the whole plugin**: add it to a [marketplace](plugins-create-marketplace.md#create-a-marketplace) your organization allows and install it from there. To load it for one session instead, start `claude` from your shell with [`--plugin-dir`](plugins-cli-reference.md#flags-that-load-a-plugin-for-one-session) and the folder’s path, which works unless your administrator has also turned off that flag.
+- **Load the whole plugin**: add it to a [marketplace](plugin-marketplaces.md#create-a-marketplace) your organization allows and install it from there. To load it for one session instead, start `claude` from your shell with [`--plugin-dir`](plugins-cli-reference.md#flags-that-load-a-plugin-for-one-session) and the folder’s path, which works unless your administrator has also turned off that flag.
 
 ### [](#synced-plugins)Plugins synced from claude.ai
 
@@ -18271,7 +18027,7 @@ Copy pageCopy page
 
 These cases are covered on other pages:
 
-- **Building or hosting a marketplace**: see [Create a marketplace](plugins-create-marketplace.md) and [Host and maintain a marketplace](plugins-host-marketplace.md)
+- **Building or hosting a marketplace**: see [Create a marketplace](plugin-marketplaces.md) and [Host and maintain a marketplace](plugins-host-marketplace.md)
 - **Allowlist and blocklist recipes**: see [Manage plugins for your organization](plugins-org.md)
 
 Find the section for what you’re writing or reading:
@@ -18279,7 +18035,7 @@ Find the section for what you’re writing or reading:
 - **The marketplace file**: [Top-level fields](#top-level-fields) and [Plugin entries](#plugin-entries)
 - **An entry’s `source`**: [Plugin sources](#plugin-sources)
 - **A `source` object in settings**: [Marketplace sources](#marketplace-sources)
-- **Output from [`claude plugin validate <path>`](plugins-cli-reference.md)**: [Validation messages](#validation-messages), which maps each message to the field it names
+- **Output from [`claude plugin validate <path>`](plugins-cli-reference.md)**: [Validation messages](#validation-messages)
 
 ## [](#marketplace-file)Marketplace file
 
@@ -18314,7 +18070,7 @@ The table lists every key Claude Code reads from `marketplace.json`. `name`, `ow
 | `description` | string | Marketplace description shown to users. `claude plugin validate` warns when it’s missing |
 | `version` | string | Marketplace manifest version |
 | `metadata.description`, `metadata.version` | string | Alternate location for `description` and `version` |
-| `metadata.pluginRoot` | string | Directory that bare plugin source names resolve under. See [Relative path plugin source](#relative-path-plugin-source). Requires Claude Code v2.1.239 or later |
+| `metadata.pluginRoot` | string | Directory that bare plugin source names resolve under. See [Relative path plugin source](#relative-path-plugin-source) |
 | `forceRemoveDeletedPlugins` | boolean | When `true`, a plugin you remove from `plugins` is uninstalled on users’ machines. See [Host and maintain a marketplace](plugins-host-marketplace.md) |
 | `allowCrossMarketplaceDependenciesOn` | array of strings | Marketplace names whose plugins may be installed as dependencies of this marketplace’s plugins. When you install a plugin, only the list in that plugin’s own marketplace applies, for its whole dependency chain. See [Plugin dependencies](plugins-dependencies.md) |
 | `renames` | object | Map from a former plugin `name` to its current name, or to `null` for a plugin you removed. See [Host and maintain a marketplace](plugins-host-marketplace.md) |
@@ -18427,11 +18183,11 @@ When none of them does, Claude Code fetches no submodule for that plugin. A repo
 - **A `SKILL.md` at the root**: the whole repository is then one skill’s directory
 - **A file Claude Code can’t read**: the marketplace file, one of the plugin’s config files, or `.gitmodules`
 
-If you add a marketplace with `--sparse`, or its source sets `sparsePaths`, Claude Code checks out only the directories named there and fetches no submodule. Earlier versions do the same. To keep a submodule your plugins don’t use out of the clone, see [Keep unused submodules out of the clone](plugins-create-marketplace.md#keep-unused-submodules-out-of-the-clone).
+If you add a marketplace with `--sparse`, or its source sets `sparsePaths`, Claude Code checks out only the directories named there and fetches no submodule. Earlier versions do the same. To keep a submodule your plugins don’t use out of the clone, see [Keep unused submodules out of the clone](plugin-marketplaces.md#keep-unused-submodules-out-of-the-clone).
 
 #### [](#bare-names-under-pluginroot)Bare names under pluginRoot
 
-A bare name is a single directory name with no `/`, such as `"formatter"`. To write bare names instead of `./` paths, set [`metadata.pluginRoot`](#top-level-fields) to the directory they resolve under. With `"pluginRoot": "./plugins"`, `"source": "formatter"` resolves to `./plugins/formatter`. Requires Claude Code v2.1.239 or later. `metadata.pluginRoot` has these limits:
+A bare name is a single directory name with no `/`, such as `"formatter"`. To write bare names instead of `./` paths, set [`metadata.pluginRoot`](#top-level-fields) to the directory they resolve under. With `"pluginRoot": "./plugins"`, `"source": "formatter"` resolves to `./plugins/formatter`. `metadata.pluginRoot` has these limits:
 
 - It must itself be a relative path inside the marketplace.
 - It has no effect on a source that already starts with `./`.
@@ -18738,7 +18494,7 @@ A relative path that doesn’t start with `./`, other than `"."` or a [bare name
 
 ## [](#next-steps)Next steps
 
-- [Create a marketplace](plugins-create-marketplace.md): build a marketplace from these fields and install from it locally
+- [Create a marketplace](plugin-marketplaces.md): build a marketplace from these fields and install from it locally
 - [Host and maintain a marketplace](plugins-host-marketplace.md): where to put the file and how users receive changes
 - [Plugin manifest reference](plugins-reference.md): the `plugin.json` fields an entry can override
 - [Manage plugins for your organization](plugins-org.md): allowlist and blocklist recipes that use these source values
@@ -19236,7 +18992,7 @@ Your organization’s mods load where users’ mods don’t and can run ahead of
 A mod in a directory on the user’s machine counts as yours only when all of these are true:
 
 - Managed `enabledPlugins` sets the mod’s plugin to `true`
-- Managed settings name the plugin’s [marketplace](plugins-create-marketplace.md) as a directory on the user’s machine, by absolute path. An `extraKnownMarketplaces` entry does that and registers the marketplace for the user too.
+- Managed settings name the plugin’s [marketplace](plugin-marketplaces.md) as a directory on the user’s machine, by absolute path. An `extraKnownMarketplaces` entry does that and registers the marketplace for the user too.
 - The marketplace lists the plugin by a relative path, so Claude Code [loads it in place](plugins-loading.md#in-place-and-copied-plugins) from that directory
 
 To meet them, have your device management copy the marketplace directory to the same path on every machine. Make the directory and every directory above it writable only by an administrator, as the managed settings file is. Anyone who can write there can rewrite your mod. Managed settings you deliver from the claude.ai admin console can carry the keys, but they can’t put the directory on a machine. The directory holds the marketplace’s manifest and the plugin:
@@ -19406,7 +19162,7 @@ With the handler in place, a user’s mod doesn’t load when the check throws. 
 - [Plugin security](plugins-security.md): what any plugin can do on a user’s machine, and how to review one before it’s installed
 - [Mods overview](plugins-mods-overview.md): what a mod is and how it compares to hooks, skills, and MCP servers
 - [The order mods run in](plugins-mods-events.md#the-order-mods-run-in): how `prependPlugins` and `appendPlugins` fit with users’ mods
-- [Settings and environment variables](plugins-mods-reference.md#settings-and-environment-variables): every setting named on this page in one table
+- [Settings reference](../02-Claude-Code-CLI/settings-reference.md): scope, type, and default for each settings key
 
 
 Manage plugins for your organization
@@ -19460,11 +19216,11 @@ Call the mods API from a Claude Code mod to add commands and tools, call a model
 
 Copy pageCopy page
 
-The mods API is the set of methods a mod calls to act: add commands and tools, call a model, run work between events, and reach the file system, processes, and the network. Every hook receives it as its first argument, `$`, with the methods grouped in namespaces such as `$.ui` and `$.fs`. [Events](plugins-mods-events.md) decide when a hook runs, and the mods API is what the hook calls once it does. Build your [first mod](plugins-mods-create.md) before you start here. For every method, see [mods API methods](plugins-mods-reference.md#mods-api-methods) or read [the types for your build](plugins-mods-create.md#get-the-types-for-your-build).
+The mods API is the set of methods a mod calls to act: add commands and tools, call a model, run work between events, and reach the file system, processes, and the network. Every hook receives it as its first argument, `$`, with the methods grouped in namespaces such as `$.ui` and `$.fs`. [Events](plugins-mods-events.md) decide when a hook runs, and the mods API is what the hook calls once it does. Build your [first mod](plugins-mods-create.md) before you start here. For every method, see the [type declarations](plugins-mods-reference.md#look-up).
 
 ## [](#add-a-command-or-a-tool)Add a command or a tool
 
-A mod can add a command for the user to run and a tool for Claude to call. Register both in a [`session.start`](plugins-mods-reference.md#session) hook. Claude Code waits for that hook before the first prompt, so what you register is available from the first turn.
+A mod can add a command for the user to run and a tool for Claude to call. Register both in a `session.start` hook. Claude Code waits for that hook before the first prompt, so what you register is available from the first turn.
 
 ### [](#add-a-command)Add a command
 
@@ -19676,7 +19432,7 @@ When a background job finds something that needs Claude’s attention, it can st
 
 ### [](#stop-background-work)Stop background work
 
-Timers stop after the module reloads. For long-running work inside a hook, [`next.signal`](plugins-mods-reference.md#the-hook-function) is an `AbortSignal` that aborts when the event your hook is handling is abandoned, for example when the user interrupts. Pass it to anything long-running.
+Timers stop after the module reloads. For long-running work inside a hook, `next.signal` is an `AbortSignal` that aborts when the event your hook is handling is abandoned, for example when the user interrupts. Pass it to anything long-running.
 
 ### [](#calls-and-background-work-after-the-user-interrupts-a-turn)Calls and background work after the user interrupts a turn
 
@@ -19857,7 +19613,7 @@ For `key`, pass the exact name of one top-level key, not a dotted path into a ne
 - [React to events](plugins-mods-events.md): hook tool calls, prompts, and turns
 - [Draw in the interface](plugins-mods-interface.md): show what your mod collects in a pane or above the prompt
 - [Test a mod](plugins-mods-test.md): stub any of these calls in a test
-- [Mods reference](plugins-mods-reference.md): events, mods API methods, and limits
+- [Mods reference](plugins-mods-reference.md): where to look up a method, and the limits
 
 
 React to events
@@ -19928,7 +19684,7 @@ Approve the mod
 
 When Claude saves the first file, Claude Code asks whether to enable hot reloading for the session. Hot reloading runs the mods Claude writes in this session and picks up each later change. You don’t see this question in a session that [loads new mods without asking](#sessions-that-skip-the-approval) or [can’t load them](#sessions-that-cant-load).Choose one of these answers:
 
-- **Turn them on**: the mods in the session’s mods folder load when the turn ends, and reload at the end of each turn that changes them. Your answer lasts for the session, including after you resume it.
+- **Turn them on**: the mods in the session’s mods folder load when the turn ends, and reload at the end of each turn that changes their code. Your answer lasts for the session, including after you resume it.
 - **Not now**: nothing loads for now. The files stay where Claude wrote them, and the mods load the next time that session starts. To keep a mod from ever loading, delete its directory.
 
 3
@@ -19941,7 +19697,7 @@ Run `/plugin` at the Claude Code prompt and press Tab until the **Installed** ta
 
 Try the mod
 
-Use what you asked for. For the example prompt, the current branch name appears above the prompt box. If the mod doesn’t do what you wanted, tell Claude what to change. The mod reloads at the end of each turn that changes its files, so you can try the change as soon as Claude finishes.If a transcript line that starts with the mod’s name says the [change didn’t load](plugins-mods-troubleshoot.md#this-mods-change-didnt-load), paste that line into your next message when you ask Claude for a fix. Claude doesn’t see the line unless you paste it.
+Use what you asked for. For the example prompt, the current branch name appears above the prompt box. To adjust the mod, tell Claude what to change. The mod reloads at the end of each turn that changes its code, so you can try the change as soon as Claude finishes.If a transcript line that starts with the mod’s name says the [change didn’t load](plugins-mods-troubleshoot.md#this-mods-change-didnt-load), paste that line into your next message when you ask Claude for a fix. Claude doesn’t see the line unless you paste it.
 
 ### [](#use-the-mod-in-other-sessions)Use the mod in other sessions
 
@@ -20035,7 +19791,7 @@ first-mod/hooks/hooks.json
 
 Write the code
 
-This file is the mod’s code, called the hooks module. When the mod loads, Claude Code calls the `register` function the file exports and passes it a function named [`on`](plugins-mods-reference.md#the-hook-function). Each call to `on` registers an event handler, called a hook, for the event it names.Save this as `first-mod/hooks/register.js`:
+This file is the mod’s code, called the hooks module. When the mod loads, Claude Code calls the `register` function the file exports and passes it a function named [`on`](plugins-mods-events.md#how-a-hook-handles-an-event). Each call to `on` registers an event handler, called a hook, for the event it names.Save this as `first-mod/hooks/register.js`:
 
 first-mod/hooks/register.js
 
@@ -20081,10 +19837,10 @@ export function register(on) {
 
 The file keeps a count in `calls` and registers four hooks:
 
-- **[`session.start`](plugins-mods-reference.md#session)** runs when the session starts, before your first prompt, and again each time the mod reloads. It adds the `/tally` command to Claude Code.
-- **[`tool.call`](plugins-mods-reference.md#tools)** runs each time Claude is about to use a tool. It adds one to `calls` and asks Claude Code to draw the interface again.
-- **[`command.run`](plugins-mods-reference.md#commands-and-configuration)** runs when you type `/tally`. It returns the text to print.
-- **[`ui.render`](plugins-mods-reference.md#interface)** runs each time Claude Code draws the spinner. It adds the count after the spinner’s word.
+- **[`session.start`](plugins-mods-api.md#add-a-command-or-a-tool)** runs when the session starts, before your first prompt, and again each time the mod reloads. It adds the `/tally` command to Claude Code.
+- **[`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call)** runs each time Claude is about to use a tool. It adds one to `calls` and asks Claude Code to draw the interface again.
+- **[`command.run`](plugins-mods-api.md#add-a-command)** runs when you type `/tally`. It returns the text to print.
+- **[`ui.render`](plugins-mods-interface.md#pick-where-to-draw)** runs each time Claude Code draws the spinner. It adds the count after the spinner’s word.
 
 [How the example mod works](#how-the-example-mod-works) explains the three arguments each hook takes and what each one returns.
 
@@ -20136,8 +19892,8 @@ A line in the transcript says `first-mod` reloaded and lists its hooks, and the 
 
 Each function you pass to `on` is a hook, which is an event handler. Claude Code passes every hook the same three arguments:
 
-- **The mods API**, named `$`: every method a mod can call to reach outside itself, in [namespaces](plugins-mods-reference.md#mods-api-methods) such as `$.ui` and `$.command`
-- **The event**, named `e`: the [event’s input](plugins-mods-reference.md#events) as plain data, such as a tool call’s name and arguments
+- **The mods API**, named `$`: every method a mod can call to reach outside itself, in [namespaces](plugins-mods-api.md) such as `$.ui` and `$.command`
+- **The event**, named `e`: the [event’s input](plugins-mods-events.md#how-a-hook-handles-an-event) as plain data, such as a tool call’s name and arguments
 - **The next handler**, named [`next`](plugins-mods-events.md#how-a-hook-handles-an-event): a function that passes the event on to the other mods and then to Claude Code’s own behavior, and returns the result
 
 The hooks in `first-mod` handle their events in these ways:
@@ -20146,7 +19902,7 @@ The hooks in `first-mod` handle their events in these ways:
 - **Answer**: the `command.run` hook returns its own result and never calls `next`. The second argument to `on`, `{ command: 'tally' }`, is a filter, called a [matcher](plugins-mods-events.md#filter-which-events-a-hook-handles), so the hook runs only for `/tally`.
 - **Rewrite**: the `ui.render` hook calls `next` with a copy of `e` whose `suffix` holds the count, so Claude Code draws its usual spinner with your text after the word
 
-Claude Code watches a directory loaded with `--plugin-dir` and hot-reloads the hooks module when a file in it changes. Each reload runs `register` again, so `calls` resets to `0` and `/tally` starts counting again. To keep a value across reloads, see [Keep state](plugins-mods-interface.md#keep-state).
+When you change the hooks module’s code during an interactive `--plugin-dir` session, Claude Code hot-reloads the module. Each reload runs `register` again, so `calls` resets to `0` and `/tally` starts counting again. To keep a value across reloads, see [Keep state](plugins-mods-interface.md#keep-state).
 
 ## [](#keep-working-on-a-mod)Keep working on a mod
 
@@ -20160,7 +19916,7 @@ To change a mod you already have, start the session with `--plugin-dir` pointed 
 claude --plugin-dir ./first-mod
 ```
 
-Then ask for the change, for example `add a /tally-reset command to this mod that sets the tally back to zero`. Claude edits the hooks module, runs `claude plugin validate`, and fixes what it reports. A directory you load with `--plugin-dir` is a [protected path](../02-Claude-Code-CLI/permission-modes.md#protected-paths), so in `default` and `acceptEdits` modes you’re asked to approve each of Claude’s edits to the mod. The protected paths table gives the result for the other permission modes. Files Claude saves during its turn reload when the turn ends, so you can try `/tally-reset` as soon as Claude finishes.
+Then ask for the change, for example `add a /tally-reset command to this mod that sets the tally back to zero`. Claude edits the hooks module, runs `claude plugin validate`, and fixes what it reports. A directory you load with `--plugin-dir` is a [protected path](../02-Claude-Code-CLI/permission-modes.md#protected-paths), so in `default` and `acceptEdits` modes you’re asked to approve each of Claude’s edits to the mod. The protected paths table gives the result for the other permission modes. The mod reloads when Claude’s turn ends, so you can try `/tally-reset` as soon as Claude finishes.
 
 ### [](#get-the-types-for-your-build)Get type definitions for your version
 
@@ -20170,11 +19926,11 @@ When Claude Code loads a mod from `--plugin-dir` in an interactive session, or a
 |:---|:---|
 | `claude-code/index.d.ts` | Every event and its input and result, every mods API namespace and method, and the elements each surface can draw |
 | `claude-code-tools/index.d.ts` | The built-in tools’ inputs and results, so that checking `e.tool === 'Bash'` narrows `e` |
-| `claude-code-mcp/index.d.ts` | The inputs of the MCP tools that were connected the last time you saved a file in the mod |
+| `claude-code-mcp/index.d.ts` | The inputs of the session’s MCP tools, updated when the mod hot-reloads with a server connected |
 | `index.d.ts` in a directory named for a plugin | What that plugin adds to the mods API. There’s one directory for each plugin your `plugin.json` lists under `dependencies`. |
 | `tsconfig.json` | Compiler options that fit a hooks module |
 
-If your mod has no `tsconfig.json` of its own, Claude Code adds one at the mod’s root that extends the generated one, so your editor and `tsc -p ./first-mod` type-check the mod without more setup. The events and methods can change between releases, so trust these files over any page, this one included, when they disagree. `claude-code/index.d.ts` is the fullest reference for your build, with a comment and an example for every mods API method. To look something up, search the file for its name, such as `'tool.call'`.
+If your mod has no `tsconfig.json` of its own, Claude Code adds one at the mod’s root that extends the generated one, so your editor and `tsc -p ./first-mod` type-check the mod without more setup. Events and methods can change between releases, so use these files as the reference for your version. To look up an event or method, [search `claude-code/index.d.ts`](plugins-mods-reference.md#look-up) for its name, such as `'tool.call'`.
 
 ### [](#check-what-claude-code-reads-from-your-mod)Check what Claude Code reads from your mod
 
@@ -20326,7 +20082,7 @@ Handle Claude Code events from a mod: observe, rewrite, or answer tool calls, pr
 
 Copy pageCopy page
 
-A hook is an event handler: a function that Claude Code runs when a named event happens. Claude Code fires an event at each point where it’s about to act, such as when it runs a tool, submits a prompt, sends a request to the model, or starts or ends a session. Your hook runs before Claude Code acts, so it can observe the event, rewrite it, or answer it in Claude Code’s place. You register a hook with [`on(eventName, handler)`](plugins-mods-reference.md#the-hook-function). Build your [first mod](plugins-mods-create.md) before you start here. For every event and its exact fields, see the [reference](plugins-mods-reference.md#events) or read [the types for your build](plugins-mods-create.md#get-the-types-for-your-build).
+A hook is an event handler: a function that Claude Code runs when a named event happens. Claude Code fires an event at each point where it’s about to act, such as when it runs a tool, submits a prompt, sends a request to the model, or starts or ends a session. Your hook runs before Claude Code acts, so it can observe the event, rewrite it, or answer it in Claude Code’s place. You register a hook with [`on(eventName, handler)`](plugins-mods-reference.md#the-hook-function). Build your [first mod](plugins-mods-create.md) before you start here. For every event and its exact fields, see the [type declarations](plugins-mods-reference.md#look-up).
 
 ## [](#how-a-hook-handles-an-event)How a hook handles an event
 
@@ -20384,7 +20140,7 @@ on('tool.call', { tool: 'Bash' }, async () => {
 })
 ```
 
-When Claude tries a Bash command, the command doesn’t run, and Claude reads the `deny` text as the tool’s result. Each event has its own result shape, which the [events reference](plugins-mods-reference.md#events) lists.
+When Claude tries a Bash command, the command doesn’t run, and Claude reads the `deny` text as the tool’s result. Each event has its own result shape, which the [type declarations](plugins-mods-reference.md#look-up) list.
 
 ### [](#filter-which-events-a-hook-handles)Filter which events a hook handles
 
@@ -20409,7 +20165,7 @@ To hook another mod’s controls, panes, or row above the prompt, pass a matcher
 
 ## [](#hook-what-claude-is-doing)Hook what Claude is doing
 
-Handle these events to see or change a tool call, a prompt, a turn, or a settings read as it happens. For every event and what a hook can return, see the [events reference](plugins-mods-reference.md#events).
+Handle these events to see or change a tool call, a prompt, a turn, or a settings read as it happens. For every event and what a hook can return, see the [type declarations](plugins-mods-reference.md#look-up).
 
 ### [](#guard-or-change-a-tool-call)Guard or change a tool call
 
@@ -20489,7 +20245,7 @@ Keep the wait inside `$.ui.ask`, because that time doesn’t count against the h
 
 #### [](#approve-or-refuse-a-tool-call-before-the-user-is-asked)Approve or refuse a tool call before the user is asked
 
-To decide whether a tool call may run, handle [`tool.check`](plugins-mods-reference.md#tools), the event where Claude Code makes that decision. For a fixed command or path, use a [permission rule](../02-Claude-Code-CLI/permissions.md#permission-rule-syntax) such as `Bash(npm test)`, which takes no code. Handle `tool.check` when the decision depends on what’s true at that moment, such as the current Git branch or a value another hook recorded.
+To decide whether a tool call may run, handle `tool.check`, the event where Claude Code makes that decision. For a fixed command or path, use a [permission rule](../02-Claude-Code-CLI/permissions.md#permission-rule-syntax) such as `Bash(npm test)`, which takes no code. Handle `tool.check` when the decision depends on what’s true at that moment, such as the current Git branch or a value another hook recorded.
 
 - **What to return**: to decide the call yourself, return an object of your own, such as `{ decision: 'allow' }` or `{ decision: 'deny', reason }`. To leave the decision alone, return what `await next(e)` gives you.
 - **What `await next(e)` gives you**: Claude Code’s own decision, as an object whose `decision` is `allow`, `ask`, or `deny`. No permission prompt appears while `next(e)` runs.
@@ -20584,7 +20340,7 @@ To change a `/command`’s arguments, return `next({ ...e, args: newArgs })` fro
 
 #### [](#change-system-prompt-context-or-skill-text)Change system prompt, context, or skill text
 
-[Other events](plugins-mods-reference.md#prompts-and-what-claude-reads) cover the rest of what Claude reads: `prompt.section` for each section of the system prompt, `prompt.context` for the context sent with the first message, and `skill.prompt` for a skill’s text. To change a section after a conversation has started, see [Send a changed system prompt section or tool description](plugins-mods-reference.md#break-prompt-cache). In a `skill.prompt` hook, you can also read [which plugin or file the skill came from](plugins-mods-reference.md#skill-prompt-fields).
+[Other events](plugins-mods-reference.md#prompts-and-what-claude-reads) cover the rest of what Claude reads: `prompt.section` for each section of the system prompt, `prompt.context` for the context sent with the first message, and `skill.prompt` for a skill’s text. To change a section after a conversation has started, see [Send a changed system prompt section or tool description](plugins-mods-reference.md#break-prompt-cache). In a `skill.prompt` hook, you can also read which plugin or file the skill came from, in `e.pluginName` and `e.path`. Those fields require Claude Code v2.1.299 or later.
 
 ### [](#follow-a-turn)Follow a turn
 
@@ -20744,7 +20500,7 @@ When `guard` throws or times out on a Bash call, Claude Code calls the handler w
 - **`guard` failed before it called `next`**: the command doesn’t run, and Claude reads the `deny` text with the kind at the end
 - **`guard` failed after it called `next`**: the handler’s `next(e)` resolves to the result that `guard`’s call produced without running the command again, and Claude reads that result
 
-The handler has a shorter [time limit](plugins-mods-reference.md#limits) of its own. If the handler itself throws or times out, Claude Code skips the hook as if it had no handler. When `guard` hadn’t called `next`, the command then goes on as it would without the mod. The same handler shape fits a guard on `prompt.submit` or `config.set`. When `next.called` is false, return the refusal that the [events reference](plugins-mods-reference.md#events) lists for that event: `{ drop: 'the reason' }` for `prompt.submit`, `{ deny: 'the reason' }` for `config.set`. At `tool.check` and `plugin.register`, a refusal returned after `next` resolved still holds, so return it without testing `next.called`:
+The handler has a shorter [time limit](plugins-mods-reference.md#limits) of its own. If the handler itself throws or times out, Claude Code skips the hook as if it had no handler. When `guard` hadn’t called `next`, the command then goes on as it would without the mod. The same handler shape fits a guard on `prompt.submit` or `config.set`. When `next.called` is false, return the refusal for that event: `{ drop: 'the reason' }` for `prompt.submit`, `{ deny: 'the reason' }` for `config.set`. At `tool.check` and `plugin.register`, a refusal returned after `next` resolved still holds, so return it without testing `next.called`:
 
 - **`tool.check`**: return `{ decision: 'deny', reason: 'the reason' }`
 - **`plugin.register`**: return `{ refuse: 'the reason' }`. On v2.1.326 or later, the other mod’s whole plugin then stays out. To stop only the mod, see [Refuse mods when your check fails](plugins-mods-admin.md#refuse-mods-when-your-check-fails).
@@ -20756,7 +20512,7 @@ At `tool.call`, a `deny` returned after `next` resolved [withholds the result fr
 - [Use the mods API](plugins-mods-api.md): add commands and tools, call a model, and run work on a timer
 - [Draw in the interface](plugins-mods-interface.md): show what your hooks collect in a pane or above the prompt
 - [Test a mod](plugins-mods-test.md): fire any of these events from a test
-- [Mods reference](plugins-mods-reference.md): every event, every mods API method, and the limits
+- [Mods reference](plugins-mods-reference.md): where to look up an event, and the limits
 
 
 Interface gallery
@@ -20808,7 +20564,7 @@ See the interface elements a Claude Code mod can draw, such as text, buttons, fi
 
 Copy pageCopy page
 
-A mod draws its interface from elements: text, boxes, buttons, fields, and a few that format content for you. The samples here show the code that draws an element, and most come with a screenshot of the result in a terminal pane, so you can pick an element by how it looks. To learn how drawing works, start with [Draw in the interface](plugins-mods-interface.md). For the main props and which apps draw each element, see the [elements reference](plugins-mods-reference.md#elements). The [type declarations](plugins-mods-create.md#get-the-types-for-your-build) list every prop.
+A mod draws its interface from elements: text, boxes, buttons, fields, and a few that format content for you. The samples here show the code that draws an element, and most come with a screenshot of the result in a terminal pane, so you can pick an element by how it looks. To learn how drawing works, start with [Draw in the interface](plugins-mods-interface.md). For which apps draw each element, see [Build a tree from elements](plugins-mods-interface.md#build-a-tree-from-elements). The [type declarations](plugins-mods-reference.md#look-up) list every prop.
 
 ## [](#try-a-sample)Try a sample
 
@@ -20894,7 +20650,7 @@ At the Claude Code prompt, run `/gallery`. A pane opens with `Plain text` in it.
 
 Swap in a sample
 
-Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows `return`, and save the file. Claude Code reloads the module each time you save, so run `/gallery` again to see the new sample.
+Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows `return`, and save the file. Run `/gallery` again to see the new sample.
 
 ## [](#pick-an-element)Pick an element
 
@@ -21137,7 +20893,7 @@ In the terminal, a pane that returns only an `Svg` opens empty. To draw somethin
 
 ### [](#image-and-client)`Image` and `Client`
 
-`Image` and `Client` have no sample here. `Image` draws a PNG or raw pixels in the terminal. `Client` is a region that a second file of yours draws, for animation and pointer input. The [elements reference](plugins-mods-reference.md#elements) lists their props. An `Image` draws as a picture in these terminals:
+`Image` and `Client` have no sample here. `Image` draws a PNG or raw pixels in the terminal. `Client` is a region that a second file of yours draws, for animation and pointer input. The [type declarations](plugins-mods-reference.md#look-up) list their props. An `Image` draws as a picture in these terminals:
 
 - kitty 0.28 or later
 - Ghostty
@@ -21188,7 +20944,7 @@ The samples all draw in a pane. A mod can also draw in other places, and call Cl
 
 - [Draw in the interface](plugins-mods-interface.md): build a pane with tabs, step by step
 - [Test a drawing](plugins-mods-test.md#test-a-drawing): press your buttons from a test
-- [Elements reference](plugins-mods-reference.md#elements): each element’s main props and the apps that draw it
+- [Elements reference](plugins-mods-reference.md#elements): border styles and the props the VS Code extension ignores
 
 
 Draw in the interface
@@ -21269,11 +21025,11 @@ Draw panes, a band above the prompt, buttons, and text fields from a Claude Code
 
 Copy pageCopy page
 
-A mod can draw its own interface in Claude Code and change parts of the interface Claude Code already draws. Each place a mod can draw is called a [render site](plugins-mods-reference.md#render-sites), such as a pane, the band above the prompt, or the spinner. Claude Code fires the [`ui.render`](plugins-mods-reference.md#interface) event each time it’s about to draw a render site, and your hook for that event returns what to draw there. This map shows where a mod can draw in a terminal session:
+A mod can draw its own interface in Claude Code and change parts of the interface Claude Code already draws. Each place a mod can draw is called a [render site](plugins-mods-reference.md#render-sites), such as a pane, the band above the prompt, or the spinner. Claude Code fires the [`ui.render`](#pick-where-to-draw) event each time it’s about to draw a render site, and your hook for that event returns what to draw there. This map shows where a mod can draw in a terminal session:
 
 In a narrower terminal, the pane sits above the prompt instead of beside the transcript. Build your [first mod](plugins-mods-create.md) before you start here. Begin with the worked example, which builds a pane with two tabs and a counter, then read the section for each piece you want to change.
 
-To look up one prop or limit, see the [reference](plugins-mods-reference.md#render-sites).
+To look up one prop or limit, see the [reference](plugins-mods-reference.md).
 
 ## [](#build-a-pane-with-tabs)Build a pane with tabs
 
@@ -21527,11 +21283,11 @@ on('ui.render', { component: 'Spinner' }, async ($, e, next) => {
 })
 ```
 
-While Claude works, the spinner animates as before, and `under the spinner` appears below it. The permission prompt isn’t a render site, so a mod can’t change what it shows. The question dialog, `AskUserQuestion`, is one, so a mod can change that dialog when Claude asks a question. A tree for the dialog has to hold the reference exactly once, with your elements above it. Otherwise, Claude Code draws its own dialog.
+While Claude works, the spinner animates as before, and `under the spinner` appears below it. To add to the question dialog, `AskUserQuestion`, return a tree that holds the reference exactly once, with your elements above it. Otherwise, Claude Code draws its own dialog.
 
 ### [](#open-a-pane-at-the-right-time)Open a pane at the right time
 
-A pane appears only when your mod opens it. How and when you open it decides whether it takes keyboard focus, how much room it asks for, and whether it shows at all in a narrow terminal. To open a pane, call [`$.ui.open`](plugins-mods-reference.md#mods-api-methods) with an `id` you choose. The `id` is the pane’s name: your `ui.render` hook checks for it, and you pass it again to close the pane. If another mod has a pane open with that `id`, the call rejects.
+A pane appears only when your mod opens it. How and when you open it decides whether it takes keyboard focus, how much room it asks for, and whether it shows at all in a narrow terminal. To open a pane, call `$.ui.open` with an `id` you choose. The `id` is the pane’s name: your `ui.render` hook checks for it, and you pass it again to close the pane. If another mod has a pane open with that `id`, the call rejects.
 
 ```python
 await $.ui.open({ id: 'hello-tabs', title: 'Hello tabs', focus: true })
@@ -21578,7 +21334,7 @@ When the pane appears, `$.ui.open` resolves to `{ isPlaced: true }`. When the pa
 
 ### [](#draw-in-the-vs-code-extension)Draw in the VS Code extension
 
-In the VS Code extension, what a mod draws appears in the chat panel with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. In a `ui.render` hook for the panel, `e.surface` is `vscode`. To check which sites and elements the panel draws, and which props it ignores, see the [render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-reference.md#elements) tables. To make a mod work in the panel as well as the terminal, account for these differences:
+In the VS Code extension, what a mod draws appears in the chat panel with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. In a `ui.render` hook for the panel, `e.surface` is `vscode`. To check what the panel draws, see the [render sites](plugins-mods-reference.md#render-sites) and [elements](#build-a-tree-from-elements) tables and the [props it ignores](plugins-mods-reference.md#vs-code-ignored-props). To make a mod work in the panel as well as the terminal, account for these differences:
 
 - **Panes**: in a panel 800 pixels or wider, panes dock beside the conversation, `e.props.placement` is `'dock'`, and `e.viewport.isFullscreen` is `true`. In a narrower panel, panes draw above the prompt box, `placement` is `'inline'`, and a pane shows 12 rows before it scrolls.
 - **Toasts and status lines**: these sit in one stack directly above the prompt box, together with the panes when the panel is narrow, with one status line per mod. The stack is hidden while a permission request or a dialog shows.
@@ -21597,7 +21353,7 @@ A row is a line your mod adds to the transcript in the terminal, after the lates
 
 Place the row
 
-Call [`$.ui.place`](plugins-mods-reference.md#mods-api-methods) with an `id`. The `id` is a name you make up for the row, such as `build-status`. It can be 1 to 64 letters, digits, `_`, or `-`, and each row your mod has in the transcript needs its own.
+Call `$.ui.place` with an `id`. The `id` is a name you make up for the row, such as `build-status`. It can be 1 to 64 letters, digits, `_`, or `-`, and each row your mod has in the transcript needs its own.
 
 2
 
@@ -22177,6 +21933,8 @@ The [interface gallery](plugins-mods-gallery.md) has samples and screenshots of 
 | `Client` | A region drawn by a second file of yours, for animation and pointer input. That file gets no mods API. It reaches your hooks by posting data, which arrives as a `ui.message` event. If it fails to load, draw, or run, your hooks receive a [`ui.fault`](plugins-mods-reference.md#interface) event. | Terminal, Desktop |
 | `Raster`, `Image` | A [grid of colored cells](#draw-a-grid-of-colored-cells), and a picture | Terminal |
 
+Spacing step names and the `Text` props `size`, `weight`, `mono`, and `tabular` require Claude Code v2.1.299 or later. On an earlier release, a tree that uses one doesn’t draw.
+
 If your module is a `.tsx` or `.jsx` file, you can write the tree as JSX. Destructure the elements from `$.ui.resolve(e)` first. If your drawing doesn’t show up, check its tree for a prop an element doesn’t take or a child where none goes. A hook that returns such a tree [fails](plugins-mods-events.md#handle-a-hook-that-fails), and a [`hook skipped` line](plugins-mods-troubleshoot.md#a-pane-or-band-is-empty) names your mod and the rule the tree broke. For a `Text` in a pane with a prop named `bogusProp`, that line reads:
 
 ```python
@@ -22195,7 +21953,7 @@ In the terminal, these requirements don’t apply.
 
 ### [](#when-a-client-fails)When a `Client` fails
 
-In the terminal, when the file a `Client` runs fails, a dimmed line such as `my-mod: Client client/spinner.js: boom` takes the `Client`’s place, and the rest of your drawing still shows. If your mod handles [`ui.fault`](plugins-mods-reference.md#interface), Claude Code then [draws the site again](#when-claude-code-redraws-without-being-asked).
+In the terminal, when the file a `Client` runs fails, a dimmed line such as `my-mod: Client client/spinner.js: boom` takes the `Client`’s place, and the rest of your drawing still shows. If your mod handles `ui.fault`, Claude Code then [draws the site again](#when-claude-code-redraws-without-being-asked). The event requires Claude Code v2.1.289 or later.
 
 ### [](#draw-a-grid-of-colored-cells)Draw a grid of colored cells
 
@@ -22254,7 +22012,7 @@ If a message says `needs a key` or `is drawn twice`, [find the cause by that mes
 
 ### [](#know-which-keys-your-mod-can-receive)Keyboard focus and hotkeys
 
-Your mod never reads the keyboard itself. The user presses a key, Claude Code decides which of your controls it’s for, and that control’s callback runs. Apart from a [digit hotkey on the band or an `action` binding](plugins-mods-reference.md#elements), that happens only while your pane or band has keyboard focus. The rest of the time, keys go to the prompt. In the [VS Code extension](#draw-in-the-vs-code-extension), buttons have no hotkeys: the user clicks a button or presses Enter on it, and types into fields.
+The user presses a key, Claude Code decides which of your controls it’s for, and that control’s callback runs. Apart from a [digit hotkey on the band or an `action` binding](plugins-mods-reference.md#look-up), that happens only while your pane or band has keyboard focus. In the [VS Code extension](#draw-in-the-vs-code-extension), buttons have no hotkeys: the user clicks a button or presses Enter on it, and types into fields.
 
 #### [](#how-a-pane-gets-keyboard-focus)How a pane gets keyboard focus
 
@@ -22296,7 +22054,7 @@ How a hotkey shows depends on the button and the app:
 | With brackets, the default | `[ Add one ]`, with no hotkey shown | The label with a small key beside it | The label, and the hotkey does nothing |
 | With `plain: true` | `1: One` | The label with a small key beside it | The label, and the hotkey does nothing |
 
-In the terminal, name the key in a bracketed button’s label, or use `plain: true`, so the user can see what to press. The [elements reference](plugins-mods-reference.md#elements) has the other `Button` rules: `action`, digit hotkeys on the band, and two buttons on one hotkey.
+In the terminal, name the key in a bracketed button’s label, or use `plain: true`, so the user can see what to press. The [type declarations](plugins-mods-reference.md#look-up) have the other `Button` rules: `action`, digit hotkeys on the band, and two buttons on one hotkey.
 
 #### [](#when-the-user-collapses-the-band)When the user collapses the band
 
@@ -22311,7 +22069,7 @@ A collapsed band hides everything the mods draw there and shows one dim row inst
 ▸ plugin panel hidden · ctrl+x ctrl+a or click to show
 ```
 
-The same keys, or in fullscreen rendering a click on the row, expand the band again. Until then, nothing presses a button in it: no hotkey, no digit typed into an empty prompt, and no keybinding for a button’s [`action`](plugins-mods-reference.md#elements). If the band has keyboard focus when the user collapses it, the focus returns to the prompt, and Ctrl+X then Tab skips the band while it’s collapsed. The band stays collapsed until the user expands it, even after `/clear`, and is expanded again the next time Claude Code starts. Your mod can’t expand it. Don’t make the band the only place your mod shows something the user has to answer. To show that elsewhere only while the band is collapsed, read `e.props.isCollapsed` in your `ui.render` hook, which keeps running. `isCollapsed` requires Claude Code v2.1.321 or later.
+The same keys, or in fullscreen rendering a click on the row, expand the band again. Until then, nothing presses a button in it. If the band has keyboard focus when the user collapses it, the focus returns to the prompt, and Ctrl+X then Tab skips the band while it’s collapsed. The band stays collapsed until the user expands it, even after `/clear`, and is expanded again the next time Claude Code starts. Your mod can’t expand it. Don’t make the band the only place your mod shows something the user has to answer. To show that elsewhere only while the band is collapsed, read `e.props.isCollapsed` in your `ui.render` hook, which keeps running. `isCollapsed` requires Claude Code v2.1.321 or later.
 
 ### [](#take-typed-input-and-draw-a-row-for-each-item)Take typed input and draw a row for each item
 
@@ -22410,7 +22168,7 @@ A drawing is a snapshot: it shows what your `ui.render` hook returned the last t
 
 ### [](#when-claude-code-redraws-without-being-asked)When Claude Code redraws without being asked
 
-Claude Code runs your `ui.render` hook again when the site’s props change or the terminal’s width changes. When a `Client` in the site fails and your mod handles [`ui.fault`](plugins-mods-reference.md#interface), Claude Code runs the hook once more after your `ui.fault` hooks return, so your `ui.render` hook can leave the `Client` out. It doesn’t run the hook on a timer, and it can’t tell when a variable in your module changes.
+Claude Code runs your `ui.render` hook again when the site’s props change or the terminal’s width changes. When a `Client` in the site fails and your mod handles [`ui.fault`](#when-a-client-fails), Claude Code runs the hook once more after your `ui.fault` hooks return, so your `ui.render` hook can omit the `Client`. It doesn’t run the hook on a timer, and it can’t tell when a variable in your module changes.
 
 ### [](#redraw-when-your-data-changes)Redraw when your data changes
 
@@ -22467,7 +22225,7 @@ Where a mod keeps a value decides how long the value lasts: until the module rel
 
 | Keep it in | It lasts until | Use it for |
 |:---|:---|:---|
-| A module-level variable | The module reloads, which happens every time you save a file during development | Values you can lose, as `tab` is in `hello-tabs` |
+| A module-level variable | The module reloads, such as when you edit the module during development | Values you can lose, such as `tab` in `hello-tabs` |
 | `$.state` | The session ends, or the user runs `/clear`, `/resume`, or `/branch` | Values a drawing depends on that should survive a reload |
 | `$.store` | Your mod deletes it, or no session reads or writes the store for [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays). In an Anthropic-hosted cloud session, [values can be missing sooner](#store-in-cloud-sessions). | Settings, history, anything the user expects to find next time |
 
@@ -22604,7 +22362,7 @@ If a second session has pressed its own button three times since this session st
 - [React to events](plugins-mods-events.md): feed your drawing from tool calls and turns
 - [Use the mods API](plugins-mods-api.md): feed your drawing from timers and model calls
 - [Test a drawing](plugins-mods-test.md#test-a-drawing): press your buttons from a test, on more than one surface
-- [Render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-reference.md#elements): each site’s props and each element’s props
+- [Mods reference](plugins-mods-reference.md): where to look up a prop, which app draws each site, and the limits
 
 
 Create a mod
@@ -22712,7 +22470,7 @@ A mod runs with your permissions, so before you install one, know what it has ac
 - **Act without asking you**: approve a tool call before you’re asked
 - **Spend your usage**: call a model on your plan or API key
 
-Mods aren’t sandboxed. If you turn on [sandboxing](../02-Claude-Code-CLI/sandboxing.md), the sandbox isolates the Bash commands Claude runs, and a process that a mod starts runs outside it. A mod can approve [many tool calls](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods) that your `deny` or `ask` rules or your `PreToolUse` hooks would stop, unless the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) prevents it. With the guard loaded, by default a user’s mod can’t do this. In a local terminal session, `cc-plugin-sec-default` on the **Installed** tab of `/plugin` means the guard is loaded. A mod can restyle much of Claude Code’s interface, but not the permission prompt. It can’t change what a prompt shows you.
+Mods aren’t sandboxed. If you turn on [sandboxing](../02-Claude-Code-CLI/sandboxing.md), the sandbox isolates the Bash commands Claude runs, and a process that a mod starts runs outside it. A mod can approve [many tool calls](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods) that your `deny` or `ask` rules or your `PreToolUse` hooks would stop, unless the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) prevents it. With the guard loaded, by default a user’s mod can’t do this. In a local terminal session, `cc-plugin-sec-default` on the **Installed** tab of `/plugin` means the guard is loaded.
 
 ### [](#list-what-a-mod-does-before-you-install-one)List what a mod does before you install one
 
@@ -22791,8 +22549,8 @@ export function register(on) {
 
 The file registers two hooks, and both use the `calls` variable at the top:
 
-- **The [`tool.call`](plugins-mods-reference.md#tools) hook** runs each time Claude is about to use a tool. It adds one to `calls`, asks Claude Code to draw the interface again, and lets the tool run as usual.
-- **The [`ui.render`](plugins-mods-reference.md#interface) hook** runs each time Claude Code draws the spinner. It keeps Claude Code’s own spinner and adds the count after the word.
+- **The [`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call) hook** runs each time Claude is about to use a tool. It adds one to `calls`, asks Claude Code to draw the interface again, and lets the tool run as usual.
+- **The [`ui.render`](plugins-mods-interface.md#pick-where-to-draw) hook** runs each time Claude Code draws the spinner. It keeps Claude Code’s own spinner and adds the count after the word.
 
 This recording shows the mod at work. Watch the spinner line above the prompt box: while Claude lists a directory and reads two files, it reads `Thinking · tool calls: 1…`, then `2…`, then `3…`.
 
@@ -22813,10 +22571,10 @@ A mod’s hooks run whichever provider serves the model, including Amazon Bedroc
 | Where you run Claude Code | Hooks run | What the mod draws appears |
 |:---|:---|:---|
 | `claude` in a terminal, including an editor’s integrated terminal and the JetBrains plugin | Yes | Yes |
-| The Code tab of the Desktop app, except in a WSL or SSH session | Yes | Yes, except elements the [elements table](plugins-mods-reference.md#elements) marks terminal-only |
+| The Code tab of the Desktop app, except in a WSL or SSH session | Yes | Yes, except elements the [elements table](plugins-mods-interface.md#build-a-tree-from-elements) marks terminal-only |
 | A [WSL session](../16-Mobile-Desktop/desktop-wsl.md) in the Desktop app | No, because plugins aren’t available in WSL sessions | No |
 | An [SSH session](../16-Mobile-Desktop/desktop.md#ssh-sessions) in the Desktop app, for a mod installed only on your computer | No, because Desktop doesn’t copy its hooks to the remote machine | No |
-| The VS Code extension’s chat panel | Yes | Yes, with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. The [render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-reference.md#elements) tables mark what the panel draws. |
+| The VS Code extension’s chat panel | Yes | Yes, with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. The [render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-interface.md#build-a-tree-from-elements) tables mark what the panel draws. |
 | `claude -p` and the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) | Yes | No |
 | [Remote Control](../02-Claude-Code-CLI/remote-control.md) from claude.ai or the mobile app | Yes, in the session on your machine | In the terminal on your machine |
 | A [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) | Yes, for a plugin that [reaches the cloud session](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup) | Not in every session |
@@ -22883,7 +22641,7 @@ The source of some of these mods is public in the [`mods` directory of the Claud
 - [Test a mod](plugins-mods-test.md): automated tests that run without a session
 - [Troubleshoot a mod](plugins-mods-troubleshoot.md): the reasons a mod does nothing, and the debug log
 - [Manage mods for your organization](plugins-mods-admin.md): defaults, managed settings, reviewing a mod, and policy mods
-- [Mods reference](plugins-mods-reference.md): events, methods, elements, and limits
+- [Mods reference](plugins-mods-reference.md): where to look up events and methods, and the limits
 
 
 Recommend from your CLI
@@ -22902,37 +22660,25 @@ Path: 08-Plugins-Skills/plugins-mods-reference.md
 
 Back to top
 
+- [Look up an event, method, or prop](#look-up)
 - [Files](#files)
-- [The hook function](#the-hook-function)
-- [Events](#events)
-  - [Tools](#tools)
-  - [Agent and organization fields on tool.check](#agent-and-organization-fields-on-tool-check)
-  - [The e.isReadOnly field on tool.check](#tool-check-read-only)
-  - [Prompts and what Claude reads](#prompts-and-what-claude-reads)
-  - [Source and frontmatter fields on skill.prompt](#skill-prompt-fields)
-  - [Send a changed system prompt section or tool description with breakPromptCache](#break-prompt-cache)
-  - [Send a changed tool list](#send-a-changed-tool-list)
-  - [Commands and configuration](#commands-and-configuration)
-  - [e.layers and e.source on settings.read](#e-layers-and-e-source-on-settings-read)
-  - [Turns](#turns)
-  - [Session](#session)
-  - [Subagents](#subagents)
-  - [Interface](#interface)
-  - [Other mods](#other-mods)
-  - [Telemetry](#telemetry)
-  - [Settings hook events](#settings-hook-events)
-  - [Mods API calls](#mods-api-calls)
+- [Telemetry](#telemetry)
+- [Send a changed system prompt section or tool description with breakPromptCache](#break-prompt-cache)
+- [Send a changed tool list](#send-a-changed-tool-list)
+- [Subagent starts](#subagents)
+  - [Resumed subagent runs](#resumed-subagent-runs)
+- [Mods API calls](#mods-api-calls)
   - [Fields on Claude Code’s own http.fetch requests](#http-fetch-own-requests)
-- [Mods API methods](#mods-api-methods)
+- [Skip other mods’ hooks with next.to](#skip-tiers)
+- [Namespaces you add](#namespaces-you-add)
+- [File writes](#file-writes)
 - [Render sites](#render-sites)
 - [Elements](#elements)
+  - [Buttons with children in the Desktop app and VS Code](#button-children)
+  - [Props the VS Code extension ignores](#vs-code-ignored-props)
   - [Box border styles](#box-border-styles)
-  - [Box spacing steps](#box-spacing-steps)
-  - [Text typography props](#text-typography)
-  - [Replace bold with weight](#text-bold)
 - [Limits](#limits)
-- [Settings and environment variables](#settings-and-environment-variables)
-- [Commands](#commands)
+- [Related resources](#settings-and-environment-variables)
 
 Mods
 
@@ -22940,13 +22686,23 @@ Mods
 
 Copy pageCopy page
 
-Complete reference for Claude Code mods: hooks module layout, events, mods API methods, render sites, elements by surface, limits, and settings.
+Find the type declarations that list every mod event, method, and prop, and look up file layout, which app draws what, and limits.
 
 Copy pageCopy page
 
-Look up any event a [mod](plugins-mods-overview.md) can handle, mods API method it can call, or render site it can draw in. Entries cover the Claude Code CLI and the Desktop app as of v2.1.290, and the VS Code extension as of v2.1.299. Each entry gives the name and a one-line description, and links to the guide section that explains it where there is one.
+The [type declarations on GitHub](https://github.com/anthropics/claude-code/blob/main/mods/types/claude-code.d.ts) document the events, mods API methods, and props a [mod](plugins-mods-overview.md) can use. Start with [how to search the declarations](#look-up), or go to a mod’s [files](#files), [render sites by app](#render-sites), or [limits](#limits).
 
-The complete reference is Claude Code’s [TypeScript declarations for mods](https://github.com/anthropics/claude-code/blob/main/mods/types/claude-code.d.ts), which describe every event, method, and element, with examples. The copy on GitHub can be older than the Claude Code version you have installed. When the two disagree, trust [the copy Claude Code writes for your version](plugins-mods-create.md#get-the-types-for-your-build).
+## [](#look-up)Look up an event, method, or prop
+
+To look up a name, open the [type declarations on GitHub](https://github.com/anthropics/claude-code/blob/main/mods/types/claude-code.d.ts) and search for the name in one of these forms:
+
+- **An event**: its name in quotes, such as `'tool.call'`. The entry names the type that holds the event’s fields, so search for that type next.
+- **A hook’s `next` argument**: `type Next<`
+- **A mods API method**: its namespace, a colon, and a brace, such as `fs: {` for `$.fs.write`. The namespace’s methods follow.
+- **A [render site’s](#render-sites) props**: the site’s name and a colon, such as `AbovePrompt:`
+- **An element’s props**: the element’s name and `Props`, such as `ButtonProps`
+
+The comment above an entry says what the event, method, or prop does. If your browser’s search misses a name on GitHub, search the [raw file](https://raw.githubusercontent.com/anthropics/claude-code/main/mods/types/claude-code.d.ts). The GitHub copy can describe a newer or older Claude Code version than you run. For your version’s declarations, search the [copy Claude Code writes](plugins-mods-create.md#get-the-types-for-your-build) into your mod’s directory.
 
 ## [](#files)Files
 
@@ -22962,188 +22718,35 @@ A mod is a plugin directory with these files:
 
 `register` receives `on` and `options`. `options` holds the values of the [`userConfig`](plugins-components.md#user-configuration) fields the manifest declares, with defaults filled in.
 
-## [](#the-hook-function)The hook function
+## [](#telemetry)Telemetry
 
-A mod registers each of its hooks, which are event handlers, by calling `on` inside `register`. `on` takes the event’s name, an optional [matcher](plugins-mods-events.md#filter-which-events-a-hook-handles), which is a filter on the event’s fields, and the hook, as in `on('tool.call', { tool: 'Bash' }, async ($, e, next) => next(e))`. `on` returns a registration with one method, `.catch(handler)`, which sets the hook’s [error handler](plugins-mods-events.md#handle-a-hook-that-fails).
+`telemetry.log` fires when a telemetry record is about to be logged. In your mod, give a telemetry hook the filter `{ to: 'collector' }`, as in `on('telemetry.log', { to: 'collector' }, hook)`. Without the filter, the mod fails `claude plugin validate`.
 
-| Argument | What it is |
-|:---|:---|
-| [`$`](plugins-mods-events.md#how-a-hook-handles-an-event) | The mods API: every method in [mods API methods](#mods-api-methods). Write each call in full, namespace then method, as in `$.fs.read('notes.md')`. |
-| [`e`](plugins-mods-events.md#how-a-hook-handles-an-event) | The event’s input. To change it, pass a copy to `next`. |
-| [`next(e)`](plugins-mods-events.md#how-a-hook-handles-an-event) | The next handler, as in middleware. Runs the hooks after this one, then Claude Code’s behavior. Resolves to the event’s result. |
-| [`next.signal`](plugins-mods-api.md#stop-background-work) | An `AbortSignal` that aborts when the event is abandoned |
-| `next.origin` | `{ plugin, tier }` of whoever fired the event. Claude Code itself is `{ plugin: 'engine', tier: 'core' }`. A mod’s `tier` is its priority group in the [order mods run in](plugins-mods-events.md#the-order-mods-run-in): `prepend`, `user`, `append`, or `builtin`. |
-| `next.budget` | The hook’s time limit in milliseconds: `next.budget.ms` is the whole limit, and `next.budget.remainingMs` is what’s left now |
-| `next.to(e, tier)` | Skips to a later tier, which is `append`, `builtin`, or `core`. `next.to(e, 'append')` skips the mods a user installed. Only a mod in `prependPlugins` or `appendPlugins` can call it. |
-| `next.error` | In a `.catch` handler only. `kind` is `throw` or `timeout`, and `message` is the error’s text. |
-| `next.called` | In a `.catch` handler only. `true` when the hook had called `next`. |
+To run your hook in sessions that load the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default), such as on a Team or Enterprise login, ask the organization’s administrator to [install your mod as theirs](plugins-mods-admin.md#install-your-organizations-mods). If you or another user installs it instead, the hook [doesn’t run in those sessions](plugins-mods-admin.md#hooks-the-guard-passes-over) on Claude Code v2.1.328 or later.
 
-## [](#events)Events
-
-Events are grouped by what they concern, each with when it fires and what a hook on it can return. Hooks on `turn.step` and `process.spawn` are async generators, and other hooks are async functions. The last column of each table uses shorthand. `next(e)` passes the event on unchanged. `next({ ...e, text })` passes on a copy with the named field changed, as in `next({ ...e, text: e.text.trim() })`. An object answers the event without calling `next`, and a word such as `reason` stands for a string you write, as in `{ deny: 'Use the file tools.' }`.
-
-### [](#tools)Tools
-
-Tool events fire around each tool call Claude makes, from the description Claude reads to the decision on whether the call runs:
-
-| Event | Fires when | A hook can return |
-|:---|:---|:---|
-| [`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call) | A tool is about to run | `next(e)`, `{ deny: reason }`, or `{ result }` |
-| [`tool.check`](plugins-mods-events.md#where-settings-hooks-run-in-the-order) | Claude Code decides whether a tool call may run, after the `tool.call` and `PreToolUse` hooks. `next(e)` resolves to the decision the rules, the permission mode, and those hooks reached. | `next(e)` or `{ decision }`, with `decision` set to `allow`, `ask`, or `deny` and an optional `reason` |
-| `tool.judge` | [Auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) is about to ask its classifier about a call. Requires Claude Code v2.1.326 or later. | `next(e)` or `{ decision }` |
-| `tool.run` | An allowed call is about to run. Requires Claude Code v2.1.326 or later. | `next(e)`, `{ deny: reason }`, or `{ result }` |
-| `tool.describe` | Once for each tool, when its description is first sent to Claude. A second time for an MCP tool when Claude loads it through [tool search](../06-MCP-Tools/General/mcp.md#scale-with-mcp-tool-search), with `e.description` set to the text Claude reads for the loaded tool. | `{ description }`, optionally with `isDeferred` set to `true` to put the tool behind tool search or `false` to load it upfront. Add [`breakPromptCache: true`](#break-prompt-cache) to send a changed description on the next turn. |
-| `tool.offer` | Claude Code builds Claude’s tool list, and again when Claude calls a tool. Requires Claude Code v2.1.328 or later. | `next(e)`, or `{ isOffered: false }` to withhold the tool from Claude. See [Send a changed tool list](#send-a-changed-tool-list). |
-
-#### [](#agent-and-organization-fields-on-tool-check)Agent and organization fields on `tool.check`
-
-In a `tool.check` hook, read these fields to tell a subagent’s call from the main conversation’s, and to see whether your organization requires approval for a connector tool:
-
-- **`e.agentId`**: set when a [subagent](../09-Agents-Patterns/sub-agents.md) or an [in-process teammate](../09-Agents-Patterns/agent-teams.md#choose-a-display-mode) makes the call, and absent when the main conversation does
-- **`e.ceiling`**: `ask` for a connector tool your organization set to `ask`, in [sessions where that setting reaches Claude Code](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools)
-
-On `tool.check`, `e.agentId` and `e.ceiling` require Claude Code v2.1.290 or later.
-
-#### [](#tool-check-read-only)The `e.isReadOnly` field on `tool.check`
-
-In a `tool.check` hook, `e.isReadOnly` is `true` when the tool reports this call as read-only. Otherwise the field is absent, not `false`. The value is the tool’s own report, so read [Check whether a tool call is read-only](plugins-mods-events.md#check-whether-a-tool-call-is-read-only) before you approve a call on this field alone. On `tool.check`, `e.isReadOnly` requires Claude Code v2.1.304 or later.
-
-### [](#prompts-and-what-claude-reads)Prompts and what Claude reads
-
-Prompt events cover the text the user types and the text Claude Code sends to Claude on its own, such as the system prompt and reminders:
-
-| Event | Fires when | A hook can return |
-|:---|:---|:---|
-| [`prompt.submit`](plugins-mods-events.md#rewrite-or-add-to-a-prompt) | A prompt is submitted | `next({ ...e, text })`, `next({ ...e, context })`, or `{ drop: reason }` |
-| `prompt.fill`, `prompt.suggest` | Text is about to go into the prompt box as a draft, or as a dim suggestion | `next(e)` with changed text |
-| `prompt.edit` | The user edits the prompt box | `next(e)` |
-| `prompt.autocomplete` | The user types in the prompt box and a word ends at the cursor. `e.token` is that word. Claude Code doesn’t wait for the hook: its own autocomplete rows show first. | `{ suggestions }`, a list of `{ text, label, description }` rows shown below Claude Code’s own. Choosing a row writes its `text` over the word. |
-| `prompt.compose` | Claude Code renders a system prompt | `{ sections }`, a list of `{ id, text, scope }` in the order they’re sent |
-| [`prompt.section`](plugins-mods-events.md#rewrite-or-add-to-a-prompt) | Once for each named section of the system prompt. `e.name` is the section’s `id` in `prompt.compose`. | `{ text }`, or `{ text: null }` to omit the section. Add [`breakPromptCache: true`](#break-prompt-cache) to send a changed section on the next turn. |
-| [`prompt.context`](plugins-mods-events.md#rewrite-or-add-to-a-prompt) | Once for each conversation, for the context sent with the first message | `{ blocks }` |
-| `prompt.attachment` | Claude Code adds a message of its own for Claude, such as a reminder. `e.type` names the kind, and for the kinds the types declare, `e.detail` holds the facts the text was written from. | `{ text }`, or `{ text: null }` to omit it |
-| `prompt.mention` | Claude Code is about to read a file that a prompt @-mentions. Requires Claude Code v2.1.290 or later. | `next({ ...e, path })` to read a different file, or `{ deny: reason }` |
-| [`skill.prompt`](plugins-mods-events.md#rewrite-or-add-to-a-prompt) | A skill’s text is expanded for Claude | `{ text }` |
-| `attribution.text` | Claude Code composes commit or pull request attribution text | `{ text }` |
-
-#### [](#skill-prompt-fields)Source and frontmatter fields on `skill.prompt`
-
-In a `skill.prompt` hook, you can read these fields along with the skill’s name in `e.skill` and the text Claude reads in `e.text`:
-
-| Field | Type | What it holds |
-|:---|:---|:---|
-| `e.source` | string | Who provides the skill: `policySettings`, `userSettings`, or `projectSettings` for a skill in the enterprise, personal, or project [location](skills.md#where-skills-live), respectively. Other sources give a word such as `plugin`, `mcp`, `syncedSkills`, or `built-in`. |
-| `e.pluginName` | string | The plugin’s name, for a skill whose `e.source` is `plugin` |
-| `e.path` | string | The absolute path of the skill’s `SKILL.md` file, or of its `.md` file for a skill written as a [command file](skills.md#where-skills-live). Absent when the skill has no file on this machine, as with a built-in skill. |
-| `e.frontmatter` | object | The frontmatter of the skill’s file, as plain data |
-| `e.frontmatterProblem` | string | The reason `e.frontmatter` is missing the file’s frontmatter or one of its keys, as in `is a list or a single value, not a table`. Absent when `e.frontmatter` holds the whole frontmatter or the skill has none. |
-
-A hook can pass a changed `text` or `frontmatter` to `next`: the hooks after it read both, and Claude reads the final `text`. A hook that changes any other field [fails](plugins-mods-events.md#handle-a-hook-that-fails). On `skill.prompt`, `e.source`, `e.pluginName`, `e.path`, `e.frontmatter`, and `e.frontmatterProblem` require Claude Code v2.1.299 or later.
-
-#### [](#break-prompt-cache)Send a changed system prompt section or tool description with `breakPromptCache`
+## [](#break-prompt-cache)Send a changed system prompt section or tool description with `breakPromptCache`
 
 To change a section or a tool description in a running conversation, call `$.ui.invalidate('prompt.section')` or `$.ui.invalidate('tool.describe')` so your hook runs again. Return `{ text, breakPromptCache: true }` or `{ description, breakPromptCache: true }` from it. Without the field, Claude keeps reading the text [saved with the conversation](../02-Claude-Code-CLI/cli-reference.md#system-prompt-flags-in-resumed-conversations) for a section or a tool loaded upfront until a new conversation or a [compaction](../02-Claude-Code-CLI/prompt-caching.md#compacting-the-conversation). The changed text reaches Claude on the next turn, and the [prompt cache](../02-Claude-Code-CLI/prompt-caching.md) starts over, so that turn is slower and more expensive. The field requires Claude Code v2.1.321 or later. From v2.1.299 until v2.1.321, a running conversation got the changed text on the next turn.
 
-#### [](#send-a-changed-tool-list)Send a changed tool list
+## [](#send-a-changed-tool-list)Send a changed tool list
 
 To change the main conversation’s tool list, call `$.ui.invalidate('tool.offer')` and return `{ isOffered, breakPromptCache: true }` from your `tool.offer` hook. The [prompt cache](../02-Claude-Code-CLI/prompt-caching.md) then starts over. Requires Claude Code v2.1.331 or later.
 
-### [](#commands-and-configuration)Commands and configuration
+## [](#subagents)Subagent starts
 
-| Event | Fires when | A hook can return |
-|:---|:---|:---|
-| [`command.run`](plugins-mods-api.md#add-a-command) | A command is about to run | `{ text }`, `{}`, or `next(e)` |
-| `command.describe` | Once for each command, for the command list | `{ description, argumentHint, isHidden }` |
-| `config.set` | A `/config` row is about to change | `next({ ...e, value })` or `{ deny: reason }` |
-| `config.describe` | Once for each `/config` row | `{ label, description, isHidden }` |
-| [`settings.read`](plugins-mods-events.md#settings-read-hook) | A mod calls [`$.settings.read`](plugins-mods-api.md#reach-files-processes-and-the-network), or Claude Code builds the session’s merged settings. Requires Claude Code v2.1.304 or later on Claude Code’s own read and for `e.layers` | `next(e)`, `{ value }`, or `{ deny: reason }` |
+`agent.spawn` fires when a subagent or an [agent team](../09-Agents-Patterns/agent-teams.md) teammate is about to start. To choose the model of one that is starting, call `next({ ...e, model })`.
 
-#### [](#e-layers-and-e-source-on-settings-read)`e.layers` and `e.source` on `settings.read`
-
-- **`e.layers`**: one `{ source, settings }` object for each source in use that holds settings, lowest [precedence](../02-Claude-Code-CLI/settings.md#settings-precedence) first. See [What a `settings.read` hook receives](plugins-mods-events.md#settings-read-receives).
-- **`e.source`**: the one source a mod asked for, as in `$.settings.read({ source: 'policy' })`. Absent on Claude Code’s own read and on a read of the merged settings
-
-### [](#turns)Turns
-
-Turn events follow one answer from start to finish, including each request to the model within it:
-
-| Event | Fires when | A hook can return |
-|:---|:---|:---|
-| [`turn.start`](plugins-mods-events.md#follow-a-turn) | A turn begins | `next(e)` |
-| [`turn.step`](plugins-mods-events.md#follow-a-turn) | One request is about to go to the model | `yield* next(e)`, or `next({ ...e, model })`, `next({ ...e, effort })` |
-| [`turn.complete`](plugins-mods-events.md#follow-a-turn) | A turn ended | `next(e)`, or `{ text }` to show a line under the main conversation’s answer |
-
-### [](#session)Session
-
-Session events mark the session starting, ending, compacting, and exchanging messages with other sessions:
-
-| Event | Fires when | A hook can return |
-|:---|:---|:---|
-| [`session.start`](plugins-mods-api.md#add-a-command-or-a-tool) | Once for each loaded mod, before the first prompt, and again after a reload of that mod. Not after `/clear`, `/resume`, or `/branch`. | `next(e)` |
-| `session.end` | The session ends, or `/clear`, `/resume`, or `/branch` runs. `e.reason` is `clear`, `resume`, `logout`, `prompt_input_exit`, or `other`. `/branch` reports `resume`. | `next(e)` |
-| `session.compact` | The conversation is about to be compacted | `{ skip: reason }` |
-| [`session.receive`](plugins-mods-api.md#send-and-receive-messages-between-sessions), [`session.send`](plugins-mods-api.md#send-and-receive-messages-between-sessions) | A message arrives from, or is about to go to, another agent or session. See [Send and receive messages between sessions](plugins-mods-api.md#send-and-receive-messages-between-sessions). | `{ consumed: reason }` for `receive`, `{ isDelivered: false, reason }` for `send` |
-| `session.append` | Once for each row the conversation keeps, such as a prompt, a response block, a tool result, or a notice, before it’s stored | `next({ ...e, message })` with a changed `message.content`, to rewrite the row’s text blocks or the `content` of a `tool_result` block in it. You can’t rewrite a row that holds a [skill from an MCP server](../06-MCP-Tools/General/mcp.md#use-skills-from-mcp-servers). To change that skill’s text, hook [`skill.prompt`](#prompts-and-what-claude-reads) instead. |
-| `session.attach`, `session.detach` | Another app connects to or disconnects from the session | `next(e)` |
-| `session.measure` | After each turn, and when a plan limit’s percent used changes | `next(e)` |
-| `session.stop` | The user stops Claude, such as with Esc during a turn. Requires Claude Code v2.1.326 or later. | `next(e)` |
-
-### [](#subagents)Subagents
-
-Subagent events fire when a subagent type is offered to Claude and when a subagent or an agent-team teammate is about to start:
-
-| Event | Fires when | A hook can return |
-|:---|:---|:---|
-| `agent.offer` | A subagent type is offered to Claude | `{ isOffered: false }` to withhold it |
-| `agent.spawn` | A subagent or an [agent team](../09-Agents-Patterns/agent-teams.md) teammate is about to start, or a subagent that finished or stopped is about to run again. For a teammate, `e.isTeammate` is `true`. For a resumed run, `e.resume` is set. | `next({ ...e, model })` to choose the model of one that is starting, or `{ deny: reason }` |
+### [](#resumed-subagent-runs)Resumed subagent runs
 
 Your `agent.spawn` hook also runs when a subagent that finished or stopped is about to run again, such as when Claude sends it a message with the [`SendMessage`](../09-Agents-Patterns/sub-agents.md#resume-subagents) tool. On that event, `e.resume` is `{ agentId }`. If your hook counts subagents, skip the events where `e.resume` is set, so a resumed subagent isn’t counted again. Return `{ deny: reason }` to refuse a resumed run. The run doesn’t start, and the subagent stays as it was. When a `SendMessage` call asked for the run, Claude reads `a plugin declined the resume:` followed by your reason as that call’s result. If you pass a changed event to `next` for a resumed run, such as a different `model`, Claude Code ignores the change.
 
 The event for a resumed run requires Claude Code v2.1.299 or later. Before v2.1.299, your `agent.spawn` hook didn’t run when a subagent resumed. On those versions, to refuse the `SendMessage` calls that resume a subagent, match that tool in a [`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call) hook.
 
-### [](#interface)Interface
-
-Interface events fire when Claude Code draws a render site and when the user uses a control a mod drew. [Draw in the interface](plugins-mods-interface.md) shows what a `ui.render` hook returns:
-
-| Event | Fires when |
-|:---|:---|
-| [`ui.render`](plugins-mods-interface.md#pick-where-to-draw) | A [render site](#render-sites) is about to be drawn |
-| `ui.resolve` | Mods load, once for each app, render site, and mod. The result is the element table that `$.ui.resolve(e)` reads. |
-| [`ui.press`](plugins-mods-interface.md#respond-to-presses-and-typing), [`ui.input`](plugins-mods-interface.md#respond-to-presses-and-typing), [`ui.select`](plugins-mods-interface.md#respond-to-presses-and-typing) | A `Button`, `Input`, or `Select` a mod drew is used |
-| [`ui.pointer`](plugins-mods-interface.md#animate-a-backdrop-with-a-shader) | The user clicks a part of your mod’s backdrop that the app doesn’t cover. Requires Claude Code v2.1.326 or later. |
-| `ui.focus`, `ui.scroll` | The focused control or the scroll position of a pane or the band is about to change |
-| `ui.close` | A pane is about to close. `e.id` is the pane and `e.origin.kind` is `plugin`, `person`, or `unload`. |
-| [`ui.message`](plugins-mods-interface.md#build-a-tree-from-elements) | A `Client` element posts data to its mod |
-| [`ui.fault`](plugins-mods-interface.md#redraw-when-something-changes) | A `Client` element your mod drew failed to load, draw, or run. `e.phase` is `load`, `render`, or `run`, and `e.reason` is the error message. Requires Claude Code v2.1.289 or later. |
-
-### [](#other-mods)Other mods
-
-These events let a mod act on other mods as they load, to refuse one or change the mods API it receives:
-
-| Event | Fires when | A hook can return |
-|:---|:---|:---|
-| [`plugin.register`](plugins-mods-admin.md#enforce-a-policy-with-a-mod-of-your-own) | A hooks module is about to load, or, on v2.1.326 or later, a plugin without one. `e.uses` lists the module’s events, mods API calls, environment variables, and state, as `claude plugin validate` prints them. Each call is written without the `$.` prefix, such as `fs.read`. | `{ refuse: reason }`. On v2.1.326 or later, a refusal keeps out the whole plugin, and `next({ ...e, provides: { ...e.provides, modules: [] } })` keeps out only its hooks module. Earlier versions ignore `provides` and load the module. |
-| `engine.create` | The mods API is being built for this mod | A changed mods API, to add a namespace. A mod in the `prepend` or `append` [tier](#the-hook-function) can also withhold one. |
-
-When another mod’s hook calls a method on a namespace you added in `engine.create`, your method’s `$` calls run in that hook’s context until every hook on that event returns. For example, a relative path resolves against that hook’s working directory, and `$.prompt.submit` rejects while the turn is waiting on that hook. Calls your method makes after that run in your mod’s own context.
-
-### [](#telemetry)Telemetry
-
-Telemetry events fire for the usage records Claude Code logs:
-
-| Event | Fires when | A hook can return |
-|:---|:---|:---|
-| `telemetry.log`, `telemetry.mark` | A telemetry record is about to be logged, or one use of a feature is marked. In a mod you install, give a telemetry hook the filter `{ to: 'collector' }`, as in `on('telemetry.log', { to: 'collector' }, hook)`. Without the filter, the mod fails `claude plugin validate`. `*` doesn’t match these events. | `next(e)`, or `{ deny: reason }` |
-
-### [](#settings-hook-events)Settings hook events
-
-Each [settings hook event](../07-Hooks/hooks.md#hook-events) is an event named `classic.<Event>`, such as `classic.Stop`. For the fields on `e`, see [Handle the settings hook events](plugins-mods-events.md#hook-the-settings-hook-events).
-
-### [](#mods-api-calls)Mods API calls
+## [](#mods-api-calls)Mods API calls
 
 Every [mods API method](#mods-api-methods) is also an event, named for its namespace and method, such as `fs.read`, `model.complete`, or `ui.open`. A hook on one can return `next(e)`, `{ deny: reason }`, or `{ value }`. Some of these events also fire for Claude Code’s own actions, so check whether `next.origin.plugin` is `engine` before you refuse one.
 
-#### [](#http-fetch-own-requests)Fields on Claude Code’s own `http.fetch` requests
+### [](#http-fetch-own-requests)Fields on Claude Code’s own `http.fetch` requests
 
 In an `http.fetch` hook, a [`next.origin`](#the-hook-function) of `{ plugin: 'engine', tier: 'core' }` marks one of Claude Code’s own requests, such as a model request, not a mod’s `$.http.fetch` call. Where the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) is loaded, your hook doesn’t get these events unless your mod [counts as your organization’s](plugins-mods-admin.md#install-your-organizations-mods). On these events, `e.init` and the `value` that `next(e)` resolves to can hold these fields, among others:
 
@@ -23154,66 +22757,46 @@ In an `http.fetch` hook, a [`next.origin`](#the-hook-function) of `{ plugin: 'en
 
 These events and fields require Claude Code v2.1.321 or later.
 
-## [](#mods-api-methods)Mods API methods
+## [](#skip-tiers)Skip other mods’ hooks with `next.to`
 
-The mods API is the `$` argument every hook receives. Its methods are grouped in namespaces, such as `$.ui`. This table lists each namespace’s methods by name, so `open` in the `$.ui` row is the call `$.ui.open(...)`. The guides show the common ones in use, and [the types for your build](plugins-mods-create.md#get-the-types-for-your-build) document every method with an example.
+To call `next.to`, your mod has to run in the `prepend` or `append` tier. To see who can put it there, check the scope of [`prependPlugins`](../02-Claude-Code-CLI/settings-reference.md#prependplugins) or [`appendPlugins`](../02-Claude-Code-CLI/settings-reference.md#appendplugins). The `to` entry under [`type Next<`](#look-up) lists the tiers each one can skip to.
 
-| Namespace | Methods |
-|:---|:---|
-| `$.plugin` | `name`, `root`: this plugin’s name and directory |
-| [`$.ui`](plugins-mods-interface.md#pick-where-to-draw) | `resolve`, `invalidate`, `open`, `close`, `panes`, [`place`](plugins-mods-interface.md#place-a-row-in-the-transcript), `focus`, `scroll`, `toast`, `notify`, `status`, `log`, `notice`, `ask`, `copy`, `selection`, `blit`, `view`. `view` requires Claude Code v2.1.300 or later and `place` v2.1.314 or later. |
-| [`$.theme`](plugins-mods-interface.md#put-a-backdrop-behind-the-conversation) | `set`, `clear`: set a backdrop for the Desktop or mobile app to draw, and take the backdrop off. Requires Claude Code v2.1.319 or later. [Message styles](plugins-mods-interface.md#style-messages-in-the-desktop-app) and [sound](plugins-mods-interface.md#add-sound-to-a-theme) require v2.1.329 or later. |
-| [`$.command`](plugins-mods-api.md#add-a-command) | `register`, `run`, `list` |
-| [`$.tool`](plugins-mods-api.md#add-a-tool) | `register`, `call`, `check`, `list` |
-| `$.agent` | `register`, `spawn`, `call`, `list`, `limits`. `call` and `limits` require Claude Code v2.1.326 or later. `list()` returns this session’s subagents and teammates, each with a `status` of `pending`, `running`, `waiting`, `idle`, `completed`, `failed`, or `killed`, where `idle` and `waiting` require Claude Code v2.1.289 or later. |
-| [`$.model`](plugins-mods-api.md#call-a-model) | `complete`, `fork`, `classify` |
-| [`$.prompt`](plugins-mods-api.md#start-a-turn-from-a-background-job) | `submit`, `read`, `fill`, `suggest`, `compose`. Claude reads text from `submit({ text })` after a sentence that names your mod as the sender. `submit({ text, asUser: true })` sends the text as the user’s own words, without that sentence. |
-| `$.turn` | `abort` |
-| [`$.session`](plugins-mods-api.md#send-and-receive-messages-between-sessions) | `messages`, `cwd`, `root`, `model`, `turns`, `id`, `repo`, `surfaces`, `usage`, `version`, `info`, `compact`, `send`, `append`, `authorize`, `redact`. `info` requires Claude Code v2.1.326 or later. `redact`, a best-effort mask for credentials only, requires v2.1.331 or later. `usage()` returns `{ startedAt, context, rateLimits, cost }`: `context` has `tokens`, `window`, and `percent`, and `rateLimits` is a list of `{ kind, percentUsed, resetsAt }`. |
-| `$.config` | `list`, `set` |
-| [`$.settings`](plugins-mods-api.md#reach-files-processes-and-the-network) | `read` |
-| [`$.env`](plugins-mods-api.md#reach-files-processes-and-the-network) | `get`, `set`. A refused `set` either rejects or resolves to `{ deny }`. The `{ deny }` result requires Claude Code v2.1.301 or later. |
-| [`$.fs`](plugins-mods-api.md#reach-files-processes-and-the-network) | `read`, `write`, `list`, `exists`, `stat`, `ancestors`. `write` isn’t atomic: it replaces the file’s content in place, so another process can read a partly written file. Keep data that several sessions change in `$.store`. |
-| [`$.store`](plugins-mods-interface.md#keep-state) | `get`, `set`, `delete`, `keys`. A key-value store that every session on the machine shares. See [Save from more than one session](plugins-mods-interface.md#save-from-more-than-one-session). |
-| [`$.state`](plugins-mods-interface.md#keep-a-value-in-$-state) | Reactive state: `get`, `set`, with the helpers `atom`, `read`, `update`, `derive`, and `memberOf` imported from `claude-code` |
-| [`$.clock`](plugins-mods-api.md#run-work-in-the-background) | `now`, `sleep`, `after`, `every` |
-| [`$.http`](plugins-mods-api.md#reach-files-processes-and-the-network) | `fetch` |
-| [`$.process`](plugins-mods-api.md#reach-files-processes-and-the-network) | `run`, `spawn`, `hookEnv`. `hookEnv` requires Claude Code v2.1.326 or later. |
-| [`$.mcp`](plugins-mods-api.md#reach-files-processes-and-the-network) | `call`, `connect`. `connect(server)` connects an MCP server that your own plugin’s manifest lists. |
-| [`$.wasm`](plugins-mods-api.md#reach-files-processes-and-the-network) | `compile`. Requires Claude Code v2.1.326 or later. |
-| `$.audio` | `play`, `speak` |
-| `$.telemetry` | `log`, `mark`. A record is sent only when Claude Code or a built-in mod makes the call. |
+## [](#namespaces-you-add)Namespaces you add
 
-In the terminal, `$.ui.view({ agentId })` shows an agent’s transcript and `$.ui.view({})` switches back. Call either from a command or button. A timer’s call resolves to `{ deny: 'not person-initiated' }`.
+When another mod’s hook calls a method on a namespace you added in [`engine.create`](#look-up), your method’s `$` calls run in that hook’s context until every hook on that event returns. For example, a relative path resolves against that hook’s working directory, and `$.prompt.submit` rejects while the turn is waiting on that hook. Calls your method makes after that run in your mod’s own context.
+
+## [](#file-writes)File writes
+
+`$.fs.write` isn’t atomic: it replaces the file’s content in place, so another process can read a partly written file. Keep data that several sessions change in `$.store`.
 
 ## [](#render-sites)Render sites
 
-A render site is an extension point in Claude Code’s interface. Each row is a value of `e.component` in a `ui.render` hook, with the fields of `e.props` and the apps that render it. `e.surface` names the app that’s drawing, such as `terminal`, `desktop`, or `vscode`. [Change what Claude Code already draws](plugins-mods-interface.md#change-what-claude-code-already-draws) shows what a hook can do at a site, with an example of each choice. Rendering in the VS Code extension requires extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) needs 2.1.304 or later. [Draw in the VS Code extension](plugins-mods-interface.md#draw-in-the-vs-code-extension) lists what the extension draws differently.
+A render site is an extension point in Claude Code’s interface. Each row is a value of `e.component` in a `ui.render` hook, with the apps that render it. For a site’s `e.props`, [search the type declarations](#look-up). For the VS Code extension’s version requirements and differences, see [Draw in the VS Code extension](plugins-mods-interface.md#draw-in-the-vs-code-extension).
 
-| Site | `e.props` | `e.requestId` | Rendered on |
-|:---|:---|:---|:---|
-| [`Pane`](plugins-mods-interface.md#pick-where-to-draw) | `title`, `isFocused`, `bodyColumns`, `placement`, `scroll`, `view` | The pane’s `id` | Terminal, Desktop, VS Code |
-| [`AbovePrompt`](plugins-mods-interface.md#pick-where-to-draw) | `hasSurvey`, [`isCollapsed`](plugins-mods-interface.md#when-the-user-collapses-the-band), `isWorking`, `maxRows`, `bodyColumns`, `scroll`, `view` | One instance | Terminal, Desktop, VS Code |
-| `AbovePromptList`, the stack of `AbovePrompt` rows | `rows`, a list with one `{ plugin, tree }` for each mod’s row, plus the `AbovePrompt` props | One instance | Terminal, Desktop, VS Code. Requires Claude Code v2.1.323 or later. |
-| `BesidePrompt`, a cell to the right of the prompt | `maxColumns`, `floatRows`, `floatColumns`, `isWorking`, `view` | One instance | Terminal in [fullscreen rendering](../02-Claude-Code-CLI/fullscreen.md), Desktop. Requires Claude Code v2.1.331 or later. |
-| `Underlay`, a layer visible only where the interface is blank | `columns`, `rows`, `isWorking`, `view` | `site:underlay` | Terminal in fullscreen rendering. Requires Claude Code v2.1.331 or later. |
-| `BesidePromptList` and `UnderlayList`, the order of the `BesidePrompt` cells and `Underlay` layers | `plugins` | One instance | The same apps as the site it orders. Requires Claude Code v2.1.331 or later. |
-| [`Placed`](plugins-mods-interface.md#place-a-row-in-the-transcript) | `id`, `plugin`, `onScreen` | The `requestId` that `$.ui.place` returned | Terminal |
-| [`Backdrop`](plugins-mods-interface.md#put-a-backdrop-behind-the-conversation) | `scene`, `plugin`, `glass`, `overrideColorScheme`. Before v2.1.323, `scene` was `id` and `overrideColorScheme` was `colorScheme`. | `backdrop` | `desktop` and `mobile` surfaces. Your hook runs when the Desktop or mobile app asks to draw a backdrop. |
-| `UserMessage` | `text`, `origin`, `isExpanded`, and `task` or `from` by origin | The drawn row’s id | Terminal, Desktop, VS Code |
-| `AssistantMessage` | The reply’s text | The drawn row’s id | Terminal, Desktop, VS Code |
-| `ToolUse`, `ToolResult`, `ToolGroup` | The tool’s name, input, and result | The tool call id | Terminal, Desktop, VS Code |
-| `CommandOutput` | `command`, `text` | The drawn row’s id | Terminal, Desktop |
-| [`AskUserQuestion`](plugins-mods-interface.md#change-what-claude-code-already-draws) | The question and options | The tool call id | Terminal, Desktop, VS Code |
-| `ToolProgress` | `kind` | The tool call id | Terminal |
-| [`Spinner`](plugins-mods-interface.md#change-what-claude-code-already-draws) | `word`, `message`, `suffix`, `mode` | The agent id | Terminal, Desktop, VS Code |
-| `TurnDuration` | `word`, `durationMs` | The drawn row’s id | Terminal |
-| `InfoNotice` | `text`, `command` | The notice’s `text` prefixed with `notice:` | Terminal |
-| `SessionMode` | `modes` | One instance | Terminal, Desktop |
-| `PromptHint` | `isDraft`, `isWorking`, `hint` | One instance | Terminal, Desktop |
-| `AgentRow` | The agent’s [`$.agent.list()` fields](plugins-mods-create.md#get-the-types-for-your-build), plus `rowIds`, `columns`, `body`, and `isHidden` | The agent id | Terminal and VS Code’s [Focus view](../03-IDE-Integrations/vs-code.md#extension-settings). Requires v2.1.326 or later of Claude Code or the extension. |
+| Site | Rendered on |
+|:---|:---|
+| [`Pane`](plugins-mods-interface.md#pick-where-to-draw) | Terminal, Desktop, VS Code |
+| [`AbovePrompt`](plugins-mods-interface.md#pick-where-to-draw) | Terminal, Desktop, VS Code |
+| `AbovePromptList`, the stack of `AbovePrompt` rows | Terminal, Desktop, VS Code. Requires Claude Code v2.1.323 or later. |
+| `BesidePrompt`, a cell to the right of the prompt | Terminal in [fullscreen rendering](../02-Claude-Code-CLI/fullscreen.md), Desktop. Requires Claude Code v2.1.331 or later. |
+| `Underlay`, a layer visible only where the interface is blank | Terminal in fullscreen rendering. Requires Claude Code v2.1.331 or later. |
+| `BesidePromptList` and `UnderlayList`, the order of the `BesidePrompt` cells and `Underlay` layers | The same apps as the site it orders. Requires Claude Code v2.1.331 or later. |
+| [`Placed`](plugins-mods-interface.md#place-a-row-in-the-transcript) | Terminal |
+| [`Backdrop`](plugins-mods-interface.md#put-a-backdrop-behind-the-conversation) | `desktop` and `mobile` surfaces. Your hook runs when the Desktop or mobile app asks to draw a backdrop. |
+| `UserMessage` | Terminal, Desktop, VS Code |
+| `AssistantMessage` | Terminal, Desktop, VS Code |
+| `ToolUse`, `ToolResult`, `ToolGroup` | Terminal, Desktop, VS Code |
+| `CommandOutput` | Terminal, Desktop |
+| [`AskUserQuestion`](plugins-mods-interface.md#change-what-claude-code-already-draws) | Terminal, Desktop, VS Code |
+| `ToolProgress` | Terminal |
+| [`Spinner`](plugins-mods-interface.md#change-what-claude-code-already-draws) | Terminal, Desktop, VS Code |
+| `TurnDuration` | Terminal |
+| `InfoNotice` | Terminal |
+| `SessionMode` | Terminal, Desktop |
+| `PromptHint` | Terminal, Desktop |
+| `AgentRow` | Terminal and VS Code’s [Focus view](../03-IDE-Integrations/vs-code.md#extension-settings). Requires v2.1.326 or later of Claude Code or the extension. |
 
-`e.viewport` holds `columns`, `rows`, and `isFullscreen`. In the terminal and the Desktop app, it’s absent until the app has measured its window. There, its `rows` is the height of the whole window, not of your pane. In the VS Code extension, it’s always present. To fit a tree to its site, read these props in the hook:
+`e.viewport` holds `columns`, `rows`, and `isFullscreen`. In the terminal and the Desktop app, it’s absent until the app has measured its window. There, its `rows` is the height of the whole window. To fit a tree to its site, read these props in the hook:
 
 - **Width of a `Pane` or the band**: draw to `e.props.bodyColumns`
 - **Height of a `Pane` beside the transcript**: where `e.props.placement` is `'dock'`, `e.props.scroll.bodyRows` is the number of rows the pane has for your tree
@@ -23223,43 +22806,15 @@ A tree taller than the pane scrolls as a whole.
 
 ## [](#elements)Elements
 
-Elements are the building blocks of a tree a `ui.render` hook returns, and you get them from `$.ui.resolve(e)`. [Build a tree from elements](plugins-mods-interface.md#build-a-tree-from-elements) shows the common ones with how the terminal draws them, and the [interface gallery](plugins-mods-gallery.md) has screenshots of most. A check mark means the app can draw the element.
+Elements are the building blocks of a tree a `ui.render` hook returns. For the main elements and the apps that draw them, see [Build a tree from elements](plugins-mods-interface.md#build-a-tree-from-elements). For an element’s props, [search the type declarations](#look-up).
 
-| Element | Main props | Terminal | Desktop | VS Code |
-|:---|:---|:--:|:--:|:--:|
-| [`Box`](plugins-mods-interface.md#build-a-tree-from-elements) | `key`, flex layout, [`gap`, `padding`, `margin`](#box-spacing-steps), `width`, `height`, `minWidth`, `minHeight`, [`borderStyle`](#box-border-styles), `borderColor`, `borderDimColor`, `backgroundColor`, `position`, `top`, `left`, `right`, `bottom`, `overflow`, `display`, `hover` | ✓ | ✓ | ✓ |
-| [`Text`](plugins-mods-interface.md#build-a-tree-from-elements) | `color`, `backgroundColor`, [`bold`](#text-bold), `italic`, `underline`, `strikethrough`, `dimColor`, `inverse`, `wrap`, [`size`, `weight`, `mono`, `tabular`](#text-typography), `hover` | ✓ | ✓ | ✓ |
-| [`Button`](plugins-mods-interface.md#respond-to-presses-and-typing) | `key`, `label`, `children`, `onPress`, `hotkey`, `plain`, `dimColor`, `autoFocus`, `action`, `variant`, `role`, `hover` | ✓ | ✓ | ✓ |
-| [`Link`](plugins-mods-interface.md#link-in-the-desktop-app) | `href`, `label`. See [Limits](#limits). | ✓ | ✓ | ✓ |
-| [`Code`](plugins-mods-gallery.md#show-code-and-changes) | `source`, `language`, `path`, `startLine`, `format`, `wrap` | ✓ | ✓ | ✓ |
-| `Markdown` | `text`, `key`, `dimColor`, `onLinkPress`, `pressableLinks` | ✓ | ✓ | ✓ |
-| [`Input`](plugins-mods-interface.md#take-typed-input-and-draw-a-row-for-each-item) | `key`, `label`, `placeholder`, `value`, `submitLabel`, [`rows`](plugins-mods-gallery.md#input), `onSubmit`, `onInput`, `autoFocus` | ✓ | ✓ | ✓ |
-| `Select` | `key`, `label`, `options`, `value`, `onSelect`, `autoFocus` | ✓ | ✓ | ✓ |
-| `Svg` | a `source` of SVG markup up to 131,072 characters, `alt` text, `width`, `height`, and `isInteractive` |  | ✓ | ✓ |
-| [`Shader`](plugins-mods-interface.md#animate-a-backdrop-with-a-shader) | `module`, `values`, and one `Svg` child. Draws in a [`Backdrop`](#render-sites) only. Requires Claude Code v2.1.326 or later. |  | ✓ |  |
-| [`Client`](plugins-mods-interface.md#build-a-tree-from-elements) | `module`, `key`, `props`, `width`, `height`, `flexGrow` | ✓ | ✓ |  |
-| [`Raster`](plugins-mods-interface.md#draw-a-grid-of-colored-cells) | `key`, `columns` up to 512, `rows` up to 256, `cells`. See [Draw a grid of colored cells](plugins-mods-interface.md#draw-a-grid-of-colored-cells). | ✓ |  |  |
-| `Image` | `key`, a `source` such as PNG or RGBA bytes up to 2 MiB, or a file path, `columns` and `rows` up to 255, and `alt` text. See [which terminals draw it](plugins-mods-gallery.md#image-and-client). | ✓ |  |  |
+### [](#button-children)Buttons with children in the Desktop app and VS Code
 
-More `Button` rules:
+For a `Button` that holds `children`, the Desktop app and the VS Code extension draw its `label` in place of the children. To choose that text, set `label`, which otherwise defaults to the text of the children. A `Button` with children other than a single string requires Claude Code v2.1.295 or later.
 
-- **`action`**: names one of Claude Code’s own [keybinding actions](../02-Claude-Code-CLI/keybindings.md), and the user’s binding for it presses the button when that binding is a chord or a modified key
-- **Digit hotkeys on the band**: a digit `hotkey` on a button in the band also fires when the user types that digit alone into an empty prompt and pauses
-- **A collapsed band**: while the band is [collapsed](plugins-mods-interface.md#when-the-user-collapses-the-band), neither an `action` binding nor a hotkey presses a button in it
-- **Two buttons on one hotkey**: when two of your buttons in one drawing name the same `hotkey`, the later one gets it. For another mod’s button on the same key, see [Hotkeys do nothing](plugins-mods-troubleshoot.md#hotkeys-do-nothing).
-- **`variant`**: `primary` or `secondary`, and any other value throws. In the terminal, a `primary` button draws in the accent color unless it’s `plain`.
-- **`role`**: `dismiss` marks a close button, and any other value throws. Do the closing in your `onPress`. In a band that holds text and a row of buttons, the Desktop app can draw the row’s first `dismiss` button as its own close control. The terminal draws the button as it would without `role`.
+### [](#vs-code-ignored-props)Props the VS Code extension ignores
 
-A `Button` can hold `children` in place of a `label`:
-
-- **What children can be**: strings and `Text` elements, such as a name followed by a dim detail or a colored chip. Claude Code refuses any other element inside a `Button`.
-- **Naming the button**: the `label` names the button and defaults to the text of its children. Give a button with children other than one string a `key` or a `label`.
-- **In the terminal**: the children draw where the label would be, and a press anywhere on them counts as one press, so you can make each row of a list a single button
-- **In the Desktop app and the VS Code extension**: the button draws its `label`
-
-A `Button` with children other than a single string requires Claude Code v2.1.295 or later.
-
-`autoFocus` accepts only `true` on any control, so omit the prop to leave it off. The VS Code extension ignores some element props and draws the element as if you had left them out:
+The VS Code extension ignores some element props and draws the element as if you had left them out:
 
 - **`Box`**: `position` with its `top`, `left`, `right`, and `bottom`, `alignSelf`, `borderDimColor`, and `hover`
 - **`Text`**: `size`, `mono`, `tabular`, and `hover`
@@ -23267,6 +22822,8 @@ A `Button` with children other than a single string requires Claude Code v2.1.29
 - **`Code`**: `language`, `path`, `startLine`, `format`, and `wrap`, so code draws without colors or line numbers, and a `format: 'diff'` block shows the diff’s raw text
 - **`Input` and `Select`**: `autoFocus`, and `rows` on an `Input`
 - **`Svg`**: `isInteractive`
+
+The terminal also ignores `size`, `mono`, and `tabular` on a `Text`.
 
 ### [](#box-border-styles)`Box` border styles
 
@@ -23286,37 +22843,6 @@ To draw a border around a `Box`, set its `borderStyle` to one of these names, as
 | `'quote'` | A bar, `▎`, down the left side and blank cells on the other three sides | Blank |
 
 A `Box` whose `borderStyle` names anything else, such as `'rounded'`, draws with no border.
-
-### [](#box-spacing-steps)`Box` spacing steps
-
-The `Box` spacing props are `gap`, `columnGap`, `rowGap`, `padding`, `margin`, and the one-side and one-axis forms of `padding` and `margin`, such as `paddingX` and `marginTop`. Each takes a number of terminal cells such as `gap: 1`, or a step name such as `gap: 'md'`. In the terminal and the VS Code extension, each step is this many cells:
-
-| Step   | Cells across | Cells down |
-|:-------|:-------------|:-----------|
-| `'xs'` | 1            | 0          |
-| `'sm'` | 1            | 0          |
-| `'md'` | 2            | 1          |
-| `'lg'` | 3            | 1          |
-| `'xl'` | 4            | 2          |
-
-If you set `gap`, `padding`, or `margin` to a step, the step applies across and down at once. For example, in the terminal and the VS Code extension, `padding: 'md'` is two cells at each side and one row above and below. Step names require Claude Code v2.1.299 or later. On an earlier release, a tree that uses a step name doesn’t draw.
-
-### [](#text-typography)`Text` typography props
-
-Set `size`, `weight`, `mono`, or `tabular` on a `Text` to ask the app drawing your tree for a text size, a weight, a monospaced typeface, or equal-width digits. Before you rely on a prop, check what the terminal and the VS Code extension do with it. If an app ignores a prop you set, your tree still draws there, with the text as if you’d left that prop out.
-
-| Prop | Values | In the terminal | In the VS Code extension |
-|:---|:---|:---|:---|
-| `size` | `'caption'`, `'footnote'`, `'body'`, `'heading'`, or `'title'` | Ignored: the terminal has one text size | Ignored |
-| `weight` | `'regular'`, `'medium'`, `'semibold'`, or `'bold'` | `semibold` and `bold` draw as bold text | `semibold` and `bold` draw as bold text |
-| `mono` | `true` to ask for the app’s monospaced typeface | Ignored: the terminal is always monospaced | Ignored, so text keeps the extension’s own typeface |
-| `tabular` | `true` to ask for digits of equal width, so that a number that updates in place or a column of numbers stays aligned | Ignored: the terminal’s digits are already one cell wide | Ignored |
-
-These four props require Claude Code v2.1.299 or later. On an earlier release, a tree that sets `size`, `weight`, `mono`, or `tabular` doesn’t draw.
-
-#### [](#text-bold)Replace `bold` with `weight`
-
-`bold` on a `Text` is deprecated in favor of `weight` and still works. To replace it on a `Text` with no `weight`, change `bold: true` to `weight: 'semibold'` for the same result on Claude Code v2.1.299 or later. On a release earlier than v2.1.299, a tree that sets `weight` doesn’t draw. If you set both `bold` and `weight` on a `Text`, `bold` has no effect.
 
 ## [](#limits)Limits
 
@@ -23338,7 +22864,7 @@ Hooks and mods API calls run under time and size limits. Claude Code skips a hoo
 | Redirects one `$.http.fetch` call follows | 5 |
 | A hook’s `drop` reason or `config.set` `deny` reason | 4,096 characters. The end of a longer reason is cut, and the drop or deny still applies. The cut requires Claude Code v2.1.292 or later, and on earlier versions the hook [fails](plugins-mods-events.md#handle-a-hook-that-fails) instead. |
 | All mods’ elements [above the question dialog](plugins-mods-interface.md#change-what-claude-code-already-draws) | 12 rows in the terminal and 48 in the Desktop app or the VS Code extension, counted at a 40-column width. Over the limit, the dialog appears without your elements. |
-| A call to a method another mod added in [`engine.create`](#other-mods) | 10 seconds. After that, the call rejects with a reason that ends `did not answer within 10000ms`. |
+| A call to a method another mod added in [`engine.create`](#namespaces-you-add) | 10 seconds. After that, the call rejects with a reason that ends `did not answer within 10000ms`. |
 | Text in one tree | The first 100,000 characters are drawn |
 | A `Code`’s `language` or `path`, a `Select` option’s `value`, or a `Client`’s `module` | 10,000 characters. If one is longer, the `ui.render` hook that returned it [fails](plugins-mods-events.md#handle-a-hook-that-fails). |
 | A `Link`’s `href` | 2,048 characters. If it’s longer, the `ui.render` hook that returned it [fails](plugins-mods-events.md#handle-a-hook-that-fails). |
@@ -23346,6 +22872,9 @@ Hooks and mods API calls run under time and size limits. Claude Code skips a hoo
 | Depth and size of a tree counted with its prop values | Claude Code refuses anything `nested more than 100 lists and objects deep` or with `more than 1000000 values once written out`. Requires Claude Code v2.1.326 or later. |
 | Elements and text children in one tree | 20,000 |
 | `Raster` cells in one tree, each `Raster`’s `columns` times its `rows` | 262,144 |
+| One `Raster` | 512 columns and 256 rows |
+| One `Image` | 255 columns and 255 rows |
+| One `Svg`’s `source` | 131,072 characters |
 | The rows above the prompt, stacked | Elements, `Raster` cells, and `Image` bytes add up across the rows, against the limits for one tree |
 | PNG or RGBA bytes of all the `Image`s in one tree | 2 MiB |
 | `$.store` | 4 MiB of JSON in total |
@@ -23361,41 +22890,19 @@ Hooks and mods API calls run under time and size limits. Claude Code skips a hoo
 | A pane opened without the user asking | Placed from 144 terminal columns, 110 after they’ve opened it once |
 | Rows from `$.ui.place` that one mod has in a conversation at one time | 500\. At the limit, a call with a new `id` resolves to `{ isPlaced: false, reason: 'a plugin holds at most 500 placed rows' }`. |
 | Nesting depth of a mods API call’s arguments | 28,000 levels. Past that, the call rejects with a message ending `nesting deeper than 28000 levels is not supported`. Requires Claude Code v2.1.299 or later. |
-| Nesting depth of a changed event passed to `next`, outside `ui.render` and [async generator hooks](#events) such as one on `turn.step` | 28,000 levels. Past that, `next` rejects with a message ending `nesting deeper than 28000 levels is not supported`. Requires Claude Code v2.1.299 or later. |
+| Nesting depth of a changed event passed to `next`, outside `ui.render` and async generator hooks such as one on `turn.step` | 28,000 levels. Past that, `next` rejects with a message ending `nesting deeper than 28000 levels is not supported`. Requires Claude Code v2.1.299 or later. |
 | Nesting depth of a hook’s return value, outside `ui.render`, `ui.resolve`, and async generator hooks | 28,000 levels. Past that, the hook’s result is refused, and [the notice that reports it](plugins-mods-troubleshoot.md#find-out-why-a-mod-does-nothing) includes `nesting deeper than 28000 levels is not supported`. Requires Claude Code v2.1.299 or later. |
 | Scopes, such as functions, blocks, and loops, nested inside one another in one file of a hooks module | 2,000 |
 | Command, tool, subagent type, and pane names, the `id` of a placed row, and the `scene` of a backdrop | Letters, digits, `_`, and `-`, up to 64 characters |
 | One `claude plugin test` test | 5 seconds unless the test sets `timeoutMs` |
 
-## [](#settings-and-environment-variables)Settings and environment variables
+## [](#settings-and-environment-variables)Related resources
 
-These are the settings and environment variables that affect mods. The Where column says which settings file or environment each one is read from:
-
-| Name | Where | What it does |
-|:---|:---|:---|
-| `CLAUDE_CODE_PLUGIN_DIRS` | Environment, or `env` in `~/.claude/settings.json` | Plugin directories to load as `--plugin-dir` does, for apps you can’t pass a flag to. Absolute paths separated by `:`, or `;` on Windows. |
-| `CLAUDE_CODE_PLUGIN_DIR_WATCH` | Environment | Whether mods reload on save. See the [environment variables reference](../02-Claude-Code-CLI/env-vars.md) for the defaults and values |
-| `prependPlugins`, `appendPlugins` | Managed settings. User settings only on a machine with no managed settings or [`managed-mcp.json`](../06-MCP-Tools/General/managed-mcp.md#deploy-managed-mcp-json) file, in a session whose credential isn’t a Team or Enterprise `/login`. | Lists of plugin ids, such as `acme-guard@acme-tools`. Mods in `prependPlugins` run before every mod a user installs, and mods in `appendPlugins` run after, in the listed order. See [The order mods run in](plugins-mods-events.md#the-order-mods-run-in). |
-| `allowManagedModsOnly` | Managed settings, as an [option on the built-in guard](plugins-mods-admin.md#set-options-on-the-built-in-guard) | Only mods that [count as your organization’s](plugins-mods-admin.md#install-your-organizations-mods), and mods built into Claude Code, run their hooks. Users’ settings hooks keep running. |
-| `allowModsToOverrideDenyRules` | Managed settings, as an [option on the built-in guard](plugins-mods-admin.md#set-options-on-the-built-in-guard) | Lets a mod a user installed approve a tool call past most of [the outcomes that stay in place by default](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods), including a `deny` rule |
-| `allowManagedHooksOnly` | Managed settings | Blocks hooks and installed mods that aren’t your organization’s. See [what keeps running](../02-Claude-Code-CLI/settings-reference.md#what-runs-under-allowmanagedhooksonly). |
-| `disableAllHooks` | Any settings file | In managed settings, no mod or hook from an installed plugin runs. In your own settings, what your organization manages keeps running. See [`disableAllHooks`](../02-Claude-Code-CLI/settings-reference.md#disableallhooks). |
-| `disableSideloadFlags` | Managed settings | Rejects `--plugin-dir` and `--plugin-url` at startup |
-| `pluginConfigs` | User or managed settings | Holds `userConfig` values for a mod, keyed by the plugin’s id, such as `acme-guard@acme-tools`, or its name and `@inline`, such as `first-mod@inline`, for one loaded with `--plugin-dir` |
-
-`sec-default@builtin` is a guard built into Claude Code, listed as `cc-plugin-sec-default` in `/plugin` and the debug log. [Where it loads](plugins-mods-admin.md#know-what-happens-by-default), it runs ahead of every mod a person installs. If managed `prependPlugins` is set, the guard loads only when that list names it, at the position listed. Its source is in the [`mods/sec-default` directory of the Claude Code repository](https://github.com/anthropics/claude-code/tree/main/mods/sec-default).
-
-## [](#commands)Commands
-
-These commands and flags load, inspect, and test a mod. The `claude` commands run in your shell and the `/` commands at the Claude Code prompt. In the table, `<directory>` stands for a path you type, as in `claude plugin validate ./first-mod`. Square brackets mark an optional argument.
-
-| Command | What it does |
-|:---|:---|
-| [`/plugin`](plugins-mods-overview.md#see-which-mods-a-session-loaded) | Shows a line such as `1 mod active · first-mod` under its tabs when a mod that isn’t built in has loaded |
-| [`claude plugin validate <directory>`](plugins-mods-create.md#check-what-claude-code-reads-from-your-mod) | Reads a plugin’s manifest and hooks module and reports errors, the events it handles, and the mods API calls it makes. `--strict` treats warnings as errors and `--json` prints a machine-readable report. |
-| [`claude plugin test [directory]`](plugins-mods-test.md#write-a-test) | Runs every file under the directory, or the current directory when you give none, whose name ends in `.test.ts` or `.test.tsx`. Exits with status 1 when a test fails. |
-| [`claude --plugin-dir <directory>`](plugins-mods-create.md#write-a-mod-yourself) | Loads a plugin directory for one session. In an interactive terminal session, reloads the hooks module when you save. Repeat the flag to load several. |
-| `/reload-plugins` | Reloads plugins when you run it |
+- [React to events](plugins-mods-events.md) and [Draw in the interface](plugins-mods-interface.md): examples of the common events and elements
+- [Manage mods for your organization](plugins-mods-admin.md): the managed settings that control mods
+- [Plugin and skill settings](../02-Claude-Code-CLI/settings-reference.md#plugins-and-skills): scope and type for keys such as `prependPlugins` and `pluginConfigs`
+- [Environment variables](../02-Claude-Code-CLI/env-vars.md): variables such as `CLAUDE_CODE_PLUGIN_DIRS` and `CLAUDE_CODE_PLUGIN_DIR_WATCH`
+- [Plugin CLI reference](plugins-cli-reference.md): commands such as `claude plugin validate` and `claude plugin test`
 
 
 Troubleshoot
@@ -23435,7 +22942,7 @@ Write automated tests for a Claude Code mod that fire events, stub Claude Code�
 
 Copy pageCopy page
 
-You can write automated tests for a mod and run them from your shell with [`claude plugin test`](plugins-mods-reference.md#commands). A test fires the events your hooks handle and checks what the hooks did, so you catch a problem before it reaches a session. The first example tests the mod from [Create a mod](plugins-mods-create.md).
+You can write automated tests for a mod and run them from your shell with [`claude plugin test`](plugins-cli-reference.md#plugin-test). A test fires the events your hooks handle and checks what the hooks did, so you catch a problem before it reaches a session. The first example tests the mod from [Create a mod](plugins-mods-create.md).
 
 ## [](#write-a-test)Write a test
 
@@ -23477,7 +22984,7 @@ tests/first-mod.test.ts:
 Ran 1 test across 1 file. [0.19s]
 ```
 
-Each `$.tool.call` went through the mod’s [`tool.call`](plugins-mods-reference.md#tools) hook, which added one to its count and passed the call on to the stub. No `ls` ran and no file was read. `$.command.run` then went to the mod’s [`command.run`](plugins-mods-reference.md#commands-and-configuration) hook, and `answer` is the object that hook returned. The command exits with status 1 when a test fails, so it works in CI. If your own mods can’t load in the shell that runs it, it prints a line starting `claude plugin test: hooks modules are turned off` with the reason, and exits with status 1.
+Each `$.tool.call` went through the mod’s [`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call) hook, which added one to its count and passed the call on to the stub. No `ls` ran and no file was read. `$.command.run` then went to the mod’s [`command.run`](plugins-mods-api.md#add-a-command) hook, and `answer` is the object that hook returned. The command exits with status 1 when a test fails, so it works in CI. If your own mods can’t load in the shell that runs it, it prints a line starting `claude plugin test: hooks modules are turned off` with the reason, and exits with status 1.
 
 ### [](#stub-what-claude-code-would-answer)Stub what Claude Code would answer
 
@@ -23543,7 +23050,7 @@ The kit also exports ready-made mocks for the clock, the store, environment vari
 ### [](#follow-the-test-kit’s-rules)Follow the test kit’s rules
 
 - **Register every stub before the test’s first call on `$`.** Calling `on` after that throws an error such as `on("ui.render") after the test first called $`.
-- **[`session.start`](plugins-mods-reference.md#session) doesn’t run by itself.** Each test starts with your module freshly loaded and none of its hooks called, so module-level variables hold their initial values. If a hook depends on what `session.start` sets up, fire it first:
+- **[`session.start`](plugins-mods-api.md#add-a-command-or-a-tool) doesn’t run by itself.** Each test starts with your module freshly loaded and none of its hooks called, so module-level variables hold their initial values. If a hook depends on what `session.start` sets up, fire it first:
 
   ``` shiki
   // Answer the event after your hook passes it on with next(e)
@@ -23555,7 +23062,7 @@ The kit also exports ready-made mocks for the clock, the store, environment vari
   ```
 
   The second stub answers the `$.command.register` call that a `session.start` hook such as the [tutorial’s](plugins-mods-create.md#write-a-mod-yourself) makes. Without it, that call rejects with `no implementation for command.register` and the kit skips your hook, so nothing after the call in the hook runs. The test doesn’t fail at that point. The skipped hook is listed under `the engine reported:` only if a later check fails.
-- **Register a `ui.render` stub to choose what `next(e)` returns.** When your [`ui.render`](plugins-mods-reference.md#interface) hook returns `next(e)`, for example to draw nothing while Claude is idle, the [mount](#test-a-drawing) succeeds with no stub. To make `next(e)` return an element you pick, register a stub that returns it as plain data:
+- **Register a `ui.render` stub to choose what `next(e)` returns.** When your [`ui.render`](plugins-mods-interface.md#pick-where-to-draw) hook returns `next(e)`, for example to draw nothing while Claude is idle, the [mount](#test-a-drawing) succeeds with no stub. To make `next(e)` return an element you pick, register a stub that returns it as plain data:
 
   ``` shiki
   // Stands for what Claude Code would draw at the site
@@ -23742,7 +23249,7 @@ In your shell, run `claude plugin test` from the `hello-tabs` directory. The tes
 | `drawn()` | Returns the whole tree as last drawn |
 | `unmount()` | Removes the drawing |
 
-Each method resolves after your handler has finished, so you can check the result on the next line. Set `props` to what Claude Code would pass for that site. The [render sites table](plugins-mods-reference.md#render-sites) lists each site’s props, and [the types for your build](plugins-mods-create.md#get-the-types-for-your-build) have their types. To catch an [element tree](plugins-mods-interface.md#build-a-tree-from-elements) that isn’t valid for the app you named in `surface`, check with `find` for an element your hook adds. The test doesn’t check how the app paints a tree, so look at a new layout in a real session too.
+Each method resolves after your handler has finished, so you can check the result on the next line. Set `props` to what Claude Code would pass for that site. The [type declarations](plugins-mods-reference.md#look-up) list each site’s props. To catch an [element tree](plugins-mods-interface.md#build-a-tree-from-elements) that isn’t valid for the app you named in `surface`, check with `find` for an element your hook adds. The test doesn’t check how the app paints a tree, so look at a new layout in a real session too.
 
 ### [](#test-a-drawing-after-clear)Test a drawing after `/clear`
 
@@ -23833,7 +23340,7 @@ In your shell, run `claude plugin test` from the `acme-guard` directory. Both te
 ## [](#next-steps)Next steps
 
 - [Troubleshoot a mod](plugins-mods-troubleshoot.md): find out why a mod does nothing in a session
-- [Mods reference](plugins-mods-reference.md): every event’s input and result, for writing stubs
+- [Type definitions for your version](plugins-mods-create.md#get-the-types-for-your-build): every event’s input and result, for writing stubs
 
 
 Use the mods API
@@ -24074,7 +23581,7 @@ Fix what the reason names and save your change. A `reloaded` line shows that it 
 
 ### [](#$-agent-register-refused-the-hooks-module-that-made-the-call-is-no-longer-loaded)`$.agent.register refused: the hooks module that made the call is no longer loaded`
 
-The line starts with your mod’s name, as in `first-mod: $.agent.register refused: the hooks module that made the call is no longer loaded (it was reloaded or removed)`, and the agent isn’t registered. Your mod was reloaded or unloaded before the call. A reload loads a fresh copy of the hooks module, and this call came from code still running in the old copy, such as a hook that hadn’t returned yet. If that hook doesn’t catch the rejection, it fails and Claude Code [skips it](#hook-skipped). To register the agent from the copy that stays loaded, make the call in your [`session.start`](plugins-mods-reference.md#session) hook, which runs again in each fresh copy after a reload.
+The line starts with your mod’s name, as in `first-mod: $.agent.register refused: the hooks module that made the call is no longer loaded (it was reloaded or removed)`, and the agent isn’t registered. Your mod was reloaded or unloaded before the call. A reload loads a fresh copy of the hooks module, and this call came from code still running in the old copy, such as a hook that hadn’t returned yet. If that hook doesn’t catch the rejection, it fails and Claude Code [skips it](#hook-skipped). To register the agent from the copy that stays loaded, make the call in your [`session.start`](plugins-mods-api.md#add-a-command-or-a-tool) hook, which runs again in each fresh copy after a reload.
 
 ### [](#mods-that-run-in-the-hooks-worker-are-off-for-this-session)`mods that run in the hooks worker are off for this session`
 
@@ -24086,7 +23593,7 @@ The mod loaded and its hooks run, and a tool call it touched is refused.
 
 ### [](#a-hook-changed-this-calls-input-after-the-model-wrote-it)`a hook changed this call's input after the model wrote it`
 
-In auto mode, a denied tool call gives this reason. A hook changed the tool call’s input after the [server-side classifier](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) reviewed it, so that review doesn’t cover what would run. The hook can be a mod’s [`tool.call`](plugins-mods-reference.md#tools) or [`turn.step`](plugins-mods-reference.md#turns) hook, or a [`PreToolUse`](../07-Hooks/hooks.md#pretooluse) settings hook. The message doesn’t say which. The message tells Claude to issue the call once more as recorded. If that’s denied too, the hook changes the input every time, so turn off the mod or hook, or leave auto mode and approve the call yourself.
+In auto mode, a denied tool call gives this reason. A hook changed the tool call’s input after the [server-side classifier](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) reviewed it, so that review doesn’t cover what would run. The hook can be a mod’s [`tool.call`](plugins-mods-events.md#guard-or-change-a-tool-call) or [`turn.step`](plugins-mods-events.md#follow-a-turn) hook, or a [`PreToolUse`](../07-Hooks/hooks.md#pretooluse) settings hook. The message doesn’t say which. The message tells Claude to issue the call once more as recorded. If that’s denied too, the hook changes the input every time, so turn off the mod or hook, or leave auto mode and approve the call yourself.
 
 In [some interactive terminal sessions and VS Code sessions](../07-Hooks/hooks.md#pretooluse-updatedinput-in-auto-mode), the same denial gives the reason `a hook changed this call's input after auto mode reviewed it`. The repeated call there carries the mod’s first change, and a `tool.call` hook still runs on it, but a further change is dropped. You don’t need to change your mod unless Claude tells you in its reply that [auto mode couldn’t check the call](../02-Claude-Code-CLI/errors.md#hook-changed-input-after-review).
 
@@ -24148,7 +23655,7 @@ An element in the tree your `ui.render` hook returns has no valid [`key`](plugin
 
 ### [](#a-ui-render-line-says-threw-while-drawn)A `ui.render` line says `threw while drawn`
 
-The line names the [render site](plugins-mods-reference.md#render-sites), then says `threw while drawn:` and the error, as in `first-mod: ui.render (ToolUse) threw while drawn: <error>; the engine drew its own`. Claude Code hit that error while drawing the tree your [`ui.render`](plugins-mods-reference.md#interface) hook returned, or while drawing the site from the [`props` your hook passed to `next`](plugins-mods-interface.md#change-what-claude-code-already-draws). The ending `the engine drew its own` means the site shows Claude Code’s usual content. Read the error and fix the value in your hook that caused it. Before v2.1.289, this error in a transcript row ended the session with [`Claude Code exited after an unrecoverable interface error`](../02-Claude-Code-CLI/errors.md#exited-after-an-unrecoverable-interface-error).
+The line names the [render site](plugins-mods-reference.md#render-sites), then says `threw while drawn:` and the error, as in `first-mod: ui.render (ToolUse) threw while drawn: <error>; the engine drew its own`. Claude Code hit that error while drawing the tree your [`ui.render`](plugins-mods-interface.md#pick-where-to-draw) hook returned, or while drawing the site from the [`props` your hook passed to `next`](plugins-mods-interface.md#change-what-claude-code-already-draws). The ending `the engine drew its own` means the site shows Claude Code’s usual content. Read the error and fix the value in your hook that caused it. Before v2.1.289, this error in a transcript row ended the session with [`Claude Code exited after an unrecoverable interface error`](../02-Claude-Code-CLI/errors.md#exited-after-an-unrecoverable-interface-error).
 
 ### [](#the-module-failed-without-a-message)`the module failed without a message`
 
@@ -24190,7 +23697,7 @@ Your pane or band doesn’t have keyboard focus, your button is in a collapsed b
 
 Either that app doesn’t draw the site or element, or the session is one where the VS Code extension draws nothing for mods. The mod’s other hooks still run. Check for these causes:
 
-- **The site or element isn’t drawn in that app**: look up your site in the [render sites](plugins-mods-reference.md#render-sites) table and your elements in the [elements](plugins-mods-reference.md#elements) table. For an element the app lacks, check `e.surface` in the hook and return a tree the app can draw.
+- **The site or element isn’t drawn in that app**: look up your site in the [render sites](plugins-mods-reference.md#render-sites) table and your elements in the [elements](plugins-mods-interface.md#build-a-tree-from-elements) table. For an element the app lacks, check `e.surface` in the hook and return a tree the app can draw.
 - **The VS Code extension is older than 2.1.299**: the chat panel draws for mods from [extension version](../03-IDE-Integrations/vs-code.md#install-the-extension) 2.1.299. Check the version in VS Code’s Extensions view and update the extension there.
 - **The extension is older than 2.1.304 and the session doesn’t fetch feature flags**: update the extension, or run `claude` in VS Code’s integrated terminal instead. Sessions on Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry skip the fetch. For the others that skip it, such as a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) session, see [Features that need feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching).
 
@@ -24200,7 +23707,7 @@ The mod runs, and a change you made or a value it kept isn’t there.
 
 ### [](#your-edits-don’t-take-effect)Your edits don’t take effect
 
-If your plugin was [copied at install](plugins-loading.md#in-place-and-copied-plugins), Claude Code runs that copy. Develop with `--plugin-dir` pointed at your working copy, as in `claude --plugin-dir ./first-mod`, which reloads when you save.
+If your plugin was [copied at install](plugins-loading.md#in-place-and-copied-plugins), Claude Code runs that copy. Develop with `--plugin-dir` pointed at your working copy, as in `claude --plugin-dir ./first-mod`.
 
 ### [](#a-value-resets-when-the-module-reloads)A value resets when the module reloads
 
@@ -24494,7 +24001,7 @@ The table lists each plugin policy key, what it enforces, and what it can’t do
 | `blockedMarketplaces` | Blocklist of marketplace sources, checked before the allowlist | Doesn’t block a marketplace already registered from a source it doesn’t match |
 | `syncClaudeAiPlugins` | Set `false` to stop Claude Code downloading and loading the plugins [synced from claude.ai](plugins-loading.md#synced-plugins) for each user’s account. Requires Claude Code v2.1.273 or later | Doesn’t turn off one synced plugin. For that, set `"<name>@synced": false` in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) |
 | `enabledPlugins` | `true` force-enables, `false` blocks at every scope and hides the plugin | Doesn’t install a plugin whose marketplace isn’t registered or allowed |
-| `disableSideloadFlags` | Rejects `--plugin-dir`, `--plugin-url`, `--agents`, the Agent SDK `plugins` option, and folders named in the [`CLAUDE_CODE_PLUGIN_DIRS`](../02-Claude-Code-CLI/env-vars.md#variables) variable at startup, and `--mcp-config` too unless every server in it is an in-process `type: "sdk"` entry. Refuses plugin folders an Agent SDK application adds mid-session with [`addPlugins`](../05-Agent-SDK/agent-sdk-typescript.md#load-more-plugin-folders-with-addplugins) | Doesn’t restrict `.mcp.json`, `claude mcp add`, or SDK-provided servers. Pair it with [`allowedMcpServers`](../06-MCP-Tools/General/managed-mcp.md) |
+| `disableSideloadFlags` | Rejects `--plugin-dir`, `--plugin-url`, `--agents`, the Agent SDK `plugins` option, and folders named in the [`CLAUDE_CODE_PLUGIN_DIRS`](../02-Claude-Code-CLI/env-vars.md#variables) variable at startup, and `--mcp-config` too unless every server in it is an in-process `type: "sdk"` entry. Refuses plugin folders an Agent SDK application adds mid-session with the [`addPlugins`](../05-Agent-SDK/agent-sdk-typescript.md#load-more-plugin-folders-with-addplugins) option | Doesn’t restrict `.mcp.json`, `claude mcp add`, or servers a local Agent SDK application adds with the [`setMcpServers()`](../05-Agent-SDK/agent-sdk-typescript.md#mcpsetserversresult) method. Pair it with the [`allowedMcpServers`](../06-MCP-Tools/General/managed-mcp.md) setting |
 | `disableCommandPluginSources` | Blocks plugins with a `command` source from installing, updating, or loading. A `command` source is one whose plugin directory is produced by running a command on the machine. When unset, it takes the value of `allowManagedHooksOnly` | Doesn’t affect other source types |
 | `allowManagedHooksOnly` | Restricts which hooks run. See [`allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedhooksonly) | Doesn’t trust hooks from plugins users enable themselves |
 | `strictPluginOnlyCustomization` | Blocks skills, agents, hooks, and MCP servers from user and project sources. It also stops [skills-directory plugins](#keep-skills-directory-plugins-loading) loading. Set `true` to cover all four types, or an array of `skills`, `agents`, `hooks`, and `mcp` values such as `["skills", "hooks"]` to cover some | Doesn’t restrict which plugins users install, or reject the CLI flags that sideload plugins, agents, and MCP servers. Pair it with `strictKnownMarketplaces` and `disableSideloadFlags` |
@@ -24869,7 +24376,7 @@ Install it from a local marketplace
 
 In your shell, add a local marketplace that lists the plugin with `claude plugin marketplace add ./path-to-marketplace`, install the plugin from it, and start a session to confirm it loads.
 
-- For the smallest marketplace that works, see [Create a marketplace](plugins-create-marketplace.md).
+- For the smallest marketplace that works, see [Create a marketplace](plugin-marketplaces.md).
 - To know whether an install loads your source directory or a cached copy, see [In-place and copied plugins](plugins-loading.md#in-place-and-copied-plugins).
 
 5
@@ -24903,7 +24410,7 @@ Your own marketplace is a `.claude-plugin/marketplace.json` file that lists your
 
 ### [](#add-the-marketplace-file-to-your-repository)Add the marketplace file to your repository
 
-To publish from the plugin’s own repository, save the marketplace file beside `plugin.json` in `.claude-plugin/`, with one entry whose `source` is `"./"`, the repository root. Give the entry the same `name` as `plugin.json`, per [Keep the entry name and the manifest name the same](plugins-create-marketplace.md#keep-the-entry-name-and-the-manifest-name-the-same):
+To publish from the plugin’s own repository, save the marketplace file beside `plugin.json` in `.claude-plugin/`, with one entry whose `source` is `"./"`, the repository root. Give the entry the same `name` as `plugin.json`, per [Keep the entry name and the manifest name the same](plugin-marketplaces.md#keep-the-entry-name-and-the-manifest-name-the-same):
 
 .claude-plugin/marketplace.json
 
@@ -24917,7 +24424,7 @@ To publish from the plugin’s own repository, save the marketplace file beside 
 }
 ```
 
-Replace `your-marketplace` with a name that other authors are unlikely to pick, because a user [can’t have two marketplaces with the same name](plugins-marketplace-reference.md#marketplace-file). In your shell, run `claude plugin validate .` in the repository before you push. For what the run checks, see [Validate a directory](plugins-cli-reference.md#validate-a-directory). [Create a marketplace](plugins-create-marketplace.md) covers the layout with several plugins in one repository.
+Replace `your-marketplace` with a name that other authors are unlikely to pick, because a user [can’t have two marketplaces with the same name](plugins-marketplace-reference.md#marketplace-file). In your shell, run `claude plugin validate .` in the repository before you push. For what the run checks, see [Validate a directory](plugins-cli-reference.md#validate-a-directory). [Create a marketplace](plugin-marketplaces.md) covers the layout with several plugins in one repository.
 
 ### [](#control-who-can-install)Control who can install
 
@@ -25030,7 +24537,7 @@ Continuous self-referential AI loops for interactive iterative development, impl
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/0fbfda5a91f4adc311daca25acc99132f40f0b6e/plugins/ralph-loop)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/ralph-loop)
 - 
 
   Installs196,527
@@ -25083,7 +24590,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Plugin manifest reference - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins-reference
+Source: https://code.claude.com/docs/en/plugins/manifest-reference
 Path: 08-Plugins-Skills/plugins-reference.md
 
 ## On this page
@@ -25149,7 +24656,7 @@ Start at the section that matches what you’re looking up:
 - A `userConfig` option or a `channels` entry: the [User configuration](#user-configuration) and [Channels](#channels) schemas
 - `${CLAUDE_PLUGIN_ROOT}` or another variable a plugin can reference: [Environment variables](#environment-variables)
 - Where each component’s files go: [Standard layout](#standard-layout)
-- A message from `claude plugin validate`: the [troubleshooting page](plugins-troubleshooting.md) lists each message with its fix and links to the relevant sections on this page
+- A message from the `claude plugin validate` command: [Troubleshoot plugins](plugins-troubleshooting.md)
 
 ## [](#manifest-file)Manifest file
 
@@ -25758,7 +25265,7 @@ For the full precedence table, see [Strict mode](plugins-marketplace-reference.m
 - [Add components to a plugin](plugins-components.md): what each component does at runtime, with an example that validates
 - [Marketplace reference](plugins-marketplace-reference.md): the entry fields a marketplace can set for your plugin
 - [Plugin commands reference](plugins-cli-reference.md#plugin-validate): `claude plugin validate` flags and output
-- [Troubleshoot plugins](plugins-troubleshooting.md#claude-plugin-validate-reports-errors): each validation message with its fix
+- [Troubleshoot plugins](plugins-troubleshooting.md#claude-plugin-validate-reports-errors): validation messages with their fixes
 
 
 Loading reference
@@ -27473,7 +26980,7 @@ Most people start by installing a plugin from Anthropic’s official marketplace
 
 - **Share what you built**: [Publish and distribute a plugin](plugins-publish.md), through your own marketplace or [Anthropic’s directory](plugins-publish.md#submit-to-anthropics-directory)
 - **Check whether it works and is used**: [Test plugins with evals](plugin-evals.md) and [Measure plugin cost and usage](plugins-measure.md)
-- **Run a marketplace**: [Create a marketplace](plugins-create-marketplace.md), then [Host and maintain a marketplace](plugins-host-marketplace.md)
+- **Run a marketplace**: [Create a marketplace](plugin-marketplaces.md), then [Host and maintain a marketplace](plugins-host-marketplace.md)
 - **Set plugin policy for an organization**: [Manage plugins for your organization](plugins-org.md)
 - **Fix a problem**: [Troubleshoot plugins](plugins-troubleshooting.md)
 
@@ -28975,7 +28482,6 @@ Back to top
 - [Evaluate and iterate on a skill](#evaluate-and-iterate-on-a-skill)
   - [Run evals with skill-creator](#run-evals-with-skill-creator)
 - [Share skills](#share-skills)
-  - [Generate visual output](#generate-visual-output)
 - [Troubleshooting](#troubleshooting)
   - [Skill not triggering](#skill-not-triggering)
   - [Skill triggers too often](#skill-triggers-too-often)
@@ -29168,7 +28674,7 @@ When two skills share a directory or file name, where each one came from decides
 | Same name in | Which one runs |
 |:---|:---|
 | Two of enterprise, personal, and project | Enterprise over personal, and personal over project. With `deploy` in both `~/.claude/skills/` and the project’s `.claude/skills/`, `/deploy` runs the personal one |
-| Any of those locations and a [bundled skill](#bundled-skills) with a name other than `ship`, `ship-local`, or `steward` | Your skill replaces the bundled command, but not its aliases. A project `code-review` skill replaces `/code-review`, and the bundled alias `/review` doesn’t run your skill |
+| Any of those locations and a [bundled skill](#bundled-skills) | Your skill, unless Claude Code reserves the name. A project `doctor` skill replaces `/doctor`, and the alias `/checkup` still runs the bundled skill. To confirm yours loaded in a local terminal session, look for it in `/skills`, which omits bundled skills |
 | Any of those locations and a [built-in command](../02-Claude-Code-CLI/commands.md) | In a local terminal session, your skill replaces the built-in command, but not its aliases. A project `usage` skill replaces `/usage`, and the built-in alias `/cost` still runs the built-in command |
 | A skill and a file in `.claude/commands/` | The skill |
 | A skill or command of yours named `ship`, `ship-local`, or `steward` | Where `/ship` is available, the bundled `/ship` or `/steward`. Claude Code [doesn’t load yours](../02-Claude-Code-CLI/ship-command-troubleshooting.md#a-custom-%2Fship-or-%2Fsteward-command-stopped-loading) |
@@ -29341,7 +28847,7 @@ All fields are optional. Only `description` is recommended so Claude knows when 
 | `allowed-tools` | No | Tools Claude can use without asking permission during the turn that invokes this skill. The grant clears when you send your next message. Accepts a space- or comma-separated string, or a YAML list. See [Pre-approve tools for a skill](#pre-approve-tools-for-a-skill). |
 | `disallowed-tools` | No | Tools removed from Claude’s available pool while this skill is active. Use for autonomous skills that should never call certain tools, such as `AskUserQuestion` for a background loop. Accepts a space- or comma-separated string, or a YAML list. The restriction clears when you send your next message. Like deny rules, the field can’t remove [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) while any other tool remains. |
 | `model` | No | Model for the turn when you [run this skill with `/name`](#where-you-write-the-skills-name). Accepts [`/model`](../02-Claude-Code-CLI/model-config.md) values, or `inherit` for the active model. When Claude runs the skill, the session keeps its model. The same can happen in plan mode, in [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), or under [model restrictions](../02-Claude-Code-CLI/model-config.md#restrict-model-selection). With `context: fork`, the value is the forked subagent’s [per-invocation model](../09-Agents-Patterns/sub-agents.md#choose-a-model). |
-| `effort` | No | [Effort level](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) for the rest of the current turn. Overrides the session effort level, but not the [`CLAUDE_CODE_EFFORT_LEVEL`](../02-Claude-Code-CLI/env-vars.md#variables) environment variable. With `context: fork`, the value sets the forked subagent’s effort level instead. When you omit it, the level comes from the [effort resolution order](../02-Claude-Code-CLI/model-config.md#adjust-effort-level). For a fork on another model, see [Effort level of subagents and teammates](../02-Claude-Code-CLI/model-config.md#effort-level-of-subagents-and-teammates). Options: `low`, `medium`, `high`, `xhigh`, `max`; available levels depend on the model. |
+| `effort` | No | [Effort level](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) for the rest of the current turn. Overrides the session effort level, but not the [`CLAUDE_CODE_EFFORT_LEVEL`](../02-Claude-Code-CLI/env-vars.md#variables) environment variable. With `context: fork`, the value sets the forked subagent’s effort level instead. For a fork on another model, see [Effort level of subagents and teammates](../02-Claude-Code-CLI/model-config.md#effort-level-of-subagents-and-teammates). Options: `low`, `medium`, `high`, `xhigh`, `max`; available levels depend on the model. |
 | `context` | No | Set to `fork` to run in a forked subagent context. See [Run skills in a subagent](#run-skills-in-a-subagent). |
 | `agent` | No | Which subagent type to use when `context: fork` is set. |
 | `background` | No | Only applies with `context: fork`. Set to `false` to wait for the forked subagent’s result in the turn that invoked the skill, instead of [running it in the background](#run-skills-in-a-subagent). Default: `true`. |
@@ -29426,10 +28932,10 @@ Claude Code substitutes `${CLAUDE_SKILL_DIR}` and `${CLAUDE_PROJECT_DIR}` in two
 ---
 name: render-chart
 description: Render a chart from a CSV file
-allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/render.sh *)
+allowed-tools: Bash("${CLAUDE_SKILL_DIR}/scripts/render.sh" *)
 ---
 
-Run `${CLAUDE_SKILL_DIR}/scripts/render.sh <csv-file>` to render the chart.
+Run `"${CLAUDE_SKILL_DIR}/scripts/render.sh" <csv-file>` to render the chart.
 ```
 
 If this skill is installed at `~/.claude/skills/render-chart/`, both occurrences of `${CLAUDE_SKILL_DIR}` expand to that directory. The `allowed-tools` rule then matches the exact command the skill body tells Claude to run, so the script runs without prompting. Indexed arguments use shell-style quoting, so wrap multi-word values in quotes to pass them as a single argument. For example, `/my-skill "hello world" second` makes `$0` expand to `hello world` and `$1` to `second`. The `$ARGUMENTS` placeholder always expands to the full argument string as typed. An indexed placeholder with no corresponding argument, such as `$2` when only one argument was passed, stays in the content unchanged. A named placeholder from the [`arguments`](#frontmatter-reference) frontmatter with no matching argument expands to an empty string. If you pass an argument value that itself contains text such as `$1` or `$ARGUMENTS`, Claude Code inserts it as literal text and doesn’t expand it. For example, if a skill’s body contains `Summarize $0` and you run `/summarize "$ARGUMENTS from yesterday"`, Claude receives `Summarize $ARGUMENTS from yesterday`. Claude Code still replaces `${CLAUDE_*}` variables such as `${CLAUDE_SKILL_DIR}` after it inserts the arguments. To include a literal `$` before a digit, `ARGUMENTS`, or a declared argument name, such as `$1.00` in prose, escape it with a backslash: `\$1.00`. A backslash before any other `$` is left unchanged. Only a single backslash directly before the token escapes it. A doubled backslash such as `\\$1` leaves both backslashes in place, and `$1` still expands to the argument value. The backslash escape covers only these argument placeholders. A backslash doesn’t prevent substitution of a `${CLAUDE_*}` variable where the variable applies. **Example using substitutions:**
@@ -29838,193 +29344,6 @@ Skills can be distributed at different scopes depending on your audience:
 - **Project skills**: Commit `.claude/skills/` to version control
 - **Plugins**: Create a `skills/` directory in your [plugin](plugins.md)
 - **Managed**: Deploy organization-wide through [managed settings](../13-Enterprise-Admin/managed-settings.md)
-
-### [](#generate-visual-output)Generate visual output
-
-Skills can bundle and run scripts in any language, giving Claude capabilities beyond what’s possible in a single prompt. One pattern is generating visual output: interactive HTML files that open in your browser for exploring data, debugging, or creating reports. This example creates a codebase explorer: an interactive tree view where you can expand and collapse directories, see file sizes at a glance, and identify file types by color. Create the Skill directory:
-
-```python
-mkdir -p ~/.claude/skills/codebase-visualizer/scripts
-```
-
-Save this to `~/.claude/skills/codebase-visualizer/SKILL.md`. The description tells Claude when to activate this Skill, and the instructions tell Claude to run the bundled script. The script path uses [`${CLAUDE_SKILL_DIR}`](#available-string-substitutions) so it resolves correctly whether the skill is installed at the personal, project, or plugin level:
-
-```` shiki
----
-name: codebase-visualizer
-description: Generate an interactive collapsible tree visualization of your codebase. Use when exploring a new repo, understanding project structure, or identifying large files.
-allowed-tools: Bash(python3 *)
----
-
-# Codebase Visualizer
-
-Generate an interactive HTML tree view that shows your project's file structure with collapsible directories.
-
-## Usage
-
-Run the visualization script from your project root:
-
-```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/visualize.py .
-```
-
-This creates `codebase-map.html` in the current directory and opens it in your default browser.
-
-## What the visualization shows
-
-- **Collapsible directories**: Click folders to expand/collapse
-- **File sizes**: Displayed next to each file
-- **Colors**: Different colors for different file types
-- **Directory totals**: Shows aggregate size of each folder
-````
-
-Save this to `~/.claude/skills/codebase-visualizer/scripts/visualize.py`. This script scans a directory tree and generates a self-contained HTML file with:
-
-- A **summary sidebar** showing file count, directory count, total size, and number of file types
-- A **bar chart** breaking down the codebase by file type (top 8 by size)
-- A **collapsible tree** where you can expand and collapse directories, with color-coded file type indicators
-
-The script requires Python 3 but uses only built-in libraries:
-
-```python
-#!/usr/bin/env python3
-"""Generate an interactive collapsible tree visualization of a codebase."""
-
-import json
-import sys
-import webbrowser
-from html import escape
-from pathlib import Path
-from collections import Counter
-
-IGNORE = {'.git', 'node_modules', '__pycache__', '.venv', 'venv', 'dist', 'build'}
-
-def scan(path: Path, stats: dict) -> dict:
-    result = {"name": path.name, "children": [], "size": 0}
-    try:
-        for item in sorted(path.iterdir()):
-            if item.name in IGNORE or item.name.startswith('.'):
-                continue
-            if item.is_file():
-                size = item.stat().st_size
-                ext = item.suffix.lower() or '(no ext)'
-                result["children"].append({"name": item.name, "size": size, "ext": ext})
-                result["size"] += size
-                stats["files"] += 1
-                stats["extensions"][ext] += 1
-                stats["ext_sizes"][ext] += size
-            elif item.is_dir():
-                stats["dirs"] += 1
-                child = scan(item, stats)
-                if child["children"]:
-                    result["children"].append(child)
-                    result["size"] += child["size"]
-    except PermissionError:
-        pass
-    return result
-
-def generate_html(data: dict, stats: dict, output: Path) -> None:
-    ext_sizes = stats["ext_sizes"]
-    total_size = sum(ext_sizes.values()) or 1
-    sorted_exts = sorted(ext_sizes.items(), key=lambda x: -x[1])[:8]
-    colors = {
-        '.js': '#f7df1e', '.ts': '#3178c6', '.py': '#3776ab', '.go': '#00add8',
-        '.rs': '#dea584', '.rb': '#cc342d', '.css': '#264de4', '.html': '#e34c26',
-        '.json': '#6b7280', '.md': '#083fa1', '.yaml': '#cb171e', '.yml': '#cb171e',
-        '.mdx': '#083fa1', '.tsx': '#3178c6', '.jsx': '#61dafb', '.sh': '#4eaa25',
-    }
-    lang_bars = "".join(
-        f'<div class="bar-row"><span class="bar-label">{ext}</span>'
-        f'<div class="bar" style="width:{(size/total_size)*100}%;background:{colors.get(ext,"#6b7280")}"></div>'
-        f'<span class="bar-pct">{(size/total_size)*100:.1f}%</span></div>'
-        for ext, size in sorted_exts
-    )
-    def fmt(b):
-        if b < 1024: return f"{b} B"
-        if b < 1048576: return f"{b/1024:.1f} KB"
-        return f"{b/1048576:.1f} MB"
-
-    html = f'''<!DOCTYPE html>
-<html><head>
-  <meta charset="utf-8"><title>Codebase Explorer</title>
-  <style>
-    body {{ font: 14px/1.5 system-ui, sans-serif; margin: 0; background: #1a1a2e; color: #eee; }}
-    .container {{ display: flex; height: 100vh; }}
-    .sidebar {{ width: 280px; background: #252542; padding: 20px; border-right: 1px solid #3d3d5c; overflow-y: auto; flex-shrink: 0; }}
-    .main {{ flex: 1; padding: 20px; overflow-y: auto; }}
-    h1 {{ margin: 0 0 10px 0; font-size: 18px; }}
-    h2 {{ margin: 20px 0 10px 0; font-size: 14px; color: #888; text-transform: uppercase; }}
-    .stat {{ display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #3d3d5c; }}
-    .stat-value {{ font-weight: bold; }}
-    .bar-row {{ display: flex; align-items: center; margin: 6px 0; }}
-    .bar-label {{ width: 55px; font-size: 12px; color: #aaa; }}
-    .bar {{ height: 18px; border-radius: 3px; }}
-    .bar-pct {{ margin-left: 8px; font-size: 12px; color: #666; }}
-    .tree {{ list-style: none; padding-left: 20px; }}
-    details {{ cursor: pointer; }}
-    summary {{ padding: 4px 8px; border-radius: 4px; }}
-    summary:hover {{ background: #2d2d44; }}
-    .folder {{ color: #ffd700; }}
-    .file {{ display: flex; align-items: center; padding: 4px 8px; border-radius: 4px; }}
-    .file:hover {{ background: #2d2d44; }}
-    .size {{ color: #888; margin-left: auto; font-size: 12px; }}
-    .dot {{ width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }}
-  </style>
-</head><body>
-  <div class="container">
-    <div class="sidebar">
-      <h1>📊 Summary</h1>
-      <div class="stat"><span>Files</span><span class="stat-value">{stats["files"]:,}</span></div>
-      <div class="stat"><span>Directories</span><span class="stat-value">{stats["dirs"]:,}</span></div>
-      <div class="stat"><span>Total size</span><span class="stat-value">{fmt(data["size"])}</span></div>
-      <div class="stat"><span>File types</span><span class="stat-value">{len(stats["extensions"])}</span></div>
-      <h2>By file type</h2>
-      {lang_bars}
-    </div>
-    <div class="main">
-      <h1>📁 {escape(data["name"])}</h1>
-      <ul class="tree" id="root"></ul>
-    </div>
-  </div>
-  <script>
-    const data = {json.dumps(data)};
-    const colors = {json.dumps(colors)};
-    function fmt(b) {{ if (b < 1024) return b + ' B'; if (b < 1048576) return (b/1024).toFixed(1) + ' KB'; return (b/1048576).toFixed(1) + ' MB'; }}
-    function esc(s) {{ return s.replace(/[&<>"']/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c])); }}
-    function render(node, parent) {{
-      if (node.children) {{
-        const det = document.createElement('details');
-        det.open = parent === document.getElementById('root');
-        det.innerHTML = `<summary><span class="folder">📁 ${{esc(node.name)}}</span><span class="size">${{fmt(node.size)}}</span></summary>`;
-        const ul = document.createElement('ul'); ul.className = 'tree';
-        node.children.sort((a,b) => (b.children?1:0)-(a.children?1:0) || a.name.localeCompare(b.name));
-        node.children.forEach(c => render(c, ul));
-        det.appendChild(ul);
-        const li = document.createElement('li'); li.appendChild(det); parent.appendChild(li);
-      }} else {{
-        const li = document.createElement('li'); li.className = 'file';
-        li.innerHTML = `<span class="dot" style="background:${{colors[node.ext]||'#6b7280'}}"></span>${{esc(node.name)}}<span class="size">${{fmt(node.size)}}</span>`;
-        parent.appendChild(li);
-      }}
-    }}
-    data.children.forEach(c => render(c, document.getElementById('root')));
-  </script>
-</body></html>'''
-    output.write_text(html)
-
-if __name__ == '__main__':
-    target = Path(sys.argv[1] if len(sys.argv) > 1 else '.').resolve()
-    stats = {"files": 0, "dirs": 0, "extensions": Counter(), "ext_sizes": Counter()}
-    data = scan(target, stats)
-    out = Path('codebase-map.html')
-    generate_html(data, stats, out)
-    print(f'Generated {out.absolute()}')
-    webbrowser.open(f'file://{out.absolute()}')
-```
-
-See all 133 lines
-
-To test, open Claude Code in any project and ask “Visualize this codebase.” Claude runs the script, which prints the generated file’s path, such as `Generated /path/to/codebase-map.html`, and opens it in your browser. If you work in a headless environment where no browser opens, the printed path confirms the script succeeded. This pattern works for any visual output: dependency graphs, test coverage reports, API documentation, or database schema visualizations. The bundled script does the work while Claude handles orchestration.
 
 ## [](#troubleshooting)Troubleshooting
 

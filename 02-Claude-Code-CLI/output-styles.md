@@ -2,8 +2,8 @@
 title: "Output styles - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/output-styles"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-24T06:31:44Z"
-last_modified: "Mon, 23 Nov 2026 23:34:10 GMT"
+fetched_at: "2026-12-01T06:25:32Z"
+last_modified: "Tue, 01 Dec 2026 04:42:28 GMT"
 tags: ["claude-code"]
 ---
 
@@ -66,7 +66,7 @@ In the Proactive style, Claude starts implementing as soon as you send a task. I
 
 ### [](#concise)Concise
 
-In the Concise style, the first sentence of a response states what happened or what the answer is. Claude leaves out the lead-in, the step-by-step narration, and the closing recap, and answers a simple question in one to three sentences. It does the engineering work as thoroughly as in the Default style. Requires Claude Code v2.1.237 or later. Claude still writes at full length in these cases:
+In the Concise style, the first sentence of a response states what happened or what the answer is. Claude leaves out the lead-in, the step-by-step narration, and the closing recap, and answers a simple question in one to three sentences. It does the engineering work as thoroughly as in the Default style. Claude still writes at full length in these cases:
 
 - **Anything you ask for**: when you ask for an explanation or more detail, Claude answers in full.
 - **Anything you need in order to act safely**: error reports, failing test output, security warnings, and confirmations for destructive actions keep their complete content.

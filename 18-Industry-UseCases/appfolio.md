@@ -2,7 +2,7 @@
 title: "AppFolio Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/appfolio"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:23Z"
+fetched_at: "2026-12-01T06:27:13Z"
 tags: ["api", "bedrock", "case-studies"]
 ---
 
@@ -83,23 +83,6 @@ Property managers are using their reclaimed time to focus on higher-value activi
 ## Building the future of AI-enhanced property management
 
 AI’s impact on property management is transformative, but AppFolio sees this as just the beginning. Through their partnership with Anthropic and Amazon Web Services, they’re pushing beyond simple automation to fundamentally reimagine how property managers work. Their vision is a future where AI partnerships enable every property manager to focus on what matters most—building stronger communities while delivering exceptional service at scale.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Working with AI \\ Anthropic"
 source_url: "https://www.anthropic.com/research/working-with-ai"
 category: "19-Reference"
-fetched_at: "2026-11-24T06:27:41Z"
+fetched_at: "2026-12-01T06:27:26Z"
 tags: ["news-research"]
 ---
 

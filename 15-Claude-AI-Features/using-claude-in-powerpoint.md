@@ -2,8 +2,8 @@
 title: "Use Claude for PowerPoint - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/13521390-using-claude-in-powerpoint"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-11-30T06:32:10Z"
-last_modified: "Mon, 30 Nov 2026 01:15:13 GMT"
+fetched_at: "2026-12-01T06:26:30Z"
+last_modified: "Tue, 01 Dec 2026 04:54:08 GMT"
 tags: ["claude-ai", "connectors", "prompting", "skills"]
 ---
 
@@ -162,13 +162,13 @@ Choose entire organization, specific users, specific groups, or just yourself fo
 
 Deploy
 
-Review settings and select “Deploy”. The add-in is available within minutes. Full organization rollout can take up to 24 hours.
+Review settings and select “Deploy”. The add-in can take up to 72 hours to appear for the users you assigned, and they may need to restart PowerPoint to see it.
 
 After deployment, users see Claude in PowerPoint’s Home ribbon and sign in with their Claude credentials on first use.
 
 ### [](#connect-through-a-third-party-platform)Connect through a third-party platform
 
-If your organization routes AI traffic through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an LLM gateway, your admin can deploy the add-in without individual Claude accounts. See [Use Claude for M365 with third-party platforms](https://support.claude.com/docs/office-agents/third-party-platforms).
+If your organization routes AI traffic through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an LLM gateway, your admin can deploy the add-in without individual Claude accounts. See [Use Claude for M365 with third-party platforms](https://support.claude.com/docs/office-agents/third-party-platforms).
 
 ## [](#key-features)Key features
 
@@ -221,13 +221,13 @@ Claude for PowerPoint shares context with Claude for Excel, Word, and Outlook, s
 
 The add-in handles long sessions for you so a single conversation can span an entire workflow.
 
-- **Auto-compaction**: longer conversations are automatically compacted into new conversations to avoid running out of context. See [Understanding usage and length limits](../22-Safety-Policy/understanding-usage-and-length-limits.md).
+- **Auto-compaction**: longer conversations are automatically compacted into new conversations to avoid running out of context. See [Understanding usage and length limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits).
 
 Your use of Claude for PowerPoint is associated with your existing Claude account and is subject to the same usage limits.
 
 ## [](#models-available)Models available
 
-Claude for M365 offers a curated subset of the Claude models: the ones that work best for Office tasks, so the list you see in the add-in can be shorter than what you see in Claude.ai. Your organization’s model access settings also apply, and a model appears here only if your role permits it. See [Manage model access for your organization](../13-Enterprise-Admin/manage-model-access-for-your-organization.md) for how those settings interact with each product. If you connect through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an LLM gateway, the available models come from that platform and your admin’s configuration instead of your Claude.ai model access settings. See [Use Claude for M365 with third-party platforms](https://support.claude.com/docs/office-agents/third-party-platforms) for details.
+Claude for M365 offers a curated subset of the Claude models: the ones that work best for Office tasks, so the list you see in the add-in can be shorter than what you see in Claude.ai. Your organization’s model access settings also apply, and a model appears here only if your role permits it. See [Manage model access for your organization](../13-Enterprise-Admin/manage-model-access-for-your-organization.md) for how those settings interact with each product. If you connect through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an LLM gateway, the available models come from that platform and your admin’s configuration instead of your Claude.ai model access settings. See [Use Claude for M365 with third-party platforms](https://support.claude.com/docs/office-agents/third-party-platforms) for details.
 
 ## [](#data-handling)Data handling
 

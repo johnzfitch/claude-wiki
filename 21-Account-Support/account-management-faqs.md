@@ -2,7 +2,7 @@
 title: "Account management FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13325567-account-management-faqs"
 category: "21-Account-Support"
-fetched_at: "2026-11-30T06:32:08Z"
+fetched_at: "2026-12-01T06:26:28Z"
 tags: ["account", "enterprise"]
 ---
 

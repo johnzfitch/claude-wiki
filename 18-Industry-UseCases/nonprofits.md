@@ -2,7 +2,7 @@
 title: "Nonprofits | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/nonprofits"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:30Z"
+fetched_at: "2026-12-01T06:28:07Z"
 tags: ["case-studies"]
 ---
 

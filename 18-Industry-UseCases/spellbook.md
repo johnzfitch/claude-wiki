@@ -2,7 +2,7 @@
 title: "Spellbook Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/spellbook"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:19Z"
+fetched_at: "2026-12-01T06:27:54Z"
 tags: ["api", "case-studies", "claude-code"]
 ---
 
@@ -87,6 +87,21 @@ Behind the volume, an agreement that took 10 hours of work now takes about one, 
 Spellbook has grown to 5,000 customers and 250 employees, with growth accelerating after the Claude-powered features launched. In-house legal teams are adopting fastest, because every contract they automate makes the businesses they support faster. “They were just waiting for something that actually worked,” Stevenson noted.
 
 Looking ahead, the team wants Claude to move from reviewing agreements to actually running them. Spellbook recently launched autonomous contract management, which moves agreements through an organization from the moment a salesperson requests one, through triage, review, and negotiation, to storage and long-term monitoring. Each new model has pushed the ceiling higher, and Spellbook is built to capture whatever comes next. “We’ve built an incredibly differentiated product by building on top of foundation models and capturing the gains of their continued improvement,” Stevenson said.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

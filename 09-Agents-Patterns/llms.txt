@@ -1114,7 +1114,7 @@ In agent view, type `/model`, `/effort`, or `/fast` in the [dispatch input](#dis
 
 - **Model**: `/model <name>`, for example `/model opus`
 - **[Effort level](../02-Claude-Code-CLI/model-config.md#adjust-effort-level)**: `/effort` with `low`, `medium`, `high`, `xhigh`, or `max`, for example `/effort high`. To start sessions in [ultracode](../02-Claude-Code-CLI/workflows.md#let-claude-decide-with-ultracode), open agent view from your shell with [`claude agents --effort ultracode`](#dispatch-defaults) instead; the dispatch input doesn’t accept `/effort ultracode`
-- **Fast mode**: `/fast on` or `/fast off`. The session starts in fast mode only if fast mode is [available to you](../02-Claude-Code-CLI/fast-mode.md#requirements) and its model supports fast mode. On a model that doesn’t, the session starts with fast mode off, so first use `/model` to pick one of the [models that support fast mode](../02-Claude-Code-CLI/fast-mode.md). The hint under the input, not the header, confirms whether new sessions get fast mode.
+- **Fast mode**: `/fast on` or `/fast off`. First use `/model` to pick one of the [models that support fast mode](../02-Claude-Code-CLI/fast-mode.md). The session starts in fast mode only if fast mode is [available to you](../02-Claude-Code-CLI/fast-mode.md#requirements). The hint under the input, not the header, confirms whether new sessions get fast mode.
 
 To undo a choice, give `default` as the value, for example `/effort default`. The following example dispatches one session on Opus and the next on Sonnet:
 
@@ -1469,7 +1469,7 @@ Claude Code has five ways to work on several tasks at once: [subagents](sub-agen
 | [Subagents](sub-agents.md) | Delegated workers inside one session that do a side task in their own context and return a summary | A side task would flood your main conversation with search results, logs, or file contents you won’t reference again |
 | [Agent view](agent-view.md) | One screen to dispatch and monitor sessions running in the background, opened with `claude agents`. Research preview | You have several independent tasks and want to hand them off, check status at a glance, and step in only when one needs you |
 | [Agent teams](agent-teams.md) | Multiple coordinated sessions with a shared task list and inter-agent messaging, managed by a lead. Experimental and disabled by default | You want Claude to split a project into pieces, assign them, and keep the workers in sync |
-| [Projects](../02-Claude-Code-CLI/claude-projects.md) | One ongoing conversation at claude.ai/code or in the desktop app. Claude starts parallel sessions called threads, in the cloud or, when you ask, on your computer through Remote Control. It gives each one the project’s instructions and shows you which ones need you. Public beta on Pro, Max, and Ultra | The work spans many tasks over days or weeks, should keep running when your machine is off, and you’d rather describe it once than dispatch and track each session |
+| [Projects](../02-Claude-Code-CLI/claude-projects.md) | One ongoing conversation at claude.ai/code or in the desktop app. Claude starts parallel sessions called threads, gives each one the project’s instructions, and shows you which ones need you. Threads run in the cloud, or on your computer through Remote Control when you ask. Public beta on Pro, Max, Ultra, Team, and Enterprise | The work spans many tasks over days or weeks, should keep running when your machine is off, and you’d rather describe it once than dispatch and track each session |
 | [Dynamic workflows](../02-Claude-Code-CLI/workflows.md) | A script that runs many subagents and cross-checks their results, for work too big to coordinate one turn at a time or that needs more than a single pass | A job outgrows a handful of subagents, or you want findings verified against each other: a codebase-wide audit, a 500-file migration, cross-checked research, or a plan drafted from several angles |
 
 In every approach the workers are Claude sessions. To involve a different tool, expose it to Claude as an [MCP server](../06-MCP-Tools/General/mcp.md). Three more tools support this work without being a way to run agents themselves:
@@ -1486,10 +1486,7 @@ A few other features run Claude without you driving each step, but they solve a 
 
 Running several sessions or subagents at once multiplies token usage. See [Costs](../17-Billing-Plans/costs.md) for usage and rate limit details.
 
-
-[​](#choose-an-approach)
-
-Choose an approach
+## [](#choose-an-approach)Choose an approach
 
 The right approach depends on who coordinates the work, whether the workers need to communicate, and whether they edit the same files:
 
@@ -1501,10 +1498,7 @@ The right approach depends on who coordinates the work, whether the workers need
 - **Do the workers need to talk to each other?** Claude can pass findings with [cross-session messaging](../02-Claude-Code-CLI/cross-session-messaging.md) between sessions you run yourself, including the sessions you dispatch from agent view. Subagents report results back to the conversation that spawned them, and agent view sessions report results only to you. Teammates in an agent team message each other directly and, when they [have the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability), share a task list.
 - **Do the tasks touch the same files?** Isolate the work with [worktrees](../02-Claude-Code-CLI/worktrees.md). Subagents and sessions you run yourself can each use a separate worktree. Agent teams don’t isolate teammates in worktrees, so [partition the work](agent-teams.md#avoid-file-conflicts) so each teammate owns a different set of files.
 
-
-[​](#check-on-running-work)
-
-Check on running work
+## [](#check-on-running-work)Check on running work
 
 The command for checking on running work depends on which approach you used:
 
@@ -1515,10 +1509,7 @@ The command for checking on running work depends on which approach you used:
 
 For a desktop view of all your sessions, see [parallel sessions in the desktop app](../16-Mobile-Desktop/desktop.md#work-in-parallel-with-sessions).
 
-
-[​](#learn-more)
-
-Learn more
+## [](#learn-more)Learn more
 
 Each guide below covers setup and configuration for one approach:
 
@@ -1527,6 +1518,9 @@ Each guide below covers setup and configuration for one approach:
 - [Orchestrate agent teams](agent-teams.md): set up a lead and teammates, assign tasks, and review their work.
 - [Orchestrate dynamic workflows](../02-Claude-Code-CLI/workflows.md): run a bundled workflow or have Claude write one that runs many subagents and verifies their findings against each other.
 - [Run parallel sessions with worktrees](../02-Claude-Code-CLI/worktrees.md): start Claude in an isolated checkout, control what gets copied in, and clean up afterward.
+
+
+Create custom subagents
 
 ---
 
@@ -1739,6 +1733,16 @@ Learn more about how organizations like Visa, Citi, and NBIM are transforming t
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleNov 25, 2026
+
+### Migrating our Messages API to Rust
+
+How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
+
+Claude Platform
+
+(opens in new tab)[](https://www.claude.com/resources/articles/enterprise-guide-to-securing-coding-agents)
+
 ArticleNov 23, 2026
 
 ### The enterprise guide to securing coding agents
@@ -1766,15 +1770,7 @@ How end-to-end, property and differential tests let coding agents verify their w
 
 Claude Code
 
-(opens in new tab)[](https://www.claude.com/resources/articles/building-always-on-agents)
-
-ArticleNov 13, 2026
-
-### Building always-on agents
-
-Always-on agents run indefinitely, deciding how and when to act across many sessions. This guide walks through their core primitives and how they fit together.
-
-Claude Platform
+(opens in new tab)
 
 ---
 
@@ -18164,6 +18160,16 @@ We're also finding that while coding has been the proving ground for AI agents,
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleNov 25, 2026
+
+### Migrating our Messages API to Rust
+
+How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
+
+Claude Platform
+
+(opens in new tab)[](../19-Reference/building-strong-safety-evaluations.md)
+
 ArticleNov 13, 2026
 
 ### Building strong safety evaluations
@@ -18187,14 +18193,6 @@ ArticleNov 6, 2026
 For Claude to learn from experience, it has to decide what's worth remembering before it knows what's next. Here's how "dreaming" helps it organize memory and correct mistakes.
 
 Claude Platform
-
-(opens in new tab)[](../19-Reference/formal-verification.md)
-
-ArticleOct 22, 2026
-
-### LLMs are making formal software verification feasible at a much larger scale
-
-We need ways to prove that code is free of bugs. Formal software verification could provide this guarantee.
 
 (opens in new tab)
 
@@ -18954,7 +18952,7 @@ Define hooks directly in the subagent’s markdown file.
 
 Frontmatter hooks fire when the agent is spawned as a subagent through the Agent tool or an @-mention, and when the agent runs as the main session via [`--agent`](#invoke-subagents-explicitly) or the `agent` setting. In the main-session case they run alongside any hooks defined in [`settings.json`](../07-Hooks/hooks.md).
 
-To let a project-level subagent’s frontmatter hooks run, accept the [workspace trust dialog](../02-Claude-Code-CLI/permissions.md#project-allow-rules-and-workspace-trust) for the folder that contains the agent file. Hooks from user-level subagents in `~/.claude/agents/` and from definitions you pass with `--agents` run without this step. If you added a folder with `--add-dir` from outside your trusted workspace’s repository, trust that folder separately: its `.claude/agents/` hooks don’t inherit the workspace’s grant. Until you trust the folder, the subagent still runs, but Claude Code skips its frontmatter hooks and logs an error to the debug log explaining how to trust the folder. This is a stricter rule than the one for hooks in settings files: trusting a parent folder isn’t enough, and a `-p` session doesn’t count as trusted. [What runs before you trust a folder](../02-Claude-Code-CLI/permissions.md#what-runs-before-you-trust-a-folder) compares the two. All [hook events](../07-Hooks/hooks.md#hook-events) are supported. The most common events for subagents are:
+To let a project-level subagent’s frontmatter hooks run, accept the [workspace trust dialog](../02-Claude-Code-CLI/permissions.md#project-allow-rules-and-workspace-trust) for the folder that contains the agent file. Hooks from user-level subagents in `~/.claude/agents/` and from definitions you pass with `--agents` run without this step. If you added a folder with `--add-dir` from outside your trusted workspace’s repository, trust that folder separately: its `.claude/agents/` hooks don’t inherit the workspace’s grant. Until you trust the folder, the subagent still runs, but Claude Code skips its frontmatter hooks and logs an error to the debug log explaining how to trust the folder. This is a stricter rule than the one for hooks in settings files: trusting a parent folder isn’t enough, and a `-p` session doesn’t count as trusted. [What runs before you trust a folder](../02-Claude-Code-CLI/permissions.md#what-runs-before-you-trust-a-folder) compares the two. The most common hook events for subagents are:
 
 | Event | Matcher input | When it fires |
 |:---|:---|:---|

@@ -2,8 +2,8 @@
 title: "Interactive mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/interactive-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-24T06:31:44Z"
-last_modified: "Mon, 23 Nov 2026 23:34:14 GMT"
+fetched_at: "2026-12-01T06:25:31Z"
+last_modified: "Tue, 01 Dec 2026 04:42:48 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -421,7 +421,7 @@ In [shell mode](#shell-mode-with-prefix), the key only queues your command. In t
 
 - [`/model`](model-config.md#setting-your-model): once you confirm the [cache warning](prompt-caching.md#switching-models), if Claude Code shows one, Claude Code uses the new model from the next request it makes in that turn
 - `/effort`: the next message you send runs at the new level. To [start it in the turn Claude is already working on](model-config.md#when-a-new-effort-level-starts), queue a message while Claude is running tool calls
-- [`/fast`](fast-mode.md#toggle-fast-mode): Claude Code keeps the fast mode setting that was active when the turn started, so your speed change applies from your next turn. If your current model doesn’t support fast mode, turning it on also [switches your model](prompt-caching.md#turning-on-fast-mode), and Claude Code uses the new model from its next request in that turn
+- [`/fast`](fast-mode.md#toggle-fast-mode): Claude Code keeps the fast mode setting that was active when the turn started, so your speed change applies from your next turn. If turning fast mode on also [switches your model](prompt-caching.md#turning-on-fast-mode), Claude Code uses the new model from its next request in that turn
 
 ### [](#background-a-session-with-messages-queued)Background a session with messages queued
 
@@ -527,7 +527,7 @@ The shortcode must start the input or follow a space, so a `:` inside a word or 
 
 ## [](#check-spelling-as-you-type)Check spelling as you type
 
-Claude Code can underline misspelled words in the prompt input while you type. It checks only the text in the input box, never Claude’s replies or your files. It also checks nothing while the input box is in [shell mode](#shell-mode-with-prefix), `Ctrl+R` history search, or [voice dictation](voice-dictation.md). Spell checking is off by default, and Claude Code checks nothing in [screen reader mode](accessibility.md). Requires Claude Code v2.1.235 or later.
+Claude Code can underline misspelled words in the prompt input while you type. It checks only the text in the input box, never Claude’s replies or your files. It also checks nothing while the input box is in [shell mode](#shell-mode-with-prefix), `Ctrl+R` history search, or [voice dictation](voice-dictation.md). Spell checking is off by default, and Claude Code checks nothing in [screen reader mode](accessibility.md).
 
 ### [](#prerequisites)Prerequisites
 

@@ -2,7 +2,7 @@
 title: "Pulpit AI Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pulpit-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:45Z"
+fetched_at: "2026-12-01T06:27:35Z"
 tags: ["api", "case-studies", "git"]
 ---
 
@@ -73,23 +73,6 @@ Pulpit AI is excited to use Claude’s expanding capabilities for sermon analysi
 > We’re excited to continue our partnership with Anthropic to help pastors connect with their congregations. With 5 million sermons delivered worldwide to 2 billion Christians every week, the impact is enormous!
 
 – Michael Whittle, Founder and CEO, Pulpit AI
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

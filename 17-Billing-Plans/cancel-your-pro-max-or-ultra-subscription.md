@@ -2,7 +2,7 @@
 title: "Cancel your Pro, Max, or Ultra subscription | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription"
 category: "17-Billing-Plans"
-fetched_at: "2026-11-30T06:32:26Z"
+fetched_at: "2026-12-01T06:26:37Z"
 tags: ["billing", "desktop"]
 ---
 

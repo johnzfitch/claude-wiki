@@ -2,7 +2,7 @@
 title: "How to create custom skills | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-30T06:31:31Z"
+fetched_at: "2026-12-01T06:26:09Z"
 tags: ["claude-code", "security", "skills"]
 ---
 
@@ -81,7 +81,7 @@ Skills you save from a recording appear in **[Customize \> Skills](https://claud
 
 The video and audio from your recording aren't retained. After you send your recording to Claude, Claude reviews the recording to build the skill. What's saved afterward is a set of screenshots from the session, which you can view by expanding the **Recorded demonstration** step in the task.
 
-Because those screenshots live in the Cowork task, deleting the task removes them. See **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)** for how task deletion and retention work.
+Because those screenshots live in the Cowork task, deleting the task removes them. See **[Get started with Claude Cowork](../15-Claude-AI-Features/get-started-with-claude-cowork.md)** for how task deletion and retention work.
 
 ------------------------------------------------------------------------
 
@@ -229,7 +229,7 @@ my-skill.zip
 
 When you're iterating on a skill with Claude in chat, you can edit the skill files directly where they open beside the conversation. Highlight the text you want changed, click "Edit with Claude," and type your request. For skills with multiple files, leave edit requests across the files and send them together, and Claude applies them in one pass. Learn more about **[editing artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_9cbf05e668)**.
 
-**Note for Team and Enterprise plans:** To make a skill available to all users in your organization, see **[Provision and manage skills for your organization](../15-Claude-AI-Features/provisioning-and-managing-skills-for-your-organization.md)**.
+**Note for Team and Enterprise plans:** To make a skill available to all users in your organization, see **[Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization)**.
 
 ------------------------------------------------------------------------
 

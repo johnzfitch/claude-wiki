@@ -2,7 +2,7 @@
 title: "The Claude 3 Model Family: Opus, Sonnet, Haiku"
 source_url: "https://www-cdn.anthropic.com/f2986af8d052f26236f6251da62d16172cfabd6e/claude-3-model-card.pdf"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:31:43Z"
+fetched_at: "2026-12-01T06:27:26Z"
 tags: ["news-research"]
 ---
 

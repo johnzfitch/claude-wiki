@@ -2,7 +2,7 @@
 title: "Warp Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/warp"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:22Z"
+fetched_at: "2026-12-01T06:27:58Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -88,6 +88,21 @@ Warp now serves 800K monthly developers. The terminal has run 10 million Claude 
 Warp is also picking up an audience no one expected. “People who didn’t know what a terminal was two years ago are now seeking Warp out and downloading it,” Bai said. Marketers and analysts use the terminal as a way into internal CLIs and data tools they otherwise couldn’t reach, with an agent handling the parts they don’t know. Johnston, a marketer herself, uses Warp’s agent with Claude to query internal data directly, getting answers in minutes that previously meant filing a request and waiting on the data team’s queue. “It can create dashboards and charts for me, then push them up onto our dashboard system so I can share them with everyone else,” she said.
 
 Warp’s next focus is expanding on its support for teams using multiple agent harnesses with cross-agent memory. The team plans to add a persistent memory layer to the cloud platform so agents don’t start every task from scratch. “We want it to be multi-harness,” Gupta said. “Whether you’re using Claude Code, our own harness, or another agent platform, your memories carry forward.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

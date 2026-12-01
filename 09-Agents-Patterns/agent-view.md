@@ -2,8 +2,8 @@
 title: "Manage multiple agents with agent view - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-view"
 category: "09-Agents-Patterns"
-fetched_at: "2026-11-29T06:23:05Z"
-last_modified: "Sun, 29 Nov 2026 01:28:07 GMT"
+fetched_at: "2026-12-01T06:25:34Z"
+last_modified: "Tue, 01 Dec 2026 04:57:19 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -602,7 +602,7 @@ In agent view, type `/model`, `/effort`, or `/fast` in the [dispatch input](#dis
 
 - **Model**: `/model <name>`, for example `/model opus`
 - **[Effort level](../02-Claude-Code-CLI/model-config.md#adjust-effort-level)**: `/effort` with `low`, `medium`, `high`, `xhigh`, or `max`, for example `/effort high`. To start sessions in [ultracode](../02-Claude-Code-CLI/workflows.md#let-claude-decide-with-ultracode), open agent view from your shell with [`claude agents --effort ultracode`](#dispatch-defaults) instead; the dispatch input doesn’t accept `/effort ultracode`
-- **Fast mode**: `/fast on` or `/fast off`. The session starts in fast mode only if fast mode is [available to you](../02-Claude-Code-CLI/fast-mode.md#requirements) and its model supports fast mode. On a model that doesn’t, the session starts with fast mode off, so first use `/model` to pick one of the [models that support fast mode](../02-Claude-Code-CLI/fast-mode.md). The hint under the input, not the header, confirms whether new sessions get fast mode.
+- **Fast mode**: `/fast on` or `/fast off`. First use `/model` to pick one of the [models that support fast mode](../02-Claude-Code-CLI/fast-mode.md). The session starts in fast mode only if fast mode is [available to you](../02-Claude-Code-CLI/fast-mode.md#requirements). The hint under the input, not the header, confirms whether new sessions get fast mode.
 
 To undo a choice, give `default` as the value, for example `/effort default`. The following example dispatches one session on Opus and the next on Sonnet:
 

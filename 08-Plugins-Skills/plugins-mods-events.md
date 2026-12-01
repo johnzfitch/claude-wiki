@@ -2,8 +2,8 @@
 title: "React to events with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/events"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:23:19Z"
-last_modified: "Sun, 29 Nov 2026 01:28:08 GMT"
+fetched_at: "2026-12-01T06:26:02Z"
+last_modified: "Tue, 01 Dec 2026 05:57:07 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -52,7 +52,7 @@ Handle Claude Code events from a mod: observe, rewrite, or answer tool calls, pr
 
 Copy pageCopy page
 
-A hook is an event handler: a function that Claude Code runs when a named event happens. Claude Code fires an event at each point where it’s about to act, such as when it runs a tool, submits a prompt, sends a request to the model, or starts or ends a session. Your hook runs before Claude Code acts, so it can observe the event, rewrite it, or answer it in Claude Code’s place. You register a hook with [`on(eventName, handler)`](plugins-mods-reference.md#the-hook-function). Build your [first mod](plugins-mods-create.md) before you start here. For every event and its exact fields, see the [reference](plugins-mods-reference.md#events) or read [the types for your build](plugins-mods-create.md#get-the-types-for-your-build).
+A hook is an event handler: a function that Claude Code runs when a named event happens. Claude Code fires an event at each point where it’s about to act, such as when it runs a tool, submits a prompt, sends a request to the model, or starts or ends a session. Your hook runs before Claude Code acts, so it can observe the event, rewrite it, or answer it in Claude Code’s place. You register a hook with [`on(eventName, handler)`](plugins-mods-reference.md#the-hook-function). Build your [first mod](plugins-mods-create.md) before you start here. For every event and its exact fields, see the [type declarations](plugins-mods-reference.md#look-up).
 
 ## [](#how-a-hook-handles-an-event)How a hook handles an event
 
@@ -110,7 +110,7 @@ on('tool.call', { tool: 'Bash' }, async () => {
 })
 ```
 
-When Claude tries a Bash command, the command doesn’t run, and Claude reads the `deny` text as the tool’s result. Each event has its own result shape, which the [events reference](plugins-mods-reference.md#events) lists.
+When Claude tries a Bash command, the command doesn’t run, and Claude reads the `deny` text as the tool’s result. Each event has its own result shape, which the [type declarations](plugins-mods-reference.md#look-up) list.
 
 ### [](#filter-which-events-a-hook-handles)Filter which events a hook handles
 
@@ -135,7 +135,7 @@ To hook another mod’s controls, panes, or row above the prompt, pass a matcher
 
 ## [](#hook-what-claude-is-doing)Hook what Claude is doing
 
-Handle these events to see or change a tool call, a prompt, a turn, or a settings read as it happens. For every event and what a hook can return, see the [events reference](plugins-mods-reference.md#events).
+Handle these events to see or change a tool call, a prompt, a turn, or a settings read as it happens. For every event and what a hook can return, see the [type declarations](plugins-mods-reference.md#look-up).
 
 ### [](#guard-or-change-a-tool-call)Guard or change a tool call
 
@@ -215,7 +215,7 @@ Keep the wait inside `$.ui.ask`, because that time doesn’t count against the h
 
 #### [](#approve-or-refuse-a-tool-call-before-the-user-is-asked)Approve or refuse a tool call before the user is asked
 
-To decide whether a tool call may run, handle [`tool.check`](plugins-mods-reference.md#tools), the event where Claude Code makes that decision. For a fixed command or path, use a [permission rule](../02-Claude-Code-CLI/permissions.md#permission-rule-syntax) such as `Bash(npm test)`, which takes no code. Handle `tool.check` when the decision depends on what’s true at that moment, such as the current Git branch or a value another hook recorded.
+To decide whether a tool call may run, handle `tool.check`, the event where Claude Code makes that decision. For a fixed command or path, use a [permission rule](../02-Claude-Code-CLI/permissions.md#permission-rule-syntax) such as `Bash(npm test)`, which takes no code. Handle `tool.check` when the decision depends on what’s true at that moment, such as the current Git branch or a value another hook recorded.
 
 - **What to return**: to decide the call yourself, return an object of your own, such as `{ decision: 'allow' }` or `{ decision: 'deny', reason }`. To leave the decision alone, return what `await next(e)` gives you.
 - **What `await next(e)` gives you**: Claude Code’s own decision, as an object whose `decision` is `allow`, `ask`, or `deny`. No permission prompt appears while `next(e)` runs.
@@ -310,7 +310,7 @@ To change a `/command`’s arguments, return `next({ ...e, args: newArgs })` fro
 
 #### [](#change-system-prompt-context-or-skill-text)Change system prompt, context, or skill text
 
-[Other events](plugins-mods-reference.md#prompts-and-what-claude-reads) cover the rest of what Claude reads: `prompt.section` for each section of the system prompt, `prompt.context` for the context sent with the first message, and `skill.prompt` for a skill’s text. To change a section after a conversation has started, see [Send a changed system prompt section or tool description](plugins-mods-reference.md#break-prompt-cache). In a `skill.prompt` hook, you can also read [which plugin or file the skill came from](plugins-mods-reference.md#skill-prompt-fields).
+[Other events](plugins-mods-reference.md#prompts-and-what-claude-reads) cover the rest of what Claude reads: `prompt.section` for each section of the system prompt, `prompt.context` for the context sent with the first message, and `skill.prompt` for a skill’s text. To change a section after a conversation has started, see [Send a changed system prompt section or tool description](plugins-mods-reference.md#break-prompt-cache). In a `skill.prompt` hook, you can also read which plugin or file the skill came from, in `e.pluginName` and `e.path`. Those fields require Claude Code v2.1.299 or later.
 
 ### [](#follow-a-turn)Follow a turn
 
@@ -470,7 +470,7 @@ When `guard` throws or times out on a Bash call, Claude Code calls the handler w
 - **`guard` failed before it called `next`**: the command doesn’t run, and Claude reads the `deny` text with the kind at the end
 - **`guard` failed after it called `next`**: the handler’s `next(e)` resolves to the result that `guard`’s call produced without running the command again, and Claude reads that result
 
-The handler has a shorter [time limit](plugins-mods-reference.md#limits) of its own. If the handler itself throws or times out, Claude Code skips the hook as if it had no handler. When `guard` hadn’t called `next`, the command then goes on as it would without the mod. The same handler shape fits a guard on `prompt.submit` or `config.set`. When `next.called` is false, return the refusal that the [events reference](plugins-mods-reference.md#events) lists for that event: `{ drop: 'the reason' }` for `prompt.submit`, `{ deny: 'the reason' }` for `config.set`. At `tool.check` and `plugin.register`, a refusal returned after `next` resolved still holds, so return it without testing `next.called`:
+The handler has a shorter [time limit](plugins-mods-reference.md#limits) of its own. If the handler itself throws or times out, Claude Code skips the hook as if it had no handler. When `guard` hadn’t called `next`, the command then goes on as it would without the mod. The same handler shape fits a guard on `prompt.submit` or `config.set`. When `next.called` is false, return the refusal for that event: `{ drop: 'the reason' }` for `prompt.submit`, `{ deny: 'the reason' }` for `config.set`. At `tool.check` and `plugin.register`, a refusal returned after `next` resolved still holds, so return it without testing `next.called`:
 
 - **`tool.check`**: return `{ decision: 'deny', reason: 'the reason' }`
 - **`plugin.register`**: return `{ refuse: 'the reason' }`. On v2.1.326 or later, the other mod’s whole plugin then stays out. To stop only the mod, see [Refuse mods when your check fails](plugins-mods-admin.md#refuse-mods-when-your-check-fails).
@@ -482,7 +482,7 @@ At `tool.call`, a `deny` returned after `next` resolved [withholds the result fr
 - [Use the mods API](plugins-mods-api.md): add commands and tools, call a model, and run work on a timer
 - [Draw in the interface](plugins-mods-interface.md): show what your hooks collect in a pane or above the prompt
 - [Test a mod](plugins-mods-test.md): fire any of these events from a test
-- [Mods reference](plugins-mods-reference.md): every event, every mods API method, and the limits
+- [Mods reference](plugins-mods-reference.md): where to look up an event, and the limits
 
 
 Interface gallery

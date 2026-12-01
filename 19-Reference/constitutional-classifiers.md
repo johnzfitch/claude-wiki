@@ -2,7 +2,7 @@
 title: "Constitutional Classifiers \\ Anthropic"
 source_url: "https://www.anthropic.com/news/constitutional-classifiers"
 category: "19-Reference"
-fetched_at: "2026-11-30T06:32:20Z"
+fetched_at: "2026-12-01T06:27:21Z"
 tags: ["evaluation", "news-research"]
 ---
 

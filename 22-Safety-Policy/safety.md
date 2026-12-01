@@ -2,7 +2,7 @@
 title: "Anthropic’s Responsible Scaling Policy \\ Anthropic"
 source_url: "https://www.anthropic.com/safety"
 category: "22-Safety-Policy"
-fetched_at: "2026-11-30T06:32:23Z"
+fetched_at: "2026-12-01T06:26:52Z"
 tags: ["safety"]
 ---
 
@@ -87,7 +87,7 @@ This new version of the RSP involves the publication of [Frontier Safety Roadmap
 
 Our RSP requires that once models cross the AI R&D-4 capability threshold, we develop an affirmative case identifying the most immediate and relevant misalignment risks from models pursuing misaligned goals and explaining how we have mitigated them. Our determination is that Claude Opus 4.6 does not cross this threshold.  
   
-However, as we noted in the [Claude Opus 4.5 System Card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md) and the [Claude Opus 4.6 System Card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md), confidently ruling out this threshold is becoming increasingly difficult, and doing so requires assessments that are more subjective than we would like. Rather than rely solely on those assessments, we committed during the launch of Claude Opus 4.5 to writing sabotage risk reports for all future frontier models clearly exceeding Opus 4.5's capabilities. Today, consistent with that commitment, we are publishing the external-facing version of the Sabotage Risk Report we prepared for Claude Opus 4.6.
+However, as we noted in the [Claude Opus 4.5 System Card](../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md) and the [Claude Opus 4.6 System Card](../19-Reference/updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md), confidently ruling out this threshold is becoming increasingly difficult, and doing so requires assessments that are more subjective than we would like. Rather than rely solely on those assessments, we committed during the launch of Claude Opus 4.5 to writing sabotage risk reports for all future frontier models clearly exceeding Opus 4.5's capabilities. Today, consistent with that commitment, we are publishing the external-facing version of the Sabotage Risk Report we prepared for Claude Opus 4.6.
 
 [Read the Sabotage Risk Report](https://anthropic.com/claude-opus-4-6-risk-report)
 

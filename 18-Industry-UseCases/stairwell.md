@@ -2,7 +2,7 @@
 title: "Stairwell Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/stairwell"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:32:19Z"
+fetched_at: "2026-12-01T06:27:55Z"
 tags: ["api", "case-studies", "security"]
 ---
 
@@ -75,6 +75,21 @@ By making sophisticated security analysis accessible to professionals at all exp
 As cybersecurity threats grow in sophistication and frequency, Stairwell stands at the forefront of next-generation defense. Protecting presidential campaigns, critical infrastructure, and major financial institutions requires a new approach to security. “The number of attacks is only going to go up and our defenses have to get faster, automated, and better,” said Smith.
 
 Looking ahead, Stairwell plans to expand Claude’s capabilities across their platform, democratizing access to sophisticated security analysis. Through their partnership with Anthropic, they aim to create a future where advanced threat detection isn’t limited to seasoned experts, but is accessible to all security professionals working to protect critical systems. By combining Stairwell’s security expertise with Claude’s AI capabilities, they’re building a more secure digital future—one where organizations of all sizes can defend against sophisticated threats.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

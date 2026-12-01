@@ -2,7 +2,7 @@
 title: "Biomni Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/biomni"
 category: "18-Industry-UseCases"
-fetched_at: "2026-11-30T06:33:01Z"
+fetched_at: "2026-12-01T06:27:43Z"
 tags: ["api", "case-studies", "search"]
 ---
 
@@ -77,23 +77,6 @@ The 100x speedup in bioinformatics analysis changes what’s economically feasib
 The Biomni team envisions AI agents as true research partners. As biomedical data grows exponentially, human researchers need AI that can navigate vast knowledge landscapes, surface unexpected connections, and accelerate the path from hypothesis to discovery. Biomni is designed with flexible autonomy—scientists can choose how much control they retain, from co-pilot mode to fully automated execution, depending on the task and their preferences.
 
 Their collaboration with Anthropic continues to push boundaries. With each improvement in Claude’s capabilities, Biomni expands what’s possible in automated research. Thanks to the collaboration with Anthropic, Biomni is now freely accessible to scientists around the world at biomni.stanford.edu. Biologists everywhere can start delegating their research tasks to Biomni today. Together, they’re working toward a future where AI amplifies human scientific creativity, enabling discoveries that improve health outcomes worldwide.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-\$20
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
