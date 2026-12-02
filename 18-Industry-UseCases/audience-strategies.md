@@ -2,7 +2,7 @@
 title: "Audience Strategies Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/audience-strategies"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:29Z"
+fetched_at: "2026-12-02T06:26:54Z"
 tags: ["case-studies", "enterprise", "search"]
 ---
 
@@ -89,21 +89,6 @@ Audience Strategies envisions a future where AI democratizes high-quality resear
 As Claude’s capabilities evolve, the team anticipates even more sophisticated applications. They look forward to incorporating historical material from previous report editions for longitudinal analysis of how the industry evolves over time. They also expect Claude to help identify gaps in their research proactively, suggesting missing perspectives based on its understanding of the electronic music ecosystem.
 
 “This approach represents the future of industry research and cultural documentation—not replacing human expertise but amplifying it to create more inclusive, insightful, and impactful storytelling,” Boyle concluded. For the UK electronic music industry—and countless other cultural sectors waiting to tell their stories—this AI-enhanced approach to research and documentation offers a powerful new voice in shaping public understanding and policy.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

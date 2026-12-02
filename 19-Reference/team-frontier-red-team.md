@@ -2,7 +2,7 @@
 title: "Frontier Red Team \\ Anthropic"
 source_url: "https://www.anthropic.com/research/team/frontier-red-team"
 category: "19-Reference"
-fetched_at: "2026-10-23T06:29:46Z"
+fetched_at: "2026-12-02T06:27:00Z"
 tags: ["agents", "news-research"]
 ---
 
@@ -25,6 +25,15 @@ Our researchers work to translate technical findings into useful evidence for de
 
 [Frontier Red Team](team-frontier-red-team.md)
 
+Oct 22, 2026
+
+
+## LLMs are making formal software verification feasible at a much larger scale
+
+We used Claude to prove security properties in over 100 real-world open-source libraries over the span of a few weeks.
+
+[Frontier Red Team](team-frontier-red-team.md)
+
 Oct 8, 2026
 
 
@@ -36,14 +45,12 @@ We’re making available OSS Scanner, an opt-in vulnerability scanner for the op
 
 [Frontier Red Team](team-frontier-red-team.md)
 
-Sep 29, 2026
+Oct 12, 2026
 
 
-## GLM-5.3 and the spread of advanced cyber capabilities
+## AI models may be capable of self-replicating without access to a datacenter
 
-Like Claude Mythos Preview, GLM-5.3 has strong capabilities for autonomously building end-to-end cyber exploits. But GLM-5.3 is unlike other frontier models in that it has been released without meaningful safeguards to limit misuse.
-
-[Read more](glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md)
+Our experiments suggest that small AI models may be only months away from being capable enough to self-replicate on commercial IoT devices, like Android TVs and smart ovens.
 
 [Frontier Red Team](team-frontier-red-team.md)
 
@@ -52,17 +59,15 @@ Aug 13, 2026
 
 ## Patterns and problems in emerging multiagent systems
 
-Here, we identify a few examples of behavioral tendencies in current frontier models and show how they can produce unexpected systemic failures, in hopes of starting a conversation about mitigating these risks.
-
-[Read more](multiagent-systems.md)
+We identify a few examples of behavioral tendencies in current frontier models and show how they can produce unexpected systemic failures, in hopes of starting a conversation about mitigating these risks.
 
 01
 
 /
 
-03
+04
 
-34
+39
 
 ARTICLES
 
@@ -76,6 +81,26 @@ Grid view
 - 
 - 
 - 
+
+Nov 30, 2026
+
+### [Finding and fixing an 18-year-old vulnerability in server firmware](server-firmware-vulnerability.md)
+
+Nov 16, 2026
+
+### [Updating our coordinated vulnerability disclosure policy timelines](coordinated-vulnerability-disclosure-timelines.md)
+
+Nov 6, 2026
+
+### [Project EVE: Claude plays MMORPGs](project-eve-claude-plays-mmorpgs.md)
+
+Nov 2, 2026
+
+### [Progress on provable inference for large language models](provable-inference.md)
+
+Oct 27, 2026
+
+### [Discovering and exploiting vulnerabilities in critical, real-world software with Claude](discovering-vulnerabilities-with-claude.md)
 
 Oct 22, 2026
 
@@ -153,26 +178,6 @@ Feb 5, 2026
 
 ### [Evaluating and mitigating the growing risk of LLM-discovered 0-days](zero-days.md)
 
-Jan 16, 2026
-
-### [AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges](cyber-toolkits-update.md)
-
-Jan 14, 2026
-
-### [Finding bugs across the Python ecosystem with Claude and property-based testing](property-based-testing.md)
-
-Jan 8, 2026
-
-### [Experimenting with AI to defend critical infrastructure](critical-infrastructure-defense.md)
-
-Dec 18, 2025
-
-### [Project Vend: Phase two](project-vend-2.md)
-
-Dec 1, 2025
-
-### [AI agents find \$4.6M in blockchain smart contract exploits](smart-contracts.md)
-
 See more
 
 ## Explore work from other teams
@@ -180,21 +185,21 @@ See more
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ### Engineering
 
-27 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
@@ -208,42 +213,42 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-24 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 
 ### Frontier Red Team
 
-34 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ### Engineering
 
-27 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
@@ -257,20 +262,22 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-24 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 
 ### Frontier Red Team
 
-34 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
+
+01/07

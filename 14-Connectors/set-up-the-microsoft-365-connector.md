@@ -2,13 +2,11 @@
 title: "Set up the Microsoft 365 connector | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector"
 category: "14-Connectors"
-fetched_at: "2026-12-01T06:26:22Z"
+fetched_at: "2026-12-02T06:25:04Z"
 tags: ["connectors", "security"]
 ---
 
 # Set up the Microsoft 365 connector
-
-Updated today
 
 
 This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. You can also enable write tools, which let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
@@ -141,7 +139,7 @@ To limit which types of resources the integration can access, selectively revoke
 
 Once revoked, attempts to access a resource with that permission will return a "Failed to call tool" error.
 
-**Note:** Some Microsoft Graph permissions overlap, so revoking one doesn’t always remove the access. For example, `Files.Read.All` also covers files stored in SharePoint. For which permissions to revoke, see **[Granular permission revocation](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_9d69f35a46)** under Restrict access in the Microsoft 365 connector security guide.
+**Note:** Some Microsoft Graph permissions overlap, so revoking one doesn’t always remove the access. For example, `Files.Read.All` also covers files stored in SharePoint. For which permissions to revoke, see **[Granular permission revocation](microsoft-365-connector-security-guide.md#h_9d69f35a46)** under Restrict access in the Microsoft 365 connector security guide.
 
 Members can also individually turn off specific tools in their own Microsoft 365 settings to prevent Claude from trying to access a tool for which the permission has been revoked.
 
@@ -341,7 +339,7 @@ The Microsoft 365 connector searches SharePoint across the entire tenant using t
 
 - **Revocable access:** Members can disconnect their own integration through **[Customize \> Connectors](https://claude.ai/customize/connectors)**. Team and Enterprise plan Owners can also remove the connector for the entire organization in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**.
 
-For more detail, see the **[Microsoft 365 connector security guide](12684923.md)**.
+For more detail, see the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-)**.
 
 ------------------------------------------------------------------------
 
@@ -435,17 +433,17 @@ The error code tells you what kind of policy it is:
 
 - `AADSTS53003`: a policy set to block access. The Conditional Access tab tells you which one. If it's based on location, see the next section.
 
-- `AADSTS50076`: a policy required multi-factor authentication on a server-side request. Disconnecting and reconnecting Microsoft 365 clears it. If it keeps happening, see the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)**.
+- `AADSTS50076`: a policy required multi-factor authentication on a server-side request. Disconnecting and reconnecting Microsoft 365 clears it. If it keeps happening, see the **[Microsoft 365 connector security guide](microsoft-365-connector-security-guide.md)**.
 
 - `AADSTS50158`: a policy required an external security check, such as a third-party MFA provider or terms of use. The Conditional Access tab can show which policy required it.
 
-- `AADSTS53000`: a policy requires a compliant device. The similar code `AADSTS530003` means a policy requires a managed device. In both cases the member needs to reconnect from a device that meets the policy. Learn more in the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)**.
+- `AADSTS53000`: a policy requires a compliant device. The similar code `AADSTS530003` means a policy requires a managed device. In both cases the member needs to reconnect from a device that meets the policy. Learn more in the **[Microsoft 365 connector security guide](microsoft-365-connector-security-guide.md)**.
 
 **Exclude Anthropic’s IP ranges from sign-in frequency and location policies**
 
 Because the server-side requests come from Anthropic’s IP ranges, a policy that limits sign-ins to your own network, or that enforces a sign-in frequency, blocks them for every member. Excluding the two Claude applications from the policy isn’t enough on its own. We recommend excluding Anthropic’s IP ranges from the policy as well.
 
-**Note:** Don't use this exclusion for a device compliance policy. The server-side requests carry the device recorded when the member connected, so a device policy still applies to them, and excluding Anthropic’s IP ranges would turn the device check off for the connector. Members blocked by a device policy need to reconnect from a device that meets it. Learn more in the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)**.
+**Note:** Don't use this exclusion for a device compliance policy. The server-side requests carry the device recorded when the member connected, so a device policy still applies to them, and excluding Anthropic’s IP ranges would turn the device check off for the connector. Members blocked by a device policy need to reconnect from a device that meets it. Learn more in the **[Microsoft 365 connector security guide](microsoft-365-connector-security-guide.md)**.
 
 If the policy that blocked the request is a sign-in frequency or location policy:
 

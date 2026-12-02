@@ -1,6 +1,6 @@
 # News, Research & Reference
 
-811 pages. The full text of every page is in [llms.txt](llms.txt).
+809 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [$100 million for the Claude Partner Network \ Anthropic](claude-partner-network.md) — We’re launching the Claude Partner Network, a program for partner organizations helping enterprises adopt Claude. We’re committing an initial \$100 million to…
 - [1 Introduction and executive summary​](1-introduction-and-executive-summary-da96a150.md) — 1 Introduction and executive summary​                                                      5
@@ -177,6 +177,7 @@
 - [Can we predict the jobs robots will do? \ Anthropic](what-work-can-robots-do.md) — - We present a robot exposure index based on how well robots can perform job tasks today.
 - [Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1…](cem-anil-1-2-3-esin-durmus-1-mrinank-sharma-1-joe-benton-1-sandipan-kundu-1.md) — Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1 Joshua Batson 1
 - [Challenges in evaluating AI systems \ Anthropic](evaluating-ai-systems.md) — Most conversations around the societal impacts of artificial intelligence (AI) come down to discussing some quality of an AI system, such as its truthfulness…
+- [Challenges in evaluating AI systems \ Anthropic](research-evaluating-ai-systems.md) — Most conversations around the societal impacts of artificial intelligence (AI) come down to discussing some quality of an AI system, such as its truthfulness…
 - [Challenges in red teaming AI systems \ Anthropic](challenges-in-red-teaming-ai-systems.md) — In this post we detail insights from a sample of red teaming approaches that we’ve used to test our AI systems. Through this practice, we’ve begun to gather…
 - [Charting a path to AI accountability \ Anthropic](charting-a-path-to-ai-accountability.md) — This week, Anthropic submitted a response to the National Telecommunications and Information Administration’s (NTIA) Request for Comment on AI Accountability…
 - [Chemists learn whether they made the compound they intended to, and how pure it…](chemists-learn-whether-they-made-the-compound-they-intended-to-and-how-pure-it.md) — Chemists learn whether they made the compound they intended to, and how pure it is,
@@ -553,7 +554,7 @@
 - [Natural emergent misalignment from reward hacking \ Anthropic](emergent-misalignment-reward-hacking.md) — In the latest research from Anthropic’s alignment team, we show for the first time that realistic AI training processes can accidentally produce misaligned…
 - [Natural Language Autoencoders \ Anthropic](natural-language-autoencoders.md) — When you talk to an AI model like Claude, you talk to it in words. Internally, Claude processes those words as long lists of numbers, before again producing…
 - [New offices in Paris and Munich \ Anthropic](new-offices-in-paris-and-munich-expand-european-presence.md) — Today, we're announcing plans to open offices in Paris and Munich as our global operations expand across Europe. These new hubs follow recent office openings…
-- [Newsroom \ Anthropic](news.md) — Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
+- [Newsroom \ Anthropic](news.md) — Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.
 - [Next-generation Constitutional Classifiers \ Anthropic](next-generation-constitutional-classifiers.md) — Large language models remain vulnerable to jailbreaks—techniques that can circumvent safety guardrails and elicit harmful information. Over time, we’ve…
 - [Next-to-Leading Logarithmic Resummation for the](next-to-leading-logarithmic-resummation-for-the.md) — Next-to-Leading Logarithmic Resummation for the
 - [November 5, 2025](november-5-2025.md) — Published:                                    Author:
@@ -630,7 +631,7 @@
 - [Reed Hastings appointed to Anthropic's board \ Anthropic](reed-hastings.md) — Today we announced that Reed Hastings, Chairman and co-founder of Netflix who served as its CEO for over 25 years, has been appointed to Anthropic's board of…
 - [Reflections on our Responsible Scaling Policy \ Anthropic](reflections-on-our-responsible-scaling-policy.md) — Last summer we published our first Responsible Scaling Policy (RSP), which focuses on addressing catastrophic safety failures and misuse of frontier models. In…
 - [Reflections on qualitative research \ Anthropic](transformer-circuits.md) — This note offers some opinionated thoughts on why interpretability research may have qualitative aspects be more central than we're used to in other fields. It…
-- [Release notes | Claude Help Center](release-notes.md) — Projects (beta) for Team and Enterprise plans
+- [Release notes | Claude Help Center](release-notes.md) — Time spent in your monthly recap
 - [Releasing Claude Instant 1.2 \ Anthropic](releasing-claude-instant-1-2.md) — Businesses working with Claude can now access our latest version of Claude Instant, version 1.2, available through our API. Claude Instant is our faster…
 - [Report a concern: Australian DIS Standard compliance | Claude Help Center](report-a-concern-australian-dis-standard-compliance.md) — Users in Australia can report concerns about Anthropic's compliance with the Digital Industry Standard (DIS Standard) by submitting this form.
 - [represents a significant milestone in pharmaceutical](represents-a-significant-milestone-in-pharmaceutical.md) — Claude’s                                                        Pfizer’s integration of Claude in Amazon Bedrock
@@ -715,7 +716,6 @@
 - [This memo is a summary of research conducted at Anthropic. Ganguli, D., et al.…](this-memo-is-a-summary-of-research-conducted-at-anthropic-ganguli-d-et-al.md) — This memo is a summary of research conducted at Anthropic. Ganguli, D., et al. (2022). Predictability and Surprise in
 - [This memo is a summary of research conducted at Anthropic. Ganguli, D., et al.…](www-cdn-anthropic-com-this-memo-is-a-summary-of-research-conducted-at-anthropic-ganguli-d-et-al.md) — This memo is a summary of research conducted at Anthropic. Ganguli, D., et al. (2023).
 - [This memo is a summary of research conducted by the Alignment Science team at…](this-memo-is-a-summary-of-research-conducted-by-the-alignment-science-team-at.md) — This memo is a summary of research conducted by the Alignment Science team at Anthropic and by
-- [This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two…](this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md) — This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two configurations of
 - [This system card describes Claude Mythos 5 and Claude Fable 5, two…](this-system-card-describes-claude-mythos-5-and-claude-fable-5-two.md) — This system card describes Claude Mythos 5 and Claude Fable 5, two configurations of a
 - [This System Card describes Claude Mythos Preview, a large language model from](this-system-card-describes-claude-mythos-preview-a-large-language-model-from.md) — This System Card describes Claude Mythos Preview, a large language model from
 - [This system card describes Claude Opus 4.6, a large language model from…](this-system-card-describes-claude-opus-4-6-a-large-language-model-from.md) — This system card describes Claude Opus 4.6, a large language model from Anthropic.
@@ -795,7 +795,6 @@
 - [​This copy is for reference purposes only and may not be the current version of…](his-copy-is-for-reference-purposes-only-and-may-not-be-the-current-version-of.md) — ​This copy is for reference purposes only and may not be the current version of Anthropic’s​
 - [​When someone asks for personal guidance, our goal for how Claude should behave…](when-someone-asks-for-personal-guidance-our-goal-for-how-claude-should-behave.md) — ​When someone asks for personal guidance, our goal for how Claude should behave follows​
 - [​●​ ​Sonnet 4.6’s BrowseComp scores updated due to running an improved cheating​](sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md) — ​●​ ​Sonnet 4.6’s BrowseComp scores updated due to running an improved cheating​
-- [​●​ ​Updated all instances of “OSWorld” to specify “OSWorld-Verified”.​](updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md) — ​●​ ​Updated all instances of “OSWorld” to specify “OSWorld-Verified”.​
 - [‭ oday, we’re publishing our second periodic reports about requests for user…](oday-were-publishing-our-second-periodic-reports-about-requests-for-user.md) — ‭ oday, we’re publishing our second periodic reports about requests for user data by law‬
 - [‭Anthropic on Bedrock - Commercial Terms‬](anthropic-on-bedrock-commercial-terms.md) — ‭Anthropic on Bedrock - Commercial Terms‬
 - [‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬](supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md) — ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
@@ -808,7 +807,6 @@
 - [●​ Replaced Figure 2.10.A (ARC-AGI-1 performance) which previously showed public](replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md) — ●​ Replaced Figure 2.10.A (ARC-AGI-1 performance) which previously showed public
 - [●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.](updated-all-instances-of-osworld-to-specify-osworld-verified.md) — ●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.
 - [●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.](www-cdn-anthropic-com-updated-all-instances-of-osworld-to-specify-osworld-verified.md) — ●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.
-- [●​ Updated footnote 24 (“Stress testing deliberative alignment…”) to correct…](updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md) — ●​ Updated footnote 24 (“Stress testing deliberative alignment…”) to correct the first
 - [●​ Updated language in the Executive Summary (p.3) to clarify our high…](updated-language-in-the-executive-summary-p-3-to-clarify-our-high.md) — ●​ Updated language in the Executive Summary (p.3) to clarify our high confidence in
 - [●​ Updated sections 1 and 10.2 to clarify that the risks under discussion in…](updated-sections-1-and-10-2-to-clarify-that-the-risks-under-discussion-in.md) — ●​ Updated sections 1 and 10.2 to clarify that the risks under discussion in the updated
 - [下「データ主体」）には、本プライバシー通知が適用されます。](fbd906f6c7cc46644be89ea737e9b24acaf6f7bb.md) — 1.1​   日本、韓国、スイス、英国、または欧州連合加盟国に拠点を置き、かつ次のいずれかに該当する個人（以

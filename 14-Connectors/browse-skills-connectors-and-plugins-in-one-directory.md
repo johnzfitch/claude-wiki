@@ -2,13 +2,13 @@
 title: "Browse skills, connectors, and plugins in one directory | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory"
 category: "14-Connectors"
-fetched_at: "2026-12-01T06:26:07Z"
+fetched_at: "2026-12-02T06:26:02Z"
 tags: ["connectors", "plugins", "skills"]
 ---
 
 # Browse skills, connectors, and plugins in one directory
 
-September 25, 2026
+Updated today
 
 
 Our unified directory brings skills, connectors, and plugins together in one place so you can find and install everything that customizes Claude without switching between separate menus. On Team and Enterprise plans, the directory is also where skills and plugins published to your organization appear.
@@ -19,7 +19,7 @@ Our unified directory brings skills, connectors, and plugins together in one pla
 
 1.  Open Claude or Claude Desktop
 
-2.  Click “Customize” in the left sidebar.
+2.  Click "Customize" or "Plugins" in the left sidebar. On the web, you can also go to the Customize page (**[claude.ai/customize](http://claude.ai/customize)**).
 
 3.  Click on the tab you want to view: Skills, Connectors, or Plugins.
 
@@ -37,7 +37,7 @@ On Team and Enterprise plans, the "Your organization" tab lists skills available
 
 ### Connectors
 
-The connectors tab shows the same catalog of services you can connect Claude to, now in the unified view. Click "Connect" on any service to start the authentication flow. For more on connecting and managing services, see **[Use connectors to extend Claude’s capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
+The connectors tab shows the same catalog of services you can connect Claude to, now in the unified view. Click "Connect" on any service to start the authentication flow. For more on connecting and managing services, see **[Use connectors to extend Claude’s capabilities](use-connectors-to-extend-claude-s-capabilities.md)**.
 
 ### Plugins
 

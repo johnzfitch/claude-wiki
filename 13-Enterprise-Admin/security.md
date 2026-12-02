@@ -2,8 +2,8 @@
 title: "Security - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/security"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-20T06:25:43Z"
-last_modified: "Fri, 20 Nov 2026 02:51:27 GMT"
+fetched_at: "2026-12-02T06:25:16Z"
+last_modified: "Wed, 02 Dec 2026 05:09:09 GMT"
 tags: ["claude-code", "enterprise", "mcp", "prompting", "security"]
 ---
 
@@ -99,14 +99,14 @@ See [The built-in IDE MCP server](../03-IDE-Integrations/vs-code.md#the-built-in
 
 When you use [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md), additional security controls are in place. By default, a session runs its shell commands and file edits in an isolated, Anthropic-managed VM. Sessions your organization routes to a [self-hosted environment](self-hosted-environments.md) run on your own infrastructure, where isolation, network egress, and git credentials are your deployment’s responsibility. In Anthropic-hosted environments:
 
-- **Network access controls**: Network access is limited by default and can be configured to be disabled or allow only specific domains
+- **Network access controls**: The session VM’s network access is limited by default and can be configured to be disabled or allow only specific domains. See [Access levels](../02-Claude-Code-CLI/cloud-environments.md#access-levels) for what sessions can reach at every level
 - **Credential protection**: GitHub credentials are stored encrypted on Anthropic’s servers and never enter the session VM. The VM holds a short-lived credential scoped to that session, and GitHub traffic goes through an [Anthropic proxy](../02-Claude-Code-CLI/cloud-environments.md#github-proxy) that attaches the GitHub credential on the server side. See [GitHub authentication options](../02-Claude-Code-CLI/claude-code-on-the-web.md#github-authentication-options) for how you grant access
 - **Push restrictions**: The [GitHub proxy](../02-Claude-Code-CLI/cloud-environments.md#github-proxy) rejects branch deletions and pushes of anything other than a branch, such as a tag. GitHub decides which branches a session can update by applying your repository’s branch protection rules and rulesets to the GitHub access you connected. A rule that access can bypass doesn’t block a session’s push
 - **Audit logging**: All operations in cloud sessions are logged for compliance and audit purposes
 - **Automatic cleanup**: Session VMs are reclaimed after a period of inactivity
 - **Deletion**: You can [delete a session](../02-Claude-Code-CLI/claude-code-on-the-web.md#delete-sessions) at any time. See [Cloud execution data flow](data-usage.md#cloud-execution-data-flow-and-dependencies) for what Anthropic stores for a cloud session
 
-For more details on cloud execution, see [Use Claude Code in the cloud](../02-Claude-Code-CLI/claude-code-on-the-web.md); to configure network access for cloud sessions, see [Configure cloud environments](../02-Claude-Code-CLI/cloud-environments.md#network-access). [Remote Control](../02-Claude-Code-CLI/remote-control.md) sessions work differently: the web interface connects to a Claude Code process running on your local machine. All code execution and file access stays local, and session traffic travels through the Anthropic API over TLS; while connected, the session transcript is stored on Anthropic servers to sync the conversation across devices, as described in [Connection and security](../02-Claude-Code-CLI/remote-control.md#connection-and-security). No cloud VMs or sandboxing are involved. The connection uses multiple short-lived, narrowly scoped credentials, each limited to a specific purpose and expiring independently, to limit the blast radius of any single compromised credential.
+For more details on cloud execution, see [Use Claude Code in the cloud](../02-Claude-Code-CLI/claude-code-on-the-web.md). [Remote Control](../02-Claude-Code-CLI/remote-control.md) sessions work differently: the web interface connects to a Claude Code process running on your local machine. All code execution and file access stays local, and session traffic travels through the Anthropic API over TLS; while connected, the session transcript is stored on Anthropic servers to sync the conversation across devices, as described in [Connection and security](../02-Claude-Code-CLI/remote-control.md#connection-and-security). No cloud VMs or sandboxing are involved. The connection uses multiple short-lived, narrowly scoped credentials, each limited to a specific purpose and expiring independently, to limit the blast radius of any single compromised credential.
 
 ## [](#security-best-practices)Security best practices
 
@@ -145,3 +145,9 @@ If you discover a security vulnerability in Claude Code:
 - [Development containers](../02-Claude-Code-CLI/devcontainer.md): secure, isolated environments
 - [Anthropic Trust Center](https://trust.anthropic.com): security certifications and compliance
 - [CISO’s guide to agentic AI](https://claude.com/blog/ciso-guide-to-agentic-ai): a security leader’s framework for assessing agentic AI deployments
+
+
+Track team usage with analytics
+
+
+Data usage

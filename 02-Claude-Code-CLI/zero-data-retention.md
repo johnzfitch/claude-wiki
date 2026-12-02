@@ -65,8 +65,8 @@ ZDR does not extend to the following, even for organizations with ZDR enabled. E
 |----|----|
 | Chat on claude.ai | Chat conversations through the Claude for Enterprise web interface are not covered by ZDR. |
 | Cowork | Cowork sessions are not covered by ZDR. |
-| Artifacts | Artifacts in chat conversations and Cowork sessions are not covered by ZDR, and are kept until deleted unless your organization sets a retention period for them. This includes [Claude Docs](https://support.claude.com/en/articles/16923645-get-started-with-claude-docs) and [Claude Sheets](https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets). Artifacts are not available in Claude Code with ZDR. |
-| Claude in Chrome | The [Claude in Chrome](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls) browser extension is not covered by ZDR. It is [not available in Claude Code](../03-IDE-Integrations/chrome.md#chrome-availability-with-hipaa-or-zero-data-retention) with ZDR, but members can still use it outside Claude Code where your organization allows it. |
+| Artifacts | Artifacts in chat conversations and Cowork sessions are not covered by ZDR, and are kept until deleted unless your organization sets a retention period for them. This includes [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) and [Claude Sheets](../15-Claude-AI-Features/get-started-with-claude-sheets.md). Artifacts are not available in Claude Code with ZDR. |
+| Claude in Chrome | The [Claude in Chrome](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md) browser extension is not covered by ZDR. It is [not available in Claude Code](../03-IDE-Integrations/chrome.md#chrome-availability-with-hipaa-or-zero-data-retention) with ZDR, but members can still use it outside Claude Code where your organization allows it. |
 | Claude Code Analytics | Does not store prompts or model responses, but collects productivity metadata such as account emails and usage statistics. Contribution metrics are not available for ZDR organizations; the [analytics dashboard](../13-Enterprise-Admin/analytics.md) shows usage metrics only. |
 | User and seat management | Administrative data such as account emails and seat assignments is retained under standard policies. |
 | Third-party integrations | Data processed by third-party tools, MCP servers, or other external integrations is not covered by ZDR. Review those services’ data handling practices independently. |
@@ -78,9 +78,9 @@ When ZDR is enabled for a Claude Code organization on Claude for Enterprise, cer
 | Feature | Reason |
 |----|----|
 | [Cloud sessions](claude-code-on-the-web.md), including those started from the [Desktop app](../16-Mobile-Desktop/desktop.md#cloud-sessions) | Requires server-side storage of session data, including conversation history with prompts and completions. |
-| [Chat and Cowork unified](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md) | Requires cloud sessions. |
+| [Chat and Cowork unified](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) | Requires cloud sessions. |
 | [Claude Tag](https://claude.com/docs/claude-tag) | Retains channel memory and session transcripts. |
-| [Artifacts](artifacts.md) in Claude Code, including [Claude Docs](https://support.claude.com/en/articles/16923645-get-started-with-claude-docs) and [Claude Sheets](https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets) | Requires storing their content on Anthropic-operated infrastructure. |
+| [Artifacts](artifacts.md) in Claude Code, including [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) and [Claude Sheets](../15-Claude-AI-Features/get-started-with-claude-sheets.md) | Requires storing their content on Anthropic-operated infrastructure. |
 | Feedback submission (`/feedback`, `/bug`, `/share`) | Submitting feedback sends conversation data to Anthropic. |
 | [Remote Control](remote-control.md) | Stores the session transcript on Anthropic servers to sync the conversation across devices. |
 

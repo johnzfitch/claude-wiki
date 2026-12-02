@@ -2,13 +2,11 @@
 title: "Track spend by cost code with project tags | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:17Z"
+fetched_at: "2026-12-02T06:26:11Z"
 tags: ["api", "claude-ai", "claude-code"]
 ---
 
 # Track spend by cost code with project tags
-
-Updated today
 
 
 This article explains how to tag projects with the codes your organization already uses, such as a work breakdown structure (WBS) code, charge code, or client-matter number. You can then see most spend in those projects by tag, in your organization settings or through the API.

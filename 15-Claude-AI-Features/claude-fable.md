@@ -10,7 +10,7 @@ tags: ["claude-ai"]
 
 Next generation of intelligence for the hardest knowledge work and coding problems.
 
-[Try Claude](https://claude.ai/)[Get API access](../04-API-Reference/Other/playground.md)
+[Try Claude](https://claude.ai/)[Get API access](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 ## Announcements
 
@@ -89,7 +89,7 @@ Claude Fable 5.1 understands diagrams, charts, and tables nested in files and PD
 
 Claude Fable 5.1 includes robust safeguards for cybersecurity and biology. Many queries in these domains are automatically routed to less capable models if flagged by these safeguards. You won’t be charged Fable prices for rerouted requests. [Learn more](https://www.anthropic.com/20-Models/why-claude-switched-models-in-your-conversation-with-fable-5-2d51d90ee2.md) about how the fallback experience works.
 
-We extensively test and evaluate our models to ensure they meet Anthropic’s standards for safety, security, and reliability. The accompanying [system card](../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md) covers safety results in depth.
+We extensively test and evaluate our models to ensure they meet Anthropic’s standards for safety, security, and reliability. The accompanying [system card](claude-fable-5-1-mythos-5-1-system-card.md) covers safety results in depth.
 
 ## Data retention
 
@@ -223,7 +223,7 @@ Pricing depends on how you want to use Claude Fable 5.1. To learn more, check ou
 - [Claude on AWS](../04-API-Reference/Other/partners-claude-on-aws.md)
 - [Google Cloud](../04-API-Reference/Other/partners-google-cloud.md)
 - [Microsoft Foundry](../04-API-Reference/Other/partners-microsoft-foundry.md)
-- [Console login](../04-API-Reference/Other/playground.md)
+- [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 ### Resources
 

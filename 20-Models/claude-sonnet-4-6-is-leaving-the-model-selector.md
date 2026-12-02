@@ -2,7 +2,7 @@
 title: "Claude Sonnet 4.6 is leaving the model selector | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector"
 category: "20-Models"
-fetched_at: "2026-12-01T06:26:48Z"
+fetched_at: "2026-12-02T06:25:30Z"
 tags: ["models"]
 ---
 

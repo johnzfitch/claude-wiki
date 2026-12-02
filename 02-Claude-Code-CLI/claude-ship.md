@@ -2,8 +2,8 @@
 title: "Claude Ship - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-ship"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-24T06:25:35Z"
-last_modified: "Mon, 23 Nov 2026 23:03:14 GMT"
+fetched_at: "2026-12-02T06:25:04Z"
+last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
 tags: ["agents", "billing", "claude-code"]
 ---
 
@@ -85,7 +85,7 @@ Code Review is generally available. PR Steward and Claude Approvals are in publi
 
 ### [](#how-each-claude-ship-agent-is-billed)How each Claude Ship agent is billed
 
-Each agent is billed on token usage through your organization’s [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), separately from your plan’s included usage. Approvals bills for [classifier](approvals-classifiers.md) runs and the Code Reviews that a policy asks for.
+Each agent is billed on token usage through your organization’s [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), separately from your plan’s included usage. Approvals bills for [classifier](approvals-classifiers.md) runs and the Code Reviews that a policy asks for.
 
 Eligible Enterprise organizations can claim promotional Claude Ship credits. For who qualifies, the amount, and the dates, see the [credit terms](https://support.claude.com/en/articles/17603594-free-code-review-promotional-credits-for-claude-enterprise).
 
@@ -103,7 +103,7 @@ Turn off Approvals before Code Review, because a policy can start billed reviews
 2.  [Turn off PR Steward](pr-steward-setup.md#turn-off-pr-steward)
 3.  [Turn off Code Review](code-review-setup.md#turn-off-code-review-or-remove-a-repository)
 
-These steps leave the `/ship` and `/steward` commands on. See [how to turn them off](ship-command.md#turn-off-%2Fship-and-%2Fsteward-for-your-organization).
+After you turn off the agents, the `/ship` and `/steward` commands stay on. See [how to turn them off](ship-command.md#turn-off-%2Fship-and-%2Fsteward-for-your-organization).
 
 ## [](#related-resources)Related resources
 

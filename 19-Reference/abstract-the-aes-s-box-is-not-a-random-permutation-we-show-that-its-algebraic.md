@@ -2,7 +2,7 @@
 title: "Abstract. The AES S-Box is not a random permutation; we show that its algebraic"
 source_url: "https://www-cdn.anthropic.com/c88771e1bf5ee8885349eed05e5484c0e5f7e02b/aes_mobius_bridge.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:26:58Z"
+fetched_at: "2026-12-02T06:26:28Z"
 tags: ["news-research"]
 ---
 

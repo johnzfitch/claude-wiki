@@ -2,9 +2,11 @@
 title: "Developing Enterprise Frontier Safeguards with our customers \\ Anthropic"
 source_url: "https://www.anthropic.com/news/enterprise-frontier-safeguards"
 category: "19-Reference"
-fetched_at: "2026-10-22T06:29:00Z"
+fetched_at: "2026-12-02T06:26:10Z"
 tags: ["enterprise", "news-research", "security"]
 ---
+
+### 01Solving the dilemma of frontier security
 
 # Developing Enterprise Frontier Safeguards with our customers
 
@@ -13,24 +15,20 @@ tags: ["enterprise", "news-research", "security"]
 - [03How EFS works](#how-efs-works)
 - [04Getting started](#getting-started)
 
-- Published
+Published  
+Sep 1, 2026
 
-  Sep 1, 2026
+[Safeguards](safeguards.md)
 
-- Category
+Topics  
+- [Safeguards](https://www.anthropic.com/search?topic=safeguards)
+- [Privacy](https://www.anthropic.com/search?topic=privacy)
+- [Claude for Enterprise](https://www.anthropic.com/search?topic=claude-for-enterprise)
+- [Limits on abuse](https://www.anthropic.com/search?topic=limits-on-abuse)
+- [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
+- [Financial services](https://www.anthropic.com/search?topic=financial-services)
 
-  [Safeguards](safeguards.md)
-
-- Topics
-
-  - [Safeguards](https://www.anthropic.com/search?topic=safeguards)
-  - [Privacy](https://www.anthropic.com/search?topic=privacy)
-  - [Claude for Enterprise](https://www.anthropic.com/search?topic=claude-for-enterprise)
-  - [Limits on abuse](https://www.anthropic.com/search?topic=limits-on-abuse)
-  - [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
-  - [Financial services](https://www.anthropic.com/search?topic=financial-services)
-
-  See more...
+See more...
 
 Related articles
 

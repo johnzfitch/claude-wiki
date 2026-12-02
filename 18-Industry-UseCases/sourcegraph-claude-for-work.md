@@ -2,7 +2,7 @@
 title: "Sourcegraph Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/sourcegraph-claude-for-work"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:28:08Z"
+fetched_at: "2026-12-02T06:27:24Z"
 tags: ["case-studies", "enterprise"]
 ---
 

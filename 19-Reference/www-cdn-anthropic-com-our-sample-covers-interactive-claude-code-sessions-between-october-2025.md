@@ -2,7 +2,7 @@
 title: "Our sample covers interactive Claude Code sessions between October 2025"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/a94728142a45694292336165947f8d6e3e1a357e.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:26:45Z"
+fetched_at: "2026-12-02T06:26:02Z"
 tags: ["claude-code", "news-research"]
 ---
 

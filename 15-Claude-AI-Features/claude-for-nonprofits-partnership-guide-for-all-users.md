@@ -2,7 +2,7 @@
 title: "Claude for nonprofits partnership guide for all users · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923901-claude-for-nonprofits-partnership-guide-for-all-users"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:25Z"
+fetched_at: "2026-12-02T06:25:07Z"
 tags: ["claude-ai"]
 ---
 
@@ -55,21 +55,19 @@ Welcome to the Claude for nonprofits community. This guide is a pathway to help 
 
 - Use library prompts as templates for formatting and organizing information
 - Upload organizational documents to projects for persistent context
-- Turn on [memory(opens in new tab)](use-claude-s-chat-search-and-memory-to-build-on-previous-context.md) to allow Claude to remember relevant context across conversations
+- Turn on [memory(opens in new tab)](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) to allow Claude to remember relevant context across conversations
 
 ## Reaching new levels with Claude[](#reaching-new-levels-with-claude)
 
 ### Key resources[](#key-resources-3)
 
-- [Claude train the trainer program(opens in new tab)](https://anthropic.skilljar.com/enterprise-train-the-trainer) (includes a certificate of completion)
 - [Case studies hub(opens in new tab)](../18-Industry-UseCases/claude-com-customers.md)
 
 ### Recommended actions[](#recommended-actions-3)
 
-1.  Participate in the train the trainer program
-2.  Use Claude for complex projects: grant narratives, program evaluations, strategic planning
-3.  Explore artifacts for editable documents, tables, and visual content
-4.  Use [file creation(opens in new tab)](create-and-edit-files-with-claude.md) for spreadsheets or slide decks
+1.  Use Claude for complex projects: grant narratives, program evaluations, strategic planning
+2.  Explore artifacts for editable documents, tables, and visual content
+3.  Use [file creation(opens in new tab)](create-and-edit-files-with-claude.md) for spreadsheets or slide decks
 
 ### Implementation tips[](#implementation-tips-3)
 

@@ -2,8 +2,8 @@
 title: "Explore the .claude directory - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-directory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:50Z"
-last_modified: "Tue, 01 Dec 2026 04:51:21 GMT"
+fetched_at: "2026-12-02T06:25:14Z"
+last_modified: "Wed, 02 Dec 2026 05:11:10 GMT"
 tags: ["claude-code"]
 ---
 
@@ -181,6 +181,7 @@ Apart from the rows that say otherwise, the retention cleanup sweep doesn’t re
 | `history.jsonl` | Prompts you’ve typed, with timestamp and project path. Used for up-arrow recall, `Ctrl+R` history search, and `!` shell-command completion. Each sweep removes the entries older than `cleanupPeriodDays` when the [HIPAA configuration applies to your sessions](hipaa-setup.md#check-how-developers-sign-in-and-connect). |
 | `stats-cache.json` | Aggregated token and cost counts shown by `/usage` |
 | `remote-settings.json` | Cached copy of [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) for your organization, or `{}` when your organization has configured none. Only present when the session [fetches them](../13-Enterprise-Admin/server-managed-settings.md#platform-availability). Claude Code checks for updates at startup and hourly during a session. Claude Code deletes it when you log out. |
+| `remote-settings-consent.json` | Per-organization or per-gateway hash of the server-managed settings that need approval, such as hooks, that you [approved](../13-Enterprise-Admin/server-managed-settings.md#approval-memory) or Claude Code [applied without asking](../13-Enterprise-Admin/server-managed-settings.md#security-approval-dialogs) |
 | `cache/changelog.md` | Cached copy of the Claude Code changelog, shown by `/release-notes`. Refreshed in the background. |
 | `policy-limits.json` | Cached feature policy settings for your organization. Only present for some account types. Refreshed automatically. A `policy-limits.json.stamp.json` sidecar records which account or API key the cache belongs to. Claude Code deletes both files when you log out. |
 

@@ -2,7 +2,8 @@
 title: "Managing context on the Claude Developer Platform | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/context-management"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:26:50Z"
+fetched_at: "2026-12-02T06:26:09Z"
+last_modified: "Wed, 02 Dec 2026 06:18:11 GMT"
 tags: ["agents", "news-research"]
 ---
 

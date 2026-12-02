@@ -22,7 +22,7 @@ tags: ["models"]
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fmigration-guide)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fmigration-guide)
 
 
 
@@ -30,7 +30,7 @@ tags: ["models"]
 
 SearchCtrlK
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Documentation
 

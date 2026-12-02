@@ -2,13 +2,11 @@
 title: "Manage project visibility and sharing | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519189"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:41Z"
+fetched_at: "2026-12-02T06:26:18Z"
 tags: ["claude-ai"]
 ---
 
 # Manage project visibility and sharing
-
-Updated today
 
 
 Project visibility and sharing features are available to users on Team or Enterprise plans. This article assumes that public projects and project sharing are enabled for your organization. Admins can turn either off. For more information, see **[Control project sharing for your organization](control-project-sharing-for-your-organization-claude-help-center.md)**. This article covers classic projects. The new version of projects (beta) are private to the user who creates them and can't be shared.
@@ -79,7 +77,7 @@ Sharing a project with a group is currently in beta for Enterprise plans.
 
 On Enterprise plans, you can share a project with a group instead of adding each member individually. Access follows group membership, so members who join the group later get access automatically, and members who leave lose it.
 
-Before you can share with a group, an admin needs to turn on **Share resources with this group** in the group's visibility settings. See **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**.
+Before you can share with a group, an admin needs to turn on **Share resources with this group** in the group's visibility settings. See **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**.
 
 1.  Click the "Share" button to the right of the project name.
 

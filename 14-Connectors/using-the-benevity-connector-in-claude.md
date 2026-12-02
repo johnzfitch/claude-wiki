@@ -2,7 +2,7 @@
 title: "Using the Benevity connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923227-using-the-benevity-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-12-01T06:26:00Z"
+fetched_at: "2026-12-02T06:25:56Z"
 tags: ["connectors"]
 ---
 
@@ -16,7 +16,7 @@ Connect Claude to Benevity's database of nonprofits to discover and research cha
 
 The Benevity connector gives Claude access to a database of nonprofit organizations. Search by cause, location, or keyword, and get detailed profiles including mission statements, program descriptions, and geographic focus.
 
-The Benevity integration relies on Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+The Benevity integration relies on Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
 
 ## What this connector provides[](#what-this-connector-provides)
 

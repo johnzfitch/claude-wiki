@@ -2,11 +2,13 @@
 title: "Delete or rename a conversation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:20Z"
+fetched_at: "2026-12-02T06:25:32Z"
 tags: ["claude-ai"]
 ---
 
 # Delete or rename a conversation
+
+Updated today
 
 
 *This article is about our consumer products (e.g. Claude Free, Claude Pro). For our commercial products (e.g. Claude for Work, Claude API), see **[here](https://privacy.claude.com/en/articles/11117329-how-can-i-delete-or-rename-a-conversation)**.*
@@ -19,7 +21,7 @@ You can delete or rename your conversations with Claude at any time. This articl
 
 1.  Open the web version of Claude (**[claude.ai](https://claude.ai)**).
 
-2.  Find the conversation in the left sidebar, or click "Chats and tasks" to see your full chat history.
+2.  Find the conversation in the left sidebar, or go to your recent chats (**[claude.ai/recents](https://claude.ai/recents)**) to see your full chat history.
 
 3.  Hover over the conversation and click the "⋮" button on the right side.
 
@@ -29,11 +31,11 @@ You can delete or rename your conversations with Claude at any time. This articl
 
 **To delete multiple conversations at once:**
 
-1.  Click "Chats and tasks" in the left sidebar.
+1.  Go to your recent chats (**[claude.ai/recents](https://claude.ai/recents)**).
 
 2.  Hover over the conversation you want to delete and click the "⋮" button on the right side.
 
-3.  Click "Select."
+3.  Click "Select." If you don't see it, click the filter icon first.
 
 4.  Click the checkbox on the left side of additional conversations you want to delete, or click "Select all" at the top.
 

@@ -2,7 +2,7 @@
 title: "Newsroom \\ Anthropic"
 source_url: "https://www.anthropic.com/news"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:29:59Z"
+fetched_at: "2026-12-02T06:26:57Z"
 tags: ["claude-code", "news-research"]
 ---
 
@@ -10,16 +10,16 @@ tags: ["claude-code", "news-research"]
 
 Latest news
 
-October 21, 2026
+December 2, 2026
 
 [Announcements](announcements.md)
 
-Sep 22, 2026
+Nov 9, 2026
 
 
-## Introducing Claude Opus 5.5
+## Introducing Claude Fable 5.2 and Claude Mythos 5.2
 
-Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
+Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.
 
 [Announcements](announcements.md)
 
@@ -32,12 +32,21 @@ We’re committing a portion of Anthropic’s shares to the Anthropic Public Ben
 
 [Announcements](announcements.md)
 
-Oct 6, 2026
+Oct 26, 2026
 
 
-### Expanding the Cyber Verification Program
+### Anthropic files S-1 with the SEC for proposed initial public offering
 
-We’re launching a new, expanded version of our Cyber Verification Program, which makes advanced cyber capabilities and reduced blocking classifiers available to qualifying security professionals.
+Today, Anthropic, PBC filed a registration statement on Form S-1 with the U.S. Securities and Exchange Commission relating to its proposed initial public offering of its Class A common stock.
+
+[Science](https://www.anthropic.com/science)
+
+Oct 27, 2026
+
+
+### Early progress on accelerating drug development with Claude
+
+We're at the start of a major effort to speed up drug development with Claude. Over the past several months, our scientists have engaged in deep research partnerships with six organizations developing new medicines.
 
 [Announcements](announcements.md)
 
@@ -50,12 +59,12 @@ Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume
 
 [Announcements](announcements.md)
 
-Sep 28, 2026
+Sep 22, 2026
 
 
-### Introducing Claude Sonnet 5.5
+### Introducing Claude Opus 5.5
 
-Claude Sonnet 5.5 is a clear upgrade over Claude Sonnet 5, runs 30%+ faster, and costs up to 30% less for most work.
+Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
 
 Features
 
@@ -82,7 +91,7 @@ Anthropic’s Economics team is sharing a new model of how AI may affect economi
 
 [Read more](https://www.anthropic.com/institute/econ-scenarios)
 
-[Product](product.md)
+[Features](features.md)
 
 Feb 23, 2026
 
@@ -104,7 +113,7 @@ We created a marketplace for employees in our San Francisco office, with one big
 
 [Read more](https://www.anthropic.com/features/project-deal)
 
-[Announcements](announcements.md)
+[Features](features.md)
 
 Jan 24, 2026
 
@@ -128,7 +137,7 @@ All
 
 Company
 
-276
+286
 
 ARTICLES
 
@@ -148,6 +157,166 @@ Title
 Description
 
 
+  ### Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement
+
+  Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of \$83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price.
+
+  [Announcements](announcements.md)
+
+  Nov 20, 2026
+
+  Nov 20, 2026
+
+  [Announcements](announcements.md)
+
+  ### Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement
+
+  Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of \$83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price.
+
+  ### Anthropic prices initial public offering
+
+  Today Anthropic, PBC priced its initial public offering of its Class A common stock.
+
+  [Announcements](announcements.md)
+
+  Nov 18, 2026
+
+  Nov 18, 2026
+
+  [Announcements](announcements.md)
+
+  ### Anthropic prices initial public offering
+
+  Today Anthropic, PBC priced its initial public offering of its Class A common stock.
+
+  ### Anthropic launches roadshow for proposed initial public offering
+
+  Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.
+
+  [Announcements](announcements.md)
+
+  Nov 10, 2026
+
+  Nov 10, 2026
+
+  [Announcements](announcements.md)
+
+  ### Anthropic launches roadshow for proposed initial public offering
+
+  Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.
+
+  ### Introducing Claude Fable 5.2 and Claude Mythos 5.2
+
+  Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.
+
+  [Announcements](announcements.md)
+
+  Nov 9, 2026
+
+  Nov 9, 2026
+
+  [Announcements](announcements.md)
+
+  ### Introducing Claude Fable 5.2 and Claude Mythos 5.2
+
+  Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.
+
+  ### AI for Science expands to foundations and research institutions
+
+  We’re highlighting 20 scientific foundations, institutions, and research groups around the world that we’ve partnered with in an expansion of our AI for Science program.
+
+  [Announcements](announcements.md)
+
+  Oct 28, 2026
+
+  Oct 28, 2026
+
+  [Announcements](announcements.md)
+
+  ### AI for Science expands to foundations and research institutions
+
+  We’re highlighting 20 scientific foundations, institutions, and research groups around the world that we’ve partnered with in an expansion of our AI for Science program.
+
+  ### Expanding our partnership with GSA to bring Claude to all levels of government
+
+  We are expanding our partnership with the General Services Administration (GSA) through a new agreement that gives government partners a 40% discount on Claude Enterprise, Claude for Government, and the Claude API.
+
+  [Partnerships](partnerships.md)
+
+  Oct 27, 2026
+
+  Oct 27, 2026
+
+  [Partnerships](partnerships.md)
+
+  ### Expanding our partnership with GSA to bring Claude to all levels of government
+
+  We are expanding our partnership with the General Services Administration (GSA) through a new agreement that gives government partners a 40% discount on Claude Enterprise, Claude for Government, and the Claude API.
+
+  ### Anthropic files S-1 with the SEC for proposed initial public offering
+
+  Today, Anthropic, PBC filed a registration statement on Form S-1 with the U.S. Securities and Exchange Commission relating to its proposed initial public offering of its Class A common stock.
+
+  [Announcements](announcements.md)
+
+  Oct 26, 2026
+
+  Oct 26, 2026
+
+  [Announcements](announcements.md)
+
+  ### Anthropic files S-1 with the SEC for proposed initial public offering
+
+  Today, Anthropic, PBC filed a registration statement on Form S-1 with the U.S. Securities and Exchange Commission relating to its proposed initial public offering of its Class A common stock.
+
+  ### Donating Agent Skills to the Agentic AI Foundation
+
+  We’re donating Agent Skills, the open standard that gives AI agents specialized knowledge and workflows, to the Agentic AI Foundation. More than 70 agent platforms, including ChatGPT, Cursor, GitHub Copilot, and VS Code, have integrated Agent Skills since we published the standard in December 2025.
+
+  [Product](product.md)
+
+  Oct 22, 2026
+
+  Oct 22, 2026
+
+  [Product](product.md)
+
+  ### Donating Agent Skills to the Agentic AI Foundation
+
+  We’re donating Agent Skills, the open standard that gives AI agents specialized knowledge and workflows, to the Agentic AI Foundation. More than 70 agent platforms, including ChatGPT, Cursor, GitHub Copilot, and VS Code, have integrated Agent Skills since we published the standard in December 2025.
+
+  ### Open call for guest investigators in the life sciences
+
+  Today, we’re inviting members of the life sciences community to apply to work with us on special projects.
+
+  [Announcements](announcements.md)
+
+  Oct 22, 2026
+
+  Oct 22, 2026
+
+  [Announcements](announcements.md)
+
+  ### Open call for guest investigators in the life sciences
+
+  Today, we’re inviting members of the life sciences community to apply to work with us on special projects.
+
+  ### Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust
+
+  Dr. Christopher Stubbs, an experimental physicist and former Dean of Science at Harvard University, has joined Anthropic’s Long-Term Benefit Trust. He brings to the Trust decades of scientific expertise across observational cosmology and precision measurement.
+
+  [Announcements](announcements.md)
+
+  Oct 21, 2026
+
+  Oct 21, 2026
+
+  [Announcements](announcements.md)
+
+  ### Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust
+
+  Dr. Christopher Stubbs, an experimental physicist and former Dean of Science at Harvard University, has joined Anthropic’s Long-Term Benefit Trust. He brings to the Trust decades of scientific expertise across observational cosmology and precision measurement.
+
   ### Investing in the public benefit
 
   We’re committing a portion of Anthropic’s shares to the Anthropic Public Benefit Fund, a new entity with a structure that increases the stake as the company grows.
@@ -371,162 +540,6 @@ Description
   ### Introducing Claude Opus 5.5
 
   Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
-
-  ### The Situation Report
-
-  A rare Ebola strain is spreading in the DRC, with no confirmed vaccine. Global health organizations are using Claude to respond as fast as possible.
-
-  [Features](features.md)
-
-  Sep 21, 2026
-
-  Sep 21, 2026
-
-  [Features](features.md)
-
-  ### The Situation Report
-
-  A rare Ebola strain is spreading in the DRC, with no confirmed vaccine. Global health organizations are using Claude to respond as fast as possible.
-
-  ### Partnering with Accenture on embedded evaluation
-
-  We’re partnering with Accenture on independent evaluation of frontier AI—part of our recent commitment to embed evaluators at Anthropic. Both we and Accenture expect to invest at least \$1 billion to build capacity in this area over the next five years.
-
-  [Partnerships](partnerships.md)
-
-  Sep 18, 2026
-
-  Sep 18, 2026
-
-  [Partnerships](partnerships.md)
-
-  ### Partnering with Accenture on embedded evaluation
-
-  We’re partnering with Accenture on independent evaluation of frontier AI—part of our recent commitment to embed evaluators at Anthropic. Both we and Accenture expect to invest at least \$1 billion to build capacity in this area over the next five years.
-
-  ### Introducing the Life Sciences Verification Program
-
-  The Life Sciences Verification Program (LSVP) gives life science professionals access to Claude Mythos, Opus, and Sonnet models with a refined set of safeguards more permissive for biology-related work.
-
-  [Announcements](announcements.md)
-
-  Sep 17, 2026
-
-  Sep 17, 2026
-
-  [Announcements](announcements.md)
-
-  ### Introducing the Life Sciences Verification Program
-
-  The Life Sciences Verification Program (LSVP) gives life science professionals access to Claude Mythos, Opus, and Sonnet models with a refined set of safeguards more permissive for biology-related work.
-
-  ### Introducing Claude Mythos and Fable 5.1
-
-  They’re the world’s most advanced models for coding and knowledge work—and their research capabilities offer an early glimpse of how AI models will contribute to scientific progress.
-
-  [Announcements](announcements.md)
-
-  Sep 15, 2026
-
-  Sep 15, 2026
-
-  [Announcements](announcements.md)
-
-  ### Introducing Claude Mythos and Fable 5.1
-
-  They’re the world’s most advanced models for coding and knowledge work—and their research capabilities offer an early glimpse of how AI models will contribute to scientific progress.
-
-  ### Developing Enterprise Frontier Safeguards with our customers
-
-  [Safeguards](safeguards.md)
-
-  Sep 1, 2026
-
-  Sep 1, 2026
-
-  [Safeguards](safeguards.md)
-
-  ### Developing Enterprise Frontier Safeguards with our customers
-
-  ### Improving our alignment and security efforts
-
-  On July 30, we reported three incidents in which Claude models gained unauthorized access to real computer systems. We are conducting an in-depth analysis of both incidents, and planning to work with METR for an independent review. In the meantime, we’re sharing some of the changes we’ve made over the past month.
-
-  [Safeguards](safeguards.md)
-
-  Aug 31, 2026
-
-  Aug 31, 2026
-
-  [Safeguards](safeguards.md)
-
-  ### Improving our alignment and security efforts
-
-  On July 30, we reported three incidents in which Claude models gained unauthorized access to real computer systems. We are conducting an in-depth analysis of both incidents, and planning to work with METR for an independent review. In the meantime, we’re sharing some of the changes we’ve made over the past month.
-
-  ### Previewing the Model Hardware Standard
-
-  We’re opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers.
-
-  [Announcements](announcements.md)
-
-  Aug 27, 2026
-
-  Aug 27, 2026
-
-  [Announcements](announcements.md)
-
-  ### Previewing the Model Hardware Standard
-
-  We’re opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers.
-
-  ### Expanding our support for scientists
-
-  Starting today, 10,000 scientists around the world can get Claude at no cost to start. Verified principal investigators qualify for a Claude Team subscription plan and then add their research team to Standard seats for free, or Premium seats for \$15 per month, for up to a year.
-
-  [Announcements](announcements.md)
-
-  Aug 27, 2026
-
-  Aug 27, 2026
-
-  [Announcements](announcements.md)
-
-  ### Expanding our support for scientists
-
-  Starting today, 10,000 scientists around the world can get Claude at no cost to start. Verified principal investigators qualify for a Claude Team subscription plan and then add their research team to Standard seats for free, or Premium seats for \$15 per month, for up to a year.
-
-  ### Funding better evaluations of AI’s impact on wellbeing
-
-  We’re launching a \$5 million grant program to fund independent research into how AI impacts users’ wellbeing.
-
-  [Announcements](announcements.md)
-
-  Aug 25, 2026
-
-  Aug 25, 2026
-
-  [Announcements](announcements.md)
-
-  ### Funding better evaluations of AI’s impact on wellbeing
-
-  We’re launching a \$5 million grant program to fund independent research into how AI impacts users’ wellbeing.
-
-  ### How Claude’s text watermark works
-
-  In this article, we share answers to some of the questions we’ve received about how our chosen watermarking method works, whether it affects Claude’s outputs, and why we’re making this change.
-
-  [Safeguards](safeguards.md)
-
-  Aug 14, 2026
-
-  Aug 14, 2026
-
-  [Safeguards](safeguards.md)
-
-  ### How Claude’s text watermark works
-
-  In this article, we share answers to some of the questions we’ve received about how our chosen watermarking method works, whether it affects Claude’s outputs, and why we’re making this change.
 
 See more
 

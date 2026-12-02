@@ -2,9 +2,11 @@
 title: "Introducing Claude Opus 4.7 \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-opus-4-7"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:22Z"
+fetched_at: "2026-12-02T06:26:48Z"
 tags: ["news-research", "testing"]
 ---
+
+### 01Testing Claude Opus 4.7
 
 # Introducing Claude Opus 4.7
 
@@ -13,24 +15,20 @@ tags: ["news-research", "testing"]
 - [03Also launching today](#also-launching-today)
 - [04Migrating from Opus 4.6 to Opus 4.7](#migrating-from-opus-46-to-opus-47)
 
-- Published
+Published  
+Apr 16, 2026
 
-  Apr 16, 2026
+[Models](models.md)
 
-- Category
+Topics  
+- [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
+- [Coding](https://www.anthropic.com/search?topic=coding)
+- [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
+- [Safeguards](https://www.anthropic.com/search?topic=safeguards)
+- [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
+- [Claude Code](https://www.anthropic.com/search?topic=claude-code)
 
-  [Models](models.md)
-
-- Topics
-
-  - [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
-  - [Coding](https://www.anthropic.com/search?topic=coding)
-  - [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
-  - [Safeguards](https://www.anthropic.com/search?topic=safeguards)
-  - [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
-  - [Claude Code](https://www.anthropic.com/search?topic=claude-code)
-
-  See more...
+See more...
 
 Related articles
 
@@ -235,7 +233,7 @@ CEO and Founder
 Below are some highlights and notes from our early testing of Opus 4.7:
 
 - *Instruction following*. Opus 4.7 is substantially better at following instructions. Interestingly, this means that prompts written for earlier models can sometimes now produce unexpected results: where previous models interpreted instructions loosely or skipped parts entirely, Opus 4.7 takes the instructions literally. Users should re-tune their prompts and harnesses accordingly.
-- *Improved multimodal support*. Opus 4.7 has better vision for high-resolution images: it can accept images up to 2,576 pixels on the long edge (~3.75 megapixels), more than three times as many as prior Claude models. This opens up a wealth of multimodal uses that depend on fine visual detail: computer-use agents reading dense screenshots, data extractions from complex diagrams, and work that needs pixel-perfect references.^([1](#footnote-1))
+- *Improved multimodal support*. Opus 4.7 has better vision for high-resolution images: it can accept images up to 2,576 pixels on the long edge (~3.75 megapixels), more than three times as many as prior Claude models. This opens up a wealth of multimodal uses that depend on fine visual detail: computer-use agents reading dense screenshots, data extractions from complex diagrams, and work that needs pixel-perfect references.^([^1])
 - *Real-world work*. As well as its state-of-the-art score on the Finance Agent evaluation (see table above), our internal testing showed Opus 4.7 to be a more effective finance analyst than Opus 4.6, producing rigorous analyses and models, more professional presentations, and tighter integration across tasks. Opus 4.7 is also state-of-the-art on [GDPval-AA](https://artificialanalysis.ai/evaluations/gdpval-aa), a third-party evaluation of economically valuable knowledge work across finance, legal, and other domains.
 - *Memory*. Opus 4.7 is better at using file system-based memory. It remembers important notes across long, multi-session work, and uses them to move on to new tasks that, as a result, need less up-front context.
 
@@ -285,3 +283,5 @@ Users can control token usage in various ways: by using the effort parameter, ad
 - SWE-bench Multimodal: We used an internal implementation for both Opus 4.7 and Opus 4.6. Scores are not directly comparable to public leaderboard scores.
 
 May 4, 2026: Updated *Document reasoning* graph to reflect updated OfficeQA Pro scores for Opus 4.7.
+
+[^1]:

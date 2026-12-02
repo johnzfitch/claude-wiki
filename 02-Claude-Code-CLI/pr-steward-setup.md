@@ -2,8 +2,8 @@
 title: "Set up PR Steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:25:08Z"
-last_modified: "Wed, 25 Nov 2026 06:19:03 GMT"
+fetched_at: "2026-12-02T06:25:23Z"
+last_modified: "Wed, 02 Dec 2026 06:23:17 GMT"
 tags: ["claude-code"]
 ---
 
@@ -44,7 +44,7 @@ To set up [PR Steward](pr-steward.md), turn it on for your Claude organization a
 Check that your organization [qualifies for PR Steward](pr-steward.md#availability). In your Claude organization, which you manage at [claude.ai](https://claude.ai/admin-settings), you need:
 
 - An [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control)
-- [Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), which pay for PR Steward’s work
+- [Usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), which pay for PR Steward’s work
 - The GitHub connector, turned on at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). With it on, people in your organization can [connect their GitHub accounts](web-quickstart.md#connect-github) to Claude
 
 On GitHub, you need this access, or someone who has it:
@@ -79,7 +79,7 @@ Keep the Claude GitHub App off the ruleset’s bypass list. On GitHub Enterprise
 
 Protect other branches
 
-Add rules to any other branch that PR Steward shouldn’t push to, and block force pushes where you don’t want them.
+Add rules to any other branch that you want to protect from PR Steward’s pushes. Block force pushes on the branches whose history you want to keep.
 
 Where a [Claude Approvals policy lets Claude approve](approvals-github-rules.md#merges-without-human-review), Claude’s review can count as the approval in step 1. An approval from a session in a [self-hosted environment](#run-pr-steward-in-a-self-hosted-environment) can count as well.
 
@@ -134,7 +134,7 @@ If they don’t appear, see [Troubleshoot PR Steward](pr-steward-troubleshooting
 
 ## [](#roll-out-pr-steward-to-more-pull-requests)Roll out PR Steward to more pull requests
 
-When PR Steward’s fixes match what your reviewers would do, set the repository to **On**. For each repository that you add later, [require reviews](#require-reviews-with-branch-rules) there first. Then repeat these steps from [Turn on PR Steward and add repositories](#turn-on-pr-steward-and-add-repositories): add the repository, turn on PR Steward for it, and test PR Steward. PR Steward can be on in up to 256 repositories.
+When PR Steward’s fixes match what your reviewers would do, set the repository to **On**. For each repository that you add later, [require reviews](#require-reviews-with-branch-rules) there first. Then repeat these steps from [Turn on PR Steward and add repositories](#turn-on-pr-steward-and-add-repositories): add the repository, turn on PR Steward for it, and test PR Steward. You can turn on PR Steward in up to 256 repositories.
 
 ### [](#choose-when-pr-steward-starts-in-each-repository)Choose when PR Steward starts in each repository
 
@@ -145,11 +145,11 @@ Select when you want PR Steward to start:
 | Option | When PR Steward starts |
 |:---|:---|
 | **Manual (@claude steward)** | When a person with write access comments `@claude steward` or adds the `claude-pr-steward-watching` label |
-| **On** | When a pull request that [PR Steward doesn’t skip](pr-steward.md#when-pr-steward-starts) is opened, reopened, or marked ready for review. Also at the next push to an open one that it hasn’t started on before |
+| **On** | When an [eligible pull request](pr-steward.md#when-pr-steward-starts) is opened, reopened, or marked ready for review. Also at the next push to an open one that it hasn’t started on before |
 | **On (including drafts)** | The same as **On**, and on draft pull requests |
 | **Off** | PR Steward doesn’t start in the repository |
 
-In a **Manual** repository, a comment or the label can start PR Steward on [a draft](pr-steward-pull-requests.md#choose-what-pr-steward-works-on). It doesn’t start PR Steward on the other pull requests that [PR Steward skips](pr-steward.md#when-pr-steward-starts). PR Steward also starts there on the pull requests of a developer who selects [**Act on its own**](pr-steward-pull-requests.md#turn-off-or-limit-pr-steward-on-all-your-pull-requests).
+In a **Manual** repository, a comment or the label can start PR Steward on [a draft](pr-steward-pull-requests.md#choose-what-pr-steward-works-on). It doesn’t start PR Steward on the other pull requests that [PR Steward skips](pr-steward.md#when-pr-steward-starts). If a developer selects [**Act on its own**](pr-steward-pull-requests.md#turn-off-or-limit-pr-steward-on-all-your-pull-requests), PR Steward also starts on their pull requests in a **Manual** repository.
 
 ### [](#limit-which-authors-pr-steward-works-for)Limit which authors PR Steward works for
 
@@ -194,7 +194,7 @@ To give PR Steward a credential, such as a login for a private package registry,
 
 PR Steward works unattended and [reads pull request text that other people write](pr-steward-security.md#pr-steward%E2%80%99s-session-environment), which could steer how it uses a credential. [Limit each credential](https://claude.com/docs/claude-tag/admins/add-connections#limit-access-to-specific-resources) to the hosts and permissions that building and testing your code needs.
 
-To turn on the bundle for PR Steward:
+When you turn on a bundle for PR Steward, the switch covers every credential in it, for every pull request that PR Steward works on in your organization. To turn on the bundle for PR Steward:
 
 1
 
@@ -208,7 +208,7 @@ Turn on PR Steward for the bundle
 
 Under **Where it applies**, turn on the switch in the **PR Steward** row and click **Save changes**.
 
-The bundle is then on for PR Steward across your organization, and the switch covers every credential in the bundle. An install or a test in a PR Steward session can fail with a 403 that starts with this text:
+An install or a test in a PR Steward session can fail with a 403 that starts with this text:
 
 ```python
 denied by policy: this host's bundle of logins and rules isn't turned on for PR Steward

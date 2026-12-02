@@ -2,11 +2,13 @@
 title: "Manage plugins, skills, and connectors from one Plugins page | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-01T06:26:32Z"
+fetched_at: "2026-12-02T06:26:24Z"
 tags: ["connectors", "plugins", "safety", "skills"]
 ---
 
 # Manage plugins, skills, and connectors from one Plugins page
+
+Updated today
 
 
 Plugins, skills, and connectors are coming together in one Plugins experience. This article explains what's changing, which accounts are affected, and what you need to do. Most organizations don't need to do anything.
@@ -61,7 +63,7 @@ Admins of organizations with Skills turned off need to turn on Skills before Nov
 
 No action is needed. To find what you've already added:
 
-1.  Click **Plugins** in the sidebar.
+1.  Click "Plugins" in the sidebar, or go to the Plugins page (**[claude.ai/plugins](https://claude.ai/plugins)**).
 
 2.  Open **Your plugins \> Show all**.
 

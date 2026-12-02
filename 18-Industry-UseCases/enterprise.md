@@ -2,8 +2,7 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:28:20Z"
-last_modified: "Tue, 01 Dec 2026 06:21:22 GMT"
+fetched_at: "2026-12-02T06:27:34Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -455,7 +454,7 @@ Everything you need to ship production-grade agents, including Claude Managed Ag
 
 Controls to deploy and manage agents across your organization, including authorization, governance, and observability.
 
-[Learn more](../04-API-Reference/Other/playground.md)
+[Learn more](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Customer story
 
@@ -629,7 +628,7 @@ If you're a developer building user-facing experiences or new products with Clau
 
 ### Where do I get an API key for Claude Platform and how does billing work?
 
-Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
+Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
 
 ## Enterprise resources
 

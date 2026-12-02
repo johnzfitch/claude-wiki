@@ -2,7 +2,7 @@
 title: "What is the Max plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11049741-what-is-the-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:25:51Z"
+fetched_at: "2026-12-02T06:25:47Z"
 tags: ["billing"]
 ---
 
@@ -23,7 +23,7 @@ The Max plan is designed for users who collaborate with Claude frequently and ne
 
 - **Priority access**: Be among the first to experience new models, features, and products.
 
-- **Access to Claude Code: [Use Claude Code](https://support.claude.com/en/articles/11145838)** for your terminal-based coding workflows with one unified subscription.
+- **Access to Claude Code: [Use Claude Code](use-claude-code-with-your-pro-max-or-ultra-plan-claude-help-center.md)** for your terminal-based coding workflows with one unified subscription.
 
 - **Longer, multi-step tasks:** Hand Claude work like reports, spreadsheets, and presentations, and it keeps going in the background. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 

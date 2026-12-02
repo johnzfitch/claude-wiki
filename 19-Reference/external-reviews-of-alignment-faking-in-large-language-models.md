@@ -2,7 +2,7 @@
 title: "External reviews of “Alignment faking in large language models”"
 source_url: "https://www-cdn.anthropic.com/20b5bd8c07655b272a0c5f2c8967a332bfb6f45d.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:26:28Z"
+fetched_at: "2026-12-02T06:26:30Z"
 tags: ["news-research"]
 ---
 

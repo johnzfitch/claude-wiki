@@ -2,7 +2,7 @@
 title: "Move Claude Code CLI users | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466061-move-claude-code-cli-users"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:26:18Z"
+fetched_at: "2026-12-02T06:26:12Z"
 tags: ["claude-code", "cli"]
 ---
 
@@ -13,7 +13,7 @@ If your developers use the Claude Code CLI, set it up separately from the deskto
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
 
 **[The CLI and everything that runs locally work on every provider](feature-availability.md)**. After the move, developers sign in differently, your policies reach their computers differently, and some features aren't available.
 

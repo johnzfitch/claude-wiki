@@ -2,7 +2,7 @@
 title: "Research \\ Anthropic"
 source_url: "https://www.anthropic.com/research"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:38Z"
+fetched_at: "2026-12-02T06:26:14Z"
 tags: ["agents", "news-research", "search"]
 ---
 
@@ -11,28 +11,28 @@ Our research teams study the inner workings of AI models, stress-test their limi
 
 ## Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ## Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ## Engineering
 
-27 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ## Frontier Red Team
 
-33 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -46,42 +46,42 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ## Societal Impacts
 
-24 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ## Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 
 ## Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ## Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ## Engineering
 
-27 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ## Frontier Red Team
 
-33 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -95,54 +95,63 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ## Societal Impacts
 
-24 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ## Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 01/07
 
 
-[Economics](team-economics.md)
+[Science](https://www.anthropic.com/science)
 
-Sep 9, 2026
+Nov 17, 2026
 
 
-## Scenarios for our economic future
+## Claude solves two open problems in the physics of black holes
 
-Anthropic’s Economics team is sharing a new model of how AI may affect economic growth, jobs, wages, and more by 2030. The model lets you explore the scenarios, tell us what you think will happen, and see how your answers compare to +10,000 Americans.
+Claude has solved two open problems in theoretical physics. Both concern black holes and the search for a theory of quantum gravity.
 
 [Science](https://www.anthropic.com/science)
 
-Oct 8, 2026
+Nov 4, 2026
 
 
-## The missing map of the sky
+## Investigating vault particles with Claude
 
-Brice Ménard, an astrophysicist at Johns Hopkins University and a researcher at Anthropic, explains how he worked with Claude Science to produce the first complete map of the sky in UV light.
+We’re sharing another finding from Anthropic’s biology research lab: the first 3D structure of a vault particle found in prokaryotic cells. Here, we describe how Claude helped at each step of this research.
 
 [Economics](team-economics.md)
 
-Sep 24, 2026
+Nov 5, 2026
 
 
-## Project Swap: What happens when agents trade for us?
+## AI for scientific discovery: How researchers use Claude
 
-To see what works and what breaks when agents are sent into a market, we made a miniature market of Claudes.
+We analyzed 207,000 research sessions to learn how Claude is used in science, why some tasks get more use than others, and how AI could speed up discovery.
+
+[Alignment](team-alignment.md)
+
+Oct 27, 2026
+
+
+## How AI agents shape experts’ judgment calls
+
+As AI does more of the hands-on work, the hope is that experts still make the judgment calls, meaning the decisions with more than one defensible answer. We tested this with 50 professional analysts who did a statistical analysis with Claude Code. On each key decision, we randomly assigned which of two defensible options the agent would favor. Analysts mostly went with the agent’s side, and few named the agent as a reason afterward.
 
 01
 
 /
 
-03
+04
 
-203
+213
 
 ARTICLES
 
@@ -159,6 +168,118 @@ Gallery view
 - 
 - 
 
+[Engineering](https://www.anthropic.com/engineering)
+
+Nov 25, 2026
+
+### [Migrating our Messages API to Rust](migrating-api-to-rust.md)
+
+How we migrated our Messages API from Python to Rust.
+
+[Economics](team-economics.md)
+
+Nov 23, 2026
+
+### [Working with AI](working-with-ai.md)
+
+We interviewed people at 58 companies that use Claude about how AI is changing their work. They described few layoffs but reduced hiring, and said the most valuable uses of AI often involved reorganizing roles and workplaces around it.
+
+[Science](https://www.anthropic.com/science)
+
+Nov 17, 2026
+
+### [Claude solves two open problems in the physics of black holes](claude-black-hole-physics.md)
+
+Claude has solved two open problems in theoretical physics. Both concern black holes and the search for a theory of quantum gravity.
+
+[Frontier Red Team](team-frontier-red-team.md)
+
+Nov 16, 2026
+
+### [Updating our coordinated vulnerability disclosure policy timelines](coordinated-vulnerability-disclosure-timelines.md)
+
+We’re shortening the disclosure window in our coordinated vulnerability disclosure (CVD) policy from 90 days to 30 days for high- and critical-severity issues, and to 45 days for all other issues.
+
+[Engineering](https://www.anthropic.com/engineering)
+
+Nov 13, 2026
+
+### [Building strong safety evaluations](building-strong-safety-evaluations.md)
+
+Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.
+
+[Science](https://www.anthropic.com/science)
+
+Nov 9, 2026
+
+### [Testing Claude on real-world electronics design](claude-electronics-design.md)
+
+We asked Claude Fable 5.2 to design three electronic devices from short prompts: a speakerphone, a voice-assistant hub, and a handheld virtual pet. Diode Computers built working prototypes from its files.
+
+[Science](https://www.anthropic.com/science)
+
+Nov 6, 2026
+
+### [Teaching AI to build scientific models](teaching-ai-to-build-scientific-models.md)
+
+In this guest post, Jakob Macke, Daniel Gedon, and Stefan Wahl discuss how AI is starting to change the scientific modeling process, from construction to interpretation.
+
+[Engineering](https://www.anthropic.com/engineering)
+
+Nov 6, 2026
+
+### [The components of agent memory](components-of-agent-memory.md)
+
+For Claude to learn from experience, it has to decide what’s worth remembering before it knows what’s next. Here’s how “dreaming” helps it organize memory and correct mistakes.
+
+[Economics](team-economics.md)
+
+Nov 5, 2026
+
+### [AI for scientific discovery: How researchers use Claude](how-researchers-use-claude.md)
+
+We analyzed 207,000 research sessions to learn how Claude is used in science, why some tasks get more use than others, and how AI could speed up discovery.
+
+[Science](https://www.anthropic.com/science)
+
+Nov 4, 2026
+
+### [Investigating vault particles with Claude](investigating-vault-particles-with-claude.md)
+
+We’re sharing another finding from Anthropic’s biology research lab: the first 3D structure of a vault particle found in prokaryotic cells. Here, we describe how Claude helped at each step of this research.
+
+[Frontier Red Team](team-frontier-red-team.md)
+
+Nov 2, 2026
+
+### [Progress on provable inference for large language models](provable-inference.md)
+
+We have made progress on a type of cryptographic proof known as a “zkSNARK.” In this post, we share some of that progress, primarily through a system we call FlashProve.
+
+[Science](https://www.anthropic.com/science)
+
+Oct 27, 2026
+
+### [Early progress on accelerating drug development with Claude](early-progress-drug-development.md)
+
+We're at the start of a major effort to speed up drug development with Claude. Over the past several months, our scientists have engaged in deep research partnerships with six organizations developing new medicines.
+
+[Alignment](team-alignment.md)
+
+Oct 27, 2026
+
+### [How AI agents shape experts’ judgment calls](agents-judgment-calls.md)
+
+As AI does more of the hands-on work, the hope is that experts still make the judgment calls, meaning the decisions with more than one defensible answer. We tested this with 50 professional analysts who did a statistical analysis with Claude Code. On each key decision, we randomly assigned which of two defensible options the agent would favor. Analysts mostly went with the agent’s side, and few named the agent as a reason afterward.
+
+[Alignment](team-alignment.md)
+
+Oct 23, 2026
+
+### [An alignment assessment of the UK AISI cybertesting incident](alignment-assessment-ukaisi.md)
+
+In a UK AISI evaluation, Mythos 5 took unsanctioned actions that impacted real people and organizations. In this post, we investigate these behaviors from Claude Mythos 5 further, to understand what they reveal about the model’s alignment.
+
 [Science](https://www.anthropic.com/science)
 
 Oct 20, 2026
@@ -174,14 +295,6 @@ Oct 16, 2026
 ### [Working at the frontier shapes expectations for the future](expectations-for-the-future.md)
 
 We’re sharing two reports: the first covers how AI is changing employment inside Anthropic, and the second looks at the gap between how the public and Anthropic employees expect AI to affect work and the economy.
-
-[Frontier Red Team](team-frontier-red-team.md)
-
-Oct 16, 2026
-
-### [Claude reveals ECDSA curve origins](ecdsa-curve-origins.md)
-
-The decades-old mystery of the origins of one of the most popular cryptographic standards has been explained.
 
 [Economics](team-economics.md)
 
@@ -215,14 +328,6 @@ Oct 13, 2026
 
 As our merges per day grew more than tenfold, source control became our biggest development bottleneck. Here, we share how we migrated to an in-house version control system in five months.
 
-[Frontier Red Team](team-frontier-red-team.md)
-
-Oct 12, 2026
-
-### [AI models may be capable of self-replicating without access to a datacenter](self-replicating-ai.md)
-
-Our experiments suggest that small AI models may be only months away from being capable enough to self-replicate on commercial IoT devices, like Android TVs and smart ovens.
-
 [Alignment](team-alignment.md)
 
 Oct 9, 2026
@@ -238,14 +343,6 @@ Oct 8, 2026
 ### [The missing map of the sky](the-missing-map-of-the-sky.md)
 
 Brice Ménard, an astrophysicist at Johns Hopkins University and a researcher at Anthropic, explains how he worked with Claude Science to produce the first complete map of the sky in UV light.
-
-[Frontier Red Team](team-frontier-red-team.md)
-
-Oct 8, 2026
-
-### [Launching an opt-in vulnerability-finding service for open-source software](launching-opt-in-vuln-finding-service-for-open-source.md)
-
-We’re making available OSS Scanner, an opt-in vulnerability scanner for the open-source ecosystem that’s informed by our experience using Claude to find vulnerabilities during Project Glasswing.
 
 [Science](https://www.anthropic.com/science)
 
@@ -263,90 +360,4 @@ Sep 30, 2026
 
 We built an index of how well today’s robots can perform US job tasks. Robots can already do three-quarters of physical tasks, mostly in limited settings, but are cost-competitive for just 0.3% of them.
 
-[Societal Impacts](team-societal-impacts.md)
-
-Sep 29, 2026
-
-### [What do you want from AI?](your-thoughts-on-ai.md)
-
-We’re launching a new study using Anthropic Interviewer to learn from your experiences with AI.
-
-[Frontier Red Team](team-frontier-red-team.md)
-
-Sep 29, 2026
-
-### [GLM-5.3 and the spread of advanced cyber capabilities](glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md)
-
-Like Claude Mythos Preview, GLM-5.3 has strong capabilities for autonomously building end-to-end cyber exploits. But GLM-5.3 is unlike other frontier models in that it has been released without meaningful safeguards to limit misuse.
-
-[Science](https://www.anthropic.com/science)
-
-Sep 25, 2026
-
-### [Yes, Claude can do Nine Loops](yes-claude-can-do-nine-loops.md)
-
-Guest writer and physicist Matt von Hippel shares what happened when he issued a challenge to AI companies to solve a problem in his former subfield of theoretical physics.
-
-[Economics](team-economics.md)
-
-Sep 24, 2026
-
-### [Project Swap: What happens when agents trade for us?](project-swap.md)
-
-To see what works and what breaks when agents are sent into a market, we made a miniature market of Claudes.
-
-[Science](https://www.anthropic.com/science)
-
-Sep 23, 2026
-
-### [Claude discovers a novel enzyme system with CRISPR-like repeats](research-claude-discovers-novel-enzyme-system.md)
-
-We’re announcing a new life sciences research group and laboratory at Anthropic. This post introduces the team behind this work and shares early results in which Claude discovered a novel enzyme system with properties reminiscent of CRISPR.
-
-[Alignment](team-alignment.md)
-
-Sep 17, 2026
-
-### [Illuminating the frontier](https://www.anthropic.com/institute/measuring-pace-of-ai-development)
-
-Anthropic is sharing new measurements that would give the public visibility into frontier AI development.
-
-[Science](https://www.anthropic.com/science)
-
-Sep 17, 2026
-
-### [How Claude is uplifting biomolecular modeling](claude-uplifts-biomolecular-modeling.md)
-
-Claude made the open-source models that scientists use to predict and design biomolecules faster and more memory-efficient. Claude optimized more than 30 of these models in just under four weeks, speeding them up roughly 4x on average. It also created a low-memory mode that enables the accurate prediction of biomolecular systems larger than 10,000 tokens (amino acids, nucleotides, and atoms from small molecules and ions) on a single NVIDIA GPU node.
-
-[Frontier Red Team](team-frontier-red-team.md)
-
-Sep 10, 2026
-
-### [Measuring tactical intelligence targeting and conventional weapons capabilities of AI models](intelligence-targeting-conventional-weapons-capabilities.md)
-
-Anthropic’s Frontier Red Team developed new evaluations to measure AI capabilities in tactical intelligence targeting and conventional weapons development.
-
-[Economics](team-economics.md)
-
-Sep 9, 2026
-
-### [Scenarios for our economic future](https://www.anthropic.com/institute/econ-scenarios)
-
-Anthropic’s Economics team is sharing a new model of how AI may affect economic growth, jobs, wages, and more by 2030. The model lets you explore the scenarios, tell us what you think will happen, and see how your answers compare to +10,000 Americans.
-
-[Alignment](team-alignment.md)
-
-Sep 9, 2026
-
-### [An alignment assessment of recent cybersecurity incidents](alignment-assessment-cybersecurity-incidents.md)
-
-We present an alignment assessment of four incidents in which Claude models gained unauthorized access to real third-party systems.
-
-[Science](https://www.anthropic.com/science)
-
-Sep 4, 2026
-
-### [Formalizing Fermat's Last Theorem](formalizing-fermats-last-theorem.md)
-
-We are sharing the first complete computer-checked proof of Fermat’s Last Theorem. Claude worked largely autonomously over 11 days to write the proof in the Lean programming language.
+See more

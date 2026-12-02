@@ -2,8 +2,8 @@
 title: "Claude Code gateway compatibility guide - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-protocol"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-24T06:25:38Z"
-last_modified: "Mon, 23 Nov 2026 23:11:18 GMT"
+fetched_at: "2026-12-02T06:25:07Z"
+last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
 tags: ["api", "claude-code", "cli", "enterprise", "prompting"]
 ---
 
@@ -27,6 +27,7 @@ Back to top
 - [Feature pass-through](#feature-pass-through)
   - [Beta header and body field pairs](#beta-header-and-body-field-pairs)
   - [Automatic retry and error forwarding](#automatic-retry-and-error-forwarding)
+  - [Retry unchanged, then without earlier thinking](#retry-unchanged-then-without-earlier-thinking)
   - [Retry without a rejected beta value](#retry-without-a-rejected-beta-value)
   - [How long a rejected beta value stays out](#how-long-a-rejected-beta-value-stays-out)
   - [Retry without tool search](#retry-without-tool-search)
@@ -169,7 +170,7 @@ Setting `CLAUDE_CODE_GATEWAY_HINT_HEADERS` to `0` stops the headers on every con
 |:---|:---|
 | `x-claude-code-request-class` | What kind of request this is: `main` for a turn of the main conversation, `subagent` for a turn of a [subagent](../09-Agents-Patterns/sub-agents.md), `workflow` for an agent running inside a workflow, `compaction` for the summarization request that compacts a conversation, or `auxiliary` for side requests such as session titles, classifiers, and summaries. Sent on every request |
 | `x-claude-code-agent-type` | The kind of subagent that issued the request: a built-in agent type name such as `Explore`, `Plan`, or `general-purpose`, or `custom` for a user-defined agent, `teammate` for an [agent team](../09-Agents-Patterns/agent-teams.md) member running in the lead’s process, or `fork` for a [fork](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation). Present only on a subagent’s own turns; a subagent’s compaction or side requests keep the agent ID but carry no type. A user-chosen agent name is never sent |
-| `x-claude-code-compaction` | Present on the request that summarizes the conversation during a [compaction](../02-Claude-Code-CLI/prompt-caching.md#compacting-the-conversation). The value says what triggered it: `auto` when the context window approached capacity, `manual` for `/compact`, or `reactive` when the API rejected a request as too long. The value is also `auto` for [idle compaction](../02-Claude-Code-CLI/settings-reference.md#idlecompaction) in an interactive terminal session. Absent on every other request, including one that writes a summary in the background before a compaction |
+| `x-claude-code-compaction` | Present on the request that summarizes the conversation during a [compaction](../02-Claude-Code-CLI/prompt-caching.md#compacting-the-conversation). The value says what triggered it: `auto` when the conversation approached the [auto-compact window](../02-Claude-Code-CLI/model-config.md#context-window-and-auto-compaction), `manual` for `/compact`, or `reactive` when the API rejected a request as too long. The value is also `auto` for [idle compaction](../02-Claude-Code-CLI/settings-reference.md#idlecompaction) in an interactive terminal session. Absent on every other request, including one that writes a summary in the background before a compaction |
 | `x-claude-code-context-compacted` | Present once, on the first main-conversation request after a compaction, with the same values as `x-claude-code-compaction`. The conversation prefix before this request is no longer used, so a cache keyed on it can be dropped |
 | `x-claude-code-prev-tool-durations` | Measured run time of the tool calls whose results this request carries, as `<name>=<ms>;<name>=<ms>`, for example `Bash=742;Read=9`. Sent on the next request of the same conversation after a batch of tool calls, from the main session or a subagent |
 | `x-claude-code-prompt-id` | Random UUID that identifies the user prompt a request serves. Requests serving one prompt share the value, including the turns of subagents that prompt started. Requests not attributed to a prompt omit it. Use it to group a session’s requests by prompt. Requires Claude Code v2.1.283 or later |
@@ -202,8 +203,8 @@ Claude Code reads these response headers to detect stalled streams, to decide wh
 
 Claude Code prepends a short attribution block to the system prompt containing the client version and a fingerprint derived from the conversation. The `api.anthropic.com` endpoint strips the block before processing when it arrives unchanged as the first system block, so it doesn’t affect first-party prompt caching. Any other upstream receives it as part of the prompt. The strip is positional, so it only works when the gateway forwards the `system` array unchanged. To keep the block out of the prompt without losing other system content:
 
-- Forward the `system` array exactly as received, keeping the block first: prepending another system block, reordering the array, or converting it to a single string defeats the strip, and the block then reaches the model and the prompt cache key.
-- Keep the block in its own array entry: the endpoint treats a merged block that starts with the attribution header as attribution in its entirety and drops everything merged into it, including the rest of the system prompt.
+- Forward the `system` array exactly as received, keeping the block first. Prepending another system block or reordering the array defeats the strip, and the block then reaches the model and the prompt cache key.
+- Keep the block in its own array entry, and don’t convert `system` to a single string. The endpoint treats a merged block that starts with the attribution header as attribution in its entirety and drops everything merged into it, including the rest of the system prompt.
 - If your gateway must reshape system content, set [`CLAUDE_CODE_ATTRIBUTION_HEADER=0`](../02-Claude-Code-CLI/env-vars.md) so Claude Code omits the block. Anthropic and the cloud providers’ Claude endpoints read the block for attribution, so omit it at the client rather than stripping or moving it in the gateway.
 
 The variable exists for gateway and third-party caching compatibility, not as a privacy control: on a direct connection the full request already goes to the Anthropic API either way. When both of these hold, Claude Code keeps the block on [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) classifier requests even when you set the variable to `0`:
@@ -243,7 +244,7 @@ The `ANTHROPIC_DEFAULT_*_MODEL_SUPPORTED_CAPABILITIES` [variables](../02-Claude-
 When the upstream rejects one of these capabilities, Claude Code can retry the request on its own with the rejected part removed or changed:
 
 - When a `400` says the `thinking.type` value `enabled` or `adaptive` isn’t supported, Claude Code retries once with the other type and keeps the `thinking` field. Later requests to that model keep the switched type until Claude Code exits. Before v2.1.121, Claude Code didn’t retry, so [`thinking.type.enabled is not supported`](../02-Claude-Code-CLI/errors.md#thinking-type-enabled-is-not-supported-for-this-model) reached the developer
-- When the upstream rejects a `role: "system"` entry inside `messages`, Claude Code retries once without those mid-conversation system messages and carries their text in user messages instead. Later requests in the conversation keep that shape until the developer runs `/clear` or the conversation compacts
+- When the upstream rejects a `role: "system"` entry inside the `messages` array, Claude Code moves the mid-conversation system text into user messages and retries once. After a successful retry, later requests in the conversation keep that text in user messages until the developer runs the `/clear` command or the conversation compacts
 - When the upstream rejects only the `cache_control` marker on a mid-conversation system message, Claude Code keeps the system messages and retries once with the marker moved. The marker goes on the last entry in `messages` that isn’t a system message, in that retry and in later requests until Claude Code exits
 - When the upstream rejects a [thinking signature](../04-API-Reference/Guides/build-with-claude-extended-thinking.md), including with a `400` whose message says the block is `bound to a different conversation`, Claude Code removes earlier thinking blocks from the request, retries, and keeps them out of every later request. New responses still include thinking
 - When the gateway or its upstream rejects the [advisor tool](../02-Claude-Code-CLI/advisor.md) entry in `tools` as an unrecognized tool type, Claude Code retries once without that entry and its `anthropic-beta` value. [Later requests](#how-long-a-rejected-beta-value-stays-out) omit them. Claude Code recognizes this rejection by a `400` or `422` response whose message names the tool type after `Input tag`, such as `Input tag 'advisor_20260301'`. Before v2.1.280, Claude Code didn’t retry this rejection
@@ -256,6 +257,23 @@ When the upstream rejects one of these capabilities, Claude Code can retry the r
 - When the upstream rejects a beta tool field other than `defer_loading`, such as `strict`, the `400` reaches the developer. Before it does, the gateway can see the request again [without the tool search fields](#retry-without-tool-search). To stop sending such fields, have developers set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities)
 
 The `bound to a different conversation` rejection comes from the API’s [preserved thinking](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md) check, which fails when `system`, `tools`, or earlier `messages` content differs from the request that produced the thinking. A gateway that rewrites any of that content can cause the rejection itself; [Libraries, proxies, and gateways](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md#libraries-proxies-gateways) covers what to pass through unchanged. Most of this retry logic matches on the upstream’s error wording, so forward error response bodies unmodified. A gateway that wraps upstream errors in its own envelope breaks the recovery path, even when it preserves the status code, unless the envelope’s message carries a stable `capability_rejected:` token. [Claude apps gateway substitutes those tokens for cloud providers’ error wording](claude-apps-gateway-config.md#upstream-error-messages), for example `capability_rejected: prompt_too_long`.
+
+#### [](#retry-unchanged-then-without-earlier-thinking)Retry unchanged, then without earlier thinking
+
+If Claude Code doesn’t recognize the error body of your gateway’s `400` or `422`, it can retry a request that carried `thinking` or `redacted_thinking` blocks from earlier turns. Claude Code retries once in case the error was transient, and once to test whether your gateway rewrote the upstream’s error body for a rejected thinking signature. Look for the two retries in your gateway’s log:
+
+1.  The same body again
+2.  The same body without those blocks, sent only if your gateway answers the first retry with another `400` or `422` that Claude Code doesn’t recognize
+
+Find your gateway’s response to the retries in the first column:
+
+| Your gateway | What follows | What you do |
+|:---|:---|:---|
+| Accepts the first retry | Later requests still carry those blocks | Nothing |
+| Rejects the first retry, then accepts the second | Later requests omit those blocks too | Nothing, unless your gateway rewrites the upstream’s error bodies. Then forward them unmodified, or put `capability_rejected: thinking_signature` in the rewritten message when the upstream rejects a thinking signature. Claude Code then recognizes the rejection and sends [a single retry without the blocks](#automatic-retry-and-error-forwarding). |
+| Rejects both retries | Another retry of the same request can follow, such as the [retry without tool search](#retry-without-tool-search). If none does, the developer sees the original error, followed by `If other sessions work and this one keeps failing, start a new session`. Later requests carry those blocks again. | If your gateway rewrites the upstream’s error bodies, forward them unmodified, so that Claude Code can recognize the error. Otherwise, nothing. |
+
+To disable both retries, for example because your gateway rejects requests itself under a content policy, have developers set [`CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE`](../02-Claude-Code-CLI/env-vars.md) to `1`, which requires Claude Code v2.1.334 or later. With the retries disabled, a conversation that the second retry would have recovered keeps failing until the developer starts a new session.
 
 #### [](#retry-without-a-rejected-beta-value)Retry without a rejected beta value
 

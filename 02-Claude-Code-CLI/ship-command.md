@@ -2,8 +2,8 @@
 title: "Get a pull request ready with /ship and /steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/ship-command"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:48Z"
-last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
+fetched_at: "2026-12-02T06:25:18Z"
+last_modified: "Wed, 02 Dec 2026 05:23:57 GMT"
 tags: ["claude-code"]
 ---
 
@@ -46,9 +46,9 @@ Run `/ship` to open a GitHub pull request, get a review, and have Claude work on
 
 Copy pageCopy page
 
-`/ship` is a Claude Code command that opens a GitHub pull request for your change if your branch doesn’t have one. Claude reviews your change and works on feedback and failing checks to help get it ready to merge. If your pull request is already open and you don’t want a review, type [`/steward`](#start-a-watch-with-%2Fsteward). It skips the review, and Claude does the same work on feedback and failing checks.
+`/ship` is a Claude Code command that opens a GitHub pull request for your change if your branch doesn’t have one. Claude reviews your change and works on feedback and failing checks to help get it ready to merge. If your pull request is already open and you want to skip the review, type [`/steward`](#start-a-watch-with-%2Fsteward).
 
-Run either command from the Claude Code CLI in a terminal, in your local clone of the repository. Cloud sessions don’t have them.
+Run either command from the Claude Code CLI in a terminal, in your local clone of the repository.
 
 After you type `/ship`, your change goes through these steps:
 
@@ -64,7 +64,7 @@ After you type `/ship`, your change goes through these steps:
 With either command, Claude works on your pull request’s feedback and failing checks. Choose between `/ship` and `/steward` by where your change is:
 
 - **`/ship`**: your change is finished, and you want Claude to review it and then work on the feedback and failing checks that follow
-- **`/steward`**: your pull request is already open and you don’t want a review first, or a watch ended and you want to start it again
+- **`/steward`**: your pull request is already open and you want to skip the review, or a [watch](#what-claude-does-during-a-watch) ended and you want to start it again
 
 Both commands run in your session, so their work counts against your usage. If you want something else, such as a review alone or fixes from a cloud session, use one of these:
 
@@ -102,7 +102,7 @@ In a terminal, open Claude Code in your clone, then type `/ship` or `/steward` a
 
 If you made the change with Claude, use that same session, because Claude writes the commit message from the session’s conversation. Anyone who can see the pull request can read that message.
 
-`/ship` proceeds with no confirmation prompt. After you press Enter, it can [commit your work, push your branch, and open the pull request](#what-%2Fship-commits-and-pushes) as you. Before the commit, and again before the push, a line that ends `Esc to cancel` says what’s about to happen. If you do nothing, `/ship` continues after a few seconds.
+After you press Enter, `/ship` can [commit your work, push your branch, and open the pull request](#what-%2Fship-commits-and-pushes) as you. Before the commit, and again before the push, a line that ends `Esc to cancel` says what’s about to happen. To cancel, press `Esc` within a few seconds, before `/ship` continues automatically.
 
 If you cancel before the push, a commit that `/ship` made stays. To undo it and keep your files, run `git reset HEAD~1` in your shell.
 
@@ -123,11 +123,11 @@ Open the pull request yourself, then run `/ship`, if you want any of these:
 - Your repository’s pull request template
 - A pull request on [GitHub Enterprise or from a fork](ship-command-troubleshooting.md#github-enterprise-and-forks)
 
-If `/ship` commits or pushes nothing and these cases don’t say why, see [/ship committed or pushed nothing](ship-command-troubleshooting.md#%2Fship-committed-or-pushed-nothing).
+For other cases where `/ship` leaves the commit or the push to you, see [/ship committed or pushed nothing](ship-command-troubleshooting.md#%2Fship-committed-or-pushed-nothing).
 
 ### [](#start-a-watch-with-/steward)Start a watch with /steward
 
-To start a watch with no review first, type `/steward` at the Claude Code prompt. Use it on your own open pull request, or to start again after a watch ends. Before you leave a watch alone, see [Code that a watch runs on your computer](#code-that-a-watch-runs-on-your-computer). `/steward` is separate from [PR Steward](pr-steward.md), the agent that an organization sets up. Where PR Steward is already working on your pull request, no watch starts.
+To skip the review and start a watch, type `/steward` at the Claude Code prompt. Use it on your own open pull request, or to start again after a watch ends. Before you leave a watch alone, see [Code that a watch runs on your computer](#code-that-a-watch-runs-on-your-computer). `/steward` is separate from [PR Steward](pr-steward.md), the agent that an organization sets up. Where PR Steward is already working on your pull request, no watch starts.
 
 ## [](#what-claude-does-during-a-watch)What Claude does during a watch
 
@@ -197,7 +197,7 @@ That message is a request to Claude, and Claude Code doesn’t enforce it.
 To tell Claude how to look after pull requests in a repository, save a file at `.claude/skills/steward/SKILL.md` in the repository’s top folder. [PR Steward reads the same file](pr-steward-pull-requests.md#save-pr-steward-instructions-for-everyone-in-a-repository), so one file can serve both, and that section has an example. During a watch, Claude reads the copy in your checkout and follows it as instructions, for example on which checks matter and how to run the tests, within these limits:
 
 - **Installs and downloads**: Claude can skip a line that installs or downloads something, such as the `npm install` line in that example
-- **Blocked commands**: the file doesn’t change [what Claude Code blocks during a watch](#what-claude-code-blocks-during-a-watch)
+- **Blocked commands**: [what Claude Code blocks during a watch](#what-claude-code-blocks-during-a-watch) stays the same
 - **Changes to the file**: if you add or edit it yourself while a watch runs, the watch ends. For whose other changes can reach it, see [Code that a watch runs on your computer](#code-that-a-watch-runs-on-your-computer)
 
 ## [](#check-stop-or-restart-a-watch)Check, stop, or restart a watch
@@ -206,7 +206,7 @@ A watch is Claude’s ongoing work on your pull request, which starts after `/sh
 
 ### [](#check-whether-a-watch-is-running)Check whether a watch is running
 
-Type `/tasks` at the Claude Code prompt. Once the review is done and while Claude isn’t working, a running watch appears in the list as a scheduled task whose name starts with `/steward --tend`.
+Type `/tasks` at the Claude Code prompt. Once the review is done and while Claude is idle, a running watch appears in the list as a scheduled task whose name starts with `/steward --tend`.
 
 ### [](#what-ends-a-watch)What ends a watch
 
@@ -233,7 +233,7 @@ A watch is Claude’s ongoing work on your pull request, which starts after `/sh
 
 When Claude acts without a message from you, Claude Code blocks `gh` and `git` commands that merge the pull request, approve it, turn on auto-merge, or force-push. At those times, Claude Code also limits Claude’s `gh` and `git` commands to a short list, and refuses tools that the watch doesn’t need, such as connectors, `WebFetch`, and `WebSearch`. To see these limits in Claude Code, type `/ship terms` at the prompt.
 
-The limits on a watch don’t cover everything. The watch uses your `gh` and `git` sign-ins, so it could merge a pull request that your repository’s branch rules let you merge without another person’s approval. See [When a watch can lead to a merge](#when-a-watch-can-lead-to-a-merge). A setting in your session, such as a permission rule or a hook, can [let commands past the limits](ship-command-troubleshooting.md#messages-during-a-watch).
+The watch uses your `gh` and `git` sign-ins, so it could still merge a pull request that your repository’s branch rules let you merge without another person’s approval. See [When a watch can lead to a merge](#when-a-watch-can-lead-to-a-merge). A setting in your session, such as a permission rule or a hook, can [let commands past the limits](ship-command-troubleshooting.md#messages-during-a-watch).
 
 ### [](#code-that-a-watch-runs-on-your-computer)Code that a watch runs on your computer
 

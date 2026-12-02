@@ -2,7 +2,7 @@
 title: "Browser and computer use with the SDK toolsets - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-24T06:31:50Z"
+fetched_at: "2026-12-02T06:25:19Z"
 tags: ["api", "sdk"]
 ---
 
@@ -1024,8 +1024,10 @@ Amazon Bedrock
 Status  
 Beta
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Models  
 - Claude Fable 5.1, Fable 5

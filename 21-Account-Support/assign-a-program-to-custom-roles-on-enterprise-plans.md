@@ -2,7 +2,7 @@
 title: "Assign a program to custom roles on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17118092-assign-a-program-to-custom-roles-on-enterprise-plans"
 category: "21-Account-Support"
-fetched_at: "2026-12-01T06:26:43Z"
+fetched_at: "2026-12-02T06:25:25Z"
 tags: ["account", "enterprise"]
 ---
 

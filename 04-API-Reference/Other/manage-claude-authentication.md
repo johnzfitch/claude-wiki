@@ -51,7 +51,7 @@ Workspace API keys work but are legacy. Prefer identity-backed keys or [Workload
 
 ### Create and use a key
 
-- **Create a key:** In the Claude Console, go to the [API keys](playground.md) page (`platform.claude.com/settings/keys`) and click **Create key**. Name the key and select an [expiration](#key-expiration). Set **Linked account** to yourself for a personal key, or to a service account for a key shared across multiple users. You can also scope the key to a specific workspace, which lets you skip setting a workspace ID manually in future requests.
+- **Create a key:** In the Claude Console, go to the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`) and click **Create key**. Name the key and select an [expiration](#key-expiration). Set **Linked account** to yourself for a personal key, or to a service account for a key shared across multiple users. You can also scope the key to a specific workspace, which lets you skip setting a workspace ID manually in future requests.
 - **Use the key:** Send it as `Authorization: Bearer <key>` on direct HTTP requests, or set the `ANTHROPIC_API_KEY` environment variable and the [client SDK](cli-sdks-libraries-overview.md) picks it up automatically.
 
 ```python
@@ -65,7 +65,7 @@ content-type: application/json
 
 You can also send the key in the legacy `x-api-key: YOUR_API_KEY` header in place of `Authorization`.
 
-Store API keys in a secrets manager, rotate them periodically, and disable or delete any key you suspect has leaked. On the [API keys](playground.md) page in the Claude Console, **Disable** is reversible (the Admin API reports the key’s `status` as `"inactive"`, and **Re-enable** returns it to `"active"`), whereas **Delete** is permanent: the key is archived and still appears in [List API Keys](../Endpoints/organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with `status: "archived"`. Expired keys can only be deleted. You can also set an [expiration](#key-expiration) when you create a key to limit how long a leaked credential stays usable. To limit where a leaked key works, turn on [IP allowlisting](manage-claude-ip-allowlist.md).
+Store API keys in a secrets manager, rotate them periodically, and disable or delete any key you suspect has leaked. On the [API keys](platform-claude-com-playground.md) page in the Claude Console, **Disable** is reversible (the Admin API reports the key’s `status` as `"inactive"`, and **Re-enable** returns it to `"active"`), whereas **Delete** is permanent: the key is archived and still appears in [List API Keys](../Endpoints/organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with `status: "archived"`. Expired keys can only be deleted. You can also set an [expiration](#key-expiration) when you create a key to limit how long a leaked credential stays usable. To limit where a leaked key works, turn on [IP allowlisting](manage-claude-ip-allowlist.md).
 
 cURL
 
@@ -103,7 +103,7 @@ If your API key isn’t scoped to a workspace, you must specify the workspace ID
 
 The [Admin API](manage-claude-admin-api.md) accepts a personal key or service account key only if the key isn’t scoped to a specific workspace.
 
-You can find a workspace’s ID in the **ID** column on the [Workspaces](playground.md) page (`platform.claude.com/settings/workspaces`) in the Claude Console, or by calling the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint. List Workspaces includes the Default Workspace only when you pass `include_default=true`; its ID is also in the `anthropic-workspace-id` [response header](manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response) of any request that runs there.
+You can find a workspace’s ID in the **ID** column on the [Workspaces](platform-claude-com-playground.md) page (`platform.claude.com/settings/workspaces`) in the Claude Console, or by calling the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint. List Workspaces includes the Default Workspace only when you pass `include_default=true`; its ID is also in the `anthropic-workspace-id` [response header](manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response) of any request that runs there.
 
 cURL
 
@@ -169,7 +169,7 @@ Workload Identity Federation selects a workspace at token exchange instead; see 
 
 ### Key expiration
 
-When you create an API key from the [API keys](playground.md) page in the Claude Console, you choose an expiration: a preset (3 hours, 1 day, 7 days, or 30 days), a custom duration, or **Never** for keys you store in a secrets manager and rotate yourself. If your organization has a maximum expiration policy, the Console limits presets and custom durations to the policy maximum, and **Never** is unavailable. Expiration is set at creation time and cannot be changed afterward. The same expiration choice applies when you [create an Admin API key](manage-claude-admin-api-keys.md) in the Claude Console.
+When you create an API key from the [API keys](platform-claude-com-playground.md) page in the Claude Console, you choose an expiration: a preset (3 hours, 1 day, 7 days, or 30 days), a custom duration, or **Never** for keys you store in a secrets manager and rotate yourself. If your organization has a maximum expiration policy, the Console limits presets and custom durations to the policy maximum, and **Never** is unavailable. Expiration is set at creation time and cannot be changed afterward. The same expiration choice applies when you [create an Admin API key](manage-claude-admin-api-keys.md) in the Claude Console.
 
 Anthropic emails the key’s creator as the expiration approaches: 7 days before expiration for keys created with a lifetime of at least 14 days, and 1 day before for keys with a lifetime of at least 7 days. Keys with shorter lifetimes expire without a warning email.
 
@@ -191,7 +191,7 @@ To replace a workspace key with a personal or service account key:
 2.  **Create a service account** if necessary. You might have to ask an organization admin to create one on the [Service accounts](https://platform.claude.com/settings/service-accounts) page (`platform.claude.com/settings/service-accounts`) in the Claude Console and add it to the relevant workspace.
 3.  **Create the new key.** Create it specifically for the integration’s workspace unless the integration needs multiple workspaces.
 4.  **Deploy the new key.** Replace the old key wherever the integration reads it, typically the `ANTHROPIC_API_KEY` environment variable or a secrets manager entry. For a key that isn’t scoped to a workspace, also send the `anthropic-workspace-id` header as shown in [Select a workspace](#select-a-workspace).
-5.  **Delete the old key.** Confirm that requests succeed, then delete the workspace key on the [API keys](playground.md) page in the Claude Console.
+5.  **Delete the old key.** Confirm that requests succeed, then delete the workspace key on the [API keys](platform-claude-com-playground.md) page in the Claude Console.
 
 ### Browser-based applications
 

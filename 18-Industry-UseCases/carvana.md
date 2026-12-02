@@ -2,7 +2,7 @@
 title: "Carvana Claude Tag case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/carvana"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:17Z"
+fetched_at: "2026-12-02T06:26:47Z"
 tags: ["agents", "case-studies"]
 ---
 

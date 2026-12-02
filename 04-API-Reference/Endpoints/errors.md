@@ -32,9 +32,9 @@ The API follows a predictable HTTP error code format:
 
   A 401 whose message begins `CORS requests are not allowed for this Organization` is not a problem with your API key. The request included an `Origin` header, which browsers add, and your organization cannot call the Claude API directly from a browser. The message continues `because of custom retention settings` or `because of its settings`. The first appears only for data retention arrangements such as zero data retention (ZDR); the second is the general case. No change to the browser request fixes it, so send the request from your own back end; see [Browser-based applications](../Other/manage-claude-authentication.md#browser-based-applications).
 
-- 402 - `billing_error`: There’s an issue with your billing or payment information. Check your payment details in the [Claude Console](../Other/playground.md), or in AWS Marketplace if you’re using Claude Platform on AWS.
+- 402 - `billing_error`: There’s an issue with your billing or payment information. Check your payment details in the [Claude Console](../Other/platform-claude-com-playground.md), or in AWS Marketplace if you’re using Claude Platform on AWS.
 
-- 403 - `permission_error`: Your API key does not have permission to use the specified resource. Check your organization’s access and workspace settings in the [Claude Console](../Other/playground.md).
+- 403 - `permission_error`: Your API key does not have permission to use the specified resource. Check your organization’s access and workspace settings in the [Claude Console](../Other/platform-claude-com-playground.md).
 
   On Claude Models on Google Cloud (Anthropic managed), Google Cloud checks each request before forwarding it to Anthropic. To fix a 403, do the following:
 

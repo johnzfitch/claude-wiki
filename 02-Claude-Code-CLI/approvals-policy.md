@@ -2,8 +2,8 @@
 title: "Claude Approvals policy file reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-policy"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:22:52Z"
-last_modified: "Sun, 29 Nov 2026 01:28:06 GMT"
+fetched_at: "2026-12-02T06:24:28Z"
+last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
 tags: ["claude-code"]
 ---
 
@@ -340,7 +340,7 @@ Under an enforced policy, these cases end another way:
 | No rule covers a changed file | Nobody is asked to review that file. A [protected file](#protected-files) can still need a person. Claude doesn’t approve the pull request |
 | No rule covers any changed file | Normally no check appears. If GitHub requires the check on the default branch, it normally ends neutral, with the title **Nothing ran, not blocking: no file is covered**. GitHub counts that as passing |
 | Rules cover a changed file, and none applies | The check fails, with a title that starts **No rule applies to** |
-| A file moves between a path that rules cover and one that they don’t | No check appears, and Claude comments that Approvals did not run. Where GitHub requires the check, the pull request waits |
+| A file moves between a path that rules cover and one that they don’t | Claude comments that Approvals did not run. If GitHub requires the check, you need permission to bypass that requirement to merge |
 
 To avoid these, cover every path with root rules that have no `if`, as the first rule of the [starter policy](#how-a-policy-file-works) does.
 

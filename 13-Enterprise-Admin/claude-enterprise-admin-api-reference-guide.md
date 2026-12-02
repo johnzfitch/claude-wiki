@@ -2,13 +2,11 @@
 title: "Claude Enterprise Admin API reference guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15330651-claude-enterprise-admin-api-reference-guide"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:26:24Z"
+fetched_at: "2026-12-02T06:26:18Z"
 tags: ["api", "authentication", "enterprise"]
 ---
 
 # Claude Enterprise Admin API reference guide
-
-Updated today
 
 
 This guide covers **spend limits** and **spend limit increase requests** for your Claude Enterprise organization using the Claude Enterprise Admin API. Spend limits let you cap each member's usage credit spending over a recurring period, see where each member's limit is inherited from, and review or act on members' requests for a higher limit.

@@ -2,7 +2,7 @@
 title: "Vapi Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/vapi"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:58Z"
+fetched_at: "2026-12-02T06:27:19Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -100,21 +100,6 @@ Vapi’s solutions engineers now stand up customer-specific demo agents in real 
 One moment captures the shift well: a customer flagged a configuration option that was exposed in Vapi’s API but didn’t yet have a UI surface. A team member asked Composer to make the change, and it worked, updating the configuration through the underlying API without anyone waiting for a UI to ship.
 
 “We knew that if we could compress the time from ‘I signed up’ to ‘I have a working voice agent,’ we would materially change the trajectory of the business,” Dearsley said.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

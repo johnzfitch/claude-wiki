@@ -2,7 +2,7 @@
 title: "Economic Index: Insights from Claude 3.7 Sonnet \\ Anthropic"
 source_url: "https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7"
 category: "19-Reference"
-fetched_at: "2026-11-19T06:24:15Z"
+fetched_at: "2026-12-02T06:26:51Z"
 tags: ["news-research"]
 ---
 
@@ -23,7 +23,7 @@ Published
 Mar 27, 2025
 
 Team  
-[Societal Impacts](team-societal-impacts.md)
+[Economics](team-economics.md)
 
 Topics  
 - [Economic Index](https://www.anthropic.com/search?topic=economic-index)

@@ -2,7 +2,7 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:26:57Z"
+fetched_at: "2026-12-02T06:26:19Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -25,7 +25,7 @@ It doesn't work in tasks started with the separate "Cowork" option, or in Claude
 
 - **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md)**
 
-- **[Set up and manage the new unified Claude experience for your Enterprise organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization)**
 
 Organizations that can't turn on computer use include those with:
 
@@ -41,13 +41,13 @@ Organizations that can't turn on computer use include those with:
 
 ## Before you turn on computer use
 
-Review **[Use Claude Cowork safely](../15-Claude-AI-Features/use-claude-cowork-safely.md)** and keep the following in mind:
+Review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)** and keep the following in mind:
 
 - Computer use has no sandbox between Claude and a user's applications. Content on the screen, such as web pages or emails, could cause Claude to take unintended actions.
 
 - Computer use isn't limited to the folders a user has connected. Through the apps a user approves, Claude can open, change, or delete files outside those folders.
 
-- If you **[limit which folders users can connect](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
+- If you **[limit which folders users can connect](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
 
 - If you're on an Enterprise plan and want to keep computer use from some users, read **Limit computer use to certain users** below before you turn it on.
 

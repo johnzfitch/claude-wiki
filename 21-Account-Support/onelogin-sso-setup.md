@@ -2,7 +2,7 @@
 title: "OneLogin SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917899-onelogin-sso-setup"
 category: "21-Account-Support"
-fetched_at: "2026-12-01T06:26:06Z"
+fetched_at: "2026-12-02T06:26:01Z"
 tags: ["account"]
 ---
 
@@ -15,7 +15,7 @@ This guide walks through configuring SSO and SCIM for Claude with OneLogin as yo
 
 ## Prerequisites
 
-- A Claude Team plan, Enterprise plan, or Console organization with a parent organization (see **[Important considerations before enabling SSO](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)** for Console parent org requirements)
+- A Claude Team plan, Enterprise plan, or Console organization with a parent organization (see **[Important considerations before enabling SSO](https://support.claude.com/en/articles/10276682)** for Console parent org requirements)
 
 - Owner or Primary Owner role (Team and Enterprise) or Admin role (Console)
 
@@ -61,7 +61,7 @@ Start the SSO setup flow there and keep it open alongside the OneLogin Admin por
 
 ## Step 4 — Enable SCIM provisioning
 
-**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**.
+**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](../13-Enterprise-Admin/set-up-jit-or-scim-provisioning-claude-help-center.md)**.
 
 1.  In the **Provisioning** tab, enable **Enable provisioning**.
 

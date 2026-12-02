@@ -2,7 +2,7 @@
 title: "Use your Claude Platform account in a third-party app | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app"
 category: "21-Account-Support"
-fetched_at: "2026-12-01T06:26:34Z"
+fetched_at: "2026-12-02T06:26:26Z"
 tags: ["account", "billing"]
 ---
 

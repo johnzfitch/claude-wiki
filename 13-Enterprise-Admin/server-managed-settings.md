@@ -2,8 +2,8 @@
 title: "Configure server-managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/server-managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:26:04Z"
-last_modified: "Tue, 01 Dec 2026 05:30:52 GMT"
+fetched_at: "2026-12-02T06:25:24Z"
+last_modified: "Wed, 02 Dec 2026 05:28:45 GMT"
 tags: ["claude-code", "enterprise", "security"]
 ---
 
@@ -115,7 +115,7 @@ Hooks use the same format as in `settings.json`.This example runs an audit scrip
 }
 ```
 
-Because hooks execute shell commands, users in interactive sessions see a [security approval dialog](#security-approval-dialogs) before Claude Code applies them.To configure the [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) classifier so it knows which repos, buckets, and domains your organization trusts, deliver an `autoMode` block the same way; see [Configure auto mode](../02-Claude-Code-CLI/auto-mode-config.md) for how the `autoMode` entries affect what the classifier blocks and important warnings about the `environment`, `allow`, `soft_deny`, and `hard_deny` fields.
+Because hooks execute shell commands, users approve them first when Claude Code [asks for approval](#security-approval-dialogs).To configure the [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) classifier so it knows which repos, buckets, and domains your organization trusts, deliver an `autoMode` block the same way; see [Configure auto mode](../02-Claude-Code-CLI/auto-mode-config.md) for how the `autoMode` entries affect what the classifier blocks and important warnings about the `environment`, `allow`, `soft_deny`, and `hard_deny` fields.
 
 3
 
@@ -125,7 +125,7 @@ Save your changes. Claude Code clients receive the updated settings on their nex
 
 ### [](#verify-settings-delivery)Verify settings delivery
 
-To confirm that settings are being applied, ask a user to restart Claude Code. If the configuration includes settings that trigger the [security approval dialog](#security-approval-dialogs), the user sees a prompt describing the managed settings the next time Claude Code fetches them: at the next start, or within an hour in a running interactive session. You can also verify that managed permission rules are active by having a user run `/permissions` to view their effective permission rules. In a session, have the user run `/status`. The [`Setting sources` line](managed-settings.md#read-the-source-in-/status) lists `Enterprise managed settings` with `remote` in parentheses when server-managed settings apply. To check the fetch outcome on a specific machine, have the user run `claude doctor` and read the `Managed settings (remote)` line. Requires Claude Code v2.1.248 or later. The line reports one of four outcomes:
+To confirm that managed permission rules are active, have a user restart Claude Code and run `/permissions` to view their effective permission rules. In a session, have the user run `/status`. The [`Setting sources` line](managed-settings.md#read-the-source-in-/status) lists `Enterprise managed settings` with `remote` in parentheses when server-managed settings apply. To check the fetch outcome on a specific machine, have the user run `claude doctor` and read the `Managed settings (remote)` line. Requires Claude Code v2.1.248 or later. The line reports one of four outcomes:
 
 - The delivered settings loaded
 - Your organization has no server-managed settings configured
@@ -173,7 +173,7 @@ Switch to group-based mode
 
 Click **Switch to group-based configurations** in the banner at the top of the page and confirm. Members receive their configurations within about an hour, apart from the [keys that apply only at the next launch](#fetch-and-caching-behavior). To go back, switch to organization-wide mode from the same banner: the organization-wide configuration applies again, if you have one, and your group configurations are kept.
 
-A group’s model limits hold in local Claude Code sessions. Cloud sessions are held to the [`availableModels`](../02-Claude-Code-CLI/model-config.md#restrict-model-selection) list in the catch-all. claude.ai applies it to Cowork and unified conversations until Anthropic [turns that off](../02-Claude-Code-CLI/model-config.md#when-the-allowlist-limits-cowork). Without a catch-all, that list comes from your organization-wide configuration, even after you switch to group-based mode. If you omit `availableModels` from the catch-all, members aren’t limited by that list in cloud sessions, Cowork, or unified conversations. If you use a group’s configuration to set where API requests go, that applies only to Claude Code, not to other tools that call the API.
+A group’s model limits hold in local Claude Code sessions. Cloud sessions are held to the [`availableModels`](../02-Claude-Code-CLI/model-config.md#restrict-model-selection) list in the catch-all. Without a catch-all, that list comes from your organization-wide configuration, even after you switch to group-based mode. If you omit `availableModels` from the catch-all, members aren’t limited by that list in cloud sessions. On Enterprise plans, claude.ai [doesn’t apply an `availableModels` list from server-managed settings to Cowork](../02-Claude-Code-CLI/model-config.md#when-the-allowlist-limits-cowork), whichever mode you use. If you use a group’s configuration to set where API requests go, that applies only to Claude Code, not to other tools that call the API.
 
 #### [](#copy-a-setting-into-group-configurations-from-a-script)Copy a setting into group configurations from a script
 
@@ -271,7 +271,7 @@ Claude Code withholds several categories of variables in the cached `env` block 
 - The configuration-directory selector `CLAUDE_CONFIG_DIR`
 - Credential-source and configuration-directory selectors, in Claude Code v2.1.223 or later: the Workload Identity Federation variables such as `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_IDENTITY_TOKEN`, the profile and configuration-directory selectors `ANTHROPIC_PROFILE` and `ANTHROPIC_CONFIG_DIR`, and the operating-system directory variables `HOME`, `XDG_CONFIG_HOME`, `APPDATA`, and `USERPROFILE`
 
-Claude Code reads the Workload Identity Federation variables and the `ANTHROPIC_PROFILE` and `ANTHROPIC_CONFIG_DIR` selectors only at startup, so a server-delivered value for them doesn’t switch the session’s credential source even after the fetch succeeds. To deliver those selectors on Claude Code v2.1.223 or later, use [endpoint-managed settings](managed-settings.md#delivery-mechanisms) such as MDM or `managed-settings.json`. For `CLAUDE_CONFIG_DIR` and the operating-system directory variables, the withholding itself is the protection: the cached value stays out of the environment until the server confirms the payload. Every other key in the cached `env` block applies at startup. Once the server confirms the payload, and you approve it if it needs [security approval](#security-approval-dialogs), the withheld variables apply for the rest of the session. If the fetch needs a proxy, set `HTTPS_PROXY` in one of:
+To use Anthropic profiles or federation credentials in [sessions that support them](../02-Claude-Code-CLI/authentication.md#anthropic-profiles-and-federation-credentials), set `ANTHROPIC_PROFILE`, `ANTHROPIC_CONFIG_DIR`, or federation variables in the shell or service launching `claude`. Keep these variables out of server-managed and endpoint-managed `env` blocks, because sessions connecting directly to `api.anthropic.com` decide whether to use these credentials before either block applies. With federation, which [the settings fetch doesn’t use](#platform-availability), deliver policy through endpoint-managed settings. If the fetch needs a proxy, set `HTTPS_PROXY` in one of:
 
 - An [endpoint-managed](managed-settings.md#delivery-mechanisms) `env` block through MDM or `managed-settings.json`. This source requires Claude Code v2.1.223 or later. Before v2.1.223, use the shell environment or user settings so the proxy [applies alongside a cached server payload](#per-key-exceptions-across-managed-sources).
 - The shell environment
@@ -316,15 +316,21 @@ You can also set this key in an [endpoint-managed](managed-settings.md#delivery-
 
 ### [](#security-approval-dialogs)Security approval dialogs
 
-Certain settings that could pose security risks require explicit user approval before Claude Code applies them in an interactive session:
+In an interactive session that can show the approval dialog, Claude Code v2.1.315 or later skips it and applies delivered settings without asking when both of these apply:
+
+- Claude Code fetches the settings from `api.anthropic.com` with a Team or Enterprise claude.ai login saved by `/login` or `claude auth login`
+- The [`forceLoginOrgUUID`](../02-Claude-Code-CLI/settings-reference.md#forceloginorguuid) setting in the machine’s [MDM policy or managed settings file](managed-settings.md#which-managed-source-supplies-login-keys) is unset or includes the login’s organization
+
+In other interactive sessions that can show the dialog, Claude Code asks the user before it applies settings that need approval. That includes sessions that fetch the settings with an API key, the `CLAUDE_CODE_OAUTH_TOKEN` variable, or a [Claude apps gateway](claude-apps-gateway.md) sign-in. Where these docs say the dialog appears, they describe these sessions. In those sessions, settings such as these need the user’s approval, and Claude Code exits if the user rejects them:
 
 - **Shell command settings**: settings that execute shell commands, such as `apiKeyHelper`, `statusLine`, and `otelHeadersHelper`
 - **Sandbox binary settings**: `sandbox.bwrapPath`, `sandbox.socatPath`, and `sandbox.ripgrep`. Each of these settings points at an executable, and Claude Code runs that executable
 - **Sandbox network and isolation settings**: [sandbox](../02-Claude-Code-CLI/sandboxing.md) settings that let the sandbox proxy read, reroute, or authenticate traffic, or that weaken the sandbox’s isolation: `sandbox.network.tlsTerminate`, `sandbox.network.httpProxyPort`, `sandbox.network.socksProxyPort`, `sandbox.credentials`, `sandbox.allowAppleEvents`, `sandbox.allowNestedUserNamespaces`, `sandbox.enableWeakerNestedSandbox`, `sandbox.enableWeakerNetworkIsolation`, `sandbox.filesystem.disabled`, `sandbox.network.allowAllUnixSockets`, `sandbox.network.allowUnixSockets`, and `sandbox.network.allowMachLookup`. A `sandbox.credentials` block that contains only `deny` rules doesn’t need approval, since it restricts the sandbox without giving the proxy a credential. Before v2.1.251, Claude Code applied these settings without approval
 - **Custom environment variables**: delivered `env` variables that require the user’s approval, such as proxy and base-URL variables; see [Environment variables and the approval dialog](#environment-variables-and-the-approval-dialog)
 - **Hook configurations**: any hook definition
+- **Plugins**: a marketplace plugin listed in the `prependPlugins` or `appendPlugins` setting
 
-When these settings are present, users see a security dialog explaining what is being configured. Users must approve to proceed. If a user rejects the settings, Claude Code exits. A managed CLAUDE.md delivered through the [`claudeMd`](../02-Claude-Code-CLI/settings-reference.md#claudemd) key doesn’t require approval, because it’s instruction text for Claude rather than a command Claude Code runs. Claude Code still checks [permissions](../02-Claude-Code-CLI/permissions.md) for the tools Claude uses while following those instructions. Before v2.1.260, a `claudeMd` value required approval too.
+A managed CLAUDE.md delivered through the [`claudeMd`](../02-Claude-Code-CLI/settings-reference.md#claudemd) key doesn’t require approval, because it’s instruction text for Claude rather than a command Claude Code runs. Claude Code still checks [permissions](../02-Claude-Code-CLI/permissions.md) for the tools Claude uses while following those instructions. Before v2.1.260, a `claudeMd` value required approval too. If you see `Your organization may apply global configuration to Claude Code`, keep working: it’s a notice for Team and Enterprise users.
 
 #### [](#approval-memory)Approval memory
 
@@ -334,7 +340,7 @@ Claude Code records your approval in your configuration directory, `~/.claude` u
 - **A [Claude apps gateway](claude-apps-gateway.md) sign-in**: one approval per gateway. If you sign out and back in to the same gateway, Claude Code doesn’t show the dialog again while the settings that require approval are unchanged. Claude Code shows it again when those settings change, when you sign in to a different gateway, and when you accept a new certificate for the same gateway. Claude Code saves no approval for a loopback development gateway reached over plain HTTP, so the dialog appears again after each sign-in.
 - **Any other credential**, such as an API key or `CLAUDE_CODE_OAUTH_TOKEN`: one approval for the delivered settings, kept with the cached copy of the settings in that configuration directory. Claude Code shows the dialog again when the settings that require approval change, and after you run `/logout` or `claude auth logout`, either of which deletes the cached copy.
 
-An approval for `sandbox.credentials` or `sandbox.network.tlsTerminate` also covers the [`sandbox.network.allowedDomains`](../02-Claude-Code-CLI/settings-reference.md#sandbox-network-alloweddomains) entries in those same delivered settings, because both settings act on that allowlist. The dialog appears again when your administrator adds or removes one of those entries, even though `sandbox.network.allowedDomains` doesn’t require approval on its own. With a saved claude.ai login:
+An approval for `sandbox.credentials` or `sandbox.network.tlsTerminate` also covers the [`sandbox.network.allowedDomains`](../02-Claude-Code-CLI/settings-reference.md#sandbox-network-alloweddomains) entries in those same delivered settings, because both settings act on that allowlist. The dialog appears again when your administrator adds or removes one of those entries, even though `sandbox.network.allowedDomains` doesn’t require approval on its own. With a saved claude.ai login in a session where Claude Code asks for approval, such as on a version before v2.1.315:
 
 - If you sign out and back in, or switch to another organization and later return, Claude Code doesn’t show the dialog again while those settings are unchanged, unless another account approved them for that organization in the same configuration directory in between.
 - If you sign in to the same organization with a different account, Claude Code shows the dialog again even when the settings are unchanged. That account’s approval replaces the previous one, so when you switch back, Claude Code shows the dialog once more.
@@ -357,7 +363,7 @@ Claude Code applies some delivered `env` variables without showing the user the 
 - Terminal UI and accessibility options
 - Numeric limits, budgets, and timeouts
 
-Other delivered variables can require the user’s approval before they take effect. For example, in interactive sessions these always do, at any non-empty value:
+Other delivered variables can require the user’s approval before they take effect. For example, in sessions where Claude Code asks for approval, it asks about these variables at any non-empty value:
 
 - A proxy or base-URL variable
 - `OTEL_EXPORTER_OTLP_ENDPOINT`
@@ -374,7 +380,7 @@ Server-managed settings require a direct connection to `api.anthropic.com`. Deli
 - A directly configured API key
 - A `user_oauth` [Anthropic profile](../02-Claude-Code-CLI/authentication.md#anthropic-profiles-and-federation-credentials), unless the profile sets a `base_url` other than the Anthropic API. Requires Claude Code v2.1.257 or later.
 
-Neither keys returned by an [`apiKeyHelper`](../02-Claude-Code-CLI/settings-reference.md#apikeyhelper) script nor [Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) credentials trigger the settings fetch. If you set your provider or gateway in the Enterprise Admin Console, see [when console settings apply](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#which-settings-take-priority). A session receives the managed settings of the organization that owns the credential it authenticates with. An API key from the [Claude Console](../04-API-Reference/Other/playground.md) belongs to the Console organization it was created in, which is a separate organization from your claude.ai Team or Enterprise organization. Settings you configure in claude.ai Admin Settings therefore don’t reach a session that authenticates with that key, such as a CI job that uses your company’s Console API key. To apply them to that job, use one of these options. The OAuth token option doesn’t apply to a job that runs with [`--bare`](../02-Claude-Code-CLI/headless.md#start-faster-with-bare-mode), because bare mode doesn’t read `CLAUDE_CODE_OAUTH_TOKEN`.
+Neither keys returned by an [`apiKeyHelper`](../02-Claude-Code-CLI/settings-reference.md#apikeyhelper) script nor [Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) credentials trigger the settings fetch. If you set your provider or gateway in the Enterprise Admin Console, see [when console settings apply](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#which-settings-take-priority). A session receives the managed settings of the organization that owns the credential it authenticates with. An API key from the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md) belongs to the Console organization it was created in, which is a separate organization from your claude.ai Team or Enterprise organization. Settings you configure in claude.ai Admin Settings therefore don’t reach a session that authenticates with that key, such as a CI job that uses your company’s Console API key. To apply them to that job, use one of these options. The OAuth token option doesn’t apply to a job that runs with [`--bare`](../02-Claude-Code-CLI/headless.md#start-faster-with-bare-mode), because bare mode doesn’t read `CLAUDE_CODE_OAUTH_TOKEN`.
 
 - **OAuth token**: generate a token with [`claude setup-token`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token), authorize it for your Team or Enterprise organization, and set it as `CLAUDE_CODE_OAUTH_TOKEN` in the job’s environment. Remove any credential that [takes precedence](../02-Claude-Code-CLI/authentication.md#authentication-precedence) over the token from that environment, such as `ANTHROPIC_API_KEY`.
 - **Endpoint-managed settings**: deploy a [managed settings file](managed-settings.md#delivery-mechanisms) to the machine that runs the job.

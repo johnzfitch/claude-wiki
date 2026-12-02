@@ -27,7 +27,7 @@ The token’s `sub` claim encodes the repository and trigger context. For a push
 - Familiarity with [WIF concepts](manage-claude-workload-identity-federation.md#concepts): service accounts, federation issuers, and federation rules.
 - A GitHub repository where you can edit workflow files and grant the `id-token: write` permission.
 - Permission to create service accounts, federation issuers, and federation rules in the Claude Console for your Anthropic organization.
-- Your Anthropic organization ID. You can find it on the [Organization](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+- Your Anthropic organization ID. You can find it on the [Organization](platform-claude-com-playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
 ## Configure your workflow
 

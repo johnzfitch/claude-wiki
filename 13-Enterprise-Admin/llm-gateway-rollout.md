@@ -48,7 +48,7 @@ To complete the rollout, you’ll need:
 
 - A gateway deployed on your infrastructure, serving HTTPS at the exact address you’ll distribute to developers, not an address that redirects to it, and configured to route Claude model names to your provider
 - A provider credential for the gateway to forward with:
-  - For the Anthropic API: an API key from the [Claude Console](../04-API-Reference/Other/playground.md)
+  - For the Anthropic API: an API key from the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)
   - For a cloud provider: cloud credentials with model access. See the prerequisites on the [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md#prerequisites), [Google Cloud’s Agent Platform](../02-Claude-Code-CLI/google-vertex-ai.md#prerequisites), or [Microsoft Foundry](../02-Claude-Code-CLI/microsoft-foundry.md#prerequisites) page
 - A way to deliver settings files to developer machines, such as MDM or configuration management
   - If you don’t have one yet, [how settings reach devices](admin-setup.md#decide-how-settings-reach-devices) compares the options

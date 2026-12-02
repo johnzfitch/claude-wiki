@@ -2,11 +2,13 @@
 title: "Share a chat with specific people | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:50Z"
+fetched_at: "2026-12-02T06:26:13Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Share a chat with specific people
+
+Updated today
 
 
 You can share a chat with specific people by inviting them by email. This is the default way to share a chat and keeps it private to the people you choose. Invited people can view a snapshot of the chat but can't reply, copy it into their own account, or continue the conversation.
@@ -15,7 +17,7 @@ Sharing with specific people is available on all plans (Free, Pro, Max, Ultra, T
 
 ## Invite people to a chat
 
-1.  Open the chat and click the "Share" button in the upper right corner.
+1.  Open the chat and click "Share" in the upper right corner. If you don't see it, click the arrow next to the chat's title and select "Share session" or "Share chat."
 
 2.  Under **People with access**, enter one or more email addresses.
 
@@ -59,7 +61,7 @@ A few things to know:
 
 To remove someone:
 
-1.  Click "Share" on the chat.
+1.  Click "Share" on the chat. If you don't see it, click the arrow next to the chat's title and select "Share session" or "Share chat."
 
 2.  Under **People with access**, find the person and remove them.
 

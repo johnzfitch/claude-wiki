@@ -2,7 +2,7 @@
 title: "Wiz Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/wiz"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:28:12Z"
+fetched_at: "2026-12-02T06:27:28Z"
 tags: ["case-studies", "claude-code"]
 ---
 

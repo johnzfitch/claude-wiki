@@ -2,13 +2,11 @@
 title: "Block files and email from Claude by sensitivity label | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:19Z"
+fetched_at: "2026-12-02T06:26:13Z"
 tags: ["claude-ai"]
 ---
 
 # Block files and email from Claude by sensitivity label
-
-Updated today
 
 
 Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block in Claude. Claude then doesn't work with content that has those labels in the Microsoft 365 connector and in Claude for Excel, PowerPoint, Word, and Outlook.
@@ -181,7 +179,7 @@ The list in Organization settings doesn't apply to these setups, which have thei
 
 - **Add-ins that use a third-party platform,** for example through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, an API key, or a gateway: see **[Use Claude for M365 with third-party platforms](https://claude.com/docs/office-agents/third-party-platforms#admin-feature-controls)**.
 
-Local MCP servers and desktop extensions that people add themselves in Claude Desktop aren't covered either. To stop them for people signed in to your organization, turn off “Allow local MCP servers” and choose “Block all desktop extensions” in **Organization settings \> Plugins \> Connectors** (beta). A policy on the computer can override these settings. See **[Manage Claude Desktop from Organization settings](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md#h_21135034c8)**.
+Local MCP servers and desktop extensions that people add themselves in Claude Desktop aren't covered either. To stop them for people signed in to your organization, turn off “Allow local MCP servers” and choose “Block all desktop extensions” in **Organization settings \> Plugins \> Connectors** (beta). A policy on the computer can override these settings. See **[Manage Claude Desktop from Organization settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_21135034c8)**.
 
 ## Troubleshooting
 

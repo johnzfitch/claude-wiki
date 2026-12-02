@@ -2,8 +2,8 @@
 title: "Use Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:34Z"
-last_modified: "Tue, 01 Dec 2026 04:43:33 GMT"
+fetched_at: "2026-12-02T06:25:07Z"
+last_modified: "Wed, 02 Dec 2026 05:08:12 GMT"
 tags: ["authentication", "claude-code", "git", "github", "security"]
 ---
 
@@ -392,9 +392,9 @@ If your repository uses comment-triggered automation such as Atlantis, Terraform
 
 ## [](#security-and-isolation)Security and isolation
 
-By default, a cloud session runs its shell commands and file edits in an isolated, Anthropic-managed VM. Sessions your organization routes to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) run on your own infrastructure instead, where isolation is your deployment’s responsibility.
+By default, a cloud session runs its shell commands and file edits in an isolated, Anthropic-managed VM. Sessions your organization routes to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) run on your own infrastructure instead, where isolation and network egress are your deployment’s responsibility.
 
-- **Network access controls**: in Anthropic-hosted environments, network access is limited by default and can be disabled. See [Network access](cloud-environments.md#network-access) for the access levels, the [default allowed domains](cloud-environments.md#default-allowed-domains), and the traffic that doesn’t go through the allowlist. In a self-hosted environment, you restrict session egress at your own network boundary. When running with network access disabled, Claude Code can still communicate with the Anthropic API, which may allow data to exit the VM.
+- **Network access controls**: in Anthropic-hosted environments, network access from the session’s VM is limited by default and can be disabled. See [Network access](cloud-environments.md#network-access) for the access levels, the [default allowed domains](cloud-environments.md#default-allowed-domains), and the traffic that doesn’t go through the allowlist. With network access disabled, Claude Code can still communicate with the Anthropic API, which may allow data to exit the VM.
 - **Credential protection**: in Anthropic-hosted environments, git credentials and signing keys stay outside the sandbox, and a proxy authenticates on the session’s behalf with scoped credentials. In a self-hosted environment, your deployment supplies git credentials; see [Configure git](../13-Enterprise-Admin/self-hosted-environments-deploy.md#configure-git)
 - **Network secrets**: in Anthropic-hosted environments, keys you [add to a cloud environment](cloud-environments.md#add-network-secrets) stay outside the sandbox the same way, attached to matching requests after they leave the session. A self-hosted environment doesn’t have network secrets
 
@@ -467,7 +467,7 @@ Cloud sessions stop after a period of inactivity and the session’s VM is recla
 - **Not restored**: other background work that was still running or pending when the VM was reclaimed, including:
   - **Shell commands**: Claude Code tells Claude which commands stopped. Ask Claude to rerun the ones you still need.
   - **Subagents**: Claude Code tells Claude which subagents stopped, and which of those can be [resumed](../09-Agents-Patterns/sub-agents.md#resume-subagents) instead of started over. Ask Claude to continue their work.
-  - **Session-scoped scheduled tasks**: Ask Claude to [schedule the tasks](scheduled-tasks.md) again, or rerun the same `/loop` command.
+  - **Session-scoped scheduled tasks**: Ask Claude to [schedule the tasks](scheduled-tasks.md) again, or rerun your earlier `/loop` command.
 
 ## [](#limitations)Limitations
 

@@ -2,7 +2,7 @@
 title: "Lindy Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lindy"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:43Z"
+fetched_at: "2026-12-02T06:27:06Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -90,21 +90,6 @@ Lindy envisions a future where AI enhances rather than replaces human capabiliti
 As Claude’s capabilities expand, Lindy plans to create agents that can support entire projects while humans provide direction, creativity, and judgment.
 
 “We believe Claude will be the foundation for a new kind of work, one where humans and AI collaborate to achieve things neither could do alone,” said Butler. “And we’re building Lindy to make that future real, today.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

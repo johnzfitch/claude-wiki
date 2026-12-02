@@ -49,7 +49,7 @@ Pin `inference_geo` in the agent’s model configuration; override it at session
 Data residency controls let you manage where your data is processed and stored. Two independent settings govern this:
 
 - **Inference geo:** Controls where model inference runs, on a per-request basis. Set through the `inference_geo` API parameter or as a workspace default.
-- **Workspace geo:** Controls where data is stored at rest and where endpoint processing (such as image transcoding and code execution) occurs. Configured at the workspace level in the [Claude Console](playground.md).
+- **Workspace geo:** Controls where data is stored at rest and where endpoint processing (such as image transcoding and code execution) occurs. Configured at the workspace level in the [Claude Console](platform-claude-com-playground.md).
 
 
 
@@ -142,7 +142,7 @@ Workspace settings also support restricting which inference geos are available:
 
 To change these settings in the Claude Console:
 
-1.  Go to the [Data residency](playground.md) page (`platform.claude.com/settings/data-residency`). If the **Data controls** page opens instead, find its **Data residency** section.
+1.  Go to the [Data residency](platform-claude-com-playground.md) page (`platform.claude.com/settings/data-residency`). If the **Data controls** page opens instead, find its **Data residency** section.
 2.  Select the workspace from the dropdown menu beside the **Data residency** heading.
 3.  Under **Inference geo**, select the allowed geos from the **Allowed** dropdown menu and the fallback geo from the **Default** dropdown menu.
 4.  Click **Save**, then click **Confirm**.
@@ -159,9 +159,9 @@ To set them with the [Admin API](manage-claude-admin-api.md), put both fields in
 
 Workspace geo is set when you create a workspace and can’t be changed afterward. Currently, `"us"` is the only available workspace geo.
 
-To set workspace geo, create a new workspace in the [Console](playground.md):
+To set workspace geo, create a new workspace in the [Console](platform-claude-com-playground.md):
 
-1.  Go to [Workspaces in the Claude Console](playground.md) (`platform.claude.com/settings/workspaces`).
+1.  Go to [Workspaces in the Claude Console](platform-claude-com-playground.md) (`platform.claude.com/settings/workspaces`).
 2.  Click **Create workspace** to open the [Create workspace](https://platform.claude.com/settings/workspaces/new) page (`platform.claude.com/settings/workspaces/new`) in the Console.
 3.  Enter a name, confirm the value in the **Workspace geo** field, and click **Create workspace**.
 

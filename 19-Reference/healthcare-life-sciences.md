@@ -2,9 +2,11 @@
 title: "Advancing Claude in healthcare and the life sciences \\ Anthropic"
 source_url: "https://www.anthropic.com/news/healthcare-life-sciences"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:29:52Z"
+fetched_at: "2026-12-02T06:26:40Z"
 tags: ["news-research"]
 ---
+
+### 01Introducing Claude for Healthcare
 
 # Advancing Claude in healthcare and the life sciences
 
@@ -14,23 +16,19 @@ tags: ["news-research"]
 - [02Expanding Claude for Life Sciences](#expanding-claude-for-life-sciences)
 - [03Getting started](#getting-started)
 
-- Published
+Published  
+Jan 11, 2026
 
-  Jan 11, 2026
+[Product](product.md)
 
-- Category
+Topics  
+- [Healthcare](https://www.anthropic.com/search?topic=healthcare)
+- [Life sciences](https://www.anthropic.com/search?topic=life-sciences)
+- [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
+- [Agent Skills](https://www.anthropic.com/search?topic=agent-skills)
+- [Claude for Enterprise](https://www.anthropic.com/search?topic=claude-for-enterprise)
 
-  [Product](product.md)
-
-- Topics
-
-  - [Healthcare](https://www.anthropic.com/search?topic=healthcare)
-  - [Life sciences](https://www.anthropic.com/search?topic=life-sciences)
-  - [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
-  - [Agent Skills](https://www.anthropic.com/search?topic=agent-skills)
-  - [Claude for Enterprise](https://www.anthropic.com/search?topic=claude-for-enterprise)
-
-  See more...
+See more...
 
 Related articles
 
@@ -54,7 +52,7 @@ Key life sciences tasks
 
 SpatialBench: Spatial biology analysis by LatchBio
 
-In addition, Opus 4.5 with extended thinking improves on earlier Claude models in producing correct answers on our suite of honesty evaluations, reflecting the progress we’ve made on factual hallucinations.^([1](#footnote-1))
+In addition, Opus 4.5 with extended thinking improves on earlier Claude models in producing correct answers on our suite of honesty evaluations, reflecting the progress we’ve made on factual hallucinations.^([^1])
 
 With these model improvements and our new tools, Claude is now dramatically more useful for real-world healthcare and life sciences tasks. Ultimately, it’s those real-world outcomes that have motivated our work: these tools can be used to speed up prior authorization requests so that patients can get life saving care more quickly, can help with patient care coordination to reduce the pressures on clinicians' time, and help with regulatory submissions so that more life saving drugs can come to market faster. We discuss the practical ways that Claude can be used across these industries in more detail below.
 
@@ -255,3 +253,5 @@ You can also [*contact our sales team*](https://www.claude.com/contact-sales) to
 **Changelog:**
 
 February 7, 2026: *Edited the introductory paragraph to clarify that HIPAA-ready products are specific to healthcare providers and payers. The personal health integrations for individual users are covered in the "Connecting personal health data" section.*
+
+[^1]:

@@ -123,7 +123,7 @@ Anthropic provides developer tools to help you build and scale applications with
 
 
 
-[Claude Console](../04-API-Reference/Other/playground.md)
+[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Explore and understand the API in your browser with playground.
 

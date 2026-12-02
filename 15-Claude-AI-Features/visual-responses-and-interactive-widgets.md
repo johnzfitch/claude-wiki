@@ -2,13 +2,11 @@
 title: "Visual and interactive content | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13641943-visual-and-interactive-content"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:17Z"
+fetched_at: "2026-12-02T06:26:12Z"
 tags: ["claude-ai"]
 ---
 
 # Visual and interactive content
-
-Updated today
 
 
 Claude can respond with visual content when it’s clearer than plain text. Some visuals display real-world data—like weather and recipes. Others are custom-built by Claude for your specific question, like a diagram or an interactive chart. Claude can also ask you structured questions using interactive inputs instead of asking you to type.
@@ -47,7 +45,7 @@ When a diagram, chart, or interactive element would explain something better tha
 
 Unlike weather and recipes, custom visuals don’t pull from a fixed data source. Claude generates the layout, logic, and interactivity specific to your question.
 
-For details and tips, see **[Custom visuals in chat](https://support.claude.com/en/articles/13979539-custom-visuals-in-chat)**.
+For details and tips, see **[Custom visuals in chat](custom-visuals-in-chat.md)**.
 
 ------------------------------------------------------------------------
 

@@ -2,7 +2,7 @@
 title: "Lotte Homeshopping Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lotte-homeshopping"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:58Z"
+fetched_at: "2026-12-02T06:27:15Z"
 tags: ["api", "case-studies"]
 ---
 

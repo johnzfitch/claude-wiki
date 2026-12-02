@@ -2,7 +2,7 @@
 title: "Use a customer-managed key - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:25:39Z"
+fetched_at: "2026-12-02T06:25:26Z"
 tags: ["api"]
 ---
 
@@ -80,14 +80,14 @@ Attaching a key is permanent. You can’t detach the key or swap it for a differ
 
     To attach your key, follow these steps for each workspace that will use it:
 
-    1.  Go to the [Data retention](playground.md) page in the Claude Console and select the workspace at the top.
+    1.  Go to the [Data retention](platform-claude-com-playground.md) page in the Claude Console and select the workspace at the top.
     2.  Select your key under **Encryption key** and save.
 
     If the workspace uses Anthropic-managed storage, there’s nothing more to do.
 
     To set up a key on Claude Platform on AWS, follow the steps in [Set up CMEK on Claude Platform on AWS](manage-claude-cmek-claude-platform-on-aws.md).
 
-    To set up a key on Claude Models on Google Cloud (Anthropic managed), follow the steps for your own key in [Add cloud resources](manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md#add-cloud-resources). You need `roles/claude.admin` instead of Organization Admin. You don’t need a bucket to use a key.
+    To set up a key on Claude Models on Google Cloud (Anthropic managed), [open the Claude Console](manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md#before-you-begin) from the Google Cloud console. Then, follow the steps for your own key in [Add cloud resources](manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md#add-cloud-resources). You need `roles/claude.admin` instead of Organization Admin. You don’t need a bucket to use a key.
 
 ## Revoke your key
 

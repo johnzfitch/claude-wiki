@@ -177,7 +177,7 @@ To switch an existing workload from a static API key to federation without downt
 1.  **Configure federation in parallel.** Complete the steps in [Set up federation](#set-up-federation) and confirm the federation rule matches your workload’s token. Leave the existing `ANTHROPIC_API_KEY` in place for now.
 2.  **Check which credential wins.** Run `ant auth status` from inside the workload (or inspect SDK debug logs). Because `ANTHROPIC_API_KEY` sits above the federation tiers in the precedence chain, the API key still wins at this stage.
 3.  **Unset `ANTHROPIC_API_KEY` everywhere it is injected.** Remove it from CI secrets, container environment, and shell profiles (see the preceding warning). Rerun `ant auth status` and confirm the federation source now wins.
-4.  **Delete the API key.** Once the workload is running on the federated token, delete the key on the [API keys](playground.md) page (`platform.claude.com/settings/keys`) in the Claude Console.
+4.  **Delete the API key.** Once the workload is running on the federated token, delete the key on the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`) in the Claude Console.
 
 ## Token lifetime and refresh
 

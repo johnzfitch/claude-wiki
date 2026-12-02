@@ -4,426 +4,6 @@
 
 ---
 
-## Microsoft 365 connector security guide | Claude Help Center
-
-Source: https://support.claude.com/en/articles/12684923-
-Path: 14-Connectors/12684923.md
-
-# Microsoft 365 connector security guide
-
-Updated today
-
-
-The Microsoft 365 connector is an **Anthropic-hosted integration** that enables Claude to securely access Microsoft 365 services (Outlook, SharePoint, OneDrive, Teams) through user-delegated permissions. Anthropic has completed Microsoft's publisher verification process, associating our verified Microsoft Partner Network account with these applications to confirm our organizational identity.
-
-The Microsoft 365 connector is available on all Claude plans: Free, Pro, Max, Ultra, Team, and Enterprise.
-
-This guide has a section for each account type:
-
-- **[Work or school accounts](#h_887146248e)**
-
-- **[Personal Microsoft accounts](#h_66d5bff0e6)**
-
-## Work or school accounts
-
-The connector operates as a **secure proxy**, and your Microsoft 365 documents, emails, and files remain in your tenant. The connector only retrieves data on-demand during active queries and doesn’t cache file content. Credentials are encrypted and managed by Anthropic's backend infrastructure. The MCP server itself doesn’t store or manage these credentials. Microsoft's Azure SDK handles the On-Behalf-Of token exchange and caching on a per-user basis for accessing the Graph API.
-
-### Restrict access
-
-The connector provides **multiple layers of access control** to address your security requirements. For detailed information on administration of the Microsoft 365 connector, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
-
-**1. Microsoft Entra tenant requirement**
-
-People connecting a work or school account must authenticate with a Microsoft 365 account tied to a Microsoft Entra tenant, on every Claude plan. A Microsoft Entra Global Administrator must complete a one-time consent process before anyone in the tenant can connect. To keep people from approving other apps' access to your Microsoft 365 data themselves, a Global Administrator can choose “Do not allow user consent” under **Entra ID \> Enterprise apps \> Consent and permissions \> User consent settings**.
-
-**2. Organization-level gating (Team and Enterprise plans)**
-
-On Team and Enterprise plans, access to the connector requires a two-step approval process. First, Owners must explicitly enable the Microsoft 365 connector in Claude organization settings by navigating to Organization settings \> Connectors \> Browse connectors \> Add "Microsoft 365." Until this approval is granted, team members have no access.
-
-Second, after the Owner enables the connector, a Microsoft Entra Global Administrator must complete individual authentication and grant consent on behalf of the whole organization before any team members can connect.
-
-**3. Granular permission revocation**
-
-You can selectively disable specific capabilities via Microsoft Entra Admin Center. For example:
-
-[TABLE]
-
-The connector has no separate setting for OneDrive files or SharePoint files, and file search needs permissions that cover both (Files.Read.All, Files.ReadWrite.All, or Sites.Read.All). Running admin consent again adds back every permission the connector requests, so revoke again any you still want removed. Permissions granted to one user stay after a tenant-wide revoke: they're on the app's User consent tab, and removing them takes Microsoft Graph or PowerShell.
-
-Some Microsoft Graph permissions overlap, so each row lists the permissions the connector now requests for that access. Your grant may include others, so check it too. If your tenant allows user consent, require assignment on both Claude applications so that only an administrator can approve their permissions. Only the people you assign can then use the connector. See **[Restrict who can use the connector](set-up-the-microsoft-365-connector.md#h_e493840768)** in Set up the Microsoft 365 connector. Tenant-wide changes apply to everyone in your organization, except people with permissions granted to them individually. People can also choose to disable capabilities during a chat by selectively toggling off the connector's tools.
-
-**4. Microsoft Conditional Access**
-
-Your Conditional Access policies apply to the connector, but not always in the way they apply to a user working directly in Microsoft 365. When a user connects, Entra evaluates your policies against their sign-in. Every later request is made by Claude's servers. In our testing, Entra evaluates those requests as coming from **[Anthropic’s outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses)**, identifying the member and carrying the device recorded when they connected, rather than the member’s current device or network. What that means for each kind of policy:
-
-- **Group-based access**: Supported. Scope your policy to specific security groups, or set **Assignment required** on both Claude applications as described in **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
-
-- **Multi-factor authentication (MFA)**: Supported. MFA is enforced when the member signs in to connect. If your MFA policy doesn't apply to the connector sign-in, for example because it targets specific applications, or has conditions that can skip MFA there, create a separate policy with no conditions that requires MFA for the two Claude applications.
-
-- **Device compliance**: Supported, with a difference in when it's checked. In our testing, the policy is evaluated against the device the member connects from. A device that doesn't meet the policy isn't stopped at the connect screen; its requests fail from the first tool call afterwards. The connection then carries that device record, and ongoing access is checked against the record rather than the device currently in use, until the member next reconnects. Each member's most recent connection is the one that counts. The record is only created if the member's browser can prove the device to Entra, so a compliant device used with a browser profile that isn't signed in to your organization is treated as not compliant. Members who are blocked (`AADSTS53000`) fix it by reconnecting from a device that meets the policy, in a browser signed in to your organization. Keep the policy assigned to the Claude applications; excluding them removes the check.
-
-- **Location and network restrictions**: Not supported. In our testing, the server-side requests always appear to come from Anthropic's IP ranges, wherever the member is, so a policy that limits sign-ins to your network or VPN blocks the connector for every member. The same applies to sign-in frequency policies. Learn how to exclude Anthropic's IP ranges in **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
-
-**Warning:** Don't change a device policy to require a compliant device *or* multi-factor authentication as a workaround. In our testing the MFA proof carries through the stored connection in the same way, so the policy can end up satisfied for every member and the device requirement stops doing anything reliable.
-
-To stop members from connecting a work Microsoft 365 account to a Claude account outside your organization, turn on **[Restrict verified-domain connectors to your enterprise](../13-Enterprise-Admin/restrict-verified-domain-connectors-to-your-enterprise.md)**.
-
-**5. User-level permissions**
-
-- The Microsoft 365 Connector uses **[delegated permissions](https://learn.microsoft.com/en-us/graph/permissions-overview?tabs=http#delegated-permissions)**.
-
-- Users can only access Microsoft 365 data **they already have permission** for
-
-- SharePoint search uses the Sites.Read.All and Files.Read.All permissions. Site-specific permissioning (using \*.Selected permissions) is not supported because the underlying search is tenant-wide.
-
-- Users cannot bypass SharePoint sharing settings or folder permissions.
-
-- Users can't access other users' private files or emails. Users can search shared mailboxes they've been granted delegate access to in Microsoft 365, including full access and folder-level delegation. Shared mailbox access remains read-only, via the `Mail.Read.Shared` permission. Email search doesn't reach a user's separate Online Archive (In-Place Archive) mailbox.
-
-- Delegated permissions mean Claude acts with the user's own access. The connector doesn't evaluate your Microsoft Purview data loss prevention (DLP) policies itself.
-
-**6. Token management**
-
-- Refresh tokens expire after 90 days of inactivity by default, requiring re-authentication. This can be customized in Microsoft Entra ID using a token lifetime policy.
-
-- Access tokens typically expire within 60-90 minutes per Microsoft Entra ID defaults and are automatically refreshed.
-
-- Admins or users can revoke access anytime via Microsoft Entra ID.
-
-- The Microsoft 365 Connector doesn’t see or store passwords.
-
-**7. Sensitivity labels (beta, Enterprise plans)**
-
-Owners and Primary Owners can connect a Microsoft Entra tenant and choose Microsoft Purview sensitivity labels to block. The connector then checks SharePoint and OneDrive files, email, and email attachments before it gives Claude the content:
-
-- **Read and change:** the connector refuses a file or email with a blocked label, and one whose label it can't determine. It refuses to replace the content of a file when Microsoft reports any label.
-
-- **Search:** results leave out blocked items only when Microsoft's search index holds the label. Until then, a search can return a blocked file's name, or a blocked email's subject, sender, recipients, and date.
-
-- **Lists:** mail folder lists leave out blocked email, and email whose label the connector can't determine. SharePoint and OneDrive folder lists still show a blocked file's name, size, modified time, and link.
-
-- **Where the check runs:** for a SharePoint or OneDrive file, the connector reads the label before it downloads the file. Microsoft's search results can include a short excerpt of a file. The connector removes it before Claude sees it. For an email or an attachment, the connector's server retrieves the item to read its label, then withholds it from Claude if it's blocked or its label can't be determined.
-
-- **Scope:** labels are blocked for everyone who connects with a work or school account from the tenant. They aren't blocked for people who connect from another tenant or with a personal account.
-
-- **Not checked and not blocked:** file types other than Office, PDF, and MP4 (such as text files, images, and archives), image and text attachments on email that isn't blocked, calendar events, Teams messages, meeting transcripts, SharePoint pages and lists, files inside a folder that Claude moves, copies, or deletes, quoted text in replies, and content Claude creates.
-
-- See **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
-
-### Security architecture summary
-
-**Authentication flow**
-
-- **OAuth 2.0 On-Behalf-Of (OBO):** Industry-standard delegated authentication
-
-- **PKCE protection**: Public client uses Proof Key for Code Exchange to prevent authorization code interception
-
-- **Two-stage token exchange**: User authenticates to obtain access token for MCP server, then MCP server exchanges it for Graph API access using OBO flow with confidential client credentials. In this flow, not even the user or their Claude client has access to the OBO tokens. Only the MCP server can access and use tokens with access to the user’s data via the Microsoft Graph API.
-
-- **No credential storage**: Users never share Microsoft passwords with Anthropic
-
-- **Encrypted token storage**: Access and refresh tokens are encrypted while cached by the Claude backend
-
-**Data flow**
-
-- Documents and other content are retrieved **only during active queries**
-
-- **Tool call results** from the connector that are **part of stored chats are retained**
-
-- **The user who requested the Claude chat** can see the tool call results and Claude’s response incorporating the data
-
-- **Other users shared on the chat** can only see Claude’s response incorporating the result of the tool call
-
-- Each request creates a fresh data flow which is cleaned up after the response is returned
-
-**Multi-tenant isolation**
-
-- Microsoft Entra tenants are **cryptographically separated** from each other using a common-scoped multi-tenant configuration
-
-- Multi-tenant isolation is cryptographically enforced through digitally signed access tokens that bind each user to their organization’s tenant
-
-### Available capabilities
-
-**Read and search tools**
-
-The Required permission columns in the tables below show the main permissions each tool uses. Tools that work with dates or times also use MailboxSettings.Read, when granted, for the user's time zone. Admin consent grants every permission in the Permissions list below, so use that list for a permissions request.
-
-The connector provides **read-only** access to:
-
-[TABLE]
-
-**Write tools**
-
-[TABLE]
-
-**Note:** The `sharepoint_*` file tools also work in OneDrive, wherever the user already has edit access. OneDrive for Business stores files in a SharePoint library, so the same tools cover both. `sharepoint_delete_item` moves the file or folder, including its contents, to the recycle bin. It doesn’t delete it permanently.
-
-**Note:** On Team and Enterprise plans, users can't choose **Always allow** for the following tools, unless an admin has set that tool to **Always allow** on or after November 9, 2026:
-
-- `outlook_send_mail`
-
-- `outlook_forward_mail`
-
-- `outlook_send_draft`
-
-- `outlook_create_event`
-
-- `outlook_update_event`
-
-- `outlook_delete_event`
-
-- `outlook_respond_to_event`
-
-- `outlook_set_vacation`
-
-- `teams_send_chat_message`
-
-- `teams_send_channel_message`
-
-- `teams_reply_channel_message`
-
-This limit doesn't apply to organizations that added the Microsoft 365 connector for the first time after November 9, 2026. There, admins can set each of these tools to **Always allow**, **Needs approval**, or **Blocked**, as for any other write tool. Removing the connector and adding it again usually keeps the organization's original install date, so it usually doesn't change whether the limit applies. Admins in other organizations who see a notice about these tools can set them to **Always allow** now in **Review write tools**, in **Review tool restrictions**, or on the **Tools** tab. The limit ends right away for each tool an admin sets to **Always allow**, and users can then choose **Always allow** for it. Some users may have chosen **Always allow** for that tool in the past. That earlier choice can take effect right away, so Claude can stop asking them. Claude asks everyone else by default until they choose it.
-
-If the organization has more than one Microsoft 365 connector, the tool must be saved on each one. An **Always allow** saved before November 9, 2026 doesn't end the limit until an admin saves it again. For the rest of these tools, users must still approve each use until the limit is removed on or after December 9, 2026. Any of these tools an admin hasn't set by then will change to **Needs approval**, unless the whole connector is set to **Blocked**.
-
-Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits: they don't get a notice, and neither setting **Always allow** nor adding the connector for the first time ends this limit.
-
-In Cowork, users can choose **Always allow** only when the organization setting **Allow “Always allow” for connector tools** is on. Changes an admin saves apply right away. A tool set to **Always allow** turns on right away if it was blocked by default. With **Always allow**, Claude may use a tool without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks can lose access to tools on **Needs approval**. On Free, Pro, Max, and Ultra plans, users can choose **Always allow** for these tools.
-
-When an organization enables write tools, the connector also exposes write tools for sending and organizing email, managing drafts and calendar events, updating mailbox settings, creating and updating files in OneDrive and SharePoint, and sending Teams messages. In organizations that added the connector before the Teams write tools launched in September 2026, Admins can set each Teams write tool individually in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)** within “Microsoft 365”. If a Teams write tool is blocked by default, setting the connector's default restriction to No restriction doesn't turn it on. Claude can send messages in Teams but can't change Teams settings, memberships, or permissions.
-
-Write tools include the following built-in safeguards:
-
-**Attribution.** Emails Claude sends include an attribution header identifying them as agent-initiated. File writes, calendar writes, and Teams messages aren't currently tagged.
-
-**Rate limits.** Per-user limits apply to writes, sends, and recipients.
-
-**Attachment restriction.** Attachments aren't supported in any write tool—sending, forwarding, and drafting all reject messages with attachments.
-
-**Blocked by default until at least December 9, 2026.** Organizations that used the connector before write tools or the Teams write tools launched have some write tools blocked by default. Admins can choose a setting for each of these tools now in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**.
-
-On or after December 9, 2026, any of these tools that an admin hasn't changed will be set to **Needs approval**, unless the whole connector is set to **Blocked**. If one of these tools is among the 11 Outlook, Calendar, and Teams tools with a limit that Anthropic will remove on or after that date, admins can set it to **Always allow** now. It turns on right away.
-
-Once it's saved on each of the organization's Microsoft 365 connectors, the limit ends for that tool, and members can choose **Always allow** for it. Claude may then use it without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks can lose access to tools on **Needs approval**. Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits.
-
-**Confirmation required.** Outside "Automatically approve" and "Skip all approvals" modes, in chat and Cowork, Claude asks the user to confirm before it sends or forwards an email, sends a Teams message, creates, changes, deletes, or responds to a calendar event, or sets an automatic reply. In **["Automatically approve" mode](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)**, these actions can run without asking the user, unless an automated check flags them as risky or the user’s organization requires approval. The check can miss risky actions. To approve them, the user can use Manual or set the tool's permission to **["Always ask"](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)** if that option is available. On Team and Enterprise plans, users can't choose **Always allow** for these tools, unless an admin has set that tool to **Always allow** on or after November 9, 2026. Otherwise the user confirms each use. The exception is organizations that added the Microsoft 365 connector for the first time after November 9, 2026. There, admins can set each of these tools to **Always allow**, **Needs approval**, or **Blocked**, and when an admin sets a tool to **Always allow**, each user can choose **Always allow** for it.
-
-In Cowork, users can choose **Always allow** for these tools only when the organization setting **Allow “Always allow” for connector tools** is on. Removing the connector and adding it again usually keeps the organization's original install date, so it usually doesn't change whether the limit applies. In other organizations, admins who see a notice about these tools can set them to **Always allow** now. The limit ends right away for each tool an admin sets to **Always allow**, and each user can then choose **Always allow** for it.
-
-Some users may have chosen **Always allow** for that tool in the past. That earlier choice can take effect right away, so Claude can stop asking them. If the organization has more than one Microsoft 365 connector, the tool must be saved on each one. For the rest of these tools, users must still confirm each use until the limit is removed on or after December 9, 2026.
-
-With **Always allow**, Claude may use a tool without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. On Free, Pro, Max, and Ultra plans, outside "Automatically approve" mode, Claude asks by default, and each user can choose **Always allow** for any of these tools. Claude then uses that tool without asking them.
-
-Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits.
-
-### Permissions list
-
-**Basic permissions**
-
-- **[User.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#userread)** - Sign in and read user profile (basic requirement)
-
-- **[openid](https://learn.microsoft.com/en-us/graph/permissions-reference#openid)** - Sign in with organizational account
-
-- **[offline_access](https://learn.microsoft.com/en-us/graph/permissions-reference#offline_access)** - Maintain access to data
-
-- **[email](https://learn.microsoft.com/en-us/graph/permissions-reference#email)** - View email address
-
-- **[profile](https://learn.microsoft.com/en-us/graph/permissions-reference#profile)** - View basic profile information
-
-**Mail permissions**
-
-- **[Mail.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mailread)** - Read user mail (required for email tools/resources)
-
-- **[Mail.ReadBasic](https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadbasic)** - Read user mail metadata (alternative for limited functionality)
-
-- **[Mail.Read.Shared](https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadshared)** - Read user and shared mail
-
-- **[MailboxFolder.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mail-permissions)** - Read a user's mailbox folders
-
-- **[MailboxItem.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mail-permissions)** - Read a user's mailbox items
-
-- **[MailboxSettings.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mailboxsettingsread)** - Read mailbox settings, like the user's time zone
-
-**Calendar permissions**
-
-- **[Calendars.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#calendarsread)** - Read user calendars and events
-
-- **[Calendars.Read.Shared](https://learn.microsoft.com/en-us/graph/permissions-reference#calendarsreadshared)** - Read calendars user can access, including shared
-
-**User directory**
-
-- **[User.ReadBasic.All](https://learn.microsoft.com/en-us/graph/permissions-reference#userreadbasicall)** - Read basic profiles of all users
-
-- **[People.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#peopleread)** - Find people in the organization, for example to start a chat with them
-
-**Chat permissions**
-
-- **[Chat.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#chatread)** - Read user chat messages
-
-- **[Chat.ReadBasic](https://learn.microsoft.com/en-us/graph/permissions-reference#chatreadbasic)** - Read user chat metadata (alternative for limited functionality)
-
-- **[ChatMember.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#chatmemberread)** - Read the members of chats
-
-- **[ChatMessage.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#chatmessageread)** - Read user chat messages (more specific than Chat.Read)
-
-**Channel permissions**
-
-- **[Team.ReadBasic.All](https://learn.microsoft.com/en-us/graph/permissions-reference#teamreadbasicall)** - Read the names and descriptions of teams
-
-- **[Channel.ReadBasic.All](https://learn.microsoft.com/en-us/graph/permissions-reference#channelreadbasicall)** - Read the names and descriptions of channels
-
-- **[ChannelMessage.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#channelmessagereadall)** - Read channel messages
-
-**Meeting permissions**
-
-- **[OnlineMeetings.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#onlinemeetingsread)** - Read online meetings
-
-- **[OnlineMeetingTranscript.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#onlinemeetingtranscriptreadall)** - Read meeting transcripts
-
-**Files permissions**
-
-- **[Files.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#filesread)** - Read user files
-
-- **[Files.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#filesreadall)** - Read all files user can access
-
-**Sites permissions**
-
-- **[Sites.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#sitesreadall)** - Read items in all site collections
-
-**Write permissions**
-
-Requested as part of the updated consent set; used only when write tools are enabled:
-
-- **[Mail.Send](https://learn.microsoft.com/en-us/graph/permissions-reference#mailsend)** - Send and forward email
-
-- **[Mail.ReadWrite](https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadwrite)** - Create, update, and delete drafts; move and label messages
-
-- **[Calendars.ReadWrite](https://learn.microsoft.com/en-us/graph/permissions-reference#calendarsreadwrite)** - Create, update, delete, and respond to calendar events
-
-- **[Files.ReadWrite.All](https://learn.microsoft.com/en-us/graph/permissions-reference#filesreadwriteall)** - Create, update, and delete files and folders in OneDrive and SharePoint
-
-- **[MailboxSettings.ReadWrite](https://learn.microsoft.com/en-us/graph/permissions-reference#mailboxsettingsreadwrite)** - Manage categories, inbox rules, and automatic replies
-
-- **[ChatMessage.Send](https://learn.microsoft.com/en-us/graph/permissions-reference#chatmessagesend)** - Send a Teams chat message on the user's behalf
-
-- **[ChannelMessage.Send](https://learn.microsoft.com/en-us/graph/permissions-reference#channelmessagesend)** - Post or reply in a Teams channel
-
-- **[Chat.Create](https://learn.microsoft.com/en-us/graph/permissions-reference#chatcreate)** - Start a new Teams chat on the user's behalf
-
-**Sensitivity label setup**
-
-Connecting a tenant for sensitivity labels is a separate sign-in for a Microsoft Entra administrator. It uses `openid`, `profile`, [`User.Read`](https://learn.microsoft.com/en-us/graph/permissions-reference#userread), and `SensitivityLabel.Read`, to check the administrator's role and read the tenant's list of labels. It doesn't read files or email. The connector's own label checks need no permissions beyond the ones in this list.
-
-### Current limitations
-
-- **Teams write access is limited to messaging**: Claude can send a chat message, post or reply in a channel, or start a new chat, but can't modify Teams settings, memberships, or permissions. All write tools require an admin to enable them.
-
-- **User-level access only**: Access with service principal authentication is not supported.
-
-- **Online Archive mailboxes aren't searched**: email search covers each user's primary mailbox, including its Archive folder, and any shared mailboxes they can access. It doesn't cover the separate Online Archive mailbox (also called the In-Place Archive), so messages that a retention policy has moved there won't appear in results.
-
-### Frequently asked questions
-
-**Can we test with a small pilot group before enterprise-wide rollout?**
-
-Yes. The recommended approach is to use app assignment to restrict who can use the connector:
-
-- Enable the connector (Team and Enterprise Owners enable it in organization settings; individual plan users can connect directly).
-
-- Microsoft Entra Admin completes pre-consent setup
-
-- Use Microsoft Entra Enterprise App assignment to restrict access to specific users or groups (e.g., assign only "IT Security Test Group" to the app).
-
-- Expand groups progressively for gradual deployment
-
-**How do we ensure no data leakage occurs between our organization and others in the multi-tenant environment?**
-
-Multi-tenant isolation ensures complete separation:
-
-- Server uses the common tenant configuration to accept tokens from any Microsoft Entra ID tenant
-
-- Each user's token contains their organization's tenant ID (tid claim) which is validated
-
-- Graph API tokens obtained through OBO are automatically scoped to the user and their tenant
-
-- Cross-tenant token access is prevented cryptographically by the design of Microsoft Graph’s OAuth 2.0 implementation.
-
-**What happens if someone tries to connect with a personal Microsoft account?**
-
-It depends on which option they choose:
-
-- **Work or school option:** Signing in with a personal account gives an authentication error.
-
-- **Personal account option:** On Free, Pro, Max, and Ultra plans, people can connect a personal account here. This option isn't shown on Team and Enterprise plans.
-
-Learn more about **[personal Microsoft accounts](connect-to-microsoft-365.md#h_cffabf2c6c)**.
-
-**Do you have audit logging for compliance?**
-
-Yes. All Graph API calls made by the connector are logged in your organization's Microsoft 365 audit log, which you can access through the M365 Compliance Center. These logs show the timestamp, user, operation performed, and resource accessed, with retention periods matching your Microsoft 365 audit policy. Additionally, Anthropic logs authentication and tool execution events. Content that label blocking refuses isn't recorded as a separate event in Claude's audit logs. For Enterprise organizations, connecting or disconnecting a Microsoft Entra tenant and changing blocked labels are recorded in your organization's audit logs.
-
-**Can we revoke access if we discover unauthorized usage?**
-
-There are multiple revocation methods:
-
-- **Individual:** Users disconnect via **Customize \> Connectors**
-
-- **Admin-level**: On Team and Enterprise plans, Owners disable the connector in Claude organization settings (all team members affected).
-
-- **Permission-level**: Revoke specific permissions in Microsoft Entra Admin Center
-
-- **Tenant-level**: Revoke all permissions in Microsoft Entra Admin Center
-
-------------------------------------------------------------------------
-
-## Personal Microsoft accounts
-
-On Free, Pro, Max, and Ultra plans, people can connect a personal Microsoft account, such as an Outlook.com, Hotmail, Live, or MSN account. This option isn't shown on Team and Enterprise plans. Learn more in **[Connect to Microsoft 365](connect-to-microsoft-365.md)**.
-
-- **Separate applications:** Personal accounts use their own Microsoft applications, which accept only personal accounts. Your tenant's applications and consent aren't involved.
-
-- **Consent:** Each person consents for their own account. There's no admin step, and Microsoft Entra controls such as Conditional Access and app assignment don't apply.
-
-- **Tools:** Personal accounts get the tools in Available capabilities, except the Teams tools, `chat_message_search`, `find_meeting_availability`, `outlook_find_available_time`, `outlook_create_filter`, `outlook_delete_filter`, and `outlook_set_vacation`. `read_resource` can't read Teams content, SharePoint sites or pages, or meeting transcripts. The `sharepoint_*` tools work on the person's own OneDrive, including shared items they've added to it, and don't use `Sites.Read.All`.
-
-- **Write tools:** There's no admin setting, so write tools are available once connected. Attribution, rate limits, and the attachment restriction still apply. The "Always allow" limits in Available capabilities don't apply to personal accounts.
-
-- **Permissions:** Personal accounts request these Microsoft Graph permissions: `User.Read`, `offline_access`, `Mail.Read`, `Mail.ReadWrite`, `Mail.Send`, `MailboxSettings.Read`, `MailboxSettings.ReadWrite`, `Calendars.Read`, `Calendars.ReadWrite`, `Files.Read.All`, `Files.ReadWrite.All`, and `People.Read`. Sign-in also requests `openid` and `email`, so Claude receives the account's email address.
-
-- **Terms:** On Free, Pro, Max, and Ultra plans, this connection falls under Anthropic's **[Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms)** and **[Privacy Policy](https://www.anthropic.com/legal/privacy)**.
-
-- **Access removal:** People disconnect in Customize \> Connectors and can remove the permission in their Microsoft account.
-
-- **Data handling:** The connector retrieves data on demand and doesn't cache file content. Your email and files stay in your Microsoft account, but content Claude retrieves becomes part of your chat. Credentials are encrypted and managed by Anthropic's backend infrastructure, and the connector doesn’t see or store passwords. Tool call results in stored chats are retained.
-
-------------------------------------------------------------------------
-
-## Certifications
-
-Anthropic has the following certifications:
-
-- SOC 2 Type II (annual audit)
-
-- ISO 27001 certified
-
-- DPA available on Team and Enterprise plans
-
-------------------------------------------------------------------------
-
-## Additional resources
-
-- **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-)**
-
-- **[Connect Claude to Microsoft 365](https://support.claude.com/en/articles/15183774)**
-
-- **[Overview of Microsoft Graph permissions: Delegated permissions](https://learn.microsoft.com/en-us/graph/permissions-overview?tabs=http#delegated-permissions)**
-
-- **[Microsoft 365 connector for Claude: architecture and data flows (Anthropic Trust Center)](https://trust.anthropic.com/resources?s=z7e632bdv3hjh3j4bufuzn&name=microsoft-365-connector-for-claude:-architecture-and-data-flows)**
-
-- **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**
-
----
-
 ## Using the GitHub integration | Claude by Anthropic
 
 Source: https://support.claude.com/en/articles/9945670-using-the-github-integration
@@ -859,7 +439,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources
@@ -992,7 +572,7 @@ Path: 14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md
 
 # Browse skills, connectors, and plugins in one directory
 
-September 25, 2026
+Updated today
 
 
 Our unified directory brings skills, connectors, and plugins together in one place so you can find and install everything that customizes Claude without switching between separate menus. On Team and Enterprise plans, the directory is also where skills and plugins published to your organization appear.
@@ -1003,7 +583,7 @@ Our unified directory brings skills, connectors, and plugins together in one pla
 
 1.  Open Claude or Claude Desktop
 
-2.  Click “Customize” in the left sidebar.
+2.  Click "Customize" or "Plugins" in the left sidebar. On the web, you can also go to the Customize page (**[claude.ai/customize](http://claude.ai/customize)**).
 
 3.  Click on the tab you want to view: Skills, Connectors, or Plugins.
 
@@ -1021,7 +601,7 @@ On Team and Enterprise plans, the "Your organization" tab lists skills available
 
 ### Connectors
 
-The connectors tab shows the same catalog of services you can connect Claude to, now in the unified view. Click "Connect" on any service to start the authentication flow. For more on connecting and managing services, see **[Use connectors to extend Claude’s capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
+The connectors tab shows the same catalog of services you can connect Claude to, now in the unified view. Click "Connect" on any service to start the authentication flow. For more on connecting and managing services, see **[Use connectors to extend Claude’s capabilities](use-connectors-to-extend-claude-s-capabilities.md)**.
 
 ### Plugins
 
@@ -1493,8 +1073,6 @@ Path: 14-Connectors/connect-to-microsoft-365.md
 
 # Connect to Microsoft 365
 
-Updated today
-
 
 Connecting Microsoft 365 lets Claude search, analyze, and act on your Outlook email, calendar, and your OneDrive files, plus SharePoint and Teams with a work or school account. Ask Claude for what you need, and it pulls the right information or takes the action.
 
@@ -1586,7 +1164,7 @@ These exceptions don't apply in organizations that have enabled HIPAA. On Free, 
 
 Claude can always search and analyze your data. Your admin decides whether Claude can also take actions like sending email, updating your calendar, creating files, or sending Teams messages. Claude can't change Teams settings or permissions.
 
-For the full list of permissions the integration requests, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)** or the [**Microsoft 365 connector security guide**](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide).
+For the full list of permissions the integration requests, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)** or the [**Microsoft 365 connector security guide**](microsoft-365-connector-security-guide.md).
 
 ### Disconnect your account
 
@@ -1638,7 +1216,7 @@ Write tools require extra setup on the admin side: a Microsoft Entra administrat
 
 **Why does Claude ask me to confirm before it sends or changes something?**
 
-By default, outside “Automatically approve” mode, in chat and Cowork, Claude asks you to confirm each time it sends or forwards an email, sends a Teams message, creates, changes, deletes, or responds to a calendar event, or sets an automatic reply. In **[“Automatically approve” mode](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)** if that option is available. On Free, Pro, Max, and Ultra plans, you can choose **Always allow** for any of these tools, and Claude will then use it without asking you each time.
+By default, outside “Automatically approve” mode, in chat and Cowork, Claude asks you to confirm each time it sends or forwards an email, sends a Teams message, creates, changes, deletes, or responds to a calendar event, or sets an automatic reply. In **[“Automatically approve” mode](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)** if that option is available. On Free, Pro, Max, and Ultra plans, you can choose **Always allow** for any of these tools, and Claude will then use it without asking you each time.
 
 On Team and Enterprise plans, Claude asks each time for these tools, unless your admin has set that tool to **Always allow** on or after November 9, 2026, or your organization added the Microsoft 365 connector for the first time after November 9, 2026. In those cases, you can choose **Always allow** for the tool if your admin allows it. If you chose **Always allow** for the tool in the past, that earlier choice can take effect right away, so Claude can stop asking you. These exceptions don't apply in organizations that have enabled HIPAA.
 
@@ -1706,7 +1284,7 @@ Write tools are included. Claude can always search and analyze your data, and wh
 
 - Create, update, rename, move, and delete files in OneDrive (deleted files go to the recycle bin).
 
-In chat, outside “Automatically approve” and “Skip all approvals” modes, Claude asks before it sends, creates, changes, moves, or deletes anything. In **[“Automatically approve” mode](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)** if that option is available. Searching and reading run without asking. You can change each tool under **Tool permissions**.
+In chat, outside “Automatically approve” and “Skip all approvals” modes, Claude asks before it sends, creates, changes, moves, or deletes anything. In **[“Automatically approve” mode](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)** if that option is available. Searching and reading run without asking. You can change each tool under **Tool permissions**.
 
 Emails Claude sends, forwards, or drafts include a header identifying the emails as agent-initiated. Drafts Claude didn’t create and calendar invitations aren’t tagged. Write tools are subject to per-user limits.
 
@@ -1714,7 +1292,7 @@ Emails Claude sends, forwards, or drafts include a header identifying the emails
 
 A personal account doesn't include SharePoint, Teams, meeting summaries, inbox rules, automatic replies, shared mailboxes or calendars, or finding times when other people are free. Claude searches your own OneDrive, including shared items you've added to it.
 
-For the full list of permissions a personal account requests, see **[Personal Microsoft accounts](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_66d5bff0e6)** in the security guide.
+For the full list of permissions a personal account requests, see **[Personal Microsoft accounts](microsoft-365-connector-security-guide.md#h_66d5bff0e6)** in the security guide.
 
 ### Disconnect your account
 
@@ -2194,8 +1772,6 @@ Source: https://support.claude.com/en/articles/11175166-getting-started-with-cus
 Path: 14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md
 
 # Get started with custom connectors using remote MCP
-
-Updated today
 
 
 Custom connectors using remote MCP are available on Claude, Cowork, and Claude Desktop for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. Free users are limited to one custom connector.
@@ -2689,14 +2265,430 @@ Loading
 
 ---
 
+## Microsoft 365 connector security guide | Claude Help Center
+
+Source: https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide
+Path: 14-Connectors/microsoft-365-connector-security-guide.md
+
+# Microsoft 365 connector security guide
+
+
+The Microsoft 365 connector is an **Anthropic-hosted integration** that enables Claude to securely access Microsoft 365 services (Outlook, SharePoint, OneDrive, Teams) through user-delegated permissions. Anthropic has completed Microsoft's publisher verification process, associating our verified Microsoft Partner Network account with these applications to confirm our organizational identity.
+
+The Microsoft 365 connector is available on all Claude plans: Free, Pro, Max, Ultra, Team, and Enterprise.
+
+This guide has a section for each account type:
+
+- **[Work or school accounts](#h_887146248e)**
+
+- **[Personal Microsoft accounts](#h_66d5bff0e6)**
+
+## Work or school accounts
+
+The connector operates as a **secure proxy**, and your Microsoft 365 documents, emails, and files remain in your tenant. The connector only retrieves data on-demand during active queries and doesn’t cache file content. Credentials are encrypted and managed by Anthropic's backend infrastructure. The MCP server itself doesn’t store or manage these credentials. Microsoft's Azure SDK handles the On-Behalf-Of token exchange and caching on a per-user basis for accessing the Graph API.
+
+### Restrict access
+
+The connector provides **multiple layers of access control** to address your security requirements. For detailed information on administration of the Microsoft 365 connector, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
+
+**1. Microsoft Entra tenant requirement**
+
+People connecting a work or school account must authenticate with a Microsoft 365 account tied to a Microsoft Entra tenant, on every Claude plan. A Microsoft Entra Global Administrator must complete a one-time consent process before anyone in the tenant can connect. To keep people from approving other apps' access to your Microsoft 365 data themselves, a Global Administrator can choose “Do not allow user consent” under **Entra ID \> Enterprise apps \> Consent and permissions \> User consent settings**.
+
+**2. Organization-level gating (Team and Enterprise plans)**
+
+On Team and Enterprise plans, access to the connector requires a two-step approval process. First, Owners must explicitly enable the Microsoft 365 connector in Claude organization settings by navigating to Organization settings \> Connectors \> Browse connectors \> Add "Microsoft 365." Until this approval is granted, team members have no access.
+
+Second, after the Owner enables the connector, a Microsoft Entra Global Administrator must complete individual authentication and grant consent on behalf of the whole organization before any team members can connect.
+
+**3. Granular permission revocation**
+
+You can selectively disable specific capabilities via Microsoft Entra Admin Center. For example:
+
+[TABLE]
+
+The connector has no separate setting for OneDrive files or SharePoint files, and file search needs permissions that cover both (Files.Read.All, Files.ReadWrite.All, or Sites.Read.All). Running admin consent again adds back every permission the connector requests, so revoke again any you still want removed. Permissions granted to one user stay after a tenant-wide revoke: they're on the app's User consent tab, and removing them takes Microsoft Graph or PowerShell.
+
+Some Microsoft Graph permissions overlap, so each row lists the permissions the connector now requests for that access. Your grant may include others, so check it too. If your tenant allows user consent, require assignment on both Claude applications so that only an administrator can approve their permissions. Only the people you assign can then use the connector. See **[Restrict who can use the connector](set-up-the-microsoft-365-connector.md#h_e493840768)** in Set up the Microsoft 365 connector. Tenant-wide changes apply to everyone in your organization, except people with permissions granted to them individually. People can also choose to disable capabilities during a chat by selectively toggling off the connector's tools.
+
+**4. Microsoft Conditional Access**
+
+Your Conditional Access policies apply to the connector, but not always in the way they apply to a user working directly in Microsoft 365. When a user connects, Entra evaluates your policies against their sign-in. Every later request is made by Claude's servers. In our testing, Entra evaluates those requests as coming from **[Anthropic’s outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses)**, identifying the member and carrying the device recorded when they connected, rather than the member’s current device or network. What that means for each kind of policy:
+
+- **Group-based access**: Supported. Scope your policy to specific security groups, or set **Assignment required** on both Claude applications as described in **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
+
+- **Multi-factor authentication (MFA)**: Supported. MFA is enforced when the member signs in to connect. If your MFA policy doesn't apply to the connector sign-in, for example because it targets specific applications, or has conditions that can skip MFA there, create a separate policy with no conditions that requires MFA for the two Claude applications.
+
+- **Device compliance**: Supported, with a difference in when it's checked. In our testing, the policy is evaluated against the device the member connects from. A device that doesn't meet the policy isn't stopped at the connect screen; its requests fail from the first tool call afterwards. The connection then carries that device record, and ongoing access is checked against the record rather than the device currently in use, until the member next reconnects. Each member's most recent connection is the one that counts. The record is only created if the member's browser can prove the device to Entra, so a compliant device used with a browser profile that isn't signed in to your organization is treated as not compliant. Members who are blocked (`AADSTS53000`) fix it by reconnecting from a device that meets the policy, in a browser signed in to your organization. Keep the policy assigned to the Claude applications; excluding them removes the check.
+
+- **Location and network restrictions**: Not supported. In our testing, the server-side requests always appear to come from Anthropic's IP ranges, wherever the member is, so a policy that limits sign-ins to your network or VPN blocks the connector for every member. The same applies to sign-in frequency policies. Learn how to exclude Anthropic's IP ranges in **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
+
+**Warning:** Don't change a device policy to require a compliant device *or* multi-factor authentication as a workaround. In our testing the MFA proof carries through the stored connection in the same way, so the policy can end up satisfied for every member and the device requirement stops doing anything reliable.
+
+To stop members from connecting a work Microsoft 365 account to a Claude account outside your organization, turn on **[Restrict verified-domain connectors to your enterprise](../13-Enterprise-Admin/restrict-verified-domain-connectors-to-your-enterprise.md)**.
+
+**5. User-level permissions**
+
+- The Microsoft 365 Connector uses **[delegated permissions](https://learn.microsoft.com/en-us/graph/permissions-overview?tabs=http#delegated-permissions)**.
+
+- Users can only access Microsoft 365 data **they already have permission** for
+
+- SharePoint search uses the Sites.Read.All and Files.Read.All permissions. Site-specific permissioning (using \*.Selected permissions) is not supported because the underlying search is tenant-wide.
+
+- Users cannot bypass SharePoint sharing settings or folder permissions.
+
+- Users can't access other users' private files or emails. Users can search shared mailboxes they've been granted delegate access to in Microsoft 365, including full access and folder-level delegation. Shared mailbox access remains read-only, via the `Mail.Read.Shared` permission. Email search doesn't reach a user's separate Online Archive (In-Place Archive) mailbox.
+
+- Delegated permissions mean Claude acts with the user's own access. The connector doesn't evaluate your Microsoft Purview data loss prevention (DLP) policies itself.
+
+**6. Token management**
+
+- Refresh tokens expire after 90 days of inactivity by default, requiring re-authentication. This can be customized in Microsoft Entra ID using a token lifetime policy.
+
+- Access tokens typically expire within 60-90 minutes per Microsoft Entra ID defaults and are automatically refreshed.
+
+- Admins or users can revoke access anytime via Microsoft Entra ID.
+
+- The Microsoft 365 Connector doesn’t see or store passwords.
+
+**7. Sensitivity labels (beta, Enterprise plans)**
+
+Owners and Primary Owners can connect a Microsoft Entra tenant and choose Microsoft Purview sensitivity labels to block. The connector then checks SharePoint and OneDrive files, email, and email attachments before it gives Claude the content:
+
+- **Read and change:** the connector refuses a file or email with a blocked label, and one whose label it can't determine. It refuses to replace the content of a file when Microsoft reports any label.
+
+- **Search:** results leave out blocked items only when Microsoft's search index holds the label. Until then, a search can return a blocked file's name, or a blocked email's subject, sender, recipients, and date.
+
+- **Lists:** mail folder lists leave out blocked email, and email whose label the connector can't determine. SharePoint and OneDrive folder lists still show a blocked file's name, size, modified time, and link.
+
+- **Where the check runs:** for a SharePoint or OneDrive file, the connector reads the label before it downloads the file. Microsoft's search results can include a short excerpt of a file. The connector removes it before Claude sees it. For an email or an attachment, the connector's server retrieves the item to read its label, then withholds it from Claude if it's blocked or its label can't be determined.
+
+- **Scope:** labels are blocked for everyone who connects with a work or school account from the tenant. They aren't blocked for people who connect from another tenant or with a personal account.
+
+- **Not checked and not blocked:** file types other than Office, PDF, and MP4 (such as text files, images, and archives), image and text attachments on email that isn't blocked, calendar events, Teams messages, meeting transcripts, SharePoint pages and lists, files inside a folder that Claude moves, copies, or deletes, quoted text in replies, and content Claude creates.
+
+- See **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
+
+### Security architecture summary
+
+**Authentication flow**
+
+- **OAuth 2.0 On-Behalf-Of (OBO):** Industry-standard delegated authentication
+
+- **PKCE protection**: Public client uses Proof Key for Code Exchange to prevent authorization code interception
+
+- **Two-stage token exchange**: User authenticates to obtain access token for MCP server, then MCP server exchanges it for Graph API access using OBO flow with confidential client credentials. In this flow, not even the user or their Claude client has access to the OBO tokens. Only the MCP server can access and use tokens with access to the user’s data via the Microsoft Graph API.
+
+- **No credential storage**: Users never share Microsoft passwords with Anthropic
+
+- **Encrypted token storage**: Access and refresh tokens are encrypted while cached by the Claude backend
+
+**Data flow**
+
+- Documents and other content are retrieved **only during active queries**
+
+- **Tool call results** from the connector that are **part of stored chats are retained**
+
+- **The user who requested the Claude chat** can see the tool call results and Claude’s response incorporating the data
+
+- **Other users shared on the chat** can only see Claude’s response incorporating the result of the tool call
+
+- Each request creates a fresh data flow which is cleaned up after the response is returned
+
+**Multi-tenant isolation**
+
+- Microsoft Entra tenants are **cryptographically separated** from each other using a common-scoped multi-tenant configuration
+
+- Multi-tenant isolation is cryptographically enforced through digitally signed access tokens that bind each user to their organization’s tenant
+
+### Available capabilities
+
+**Read and search tools**
+
+The Required permission columns in the tables below show the main permissions each tool uses. Tools that work with dates or times also use MailboxSettings.Read, when granted, for the user's time zone. Admin consent grants every permission in the Permissions list below, so use that list for a permissions request.
+
+The connector provides **read-only** access to:
+
+[TABLE]
+
+**Write tools**
+
+[TABLE]
+
+**Note:** The `sharepoint_*` file tools also work in OneDrive, wherever the user already has edit access. OneDrive for Business stores files in a SharePoint library, so the same tools cover both. `sharepoint_delete_item` moves the file or folder, including its contents, to the recycle bin. It doesn’t delete it permanently.
+
+**Note:** On Team and Enterprise plans, users can't choose **Always allow** for the following tools, unless an admin has set that tool to **Always allow** on or after November 9, 2026:
+
+- `outlook_send_mail`
+
+- `outlook_forward_mail`
+
+- `outlook_send_draft`
+
+- `outlook_create_event`
+
+- `outlook_update_event`
+
+- `outlook_delete_event`
+
+- `outlook_respond_to_event`
+
+- `outlook_set_vacation`
+
+- `teams_send_chat_message`
+
+- `teams_send_channel_message`
+
+- `teams_reply_channel_message`
+
+This limit doesn't apply to organizations that added the Microsoft 365 connector for the first time after November 9, 2026. There, admins can set each of these tools to **Always allow**, **Needs approval**, or **Blocked**, as for any other write tool. Removing the connector and adding it again usually keeps the organization's original install date, so it usually doesn't change whether the limit applies. Admins in other organizations who see a notice about these tools can set them to **Always allow** now in **Review write tools**, in **Review tool restrictions**, or on the **Tools** tab. The limit ends right away for each tool an admin sets to **Always allow**, and users can then choose **Always allow** for it. Some users may have chosen **Always allow** for that tool in the past. That earlier choice can take effect right away, so Claude can stop asking them. Claude asks everyone else by default until they choose it.
+
+If the organization has more than one Microsoft 365 connector, the tool must be saved on each one. An **Always allow** saved before November 9, 2026 doesn't end the limit until an admin saves it again. For the rest of these tools, users must still approve each use until the limit is removed on or after December 9, 2026. Any of these tools an admin hasn't set by then will change to **Needs approval**, unless the whole connector is set to **Blocked**.
+
+Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits: they don't get a notice, and neither setting **Always allow** nor adding the connector for the first time ends this limit.
+
+In Cowork, users can choose **Always allow** only when the organization setting **Allow “Always allow” for connector tools** is on. Changes an admin saves apply right away. A tool set to **Always allow** turns on right away if it was blocked by default. With **Always allow**, Claude may use a tool without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks can lose access to tools on **Needs approval**. On Free, Pro, Max, and Ultra plans, users can choose **Always allow** for these tools.
+
+When an organization enables write tools, the connector also exposes write tools for sending and organizing email, managing drafts and calendar events, updating mailbox settings, creating and updating files in OneDrive and SharePoint, and sending Teams messages. In organizations that added the connector before the Teams write tools launched in September 2026, Admins can set each Teams write tool individually in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)** within “Microsoft 365”. If a Teams write tool is blocked by default, setting the connector's default restriction to No restriction doesn't turn it on. Claude can send messages in Teams but can't change Teams settings, memberships, or permissions.
+
+Write tools include the following built-in safeguards:
+
+**Attribution.** Emails Claude sends include an attribution header identifying them as agent-initiated. File writes, calendar writes, and Teams messages aren't currently tagged.
+
+**Rate limits.** Per-user limits apply to writes, sends, and recipients.
+
+**Attachment restriction.** Attachments aren't supported in any write tool—sending, forwarding, and drafting all reject messages with attachments.
+
+**Blocked by default until at least December 9, 2026.** Organizations that used the connector before write tools or the Teams write tools launched have some write tools blocked by default. Admins can choose a setting for each of these tools now in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**.
+
+On or after December 9, 2026, any of these tools that an admin hasn't changed will be set to **Needs approval**, unless the whole connector is set to **Blocked**. If one of these tools is among the 11 Outlook, Calendar, and Teams tools with a limit that Anthropic will remove on or after that date, admins can set it to **Always allow** now. It turns on right away.
+
+Once it's saved on each of the organization's Microsoft 365 connectors, the limit ends for that tool, and members can choose **Always allow** for it. Claude may then use it without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks can lose access to tools on **Needs approval**. Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits.
+
+**Confirmation required.** Outside "Automatically approve" and "Skip all approvals" modes, in chat and Cowork, Claude asks the user to confirm before it sends or forwards an email, sends a Teams message, creates, changes, deletes, or responds to a calendar event, or sets an automatic reply. In **["Automatically approve" mode](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)**, these actions can run without asking the user, unless an automated check flags them as risky or the user’s organization requires approval. The check can miss risky actions. To approve them, the user can use Manual or set the tool's permission to **["Always ask"](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)** if that option is available. On Team and Enterprise plans, users can't choose **Always allow** for these tools, unless an admin has set that tool to **Always allow** on or after November 9, 2026. Otherwise the user confirms each use. The exception is organizations that added the Microsoft 365 connector for the first time after November 9, 2026. There, admins can set each of these tools to **Always allow**, **Needs approval**, or **Blocked**, and when an admin sets a tool to **Always allow**, each user can choose **Always allow** for it.
+
+In Cowork, users can choose **Always allow** for these tools only when the organization setting **Allow “Always allow” for connector tools** is on. Removing the connector and adding it again usually keeps the organization's original install date, so it usually doesn't change whether the limit applies. In other organizations, admins who see a notice about these tools can set them to **Always allow** now. The limit ends right away for each tool an admin sets to **Always allow**, and each user can then choose **Always allow** for it.
+
+Some users may have chosen **Always allow** for that tool in the past. That earlier choice can take effect right away, so Claude can stop asking them. If the organization has more than one Microsoft 365 connector, the tool must be saved on each one. For the rest of these tools, users must still confirm each use until the limit is removed on or after December 9, 2026.
+
+With **Always allow**, Claude may use a tool without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. On Free, Pro, Max, and Ultra plans, outside "Automatically approve" mode, Claude asks by default, and each user can choose **Always allow** for any of these tools. Claude then uses that tool without asking them.
+
+Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits.
+
+### Permissions list
+
+**Basic permissions**
+
+- **[User.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#userread)** - Sign in and read user profile (basic requirement)
+
+- **[openid](https://learn.microsoft.com/en-us/graph/permissions-reference#openid)** - Sign in with organizational account
+
+- **[offline_access](https://learn.microsoft.com/en-us/graph/permissions-reference#offline_access)** - Maintain access to data
+
+- **[email](https://learn.microsoft.com/en-us/graph/permissions-reference#email)** - View email address
+
+- **[profile](https://learn.microsoft.com/en-us/graph/permissions-reference#profile)** - View basic profile information
+
+**Mail permissions**
+
+- **[Mail.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mailread)** - Read user mail (required for email tools/resources)
+
+- **[Mail.ReadBasic](https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadbasic)** - Read user mail metadata (alternative for limited functionality)
+
+- **[Mail.Read.Shared](https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadshared)** - Read user and shared mail
+
+- **[MailboxFolder.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mail-permissions)** - Read a user's mailbox folders
+
+- **[MailboxItem.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mail-permissions)** - Read a user's mailbox items
+
+- **[MailboxSettings.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mailboxsettingsread)** - Read mailbox settings, like the user's time zone
+
+**Calendar permissions**
+
+- **[Calendars.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#calendarsread)** - Read user calendars and events
+
+- **[Calendars.Read.Shared](https://learn.microsoft.com/en-us/graph/permissions-reference#calendarsreadshared)** - Read calendars user can access, including shared
+
+**User directory**
+
+- **[User.ReadBasic.All](https://learn.microsoft.com/en-us/graph/permissions-reference#userreadbasicall)** - Read basic profiles of all users
+
+- **[People.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#peopleread)** - Find people in the organization, for example to start a chat with them
+
+**Chat permissions**
+
+- **[Chat.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#chatread)** - Read user chat messages
+
+- **[Chat.ReadBasic](https://learn.microsoft.com/en-us/graph/permissions-reference#chatreadbasic)** - Read user chat metadata (alternative for limited functionality)
+
+- **[ChatMember.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#chatmemberread)** - Read the members of chats
+
+- **[ChatMessage.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#chatmessageread)** - Read user chat messages (more specific than Chat.Read)
+
+**Channel permissions**
+
+- **[Team.ReadBasic.All](https://learn.microsoft.com/en-us/graph/permissions-reference#teamreadbasicall)** - Read the names and descriptions of teams
+
+- **[Channel.ReadBasic.All](https://learn.microsoft.com/en-us/graph/permissions-reference#channelreadbasicall)** - Read the names and descriptions of channels
+
+- **[ChannelMessage.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#channelmessagereadall)** - Read channel messages
+
+**Meeting permissions**
+
+- **[OnlineMeetings.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#onlinemeetingsread)** - Read online meetings
+
+- **[OnlineMeetingTranscript.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#onlinemeetingtranscriptreadall)** - Read meeting transcripts
+
+**Files permissions**
+
+- **[Files.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#filesread)** - Read user files
+
+- **[Files.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#filesreadall)** - Read all files user can access
+
+**Sites permissions**
+
+- **[Sites.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#sitesreadall)** - Read items in all site collections
+
+**Write permissions**
+
+Requested as part of the updated consent set; used only when write tools are enabled:
+
+- **[Mail.Send](https://learn.microsoft.com/en-us/graph/permissions-reference#mailsend)** - Send and forward email
+
+- **[Mail.ReadWrite](https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadwrite)** - Create, update, and delete drafts; move and label messages
+
+- **[Calendars.ReadWrite](https://learn.microsoft.com/en-us/graph/permissions-reference#calendarsreadwrite)** - Create, update, delete, and respond to calendar events
+
+- **[Files.ReadWrite.All](https://learn.microsoft.com/en-us/graph/permissions-reference#filesreadwriteall)** - Create, update, and delete files and folders in OneDrive and SharePoint
+
+- **[MailboxSettings.ReadWrite](https://learn.microsoft.com/en-us/graph/permissions-reference#mailboxsettingsreadwrite)** - Manage categories, inbox rules, and automatic replies
+
+- **[ChatMessage.Send](https://learn.microsoft.com/en-us/graph/permissions-reference#chatmessagesend)** - Send a Teams chat message on the user's behalf
+
+- **[ChannelMessage.Send](https://learn.microsoft.com/en-us/graph/permissions-reference#channelmessagesend)** - Post or reply in a Teams channel
+
+- **[Chat.Create](https://learn.microsoft.com/en-us/graph/permissions-reference#chatcreate)** - Start a new Teams chat on the user's behalf
+
+**Sensitivity label setup**
+
+Connecting a tenant for sensitivity labels is a separate sign-in for a Microsoft Entra administrator. It uses `openid`, `profile`, [`User.Read`](https://learn.microsoft.com/en-us/graph/permissions-reference#userread), and `SensitivityLabel.Read`, to check the administrator's role and read the tenant's list of labels. It doesn't read files or email. The connector's own label checks need no permissions beyond the ones in this list.
+
+### Current limitations
+
+- **Teams write access is limited to messaging**: Claude can send a chat message, post or reply in a channel, or start a new chat, but can't modify Teams settings, memberships, or permissions. All write tools require an admin to enable them.
+
+- **User-level access only**: Access with service principal authentication is not supported.
+
+- **Online Archive mailboxes aren't searched**: email search covers each user's primary mailbox, including its Archive folder, and any shared mailboxes they can access. It doesn't cover the separate Online Archive mailbox (also called the In-Place Archive), so messages that a retention policy has moved there won't appear in results.
+
+### Frequently asked questions
+
+**Can we test with a small pilot group before enterprise-wide rollout?**
+
+Yes. The recommended approach is to use app assignment to restrict who can use the connector:
+
+- Enable the connector (Team and Enterprise Owners enable it in organization settings; individual plan users can connect directly).
+
+- Microsoft Entra Admin completes pre-consent setup
+
+- Use Microsoft Entra Enterprise App assignment to restrict access to specific users or groups (e.g., assign only "IT Security Test Group" to the app).
+
+- Expand groups progressively for gradual deployment
+
+**How do we ensure no data leakage occurs between our organization and others in the multi-tenant environment?**
+
+Multi-tenant isolation ensures complete separation:
+
+- Server uses the common tenant configuration to accept tokens from any Microsoft Entra ID tenant
+
+- Each user's token contains their organization's tenant ID (tid claim) which is validated
+
+- Graph API tokens obtained through OBO are automatically scoped to the user and their tenant
+
+- Cross-tenant token access is prevented cryptographically by the design of Microsoft Graph’s OAuth 2.0 implementation.
+
+**What happens if someone tries to connect with a personal Microsoft account?**
+
+It depends on which option they choose:
+
+- **Work or school option:** Signing in with a personal account gives an authentication error.
+
+- **Personal account option:** On Free, Pro, Max, and Ultra plans, people can connect a personal account here. This option isn't shown on Team and Enterprise plans.
+
+Learn more about **[personal Microsoft accounts](connect-to-microsoft-365.md#h_cffabf2c6c)**.
+
+**Do you have audit logging for compliance?**
+
+Yes. All Graph API calls made by the connector are logged in your organization's Microsoft 365 audit log, which you can access through the M365 Compliance Center. These logs show the timestamp, user, operation performed, and resource accessed, with retention periods matching your Microsoft 365 audit policy. Additionally, Anthropic logs authentication and tool execution events. Content that label blocking refuses isn't recorded as a separate event in Claude's audit logs. For Enterprise organizations, connecting or disconnecting a Microsoft Entra tenant and changing blocked labels are recorded in your organization's audit logs.
+
+**Can we revoke access if we discover unauthorized usage?**
+
+There are multiple revocation methods:
+
+- **Individual:** Users disconnect via **Customize \> Connectors**
+
+- **Admin-level**: On Team and Enterprise plans, Owners disable the connector in Claude organization settings (all team members affected).
+
+- **Permission-level**: Revoke specific permissions in Microsoft Entra Admin Center
+
+- **Tenant-level**: Revoke all permissions in Microsoft Entra Admin Center
+
+------------------------------------------------------------------------
+
+## Personal Microsoft accounts
+
+On Free, Pro, Max, and Ultra plans, people can connect a personal Microsoft account, such as an Outlook.com, Hotmail, Live, or MSN account. This option isn't shown on Team and Enterprise plans. Learn more in **[Connect to Microsoft 365](connect-to-microsoft-365.md)**.
+
+- **Separate applications:** Personal accounts use their own Microsoft applications, which accept only personal accounts. Your tenant's applications and consent aren't involved.
+
+- **Consent:** Each person consents for their own account. There's no admin step, and Microsoft Entra controls such as Conditional Access and app assignment don't apply.
+
+- **Tools:** Personal accounts get the tools in Available capabilities, except the Teams tools, `chat_message_search`, `find_meeting_availability`, `outlook_find_available_time`, `outlook_create_filter`, `outlook_delete_filter`, and `outlook_set_vacation`. `read_resource` can't read Teams content, SharePoint sites or pages, or meeting transcripts. The `sharepoint_*` tools work on the person's own OneDrive, including shared items they've added to it, and don't use `Sites.Read.All`.
+
+- **Write tools:** There's no admin setting, so write tools are available once connected. Attribution, rate limits, and the attachment restriction still apply. The "Always allow" limits in Available capabilities don't apply to personal accounts.
+
+- **Permissions:** Personal accounts request these Microsoft Graph permissions: `User.Read`, `offline_access`, `Mail.Read`, `Mail.ReadWrite`, `Mail.Send`, `MailboxSettings.Read`, `MailboxSettings.ReadWrite`, `Calendars.Read`, `Calendars.ReadWrite`, `Files.Read.All`, `Files.ReadWrite.All`, and `People.Read`. Sign-in also requests `openid` and `email`, so Claude receives the account's email address.
+
+- **Terms:** On Free, Pro, Max, and Ultra plans, this connection falls under Anthropic's **[Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms)** and **[Privacy Policy](https://www.anthropic.com/legal/privacy)**.
+
+- **Access removal:** People disconnect in Customize \> Connectors and can remove the permission in their Microsoft account.
+
+- **Data handling:** The connector retrieves data on demand and doesn't cache file content. Your email and files stay in your Microsoft account, but content Claude retrieves becomes part of your chat. Credentials are encrypted and managed by Anthropic's backend infrastructure, and the connector doesn’t see or store passwords. Tool call results in stored chats are retained.
+
+------------------------------------------------------------------------
+
+## Certifications
+
+Anthropic has the following certifications:
+
+- SOC 2 Type II (annual audit)
+
+- ISO 27001 certified
+
+- DPA available on Team and Enterprise plans
+
+------------------------------------------------------------------------
+
+## Additional resources
+
+- **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-)**
+
+- **[Connect Claude to Microsoft 365](https://support.claude.com/en/articles/15183774)**
+
+- **[Overview of Microsoft Graph permissions: Delegated permissions](https://learn.microsoft.com/en-us/graph/permissions-overview?tabs=http#delegated-permissions)**
+
+- **[Microsoft 365 connector for Claude: architecture and data flows (Anthropic Trust Center)](https://trust.anthropic.com/resources?s=z7e632bdv3hjh3j4bufuzn&name=microsoft-365-connector-for-claude:-architecture-and-data-flows)**
+
+- **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**
+
+---
+
 ## Set up the Microsoft 365 connector | Claude Help Center
 
 Source: https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector
 Path: 14-Connectors/set-up-the-microsoft-365-connector.md
 
 # Set up the Microsoft 365 connector
-
-Updated today
 
 
 This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. You can also enable write tools, which let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
@@ -2829,7 +2821,7 @@ To limit which types of resources the integration can access, selectively revoke
 
 Once revoked, attempts to access a resource with that permission will return a "Failed to call tool" error.
 
-**Note:** Some Microsoft Graph permissions overlap, so revoking one doesn’t always remove the access. For example, `Files.Read.All` also covers files stored in SharePoint. For which permissions to revoke, see **[Granular permission revocation](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_9d69f35a46)** under Restrict access in the Microsoft 365 connector security guide.
+**Note:** Some Microsoft Graph permissions overlap, so revoking one doesn’t always remove the access. For example, `Files.Read.All` also covers files stored in SharePoint. For which permissions to revoke, see **[Granular permission revocation](microsoft-365-connector-security-guide.md#h_9d69f35a46)** under Restrict access in the Microsoft 365 connector security guide.
 
 Members can also individually turn off specific tools in their own Microsoft 365 settings to prevent Claude from trying to access a tool for which the permission has been revoked.
 
@@ -3029,7 +3021,7 @@ The Microsoft 365 connector searches SharePoint across the entire tenant using t
 
 - **Revocable access:** Members can disconnect their own integration through **[Customize \> Connectors](https://claude.ai/customize/connectors)**. Team and Enterprise plan Owners can also remove the connector for the entire organization in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**.
 
-For more detail, see the **[Microsoft 365 connector security guide](12684923.md)**.
+For more detail, see the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-)**.
 
 ------------------------------------------------------------------------
 
@@ -3123,17 +3115,17 @@ The error code tells you what kind of policy it is:
 
 - `AADSTS53003`: a policy set to block access. The Conditional Access tab tells you which one. If it's based on location, see the next section.
 
-- `AADSTS50076`: a policy required multi-factor authentication on a server-side request. Disconnecting and reconnecting Microsoft 365 clears it. If it keeps happening, see the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)**.
+- `AADSTS50076`: a policy required multi-factor authentication on a server-side request. Disconnecting and reconnecting Microsoft 365 clears it. If it keeps happening, see the **[Microsoft 365 connector security guide](microsoft-365-connector-security-guide.md)**.
 
 - `AADSTS50158`: a policy required an external security check, such as a third-party MFA provider or terms of use. The Conditional Access tab can show which policy required it.
 
-- `AADSTS53000`: a policy requires a compliant device. The similar code `AADSTS530003` means a policy requires a managed device. In both cases the member needs to reconnect from a device that meets the policy. Learn more in the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)**.
+- `AADSTS53000`: a policy requires a compliant device. The similar code `AADSTS530003` means a policy requires a managed device. In both cases the member needs to reconnect from a device that meets the policy. Learn more in the **[Microsoft 365 connector security guide](microsoft-365-connector-security-guide.md)**.
 
 **Exclude Anthropic’s IP ranges from sign-in frequency and location policies**
 
 Because the server-side requests come from Anthropic’s IP ranges, a policy that limits sign-ins to your own network, or that enforces a sign-in frequency, blocks them for every member. Excluding the two Claude applications from the policy isn’t enough on its own. We recommend excluding Anthropic’s IP ranges from the policy as well.
 
-**Note:** Don't use this exclusion for a device compliance policy. The server-side requests carry the device recorded when the member connected, so a device policy still applies to them, and excluding Anthropic’s IP ranges would turn the device check off for the connector. Members blocked by a device policy need to reconnect from a device that meets it. Learn more in the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)**.
+**Note:** Don't use this exclusion for a device compliance policy. The server-side requests carry the device recorded when the member connected, so a device policy still applies to them, and excluding Anthropic’s IP ranges would turn the device check off for the connector. Members blocked by a device policy need to reconnect from a device that meets it. Learn more in the **[Microsoft 365 connector security guide](microsoft-365-connector-security-guide.md)**.
 
 If the policy that blocked the request is a sign-in frequency or location policy:
 
@@ -3188,12 +3180,6 @@ The earlier Claude Code in Slack is retired. In a workspace that isn’t connect
 
 - **Team and Enterprise plans:** use [Claude Tag](https://claude.com/docs/claude-tag/overview) if it’s in your channel. If it isn’t, see [how to set it up](https://claude.com/docs/claude-tag/admins/setup-overview). To move a workspace from the earlier version, see [the migration guide](https://claude.com/docs/claude-tag/admins/migrate-from-earlier).
 - **Pro, Max, and Ultra plans:** Claude Tag isn’t available on individual plans. Start tasks in [Projects](../02-Claude-Code-CLI/claude-projects.md) if your account has them, or in [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md).
-
-
-JetBrains IDEs
-
-
-Claude Tag
 
 ---
 
@@ -3619,10 +3605,10 @@ Path: 14-Connectors/use-claude-in-google-docs-sheets-and-slides.md
 
 # Use Claude in Google Docs, Sheets, and Slides
 
-October 30, 2026
+Updated today
 
 
-Claude for Google Workspace adds a Claude sidebar to Google Docs, Google Sheets, and Google Slides. Claude reads the file you have open and edits it directly, so you can draft, analyze, restructure, and restyle without copying content back and forth.
+**[Claude for Google Workspace](https://workspace.google.com/marketplace/app/claude/12459801340)** adds a Claude sidebar to Google Docs, Google Sheets, and Google Slides. Claude reads the file you have open and edits it directly, so you can draft, analyze, restructure, and restyle without copying content back and forth.
 
 Claude for Google Workspace is available in beta for Pro, Max, Ultra, Team, and Enterprise plans. You also need a Google account that is allowed to install Google Workspace Marketplace apps.
 
@@ -3640,7 +3626,7 @@ With Claude for Google Workspace, you can:
 
 - Use the connectors your organization has already set up in Claude, from inside the sidebar.
 
-This is different from the **[Google Workspace connectors](https://support.claude.com/en/articles/10166901)** in Claude, which let Claude search and reference your Drive, Gmail, and Calendar while you chat at claude.ai. The extension works the other way around: Claude comes to the file you’re already in.
+This is different from the **[Google Workspace connectors](../13-Enterprise-Admin/use-google-workspace-connectors-claude-help-center.md)** in Claude, which let Claude search and reference your Drive, Gmail, and Calendar while you chat at claude.ai. The extension works the other way around: Claude comes to the file you’re already in.
 
 ## Quick start
 
@@ -3658,7 +3644,7 @@ If your organization already allows Marketplace apps, this takes about two minut
 
 5.  Then ask Claude something about the file. Try "Summarize this document in five bullets" or "What does column F calculate?"
 
-If the install button is greyed out or you see "This application is not allowed by your administrator,” your Google Workspace admin needs to allow or install Claude first. See **[Install for your organization](use-claude-in-google-docs-sheets-and-slides.md#h_2118c53c4b)** below.
+If the install button is greyed out or you see "This application is not allowed by your administrator,” your Google Workspace admin needs to allow or install Claude first. See **[Install for your organization](#h_2118c53c4b)** below.
 
 ## Install Claude for Google Workspace
 
@@ -3958,17 +3944,19 @@ Yes. See **[Claude for Microsoft 365](https://claude.com/claude-for-microsoft-36
 
 ## Use connectors to extend Claude's capabilities | Claude Help Center
 
-Source: https://support.claude.com/en/articles/11176164
-Path: 14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md
+Source: https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
+Path: 14-Connectors/use-connectors-to-extend-claude-s-capabilities.md
 
 # Use connectors to extend Claude's capabilities
+
+Updated today
 
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
 
 Web connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude Mobile (iOS and Android). Desktop extensions are available to all users on Claude Desktop.
 
-**Note:** Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to **[use Personal Finance in Claude](../15-Claude-AI-Features/use-personal-finance-with-claude.md)**.
+**Note:** Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to **[use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
 ## What are connectors?
 
@@ -4034,7 +4022,7 @@ To connect a service from the directory:
 
 Before members of Team and Enterprise plans can use connectors, an Owner or Primary Owner needs to enable them for the organization. Enabling a connector makes it available to your team, but it doesn't automatically grant anyone access. Each person still needs to authenticate individually before they can use it.
 
-**Note:** With Enterprise-managed auth, you authorize a connector once for your entire organization, and your team inherits access automatically on first login. Enterprise-managed auth is available in beta for Team and Enterprise plans on Claude. Learn about **[authorizing MCP connectors for your entire organization](https://support.claude.com/en/articles/15537633)**.
+**Note:** With auto-connect, you authorize a connector once for your entire organization, and your team inherits access automatically on first login. Auto-connect is available for Team and Enterprise plans on Claude. Learn about **[authorizing MCP connectors for your entire organization](https://support.claude.com/en/articles/15537633)**.
 
 1.  Navigate to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**.
 
@@ -4102,7 +4090,7 @@ On Team and Enterprise plans, file transfers with connectors (beta) are off unti
 
 2.  Under **File transfers**, turn on **File uploads to connectors**, **File downloads from connectors**, or both.
 
-Learn more about **[managing file transfers on Team and Enterprise plans](../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them-claude-help-center.md)**.
+Learn more about **[managing file transfers on Team and Enterprise plans](https://support.claude.com/en/articles/18534325)**.
 
 ------------------------------------------------------------------------
 
@@ -4144,7 +4132,7 @@ To manage your connected services:
 
 3.  For each service, you can disconnect it, modify connection settings, or review permissions and access levels.
 
-To have Claude ask before each use of a specific connector tool in chat and Cowork, see **[Have Claude always ask before using a connector tool](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_b24dec5b5a)**.
+To have Claude ask before each use of a specific connector tool in chat and Cowork, see **[Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a)**.
 
 ------------------------------------------------------------------------
 
@@ -4224,10 +4212,140 @@ To resolve this, you can allowlist Anthropic's IP ranges in your firewall to cre
 
 ---
 
+## Work with Claude Tag - Claude.ai Documentation
+
+Source: https://support.claude.com/en/articles/12461605-using-claude-in-slack
+Path: 14-Connectors/using-claude-in-slack.md
+
+# Work with Claude Tag
+
+Open in Claude
+
+Claude Tag puts Claude in your Slack channels with admin-governed access. See what to hand it, how setup works, and where to start as an admin or end user.
+
+Open in Claude
+
+Public Beta
+
+Tag @Claude in. Get results back in the thread.
+
+Anyone in a Slack channel can tag Claude into a problem and hand it work: reproduce a bug and open a pull request, turn a decision thread into a doc, assemble the state of a project. It posts a checklist in the thread as it goes, and the whole exchange stays visible to the channel.
+
+[I’m setting it up →](https://support.claude.com/docs/claude-tag/admins/setup-overview)[Use it in your channel ↓](#put-claude-tag-to-work)
+
+\# platform-eng38 members
+
+D
+
+Dana2:14 PM
+
+checkout has felt slow all morning — anyone else seeing it?
+
+L
+
+Leo2:15 PM
+
+same. @Claude can you investigate? Compare latency against this morning’s deploy and find what’s causing it.
+
+ClaudeAPP2:15 PM
+
+On it. I’ll compare latency before and after the deploy, track down the cause, and report back here.
+
+Done: Pulled p99 latency from DatadogDone: Diffed deploy 4f2c1 against mainDone: Reproduced the slow query locallyIn progress: Opening a pull request with the fix…
+
+## [](#plans-that-include-claude-tag)Plans that include Claude Tag
+
+Claude Tag is available on Team and Enterprise plans, on Anthropic’s first-party service. It isn’t available on individual plans (Free, Pro, Max, or Ultra), or for third-party deployments. To use it, your organization pairs its Slack workspace with its Claude organization; see [the setup overview](https://support.claude.com/docs/claude-tag/admins/setup-overview) for the full prerequisites. If you’re choosing between Claude products for Slack-shaped work, [how Claude Tag differs from Cowork and Claude Code](https://support.claude.com/docs/claude-tag/concepts/how-it-works#how-claude-tag-differs-from-cowork-and-claude-code) compares them directly: team work in shared channels is Claude Tag; personal work on your own files is Cowork or Claude Code.
+
+### [](#who-needs-a-claude-seat)Who needs a Claude seat
+
+Slack users don’t each need a Claude seat to work with Claude in channels.
+
+- **In channels**: by default, anyone in the paired Slack workspace can tag `@Claude` in a channel, and an Owner can [restrict who can use Claude](https://support.claude.com/docs/claude-tag/admins/restrict-access#restrict-who-can-use-claude) to people in your Claude organization or, on Enterprise, to specific roles. Channel work bills by usage to your organization’s usage balance, under a [spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) an Owner sets.
+- **In group DMs**: the same restriction on who can use Claude applies, and the work bills to your organization’s usage balance. See [Group DMs](https://support.claude.com/docs/claude-tag/admins/restrict-access#group-dms).
+- **In one-to-one DMs**: a DM from a member who has connected a Claude account runs on that account and bills to that person’s seat. For the DM to work, that person needs either a seat that includes Claude Code or, on the Enterprise plan, Cowork access on a **Standard** seat or a usage-based **Chat** seat. A [DM from a member who hasn’t connected a Claude account](https://support.claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account) can bill to your organization for a limited time.
+
+## [](#where-claude-tag-runs)Where Claude Tag runs
+
+Claude Tag works in Slack. You interact with it by writing in a Slack channel, thread, or direct message, and it replies there. Mention `@Claude` in a channel to guarantee it picks the message up. When Claude works on a task, it runs in an ephemeral sandbox, not on your computer. The sandbox is created when a conversation starts, holds any code or files Claude is working with, and is discarded when the conversation goes idle. See [how Claude Tag works](https://support.claude.com/docs/claude-tag/concepts/how-it-works) for the full lifecycle. You extend what Claude can reach, like your repositories, ticketing systems, data warehouses, and custom tools, through [Claude Tag connectors](https://support.claude.com/docs/claude-tag/admins/add-connections), [plugins, and skills](https://support.claude.com/docs/claude-tag/admins/customize). An Owner or a [Claude Tag admin](https://support.claude.com/docs/claude-tag/admins/restrict-access#delegate-claude-tag-administration) configures these for all of Slack, for one workspace, or for one channel. Members’ own claude.ai connectors are separate from that configuration; Claude can use them in a channel for the member’s own requests, as [personal connectors in channels](https://support.claude.com/docs/claude-tag/concepts/personal-connectors) describes.
+
+[For administratorsSet up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview)
+
+[Where do I start?Pair your Slack workspace, launch, and test that it works](https://support.claude.com/docs/claude-tag/admins/setup-overview)[What can Claude Tag access?How admins set access per channel, and where credentials are stored](https://support.claude.com/docs/claude-tag/concepts/agent-identity)[How do I connect each service?Credential types, allowed hosts, and what each connection lets Claude reach](https://support.claude.com/docs/claude-tag/admins/add-connections)
+
+[For end usersPut Claude Tag to work](#put-claude-tag-to-work)
+
+[How do I hand Claude Tag a task?Mention Claude in any channel it’s in, with nothing to install](https://support.claude.com/docs/claude-tag/users/getting-started)[What is Claude Tag good at?Use cases for coding, data, incidents, and go-to-market](https://support.claude.com/docs/claude-tag/users/use-cases)[How do I get good results?Good habits for scoping and reviewing work](https://support.claude.com/docs/claude-tag/users/good-habits)[What does Claude Tag remember?Channel memory, what’s shared across the workspace, and who can see what](https://support.claude.com/docs/claude-tag/users/memory)[Can Claude Tag run tasks on a schedule?Scheduled jobs, channel watching, and triggers](https://support.claude.com/docs/claude-tag/users/proactivity)
+
+## [](#billing-and-spend-limits)Billing and spend limits
+
+Adding Claude to Slack doesn’t add a per-seat charge. Channel, thread, and group DM work is billed by usage instead: it draws from a **usage balance**, an amount in your organization’s billing currency that an Owner funds. A [spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) caps how much of that balance Claude Tag can use each billing period. One-to-one direct messages from members who have connected a Claude account don’t draw from this balance. Such a DM runs on the sender’s own claude.ai account and follows that seat’s usual usage limits, so the organization spend limit doesn’t apply to it. A [DM from a member who hasn’t connected a Claude account](https://support.claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account) can draw from this balance. To learn what your team’s usage costs, run a pilot with a spend limit set and watch the per-channel breakdown on the [usage page in your admin settings](https://claude.ai/admin-settings/usage/claude-tag). [Set a spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) covers how to fund the balance on each plan, set the limit, and what happens when usage reaches it.
+
+For end users
+
+## [](#put-claude-tag-to-work)Put Claude Tag to work
+
+If Claude Tag is in your channel, you can use it now. (If it isn’t there yet, an Owner in your Claude organization runs setup: see [Set up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview).) Anyone in the channel can hand it work, and channel work bills to the organization, not to you. What it can reach starts with the channel you’re in. The fastest way to find out is to ask it: `@Claude what can you access from this channel?` Or, if you’re signed in to your Claude organization, click **Configure** in the footer of a Claude reply in the channel to see its [connections](https://support.claude.com/docs/claude-tag/concepts/glossary#connection), the external services an admin has connected for that channel. Replies in org-shared channels have no Configure link. For your own requests, Claude can also [use the connectors on your claude.ai account](https://support.claude.com/docs/claude-tag/concepts/personal-connectors), after you allow it. In a one-to-one DM, Claude runs on your own claude.ai account instead of a channel’s setup. An Owner can turn off DMs for the whole organization; see [Allow or disable direct messages](https://support.claude.com/docs/claude-tag/admins/restrict-access#allow-or-disable-direct-messages).
+
+### [](#common-uses)Common uses
+
+Each link opens a guide with the prompts to paste and the connections the task needs.
+
+- [Watch monitors and alerts](https://support.claude.com/docs/claude-tag/users/use-cases/watch-monitors): scheduled dashboard checks, and alerts investigated as they arrive. Needs a monitoring connection like Datadog, Sentry, or PagerDuty.
+- [Triage requests](https://support.claude.com/docs/claude-tag/users/use-cases/triage-requests): an intake channel where Claude answers what it can, flags duplicates, and routes the rest. Works on Slack content alone.
+- [Find answers in your docs](https://support.claude.com/docs/claude-tag/users/use-cases/find-answers): policy and runbook questions answered with the source. Needs a docs connection like Google Drive, Notion, or Confluence.
+- [Answer data questions](https://support.claude.com/docs/claude-tag/users/use-cases/answer-data-questions): a plain-language question becomes a warehouse query and a chart. Needs a data warehouse connection.
+- [Track projects and chase approvals](https://support.claude.com/docs/claude-tag/users/use-cases/track-projects): standing status digests and follow-ups that run until an approval lands
+- [Turn threads into docs and tickets](https://support.claude.com/docs/claude-tag/users/use-cases/create-artifacts): a settled discussion becomes the decision doc, the customer reply, or the filed tickets
+- [Fix bugs](https://support.claude.com/docs/claude-tag/users/use-cases/fix-bugs): a bug reported in the channel comes back as a draft pull request. Needs GitHub.
+- [Work from your own channel](https://support.claude.com/docs/claude-tag/users/use-cases/your-own-channel): scratch questions, digests of channels you don’t follow, and follow-ups on what you said you’d do
+
+[Get started](https://support.claude.com/docs/claude-tag/users/getting-started) covers your first message, what you see while Claude works, and how to shape Claude’s behavior in your channel.
+
+For administrators
+
+## [](#set-claude-tag-up-once-for-everyone)Set Claude Tag up once for everyone
+
+You set up Claude Tag once, at [`claude.ai/admin-settings/claude-tag`](https://claude.ai/admin-settings/claude-tag), and you must be an Owner in your Claude organization to do it. The setup page at that URL walks you through it:
+
+- **Pair your Slack workspace**: send `@Claude connect` in Slack to get a pairing code, then enter it on the setup page.
+- **Set a monthly spend limit, add Claude to channels, and launch**.
+
+Once you launch, everyone in a channel Claude is in can use Claude Tag immediately, with no per-user setup. Claude Tag starts with no access of its own to your external systems. After you launch, you connect the services Claude will work in, such as your issue tracker or data warehouse, and grant repositories to the Claude GitHub App. Members can also let Claude use their own [personal connectors](https://support.claude.com/docs/claude-tag/concepts/personal-connectors) for their requests. [Set up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview) walks through setup and connecting tools, with what to have ready, what each choice means, and how to verify Claude Tag works once you launch.
+
+Security review
+
+[Security and data handling](https://support.claude.com/docs/claude-tag/concepts/security-and-data)
+
+The security model, what admins can and can’t restrict, audit trails, and network requirements.
+
+## [](#where-to-start-with-claude-tag)Where to start with Claude Tag
+
+## Set up Claude Tag
+
+Admins: pair your Slack workspace and launch
+
+## Hand Claude Tag your first task
+
+It’s already in your channel: send your first message
+
+## How Claude Tag works
+
+The session model, what it can read, and how memory follows places
+
+## Use case library
+
+Prompts to paste, by team and connection
+
+
+How Claude Tag works
+
+---
+
 ## Use interactive connectors in Claude | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13454812-use-interactive-connectors-in-claude
-Path: 14-Connectors/use-interactive-connectors-in-claude.md
+Source: https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude
+Path: 14-Connectors/using-interactive-connectors-in-claude.md
 
 # Use interactive connectors in Claude
 
@@ -4244,7 +4362,7 @@ Some interactive connectors can also open a tool’s site in Claude. You can mak
 
 Claude can also generate its own custom visuals—diagrams, charts, and simple interactive elements built from scratch for your question. When a connected service offers an interactive interface that handles your request, like an MCP app, Claude will use it. Custom visuals fill the gaps when no connector interface fits what you’re asking for.
 
-For more on Claude-generated visuals, see **[Custom visuals in chat](https://support.claude.com/en/articles/13979539-custom-visuals-in-chat)**.
+For more on Claude-generated visuals, see **[Custom visuals in chat](../15-Claude-AI-Features/custom-visuals-in-chat.md)**.
 
 ------------------------------------------------------------------------
 
@@ -4371,136 +4489,6 @@ No. Purchases through a connector's in-chat views aren't supported.
 ## I'm a developer. Where can I learn about building MCP Apps?
 
 MCP Apps is the open-source extension to the Model Context Protocol that powers interactive apps. If you are building your own interactive connector, note that it must meet additional design, security, and testing requirements. For details, see **[Submitting to the Connectors Directory](https://claude.com/docs/connectors/building/submission)** on Claude Docs.
-
----
-
-## Work with Claude Tag - Claude.ai Documentation
-
-Source: https://support.claude.com/en/articles/12461605-using-claude-in-slack
-Path: 14-Connectors/using-claude-in-slack.md
-
-# Work with Claude Tag
-
-Copy pageCopy page
-
-Claude Tag puts Claude in your Slack channels with admin-governed access. See what to hand it, how setup works, and where to start as an admin or end user.
-
-Copy pageCopy page
-
-Public Beta
-
-Tag @Claude in. Get results back in the thread.
-
-Anyone in a Slack channel can tag Claude into a problem and hand it work: reproduce a bug and open a pull request, turn a decision thread into a doc, assemble the state of a project. It posts a checklist in the thread as it goes, and the whole exchange stays visible to the channel.
-
-[I’m setting it up →](https://support.claude.com/docs/claude-tag/admins/setup-overview)[Use it in your channel ↓](#put-claude-tag-to-work)
-
-\# platform-eng38 members
-
-D
-
-Dana2:14 PM
-
-checkout has felt slow all morning — anyone else seeing it?
-
-L
-
-Leo2:15 PM
-
-same. @Claude can you investigate? Compare latency against this morning’s deploy and find what’s causing it.
-
-ClaudeAPP2:15 PM
-
-On it. I’ll compare latency before and after the deploy, track down the cause, and report back here.
-
-Done: Pulled p99 latency from DatadogDone: Diffed deploy 4f2c1 against mainDone: Reproduced the slow query locallyIn progress: Opening a pull request with the fix…
-
-## [](#plans-that-include-claude-tag)Plans that include Claude Tag
-
-Claude Tag is available on Team and Enterprise plans, on Anthropic’s first-party service. It isn’t available on individual plans (Free, Pro, Max, or Ultra), or for third-party deployments. To use it, your organization pairs its Slack workspace with its Claude organization; see [the setup overview](https://support.claude.com/docs/claude-tag/admins/setup-overview) for the full prerequisites. If you’re choosing between Claude products for Slack-shaped work, [how Claude Tag differs from Cowork and Claude Code](https://support.claude.com/docs/claude-tag/concepts/how-it-works#how-claude-tag-differs-from-cowork-and-claude-code) compares them directly: team work in shared channels is Claude Tag; personal work on your own files is Cowork or Claude Code.
-
-### [](#who-needs-a-claude-seat)Who needs a Claude seat
-
-Slack users don’t each need a Claude seat to work with Claude in channels.
-
-- **In channels**: by default, anyone in the paired Slack workspace can tag `@Claude` in a channel, and an Owner can [restrict who can use Claude](https://support.claude.com/docs/claude-tag/admins/restrict-access#restrict-who-can-use-claude) to people in your Claude organization or, on Enterprise, to specific roles. Channel work bills by usage to your organization’s usage balance, under a [spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) an Owner sets.
-- **In group DMs**: the same restriction on who can use Claude applies, and the work bills to your organization’s usage balance. See [Group DMs](https://support.claude.com/docs/claude-tag/admins/restrict-access#group-dms).
-- **In one-to-one DMs**: a DM from a member who has connected a Claude account runs on that account and bills to that person’s seat. For the DM to work, that person needs either a seat that includes Claude Code or, on the Enterprise plan, Cowork access on a **Standard** seat or a usage-based **Chat** seat. A [DM from a member who hasn’t connected a Claude account](https://support.claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account) can bill to your organization for a limited time.
-
-## [](#where-claude-tag-runs)Where Claude Tag runs
-
-Claude Tag works in Slack. You interact with it by writing in a Slack channel, thread, or direct message, and it replies there. Mention `@Claude` in a channel to guarantee it picks the message up. When Claude works on a task, it runs in an ephemeral sandbox, not on your computer. The sandbox is created when a conversation starts, holds any code or files Claude is working with, and is discarded when the conversation goes idle. See [how Claude Tag works](https://support.claude.com/docs/claude-tag/concepts/how-it-works) for the full lifecycle. You extend what Claude can reach, like your repositories, ticketing systems, data warehouses, and custom tools, through [Claude Tag connectors](https://support.claude.com/docs/claude-tag/admins/add-connections), [plugins, and skills](https://support.claude.com/docs/claude-tag/admins/customize). An Owner or a [Claude Tag admin](https://support.claude.com/docs/claude-tag/admins/restrict-access#delegate-claude-tag-administration) configures these for all of Slack, for one workspace, or for one channel. Members’ own claude.ai connectors are separate from that configuration; Claude can use them in a channel for the member’s own requests, as [personal connectors in channels](https://support.claude.com/docs/claude-tag/concepts/personal-connectors) describes.
-
-[For administratorsSet up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview)
-
-[Where do I start?Pair your Slack workspace, launch, and test that it works](https://support.claude.com/docs/claude-tag/admins/setup-overview)[What can Claude Tag access?How admins set access per channel, and where credentials are stored](https://support.claude.com/docs/claude-tag/concepts/agent-identity)[How do I connect each service?Credential types, allowed hosts, and what each connection lets Claude reach](https://support.claude.com/docs/claude-tag/admins/add-connections)
-
-[For end usersPut Claude Tag to work](#put-claude-tag-to-work)
-
-[How do I hand Claude Tag a task?Mention Claude in any channel it’s in, with nothing to install](https://support.claude.com/docs/claude-tag/users/getting-started)[What is Claude Tag good at?Use cases for coding, data, incidents, and go-to-market](https://support.claude.com/docs/claude-tag/users/use-cases)[How do I get good results?Good habits for scoping and reviewing work](https://support.claude.com/docs/claude-tag/users/good-habits)[What does Claude Tag remember?Channel memory, what’s shared across the workspace, and who can see what](https://support.claude.com/docs/claude-tag/users/memory)[Can Claude Tag run tasks on a schedule?Scheduled jobs, channel watching, and triggers](https://support.claude.com/docs/claude-tag/users/proactivity)
-
-## [](#billing-and-spend-limits)Billing and spend limits
-
-Adding Claude to Slack doesn’t add a per-seat charge. Channel, thread, and group DM work is billed by usage instead: it draws from a **usage balance**, an amount in your organization’s billing currency that an Owner funds. A [spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) caps how much of that balance Claude Tag can use each billing period. One-to-one direct messages from members who have connected a Claude account don’t draw from this balance. Such a DM runs on the sender’s own claude.ai account and follows that seat’s usual usage limits, so the organization spend limit doesn’t apply to it. A [DM from a member who hasn’t connected a Claude account](https://support.claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account) can draw from this balance. To learn what your team’s usage costs, run a pilot with a spend limit set and watch the per-channel breakdown on the [usage page in your admin settings](https://claude.ai/admin-settings/usage/claude-tag). [Set a spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) covers how to fund the balance on each plan, set the limit, and what happens when usage reaches it.
-
-For end users
-
-## [](#put-claude-tag-to-work)Put Claude Tag to work
-
-If Claude Tag is in your channel, you can use it now. (If it isn’t there yet, an Owner in your Claude organization runs setup: see [Set up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview).) Anyone in the channel can hand it work, and channel work bills to the organization, not to you. What it can reach starts with the channel you’re in. The fastest way to find out is to ask it: `@Claude what can you access from this channel?` Or, if you’re signed in to your Claude organization, click **Configure** in the footer of a Claude reply in the channel to see its [connections](https://support.claude.com/docs/claude-tag/concepts/glossary#connection), the external services an admin has connected for that channel. Replies in org-shared channels have no Configure link. For your own requests, Claude can also [use the connectors on your claude.ai account](https://support.claude.com/docs/claude-tag/concepts/personal-connectors), after you allow it. In a one-to-one DM, Claude runs on your own claude.ai account instead of a channel’s setup. An Owner can turn off DMs for the whole organization; see [Allow or disable direct messages](https://support.claude.com/docs/claude-tag/admins/restrict-access#allow-or-disable-direct-messages).
-
-### [](#common-uses)Common uses
-
-Each link opens a guide with the prompts to paste and the connections the task needs.
-
-- [Watch monitors and alerts](https://support.claude.com/docs/claude-tag/users/use-cases/watch-monitors): scheduled dashboard checks, and alerts investigated as they arrive. Needs a monitoring connection like Datadog, Sentry, or PagerDuty.
-- [Triage requests](https://support.claude.com/docs/claude-tag/users/use-cases/triage-requests): an intake channel where Claude answers what it can, flags duplicates, and routes the rest. Works on Slack content alone.
-- [Find answers in your docs](https://support.claude.com/docs/claude-tag/users/use-cases/find-answers): policy and runbook questions answered with the source. Needs a docs connection like Google Drive, Notion, or Confluence.
-- [Answer data questions](https://support.claude.com/docs/claude-tag/users/use-cases/answer-data-questions): a plain-language question becomes a warehouse query and a chart. Needs a data warehouse connection.
-- [Track projects and chase approvals](https://support.claude.com/docs/claude-tag/users/use-cases/track-projects): standing status digests and follow-ups that run until an approval lands
-- [Turn threads into docs and tickets](https://support.claude.com/docs/claude-tag/users/use-cases/create-artifacts): a settled discussion becomes the decision doc, the customer reply, or the filed tickets
-- [Fix bugs](https://support.claude.com/docs/claude-tag/users/use-cases/fix-bugs): a bug reported in the channel comes back as a draft pull request. Needs GitHub.
-- [Work from your own channel](https://support.claude.com/docs/claude-tag/users/use-cases/your-own-channel): scratch questions, digests of channels you don’t follow, and follow-ups on what you said you’d do
-
-[Get started](https://support.claude.com/docs/claude-tag/users/getting-started) covers your first message, what you see while Claude works, and how to shape Claude’s behavior in your channel.
-
-For administrators
-
-## [](#set-claude-tag-up-once-for-everyone)Set Claude Tag up once for everyone
-
-You set up Claude Tag once, at [`claude.ai/admin-settings/claude-tag`](https://claude.ai/admin-settings/claude-tag), and you must be an Owner in your Claude organization to do it. The setup page at that URL walks you through it:
-
-- **Pair your Slack workspace**: send `@Claude connect` in Slack to get a pairing code, then enter it on the setup page.
-- **Set a monthly spend limit, add Claude to channels, and launch**.
-
-Once you launch, everyone in a channel Claude is in can use Claude Tag immediately, with no per-user setup. Claude Tag starts with no access of its own to your external systems. After you launch, you connect the services Claude will work in, such as your issue tracker or data warehouse, and grant repositories to the Claude GitHub App. Members can also let Claude use their own [personal connectors](https://support.claude.com/docs/claude-tag/concepts/personal-connectors) for their requests. [Set up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview) walks through setup and connecting tools, with what to have ready, what each choice means, and how to verify Claude Tag works once you launch.
-
-Security review
-
-[Security and data handling](https://support.claude.com/docs/claude-tag/concepts/security-and-data)
-
-The security model, what admins can and can’t restrict, audit trails, and network requirements.
-
-## [](#where-to-start-with-claude-tag)Where to start with Claude Tag
-
-## Set up Claude Tag
-
-Admins: pair your Slack workspace and launch
-
-## Hand Claude Tag your first task
-
-It’s already in your channel: send your first message
-
-## How Claude Tag works
-
-The session model, what it can read, and how memory follows places
-
-## Use case library
-
-Prompts to paste, by team and connection
-
-
-How Claude Tag works
 
 ---
 
@@ -4939,7 +4927,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources
@@ -5075,7 +5063,7 @@ Connect Claude to Benevity's database of nonprofits to discover and research cha
 
 The Benevity connector gives Claude access to a database of nonprofit organizations. Search by cause, location, or keyword, and get detailed profiles including mission statements, program descriptions, and geographic focus.
 
-The Benevity integration relies on Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+The Benevity integration relies on Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
 
 ## What this connector provides[](#what-this-connector-provides)
 
@@ -5175,7 +5163,7 @@ Set up and use the BioRender integration with Claude to search scientific figure
 
 The BioRender integration searches BioRender’s scientific template library, finds your own BioRender files, and drafts new figures from a description. This article explains how to set up and use the BioRender integration with Claude to accelerate scientific content creation.
 
-The BioRender integration relies upon Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+The BioRender integration relies upon Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
 
 ## What this integration provides[](#what-this-integration-provides)
 
@@ -5270,7 +5258,7 @@ Connect Claude to Raiser's Edge NXT to access donor records, gift history, event
 
 The Blackbaud connector gives Claude secure access to your Raiser's Edge NXT fundraising data. Look up donor profiles, review gift history, search events, and draft personalized communications through natural language.
 
-The Blackbaud integration relies on Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+The Blackbaud integration relies on Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
 
 ## What this connector provides[](#what-this-connector-provides)
 
@@ -5387,7 +5375,7 @@ Connect Claude to Candid's database of nonprofits and foundations for organizati
 
 The Candid connector gives Claude access to comprehensive nonprofit and philanthropic data, including profiles of nonprofits and foundations, expert knowledge resources, and the Philanthropy Classification System taxonomy.
 
-The Candid integration relies on Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+The Candid integration relies on Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
 
 *Note: This connector is currently in beta with core functionality available.*
 
@@ -5534,12 +5522,10 @@ Path: 14-Connectors/using-the-github-integration.md
 
 # Use the GitHub integration
 
-Updated today
-
 
 Connect your GitHub repositories directly to Claude to provide comprehensive context for your software development tasks. You can easily add repositories by selecting them from a list, helping Claude better understand and assist with your codebase.
 
-For more information on enabling GitHub within your account, see **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
+For more information on enabling GitHub within your account, see **[Use connectors to extend Claude's capabilities](use-connectors-to-extend-claude-s-capabilities.md)**.
 
 ## How to add GitHub repositories
 
@@ -6082,7 +6068,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources
@@ -6203,7 +6189,7 @@ Set up and use Claude's PubMed integration for access to millions of biomedical 
 
 The PubMed integration provides access to millions of biomedical research articles and clinical studies, allowing Claude to access abstracts and full papers to clarify experimental approaches, identify key findings, determine novelty and applicability, and surface specific papers for deeper exploration. This article explains how to set up and use the PubMed integration with Claude to accelerate your research workflows.
 
-The PubMed integration relies upon Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+The PubMed integration relies upon Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
 
 ## What this integration provides[](#what-this-integration-provides)
 
@@ -6488,7 +6474,7 @@ Set up and use the Wiley Scholar Gateway integration with Claude for access to m
 
 The Scholar Gateway by Wiley integration provides authenticated access to the most relevant snippets of scientific research papers to utilize within Claude. This article explains how to set up and use the Scholar Gateway integration with Claude to accelerate your research workflows.
 
-The Scholar Gateway integration relies upon Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+The Scholar Gateway integration relies upon Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
 
 ## What this integration provides[](#what-this-integration-provides)
 
@@ -6562,7 +6548,7 @@ Set up and use the Synapse.org integration with Claude to discover biomedical da
 
 The Synapse.org integration by Sage Bionetworks allows researchers to discover biomedical data across all of Synapse, see the structure of projects, and retrieve information on their data assets for authorized users. This article explains how to set up and use the Synapse.org integration with Claude to advance your research and analysis workflows.
 
-The Synapse.org integration relies upon Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+The Synapse.org integration relies upon Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
 
 ## What this integration provides[](#what-this-integration-provides)
 

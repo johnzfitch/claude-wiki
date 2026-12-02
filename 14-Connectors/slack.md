@@ -2,8 +2,8 @@
 title: "Claude Code in Slack - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/slack"
 category: "14-Connectors"
-fetched_at: "2026-11-25T06:24:32Z"
-last_modified: "Wed, 25 Nov 2026 06:20:02 GMT"
+fetched_at: "2026-12-02T06:24:42Z"
+last_modified: "Wed, 02 Dec 2026 05:07:43 GMT"
 tags: ["claude-code", "connectors", "slack"]
 ---
 
@@ -19,9 +19,3 @@ The earlier Claude Code in Slack is retired. In a workspace that isn’t connect
 
 - **Team and Enterprise plans:** use [Claude Tag](https://claude.com/docs/claude-tag/overview) if it’s in your channel. If it isn’t, see [how to set it up](https://claude.com/docs/claude-tag/admins/setup-overview). To move a workspace from the earlier version, see [the migration guide](https://claude.com/docs/claude-tag/admins/migrate-from-earlier).
 - **Pro, Max, and Ultra plans:** Claude Tag isn’t available on individual plans. Start tasks in [Projects](../02-Claude-Code-CLI/claude-projects.md) if your account has them, or in [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md).
-
-
-JetBrains IDEs
-
-
-Claude Tag

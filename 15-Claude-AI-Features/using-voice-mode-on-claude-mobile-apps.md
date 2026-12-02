@@ -2,16 +2,18 @@
 title: "Use voice mode | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11101966-using-voice-mode-on-claude-mobile-apps"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:25:52Z"
+fetched_at: "2026-12-02T06:25:47Z"
 tags: ["claude-ai"]
 ---
 
 # Use voice mode
 
+Updated today
+
 
 Voice mode allows you to have complete spoken conversations with Claude. Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.
 
-Voice mode is a beta feature available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone.
+Voice mode is available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone. You can also talk with Claude from your Apple Watch. Learn more about **[Claude for Apple Watch](use-claude-for-apple-watch-claude-help-center.md)**.
 
 ## What is voice mode?
 
@@ -45,8 +47,7 @@ Voice mode transforms how you interact with Claude by:
 
 1.  Open the Claude app on your device.
 
-2.  Tap the voice mode icon (sound wave symbol next to the microphone icon) in the text input field:
-
+2.  Tap the voice mode icon (sound wave symbol next to the microphone icon) in the text input field.
 
 3.  Choose a voice to personalize your experience.
 
@@ -141,7 +142,7 @@ Voice mode has been developed with safety as a top priority. Several safeguards 
 
 By default, we don't keep the audio from your voice conversations. Your speech is converted to text, the recording is deleted, and the transcript is saved in your chat history.
 
-On Free, Pro, Max, and Ultra plans, you can choose to share your voice recordings to help us improve voice mode and dictation. Learn more in **[Share your voice recordings with Anthropic](share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
+On Free, Pro, Max, and Ultra plans, you can choose to share your voice recordings to help us improve voice mode and dictation. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
 
 ------------------------------------------------------------------------
 
@@ -183,7 +184,7 @@ On Free, Pro, Max, and Ultra plans, you can choose to share your voice recording
 
 ### Will my voice conversations be saved?
 
-Yes, as text. The transcript is saved in your chat history just like a typed chat. The audio itself isn't kept unless you choose to share it. Learn more in **[Share your voice recordings with Anthropic](share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
+Yes, as text. The transcript is saved in your chat history just like a typed chat. The audio itself isn't kept unless you choose to share it. On Apple Watch, your iPhone sharing choice applies. With "Ask each time," the watch doesn't ask, so nothing is shared, and any recording is typically deleted within two days. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
 
 ### What's the difference between dictation and voice mode?
 

@@ -20,7 +20,7 @@ Start self-hosted Claude Managed Agents on one machine with Docker Compose and r
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](platform-claude-com-playground.md) and switch to that organization. Then reload this page.
 
 In this quickstart, you start self-hosted Claude Managed Agents on one machine with Docker Compose. The Compose stack is the server, its PostgreSQL database, and a set of workers that run each session in a sandbox container of its own. You then chat with an agent from your terminal and confirm that its tool calls ran in a sandbox container. You can then open the session in the [console on your server](managed-agents-self-hosted-console.md).
 
@@ -43,7 +43,7 @@ Run in
 ## Prerequisites
 
 - **The release archive:** To request access to the download, contact your Anthropic account team. If your organization already has access, follow the note at the top of this page.
-- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](playground.md).
+- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](platform-claude-com-playground.md).
 - **Docker:** The [latest version of Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin (`docker compose`, not the older `docker-compose`).
 - **A host with at least two CPUs:** x86-64 or Arm. On a smaller host, set `CMA_SANDBOX_CPUS` to its CPU count when you create `.env`.
 - **Network access on first start:** The first build pulls from Docker Hub, the Alpine package repositories, and GitHub releases.

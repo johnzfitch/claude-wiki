@@ -2,7 +2,7 @@
 title: "Anthropic commits $10 million to Canadian AI research \\ Anthropic"
 source_url: "https://www.anthropic.com/news/canadian-ai-research"
 category: "19-Reference"
-fetched_at: "2026-11-17T06:25:16Z"
+fetched_at: "2026-12-02T06:26:38Z"
 tags: ["news-research", "search"]
 ---
 

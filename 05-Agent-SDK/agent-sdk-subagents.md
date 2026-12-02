@@ -2,8 +2,8 @@
 title: "Subagents in the SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/subagents"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-20T06:23:57Z"
-last_modified: "Fri, 20 Nov 2026 03:34:43 GMT"
+fetched_at: "2026-12-02T06:25:01Z"
+last_modified: "Wed, 02 Dec 2026 05:10:10 GMT"
 tags: ["agents", "claude-code", "sdk", "subagents"]
 ---
 
@@ -184,12 +184,12 @@ Focus on:
 |:---|:---|:---|:---|
 | `description` | `string` | Yes | Natural language description of when to use this agent |
 | `prompt` | `string` | Yes | The agent’s system prompt defining its role and behavior |
-| `tools` | `string[]` | No | Array of allowed tool names; listing one doesn’t [pre-approve](agent-sdk-permissions.md#allow-and-deny-rules) it. If omitted, inherits every [tool available to subagents](../09-Agents-Patterns/sub-agents.md#available-tools) |
+| `tools` | `string[]` | No | Array of tool names available to this agent; listing one doesn’t [pre-approve](agent-sdk-permissions.md#allow-and-deny-rules) it. If omitted, inherits every [tool available to subagents](../09-Agents-Patterns/sub-agents.md#available-tools) |
 | `disallowedTools` | `string[]` | No | Array of tool names to remove from the agent’s tool set. MCP server-level patterns are also accepted: `mcp__server` or `mcp__server__*` removes every tool from that server, and `mcp__*` removes every MCP tool from any server |
 | `model` | `string` | No | Model override for this agent. Accepts an alias such as `'fable'`, `'opus'`, `'sonnet'`, `'haiku'`, `'inherit'`, or a full model ID. `'inherit'` uses the model of the agent that spawned this one. When you omit `model`, Claude Code picks the model in the [subagent model order](../09-Agents-Patterns/sub-agents.md#choose-a-model) |
 | `skills` | `string[]` | No | List of skill names to preload into the agent’s context at startup. At most the [first 32 distinct names](../09-Agents-Patterns/sub-agents.md#preload-skills-into-subagents) in the list are preloaded. Unlisted skills remain invocable through the Skill tool |
 | `memory` | `'user' | 'project' | 'local'` | No | Memory source for this agent |
-| `mcpServers` | `(string | object)[]` | No | MCP servers available to this agent, by name or inline config |
+| `mcpServers` | `(string | object)[]` | No | MCP servers to add to any that this agent inherits, by name or inline config |
 | `initialPrompt` | `string` | No | Auto-submitted as the first user turn when this agent runs as the main thread agent. Ignored when the agent is invoked as a subagent |
 | `maxTurns` | `number` | No | Maximum number of agentic turns before the agent stops. When the agent reaches the limit, Claude Code returns its output marked as partial, and you can [resume the agent](#resume-subagents) to continue. The partial marking requires Claude Code v2.1.246 or later |
 | `autoCompactWindow` | `number` | No | Lower the [auto-compact window](../09-Agents-Patterns/sub-agents.md#subagent-auto-compact-window) for this agent when it runs as a subagent, to a token count of `100000` or more. Requires TypeScript Agent SDK v0.3.296 or later. The Python SDK’s [`AgentDefinition`](agent-sdk-python.md#agentdefinition) doesn’t have this field |
@@ -588,7 +588,7 @@ Subagent transcripts are stored in separate files and persist independently of t
 Use the `tools` field to limit what a subagent can do:
 
 - **Omit `tools`**: the subagent gets every [tool available to subagents](../09-Agents-Patterns/sub-agents.md#available-tools)
-- **List tools**: the subagent gets those. With [`memory`](../09-Agents-Patterns/sub-agents.md#enable-persistent-memory) enabled, it also gets Read, Write, and Edit. A code reviewer that shouldn’t edit files, for example, gets `["Read", "Grep", "Glob"]`
+- **List tools**: the subagent gets those. With [`memory`](../09-Agents-Patterns/sub-agents.md#enable-persistent-memory) enabled, it also gets Read, Write, and Edit. For a code reviewer that shouldn’t edit files, list `["Read", "Grep", "Glob"]`
 
 This example creates a read-only analysis agent that can examine code but can’t modify files or run commands.
 
@@ -664,7 +664,7 @@ Claude decides on its own when to spawn a subagent and how many to spawn. Each s
 | Limit | Set it with | Default | What Claude Code does at the limit |
 |:---|:---|:---|:---|
 | Depth | [`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`](../02-Claude-Code-CLI/env-vars.md) | `3` layers of subagents below your main agent. `1` stops your subagents from spawning any of their own | Leaves a subagent at the bottom layer unable to spawn, so it does its delegated work itself. See [nested subagents](../09-Agents-Patterns/sub-agents.md#let-subagents-spawn-their-own-subagents) |
-| Concurrency | [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) | `20` subagents running at once, counting every subagent Claude spawns with the Agent tool | Refuses to spawn another subagent, returning `Concurrent subagent limit reached`, until the running count drops below the limit. Sessions with [ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) active are never refused. See the [concurrent subagent limit](../09-Agents-Patterns/sub-agents.md#concurrent-subagent-limit) |
+| Concurrency | [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) | At least `20` subagents running at once, counting every subagent Claude spawns with the Agent tool | Refuses to spawn another subagent, returning `Concurrent subagent limit reached`, until the running count drops below the limit. Sessions with [ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) active are exempt. See the [concurrent subagent limit](../09-Agents-Patterns/sub-agents.md#concurrent-subagent-limit) |
 | Spend | `maxBudgetUsd` in TypeScript, `max_budget_usd` in Python | No limit. Counts the call’s own spend, subagent requests included | Enforces the cap in three ways: refuses to spawn more subagents, returning `Budget limit reached`, stops background subagents that are still running, and ends the query with the `error_max_budget_usd` result subtype. For how the caps behave across a session, see [turns and budget](agent-sdk-agent-loop.md#turns-and-budget) |
 
 The two SDKs treat the `env` option differently: the TypeScript SDK replaces the subprocess environment with it, so spread `process.env` into it to keep variables like `PATH`, while the Python SDK merges it into the inherited environment. This example turns nesting off, allows at most five subagents at a time, and stops the query once the estimated spend reaches \$5:
@@ -776,3 +776,9 @@ For the file format, see [how to write subagent files](../09-Agents-Patterns/sub
 - [Claude Code subagents](../09-Agents-Patterns/sub-agents.md): subagent documentation including filesystem-based definitions
 - [Dynamic workflows](../02-Claude-Code-CLI/workflows.md): orchestrate many subagents from a script for jobs too large for one conversation
 - [SDK overview](agent-sdk-overview.md): getting started with the Claude Agent SDK
+
+
+Scale to many tools with tool search
+
+
+Modifying system prompts

@@ -2,7 +2,7 @@
 title: "What is the Team plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:27:03Z"
+fetched_at: "2026-12-02T06:26:31Z"
 tags: ["billing"]
 ---
 
@@ -69,7 +69,7 @@ In addition to all features of Standard seats listed above, Premium seats offer 
 
 Organizations can mix and match seat types, assigning Premium seats to power users who need more usage while keeping other team members on Standard seats.
 
-Refer to this article for more information about Premium seats: **[Purchase and manage seats on Team plans](https://support.claude.com/en/articles/12004354)**.
+Refer to this article for more information about Premium seats: **[Purchase and manage seats on Team plans](purchase-and-manage-seats-on-team-plans-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -124,7 +124,7 @@ This means:
 
 - Other team members can continue to use the service even if one member has reached their seat's included limit.
 
-- Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](purchase-and-manage-seats-on-team-plans.md#h_b8a7d07129)**.
+- Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans#h_b8a7d07129)**.
 
 ### How do I increase my Team plan usage limits?
 

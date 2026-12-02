@@ -2,7 +2,7 @@
 title: "Introducing Claude Sonnet 5 \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-sonnet-5"
 category: "19-Reference"
-fetched_at: "2026-11-14T06:25:55Z"
+fetched_at: "2026-12-02T06:26:48Z"
 tags: ["evaluation", "news-research"]
 ---
 

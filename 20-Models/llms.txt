@@ -56,7 +56,7 @@ Anthropic notifies customers with active deployments for models with upcoming re
 
 To help identify usage of deprecated models, you can access an audit of your API usage. Follow these steps:
 
-1.  Go to the [Usage](../04-API-Reference/Other/playground.md) page in Claude Console.
+1.  Go to the [Usage](../04-API-Reference/Other/platform-claude-com-playground.md) page in Claude Console.
 2.  Click **Export**.
 3.  Review the downloaded CSV to see usage broken down by API key and model.
 
@@ -427,7 +427,7 @@ Path: 20-Models/about-claude-models-introducing-claude-fable-5-and-claude-mythos
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fintroducing-claude-fable-5-and-claude-mythos-5)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fintroducing-claude-fable-5-and-claude-mythos-5)
 
 
 
@@ -463,7 +463,7 @@ Lifecycle and reference
 
 System prompts
 
-[](../04-API-Reference/Other/playground.md)
+[](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Console
 
@@ -2324,7 +2324,7 @@ Lifecycle status and retirement commitments for every model.
 
 
 
-[Claude Console](../04-API-Reference/Other/playground.md)
+[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Craft and test prompts directly in your browser.
 
@@ -3154,7 +3154,7 @@ Path: 20-Models/about-claude-models-whats-new-opus-5.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fabout-claude%2Fmodels%2Fwhats-new-opus-5)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fabout-claude%2Fmodels%2Fwhats-new-opus-5)
 
 
 
@@ -3166,7 +3166,7 @@ Models
 
 [Models overview](about-claude-models-overview.md)[Model IDs and versioning](about-claude-models-model-ids-and-versions.md)[Choosing a model](about-claude-models-choosing-a-model.md)[Optimizing for cost and intelligence](about-claude-models-optimizing-for-cost-and-intelligence.md)[Introducing Claude Fable 5 and Claude Mythos 5](about-claude-models-introducing-claude-fable-5-and-claude-mythos-5.md)[What's new in Claude Sonnet 5](about-claude-models-whats-new-sonnet-5.md)[What's new in Claude Opus 5](about-claude-models-whats-new-opus-5.md)[Upgrade between model versions](about-claude-models-migration-guide.md)[Model deprecations](about-claude-model-deprecations.md)[Model cards](../04-API-Reference/Other/resources-overview.md)[System prompts](release-notes-system-prompts.md)[Pricing](../17-Billing-Plans/about-claude-pricing.md)
 
-[](../04-API-Reference/Other/playground.md)
+[](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Console
 
@@ -3456,7 +3456,7 @@ Path: 20-Models/about-claude-models-whats-new-sonnet-5.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fabout-claude%2Fmodels%2Fwhats-new-sonnet-5)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fabout-claude%2Fmodels%2Fwhats-new-sonnet-5)
 
 
 
@@ -3468,7 +3468,7 @@ Models
 
 [Models overview](about-claude-models-overview.md)[Model IDs and versioning](about-claude-models-model-ids-and-versions.md)[Choosing a model](about-claude-models-choosing-a-model.md)[Optimizing for cost and intelligence](about-claude-models-optimizing-for-cost-and-intelligence.md)[Introducing Claude Fable 5 and Claude Mythos 5](about-claude-models-introducing-claude-fable-5-and-claude-mythos-5.md)[What's new in Claude Sonnet 5](about-claude-models-whats-new-sonnet-5.md)[What's new in Claude Opus 5](about-claude-models-whats-new-opus-5.md)[Upgrade between model versions](about-claude-models-migration-guide.md)[Model deprecations](about-claude-model-deprecations.md)[Model cards](../04-API-Reference/Other/resources-overview.md)[System prompts](release-notes-system-prompts.md)[Pricing](../17-Billing-Plans/about-claude-pricing.md)
 
-[](../04-API-Reference/Other/playground.md)
+[](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Console
 
@@ -3695,8 +3695,8 @@ Complete pricing, including batch processing and prompt caching rates.
 
 ## Adapt to new model personas after deprecations | Claude Help Center
 
-Source: https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations
-Path: 20-Models/adapting-to-new-model-personas-after-deprecations.md
+Source: https://support.claude.com/en/articles/12738598-adapt-to-new-model-personas-after-deprecations
+Path: 20-Models/adapt-to-new-model-personas-after-deprecations.md
 
 # Adapt to new model personas after deprecations
 
@@ -4248,7 +4248,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources
@@ -5789,7 +5789,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources
@@ -5897,8 +5897,8 @@ Company
 
 ## Data retention practices for Covered Models | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models
-Path: 20-Models/data-retention-practices-for-covered-models.md
+Source: https://support.claude.com/en/articles/15425996
+Path: 20-Models/data-retention-practices-for-covered-models-claude-help-center.md
 
 # Data retention practices for Covered Models
 
@@ -6439,7 +6439,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources
@@ -7231,7 +7231,7 @@ The system prompt Claude Fable 5.1 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md)
+[System card](../15-Claude-AI-Features/claude-fable-5-1-mythos-5-1-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Fable 5.1 and Claude Mythos 5.1.
 
@@ -8005,7 +8005,7 @@ For demanding reasoning and long-horizon agentic work
 
 claude-fable-5-2
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Copy page
 
@@ -8449,7 +8449,7 @@ Path: 20-Models/models-fable-5-introducing-claude-fable-5-and-claude-mythos-5.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fintroducing-claude-fable-5-and-claude-mythos-5)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fintroducing-claude-fable-5-and-claude-mythos-5)
 
 
 
@@ -8457,7 +8457,7 @@ Path: 20-Models/models-fable-5-introducing-claude-fable-5-and-claude-mythos-5.md
 
 SearchCtrlK
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Documentation
 
@@ -8630,7 +8630,7 @@ Path: 20-Models/models-fable-5-migration-guide.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fmigration-guide)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fmigration-guide)
 
 
 
@@ -8638,7 +8638,7 @@ Path: 20-Models/models-fable-5-migration-guide.md
 
 SearchCtrlK
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Documentation
 
@@ -9127,7 +9127,7 @@ Path: 20-Models/models-haiku-4-5-migration-guide.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fhaiku-4-5%2Fmigration-guide)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fhaiku-4-5%2Fmigration-guide)
 
 
 
@@ -9163,7 +9163,7 @@ Lifecycle and reference
 
 [System prompts](release-notes-system-prompts-overview.md)
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 [Models & pricing](about-claude-models-overview.md)Claude Haiku 4.5
 
@@ -9480,7 +9480,7 @@ Switch to Claude Haiku 5.5 from earlier Haiku models with this migration guide. 
 
 
 
-This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), no changes beyond updating the model name are required.
+This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../04-API-Reference/Other/managed-agents-migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
 
 Claude Code
 
@@ -9501,7 +9501,7 @@ Work down the groups and stop after the one that names your current model. If yo
 ### Every starting model
 
 1.  Replace the model ID with the Claude Haiku 5.5 ID for your platform. See [Use the Claude Haiku 5.5 model ID](#use-the-claude-haiku-5-5-model-id).
-2.  Recount your prompts, and revisit `max_tokens` limits and cost estimates, because the same text counts as more tokens and large images count as more visual tokens. See [Recount tokens](#recount-tokens).
+2.  Recount your prompts and revisit `max_tokens` limits and cost estimates. The same text counts as more tokens, and requests that omit `thinking` run with adaptive thinking. Large images also count as more visual tokens, which raises cost. See [Recount tokens](#recount-tokens) and [Configure thinking](#configure-thinking).
 3.  If your requests send `thinking: {"type": "enabled", "budget_tokens": N}`, change `thinking` to `{"type": "adaptive"}`. See [Configure thinking](#configure-thinking).
 4.  If your code reads the first content block as the answer, select blocks by `type` instead. See [Configure thinking](#configure-thinking).
 5.  Remove `temperature`, `top_p`, and `top_k` from your requests. See [Remove sampling parameters](#remove-sampling-parameters).
@@ -9511,6 +9511,7 @@ Work down the groups and stop after the one that names your current model. If yo
 9.  If your code changes `system`, `tools`, or earlier `messages` between requests in a conversation and sends thinking blocks back, keep the conversation append-only. See [Keep earlier turns unchanged](#keep-earlier-turns-unchanged).
 10. Handle `stop_reason: "refusal"`. Claude Haiku 5.5 runs safety classifiers that can decline a request, and it has no server-side fallback. See [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md#safeguard-refusals).
 11. If your prompts ask the model to write its reasoning in the response, such as in `<thinking>` or `<reasoning>` tags, remove those instructions. Claude Haiku 5.5 might decline a request that includes them and return the `reasoning_extraction` category. See [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md#safeguard-refusals).
+12. If your code rescales point or bounding-box coordinates, use Claude Haiku 5.5’s long-edge and visual-token limits. Other limits can make the coordinates wrong with no error. See [Rescale coordinates when you cannot pre-resize](../04-API-Reference/Guides/build-with-claude-vision-coordinates.md#rescale-coordinates-when-you-cannot-pre-resize).
 
 If your organization has a [Priority Tier](../04-API-Reference/Endpoints/service-tiers.md#supported-models) commitment on Claude Haiku 4.5, plan capacity separately: Priority Tier is not supported on Claude Haiku 5.5.
 
@@ -9530,13 +9531,14 @@ Replace the Claude Haiku 4.5 model ID with the Claude Haiku 5.5 ID for your plat
 | Platform | Claude Haiku 4.5 | Claude Haiku 5.5 |
 |:---|:---|:---|
 | Claude API | `claude-haiku-4-5-20251001` or `claude-haiku-4-5` | `claude-haiku-5-5` |
-| Amazon Bedrock | `anthropic.claude-haiku-4-5` | `anthropic.claude-haiku-5-5` |
+| Amazon Bedrock (`bedrock-runtime`) | `global.anthropic.claude-haiku-4-5-20251001-v1:0` | `global.anthropic.claude-haiku-5-5` |
+| Amazon Bedrock (`bedrock-mantle`) | `anthropic.claude-haiku-4-5` | `anthropic.claude-haiku-5-5` |
 | Claude Platform on AWS | `claude-haiku-4-5` | `claude-haiku-5-5` |
 | Claude Models on Google Cloud (Anthropic managed) | `claude-haiku-4-5-20251001` | `claude-haiku-5-5` |
 | Claude Models on Google Cloud (Google managed) | `claude-haiku-4-5@20251001` | `claude-haiku-5-5` |
 | Microsoft Foundry | `claude-haiku-4-5` | `claude-haiku-5-5` |
 
-`claude-haiku-5-5` is a fixed model ID with no date suffix and no separate alias.
+`claude-haiku-5-5` is a fixed model ID with no date suffix and no separate alias. On `bedrock-runtime`, both models also take [regional prefixes](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md#api-model-ids) in place of `global.`. For the regions where each Amazon Bedrock endpoint serves Claude Haiku 5.5, see [AWS’s model card for Claude Haiku 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html).
 
 ## Recount tokens
 
@@ -9620,7 +9622,7 @@ A prefill is a final assistant turn in `messages` that the model continues. Clau
 
 Claude Haiku 4.5 supports [computer use](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) through the `computer_20250124` tool, with the `computer-use-2025-01-24` beta header. Claude Haiku 5.5 supports computer use through the `computer_toolset_20260801` toolset. A request to Claude Haiku 5.5 that declares `computer_20250124` returns a 400 error.
 
-To move an integration to the toolset, drop the `computer-use-2025-01-24` beta header and replace the `tools` entry with `{"type": "computer_toolset_20260801"}`. Then make the other request and agent-loop changes in [Migrate from `computer_20251124`](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124). Dispatch on each member `tool_use` block’s `name` and `toolset_name` rather than on `input.action`. Handle every such block in a turn and echo `toolset_name` on results. Zoom is on by default in the toolset; if your environment doesn’t implement it, add `"configs": {"zoom": {"enabled": false}}`. If you send the `fine-grained-tool-streaming-2025-05-14` beta header, remove it. Alongside a toolset entry, it returns a 400 error.
+To move an integration to the toolset, drop the `computer-use-2025-01-24` beta header and replace the `tools` entry with `{"type": "computer_toolset_20260801"}`. Then, make the other request and agent-loop changes in [Migrate from `computer_20251124`](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124). Zoom is on by default in the toolset; if your environment doesn’t implement it, add `"configs": {"zoom": {"enabled": false}}`. If you send the `fine-grained-tool-streaming-2025-05-14` beta header, replace it with `eager_input_streaming: true` on each user-defined tool that needs fine-grained streaming. A request that sends the header with a toolset entry returns a 400 error.
 
 On Amazon Bedrock, Claude Haiku 5.5 also accepts the `computer_20251124` tool with the `computer-use-2025-11-24` beta header.
 
@@ -9640,7 +9642,7 @@ For the changes that trigger the error and what to do instead, see [If your code
 
 ## Migrating to Claude Haiku 5.5 from Claude Haiku 3.5 and earlier Haiku models
 
-Claude Haiku 3.5 is retired on the Claude API, Amazon Bedrock, and Claude Models on Google Cloud (Google managed). Claude Haiku 3 is retired on the Claude API and Claude Models on Google Cloud (Google managed). See [Model deprecations](about-claude-model-deprecations.md).
+Claude Haiku 3.5 and Claude Haiku 3 are retired on the Claude API, Amazon Bedrock, and Claude Models on Google Cloud (Google managed). See [Model deprecations](about-claude-model-deprecations.md).
 
 From either model, first apply every preceding section, then these changes:
 
@@ -9668,7 +9670,7 @@ For high-volume, latency-sensitive tasks such as classification, extraction, and
 
 claude-haiku-5-5
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Copy page
 
@@ -10064,7 +10066,7 @@ The current Mythos model: overview, specs, and resources.
 
 
 
-[System card](../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md)
+[System card](../15-Claude-AI-Features/claude-fable-5-1-mythos-5-1-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Fable 5.1 and Claude Mythos 5.1.
 
@@ -10732,7 +10734,7 @@ The system prompt Claude Opus 4.6 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md)
+[System card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Opus 4.6.
 
@@ -11886,7 +11888,7 @@ For long-running agentic coding and knowledge work
 
 claude-opus-5-5
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Copy page
 
@@ -12088,7 +12090,7 @@ Claude Opus 5.5 is built for long-running agentic coding and knowledge work, pri
 - [Thinking blocks are tied to the model and the conversation](#thinking-blocks-are-tied-to-the-model-that-produced-them).
 - [Some computer use tool versions are not supported](#computer-20251124-is-not-supported).
 
-The first three also apply on Claude Fable 5.1. A further change alters the response shape without failing any request: [text between tool calls comes back in `thinking` blocks](#text-between-tool-calls) whose text is empty at the default `display` setting. An application that streams that text to its users as progress updates goes quiet between tool calls until it sets a `display` value that returns the text.
+A further change alters the response shape without failing any request: [text between tool calls comes back in `thinking` blocks](#text-between-tool-calls). At the default `display` setting, their `thinking` field is empty. An application that reads only `text` blocks misses that text.
 
 ## New model
 
@@ -12208,7 +12210,10 @@ Claude Opus 5.5 costs \$4 USD per million input tokens and \$20 USD per million 
 Claude Opus 5.5 is available on:
 
 - **Claude API:** all customers, as `claude-opus-5-5`
-- **AWS:** [Claude in Amazon Bedrock (`bedrock-mantle`)](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md), as `anthropic.claude-opus-5-5`, and [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), as `claude-opus-5-5`
+- **AWS:**
+  - [Claude on Amazon Bedrock (`bedrock-runtime`)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md), as `global.anthropic.claude-opus-5-5` or with a [regional prefix](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md#api-model-ids)
+  - [Claude in Amazon Bedrock (`bedrock-mantle`)](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md), as `anthropic.claude-opus-5-5`
+  - [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), as `claude-opus-5-5`
 - **Google Cloud:** [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), as `claude-opus-5-5`, and [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), as `claude-opus-5-5`
 - **Microsoft Foundry:** [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md), as `claude-opus-5-5`
 
@@ -12302,7 +12307,7 @@ Path: 20-Models/models-opus-5-migration-guide.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fopus-5%2Fmigration-guide)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fopus-5%2Fmigration-guide)
 
 
 
@@ -12338,7 +12343,7 @@ Lifecycle and reference
 
 [System prompts](release-notes-system-prompts-overview.md)
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 [Models & pricing](about-claude-models-overview.md)Claude Opus 5
 
@@ -13298,7 +13303,7 @@ Path: 20-Models/models-opus-5-whats-new-opus-5.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fopus-5%2Fwhats-new-opus-5)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fopus-5%2Fwhats-new-opus-5)
 
 
 
@@ -13334,7 +13339,7 @@ Lifecycle and reference
 
 [System prompts](release-notes-system-prompts-overview.md)
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 [Models & pricing](about-claude-models-overview.md)Claude Opus 5
 
@@ -13707,7 +13712,7 @@ The system prompt Claude Sonnet 4.5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md)
+[System card](../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Sonnet 4.5.
 
@@ -14452,7 +14457,7 @@ The best combination of speed and intelligence
 
 claude-sonnet-5-5
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Copy page
 
@@ -14890,7 +14895,7 @@ Path: 20-Models/models-sonnet-5-migration-guide.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fsonnet-5%2Fmigration-guide)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fsonnet-5%2Fmigration-guide)
 
 
 
@@ -14926,7 +14931,7 @@ Lifecycle and reference
 
 [System prompts](release-notes-system-prompts-overview.md)
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 [Models & pricing](about-claude-models-overview.md)Claude Sonnet 5
 
@@ -15384,7 +15389,7 @@ Path: 20-Models/models-sonnet-5-whats-new-sonnet-5.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fsonnet-5%2Fwhats-new-sonnet-5)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Fsonnet-5%2Fwhats-new-sonnet-5)
 
 
 
@@ -15420,7 +15425,7 @@ Lifecycle and reference
 
 [System prompts](release-notes-system-prompts-overview.md)
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 [Models & pricing](about-claude-models-overview.md)Claude Sonnet 5
 
@@ -15622,7 +15627,7 @@ Path: 20-Models/release-notes-api.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Frelease-notes%2Foverview)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Frelease-notes%2Foverview)
 
 
 
@@ -15638,7 +15643,7 @@ Migration guides
 
 [Migrating to Managed Agents](../04-API-Reference/Other/managed-agents-migration.md)
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Release notes
 
@@ -15743,7 +15748,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### August 18, 2026
 
-- Workbench is now [**playground**](../04-API-Reference/Other/playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/playground.md).
+- Workbench is now [**playground**](../04-API-Reference/Other/platform-claude-com-playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/platform-claude-com-playground.md).
 
 ### August 11, 2026
 
@@ -15793,7 +15798,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 17, 2026
 
-- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/playground.md). You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://platform.claude.com/docs/99-Other/how-do-i-use-the-workbench-414024ecf8.md) in the Claude Help Center.
+- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/platform-claude-com-playground.md). You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://platform.claude.com/docs/99-Other/how-do-i-use-the-workbench-414024ecf8.md) in the Claude Help Center.
 - The experimental prompt tools APIs for generating, improving, and templatizing prompts (`/v1/experimental/generate_prompt`, `/v1/experimental/improve_prompt`, and `/v1/experimental/templatize_prompt`) are being retired along with the Workbench on August 17, 2026. After removal, requests to these endpoints will return an error.
 
 ### July 15, 2026
@@ -15811,7 +15816,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 8, 2026
 
-- You can now set an expiration when you create an API key or an Admin API key in the [Claude Console](../04-API-Reference/Other/playground.md). Choose a preset, a custom duration, or **Never**. For keys with a lifetime of at least 7 days, Anthropic emails the creator before expiration. Existing keys are unaffected. The Admin API reports each key's expiration in the [`expires_at`](../04-API-Reference/Admin/admin-api-keys-list.md) field. See [Authentication](../04-API-Reference/Other/manage-claude-authentication.md#key-expiration).
+- You can now set an expiration when you create an API key or an Admin API key in the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md). Choose a preset, a custom duration, or **Never**. For keys with a lifetime of at least 7 days, Anthropic emails the creator before expiration. Existing keys are unaffected. The Admin API reports each key's expiration in the [`expires_at`](../04-API-Reference/Admin/admin-api-keys-list.md) field. See [Authentication](../04-API-Reference/Other/manage-claude-authentication.md#key-expiration).
 
 ### July 2, 2026
 
@@ -16121,8 +16126,8 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 ### September 16, 2025
 
 - We've unified our developer offerings under the Claude brand. You should see updated naming and URLs across our platform and documentation, but **our developer interfaces will remain the same**. Here are some notable changes:
-  - Claude Console ([console.anthropic.com](https://console.anthropic.com)) → Claude Console ([platform.claude.com](../04-API-Reference/Other/playground.md)). The console will be available at both URLs until January 12, 2026. After that date, [console.anthropic.com](https://console.anthropic.com) will automatically redirect to [platform.claude.com](../04-API-Reference/Other/playground.md).
-  - Anthropic Docs ([docs.anthropic.com](../04-API-Reference/Other/playground.md)) → Claude Docs ([docs.claude.com](https://docs.claude.com))
+  - Claude Console ([console.anthropic.com](https://console.anthropic.com)) → Claude Console ([platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md)). The console will be available at both URLs until January 12, 2026. After that date, [console.anthropic.com](https://console.anthropic.com) will automatically redirect to [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md).
+  - Anthropic Docs ([docs.anthropic.com](../04-API-Reference/Other/platform-claude-com-playground.md)) → Claude Docs ([docs.claude.com](https://docs.claude.com))
   - Anthropic Help Center ([support.anthropic.com](https://support.anthropic.com)) → Claude Help Center ([support.claude.com](https://support.claude.com))
   - API endpoints, headers, environment variables, and SDKs remain the same. Your existing integrations will continue working without any changes.
 
@@ -16550,9 +16555,9 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 - [Inference hooks](../04-API-Reference/Other/manage-claude-inference-hooks.md) are out of beta for Claude Enterprise organizations.
 - We’ve launched [user profiles](../04-API-Reference/Other/manage-claude-user-profiles.md), so you can tell Anthropic which of your end customers each API request is for. If you operate a platform or gateway, or resell API access, a safety enforcement action can then apply to one end customer instead of your whole organization. The SDK and the `ant` CLI support the new [`/v1/user_profiles` endpoints](../04-API-Reference/Endpoints/user-profiles.md).
 - We’ve added [organization webhooks](../04-API-Reference/Other/manage-claude-organization-webhooks.md) to the [Admin API](../04-API-Reference/Other/manage-claude-admin-api.md), in beta with the `webhooks-2026-10-07` beta header. Its [`/v1/organizations/webhooks` endpoints](../04-API-Reference/Admin/beta-organization-webhooks.md) register webhook endpoints for two event types: one for when Anthropic restricts or bans one of your organization’s user profiles, and one for when the restriction or ban ends. To request access, contact your Anthropic account team.
-- Organization admins can now turn off web fetch for their organization on the [**Capabilities**](../04-API-Reference/Other/playground.md) page of the Claude Console. With web fetch off, a Messages API request that includes the web fetch tool fails with a 400 error. In a Claude Managed Agents session, `web_fetch` calls return an error result to the agent instead. With web fetch on, admins can also set allowed or blocked domains for web fetch on the same page. See [How to use web fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#how-to-use-web-fetch) and [Domain filtering](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-server-tools.md#domain-filtering).
-- In Claude Managed Agents, the [`web_fetch` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) now follows your organization’s web fetch domain restrictions set on the [**Capabilities**](../04-API-Reference/Other/playground.md) page of the Claude Console. A URL, including one reached by a redirect, must pass both the organization’s list and the `allowed_domains` or `blocked_domains` list on the agent’s `web_fetch` tool. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
-- In Claude Managed Agents, sessions follow your organization’s web search settings on the [**Capabilities**](../04-API-Reference/Other/playground.md) page of the Claude Console: the **Allow web search** setting since October 6, and its web search domain restrictions since October 14. The agent receives only the search results that both the organization’s domain restrictions and the `allowed_domains` or `blocked_domains` list on the agent’s [`web_search` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) allow. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
+- Organization admins can now turn off web fetch for their organization on the [**Capabilities**](../04-API-Reference/Other/platform-claude-com-playground.md) page of the Claude Console. With web fetch off, a Messages API request that includes the web fetch tool fails with a 400 error. In a Claude Managed Agents session, `web_fetch` calls return an error result to the agent instead. With web fetch on, admins can also set allowed or blocked domains for web fetch on the same page. See [How to use web fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#how-to-use-web-fetch) and [Domain filtering](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-server-tools.md#domain-filtering).
+- In Claude Managed Agents, the [`web_fetch` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) now follows your organization’s web fetch domain restrictions set on the [**Capabilities**](../04-API-Reference/Other/platform-claude-com-playground.md) page of the Claude Console. A URL, including one reached by a redirect, must pass both the organization’s list and the `allowed_domains` or `blocked_domains` list on the agent’s `web_fetch` tool. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
+- In Claude Managed Agents, sessions follow your organization’s web search settings on the [**Capabilities**](../04-API-Reference/Other/platform-claude-com-playground.md) page of the Claude Console: the **Allow web search** setting since October 6, and its web search domain restrictions since October 14. The agent receives only the search results that both the organization’s domain restrictions and the `allowed_domains` or `blocked_domains` list on the agent’s [`web_search` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) allow. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
 
 ### October 15, 2026
 
@@ -16694,7 +16699,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### August 18, 2026
 
-- Workbench is now [**playground**](../04-API-Reference/Other/playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/playground.md).
+- Workbench is now [**playground**](../04-API-Reference/Other/platform-claude-com-playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/platform-claude-com-playground.md).
 
 ### August 11, 2026
 
@@ -16744,7 +16749,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 17, 2026
 
-- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/playground.md) in the Console. You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](../15-Claude-AI-Features/how-do-i-use-the-workbench.md) in the Claude Help Center.
+- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/platform-claude-com-playground.md) in the Console. You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](../15-Claude-AI-Features/how-do-i-use-the-workbench.md) in the Claude Help Center.
 - The experimental prompt tools APIs for generating, improving, and templatizing prompts (`/v1/experimental/generate_prompt`, `/v1/experimental/improve_prompt`, and `/v1/experimental/templatize_prompt`) are being retired along with the Workbench on August 17, 2026. After removal, requests to these endpoints will return an error.
 
 ### July 15, 2026
@@ -16762,7 +16767,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 8, 2026
 
-- You can now set an expiration when you create an API key or an Admin API key in the [Claude Console](../04-API-Reference/Other/playground.md). Choose a preset, a custom duration, or **Never**. For keys with a lifetime of at least 7 days, Anthropic emails the creator before expiration. Existing keys are unaffected. The Admin API reports each key’s expiration in the [`expires_at`](../04-API-Reference/Admin/beta-organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. field. See [Key expiration in Authentication](../04-API-Reference/Other/manage-claude-authentication.md#key-expiration).
+- You can now set an expiration when you create an API key or an Admin API key in the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md). Choose a preset, a custom duration, or **Never**. For keys with a lifetime of at least 7 days, Anthropic emails the creator before expiration. Existing keys are unaffected. The Admin API reports each key’s expiration in the [`expires_at`](../04-API-Reference/Admin/beta-organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. field. See [Key expiration in Authentication](../04-API-Reference/Other/manage-claude-authentication.md#key-expiration).
 
 ### July 2, 2026
 
@@ -17073,8 +17078,8 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 ### September 16, 2025
 
 - We’ve unified our developer offerings under the Claude brand. You should see updated naming and URLs across our platform and documentation, but **our developer interfaces will remain the same**. Here are some notable changes:
-  - Anthropic Console ([console.anthropic.com](https://console.anthropic.com)) → Claude Console ([platform.claude.com](../04-API-Reference/Other/playground.md)). The Claude Console will be available at both URLs until January 12, 2026. After that date, [console.anthropic.com](https://console.anthropic.com) will automatically redirect to [platform.claude.com](../04-API-Reference/Other/playground.md).
-  - Anthropic Docs ([docs.anthropic.com](../04-API-Reference/Other/playground.md)) → Claude Docs ([docs.claude.com](https://docs.claude.com)).
+  - Anthropic Console ([console.anthropic.com](https://console.anthropic.com)) → Claude Console ([platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md)). The Claude Console will be available at both URLs until January 12, 2026. After that date, [console.anthropic.com](https://console.anthropic.com) will automatically redirect to [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md).
+  - Anthropic Docs ([docs.anthropic.com](../04-API-Reference/Other/platform-claude-com-playground.md)) → Claude Docs ([docs.claude.com](https://docs.claude.com)).
   - Anthropic Help Center ([support.anthropic.com](https://support.anthropic.com)) → Claude Help Center ([support.claude.com](https://support.claude.com)).
   - API endpoints, headers, environment variables, and SDKs remain the same. Your existing integrations will continue working without any changes.
 
@@ -26843,7 +26848,7 @@ Path: 20-Models/release-notes-system-prompts.md
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Frelease-notes%2Fsystem-prompts)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Frelease-notes%2Fsystem-prompts)
 
 
 
@@ -26855,7 +26860,7 @@ Models
 
 [Models overview](about-claude-models-overview.md)[Model IDs and versioning](about-claude-models-model-ids-and-versions.md)[Choosing a model](about-claude-models-choosing-a-model.md)[Optimizing for cost and intelligence](about-claude-models-optimizing-for-cost-and-intelligence.md)[Introducing Claude Fable 5 and Claude Mythos 5](about-claude-models-introducing-claude-fable-5-and-claude-mythos-5.md)[What's new in Claude Sonnet 5](about-claude-models-whats-new-sonnet-5.md)[What's new in Claude Opus 5](about-claude-models-whats-new-opus-5.md)[Upgrade between model versions](about-claude-models-migration-guide.md)[Model deprecations](about-claude-model-deprecations.md)[Model cards](../04-API-Reference/Other/resources-overview.md)[System prompts](release-notes-system-prompts.md)[Pricing](../17-Billing-Plans/about-claude-pricing.md)
 
-[](../04-API-Reference/Other/playground.md)
+[](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Console
 

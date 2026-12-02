@@ -2,7 +2,7 @@
 title: "This system card reports results from a wide variety of pre-deployment…"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/c886650a2e96fc0925c805a1a7ca77314ccbf4a6.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:32Z"
+fetched_at: "2026-12-02T06:26:52Z"
 tags: ["news-research"]
 ---
 

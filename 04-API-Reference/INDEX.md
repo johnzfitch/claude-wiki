@@ -1,6 +1,6 @@
 # API Reference
 
-2212 pages. The full text of every page is in [llms.txt](llms.txt).
+2213 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -2012,7 +2012,6 @@
 - [Authenticate with vaults - Claude Platform Docs](Other/managed-agents-vaults.md) — Register per-user credentials when creating sessions.
 - [Authentication - Claude Platform Docs](Other/manage-claude-authentication.md) — Choose how your code proves who it is to the Claude API: CLI sign-in, Workload Identity Federation, App Attest, or an API key.
 - [Batch Processing with Message Batches API](Other/claude-cookbooks-misc-batch-processing.md) — Message Batches allow you to process large volumes of Messages requests
-- [Billing | Claude Platform](Other/playground.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Build in Console - Claude Platform Docs](Other/managed-agents-onboarding.md) — Create, test, and iterate on agents visually in the Claude Console, then run them from your code with the API.
 - [C# SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-csharp.md) — Install and configure the Anthropic C# SDK for .NET applications with IChatClient integration
 - [Call the API on a self-hosted server - Claude Platform Docs](Other/managed-agents-self-hosted-call-the-api.md) — Point the official SDK, cURL, or the ant CLI at your self-hosted Claude Managed Agents server, start a session, and read the agent’s reply. Then connect…
@@ -2063,6 +2062,7 @@
 - [Enterprise Frontier Safeguards FAQ - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-faq.md) — Short answers to common questions about Enterprise Frontier Safeguards, with links to the details.
 - [Enterprise Frontier Safeguards on Amazon Bedrock - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-setup-amazon-bedrock.md) — Find AWS’s setup guide for Enterprise Frontier Safeguards on Amazon Bedrock.
 - [Enterprise Frontier Safeguards on Google Cloud's Agent Platform - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-setup-google-cloud-agent-platform.md) — Get access to Enterprise Frontier Safeguards on Google Cloud’s Agent Platform.
+- [Environments | Claude Platform](Other/playground.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Get started with Claude Managed Agents - Claude Platform Docs](Other/managed-agents-quickstart.md) — Create your first autonomous agent.
 - [Get started with self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-quickstart.md) — Start self-hosted Claude Managed Agents on one machine with Docker Compose and run a first session in a sandbox container.
 - [Get your Claude API key - Claude Platform Docs](Other/get-api-key.md) — Find, create, and manage your API keys for the Claude API in the Claude Console.
@@ -2120,6 +2120,7 @@
 - [Partners | Claude by Anthropic](Other/partners.md) — Build the enterprise AI practice your customers are asking for — with the training, technical support, and co-investment to back it up.
 - [Permission policies - Claude Platform Docs](Other/managed-agents-permission-policies.md) — Control when agent and MCP tools run.
 - [PHP SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-php.md) — Install and configure the Anthropic PHP SDK with value objects and builder patterns
+- [Playground | Claude Platform](Other/platform-claude-com-playground.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Plugins API - Claude Platform Docs](Other/manage-claude-plugins-api.md) — Inventory and manage the plugins in your Claude Enterprise organization: upload plugins and versions, choose the version members are served, control who can…
 - [Powered by Claude | Claude by Anthropic](Other/partners-powered-by-claude.md) — A curated list of businesses that use Claude to build better, faster, and safer.
 - [Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center](Other/preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect.md) — We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce…

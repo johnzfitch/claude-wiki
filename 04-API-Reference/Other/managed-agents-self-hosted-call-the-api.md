@@ -20,7 +20,7 @@ Point the official SDK, cURL, or the ant CLI at your self-hosted Claude Managed 
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](platform-claude-com-playground.md) and switch to that organization. Then reload this page.
 
 A self-hosted Claude Managed Agents server has the same API as Anthropic’s hosted [Managed Agents](managed-agents-overview.md) service. Your code calls it with the official SDK, cURL, or the `ant` CLI. Two things change: the base URL is your server’s address, and the API key is your [server API key](managed-agents-self-hosted.md#the-three-credentials) instead of a Claude API key.
 

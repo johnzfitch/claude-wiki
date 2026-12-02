@@ -2,8 +2,8 @@
 title: "Configure your terminal for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:59Z"
-last_modified: "Tue, 01 Dec 2026 04:44:01 GMT"
+fetched_at: "2026-12-02T06:25:15Z"
+last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -146,7 +146,7 @@ If your terminal implements the OSC 7501 Program Status Protocol, it can show wh
 
 - **Claude Code version**: status reporting requires Claude Code v2.1.295 or later. Run `claude --version` in your shell to check.
 - **tmux**: inside tmux, Claude Code checks tmux for support instead of your terminal, and [`allow-passthrough`](#configure-tmux) has no effect on that. Start the session outside tmux.
-- **Background session**: a [background session](../09-Agents-Patterns/agent-view.md) doesn’t report its status to your terminal, even while you’re attached to it. Agent view shows its status instead.
+- **Background session**: [attach to the session](../09-Agents-Patterns/agent-view.md#attach-to-a-session) to see its status in your terminal, or check its row in [agent view](../09-Agents-Patterns/agent-view.md). Status reporting while you’re attached requires Claude Code v2.1.326 or later. If the session still runs an earlier version after you update, run [`claude respawn <id>`](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell) in your shell to restart it.
 - **[`CLAUDE_CODE_DISABLE_TERMINAL_TITLE`](env-vars.md#variables)**: if you set this variable to `1`, Claude Code doesn’t check for support or report status. Unset it.
 
 The tab title doesn’t start with a status glyph in a terminal that reports support for the protocol. The terminal shows the session’s state itself, so Claude Code leaves out the glyph it puts in front of the title in other terminals.

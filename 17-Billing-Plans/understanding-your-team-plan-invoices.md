@@ -2,7 +2,7 @@
 title: "Understanding your Team plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607668-understanding-your-team-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:26:13Z"
+fetched_at: "2026-12-02T06:26:07Z"
 tags: ["billing"]
 ---
 
@@ -73,7 +73,7 @@ An owner added members or upgraded seats. Those changes are invoiced immediately
 
 Removing a member frees up the seat but doesn't reduce your bill or generate a credit. You're charged for the seats on your plan at the start of each billing cycle, so to lower your next invoice, an owner needs to reduce your plan's total seat allocation before it renews.
 
-Learn more about **[purchasing and managing seats on Team plans](https://support.claude.com/en/articles/12004354)**.
+Learn more about **[purchasing and managing seats on Team plans](purchase-and-manage-seats-on-team-plans-claude-help-center.md)**.
 
 ### Why did we get two receipts in the same month?
 
@@ -85,4 +85,4 @@ No. Issued invoices can't be changed. An owner can update your billing details i
 
 ### Where can I see our team’s monthly API credits?
 
-In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/platform-claude-com-playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.

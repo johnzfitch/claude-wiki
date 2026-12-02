@@ -2,16 +2,16 @@
 title: "Use Claude in Google Docs, Sheets, and Slides | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides"
 category: "14-Connectors"
-fetched_at: "2026-12-01T06:26:29Z"
+fetched_at: "2026-12-02T06:26:22Z"
 tags: ["connectors", "security"]
 ---
 
 # Use Claude in Google Docs, Sheets, and Slides
 
-October 30, 2026
+Updated today
 
 
-Claude for Google Workspace adds a Claude sidebar to Google Docs, Google Sheets, and Google Slides. Claude reads the file you have open and edits it directly, so you can draft, analyze, restructure, and restyle without copying content back and forth.
+**[Claude for Google Workspace](https://workspace.google.com/marketplace/app/claude/12459801340)** adds a Claude sidebar to Google Docs, Google Sheets, and Google Slides. Claude reads the file you have open and edits it directly, so you can draft, analyze, restructure, and restyle without copying content back and forth.
 
 Claude for Google Workspace is available in beta for Pro, Max, Ultra, Team, and Enterprise plans. You also need a Google account that is allowed to install Google Workspace Marketplace apps.
 
@@ -29,7 +29,7 @@ With Claude for Google Workspace, you can:
 
 - Use the connectors your organization has already set up in Claude, from inside the sidebar.
 
-This is different from the **[Google Workspace connectors](https://support.claude.com/en/articles/10166901)** in Claude, which let Claude search and reference your Drive, Gmail, and Calendar while you chat at claude.ai. The extension works the other way around: Claude comes to the file you’re already in.
+This is different from the **[Google Workspace connectors](../13-Enterprise-Admin/use-google-workspace-connectors-claude-help-center.md)** in Claude, which let Claude search and reference your Drive, Gmail, and Calendar while you chat at claude.ai. The extension works the other way around: Claude comes to the file you’re already in.
 
 ## Quick start
 
@@ -47,7 +47,7 @@ If your organization already allows Marketplace apps, this takes about two minut
 
 5.  Then ask Claude something about the file. Try "Summarize this document in five bullets" or "What does column F calculate?"
 
-If the install button is greyed out or you see "This application is not allowed by your administrator,” your Google Workspace admin needs to allow or install Claude first. See **[Install for your organization](use-claude-in-google-docs-sheets-and-slides.md#h_2118c53c4b)** below.
+If the install button is greyed out or you see "This application is not allowed by your administrator,” your Google Workspace admin needs to allow or install Claude first. See **[Install for your organization](#h_2118c53c4b)** below.
 
 ## Install Claude for Google Workspace
 

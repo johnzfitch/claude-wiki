@@ -2,8 +2,8 @@
 title: "CLI reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cli-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:22:54Z"
-last_modified: "Sun, 29 Nov 2026 01:28:09 GMT"
+fetched_at: "2026-12-02T06:24:32Z"
+last_modified: "Wed, 02 Dec 2026 05:07:12 GMT"
 tags: ["claude-code", "cli"]
 ---
 
@@ -58,6 +58,7 @@ You can start sessions, pipe content, resume conversations, and manage updates w
 | `claude import [source]` | Start an interactive session that runs [`/import`](commands.md#all-commands) to bring configuration from other coding agents into Claude Code. Accepts the same `--dry-run` and `--yes` options as the command. Not available on Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or Claude Platform on AWS. Also unavailable when you turn off [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching). Requires Claude Code v2.1.213 or later | `claude import codex --dry-run` |
 | `claude logs <id|name>` | Print recent output from a [background session](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell). Passing part of a session’s name in place of the ID requires Claude Code v2.1.290 or later | `claude logs 7c5dcf5d` |
 | `claude mcp` | Configure Model Context Protocol (MCP) servers | See the [Claude Code MCP documentation](../06-MCP-Tools/General/mcp.md). |
+| `claude mcp add --web <name> <url>` | Add a remote MCP server to your claude.ai account as a connector. Sends you to claude.ai to finish adding it. Requires Claude Code v2.1.330 or later, and v2.1.332 or later on Team and Enterprise plans. For the plans and steps, see [Add a connector from your terminal](../06-MCP-Tools/General/mcp.md#add-a-connector-from-your-terminal) | `claude mcp add --web notion https://mcp.notion.com/mcp` |
 | `claude mcp login <name>` | Run a configured MCP server’s OAuth flow without opening the interactive `/mcp` panel. Works for HTTP, SSE, and claude.ai connector servers. Add `--no-browser` over SSH to print the authorization URL instead of opening a browser. For an HTTP or SSE server, paste the redirect URL back at the prompt. For a claude.ai connector, see [Authorize a connector again from your shell](remote-control.md#authorize-a-connector-again-from-your-shell). See [Authenticate from the command line](../06-MCP-Tools/General/mcp.md#authenticate-from-the-command-line) | `claude mcp login sentry` |
 | `claude mcp logout <name>` | Clear stored OAuth credentials for an MCP server | `claude mcp logout sentry` |
 | `claude plugin` | Manage Claude Code [plugins](../08-Plugins-Skills/plugins.md). Alias: `claude plugins`. See [plugin reference](../08-Plugins-Skills/plugins-cli-reference.md#claude-plugin-commands) for subcommands | `claude plugin install code-review@claude-plugins-official` |

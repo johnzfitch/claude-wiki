@@ -2,7 +2,7 @@
 title: "Use enterprise search | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12489464-using-enterprise-search"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:25:58Z"
+fetched_at: "2026-12-02T06:25:53Z"
 tags: ["enterprise", "search"]
 ---
 
@@ -306,7 +306,7 @@ Yes. Search queries within the project count toward your plan's standard usage l
 
 - Best for everyday knowledge access
 
-For more guidance, see **[When should I use web search, extended thinking, and Research?](https://support.claude.com/en/articles/11095361)**
+For more guidance, see **[When should I use web search, extended thinking, and Research?](../15-Claude-AI-Features/when-should-i-use-web-search-extended-thinking-and-research-claude-help-center.md)**
 
 ### What data can Claude access in my search project?
 
@@ -324,7 +324,7 @@ No. Search results are permission-aware. You only see data that you have permiss
 
 ### Is my search history visible to others?
 
-No. Conversations within your search project are private to you unless you choose to manually share them, just like other conversations with Claude. However, on Enterprise plans, conversations follow your **[organization's data retention policies](https://support.claude.com/en/articles/10440198-custom-data-retention-controls-for-enterprise-plans)**.
+No. Conversations within your search project are private to you unless you choose to manually share them, just like other conversations with Claude. However, on Enterprise plans, conversations follow your **[organization's data retention policies](custom-data-retention-controls-for-enterprise-plans.md)**.
 
 ### How long are search results retained?
 

@@ -2,7 +2,7 @@
 title: "Claude Haiku 5.5 migration guide - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide"
 category: "20-Models"
-fetched_at: "2026-11-24T06:32:03Z"
+fetched_at: "2026-12-02T06:25:48Z"
 tags: ["models"]
 ---
 
@@ -20,7 +20,7 @@ Switch to Claude Haiku 5.5 from earlier Haiku models with this migration guide. 
 
 
 
-This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), no changes beyond updating the model name are required.
+This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../04-API-Reference/Other/managed-agents-migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
 
 Claude Code
 
@@ -41,7 +41,7 @@ Work down the groups and stop after the one that names your current model. If yo
 ### Every starting model
 
 1.  Replace the model ID with the Claude Haiku 5.5 ID for your platform. See [Use the Claude Haiku 5.5 model ID](#use-the-claude-haiku-5-5-model-id).
-2.  Recount your prompts, and revisit `max_tokens` limits and cost estimates, because the same text counts as more tokens and large images count as more visual tokens. See [Recount tokens](#recount-tokens).
+2.  Recount your prompts and revisit `max_tokens` limits and cost estimates. The same text counts as more tokens, and requests that omit `thinking` run with adaptive thinking. Large images also count as more visual tokens, which raises cost. See [Recount tokens](#recount-tokens) and [Configure thinking](#configure-thinking).
 3.  If your requests send `thinking: {"type": "enabled", "budget_tokens": N}`, change `thinking` to `{"type": "adaptive"}`. See [Configure thinking](#configure-thinking).
 4.  If your code reads the first content block as the answer, select blocks by `type` instead. See [Configure thinking](#configure-thinking).
 5.  Remove `temperature`, `top_p`, and `top_k` from your requests. See [Remove sampling parameters](#remove-sampling-parameters).
@@ -51,6 +51,7 @@ Work down the groups and stop after the one that names your current model. If yo
 9.  If your code changes `system`, `tools`, or earlier `messages` between requests in a conversation and sends thinking blocks back, keep the conversation append-only. See [Keep earlier turns unchanged](#keep-earlier-turns-unchanged).
 10. Handle `stop_reason: "refusal"`. Claude Haiku 5.5 runs safety classifiers that can decline a request, and it has no server-side fallback. See [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md#safeguard-refusals).
 11. If your prompts ask the model to write its reasoning in the response, such as in `<thinking>` or `<reasoning>` tags, remove those instructions. Claude Haiku 5.5 might decline a request that includes them and return the `reasoning_extraction` category. See [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md#safeguard-refusals).
+12. If your code rescales point or bounding-box coordinates, use Claude Haiku 5.5’s long-edge and visual-token limits. Other limits can make the coordinates wrong with no error. See [Rescale coordinates when you cannot pre-resize](../04-API-Reference/Guides/build-with-claude-vision-coordinates.md#rescale-coordinates-when-you-cannot-pre-resize).
 
 If your organization has a [Priority Tier](../04-API-Reference/Endpoints/service-tiers.md#supported-models) commitment on Claude Haiku 4.5, plan capacity separately: Priority Tier is not supported on Claude Haiku 5.5.
 
@@ -70,13 +71,14 @@ Replace the Claude Haiku 4.5 model ID with the Claude Haiku 5.5 ID for your plat
 | Platform | Claude Haiku 4.5 | Claude Haiku 5.5 |
 |:---|:---|:---|
 | Claude API | `claude-haiku-4-5-20251001` or `claude-haiku-4-5` | `claude-haiku-5-5` |
-| Amazon Bedrock | `anthropic.claude-haiku-4-5` | `anthropic.claude-haiku-5-5` |
+| Amazon Bedrock (`bedrock-runtime`) | `global.anthropic.claude-haiku-4-5-20251001-v1:0` | `global.anthropic.claude-haiku-5-5` |
+| Amazon Bedrock (`bedrock-mantle`) | `anthropic.claude-haiku-4-5` | `anthropic.claude-haiku-5-5` |
 | Claude Platform on AWS | `claude-haiku-4-5` | `claude-haiku-5-5` |
 | Claude Models on Google Cloud (Anthropic managed) | `claude-haiku-4-5-20251001` | `claude-haiku-5-5` |
 | Claude Models on Google Cloud (Google managed) | `claude-haiku-4-5@20251001` | `claude-haiku-5-5` |
 | Microsoft Foundry | `claude-haiku-4-5` | `claude-haiku-5-5` |
 
-`claude-haiku-5-5` is a fixed model ID with no date suffix and no separate alias.
+`claude-haiku-5-5` is a fixed model ID with no date suffix and no separate alias. On `bedrock-runtime`, both models also take [regional prefixes](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md#api-model-ids) in place of `global.`. For the regions where each Amazon Bedrock endpoint serves Claude Haiku 5.5, see [AWS’s model card for Claude Haiku 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html).
 
 ## Recount tokens
 
@@ -160,7 +162,7 @@ A prefill is a final assistant turn in `messages` that the model continues. Clau
 
 Claude Haiku 4.5 supports [computer use](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) through the `computer_20250124` tool, with the `computer-use-2025-01-24` beta header. Claude Haiku 5.5 supports computer use through the `computer_toolset_20260801` toolset. A request to Claude Haiku 5.5 that declares `computer_20250124` returns a 400 error.
 
-To move an integration to the toolset, drop the `computer-use-2025-01-24` beta header and replace the `tools` entry with `{"type": "computer_toolset_20260801"}`. Then make the other request and agent-loop changes in [Migrate from `computer_20251124`](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124). Dispatch on each member `tool_use` block’s `name` and `toolset_name` rather than on `input.action`. Handle every such block in a turn and echo `toolset_name` on results. Zoom is on by default in the toolset; if your environment doesn’t implement it, add `"configs": {"zoom": {"enabled": false}}`. If you send the `fine-grained-tool-streaming-2025-05-14` beta header, remove it. Alongside a toolset entry, it returns a 400 error.
+To move an integration to the toolset, drop the `computer-use-2025-01-24` beta header and replace the `tools` entry with `{"type": "computer_toolset_20260801"}`. Then, make the other request and agent-loop changes in [Migrate from `computer_20251124`](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124). Zoom is on by default in the toolset; if your environment doesn’t implement it, add `"configs": {"zoom": {"enabled": false}}`. If you send the `fine-grained-tool-streaming-2025-05-14` beta header, replace it with `eager_input_streaming: true` on each user-defined tool that needs fine-grained streaming. A request that sends the header with a toolset entry returns a 400 error.
 
 On Amazon Bedrock, Claude Haiku 5.5 also accepts the `computer_20251124` tool with the `computer-use-2025-11-24` beta header.
 
@@ -180,7 +182,7 @@ For the changes that trigger the error and what to do instead, see [If your code
 
 ## Migrating to Claude Haiku 5.5 from Claude Haiku 3.5 and earlier Haiku models
 
-Claude Haiku 3.5 is retired on the Claude API, Amazon Bedrock, and Claude Models on Google Cloud (Google managed). Claude Haiku 3 is retired on the Claude API and Claude Models on Google Cloud (Google managed). See [Model deprecations](about-claude-model-deprecations.md).
+Claude Haiku 3.5 and Claude Haiku 3 are retired on the Claude API, Amazon Bedrock, and Claude Models on Google Cloud (Google managed). See [Model deprecations](about-claude-model-deprecations.md).
 
 From either model, first apply every preceding section, then these changes:
 

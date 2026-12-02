@@ -2,7 +2,7 @@
 title: "Claude computes a nine-loop amplitude in N=4 super-Yang-Mills \\ Anthropic"
 source_url: "https://www.anthropic.com/news/yes-claude-can-do-nine-loops"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:26:52Z"
+fetched_at: "2026-12-02T06:26:13Z"
 tags: ["news-research"]
 ---
 

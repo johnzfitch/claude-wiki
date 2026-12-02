@@ -133,7 +133,7 @@ The API sends spans to every enabled destination that covers the [workspace wher
 
 ## 3. Check that spans arrive
 
-1.  In the Console, select a workspace that the destination covers and send a Messages API request in [playground](playground.md). You can also send a Messages API request from your application or start a Managed Agents session in that workspace. To start a session, you can follow the steps in [Get started with Claude Managed Agents](managed-agents-quickstart.md).
+1.  In the Console, select a workspace that the destination covers and send a Messages API request in [playground](platform-claude-com-playground.md). You can also send a Messages API request from your application or start a Managed Agents session in that workspace. To start a session, you can follow the steps in [Get started with Claude Managed Agents](managed-agents-quickstart.md).
 2.  In the Console, on the [OpenTelemetry settings page](https://platform.claude.com/settings/telemetry-destinations), check that the **Delivery** column shows **Healthy** for the destination. This can take about a minute.
 3.  In your observability platform, filter on `service.name` = `claude-platform` to find the request’s spans.
 

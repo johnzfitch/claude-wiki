@@ -2,7 +2,7 @@
 title: "Create and manage Workspaces in the Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:26:56Z"
+fetched_at: "2026-12-02T06:26:27Z"
 tags: ["api", "enterprise"]
 ---
 
@@ -168,7 +168,7 @@ To create a new organization, sign up with a work email address that isn't alrea
 
 The person who will own the new organization should complete these steps. Whoever signs up becomes the organization's Primary Owner.
 
-1.  Go to **[Claude Console](../04-API-Reference/Other/playground.md)**.
+1.  Go to **[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)**.
 
 2.  Sign up with a work email address using Google or Microsoft single sign-on (SSO), or an email and password.
 

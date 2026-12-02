@@ -22,7 +22,7 @@ tags: ["api"]
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fwebhooks%2Fparse_unverified)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fwebhooks%2Fparse_unverified)
 
 
 
@@ -247,7 +247,7 @@ Claude Code
 
 [Trigger a routine](claude-code-routines-fire.md)
 
-[](../Other/playground.md)
+[](../Other/platform-claude-com-playground.md)
 
 Console
 

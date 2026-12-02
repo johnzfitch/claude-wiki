@@ -18,11 +18,11 @@ Manage organization members, workspaces, invites, and API keys programmatically 
 
 
 
-The [Admin API](../Endpoints/organization.md) lets you manage your organization’s members, workspaces, invites, and API keys programmatically instead of by hand in the [Claude Console](playground.md).
+The [Admin API](../Endpoints/organization.md) lets you manage your organization’s members, workspaces, invites, and API keys programmatically instead of by hand in the [Claude Console](platform-claude-com-playground.md).
 
 ## Availability
 
-The Admin API is available to Claude Console and Claude Enterprise organizations. It isn’t available to organizations on the claude.ai Team plan or to individual Console accounts. An individual Console account must first set up an organization on the [Organization](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console. See [Create an Admin API key](manage-claude-admin-api-keys.md) for where each organization type creates its key.
+The Admin API is available to Claude Console and Claude Enterprise organizations. It isn’t available to organizations on the claude.ai Team plan or to individual Console accounts. An individual Console account must first set up an organization on the [Organization](platform-claude-com-playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console. See [Create an Admin API key](manage-claude-admin-api-keys.md) for where each organization type creates its key.
 
 Claude Enterprise (claude.ai) organizations call the Admin API with a scoped API key created in claude.ai. From this page, only the members, invites, and [organization info](#accessing-organization-info) endpoints apply to them. Outside this page, they can also call the following APIs and endpoints:
 

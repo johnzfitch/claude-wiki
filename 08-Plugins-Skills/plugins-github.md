@@ -2,8 +2,8 @@
 title: "GitHub | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/github"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:27Z"
-last_modified: "Tue, 01 Dec 2026 06:20:52 GMT"
+fetched_at: "2026-12-02T06:24:21Z"
+last_modified: "Wed, 02 Dec 2026 06:20:04 GMT"
 tags: ["git", "github", "plugins"]
 ---
 
@@ -19,7 +19,7 @@ Official GitHub MCP server for repository management. Create issues, manage pull
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/external_plugins/github)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/external_plugins/github)
 - 
 
   Installs319,381

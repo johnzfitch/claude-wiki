@@ -2,8 +2,8 @@
 title: "Extend Claude with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:59Z"
-last_modified: "Tue, 01 Dec 2026 04:44:46 GMT"
+fetched_at: "2026-12-02T06:25:15Z"
+last_modified: "Wed, 02 Dec 2026 05:07:11 GMT"
 tags: ["claude-code", "plugins", "skills"]
 ---
 
@@ -128,7 +128,7 @@ Three bundled skills work together to launch your app and confirm changes agains
 
 When a session starts with a skill named `verify` or `simplify` in place, Claude Code’s commit instructions tell Claude to run it right before each commit, except for changes to docs or tests. This requires Claude Code v2.1.286 or later. Claude gets that instruction when these conditions hold at the start of the session:
 
-- **Location**: the skill loads from the enterprise, personal, project, or additional-directory [location](#where-skills-live), or from a `.claude/commands/` file with that name. The recipe that `/verify` records at your repo root is a project skill, so it counts. The bundled `/verify` and `/simplify`, plugin skills, and skills from your claude.ai account don’t count.
+- **Location**: the skill, or a `.claude/commands/` file with the same name, loads from the enterprise, personal, or project [location](#where-skills-live). Bundled skills, plugin skills, and skills from your claude.ai account don’t count.
 - **Invocation**: Claude can invoke the skill. If you’ve [stopped Claude from invoking it](#control-who-invokes-a-skill), for example with `disable-model-invocation: true`, Claude doesn’t get the instruction.
 - **Git instructions**: you haven’t turned off [`includeGitInstructions`](../02-Claude-Code-CLI/settings-reference.md#includegitinstructions). Turning it off removes this instruction together with the rest of the built-in commit and PR instructions.
 
@@ -427,7 +427,7 @@ All fields are optional. Only `description` is recommended so Claude knows when 
 | `disable-model-invocation` | No | Set to `true` to prevent Claude from automatically loading this skill. Use for workflows you want to trigger manually with `/name`. Also prevents the skill from being [preloaded into subagents](../09-Agents-Patterns/sub-agents.md#preload-skills-into-subagents) and from running when a [session-scoped scheduled task](../02-Claude-Code-CLI/scheduled-tasks.md) fires with the skill as its prompt. Default: `false`. |
 | `user-invocable` | No | Set to `false` when only Claude should invoke the skill: Claude Code hides it from the `/` menu and doesn’t run it when you type `/name`. Use for background knowledge users shouldn’t invoke directly. Default: `true`. |
 | `allowed-tools` | No | Tools Claude can use without asking permission during the turn that invokes this skill. The grant clears when you send your next message. Accepts a space- or comma-separated string, or a YAML list. See [Pre-approve tools for a skill](#pre-approve-tools-for-a-skill). |
-| `disallowed-tools` | No | Tools removed from Claude’s available pool while this skill is active. Use for autonomous skills that should never call certain tools, such as `AskUserQuestion` for a background loop. Accepts a space- or comma-separated string, or a YAML list. The restriction clears when you send your next message. Like deny rules, the field can’t remove [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) while any other tool remains. |
+| `disallowed-tools` | No | Tools removed from Claude’s available pool while this skill is active, such as the `AskUserQuestion` tool for a background loop. Accepts a space- or comma-separated string, or a YAML list. In the main conversation, the restriction clears when you send a message after the turn that invokes the skill ends. Like deny rules, the field can’t remove the [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) tool while any other tool remains. |
 | `model` | No | Model for the turn when you [run this skill with `/name`](#where-you-write-the-skills-name). Accepts [`/model`](../02-Claude-Code-CLI/model-config.md) values, or `inherit` for the active model. When Claude runs the skill, the session keeps its model. The same can happen in plan mode, in [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), or under [model restrictions](../02-Claude-Code-CLI/model-config.md#restrict-model-selection). With `context: fork`, the value is the forked subagent’s [per-invocation model](../09-Agents-Patterns/sub-agents.md#choose-a-model). |
 | `effort` | No | [Effort level](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) for the rest of the current turn. Overrides the session effort level, but not the [`CLAUDE_CODE_EFFORT_LEVEL`](../02-Claude-Code-CLI/env-vars.md#variables) environment variable. With `context: fork`, the value sets the forked subagent’s effort level instead. For a fork on another model, see [Effort level of subagents and teammates](../02-Claude-Code-CLI/model-config.md#effort-level-of-subagents-and-teammates). Options: `low`, `medium`, `high`, `xhigh`, `max`; available levels depend on the model. |
 | `context` | No | Set to `fork` to run in a forked subagent context. See [Run skills in a subagent](#run-skills-in-a-subagent). |
@@ -619,7 +619,7 @@ allowed-tools: Bash(git add *) Bash(git commit *) Bash(git status *)
 ---
 ```
 
-To remove tools from Claude’s available pool while a skill is active, list them in `disallowed-tools` in the skill’s frontmatter. The restriction clears when you send your next message. Like deny rules, the field can’t remove [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) while any other tool remains. To block tools across all skills and prompts, add deny rules in your [permission settings](../02-Claude-Code-CLI/permissions.md).
+To remove tools from Claude’s available pool while a skill is active, list them in the skill’s `disallowed-tools` field. In the main conversation, the restriction clears when you send a message after the turn that invokes the skill ends. Like deny rules, the field can’t remove the [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) tool while any other tool remains. To block tools across all skills and prompts, add deny rules in your [permission settings](../02-Claude-Code-CLI/permissions.md).
 
 #### [](#when-managed-settings-lock-hooks-to-plugins)When managed settings lock hooks to plugins
 
@@ -791,7 +791,7 @@ With `context: fork`, you write the task in your skill and pick an agent type to
 
 #### [](#example-research-skill-using-explore-agent)Example: Research skill using Explore agent
 
-This skill runs research in a forked Explore agent. The skill content becomes the task, and the agent provides read-only tools optimized for codebase exploration:
+This skill runs research in a forked Explore agent. The skill content becomes the task, and the agent provides tools optimized for codebase exploration:
 
 ```python
 ---

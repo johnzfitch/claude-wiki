@@ -22,7 +22,7 @@ tags: ["api"]
 
 
 
-[Console](playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fintro)
+[Console](platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fintro)
 
 
 
@@ -78,7 +78,7 @@ Claude on cloud platforms
 
 [Amazon Bedrock (Opus 4.7 and later)](../Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (Opus 4.6 and earlier)](../Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md)[Google Cloud](../Guides/build-with-claude-claude-on-vertex-ai.md)[Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md)
 
-[Console](playground.md)
+[Console](platform-claude-com-playground.md)
 
 MessagesFirst steps
 
@@ -197,7 +197,7 @@ Anthropic provides developer tools to help you build and scale applications with
 
 
 
-[Developer Console](playground.md)
+[Developer Console](platform-claude-com-playground.md)
 
 Explore and understand the API in your browser with playground.
 

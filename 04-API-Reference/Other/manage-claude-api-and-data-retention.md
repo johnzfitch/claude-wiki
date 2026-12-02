@@ -122,7 +122,7 @@ There are two ways to set up HIPAA-ready API access. Eligible organizations can 
 
     ### Open your organization’s HIPAA settings
 
-    In the Claude Console, go to the [Data privacy](playground.md) page (`platform.claude.com/settings/data-privacy`). Organization admins with the HIPAA management permission see a **HIPAA compliance** card there. If the address opens a different page, the card is on that page. If that page has a dropdown menu at the top and you don’t see the card, select **Organization** from it. If your organization is eligible but you can’t open the page or find the option, ask an organization admin to complete these steps.
+    In the Claude Console, go to the [Data privacy](platform-claude-com-playground.md) page (`platform.claude.com/settings/data-privacy`). Organization admins with the HIPAA management permission see a **HIPAA compliance** card there. If the address opens a different page, the card is on that page. If that page has a dropdown menu at the top and you don’t see the card, select **Organization** from it. If your organization is eligible but you can’t open the page or find the option, ask an organization admin to complete these steps.
 
 2.  2
 
@@ -181,7 +181,7 @@ Organizations with a Legacy ZDR arrangement can make these models available in a
 
     ### Open the workspace’s data retention settings
 
-    In the Claude Console, go to the [Data retention](playground.md) page (`platform.claude.com/settings/privacy`) and select the workspace from the dropdown menu at the top of the page.
+    In the Claude Console, go to the [Data retention](platform-claude-com-playground.md) page (`platform.claude.com/settings/privacy`) and select the workspace from the dropdown menu at the top of the page.
 
 2.  2
 
@@ -267,7 +267,7 @@ No. HIPAA readiness is enforced at the organization level and automatically bloc
 
 ### How do I request HIPAA-ready API access?
 
-Eligible organizations can enable HIPAA readiness directly in the Claude Console: an organization admin reviews and executes Anthropic’s standard BAA on the [Data privacy](playground.md) page (`platform.claude.com/settings/data-privacy`). If you can’t open that page or find the option, ask an organization admin to enable HIPAA readiness for you. For the steps, see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, contact the [Anthropic sales team](https://claude.com/contact-sales). If an organization admin can’t enable HIPAA readiness in the Console, see [Get help enabling in the Console](#get-help-enabling-in-the-console).
+Eligible organizations can enable HIPAA readiness directly in the Claude Console: an organization admin reviews and executes Anthropic’s standard BAA on the [Data privacy](platform-claude-com-playground.md) page (`platform.claude.com/settings/data-privacy`). If you can’t open that page or find the option, ask an organization admin to enable HIPAA readiness for you. For the steps, see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, contact the [Anthropic sales team](https://claude.com/contact-sales). If an organization admin can’t enable HIPAA readiness in the Console, see [Get help enabling in the Console](#get-help-enabling-in-the-console).
 
 ### Does this apply to Amazon Bedrock or Google Cloud?
 

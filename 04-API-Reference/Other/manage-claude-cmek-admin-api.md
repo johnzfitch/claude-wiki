@@ -2,7 +2,7 @@
 title: "Add and attach an encryption key with the Admin API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-admin-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:32:00Z"
+fetched_at: "2026-12-02T06:25:26Z"
 tags: ["api"]
 ---
 
@@ -18,13 +18,13 @@ Create, validate, and attach a customer-managed encryption key with three Admin 
 
 
 
-These calls work on Claude Platform. On Claude Enterprise or Claude Platform on AWS, follow [your setup page](manage-claude-cmek.md#set-it-up).
+Use the Admin API to create, validate, and attach a customer-managed encryption key (CMEK) on Claude Platform. On Claude Enterprise, Claude Platform on AWS, or [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [choose your setup page](manage-claude-cmek.md#set-it-up) and follow its steps.
 
 Creating an external key is what **Add key** does in the Claude Console, and validating it is what **Verify** does.
 
 ## Before you start
 
-- Customer-managed encryption keys (CMEK) are [turned on for your organization](manage-claude-cmek.md#availability).
+- CMEK is [turned on for your organization](manage-claude-cmek.md#availability).
 - You have an [Admin API key](manage-claude-admin-api-keys.md). The samples read it from `ANTHROPIC_API_KEY`.
 - You’ve created your key in [AWS KMS](manage-claude-cmek-aws-kms.md#encryption-key-setup), [Google Cloud KMS](manage-claude-cmek-google-cloud-kms.md#encryption-key-setup), or [Azure Key Vault](manage-claude-cmek-azure-key-vault.md#encryption-key-setup), and kept the values the setup steps tell you to copy.
 - You have a workspace that [retains data](manage-claude-cmek-data-retention.md#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect).

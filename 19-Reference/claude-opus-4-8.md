@@ -2,7 +2,7 @@
 title: "Introducing Claude Opus 4.8 \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-opus-4-8"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:29:48Z"
+fetched_at: "2026-12-02T06:26:08Z"
 tags: ["news-research"]
 ---
 
@@ -15,24 +15,20 @@ tags: ["news-research"]
 - [05What’s next?](#whats-next)
 - [06Availability](#availability)
 
-- Published
+Published  
+May 28, 2026
 
-  May 28, 2026
+[Models](models.md)
 
-- Category
+Topics  
+- [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
+- [Claude Code](https://www.anthropic.com/search?topic=claude-code)
+- [Coding](https://www.anthropic.com/search?topic=coding)
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Alignment](https://www.anthropic.com/search?topic=alignment)
+- [Claude Developer Platform](https://www.anthropic.com/search?topic=claude-developer-platform)
 
-  [Models](models.md)
-
-- Topics
-
-  - [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
-  - [Claude Code](https://www.anthropic.com/search?topic=claude-code)
-  - [Coding](https://www.anthropic.com/search?topic=coding)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-  - [Alignment](https://www.anthropic.com/search?topic=alignment)
-  - [Claude Developer Platform](https://www.anthropic.com/search?topic=claude-developer-platform)
-
-  See more...
+See more...
 
 Related articles
 

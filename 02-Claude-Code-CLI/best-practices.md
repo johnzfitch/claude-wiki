@@ -2,8 +2,8 @@
 title: "Best practices for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/best-practices"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:22:53Z"
-last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
+fetched_at: "2026-12-02T06:24:29Z"
+last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
 tags: ["claude-code"]
 ---
 
@@ -470,7 +470,7 @@ Ask Claude to `have the reviewer compare the rate limiter against SPEC.md` and t
 
 ### [](#keep-cost-and-context-down)Keep cost and context down
 
-With a 1M-token window on most current models and compaction near the top of it, you’ll rarely run out of context. You can still *pay* for context you don’t need, though. Every request sends the whole conversation, so a session that’s collected three unrelated tasks re-reads all three on every turn of the fourth. That’s [discounted while the cache is warm](../17-Billing-Plans/costs.md#why-usage-climbs-in-a-long-session) and full price once it expires. [`/usage`](../17-Billing-Plans/costs.md) is the first place to look. On Pro, Max, Ultra, Team, and Enterprise it breaks your usage down by skill, subagent, plugin, and MCP server. It also flags patterns like long context or frequent cache misses once one of them passes 10% of your usage. From there, the usual fixes:
+With a 1M-token window on most current models and [auto-compaction](model-config.md#default-auto-compact-thresholds) before it fills, you’ll rarely run out of context. You can still *pay* for context you don’t need, though. Every request sends the whole conversation, so a session that’s collected three unrelated tasks re-reads all three on every turn of the fourth. That’s [discounted while the cache is warm](../17-Billing-Plans/costs.md#why-usage-climbs-in-a-long-session) and full price once it expires. [`/usage`](../17-Billing-Plans/costs.md) is the first place to look. On Pro, Max, Ultra, Team, and Enterprise it breaks your usage down by skill, subagent, plugin, and MCP server. It also flags patterns like long context or frequent cache misses once one of them passes 10% of your usage. From there, the usual fixes:
 
 - `/clear` between unrelated tasks. It costs nothing, and it means the next task doesn’t keep paying for the previous one’s history. `/clear oauth-migration` names the session you’re leaving, so you can come back to it later.
 - `/compact` with a focus, like `/compact keep the API changes and the test commands`. On a long session `/compact` is itself a big request, since it reads the whole conversation to summarize it, and even more so once the cache has expired.

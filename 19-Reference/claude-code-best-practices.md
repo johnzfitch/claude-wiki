@@ -2,7 +2,7 @@
 title: "Claude Code Best Practices \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-code-best-practices"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:38Z"
+fetched_at: "2026-12-02T06:26:57Z"
 tags: ["claude-code", "news-research"]
 ---
 
@@ -422,8 +422,6 @@ For both of these use cases, it can be helpful to use the `--verbose` flag for d
 
 What are your tips and best practices for working with Claude Code? Tag @AnthropicAI so we can see what you're building!
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Written by Boris Cherny. This work draws upon best practices from across the broader Claude Code user community, whose creative approaches and workflows continue to inspire us. Special thanks also to Daisy Hollman, Ashwin Bhat, Cat Wu, Sid Bidasaria, Cal Rueb, N.T.A., Barry Zhang, Drew Hodun and many other Anthropic engineers whose valuable insights and practical experience with Claude Code helped shape these recommendations.

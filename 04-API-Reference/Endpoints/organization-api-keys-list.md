@@ -10,7 +10,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/playground.md) page in the Claude Console.
+Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
 
 
 

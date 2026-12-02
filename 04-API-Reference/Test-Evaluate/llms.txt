@@ -25,7 +25,7 @@ Path: 04-API-Reference/Test-Evaluate/platform-claude-com-test-and-evaluate-stren
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Ftest-and-evaluate%2Fstrengthen-guardrails%2Fmitigate-jailbreaks)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Ftest-and-evaluate%2Fstrengthen-guardrails%2Fmitigate-jailbreaks)
 
 
 
@@ -53,7 +53,7 @@ Reference
 
 [Glossary](../About/about-claude-glossary.md)[Additional resources](../About/about-claude-additional-resources.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 [Best practices](../About/about-claude-use-case-guides-overview.md)Strengthen guardrails
 

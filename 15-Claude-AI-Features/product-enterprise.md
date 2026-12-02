@@ -610,7 +610,7 @@ Controls to deploy and manage agents across your organization, including authori
 
 Learn more
 
-[Learn more](../04-API-Reference/Other/playground.md)
+[Learn more](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Learn more
 
@@ -740,7 +740,7 @@ Yes. Sales-assisted Claude Enterprise plans include invoice billing. Self-serve 
 
 ### Where do I get an API key for Claude Platform and how does billing work?
 
-Create an API key in the [Claude Console](../04-API-Reference/Other/playground.md). For production workloads, you can use [Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales](https://claude.com/contact-sales) to set this up.
+Create an API key in the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md). For production workloads, you can use [Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales](https://claude.com/contact-sales) to set this up.
 
 [Prev](#)
 
@@ -1184,7 +1184,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources

@@ -2,7 +2,7 @@
 title: "Novo Nordisk Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/novo-nordisk"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:47Z"
+fetched_at: "2026-12-02T06:27:10Z"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -82,21 +82,6 @@ The company continues expanding Claude’s application across the organization, 
 Looking ahead, Novo Nordisk is exploring Claude’s potential for data analysis to extract deeper insights from clinical trials and modernize their data infrastructure. The partnership with Anthropic has fundamentally changed how the company thinks about AI’s role in pharmaceutical development.
 
 “We’ve consistently been one of the first movers when it comes to document and content automation in pharma development,” said Louise Lind Skov, Director Content Digitalisation. “Our work with Anthropic and Claude has set a new standard — we’re not just automating tasks, we’re transforming how medicines get from discovery to the patients who need them.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -28,8 +28,8 @@ The Claude API is a RESTful API at `https://api.anthropic.com` that provides pro
 
 To use the Claude API, you need:
 
-- A [Claude Console account](../Other/playground.md)
-- An [API key](../Other/playground.md) from the Console, or a configured [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md) rule
+- A [Claude Console account](../Other/platform-claude-com-playground.md)
+- An [API key](../Other/platform-claude-com-playground.md) from the Console, or a configured [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md) rule
 
 For step-by-step setup instructions, see [Get started](../../01-Getting-Started/get-started.md).
 
@@ -70,7 +70,7 @@ When accessing Claude through a [cloud platform](#claude-api-vs-cloud-platforms)
 
 ### Getting API keys
 
-The API is made available through the web [Console](../Other/playground.md). In the Console, you can use [playground](../Other/playground.md) (`platform.claude.com/playground`) to try out the API in the browser and then generate API keys on the [API keys](../Other/playground.md) page (`platform.claude.com/settings/keys`). To learn how, see [Get your Claude API key](../Other/get-api-key.md). You choose each key’s type (see [Key types](../Other/manage-claude-authentication.md#key-types)) and its [expiration](../Other/manage-claude-authentication.md#key-expiration) when you create it. Use [workspaces](../Other/playground.md) in the Console to separate environments and [control spend](rate-limits.md) by use case.
+The API is made available through the web [Console](../Other/platform-claude-com-playground.md). In the Console, you can use [playground](../Other/platform-claude-com-playground.md) (`platform.claude.com/playground`) to try out the API in the browser and then generate API keys on the [API keys](../Other/platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`). To learn how, see [Get your Claude API key](../Other/get-api-key.md). You choose each key’s type (see [Key types](../Other/manage-claude-authentication.md#key-types)) and its [expiration](../Other/manage-claude-authentication.md#key-expiration) when you create it. Use [workspaces](../Other/platform-claude-com-playground.md) in the Console to separate environments and [control spend](rate-limits.md) by use case.
 
 ## Client SDKs
 
@@ -182,7 +182,7 @@ The API enforces rate limits and spend limits to prevent misuse and manage capac
 
 To check or raise your limits:
 
-- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/playground.md).
+- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md).
 - **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits).
 - **Request higher limits:** See [Requesting higher limits](rate-limits.md#requesting-higher-limits).
 

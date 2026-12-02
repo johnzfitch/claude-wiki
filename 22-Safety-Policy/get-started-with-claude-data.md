@@ -2,7 +2,7 @@
 title: "Get started with Claude Data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17454700-get-started-with-claude-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-01T06:26:44Z"
+fetched_at: "2026-12-02T06:25:26Z"
 tags: ["safety"]
 ---
 
@@ -29,7 +29,7 @@ Dashboards are one format you can make. You can also ask for:
 
 Dashboards are made for quick, exploratory questions, like how this week’s signups compare with last month’s. When a question needs deeper analysis, send the dashboard to another tool and continue there.
 
-Everything you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
+Everything you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**.
 
 ## Connect your data
 
@@ -39,7 +39,7 @@ Before you create anything, connect the data you want to ask about:
 
 - **Other apps you’ve connected to Claude:** For example, ask for a dashboard of your Salesforce opportunities.
 
-Learn more about **[connecting your apps to Claude](../14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md)**.
+Learn more about **[connecting your apps to Claude](https://support.claude.com/en/articles/11176164)**.
 
 ## Create with Claude Data
 
@@ -125,10 +125,10 @@ To turn on live sharing, visit the **Sources** menu on an artifact and select "Y
 
 ## Usage
 
-Claude Data counts toward your plan’s usage limits, like the rest of your work with Claude. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753)**.
+Claude Data counts toward your plan’s usage limits, like the rest of your work with Claude. Learn more about **[how usage and length limits work](how-do-usage-and-length-limits-work-claude-help-center.md)**.
 
 ## Turn on Claude Data for your organization
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.

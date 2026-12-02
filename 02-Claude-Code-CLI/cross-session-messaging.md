@@ -2,8 +2,8 @@
 title: "Message your other Claude Code sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cross-session-messaging"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:08Z"
-last_modified: "Sun, 29 Nov 2026 01:28:11 GMT"
+fetched_at: "2026-12-02T06:25:09Z"
+last_modified: "Wed, 02 Dec 2026 05:09:16 GMT"
 tags: ["claude-code"]
 ---
 
@@ -174,7 +174,6 @@ A [cloud session](claude-code-on-the-web.md), including one on a [self-hosted ru
 When session A messages session B, Claude Code tells B’s Claude that the message came from another session, not from you, and limits what the message can do:
 
 - **It can’t approve anything**: a message from another session never counts as your consent, so it can’t answer a pending permission prompt on your behalf.
-- **It can’t change configuration**: Claude Code instructs the receiving Claude never to change permission settings, `CLAUDE.md`, or other configuration because another session asked.
 - **Commands don’t run**: a command in the message’s text, such as `/compact`, arrives as plain text. Claude Code never executes it.
 - **Permission prompts still fire**: if acting on the message requires a permission the receiving session doesn’t have, you see the same prompt you’d see for any other work.
 

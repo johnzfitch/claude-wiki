@@ -2,7 +2,7 @@
 title: "List Slack Channels - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-24T06:31:53Z"
+fetched_at: "2026-12-02T06:25:19Z"
 tags: ["api", "slack"]
 ---
 
@@ -284,6 +284,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -524,8 +528,8 @@ Response 200
         }
       },
       "slack": {
-        "channel_id": "xx",
-        "workspace_id": "xx"
+        "channel_id": "C0456EFGH",
+        "workspace_id": "T0123ABCD"
       },
       "sources": {
         "enabled": {
@@ -592,8 +596,8 @@ Response 200
         }
       },
       "slack": {
-        "channel_id": "xx",
-        "workspace_id": "xx"
+        "channel_id": "C0456EFGH",
+        "workspace_id": "T0123ABCD"
       },
       "sources": {
         "enabled": {

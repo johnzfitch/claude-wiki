@@ -22,7 +22,7 @@ tags: ["api"]
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fworkspaces)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fworkspaces)
 
 
 
@@ -56,7 +56,7 @@ Compliance API
 
 [Overview](../Other/manage-claude-compliance-api.md)[Set up the Compliance API](../Other/manage-claude-compliance-api-access.md)[Activity Feed](../Other/manage-claude-compliance-activity-feed.md)[Chats, files, and projects](../Other/manage-claude-compliance-content-data.md)[Session transcripts](../Other/manage-claude-compliance-sessions.md)[Organizations, users, roles, groups, and settings](../Other/manage-claude-compliance-org-data.md)[Design your integration](../Other/manage-claude-compliance-integration-patterns.md)[Errors](../Other/manage-claude-compliance-errors.md)[FAQ](../Other/manage-claude-compliance-faq.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 [Admin](../Other/manage-claude-admin-api.md)Organization
 
@@ -93,7 +93,7 @@ The Claude Code workspace keeps Claude Code traffic separate from your other API
 
 - Claude Code mints a per-user API key in this workspace at sign-in. You cannot create keys in it manually from the Console.
 - A Claude Code key stops working if its owner is removed from the workspace or organization, unlike a workspace key.
-- Claude Code usage is rate-limited separately, and admins can cap its share of the organization's limits under [Settings \> Workspaces](../Other/playground.md).
+- Claude Code usage is rate-limited separately, and admins can cap its share of the organization's limits under [Settings \> Workspaces](../Other/platform-claude-com-playground.md).
 - It is the only workspace that supports per-user monthly spend limits.
 
 
@@ -131,7 +131,7 @@ Only organization admins can create workspaces. Organization users and developer
 
 ### Using the Console
 
-Create and manage workspaces in the [Claude Console](../Other/playground.md).
+Create and manage workspaces in the [Claude Console](../Other/platform-claude-com-playground.md).
 
 #### Create a workspace
 
@@ -439,7 +439,7 @@ Some resources are managed differently:
 - **[MCP tunnels](../Agents-Tools/agents-and-tools-mcp-tunnels-overview.md)** are managed with a `workspace:manage_tunnels` OAuth token obtained through [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md), not an API key. Tunnels are created in a workspace, and the Console **MCP tunnels** list and the Managed Agent server picker show tunnels in the current workspace only; the cap of 10 active tunnels applies organization-wide. Tunnel management requires a role with tunnel management permissions; organization developers can view but not change them.
 - **Workspaces** themselves and **organization members** are managed at the organization level through the [Admin API](../Other/manage-claude-admin-api.md), using an Admin API key, an `org:admin` OAuth token, or a personal or service account key that isn't scoped to a specific workspace.
 
-To look up your organization's workspace IDs, call the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint or find them in the [Claude Console](../Other/playground.md).
+To look up your organization's workspace IDs, call the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint or find them in the [Claude Console](../Other/platform-claude-com-playground.md).
 
 
 
@@ -509,7 +509,7 @@ With the workspace ID from a response, you can:
 - Confirm which workspace's usage, cost, and [rate limits](../Endpoints/rate-limits.md) the request counted toward
 - Match it against the `workspace_id` field in [Usage and Cost API](../Other/manage-claude-usage-cost-api.md) reports and on [Admin API](../Other/manage-claude-admin-api.md) objects such as API keys (both report `null` for the Default Workspace, as API keys also do for all-workspaces keys; an API key's `scope` field tells the two apart and, for a key bound to one workspace, carries that workspace's real ID)
 - Check whether it's your Default Workspace's ID by passing it to [Get Workspace](../Admin/admin-workspaces-retrieve.md) with an [Admin API key](../Other/manage-claude-admin-api-keys.md): the Default Workspace comes back with `"name": "Default"`, even though [List Workspaces](../Admin/admin-workspaces-list.md) omits it
-- Open that workspace in the [Console](../Other/playground.md) to find the request's resources, such as sessions, files, message batches, and skills
+- Open that workspace in the [Console](../Other/platform-claude-com-playground.md) to find the request's resources, such as sessions, files, message batches, and skills
 
 ## Workspace limits
 
@@ -519,8 +519,8 @@ You can set custom spend and rate limits for each workspace to protect against o
 
 You can set workspace limits lower than (but not higher than) your organization's limits:
 
-- **Spend limits:** Cap monthly spending for a workspace. Set these on the workspace's **Spend limits** settings tab in the [Claude Console](../Other/playground.md).
-- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. Set these on the workspace's **Rate limits** settings tab in the [Claude Console](../Other/playground.md).
+- **Spend limits:** Cap monthly spending for a workspace. Set these on the workspace's **Spend limits** settings tab in the [Claude Console](../Other/platform-claude-com-playground.md).
+- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. Set these on the workspace's **Rate limits** settings tab in the [Claude Console](../Other/platform-claude-com-playground.md).
 
 
 

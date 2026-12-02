@@ -2,7 +2,7 @@
 title: "Life sciences AI adoption index | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/life-sciences/ai-adoption-index"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:50Z"
+fetched_at: "2026-12-02T06:27:12Z"
 tags: ["case-studies", "enterprise"]
 ---
 

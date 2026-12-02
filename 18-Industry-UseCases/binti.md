@@ -2,7 +2,7 @@
 title: "Binti Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/binti"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:15Z"
+fetched_at: "2026-12-02T06:26:45Z"
 tags: ["api", "case-studies", "security"]
 ---
 

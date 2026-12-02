@@ -2,7 +2,7 @@
 title: "Using Claude for Legal Work: Privilege, Confidentiality, and How to Think About Configuration | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15707726-using-claude-for-legal-work-privilege-confidentiality-and-how-to-think-about-configuration"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:12Z"
+fetched_at: "2026-12-02T06:26:06Z"
 tags: ["claude-ai"]
 ---
 
@@ -31,7 +31,7 @@ This is an area of law that's moving quickly. None of these are appellate decisi
 
 There are two questions worth separating: *what does Anthropic see*, and *what protections survive even when a vendor sees something*.
 
-On the first—our **[Trust Center](https://trust.anthropic.com/)** and our **[data retention practices article](https://support.claude.com/en/articles/15425996)** cover the details, but in short:
+On the first—our **[Trust Center](https://trust.anthropic.com/)** and our **[data retention practices article](../20-Models/data-retention-practices-for-covered-models-claude-help-center.md)** cover the details, but in short:
 
 - **We do not train on your content by default.** Under our commercial terms, **[by default](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)**, customer content from Team and Enterprise plans, the Claude Platform, and the API is not used to train our models.
 

@@ -455,7 +455,7 @@ Quick access from browser, mobile app, or Claude on desktop. Great for parallel 
 
   Simon Last, Co-founder
 
-  [Read story](../18-Industry-UseCases/notion.md)
+  [Read story](../18-Industry-UseCases/customers-notion.md)
 
 - 
 

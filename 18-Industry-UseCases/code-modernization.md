@@ -2,8 +2,7 @@
 title: "Code modernization | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/code-modernization"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:24Z"
-last_modified: "Tue, 01 Dec 2026 06:20:15 GMT"
+fetched_at: "2026-12-02T06:26:51Z"
 tags: ["agents", "case-studies", "claude-code", "enterprise"]
 ---
 
@@ -97,7 +96,7 @@ Create modern documentation from undocumented legacy code, capturing institution
 
 ## Coding modernization resources
 
-[Start building (opens in new tab)](../04-API-Reference/Other/playground.md)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 
 Claude Code for Financial Services

@@ -2,8 +2,8 @@
 title: "Use Claude for PowerPoint - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/13521390-using-claude-in-powerpoint"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:30Z"
-last_modified: "Tue, 01 Dec 2026 04:54:08 GMT"
+fetched_at: "2026-12-02T06:25:12Z"
+last_modified: "Wed, 02 Dec 2026 04:46:35 GMT"
 tags: ["claude-ai", "connectors", "prompting", "skills"]
 ---
 
@@ -43,11 +43,11 @@ Back to top
 
 # Use Claude for PowerPoint
 
-Copy pageCopy page
+Open in Claude
 
 A PowerPoint add-in that integrates Claude into your presentation workflow, for Pro, Max, Team, and Enterprise plans.
 
-Copy pageCopy page
+Open in Claude
 
 After the September and October 2026 Microsoft 365 updates on Windows, some users are missing their chat history and uploaded skills in the Claude add-in. Anthropic is working with Microsoft to solve this issue. In the meantime, see [what you and your IT team can do](https://support.claude.com/docs/office-agents/data-storage#chat-history-and-skills-missing-after-a-microsoft-365-update-on-windows).
 

@@ -2,7 +2,7 @@
 title: "Plan for restricted models and access programs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466097-plan-for-restricted-models-and-access-programs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:26:18Z"
+fetched_at: "2026-12-02T06:26:12Z"
 tags: ["billing"]
 ---
 
@@ -13,7 +13,7 @@ Some access is granted to your organization through a verification program and t
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
 
 Custom roles and model access settings are set in your Claude Enterprise organization. In Claude Desktop on 3P, **[your own configuration decides which models the picker offers](https://claude.com/docs/third-party/claude-desktop/models)**, so plan to set these up again.
 

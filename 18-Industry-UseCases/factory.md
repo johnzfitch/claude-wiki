@@ -2,7 +2,7 @@
 title: "Factory Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/factory"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:02Z"
+fetched_at: "2026-12-02T06:26:26Z"
 tags: ["agents", "api", "case-studies", "enterprise"]
 ---
 

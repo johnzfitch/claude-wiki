@@ -2,8 +2,8 @@
 title: "Draw in the interface with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/interface"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:35Z"
-last_modified: "Tue, 01 Dec 2026 04:42:27 GMT"
+fetched_at: "2026-12-02T06:24:39Z"
+last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -895,7 +895,7 @@ If the session’s title bar shows no speaker button, check your version, whethe
 - **Old version**: if `/status` in the Code tab shows a version before v2.1.329, [update the Desktop app](../16-Mobile-Desktop/desktop.md#claude-code-version-in-the-code-tab) and start a new local session. On those versions, the call fails with an error such as `theme.set does not know the attribute "sound"`.
 - **Mod not loaded**: follow [Find out why a mod does nothing](plugins-mods-troubleshoot.md#find-out-why-a-mod-does-nothing).
 - **Value out of range**: the call fails, so with the example’s `catch` block the theme loads without sound. Find the error that the example logs in the transcript, and fix the field it names, as in `sound.cues.done.layers[0].gain is a number, 0 to 1`.
-- **Another `$.theme` call**: when any mod makes a later `$.theme.set` call without `sound`, or calls `$.theme.clear()`, the sound and the button disappear. In your own mod, pass `sound` in the same call as the rest of the theme. Turn off any other mod that sets a theme.
+- **Another `$.theme` call**: when any mod makes a later `$.theme.set` call without `sound`, or calls `$.theme.clear()`, the sound disappears. The button disappears too unless the app is showing it for a [`$.audio.play` clip](plugins-mods-troubleshoot.md#an-audio-clip-doesnt-play). In your own mod, pass `sound` in the same call as the rest of the theme. Turn off any other mod that sets a theme.
 
 ## [](#build-a-tree-from-elements)Build a tree from elements
 
@@ -1273,7 +1273,7 @@ Where a mod keeps a value decides how long the value lasts: until the module rel
 
 | Keep it in | It lasts until | Use it for |
 |:---|:---|:---|
-| A module-level variable | The module reloads, such as when you edit the module during development | Values you can lose, such as `tab` in `hello-tabs` |
+| A module-level variable | The module reloads, such as when you edit the module during development | Values you can lose, such as the `tab` variable in the `hello-tabs` mod |
 | `$.state` | The session ends, or the user runs `/clear`, `/resume`, or `/branch` | Values a drawing depends on that should survive a reload |
 | `$.store` | Your mod deletes it, or no session reads or writes the store for [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays). In an Anthropic-hosted cloud session, [values can be missing sooner](#store-in-cloud-sessions). | Settings, history, anything the user expects to find next time |
 

@@ -2,7 +2,7 @@
 title: "Release notes | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:26:28Z"
+fetched_at: "2026-12-02T06:25:53Z"
 tags: ["news-research"]
 ---
 
@@ -10,6 +10,18 @@ tags: ["news-research"]
 
 Updated today
 
+
+## December 2026
+
+### December 1, 2026
+
+**Time spent in your monthly recap**
+
+The monthly recap on the Reflect page in Settings now shows an estimate of your time with Claude, for days starting from November 22, 2026. For more information, see **[See your monthly recap](../15-Claude-AI-Features/see-your-monthly-recap.md)**.
+
+**Claude for Apple Watch**
+
+You can now have voice conversations with Claude from your Apple Watch. Claude for Apple Watch is available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise). It's off by default on Enterprise plans and isn't available in Claude for Intune or to some organizations. For requirements and setup, see **[Use Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
 
 ## November 2026
 
@@ -31,7 +43,7 @@ You can now install an artifact that Claude makes for you as an app on your Mac 
 
 **Send files to connected apps and save files from them (beta)**
 
-Claude can now send a file to an app you've connected, or save a file that the app offers. File transfers with connectors are rolling out gradually in beta on Pro, Max, and Ultra plans, and on Team and Enterprise plans when an owner turns them on. For more information, see **[Send files to connected apps and save files from them](../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them-claude-help-center.md)**.
+Claude can now send a file to an app you've connected, or save a file that the app offers. File transfers with connectors are rolling out gradually in beta on Pro, Max, and Ultra plans, and on Team and Enterprise plans when an owner turns them on. For more information, see **[Send files to connected apps and save files from them](https://support.claude.com/en/articles/18534325)**.
 
 ### November 20, 2026
 
@@ -47,7 +59,7 @@ Computer use lets Claude see a user's screen and work in the desktop apps they a
 
 **Choose a release channel in Claude Desktop**
 
-You can now use a release channel to set which version of Claude Desktop you get when the app updates. **Stable** stays the default and gets new versions less often, after more testing. **Latest** gets a new version about once a day, so fixes and new features reach you sooner. For more information, see **[Choose a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde)**.
+You can now use a release channel to set which version of Claude Desktop you get when the app updates. **Stable** stays the default and gets new versions less often, after more testing. **Latest** gets a new version about once a day, so fixes and new features reach you sooner. For more information, see **[Choose a release channel](../16-Mobile-Desktop/install-claude-desktop.md#h_ac219b3bde)**.
 
 ### November 12, 2026
 
@@ -117,7 +129,7 @@ We're rolling out a new Claude experience that makes everything Claude Cowork do
 
 **Create designs, decks, and docs in any conversation**
 
-You can now ask for a design, deck, or document in any conversation with Claude, including in Claude Code and the **Artifacts** tab, and edit it with Claude or directly as you work. Claude Design works inside your conversations with all of its features, including on-canvas editing and importing your design system. Claude Slides gives presentations their own starting point, and Claude Docs is a new way to write living documents with Claude and your team. Artifacts, including Claude Design, Claude Slides, and Claude Docs, are available on every plan, including Free. On Enterprise plans, Claude Design, Claude Slides, and Claude Docs are in beta. Learn more in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992)** and **[Get started with Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs-claude-help-center.md)**.
+You can now ask for a design, deck, or document in any conversation with Claude, including in Claude Code and the **Artifacts** tab, and edit it with Claude or directly as you work. Claude Design works inside your conversations with all of its features, including on-canvas editing and importing your design system. Claude Slides gives presentations their own starting point, and Claude Docs is a new way to write living documents with Claude and your team. Artifacts, including Claude Design, Claude Slides, and Claude Docs, are available on every plan, including Free. On Enterprise plans, Claude Design, Claude Slides, and Claude Docs are in beta. Learn more in **[What are artifacts and how do I use them?](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)** and **[Get started with Claude Docs](https://support.claude.com/en/articles/16923645)**.
 
 ### September 15, 2026
 
@@ -165,19 +177,19 @@ We launched Claude Opus 5, a thoughtful and proactive model that comes close to 
 
 **HIPAA configuration for your Claude organizations is now self-serve**
 
-You can now manage HIPAA readiness for your Claude organizations yourself. This applies to both Claude Enterprise and the Claude Platform (API). In each product, an eligible admin can review the Business Associate Agreement (BAA), download the implementation guide, and enable the HIPAA configuration in a single flow. For more information, refer to **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)** and **[HIPAA readiness for Claude API](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#hipaa-readiness)**.
+You can now manage HIPAA readiness for your Claude organizations yourself. This applies to both Claude Enterprise and the Claude Platform (API). In each product, an eligible admin can review the Business Associate Agreement (BAA), download the implementation guide, and enable the HIPAA configuration in a single flow. For more information, refer to **[HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)** and **[HIPAA readiness for Claude API](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#hipaa-readiness)**.
 
 ### July 10, 2026
 
 **Updated memory for Claude**
 
-Memory on Claude now works as a set of individual, categorized entries that Claude reads and updates during your conversations, replacing the previous daily memory summary. See **[Use Claude’s chat search and memory to build on previous context](../15-Claude-AI-Features/use-claude-s-chat-search-and-memory-to-build-on-previous-context.md)**.
+Memory on Claude now works as a set of individual, categorized entries that Claude reads and updates during your conversations, replacing the previous daily memory summary. See **[Use Claude’s chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)**.
 
 ### July 9, 2026
 
 **A new way to reflect with Claude**
 
-Your monthly recap is a new feature at **Settings \> Reflect** that shows you the topics you spent time on, your most active day and peak hour, and observations about how you work with Claude. It's in beta on Free, Pro, and Max plans on the web and Claude Desktop, and requires memory to be on. Alongside it, **Settings \> Time and focus** lets you set optional break reminders and quiet hours. For more information, refer to **[See your monthly recap](https://support.claude.com/en/articles/15672559)** and **[Set break reminders and quiet hours](https://support.claude.com/en/articles/15672868)**.
+Your monthly recap is a new feature at **Settings \> Reflect** that shows you the topics you spent time on, your most active day and peak hour, and observations about how you work with Claude. It's in beta on Free, Pro, and Max plans on the web and Claude Desktop, and requires memory to be on. Alongside it, **Settings \> Time and focus** lets you set optional break reminders and quiet hours. For more information, refer to **[See your monthly recap](https://support.claude.com/en/articles/15672559)** and **[Set break reminders and quiet hours](../15-Claude-AI-Features/set-break-reminders-and-quiet-hours-claude-help-center.md)**.
 
 ### July 7, 2026
 
@@ -228,7 +240,7 @@ We've suspended access to Claude Fable 5 and Claude Mythos 5. We aim to return a
 
 **Edit Claude’s drafts in place**
 
-When Claude writes a draft in chat or Claude Cowork (a report, a plan, a brief), it opens right beside your chat. Highlight the part you want changed, type the change, and Claude makes the edit right where you marked it. No switching apps, no re-describing paragraphs in chat. For more information, see **[Work with artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_9cbf05e668)**.
+When Claude writes a draft in chat or Claude Cowork (a report, a plan, a brief), it opens right beside your chat. Highlight the part you want changed, type the change, and Claude makes the edit right where you marked it. No switching apps, no re-describing paragraphs in chat. For more information, see **[Work with artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_9cbf05e668)**.
 
 ### June 9, 2026
 
@@ -270,7 +282,7 @@ We introduced Claude Compliance API integrations with notable security and compl
 
 **Claude Design by Anthropic Labs**
 
-With Opus 4.7, we also launched Claude Design, a new **[Anthropic Labs](introducing-anthropic-labs.md)** product that lets you collaborate with Claude to create visual outputs like designs, prototypes, slides, and one-pagers. For more information, see **[Get started with Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md)**.
+With Opus 4.7, we also launched Claude Design, a new **[Anthropic Labs](introducing-anthropic-labs.md)** product that lets you collaborate with Claude to create visual outputs like designs, prototypes, slides, and one-pagers. For more information, see **[Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)**.
 
 ### April 16, 2026
 
@@ -286,13 +298,13 @@ Claude Cowork is now generally available on macOS and Windows through the Claude
 
 - **Claude Cowork in the Analytics API.** For more information, see **[Analytics APIs](../04-API-Reference/Other/manage-claude-analytics-api.md)**.
 
-- **Usage analytics for Claude Cowork.** For more information, see **[View usage analytics for Team and Enterprise plans](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)**.
+- **Usage analytics for Claude Cowork.** For more information, see **[View usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)**.
 
 - **Claude Cowork OpenTelemetry support.** For more information, see **[Monitor Claude Cowork activity with OpenTelemetry](../15-Claude-AI-Features/monitor-cowork-activity-with-opentelemetry.md)**.
 
 **Role-based access controls for Enterprise plans**
 
-Admins can now organize users into groups, manually or via SCIM from your identity provider, and assign each group a custom role defining which Claude capabilities its members can use. Turn Claude Cowork on for specific teams, restrict features by department and adjust as adoption grows. Learn more about **[setting up role-based permissions](../17-Billing-Plans/set-up-role-based-entitlements-on-enterprise-plans.md)**, **[managing group spend limit](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**[s](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md), and **[managing custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
+Admins can now organize users into groups, manually or via SCIM from your identity provider, and assign each group a custom role defining which Claude capabilities its members can use. Turn Claude Cowork on for specific teams, restrict features by department and adjust as adoption grows. Learn more about **[setting up role-based permissions](https://support.claude.com/en/articles/13930458-set-up-role-based-entitlements-on-enterprise-plans)**, **[managing group spend limit](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**[s](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans), and **[managing custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
 
 ------------------------------------------------------------------------
 
@@ -302,7 +314,7 @@ Admins can now organize users into groups, manually or via SCIM from your identi
 
 **Interactive apps in Claude for iOS and Android**
 
-The Claude mobile app can now connect to fully interactive apps. Pull up live charts, sketch diagrams, and build shareable assets, all rendered visually right in your conversation. For more information, see **[Use interactive connectors in Claude](../14-Connectors/use-interactive-connectors-in-claude.md)**.
+The Claude mobile app can now connect to fully interactive apps. Pull up live charts, sketch diagrams, and build shareable assets, all rendered visually right in your conversation. For more information, see **[Use interactive connectors in Claude](https://support.claude.com/en/articles/13454812-use-interactive-connectors-in-claude)**.
 
 # An error occurred.
 
@@ -324,7 +336,7 @@ Users on Pro and Max plans can access a persistent agent thread via Claude Deskt
 
 **Claude creates interactive charts, diagrams and visualizations**
 
-Claude can now create custom charts, diagrams and other visualizations in-line in its responses. For more information, see **[Custom visuals in chat](https://support.claude.com/en/articles/13979539-custom-visuals-in-chat)**.
+Claude can now create custom charts, diagrams and other visualizations in-line in its responses. For more information, see **[Custom visuals in chat](../15-Claude-AI-Features/custom-visuals-in-chat.md)**.
 
 ### March 11, 2026
 
@@ -344,7 +356,7 @@ Memory from chat history is now available for all Claude users, including free u
 
 - **[Use Claude’s chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c1c0b33879)**
 
-- **[Import and export your memory from Claude](../15-Claude-AI-Features/importing-and-exporting-your-memory-from-claude.md)**
+- **[Import and export your memory from Claude](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**
 
 ------------------------------------------------------------------------
 
@@ -396,7 +408,7 @@ Claude is now available as an add-in for PowerPoint. Read more here: **[Use Clau
 
 **Claude for Excel improvements**
 
-We’ve updated Claude for Excel so it uses Opus 4.6 and supports native Excel operations such as pivot table editing and conditional formatting. See our updated article for more information: **[Using Claude for Excel](../15-Claude-AI-Features/using-claude-in-excel.md)**.
+We’ve updated Claude for Excel so it uses Opus 4.6 and supports native Excel operations such as pivot table editing and conditional formatting. See our updated article for more information: **[Using Claude for Excel](https://support.claude.com/en/articles/12650343-using-claude-in-excel)**.
 
 ------------------------------------------------------------------------
 
@@ -414,7 +426,7 @@ We’re now including Claude Code access with every Team plan standard seat. Ref
 
 **Opus 4 and 4.1 deprecated from Claude and Claude Code**
 
-We’ve removed Claude Opus 4 and 4.1 from the Claude model selector and Claude Code. Refer to this article for further details and recommendations: **[Adapting to new model personas after deprecations](../20-Models/adapting-to-new-model-personas-after-deprecations.md)**.
+We’ve removed Claude Opus 4 and 4.1 from the Claude model selector and Claude Code. Refer to this article for further details and recommendations: **[Adapting to new model personas after deprecations](https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations)**.
 
 ### January 12, 2026
 
@@ -434,13 +446,13 @@ See the following articles for more information:
 
 - **[Using Claude with iOS Apps](../16-Mobile-Desktop/using-claude-with-ios-apps.md)**
 
-- **[Using Claude with Android Apps](../16-Mobile-Desktop/using-claude-with-android-apps.md)**
+- **[Using Claude with Android Apps](https://support.claude.com/en/articles/11869629-using-claude-with-android-apps)**
 
 **HIPAA-ready Enterprise plans**
 
 We now offer a HIPAA-ready version of Claude that is available for organizations with Enterprise plans that choose to process protected health information (PHI) through Claude.
 
-See **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)** for more information.
+See **[HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)** for more information.
 
 ------------------------------------------------------------------------
 
@@ -450,7 +462,7 @@ See **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/1329
 
 **Skills for organizations, partners, and the ecosystem**
 
-In October, we introduced skills—a way to teach Claude repeatable workflows tailored to how you work. Skills are now easier to deploy, discover, and build with **[organization-wide management for Team and Enterprise plans](../15-Claude-AI-Features/managing-skills-as-an-admin.md)**, a **[directory](../04-API-Reference/Other/partners-mcp.md)** of partner-built skills, and an open standard (**[Agent Skills](https://agentskills.io/home)**) so skills work across AI platforms.
+In October, we introduced skills—a way to teach Claude repeatable workflows tailored to how you work. Skills are now easier to deploy, discover, and build with **[organization-wide management for Team and Enterprise plans](https://support.claude.com/en/articles/13119606-managing-skills-as-an-admin)**, a **[directory](../04-API-Reference/Other/partners-mcp.md)** of partner-built skills, and an open standard (**[Agent Skills](https://agentskills.io/home)**) so skills work across AI platforms.
 
 **Claude in Chrome updates**
 
@@ -484,7 +496,7 @@ We released our most powerful frontier model to date. Read our blog post for mor
 
 **Claude for Excel beta release**
 
-Claude for Excel is now available in beta to all Max, Team, and Enterprise users. We’ve added some additional capabilities, such as support for pivot tables, charts and file uploads, plus a shortcut to quickly open the full Claude app from Excel (ctrl+option+c). We've also made overall improvements to performance, speed, context management, and the general user experience. See **[Use Claude for Excel](https://support.claude.com/en/articles/12650343-claude-in-excel)**.
+Claude for Excel is now available in beta to all Max, Team, and Enterprise users. We’ve added some additional capabilities, such as support for pivot tables, charts and file uploads, plus a shortcut to quickly open the full Claude app from Excel (ctrl+option+c). We've also made overall improvements to performance, speed, context management, and the general user experience. See **[Use Claude for Excel](../15-Claude-AI-Features/claude-in-excel.md)**.
 
 **Context window compaction**
 
@@ -560,7 +572,7 @@ Users on Enterprise plans can leverage memory; Claude can now remember relevant 
 
 - **[Using Claude’s chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context)**
 
-- **[Importing and exporting your memory from Claude](../15-Claude-AI-Features/importing-and-exporting-your-memory-from-claude.md)**
+- **[Importing and exporting your memory from Claude](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**
 
 - **[Using incognito chats](https://support.claude.com/en/articles/12260368-using-incognito-chats)**
 
@@ -582,9 +594,9 @@ Claude in Chrome expanded to 10,000 Max plan users with the release of new capab
 
 Claude can now remember relevant context from your chats and will generate a memory summary. Incognito chats give you a way to exclude conversations from Claude’s memory. Refer to the following new articles for more information:
 
-- **[Using Claude’s chat search and memory to build on previous context](https://support.anthropic.com/en/articles/11817273-how-does-claude-s-memory-work)**
+- **[Using Claude’s chat search and memory to build on previous context](../15-Claude-AI-Features/how-does-claude-s-memory-work.md)**
 
-- **[Importing and exporting your memory from Claude](../15-Claude-AI-Features/importing-and-exporting-your-memory-from-claude.md)**
+- **[Importing and exporting your memory from Claude](https://support.anthropic.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**
 
 - **[Using incognito chats](https://support.anthropic.com/en/articles/12260368-using-incognito-chats)**
 
@@ -606,7 +618,7 @@ Claude can now connect with iOS and Android apps to draft calendar events, help 
 
 - **[Using Claude with iOS Apps](../16-Mobile-Desktop/using-claude-with-ios-apps.md)**
 
-- **[Using Claude with Android Apps](../16-Mobile-Desktop/using-claude-with-android-apps.md)**
+- **[Using Claude with Android Apps](https://support.anthropic.com/en/articles/11869629-using-claude-with-android-apps)**
 
 ------------------------------------------------------------------------
 
@@ -642,7 +654,7 @@ Introduced a premium seat tier for Team and Enterprise plans offering more usage
 
 - **[Purchasing and managing seats](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)**
 
-- **[Using Claude Code with your Team or Enterprise plan](../17-Billing-Plans/using-claude-code-with-your-team-or-enterprise-plan.md)**
+- **[Using Claude Code with your Team or Enterprise plan](https://support.anthropic.com/en/articles/11845131-using-claude-code-with-your-team-or-enterprise-plan)**
 
 **Extra usage for Team and Enterprise plans**
 

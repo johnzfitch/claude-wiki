@@ -22,7 +22,7 @@ tags: ["api"]
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fbeta%2Forganization%2Fapi_keys%2Flist)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fbeta%2Forganization%2Fapi_keys%2Flist)
 
 
 
@@ -224,7 +224,7 @@ Claude Code
 
 [Trigger a routine](../Endpoints/claude-code-routines-fire.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 Copy page
 
@@ -234,7 +234,7 @@ cURL
 
 
 
-Looking for your API keys? You can view and create them in [Settings → API keys](../Other/playground.md) in the Claude Console.
+Looking for your API keys? You can view and create them in [Settings → API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
 
 1.  [API reference](../Endpoints/http.md)
 2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)

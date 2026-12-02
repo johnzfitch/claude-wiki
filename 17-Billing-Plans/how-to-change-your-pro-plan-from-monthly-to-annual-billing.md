@@ -2,13 +2,11 @@
 title: "How to change your Pro plan from monthly to annual billing | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10185996-how-to-change-your-pro-plan-from-monthly-to-annual-billing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:25:58Z"
+fetched_at: "2026-12-02T06:25:58Z"
 tags: ["billing"]
 ---
 
 # How to change your Pro plan from monthly to annual billing
-
-Updated today
 
 
 Save on your Pro plan subscription by switching from monthly to annual billing. When you upgrade, any remaining time on your current monthly subscription will be credited to your new annual plan invoice.

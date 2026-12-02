@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:26:11Z"
-last_modified: "Tue, 01 Dec 2026 04:58:34 GMT"
+fetched_at: "2026-12-02T06:25:30Z"
+last_modified: "Wed, 02 Dec 2026 05:19:12 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -119,7 +119,7 @@ In [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), a classifi
 | `PushNotification` | Sends a desktop notification from a local session, and a phone push with [Remote Control](remote-control.md) or in a [cloud session](claude-code-on-the-web.md). Push delivery runs through Anthropic-hosted infrastructure, which is not accessible from Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, or Microsoft Foundry | No |
 | `Read` | Reads the contents of files. See [Read tool behavior](#read-tool-behavior) | No |
 | `ReadMcpResourceTool` | Reads a specific MCP resource by URI | No |
-| `RemoteTrigger` | Creates, updates, runs, and lists [cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md), formerly routines, on claude.ai. Backs the `/schedule` command. The [`RemoteTrigger` input reference](../05-Agent-SDK/agent-sdk-typescript.md#remotetrigger) documents every action and the organization policies that remove the tool. Cloud scheduled tasks live on claude.ai and require a Pro, Max, Ultra, Team, or Enterprise plan. This tool is therefore not accessible from Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, or Microsoft Foundry | No |
+| `RemoteTrigger` | Creates, updates, runs, and lists [cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md), formerly routines, on claude.ai. Backs the `/schedule` command. Creating, changing, or running a task needs permission on Claude Code v2.1.317 or later. The [`RemoteTrigger` input reference](../05-Agent-SDK/agent-sdk-typescript.md#remotetrigger) documents its actions and the organization policies that remove the tool. Requires a Pro, Max, Ultra, Team, or Enterprise plan. Not available on Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, or Microsoft Foundry | Some actions |
 | `REPL` | Runs the JavaScript that Claude writes in [Code Mode](code-mode.md). Available only when Code Mode is on. For how Claude Code checks the tool calls in that code, see [Permission checks](code-mode.md#permission-checks) | No |
 | `ReportFindings` | Reports code-review findings as a structured list, with a file, summary, and failure scenario per finding, so Claude Code can render them instead of printing them as text. Claude calls it when active code-review instructions tell it to. A finding can also carry an optional `category` slug, such as `correctness` or `test-coverage`, shown next to the file location in the rendered list | No |
 | `ScheduleWakeup` | Reschedules the next iteration of a [self-paced `/loop`](scheduled-tasks.md#let-claude-choose-the-interval). Claude calls this at the end of each iteration to pick when the next one runs, between one minute and one hour out; you don’t call it directly. To end the loop instead, Claude calls it with `stop: true`, which cancels the pending wakeup. The pending wakeup appears in `session_crons` in [Stop hook input](../07-Hooks/hooks.md#stop-input) | No |
@@ -310,7 +310,7 @@ To keep Edit, Write, and NotebookEdit from overwriting read-only files in a Perf
 
 ### [](#non-utf-8-files)Non-UTF-8 files
 
-Claude can’t use [NotebookEdit](#notebookedit-tool-behavior) on a file that isn’t valid UTF-8. The same goes for Edit, unless the file starts with a little-endian UTF-16 byte-order mark. When Claude tries, the tool refuses the change and leaves the file untouched. Refused files include non-ASCII text saved in a legacy encoding such as Windows-1252 or Shift-JIS, binary files, and UTF-8 with an invalid byte sequence. The tools refuse because they save the whole file back as UTF-8, which would replace every byte they can’t decode with the replacement character `U+FFFD`. Instead, the [error Claude receives](errors.md#file-is-not-valid-utf-8) tells it to make the change with a shell command that keeps the file’s encoding, or to ask you about converting it to UTF-8 first. Claude can still replace such a file with Write, unless the new content contains `U+FFFD`, the character Read shows Claude in place of bytes it can’t decode. That guard stops Claude from writing back the garbled text it read. When Write does replace the file, it saves the new content as UTF-8, so the file’s original encoding is lost.
+The Edit, Write, and [NotebookEdit](#notebookedit-tool-behavior) tools refuse to change a file that isn’t valid UTF-8 and lacks a little-endian UTF-16 byte-order mark. Refused files include non-ASCII text saved in a legacy encoding such as Windows-1252 or Shift-JIS, binary files, and UTF-8 with an invalid byte sequence. The [error message](errors.md#file-is-not-valid-utf-8) tells Claude to make the change with a shell command that keeps the file’s encoding, or to ask you about converting the file to UTF-8 first. Claude can still replace a refused file by deleting it and creating it again with Write. The new file is UTF-8, so the original encoding is lost.
 
 ## [](#endconversation-tool-behavior)EndConversation tool behavior
 
@@ -436,7 +436,7 @@ NotebookEdit modifies a Jupyter notebook one cell at a time, targeting cells by 
 - `insert`: add a new cell after the target. With no `cell_id`, the new cell goes at the start of the notebook. Requires `cell_type` set to `code` or `markdown`.
 - `delete`: remove the target cell.
 
-NotebookEdit refuses a notebook file that doesn’t decode as UTF-8, under the [same rule as Edit](#non-utf-8-files), and writes nothing. Permission rules use the `Edit(...)` path format. A rule like `Edit(notebooks/**)` covers NotebookEdit calls on files in that directory.
+NotebookEdit refuses to change some [non-UTF-8 files](#non-utf-8-files), such as a Windows-1252 notebook. Permission rules use the `Edit(...)` path format. A rule like `Edit(notebooks/**)` covers NotebookEdit calls on files in that directory.
 
 ### [](#replacing-a-cell-clears-its-saved-outputs-in-the-file)Replacing a cell clears its saved outputs in the file
 
@@ -746,7 +746,7 @@ In [non-interactive mode](headless.md) with `-p` and in the [Agent SDK](../05-Ag
 
 ## [](#write-tool-behavior)Write tool behavior
 
-The Write tool creates a new file or overwrites an existing one with the full content provided. It doesn’t append or merge. Write also overwrites an existing file whose bytes don’t decode and saves the new content as UTF-8, as described under [non-UTF-8 files](#non-utf-8-files). Whether Claude must read an existing file in the current conversation before overwriting it depends on the model and the file:
+The Write tool creates a new file or overwrites an existing one with the full content provided. Write refuses to overwrite some [non-UTF-8 files](#non-utf-8-files), such as Shift-JIS text. Whether Claude must read an existing file in the current conversation before overwriting it depends on the model and the file:
 
 - Claude Opus 4.6, Claude Haiku 4.5, and older models always require the read, so a Write to an unread existing file fails with an error.
 - Newer models can overwrite a file they never read this session under the same conditions as [read-before-edit](#edit-tool-behavior): reading it wouldn’t need a permission prompt and the Read tool is available.

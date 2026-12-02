@@ -2,7 +2,7 @@
 title: "Get started with Claude Whiteboards | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:17Z"
+fetched_at: "2026-12-02T06:26:11Z"
 tags: ["claude-ai"]
 ---
 
@@ -21,7 +21,7 @@ A whiteboard is an artifact that you, your team, and Claude work on together. Cl
 
 A board is useful before you know what the final version should be: planning a launch, laying out the options for a decision, or running a retro. When the structure is settled, Claude can turn the board into a doc or deck.
 
-Every whiteboard you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
+Every whiteboard you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**.
 
 ## Start a whiteboard
 
@@ -71,7 +71,7 @@ When the thinking is done, ask Claude to turn the board into a doc or deck. For 
 
 Claude Whiteboards counts toward your plan’s usage limits, like the rest of your work with Claude.
 
-Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753)**.
+Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work-claude-help-center.md)**.
 
 ## Current limitations
 

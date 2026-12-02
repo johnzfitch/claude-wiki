@@ -2,7 +2,7 @@
 title: "Create a Message - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/messages/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-24T06:31:51Z"
+fetched_at: "2026-12-02T06:25:19Z"
 tags: ["api"]
 ---
 
@@ -248,6 +248,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -486,6 +490,138 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
+
+"claude-fable-5-2"
+
+
+
+Built for the most ambitious work in coding, enterprise workflows, and the sciences
+
+"claude-mythos-5-2"
+
+
+
+Built for the most demanding cybersecurity and life sciences research, available through verification programs
+
+"claude-haiku-5-5"
+
+
+
+Fastest model for high-volume, real-time tasks
+
+"claude-sonnet-5-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5-1"
+
+
+
+Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
+
+"claude-opus-5-5"
+
+
+
+Powerful intelligence for coding, knowledge work, and long-running agents
+
+"claude-mythos-5-1"
+
+
+
+Our most capable model for cybersecurity and biology research, available through trusted access programs
+
+"claude-sonnet-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5"
+
+
+
+Next generation of intelligence for the hardest knowledge work and coding problems
+
+"claude-mythos-5"
+
+
+
+Most capable model for cybersecurity and biology research
+
+"claude-opus-5"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-8"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-7"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-6"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-sonnet-4-6"
+
+
+
+Best combination of speed and intelligence
+
+"claude-haiku-4-5"
+
+
+
+"claude-haiku-4-5-20251001"
+
+
+
+
+
+"claude-mythos-preview"⁠Deprecated
+
+
+
+New class of intelligence, strongest in coding and cybersecurity
+
+Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5-20251101"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+string
+
+
 
 
 
@@ -882,7 +1018,7 @@ speed: optional "standard" or "fast" or null
 
 The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../Guides/build-with-claude-fast-mode.md) for which models.
+Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../Guides/build-with-claude-fast-mode.md) for which models.
 
 One of the following:
 
@@ -1597,11 +1733,7 @@ Allows configuring enabled status and defer_loading for all tools from an MCP se
 
 
 
-output_format: optional [BetaJSONOutputFormat](platform-claude-com-http-beta-messages.md#beta_json_output_format) { type: "json_schema", schema } or null
-
-⁠Deprecated
-
-
+output_format: optional [BetaJSONOutputFormat](platform-claude-com-http-beta-messages.md#beta_json_output_format) { type: "json_schema", schema } or null⁠Deprecated
 
 
 
@@ -2100,6 +2232,138 @@ See [models](https://docs.anthropic.com/en/docs/models-overview) for additional 
 
 One of the following:
 
+"claude-fable-5-2"
+
+
+
+Built for the most ambitious work in coding, enterprise workflows, and the sciences
+
+"claude-mythos-5-2"
+
+
+
+Built for the most demanding cybersecurity and life sciences research, available through verification programs
+
+"claude-haiku-5-5"
+
+
+
+Fastest model for high-volume, real-time tasks
+
+"claude-sonnet-5-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5-1"
+
+
+
+Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
+
+"claude-opus-5-5"
+
+
+
+Powerful intelligence for coding, knowledge work, and long-running agents
+
+"claude-mythos-5-1"
+
+
+
+Our most capable model for cybersecurity and biology research, available through trusted access programs
+
+"claude-sonnet-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5"
+
+
+
+Next generation of intelligence for the hardest knowledge work and coding problems
+
+"claude-mythos-5"
+
+
+
+Most capable model for cybersecurity and biology research
+
+"claude-opus-5"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-8"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-7"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-6"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-sonnet-4-6"
+
+
+
+Best combination of speed and intelligence
+
+"claude-haiku-4-5"
+
+
+
+"claude-haiku-4-5-20251001"
+
+
+
+
+
+"claude-mythos-preview"⁠Deprecated
+
+
+
+New class of intelligence, strongest in coding and cybersecurity
+
+Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5-20251101"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+string
+
+
+
 
 
 role: "assistant"
@@ -2469,6 +2733,10 @@ The request would exceed a ramp limit, which caps how fast usage can grow. Retry
 error code [cmek_key_unreachable](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_unreachable)HTTP status 503
 
 The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
+
+error code [storage_not_ready](https://platform.claude.com/docs/en/api/http/$shared#storage_not_ready)HTTP status 503
+
+This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
 
 error code [compaction_unavailable](https://platform.claude.com/docs/en/api/http/messages#compaction_unavailable)HTTP status 529
 

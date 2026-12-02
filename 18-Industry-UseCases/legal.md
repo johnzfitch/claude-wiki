@@ -2,7 +2,7 @@
 title: "Claude legal solutions | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/legal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:28:06Z"
+fetched_at: "2026-12-02T06:27:27Z"
 tags: ["case-studies"]
 ---
 
@@ -12,7 +12,7 @@ Practice better judgment with Claude
 
 Claude’s ready-to-use artifacts are built for legal work, from scanning regulatory change to reviewing contracts to tracking renewals.
 
-[Explore plans](#enterprise-plan)[Contact sales](https://www.claude.com/contact-sales)
+[Get started](https://claude.ai/artifacts?templates=legal)[Contact sales](https://www.claude.com/contact-sales)
 
 > “PI law presents some of the toughest challenges for AI: reasoning across large volumes of medical records and billing data, identifying critical facts, and executing complex workflows with consistency and accuracy. Claude Opus 4.8 delivers a new level of reasoning, reliability, and long-context performance. EvenUp adds proprietary PI data, domain expertise, and purpose-built workflows on top.”
 
@@ -257,17 +257,4 @@ Guide
 
 Claude handles the first pass on contracts, regulatory change, and renewals, so your team can spend its time on the decisions that need a lawyer.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Get started](https://claude.ai/artifacts?templates=legal)[Contact sales](https://www.claude.com/contact-sales)

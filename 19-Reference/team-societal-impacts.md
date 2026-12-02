@@ -2,7 +2,7 @@
 title: "Societal Impacts \\ Anthropic"
 source_url: "https://www.anthropic.com/research/team/societal-impacts"
 category: "19-Reference"
-fetched_at: "2026-10-23T06:29:24Z"
+fetched_at: "2026-12-02T06:26:14Z"
 tags: ["agents", "news-research", "search"]
 ---
 
@@ -20,7 +20,7 @@ How does AI affect people’s wellbeing, reasoning, and relationships? Our resea
 Our research identifies ways Claude can serve people better. We act on what we learn by integrating these findings into changes to Claude’s behavior, new evaluations, and product improvements.
 
 
-[Economics](team-economics.md)
+[Societal Impacts](team-societal-impacts.md)
 
 Mar 18, 2026
 
@@ -44,6 +44,15 @@ We ran a pilot giving external researchers access to aggregate, real-world Claud
 
 [Societal Impacts](team-societal-impacts.md)
 
+Jul 13, 2026
+
+
+## Claude’s values across models and languages
+
+New research into how the values expressed by Claude vary across the top 20 languages on Claude.ai.
+
+[Societal Impacts](team-societal-impacts.md)
+
 Feb 18, 2026
 
 
@@ -57,9 +66,9 @@ We analyzed millions of human-agent interactions across both Claude Code and our
 
 /
 
-03
+04
 
-24
+23
 
 ARTICLES
 
@@ -86,21 +95,25 @@ Jul 13, 2026
 
 ### [Claude’s values across models and languages](claude-values-models-languages.md)
 
-Jun 12, 2026
-
-### [Results from the first Anthropic Public Record](research-anthropic-public-record.md)
-
 Apr 30, 2026
 
 ### [How people ask Claude for personal guidance](claude-personal-guidance.md)
 
-Feb 23, 2026
+Apr 22, 2026
 
-### [Anthropic Education Report: The AI Fluency Index](ai-fluency-index.md)
+### [What 81,000 people told us about the economics of AI](81k-economics.md)
+
+Mar 18, 2026
+
+### [What 81,000 people want from AI](https://www.anthropic.com/features/81k-interviews)
 
 Feb 18, 2026
 
 ### [Measuring AI agent autonomy in practice](measuring-agent-autonomy.md)
+
+Jan 29, 2026
+
+### [How AI assistance impacts the formation of coding skills](ai-assistance-coding-skills.md)
 
 Dec 4, 2025
 
@@ -114,25 +127,13 @@ Nov 13, 2025
 
 ### [Measuring political bias in Claude](research-political-even-handedness.md)
 
-Aug 27, 2025
+Jun 27, 2025
 
-### [Anthropic Education Report: How educators use Claude](research-anthropic-education-report-how-educators-use-claude.md)
-
-Apr 28, 2025
-
-### [Anthropic Economic Index: AI’s impact on software development](impact-software-development.md)
+### [How people use Claude for support, advice, and companionship](research-how-people-use-claude-for-support-advice-and-companionship.md)
 
 Apr 21, 2025
 
 ### [Values in the wild: Discovering and analyzing values in real-world language model interactions](values-wild.md)
-
-Apr 8, 2025
-
-### [Anthropic Education Report: How university students use Claude](research-anthropic-education-report-how-university-students-use-claude.md)
-
-Mar 27, 2025
-
-### [Anthropic Economic Index: Insights from Claude 3.7 Sonnet](research-anthropic-economic-index-insights-from-claude-sonnet-3-7.md)
 
 Dec 12, 2024
 
@@ -153,6 +154,10 @@ Dec 7, 2023
 Oct 17, 2023
 
 ### [Collective Constitutional AI: Aligning a language model with public input](collective-constitutional-ai-aligning-a-language-model-with-public-input.md)
+
+Oct 4, 2023
+
+### [Challenges in evaluating AI systems](research-evaluating-ai-systems.md)
 
 Jun 29, 2023
 
@@ -175,28 +180,28 @@ Feb 15, 2022
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ### Engineering
 
-27 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-34 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -210,42 +215,42 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 
 ### Societal Impacts
 
-24 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ### Engineering
 
-27 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-34 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -259,13 +264,15 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 
 ### Societal Impacts
 
-24 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
+
+01/07

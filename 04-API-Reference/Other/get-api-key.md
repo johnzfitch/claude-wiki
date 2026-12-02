@@ -18,7 +18,7 @@ Find, create, and manage your API keys for the Claude API in the Claude Console.
 
 
 
-API keys for the Claude API (also called Anthropic API keys) live in the Claude Console. To view your existing keys or create a new one, go to the [API keys](playground.md) page (`platform.claude.com/settings/keys`) in the Console.
+API keys for the Claude API (also called Anthropic API keys) live in the Claude Console. To view your existing keys or create a new one, go to the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`) in the Console.
 
 ## Choose a key type
 
@@ -32,19 +32,19 @@ You can also create a **workspace key**, a legacy key without an owner: it belon
 
     ### Sign in to the Claude Console
 
-    Go to the Claude Console at [platform.claude.com](playground.md) and sign in, or create an account if you don’t have one yet.
+    Go to the Claude Console at [platform.claude.com](platform-claude-com-playground.md) and sign in, or create an account if you don’t have one yet.
 
 2.  2
 
     ### Open the API keys page
 
-    In the Claude Console, go to the [API keys](playground.md) page (`platform.claude.com/settings/keys`).
+    In the Claude Console, go to the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`).
 
 3.  3
 
     ### Create a key
 
-    Click **Create key**, name the key, select an [expiration](manage-claude-authentication.md#key-expiration), and set **Linked account** to yourself or a service account. You can also select a [workspace](playground.md) in the Console to scope the key to.
+    Click **Create key**, name the key, select an [expiration](manage-claude-authentication.md#key-expiration), and set **Linked account** to yourself or a service account. You can also select a [workspace](platform-claude-com-playground.md) in the Console to scope the key to.
 
 4.  4
 
@@ -76,4 +76,4 @@ The [Admin API](../Endpoints/organization.md) includes endpoints for managing yo
 
 
 
-The Admin API can’t recover a lost key or give you a key to call the Claude API with. To get a usable API key, create one on the [API keys](playground.md) page (`platform.claude.com/settings/keys`) in the Claude Console.
+The Admin API can’t recover a lost key or give you a key to call the Claude API with. To get a usable API key, create one on the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`) in the Claude Console.

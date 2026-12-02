@@ -2,9 +2,11 @@
 title: "Introducing Claude Corps \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-corps"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:04Z"
+fetched_at: "2026-12-02T06:26:38Z"
 tags: ["news-research"]
 ---
+
+### 01How Claude Corps works
 
 # Introducing Claude Corps
 
@@ -13,24 +15,20 @@ tags: ["news-research"]
 - [03Applications and timeline](#applications-and-timeline)
 - [04What’s next](#whats-next)
 
-- Published
+Published  
+Jun 11, 2026
 
-  Jun 11, 2026
+[Announcements](announcements.md)
 
-- Category
+Topics  
+- [Nonprofits](https://www.anthropic.com/search?topic=nonprofits)
+- [Labor market](https://www.anthropic.com/search?topic=labor-market)
+- [Economic Futures](https://www.anthropic.com/search?topic=economic-futures)
+- [Education](https://www.anthropic.com/search?topic=education)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [Funding](https://www.anthropic.com/search?topic=funding)
 
-  [Announcements](announcements.md)
-
-- Topics
-
-  - [Nonprofits](https://www.anthropic.com/search?topic=nonprofits)
-  - [Labor market](https://www.anthropic.com/search?topic=labor-market)
-  - [Economic Futures](https://www.anthropic.com/search?topic=economic-futures)
-  - [Education](https://www.anthropic.com/search?topic=education)
-  - [Partnerships](https://www.anthropic.com/search?topic=partnerships)
-  - [Funding](https://www.anthropic.com/search?topic=funding)
-
-  See more...
+See more...
 
 Related articles
 

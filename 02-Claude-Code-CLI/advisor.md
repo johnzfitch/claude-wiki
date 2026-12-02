@@ -2,8 +2,8 @@
 title: "Escalate hard decisions with the advisor tool - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/advisor"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:04Z"
-last_modified: "Sun, 29 Nov 2026 01:40:13 GMT"
+fetched_at: "2026-12-02T06:25:02Z"
+last_modified: "Wed, 02 Dec 2026 05:07:14 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -101,7 +101,7 @@ Fable 5.2 requires Claude Code v2.1.321 or later, and Fable 5.1 requires v2.1.25
 
 ### [](#fable-advisor-and-usage-credits)Fable advisor and usage credits
 
-On some plans, Fable usage bills to usage credits, and Fable as the advisor bills the same way. If your account requires the [consent to bill Fable usage to usage credits](model-config.md#fable-and-usage-credits), accept it before you use Fable as the advisor. Before you have accepted it, Claude Code doesn’t save Fable as the advisor when you type `/advisor fable` or pick Fable in the `/advisor` picker. It points you to `/model fable` instead. With `claude --advisor fable`, Claude Code exits at launch with a message that points to `/model fable`. In a [background session](#use-the-advisor-flag), it starts the session without the advisor instead of exiting. With Fable already saved as your `advisorModel`, Claude Code sends requests without the advisor. In an interactive session whose main model supports the advisor, it also shows a notification that points to `/model fable`. To accept the consent, run `/model fable` and choose to continue on Fable. Claude Code records the consent and [saves Fable as your selected model](model-config.md#default-model-setting). Then select Fable as the advisor.
+On some plans, Fable usage bills to usage credits, and Fable as the advisor bills the same way. If your account requires the [consent to bill Fable usage to usage credits](model-config.md#fable-and-usage-credits), accept it before you use Fable as the advisor. Before you have accepted it, Claude Code doesn’t save Fable as the advisor when you type `/advisor fable` or pick Fable in the `/advisor` picker. The picker points you to `/model fable` instead. With Fable already saved as your `advisorModel`, Claude Code sends requests without the advisor. To accept the consent, run `/model fable` and choose to continue on Fable. Claude Code records the consent and [saves Fable as your selected model](model-config.md#default-model-setting). Then select Fable as the advisor.
 
 ### [](#common-model-pairings)Common model pairings
 

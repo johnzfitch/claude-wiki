@@ -2,9 +2,9 @@
 title: "Troubleshoot a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/troubleshoot"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:36Z"
-last_modified: "Tue, 01 Dec 2026 04:42:28 GMT"
-tags: ["claude-code", "plugins"]
+fetched_at: "2026-12-02T06:24:40Z"
+last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
+tags: ["claude-code", "cli", "plugins"]
 ---
 
 ## On this page
@@ -55,6 +55,7 @@ Back to top
   - [The band shows plugin panel hidden](#plugin-panel-hidden)
   - [Hotkeys do nothing](#hotkeys-do-nothing)
   - [A drawing works in the terminal and not in the Desktop app or VS Code](#a-drawing-works-in-the-terminal-and-not-in-the-desktop-app-or-vs-code)
+- [An audio clip doesn’t play](#an-audio-clip-doesnt-play)
 - [An edit or a value is lost](#an-edit-or-a-value-is-lost)
   - [Your edits don’t take effect](#your-edits-don%E2%80%99t-take-effect)
   - [A value resets when the module reloads](#a-value-resets-when-the-module-reloads)
@@ -352,6 +353,16 @@ Either that app doesn’t draw the site or element, or the session is one where 
 - **The site or element isn’t drawn in that app**: look up your site in the [render sites](plugins-mods-reference.md#render-sites) table and your elements in the [elements](plugins-mods-interface.md#build-a-tree-from-elements) table. For an element the app lacks, check `e.surface` in the hook and return a tree the app can draw.
 - **The VS Code extension is older than 2.1.299**: the chat panel draws for mods from [extension version](../03-IDE-Integrations/vs-code.md#install-the-extension) 2.1.299. Check the version in VS Code’s Extensions view and update the extension there.
 - **The extension is older than 2.1.304 and the session doesn’t fetch feature flags**: update the extension, or run `claude` in VS Code’s integrated terminal instead. Sessions on Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry skip the fetch. For the others that skip it, such as a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) session, see [Features that need feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching).
+
+## [](#an-audio-clip-doesnt-play)An audio clip doesn’t play
+
+If [`$.audio.play`](plugins-mods-reference.md#look-up) is silent in a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) in the Desktop app’s Code tab, check whether sound is off, whether the window has focus, and whether the call rejects:
+
+- **Sound is off**: once the app receives a clip, a speaker button appears in the session’s title bar. If the button is crossed out, select it to turn on sound, then trigger the clip again.
+- **The window doesn’t have focus, or a permission prompt or question is waiting**: a clip that starts then is skipped unless it loops. Click in the window or respond, then trigger the clip again.
+- **The call rejects**: catch the error and pass `error.message` to [`$.ui.log`](plugins-mods-api.md#show-something-without-starting-a-turn), then fix the cause it names. If the message includes `the app that shows this session can't play the clip`, convert the clip to a PCM WAV file of at most 1 MiB.
+
+If the clip stays silent after these checks, or the speaker button is missing, follow [Find out why a mod does nothing](#find-out-why-a-mod-does-nothing).
 
 ## [](#an-edit-or-a-value-is-lost)An edit or a value is lost
 

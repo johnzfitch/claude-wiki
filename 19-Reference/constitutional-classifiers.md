@@ -2,7 +2,7 @@
 title: "Constitutional Classifiers \\ Anthropic"
 source_url: "https://www.anthropic.com/news/constitutional-classifiers"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:21Z"
+fetched_at: "2026-12-02T06:26:48Z"
 tags: ["evaluation", "news-research"]
 ---
 
@@ -179,9 +179,7 @@ If you’re interested in working on problems such as jailbreak robustness or on
 
 03We filtered for participants who passed at least one question in the demo to better understand how well our system performed against red teamers with jailbreaking experience. When considering all users, our demo was tried by 13,960 users who made more than 800,000 chats and spent an estimated 10K+ hours testing the system.[](#footnote-ref-3)
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 We’d like to thank [HackerOne](https://www.hackerone.com/) for supporting our bug-bounty program for red teaming our prototype system. We are also grateful to [Haize Labs](https://www.haizelabs.com/), [Gray Swan](https://www.grayswan.ai/), and the [UK AI Safety Institute](https://www.aisi.gov.uk/) for red teaming other prototype versions of our system.
 

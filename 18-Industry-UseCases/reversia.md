@@ -2,7 +2,7 @@
 title: "Reversia Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/reversia"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:51Z"
+fetched_at: "2026-12-02T06:27:14Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -91,21 +91,6 @@ Reversia validates the output by having native-speaking translation professional
 Reversia’s roadmap deepens its use of Claude on two fronts. Automatic quality scoring will have Claude evaluate its own translations before publication and flag segments that fall below a confidence threshold so merchants only review what needs attention. And persistent brand memory will soon let the system learn each merchant’s preferences over time, making translations progressively more on-brand without additional glossary configuration.
 
 “Our customers tell us the translations feel like they were written by a native speaker who actually knows their brand,” Rozan said. “That’s what we were after. Claude makes that possible at scale.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

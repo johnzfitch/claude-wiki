@@ -2,8 +2,8 @@
 title: "Deploy managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:25:59Z"
-last_modified: "Tue, 01 Dec 2026 04:48:26 GMT"
+fetched_at: "2026-12-02T06:25:21Z"
+last_modified: "Wed, 02 Dec 2026 05:24:55 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -124,7 +124,7 @@ A deployed policy reaches the developer’s sessions as follows:
 - **Running sessions**: most changes reach a running session on the schedule in the [delivery mechanism table](#choose-a-delivery-mechanism), without a restart.
   - Changes to [`forceRemoteSettingsRefresh`](../02-Claude-Code-CLI/settings-reference.md#forceremotesettingsrefresh), [`requiredMinimumVersion`](../02-Claude-Code-CLI/settings-reference.md#requiredminimumversion), and [some user-editable keys](../02-Claude-Code-CLI/settings.md#when-edits-take-effect) take effect at the next session start.
   - A new or changed [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper) entry takes effect at the next launch. If server-managed settings shadow the helper at that launch, the helper runs as soon as a fetch reports those settings removed.
-- **Changes that need approval**: apart from the [updates that wait for the next launch](server-managed-settings.md#fetch-and-caching-behavior), a server-managed change to a setting that [needs approval](server-managed-settings.md#security-approval-dialogs), such as a hook or an `env` variable, waits for the developer to accept the dialog in an interactive session, and applies for the current run in a session an IDE extension or the Agent SDK hosts. Other server-managed changes apply on the next poll.
+- **Changes that need approval**: a server-managed change that [needs approval](server-managed-settings.md#security-approval-dialogs), such as a hook or an `env` variable, waits for the developer’s approval when Claude Code asks for it. It applies without asking in interactive sessions where Claude Code skips the dialog, and for the current run in a session that an IDE extension or the Agent SDK hosts. In each case, [some updates](server-managed-settings.md#fetch-and-caching-behavior) wait for the next launch.
 - **Long-lived sessions**: a session left open for weeks can still lag a rollout. [`requiredMinimumVersion`](../02-Claude-Code-CLI/settings-reference.md#requiredminimumversion) blocks an outdated binary from starting and doesn’t end a session that’s already running.
 
 ### [](#where-each-mechanism-stores-the-policy)Where each mechanism stores the policy

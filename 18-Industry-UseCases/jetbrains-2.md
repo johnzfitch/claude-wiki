@@ -2,7 +2,7 @@
 title: "Jetbrains Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jetbrains-2"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:56Z"
+fetched_at: "2026-12-02T06:27:14Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 

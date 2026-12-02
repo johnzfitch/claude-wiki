@@ -20,7 +20,7 @@ Have your self-hosted Claude Managed Agents server sign a short-lived token that
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](platform-claude-com-playground.md) and switch to that organization. Then reload this page.
 
 This page shows how to let the systems outside your server trust an agent, and where to keep the credentials that your agents use:
 

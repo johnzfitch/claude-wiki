@@ -2,7 +2,7 @@
 title: "Introducing the Message Batches API | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/message-batches-api"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:26:51Z"
+fetched_at: "2026-12-02T06:26:10Z"
 tags: ["api", "news-research"]
 ---
 

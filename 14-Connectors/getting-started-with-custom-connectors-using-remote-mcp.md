@@ -2,13 +2,11 @@
 title: "Get started with custom connectors using remote MCP | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp"
 category: "14-Connectors"
-fetched_at: "2026-12-01T06:25:52Z"
+fetched_at: "2026-12-02T06:25:48Z"
 tags: ["connectors", "mcp", "security"]
 ---
 
 # Get started with custom connectors using remote MCP
-
-Updated today
 
 
 Custom connectors using remote MCP are available on Claude, Cowork, and Claude Desktop for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. Free users are limited to one custom connector.

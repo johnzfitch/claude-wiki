@@ -194,7 +194,7 @@ Features on AI-assisted discoveries, practical workflows, and field notes across
 - [Claude on AWS](../04-API-Reference/Other/partners-claude-on-aws.md)
 - [Google Cloud](../04-API-Reference/Other/partners-google-cloud.md)
 - [Microsoft Foundry](../04-API-Reference/Other/partners-microsoft-foundry.md)
-- [Console login](../04-API-Reference/Other/playground.md)
+- [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 ### Resources
 

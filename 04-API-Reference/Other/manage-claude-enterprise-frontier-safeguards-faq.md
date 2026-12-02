@@ -2,7 +2,7 @@
 title: "Enterprise Frontier Safeguards FAQ - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:25:40Z"
+fetched_at: "2026-12-02T06:25:27Z"
 tags: ["api", "enterprise", "rag"]
 ---
 
@@ -29,6 +29,14 @@ To set up [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-saf
 ### What is Enterprise Frontier Safeguards (EFS)?
 
 [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS) is Zero Data Retention (ZDR) for eligible organizations that use [Claude’s most capable models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements). Anthropic doesn’t retain your prompts and responses. Sealed Safety Data is written to storage that you own. EFS includes both [customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md) and [review of Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md) by people at your organization. A workspace that uses [Anthropic-managed storage](#glossary) isn’t on EFS, because Anthropic stores encrypted copies of that workspace’s prompts and responses.
+
+### How do I get access to EFS?
+
+1.  If the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console already shows **Enterprise Frontier Safeguards**, skip to step 2. Otherwise, contact your Anthropic account team to request access. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).
+2.  Once Anthropic confirms that your organization is eligible, an Organization Admin accepts the terms from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console.
+3.  To set up EFS, follow the [EFS setup guide for your platform](manage-claude-enterprise-frontier-safeguards-setup-console.md).
+
+On Amazon Bedrock, you get access through AWS. See [Enterprise Frontier Safeguards on Amazon Bedrock](manage-claude-enterprise-frontier-safeguards-setup-amazon-bedrock.md).
 
 ### What is the difference between Enterprise Data Controls and EFS?
 
@@ -159,7 +167,7 @@ Plan your checks and your move to production around these times:
 | Sealed Safety Data | Prompts, responses, and model reasoning, encrypted in Anthropic’s format. Your team can’t read it, even in your own bucket. See [What’s stored, and where](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#what-is-stored). |
 | Transcript | A readable copy of a prompt and response, for your team to read. |
 | Safety Correspondence | Safety Cases, Safety Notices, and your Safety Case Responses. Never prompts and responses. |
-| Safety data bucket | The bucket in your own cloud account that a workspace uses for Sealed Safety Data. You select it under **Sealed Safety Data storage** on the workspace’s [Data retention](playground.md) page. EFS requires one. |
+| Safety data bucket | The bucket in your own cloud account that a workspace uses for Sealed Safety Data. You select it under **Sealed Safety Data storage** on the workspace’s [Data retention](platform-claude-com-playground.md) page. EFS requires one. |
 | Case bucket | The bucket where Anthropic sends a workspace’s Transcripts and Safety Cases, in a form that your team can read. You select it under [**Safety Case and Transcript storage**](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#the-two-storage-settings). EFS requires one on Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS. One bucket can be both the Safety data bucket and the Case bucket, so plan to use one for both. |
 | Legacy ZDR | [ZDR](manage-claude-api-and-data-retention.md) with real-time safeguards but without automated safety monitoring. Anthropic doesn’t store prompts or responses after the API response is returned, except where needed to comply with law or combat misuse. |
 | Anthropic-managed storage | Storage that Anthropic runs, used by workspaces on the **Anthropic managed** card. |
@@ -170,7 +178,7 @@ Plan your checks and your move to production around these times:
 | Human Review | Also called Anthropic Human Review. On Claude Platform with Anthropic-managed storage, if the Claude Console shows **Who reviews flagged cases?**, **Anthropic** turns it on and **My organization** turns it off. With it on, a small, specialized team at Anthropic can review what automated safety monitoring finds. With EFS, it’s always off. See [where you can turn off Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review). |
 | Access Transparency | A record, through the Compliance API, of access to your data by Anthropic personnel, for everything [Access Transparency covers](manage-claude-access-transparency.md#what-access-transparency-covers). |
 | Safety Case | A record that Anthropic may open when automated safety monitoring finds a potential violation of Anthropic’s Usage Policy in a workspace without Anthropic Human Review. It lists the related Transcripts by identifier. [Review Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md) says which workspaces get one. |
-| Storage destination | A bucket that you connect under **Storage destinations** on the [Data retention](playground.md) page in the Claude Console. You select one for a workspace under **Sealed Safety Data storage** or **Safety Case and Transcript storage**. |
+| Storage destination | A bucket that you connect under **Storage destinations** on the [Data retention](platform-claude-com-playground.md) page in the Claude Console. You select one for a workspace under **Sealed Safety Data storage** or **Safety Case and Transcript storage**. |
 | Anthropic-managed key | The key Anthropic uses to encrypt your data when you don’t attach your own. |
 
 ## Reference

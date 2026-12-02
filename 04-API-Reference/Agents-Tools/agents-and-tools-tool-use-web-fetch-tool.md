@@ -163,7 +163,7 @@ print(response)
 
 
 
-An organization admin can turn off web fetch for your organization on the [**Capabilities**](../Other/playground.md) page of the Claude Console. With web fetch off, a Messages API request that includes the tool fails with a 400 `invalid_request_error` that says web fetch is not enabled. With web fetch on, the admin can also set allowed or blocked domains for web fetch on the same page. For how those lists apply to a request, see [Domain filtering](agents-and-tools-tool-use-server-tools.md#domain-filtering).
+An organization admin can turn off web fetch for your organization on the [**Capabilities**](../Other/platform-claude-com-playground.md) page of the Claude Console. With web fetch off, a Messages API request that includes the tool fails with a 400 `invalid_request_error` that says web fetch is not enabled. With web fetch on, the admin can also set allowed or blocked domains for web fetch on the same page. For how those lists apply to a request, see [Domain filtering](agents-and-tools-tool-use-server-tools.md#domain-filtering).
 
 For how your organization’s web fetch settings apply in Claude Managed Agents sessions, see [Restrict web search and web fetch domains](../Other/managed-agents-tools-web-restrictions.md).
 

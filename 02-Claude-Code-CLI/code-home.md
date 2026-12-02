@@ -2,8 +2,8 @@
 title: "Overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:29Z"
-last_modified: "Tue, 01 Dec 2026 04:42:25 GMT"
+fetched_at: "2026-12-02T06:24:22Z"
+last_modified: "Wed, 02 Dec 2026 05:07:12 GMT"
 tags: ["claude-code"]
 ---
 
@@ -30,7 +30,7 @@ Claude Code is an AI-powered coding assistant that helps you build features, fix
 
 ## [](#get-started)Get started
 
-Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop app, and the web. Choose one from the tabs below to get started. Most surfaces require a [Claude subscription](../17-Billing-Plans/pricing.md) or [Anthropic Console](../04-API-Reference/Other/playground.md) account. The Terminal CLI, VS Code, and JetBrains also support [third-party providers](third-party-integrations.md).
+Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop app, and the web. Choose one from the tabs below to get started. Most surfaces require a [Claude subscription](../17-Billing-Plans/pricing.md) or [Anthropic Console](../04-API-Reference/Other/platform-claude-com-playground.md) account. The Terminal CLI, VS Code, and JetBrains also support [third-party providers](third-party-integrations.md).
 
 - Terminal
 

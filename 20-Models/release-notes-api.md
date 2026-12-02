@@ -22,7 +22,7 @@ tags: ["models"]
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Frelease-notes%2Foverview)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Frelease-notes%2Foverview)
 
 
 
@@ -38,7 +38,7 @@ Migration guides
 
 [Migrating to Managed Agents](../04-API-Reference/Other/managed-agents-migration.md)
 
-[Console](../04-API-Reference/Other/playground.md)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Release notes
 
@@ -143,7 +143,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### August 18, 2026
 
-- Workbench is now [**playground**](../04-API-Reference/Other/playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/playground.md).
+- Workbench is now [**playground**](../04-API-Reference/Other/platform-claude-com-playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/platform-claude-com-playground.md).
 
 ### August 11, 2026
 
@@ -193,7 +193,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 17, 2026
 
-- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/playground.md). You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://platform.claude.com/docs/99-Other/how-do-i-use-the-workbench-414024ecf8.md) in the Claude Help Center.
+- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/platform-claude-com-playground.md). You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://platform.claude.com/docs/99-Other/how-do-i-use-the-workbench-414024ecf8.md) in the Claude Help Center.
 - The experimental prompt tools APIs for generating, improving, and templatizing prompts (`/v1/experimental/generate_prompt`, `/v1/experimental/improve_prompt`, and `/v1/experimental/templatize_prompt`) are being retired along with the Workbench on August 17, 2026. After removal, requests to these endpoints will return an error.
 
 ### July 15, 2026
@@ -211,7 +211,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 8, 2026
 
-- You can now set an expiration when you create an API key or an Admin API key in the [Claude Console](../04-API-Reference/Other/playground.md). Choose a preset, a custom duration, or **Never**. For keys with a lifetime of at least 7 days, Anthropic emails the creator before expiration. Existing keys are unaffected. The Admin API reports each key's expiration in the [`expires_at`](../04-API-Reference/Admin/admin-api-keys-list.md) field. See [Authentication](../04-API-Reference/Other/manage-claude-authentication.md#key-expiration).
+- You can now set an expiration when you create an API key or an Admin API key in the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md). Choose a preset, a custom duration, or **Never**. For keys with a lifetime of at least 7 days, Anthropic emails the creator before expiration. Existing keys are unaffected. The Admin API reports each key's expiration in the [`expires_at`](../04-API-Reference/Admin/admin-api-keys-list.md) field. See [Authentication](../04-API-Reference/Other/manage-claude-authentication.md#key-expiration).
 
 ### July 2, 2026
 
@@ -521,8 +521,8 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 ### September 16, 2025
 
 - We've unified our developer offerings under the Claude brand. You should see updated naming and URLs across our platform and documentation, but **our developer interfaces will remain the same**. Here are some notable changes:
-  - Claude Console ([console.anthropic.com](https://console.anthropic.com)) → Claude Console ([platform.claude.com](../04-API-Reference/Other/playground.md)). The console will be available at both URLs until January 12, 2026. After that date, [console.anthropic.com](https://console.anthropic.com) will automatically redirect to [platform.claude.com](../04-API-Reference/Other/playground.md).
-  - Anthropic Docs ([docs.anthropic.com](../04-API-Reference/Other/playground.md)) → Claude Docs ([docs.claude.com](https://docs.claude.com))
+  - Claude Console ([console.anthropic.com](https://console.anthropic.com)) → Claude Console ([platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md)). The console will be available at both URLs until January 12, 2026. After that date, [console.anthropic.com](https://console.anthropic.com) will automatically redirect to [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md).
+  - Anthropic Docs ([docs.anthropic.com](../04-API-Reference/Other/platform-claude-com-playground.md)) → Claude Docs ([docs.claude.com](https://docs.claude.com))
   - Anthropic Help Center ([support.anthropic.com](https://support.anthropic.com)) → Claude Help Center ([support.claude.com](https://support.claude.com))
   - API endpoints, headers, environment variables, and SDKs remain the same. Your existing integrations will continue working without any changes.
 

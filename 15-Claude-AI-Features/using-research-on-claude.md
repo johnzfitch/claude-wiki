@@ -2,7 +2,7 @@
 title: "Use research on Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11088861-using-research-on-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:13Z"
+fetched_at: "2026-12-02T06:24:55Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -23,7 +23,7 @@ Click the “+” button on the bottom left of your chat interface, then "Resear
 
 ## Use research
 
-Once research is turned on, you can ask Claude a question. Claude researches the web and your connected tools, including **[Google Workspace](https://support.claude.com/en/articles/10166901)** (Gmail, Google Calendar, and Google Docs) and any other connectors you’ve turned on for the chat. During research, Claude can use tools from your connectors automatically, without asking for approval each time. Learn more about **[custom connectors](https://support.claude.com/en/articles/11175166)**.
+Once research is turned on, you can ask Claude a question. Claude researches the web and your connected tools, including **[Google Workspace](../13-Enterprise-Admin/use-google-workspace-connectors-claude-help-center.md)** (Gmail, Google Calendar, and Google Docs) and any other connectors you’ve turned on for the chat. During research, Claude can use tools from your connectors automatically, without asking for approval each time. Learn more about **[custom connectors](https://support.claude.com/en/articles/11175166)**.
 
 **Important:** When you start research in Claude Mobile, Claude only searches the web and doesn’t use your connectors. You won’t see an error or other sign that your connectors were skipped. To include your connectors, start research in Claude on the web or in Claude Desktop. Note that research can’t use tools from local MCP servers configured in Claude Desktop.
 

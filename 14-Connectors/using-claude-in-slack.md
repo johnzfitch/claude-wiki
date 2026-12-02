@@ -2,18 +2,18 @@
 title: "Work with Claude Tag - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/12461605-using-claude-in-slack"
 category: "14-Connectors"
-fetched_at: "2026-12-01T06:26:21Z"
-last_modified: "Tue, 01 Dec 2026 04:54:19 GMT"
+fetched_at: "2026-12-02T06:25:03Z"
+last_modified: "Wed, 02 Dec 2026 04:46:36 GMT"
 tags: ["billing", "connectors"]
 ---
 
 # Work with Claude Tag
 
-Copy pageCopy page
+Open in Claude
 
 Claude Tag puts Claude in your Slack channels with admin-governed access. See what to hand it, how setup works, and where to start as an admin or end user.
 
-Copy pageCopy page
+Open in Claude
 
 Public Beta
 

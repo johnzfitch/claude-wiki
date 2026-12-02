@@ -2,29 +2,25 @@
 title: "Introducing Claude Design by Anthropic Labs \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-design-anthropic-labs"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:20Z"
+fetched_at: "2026-12-02T06:26:46Z"
 tags: ["news-research"]
 ---
 
 # Introducing Claude Design by Anthropic Labs
 
-- Published
+Published  
+Apr 17, 2026
 
-  Apr 17, 2026
+[Product](product.md)
 
-- Category
+Topics  
+- [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
+- [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
+- [Productivity](https://www.anthropic.com/search?topic=productivity)
+- [Claude for Enterprise](https://www.anthropic.com/search?topic=claude-for-enterprise)
+- [Claude Code](https://www.anthropic.com/search?topic=claude-code)
 
-  [Product](product.md)
-
-- Topics
-
-  - [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
-  - [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
-  - [Productivity](https://www.anthropic.com/search?topic=productivity)
-  - [Claude for Enterprise](https://www.anthropic.com/search?topic=claude-for-enterprise)
-  - [Claude Code](https://www.anthropic.com/search?topic=claude-code)
-
-  See more...
+See more...
 
 Related articles
 
@@ -99,7 +95,7 @@ Product Manager, Datadog
 
 ### Get started
 
-Claude Design is available for Claude Pro, Max, Team, and Enterprise subscribers. Access is included with your plan and uses your subscription limits, with the option to continue beyond those limits by enabling [extra usage](../17-Billing-Plans/manage-extra-usage-for-paid-claude-plans.md).
+Claude Design is available for Claude Pro, Max, Team, and Enterprise subscribers. Access is included with your plan and uses your subscription limits, with the option to continue beyond those limits by enabling [extra usage](https://support.claude.com/en/articles/12429409-manage-extra-usage-for-paid-claude-plans).
 
 For Enterprise organizations, Claude Design is off by default. Admins can enable it in [Organization settings](../21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans.md).
 

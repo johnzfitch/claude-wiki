@@ -2,7 +2,7 @@
 title: "Getting Started with Claude for Financial Services · Claude Academy"
 source_url: "https://support.claude.com/en/articles/11771619-getting-started-with-claude-for-financial-services"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:03Z"
+fetched_at: "2026-12-02T06:26:02Z"
 tags: ["claude-ai", "connectors"]
 ---
 

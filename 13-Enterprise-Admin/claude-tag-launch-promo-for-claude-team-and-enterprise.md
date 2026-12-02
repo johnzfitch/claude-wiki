@@ -2,7 +2,7 @@
 title: "Claude Tag launch promo for Claude Team and Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15575654"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:26:48Z"
+fetched_at: "2026-12-02T06:26:11Z"
 tags: ["enterprise"]
 ---
 
@@ -39,7 +39,7 @@ Eligible organizations receive the credit automatically. From September 2, 2026,
 
 - What's covered: Claude Tag usage in public and private Slack channels (billed to your organization).
 
-- What's not covered: Direct messages with Claude in Slack (billed to the individual seat), and any non-Claude Tag usage such as Claude Code, Claude Cowork, Claude chat, or the API. For more details about how Claude Tag usage is billed and the difference between channel and DM usage, see **[What is Claude Tag?](https://support.claude.com/en/articles/15594475)**
+- What's not covered: Direct messages with Claude in Slack (billed to the individual seat), and any non-Claude Tag usage such as Claude Code, Claude Cowork, Claude chat, or the API. For more details about how Claude Tag usage is billed and the difference between channel and DM usage, see **[What is Claude Tag?](../15-Claude-AI-Features/what-is-claude-tag-claude-help-center.md)**
 
 - Claude Tag usage draws down the credit first. Once the credit is used up, usage is billed to your organization as normal.
 

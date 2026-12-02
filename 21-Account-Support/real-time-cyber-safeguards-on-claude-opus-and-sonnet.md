@@ -2,7 +2,7 @@
 title: "Cyber Verification Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet"
 category: "21-Account-Support"
-fetched_at: "2026-12-01T06:26:09Z"
+fetched_at: "2026-12-02T06:26:04Z"
 tags: ["account"]
 ---
 
@@ -250,7 +250,7 @@ We may review, narrow, or withdraw program access at any time in our sole discre
 
 To turn on access to CVP in Claude Console:
 
-1.  **[Sign in to the Console](../04-API-Reference/Other/playground.md)** as an organization admin. You'll have the option to either create a new **[workspace](../04-API-Reference/Other/playground.md)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
+1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization admin. You'll have the option to either create a new **[workspace](../04-API-Reference/Other/platform-claude-com-playground.md)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
 
 2.  Add only users that should get access to the advanced cyber capabilities to the workspace. For Red Team Access and Specialized Access, the Console shows how many seats you're using. Every organization admin counts as a seat. If you go over your tier’s limit, every workspace loses CVP access until you’re back within it.
 
@@ -262,7 +262,7 @@ To turn on access to CVP in Claude Console:
 
 6.  Check the page’s count of active workspaces, such as “1 of 2 workspaces active.” A workspace stays inactive until it meets the requirements.
 
-For details, see **[assign a program to workspaces](assign-a-program-to-workspaces-in-claude-console-claude-help-center.md)**.
+For details, see **[assign a program to workspaces](https://support.claude.com/en/articles/16764810)**.
 
 #### Claude Enterprise
 

@@ -2,7 +2,7 @@
 title: "and ensuring that AI makes safe contributions to society,"
 source_url: "https://www-cdn.anthropic.com/7e9692bba414a91a562af2a64b7e99d7946de590.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:26:31Z"
+fetched_at: "2026-12-02T06:26:41Z"
 tags: ["news-research"]
 ---
 

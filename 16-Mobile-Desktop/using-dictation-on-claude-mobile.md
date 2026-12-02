@@ -2,11 +2,13 @@
 title: "Use dictation on Claude Mobile | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-01T06:26:10Z"
+fetched_at: "2026-12-02T06:24:51Z"
 tags: ["desktop", "mobile"]
 ---
 
 # Use dictation on Claude Mobile
+
+Updated today
 
 
 Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
@@ -63,18 +65,18 @@ Dictation is currently available in these languages:
 
 ## Change your language settings
 
-To change your speech input language:
+To change your dictation language on Claude for iOS or Android:
 
-1.  Tap your initials in the upper right corner.
+1.  Open the side menu and tap the gear (or your initials or photo) to open Settings.
 
-2.  Select “Speech Input Language.”
+2.  On Free, Pro, Max, and Ultra plans, tap “Voice and dictation,” then “Language” under Dictation. On Team and Enterprise plans, tap “Voice,” then “Language.”
 
-3.  Choose your preferred language from the dropdown.
+3.  Choose your preferred language.
 
 ## Data privacy
 
 By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
 
-On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](../15-Claude-AI-Features/share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
+On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
 
 Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.

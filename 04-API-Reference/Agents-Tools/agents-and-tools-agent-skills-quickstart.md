@@ -28,7 +28,7 @@ You need a [client SDK](../Other/cli-sdks-libraries-overview.md) for your langua
 
     ### Create a Claude Console account
 
-    [Sign up](../Other/playground.md) for a Claude Console account, or sign in to the one you have.
+    [Sign up](../Other/platform-claude-com-playground.md) for a Claude Console account, or sign in to the one you have.
 
 2.  2
 
@@ -107,7 +107,7 @@ You need a [client SDK](../Other/cli-sdks-libraries-overview.md) for your langua
 
     ### Create an API key
 
-    Create an [API key](../Other/playground.md) in the Claude Console.
+    Create an [API key](../Other/platform-claude-com-playground.md) in the Claude Console.
 
 2.  4
 

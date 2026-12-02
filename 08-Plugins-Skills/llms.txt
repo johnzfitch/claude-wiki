@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-558 plugins
+575 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -12533,7 +12533,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -15619,7 +15619,7 @@ Automated code review for pull requests using multiple specialized agents with c
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/code-review)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/code-review)
 - 
 
   Installs438,525
@@ -15687,7 +15687,7 @@ Agent that simplifies and refines code for clarity, consistency, and maintainabi
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/code-simplifier)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/code-simplifier)
 - 
 
   Installs346,763
@@ -16224,7 +16224,7 @@ Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Con
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/0fbfda5a91f4adc311daca25acc99132f40f0b6e/external_plugins/context7)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/ced2fd37d768999db82a2f95fe90ea8c0e8cc34b/external_plugins/context7)
 - 
 
   Installs417,801
@@ -16723,7 +16723,7 @@ Declare the plugins your plugin depends on, with version ranges such as ^1.2, an
 
 Copy pageCopy page
 
-A plugin dependency is another plugin that your plugin relies on, such as one whose MCP server or skill it calls. Each dependency tracks the latest version its marketplace provides unless you declare a version constraint, a semantic-version range such as `^2.0` or `~2.1.0` that you’ve tested against. This page is for plugin authors who declare dependencies in `plugin.json` and for marketplace maintainers who tag releases.
+A plugin dependency is another plugin that your plugin relies on, such as one whose MCP server or skill it calls. For each dependency, you can declare a version constraint, a semantic-version range such as `^2.0` or `~2.1.0` that you’ve tested against. This page is for plugin authors who declare dependencies in `plugin.json` and for marketplace maintainers who tag releases.
 
 These cases are covered on other pages:
 
@@ -16735,7 +16735,7 @@ To add a constraint, start at [Declare a dependency with a version constraint](#
 
 ## [](#declare-dependencies)Declare dependencies
 
-Without a version constraint, a dependency moves to each new release its marketplace publishes the next time users update. If that release renames an MCP tool your plugin calls, your plugin breaks for everyone who updates. With a constraint such as `~2.1.0` on a dependency from a git-backed source, users who have your plugin installed keep receiving `2.1.x` patches of the dependency and never move to `2.2`. To upgrade on your own schedule, test against a newer release and then publish a new version of your plugin with a wider constraint.
+Without a version constraint, your plugin accepts any new release of a dependency. If that release renames an MCP tool your plugin calls, your plugin breaks for everyone who updates. With a constraint such as `~2.1.0` on a dependency from a git-backed source, users who have your plugin installed keep receiving `2.1.x` patches of the dependency and never move to `2.2`. To upgrade on your own schedule, test against a newer release and then publish a new version of your plugin with a wider constraint.
 
 ### [](#declare-a-dependency-with-a-version-constraint)Declare a dependency with a version constraint
 
@@ -16754,12 +16754,12 @@ List dependencies in the `dependencies` array of your plugin’s `.claude-plugin
 }
 ```
 
-An entry can be a string: the plugin name alone, such as `"audit-logger"` in this manifest, or `"name@marketplace"` to resolve it in another marketplace. With a bare string, your plugin depends on whatever version that plugin’s marketplace provides. To set a version constraint, use an object with these fields, each a string:
+An entry can be a string: the plugin name alone, such as `"audit-logger"` in this manifest, or `"name@marketplace"` to resolve it in another marketplace. With a bare string, your plugin accepts any version of the dependency. To set a version constraint, use an object with these fields, each a string:
 
 | Field | Description |
 |:---|:---|
 | `name` | The dependency’s plugin name, as it appears in its marketplace entry. Claude Code looks it up in the same marketplace as the declaring plugin unless you set `marketplace`. Required. |
-| `version` | A [semantic-version range](https://github.com/npm/node-semver#ranges) such as `~2.1.0`, `^2.0`, `>=1.4`, or `=2.1.0`. The dependency installs at the highest git tag that satisfies this range, so the dependency’s maintainer must [tag releases](#tag-plugin-releases-for-version-resolution). |
+| `version` | A [semantic-version range](https://github.com/npm/node-semver#ranges) such as `~2.1.0`, `^2.0`, `>=1.4`, or `=2.1.0`. For a git-backed dependency, check that its maintainer [tags releases](#tag-plugin-releases-for-version-resolution), and see [how a constraint resolves against tags](#how-a-constraint-resolves-against-tags). |
 | `marketplace` | A different marketplace to resolve `name` in. An allowlist controls cross-marketplace dependencies, described in [Depend on a plugin from another marketplace](#depend-on-a-plugin-from-another-marketplace). |
 
 A range doesn’t match pre-release versions such as `2.0.0-beta.1` unless you opt in with a pre-release suffix such as `^2.0.0-0`.
@@ -16862,7 +16862,7 @@ A successful run prints `Created tag secrets-vault--v2.1.0`. With `--push`, it a
 
 ### [](#constrain-a-dependency-that-has-a-non-git-source)Constrain a dependency that has a non-git source
 
-Tag-based resolution applies only to git-backed sources. For a dependency with an `npm`, `archive`, or `command` [plugin source](plugins-marketplace-reference.md#plugin-sources), the constraint doesn’t control which version is fetched. It’s still checked when the plugin loads, and the dependent plugin is disabled if the installed version doesn’t satisfy it. For `npm`, `archive`, and `command` sources, the version checked is the `version` in the dependency’s `plugin.json`. Set one there before you constrain that dependency, because a `plugin.json` that sets no version satisfies no constraint. Claude Code never installs a dependency with a `command` source itself, so users [install it first](plugins-marketplace-reference.md#command-plugin-source). It also never runs a dependency’s [`headersHelper`](plugins-host-marketplace.md#authenticate-archive-downloads), so users also install a dependency whose marketplace entry sets one before they install your plugin.
+Tag-based resolution applies only to git-backed sources. For a dependency with an `npm`, `archive`, or `command` [plugin source](plugins-marketplace-reference.md#plugin-sources), your users can get a version outside the constraint. The constraint is still checked when the plugin loads, and the dependent plugin is disabled if the installed version doesn’t satisfy it. For `npm`, `archive`, and `command` sources, the version checked is the `version` in the dependency’s `plugin.json`. Set one there before you constrain that dependency, because a `plugin.json` that sets no version satisfies no constraint. Claude Code never installs a dependency with a `command` source itself, so users [install it first](plugins-marketplace-reference.md#command-plugin-source). It also never runs a dependency’s [`headersHelper`](plugins-host-marketplace.md#authenticate-archive-downloads), so users also install a dependency whose marketplace entry sets one before they install your plugin.
 
 ### [](#when-a-dependency-installs-automatically)When a dependency installs automatically
 
@@ -16880,7 +16880,7 @@ These sections describe how Claude Code resolves, checks, and combines the const
 
 ### [](#how-a-constraint-resolves-against-tags)How a constraint resolves against tags
 
-When a user installs a plugin that declares `{ "name": "secrets-vault", "version": "~2.1.0" }`, the dependency installs from the highest `secrets-vault--v` tag that satisfies `~2.1.0` on the repository that hosts `secrets-vault`. When no tag satisfies the range, the install either fails or uses the marketplace’s current copy:
+To resolve `{ "name": "secrets-vault", "version": "~2.1.0" }` against tags, Claude Code looks up the highest `secrets-vault--v` tag that satisfies `~2.1.0` on the repository that hosts `secrets-vault`. If that release doesn’t support a user’s Claude Code version, the user can get [an earlier release](plugins-publish.md#offer-an-earlier-compatible-release) that satisfies `~2.1.0`. When no tag satisfies `~2.1.0`, the install either fails or uses the marketplace’s current copy:
 
 - **Plugin with its own repository**: the install fails with a message containing `Dependency "secrets-vault@your-marketplace" has no git tag satisfying`.
 - **Plugin referenced by a relative path**: the install uses the marketplace’s current copy instead, and the constraint is checked when the plugin loads. If that copy is outside the range, the dependent plugin stays disabled and `claude plugin list` shows `Requires "secrets-vault@your-marketplace" ~2.1.0, installed 3.0.0`.
@@ -16893,15 +16893,15 @@ To confirm which version a constraint resolved to, run `claude plugin list` in y
 
 ### [](#combine-constraints-from-several-plugins)Combine constraints from several plugins
 
-When several installed plugins constrain the same dependency, the dependency resolves to the highest version that satisfies all of their ranges. Common combinations resolve like this:
+When several installed plugins constrain the same dependency and Claude Code installs or updates it from tags, it looks up the highest tag that satisfies all of their ranges. Common combinations resolve like this:
 
 | Plugin A requires | Plugin B requires | Result |
 |:---|:---|:---|
-| `^2.0` | `>=2.1` | One install at the highest `2.x` tag at or above `2.1.0`. Both plugins load. |
+| `^2.0` | `>=2.1` | A `2.x` version at or above `2.1.0` satisfies both plugins. |
 | `~2.1` | `~3.0` | Installing plugin B fails with a `has conflicting version requirements` message. Plugin A and the dependency stay as they were. |
 | `=2.1.0` | none | The dependency stays at `2.1.0`. Auto-update skips newer versions while plugin A is installed. |
 
-Auto-update fetches a constrained dependency at the highest git tag that satisfies every installed plugin’s range, rather than at the marketplace’s latest version. If the installed plugins’ ranges don’t overlap, auto-update leaves that dependency at its current version, and the `/plugin` **Errors** tab shows an entry naming the constraining plugin. If they overlap but no tag falls in the range, auto-update fetches the marketplace’s current copy and skips the update when that copy’s `version` falls outside any installed plugin’s range. When a user uninstalls the last plugin that constrains a dependency, the dependency is no longer constrained to a version range and resumes tracking its marketplace entry on the next update.
+If the installed plugins’ ranges don’t overlap, auto-update leaves that dependency at its current version, and the `/plugin` **Errors** tab shows an entry naming the constraining plugin. If they overlap but no tag falls in the range, auto-update falls back to the marketplace’s current copy. It skips the update when that copy’s `version` falls outside any installed plugin’s range. When a user uninstalls the last plugin that constrains a dependency, the dependency is no longer constrained to a version range and resumes tracking its marketplace entry on the next update.
 
 ### [](#dependencies-when-your-plugin-loads-from-claude-ai)Dependencies when your plugin loads from claude.ai
 
@@ -16916,6 +16916,12 @@ If you tell users to turn your plugin on from claude.ai, tell them to turn the d
 
 - [`claude plugin prune`](plugins-cli-reference.md#plugin-prune): remove auto-installed dependencies no plugin needs anymore
 - [Host a marketplace](plugins-host-marketplace.md): release channels and recommending other plugins
+
+
+Add components
+
+
+Test plugins with evals
 
 ---
 
@@ -16936,7 +16942,7 @@ Comprehensive feature development workflow with specialized agents for codebase 
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/feature-dev)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/feature-dev)
 - 
 
   Installs256,017
@@ -17004,7 +17010,7 @@ Frontend design skill for UI/UX implementation
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/frontend-design)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/frontend-design)
 - 
 
   Installs1,134,112
@@ -17074,7 +17080,7 @@ Official GitHub MCP server for repository management. Create issues, manage pull
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/external_plugins/github)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/external_plugins/github)
 - 
 
   Installs319,381
@@ -17413,7 +17419,7 @@ For a marketplace users added from a git repository or URL, a renamed plugin rep
 
 ### [](#uninstall-removed-plugins-from-users’-machines)Uninstall removed plugins from users’ machines
 
-To uninstall a removed plugin from users’ machines rather than leave a copy behind, set `"forceRemoveDeletedPlugins": true` at the top level of `marketplace.json`. Without the field, a removed plugin stays installed and reports `Plugin "<name>" not found in marketplace` when a session loads it. With it, Claude Code does the following at each session start:
+To uninstall a removed plugin from users’ machines rather than leave a copy behind, set `"forceRemoveDeletedPlugins": true` at the top level of `marketplace.json`. After a user’s copy of your marketplace [picks up your changes](#turn-on-auto-update), Claude Code does the following when it starts a session on that user’s machine:
 
 1.  Compares what users installed from your marketplace against the entries and the `renames` map, and treats any plugin that is neither listed nor renamed as removed.
 2.  Uninstalls each removed plugin from the user, project, and local scopes. Plugins that only managed settings installed stay in place.
@@ -17506,7 +17512,7 @@ You declare a marketplace `url` source’s `headersHelper` in a settings file, s
 |:---|:---|
 | User settings, a `--settings` file, or a managed settings file on the machine | Without asking, including during a background marketplace refresh |
 | A project’s `.claude/settings.json` or `.claude/settings.local.json` | Only after the user accepts the [workspace trust dialog](../02-Claude-Code-CLI/permissions.md#what-runs-before-you-trust-a-folder) for that folder itself. A `-p` or SDK session doesn’t count as accepting it, and neither does trust granted to a parent folder |
-| Server-managed settings | In an interactive session, only after the user approves the delivered settings in the [security approval dialog](../13-Enterprise-Admin/server-managed-settings.md#security-approval-dialogs) |
+| Server-managed settings | In an interactive session where Claude Code [asks for approval](../13-Enterprise-Admin/server-managed-settings.md#security-approval-dialogs), only after the user approves the delivered settings. In one where Claude Code skips the dialog, without asking |
 
 For an [inline plugin entry](../02-Claude-Code-CLI/settings-reference.md#extraknownmarketplaces) in one of these files, Claude Code requires the same folder trust or settings approval as for a marketplace-level command in that file, and the user also accepts the entry’s command on each install or update.
 
@@ -17644,7 +17650,7 @@ Every plugin has an id of the form `<name>@<origin>`, which is what you see in s
 | `@<marketplace>` | You installed it from a marketplace you added | `"<name>@<marketplace>": true` or `false` under `enabledPlugins` in a settings file |
 | `@inline` | You started Claude Code with `--plugin-dir` or `--plugin-url`, set [`CLAUDE_CODE_PLUGIN_DIRS`](../02-Claude-Code-CLI/env-vars.md#variables), or an Agent SDK app passed the `plugins` option. It loads for that session only | On for the session unless the manifest sets `defaultEnabled: false` or a settings file sets `"<name>@inline": false` |
 | `@skills-dir` | You saved a plugin directory that has a `.claude-plugin/plugin.json` under `~/.claude/skills/` or the project’s `.claude/skills/` | The manifest’s `defaultEnabled`, unless a settings file sets `"<name>@skills-dir"` to `true` or `false` |
-| `@synced` | You or your organization turned it on for your claude.ai account, and Claude Code [downloaded it](#synced-plugins) | On unless the manifest sets `defaultEnabled: false` or a settings file sets `"<name>@synced": false`. A plugin your organization marks as required loads regardless |
+| `@synced` | You or your organization turned it on for your claude.ai account, and Claude Code [downloaded it](#synced-plugins) | On unless the manifest sets `defaultEnabled: false` [where that applies](#control-which-synced-plugins-load) or a settings file sets `"<name>@synced": false`. A plugin your organization marks as required loads either way |
 
 For a marketplace plugin, `<name>` is the entry name in `marketplace.json`; for `@inline` and `@skills-dir` it’s the `name` in the plugin’s manifest. The origin names in this table are reserved, so no marketplace can be named `inline`, `skills-dir`, or `synced`.
 
@@ -17725,7 +17731,7 @@ You can turn synced plugins off one at a time, except a plugin your organization
 - **Every synced plugin on a machine**: set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` in your user settings, or your organization sets it in [managed settings](../13-Enterprise-Admin/managed-settings.md). Claude Code stops downloading, and the next time you start it, it moves the plugins it already synced to `~/.claude/plugins/.trash/` and no longer loads them. If your organization turns off Skills on claude.ai, plugins stop syncing too
 - **A plugin your organization requires**: a plugin that your organization marks as required on claude.ai loads even if you disabled it earlier. `claude plugin disable` refuses it with `Plugin "<name>@synced" is required by your organization and can't be disabled here. Contact your admin to change it.`, and `claude plugin list` marks it `required by your org`
 
-For removing a plugin on claude.ai, see [Manage installed plugins](discover-plugins.md#manage-installed-plugins).
+For removing a plugin on claude.ai, see [Manage installed plugins](discover-plugins.md#manage-installed-plugins). In a cloud Cowork session started from a claude.ai chat, Claude Code ignores [`defaultEnabled: false`](plugins-reference.md#defaultenabled) when it loads a synced plugin. To keep the plugin off there, [turn it off for your account on claude.ai](https://claude.com/docs/plugins/overview#manage-installed-plugins), unless your organization requires it.
 
 ## [](#find-where-a-plugin-is-enabled)Find where a plugin is enabled
 
@@ -18101,7 +18107,7 @@ Each object in the top-level `plugins` array of `marketplace.json` names a plugi
 
 The entry’s fields apply differently to a fetched plugin that has its own `.claude-plugin/plugin.json` and to one that doesn’t:
 
-- **No `plugin.json`**: the entry is the manifest regardless of `strict`. Every manifest field that the entry accepts applies, including [`mcpServers`, `lspServers`, `userConfig`, and `channels`](plugins-reference.md).
+- **No `plugin.json`**: the entry is the manifest regardless of `strict`. Entry fields such as [`mcpServers`, `lspServers`, `userConfig`, and `channels`](plugins-reference.md) apply.
 - **`plugin.json` present**: `plugin.json` is the manifest. [Strict mode](#strict-mode) decides whether the entry’s six component fields, `commands`, `agents`, `skills`, `hooks`, `outputStyles`, and `themes`, are combined with it or rejected as a conflict. Entry `mcpServers`, `lspServers`, `userConfig`, and `channels` don’t apply. Declare them in `plugin.json`.
 
 #### [](#hooks-in-an-entry)Hooks in an entry
@@ -18385,7 +18391,7 @@ The table lists each marketplace source field that has a default, a constraint, 
 | `sparsePaths` | `github`, `git` | Array of directories for a sparse checkout, such as `[".claude-plugin", "plugins"]`. `claude plugin marketplace add --sparse` sets it |
 | `skipLfs` | `github`, `git` | Accepted and has no effect. See [Keep plugin files out of Git LFS](plugins-host-marketplace.md#keep-plugin-files-out-of-git-lfs) |
 | `name` | `settings` | Must equal the `extraKnownMarketplaces` key and can’t be a [reserved name](#reserved-names) |
-| `plugins` | `settings` | The inline catalog, with no hosted file. Each item takes `name`, `source`, `description`, `version`, `strict`, `headers`, and `headersHelper`. Write each item’s `source` as an object type, because a relative path has no repository to resolve against |
+| `plugins` | `settings` | The inline catalog, with no hosted file. Each item takes `name`, `source`, `description`, `version`, `strict`, [`engines`](#plugin-entries), `headers`, and `headersHelper`. Write each item’s `source` as an object type, because a relative path has no repository to resolve against |
 
 To keep refreshes and auto-updates from moving a `github` or `git` marketplace off a commit you’ve reviewed, set `ref` to that commit’s full SHA, as in this source:
 
@@ -18797,7 +18803,7 @@ Your existing controls cover mods within these limits:
 - **Plugin controls cover mods.** A mod is a plugin, so the [settings that restrict what users can install](plugins-org.md#restrict-what-users-can-install), such as `strictKnownMarketplaces`, decide whether it can be installed at all.
 - **The permission prompt appears as Claude Code draws it.** For what a mod can redraw, see [Change what Claude Code already draws](plugins-mods-interface.md#change-what-claude-code-already-draws).
 - **Trust prompts come first.** In an interactive session in a directory the user hasn’t trusted yet, no mod loads until they answer the trust prompt.
-- **`--safe-mode` turns installed mods off, yours included.** Start a session with `claude --safe-mode` to check whether a mod caused a problem.
+- **[Your organization’s mods](#install-your-organizations-mods) stay on in safe mode from v2.1.326.** Users’ mods are off, so start a session with `claude --safe-mode` to check whether one caused a problem.
 
 None of these controls sandboxes a mod. A mod you allow runs as the user, with the user’s access to files, processes, and the network.
 
@@ -19122,7 +19128,11 @@ When a user installs a mod that calls `$.process.run`, the mod doesn’t load, a
 
 When you return `{ refuse }` on v2.1.326 or later, the whole plugin stays out, including its MCP servers and the hooks in its `hooks/hooks.json`. If you wrote a policy mod for an earlier version, add the example’s `if (e.provides)` line ahead of each refusal that should stop only the mod. For a `.catch` handler, see [Refuse mods when your check fails](#refuse-mods-when-your-check-fails).
 
-To block a call without refusing the whole mod, return `{ deny: 'your reason' }` from a hook on that call’s name, after you [check who made the call](plugins-mods-reference.md#mods-api-calls). To send the audit lines somewhere other than the debug log, call `$.http.fetch` from the same hooks. A session can run without your mod. If the worker thread that runs installed mods [crashes three times](plugins-mods-troubleshoot.md#mods-that-run-in-the-hooks-worker-are-off-for-this-session), Claude Code unloads every mod that isn’t built in, including yours, until the user runs `/reload-plugins` or starts a new session. And a user who starts Claude Code with `--safe-mode` runs without installed mods, yours included. [Create a mod](plugins-mods-create.md) covers the files a mod needs. [Test a policy mod](plugins-mods-test.md#test-a-mod-that-judges-other-mods) has a test file for this policy mod.
+To block a call without refusing the whole mod, return `{ deny: 'your reason' }` from a hook on that call’s name, after you [check who made the call](plugins-mods-reference.md#mods-api-calls). To send the audit lines somewhere other than the debug log, call `$.http.fetch` from the same hooks.
+
+A session can run without your mod. If the worker thread that runs installed mods [crashes three times](plugins-mods-troubleshoot.md#mods-that-run-in-the-hooks-worker-are-off-for-this-session), Claude Code can unload every mod that isn’t built in, including yours. Those mods stay off until the user runs `/reload-plugins` or starts a new session. For safe mode, see [Know which controls still apply](#know-which-controls-still-apply).
+
+[Create a mod](plugins-mods-create.md) covers the files a mod needs. [Test a policy mod](plugins-mods-test.md#test-a-mod-that-judges-other-mods) has a test file for this policy mod.
 
 #### [](#refuse-mods-when-your-check-fails)Refuse mods when your check fails
 
@@ -20650,7 +20660,7 @@ At the Claude Code prompt, run `/gallery`. A pane opens with `Plain text` in it.
 
 Swap in a sample
 
-Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows `return`, and save the file. Run `/gallery` again to see the new sample.
+Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows the `return` keyword, and save the file. Run `/gallery` again to see the new sample.
 
 ## [](#pick-an-element)Pick an element
 
@@ -21847,7 +21857,7 @@ If the session’s title bar shows no speaker button, check your version, whethe
 - **Old version**: if `/status` in the Code tab shows a version before v2.1.329, [update the Desktop app](../16-Mobile-Desktop/desktop.md#claude-code-version-in-the-code-tab) and start a new local session. On those versions, the call fails with an error such as `theme.set does not know the attribute "sound"`.
 - **Mod not loaded**: follow [Find out why a mod does nothing](plugins-mods-troubleshoot.md#find-out-why-a-mod-does-nothing).
 - **Value out of range**: the call fails, so with the example’s `catch` block the theme loads without sound. Find the error that the example logs in the transcript, and fix the field it names, as in `sound.cues.done.layers[0].gain is a number, 0 to 1`.
-- **Another `$.theme` call**: when any mod makes a later `$.theme.set` call without `sound`, or calls `$.theme.clear()`, the sound and the button disappear. In your own mod, pass `sound` in the same call as the rest of the theme. Turn off any other mod that sets a theme.
+- **Another `$.theme` call**: when any mod makes a later `$.theme.set` call without `sound`, or calls `$.theme.clear()`, the sound disappears. The button disappears too unless the app is showing it for a [`$.audio.play` clip](plugins-mods-troubleshoot.md#an-audio-clip-doesnt-play). In your own mod, pass `sound` in the same call as the rest of the theme. Turn off any other mod that sets a theme.
 
 ## [](#build-a-tree-from-elements)Build a tree from elements
 
@@ -22225,7 +22235,7 @@ Where a mod keeps a value decides how long the value lasts: until the module rel
 
 | Keep it in | It lasts until | Use it for |
 |:---|:---|:---|
-| A module-level variable | The module reloads, such as when you edit the module during development | Values you can lose, such as `tab` in `hello-tabs` |
+| A module-level variable | The module reloads, such as when you edit the module during development | Values you can lose, such as the `tab` variable in the `hello-tabs` mod |
 | `$.state` | The session ends, or the user runs `/clear`, `/resume`, or `/branch` | Values a drawing depends on that should survive a reload |
 | `$.store` | Your mod deletes it, or no session reads or writes the store for [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays). In an Anthropic-hosted cloud session, [values can be missing sooner](#store-in-cloud-sessions). | Settings, history, anything the user expects to find next time |
 
@@ -22492,7 +22502,7 @@ Mods are on by default. In the terminal, use Claude Code v2.1.287 or later. The 
 To turn mods off, choose how many to stop, and for how long. To turn them back on, undo the same change:
 
 - **One mod**: disable or uninstall its plugin from the [**Installed** tab in `/plugin`](discover-plugins.md#manage-installed-plugins)
-- **Every installed mod, for one session**: start Claude Code with [`--safe-mode`](../02-Claude-Code-CLI/cli-reference.md#cli-flags), which also disables your other customizations
+- **Every mod you installed, for one session**: start Claude Code with [`--safe-mode`](../02-Claude-Code-CLI/cli-reference.md#cli-flags), which also disables your other customizations
 - **Every mod you installed, in every session**: set [`"disableAllHooks": true`](../02-Claude-Code-CLI/settings-reference.md#disableallhooks) in `~/.claude/settings.json`. Your settings hooks and custom status line stop too. What your organization manages keeps running.
 
 If you use Claude Code through an organization, an administrator can also limit which mods load. Administrators start at [Stop user-installed mods from loading](plugins-mods-admin.md#stop-user-installed-mods-from-loading). `disableAllHooks` and your organization’s `allowManagedModsOnly` stop a mod and leave the rest of its plugin in place: the plugin stays installed, and its skills, commands, agents, and MCP servers load. Other settings and flags reach further. [`disableAllHooks`](../02-Claude-Code-CLI/settings-reference.md#disableallhooks) and [What runs under `allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#what-runs-under-allowmanagedhooksonly) list what each one does to a plugin and its settings hooks. To find out whether mods can load for you, see [Check whether mods can load](plugins-mods-troubleshoot.md#check-whether-mods-can-load).
@@ -22607,7 +22617,7 @@ Some of Claude Code’s own features are mods. To see the ones your session has,
 |:---|:---|:---|:---|
 | `cc-plugin-agents-md` | Loads `AGENTS.md` as project instructions | Every session, apart from [the ones that can’t read `AGENTS.md`](../02-Claude-Code-CLI/memory.md#when-agents-md-support-is-unavailable) | Disable it in `/plugin`, or [choose which instruction files load](../02-Claude-Code-CLI/memory.md#choose-which-instruction-files-load) |
 | `cc-plugin-diff` | Takes over [`/diff`](../02-Claude-Code-CLI/interactive-mode.md#review-changes-with-%2Fdiff) and draws its pane | Interactive terminal sessions | Disable it in `/plugin`. `/diff` stays, and Claude Code’s built-in version of the command answers it. |
-| `cc-plugin-plugin-authoring` | Gives Claude the [`plugin-authoring` skill](plugins-mods-create.md#ask-claude-for-a-mod) for writing mods. It holds a skill and no mod code. | Unless Anthropic has turned installed mods off remotely | Disable it in `/plugin` |
+| `cc-plugin-plugin-authoring` | Gives Claude the [`plugin-authoring` skill](plugins-mods-create.md#ask-claude-for-a-mod) for writing mods | Unless Anthropic has turned installed mods off remotely | Disable it in `/plugin` |
 | `cc-plugin-sec-default` | Guards what your organization manages from the mods a user installs | [Where the guard loads](plugins-mods-admin.md#know-what-happens-by-default) | You can’t. An administrator [sets the order](plugins-mods-admin.md#install-your-organizations-mods) in managed settings |
 | `cc-plugin-telemetry` | Sends the analytics records that Claude Code and its built-in mods log | Wherever Claude Code’s own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](../02-Claude-Code-CLI/env-vars.md) |
 | `cc-plugin-you-should-know` | [You should know](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions): a side agent shows a note above the prompt when it finds something you might have missed | Off until you [turn it on](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions) | Disable it in `/plugin` |
@@ -23403,6 +23413,7 @@ Back to top
   - [The band shows plugin panel hidden](#plugin-panel-hidden)
   - [Hotkeys do nothing](#hotkeys-do-nothing)
   - [A drawing works in the terminal and not in the Desktop app or VS Code](#a-drawing-works-in-the-terminal-and-not-in-the-desktop-app-or-vs-code)
+- [An audio clip doesn’t play](#an-audio-clip-doesnt-play)
 - [An edit or a value is lost](#an-edit-or-a-value-is-lost)
   - [Your edits don’t take effect](#your-edits-don%E2%80%99t-take-effect)
   - [A value resets when the module reloads](#a-value-resets-when-the-module-reloads)
@@ -23700,6 +23711,16 @@ Either that app doesn’t draw the site or element, or the session is one where 
 - **The site or element isn’t drawn in that app**: look up your site in the [render sites](plugins-mods-reference.md#render-sites) table and your elements in the [elements](plugins-mods-interface.md#build-a-tree-from-elements) table. For an element the app lacks, check `e.surface` in the hook and return a tree the app can draw.
 - **The VS Code extension is older than 2.1.299**: the chat panel draws for mods from [extension version](../03-IDE-Integrations/vs-code.md#install-the-extension) 2.1.299. Check the version in VS Code’s Extensions view and update the extension there.
 - **The extension is older than 2.1.304 and the session doesn’t fetch feature flags**: update the extension, or run `claude` in VS Code’s integrated terminal instead. Sessions on Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry skip the fetch. For the others that skip it, such as a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) session, see [Features that need feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching).
+
+## [](#an-audio-clip-doesnt-play)An audio clip doesn’t play
+
+If [`$.audio.play`](plugins-mods-reference.md#look-up) is silent in a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) in the Desktop app’s Code tab, check whether sound is off, whether the window has focus, and whether the call rejects:
+
+- **Sound is off**: once the app receives a clip, a speaker button appears in the session’s title bar. If the button is crossed out, select it to turn on sound, then trigger the clip again.
+- **The window doesn’t have focus, or a permission prompt or question is waiting**: a clip that starts then is skipped unless it loops. Click in the window or respond, then trigger the clip again.
+- **The call rejects**: catch the error and pass `error.message` to [`$.ui.log`](plugins-mods-api.md#show-something-without-starting-a-turn), then fix the cause it names. If the message includes `the app that shows this session can't play the clip`, convert the clip to a PCM WAV file of at most 1 MiB.
+
+If the clip stays silent after these checks, or the speaker button is missing, follow [Find out why a mod does nothing](#find-out-why-a-mod-does-nothing).
 
 ## [](#an-edit-or-a-value-is-lost)An edit or a value is lost
 
@@ -24310,6 +24331,7 @@ Back to top
 - [Ship updates, renames, and removals](#ship-updates-renames-and-removals)
   - [Release a new version](#release-a-new-version)
   - [Tag a release](#tag-a-release)
+  - [Offer an earlier compatible release](#offer-an-earlier-compatible-release)
   - [Rename or remove a plugin](#rename-or-remove-a-plugin)
 - [Declare dependencies](#declare-dependencies)
 - [Next steps](#next-steps)
@@ -24497,6 +24519,24 @@ If you publish through your own marketplace and your `plugin.json` sets `version
 
 Tag the release in git when other plugins declare a version range on yours, because those ranges resolve against tags. To tag, run `claude plugin tag` in your shell from the plugin directory. It creates a `{name}--v{version}` tag. Add `--push` to send the tag to `origin`. The [`plugin tag` reference](plugins-cli-reference.md#plugin-tag) lists its flags.
 
+### [](#offer-an-earlier-compatible-release)Offer an earlier compatible release
+
+To keep serving users whose Claude Code version is outside your newest release’s [`engines` range](plugins-reference.md#fields), tag an earlier release that supports their version. Those users can then get that release when they install from your marketplace or update from a lower version. They need Claude Code v2.1.323 or later. For a `github`, `url`, `git-subdir`, or relative-path [source](plugins-marketplace-reference.md#plugin-sources), set up your tags and marketplace entry so that Claude Code can find the release:
+
+- **Tag each release**: set `version` in `plugin.json`, then [create and push a tag](plugins-dependencies.md#create-a-release-tag) in [the repository that hosts the plugin](plugins-dependencies.md#tag-plugin-releases-for-version-resolution). To tag a past release, check out its commit first
+- **Keep a compatible release among your five highest tags**: Claude Code tries up to five, highest first. It skips pre-release versions and tags at or above the out-of-range release’s version, so increment `version` when you change the range
+- **Match the names**: give the entry the same `name` as `plugin.json`, because Claude Code looks up tags by the entry’s name
+- **Leave `engines` out of the entry**: set the range in `plugin.json`. Claude Code applies the entry’s range to an earlier release that sets none, which can exclude those users
+- **Leave the source unpinned**: omit `ref` and `sha` from the source. For a relative path, tell users to add your marketplace’s git repository without a ref such as `#stable`
+- **Plan for users with no GitHub SSH key**: for a source written as `owner/repo`, or a relative path in a marketplace added that way, tell them to set [`CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`](../02-Claude-Code-CLI/env-vars.md#variables) so that the tag lookup uses HTTPS
+
+To test the setup:
+
+1.  [Install a Claude Code version](../01-Getting-Started/setup.md#install-a-specific-version), v2.1.323 or later, that the earlier release supports and the newest doesn’t.
+2.  Add the marketplace from its git host.
+3.  With the plugin not yet installed, run `claude plugin install deploy-helper@your-marketplace` in your shell.
+4.  Look for text such as `Installed 1.4.0, the newest that works on your version`.
+
 ### [](#rename-or-remove-a-plugin)Rename or remove a plugin
 
 Never change a published plugin’s `name`. After a rename, users who already installed it lose the plugin, because their install is recorded under the old name. A `renames` entry in your marketplace file migrates them instead. Change `displayName` when you want a different label. If a rename is unavoidable, use the marketplace file’s `renames` map so that existing installs migrate instead of failing with [`Plugin "<name>" not found in marketplace`](plugins-troubleshooting.md#plugin-not-found-in-marketplace). To remove a plugin from the marketplace, or for the full `renames` details, see [Rename or remove a plugin](plugins-host-marketplace.md#rename-or-remove-a-plugin) on the hosting page. The [marketplace reference](plugins-marketplace-reference.md#top-level-fields) has the field.
@@ -24537,7 +24577,7 @@ Continuous self-referential AI loops for interactive iterative development, impl
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/ralph-loop)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/ralph-loop)
 - 
 
   Installs196,527
@@ -24819,7 +24859,7 @@ Anthropic’s directory reads the `icon`, `documentationUrl`, `supportUrl`, `pri
 
 ### [](#defaultenabled)`defaultEnabled`
 
-Whether the plugin starts enabled when the user hasn’t set it in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins). Defaults to `true`. A plugin that an enabled plugin depends on starts enabled regardless. The same field in the marketplace entry overrides this one. Once a user’s `enabledPlugins` entry is written, it persists across plugin updates, so changing `defaultEnabled` in a later release doesn’t change the setting for an existing user.
+Whether the plugin starts enabled when the user hasn’t set it in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins). Defaults to `true`. The same field in the marketplace entry overrides this one. For a plugin synced from the user’s claude.ai account, see [Control which synced plugins load](plugins-loading.md#control-which-synced-plugins-load). When a user installs a marketplace plugin and it starts enabled, the marketplace plugins it depends on also start enabled, even when those plugins set this field to `false`. Once a user’s `enabledPlugins` entry is written, it persists across plugin updates, so changing `defaultEnabled` in a later release doesn’t change the setting for an existing user.
 
 ### [](#dependencies)`dependencies`
 
@@ -24934,7 +24974,7 @@ A bundle path or URL must end in `.mcpb` or `.dxt`. Any other extension fails va
 | `settings` | No | Settings sent by `workspace/didChangeConfiguration` |
 | `workspaceFolder` | No | Workspace folder path for the server |
 | `startupTimeout` | No | Milliseconds to wait for startup, a positive integer |
-| `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. When unset, no timeout applies |
+| `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. Defaults to `60000` on v2.1.333 or later |
 | `requestTimeout` | No | Milliseconds to wait for the server to answer a request, a positive integer. Defaults to `60000`, so a request the server never answers fails after 60 seconds. Requires v2.1.288 or later |
 | `restartOnCrash` | No | Whether to restart the server after it crashes. Defaults to `true`. Set to `false` to leave a crashed server stopped instead of restarting it |
 | `maxRestarts` | No | Restart attempts before giving up, zero or more |
@@ -28546,7 +28586,7 @@ Three bundled skills work together to launch your app and confirm changes agains
 
 When a session starts with a skill named `verify` or `simplify` in place, Claude Code’s commit instructions tell Claude to run it right before each commit, except for changes to docs or tests. This requires Claude Code v2.1.286 or later. Claude gets that instruction when these conditions hold at the start of the session:
 
-- **Location**: the skill loads from the enterprise, personal, project, or additional-directory [location](#where-skills-live), or from a `.claude/commands/` file with that name. The recipe that `/verify` records at your repo root is a project skill, so it counts. The bundled `/verify` and `/simplify`, plugin skills, and skills from your claude.ai account don’t count.
+- **Location**: the skill, or a `.claude/commands/` file with the same name, loads from the enterprise, personal, or project [location](#where-skills-live). Bundled skills, plugin skills, and skills from your claude.ai account don’t count.
 - **Invocation**: Claude can invoke the skill. If you’ve [stopped Claude from invoking it](#control-who-invokes-a-skill), for example with `disable-model-invocation: true`, Claude doesn’t get the instruction.
 - **Git instructions**: you haven’t turned off [`includeGitInstructions`](../02-Claude-Code-CLI/settings-reference.md#includegitinstructions). Turning it off removes this instruction together with the rest of the built-in commit and PR instructions.
 
@@ -28845,7 +28885,7 @@ All fields are optional. Only `description` is recommended so Claude knows when 
 | `disable-model-invocation` | No | Set to `true` to prevent Claude from automatically loading this skill. Use for workflows you want to trigger manually with `/name`. Also prevents the skill from being [preloaded into subagents](../09-Agents-Patterns/sub-agents.md#preload-skills-into-subagents) and from running when a [session-scoped scheduled task](../02-Claude-Code-CLI/scheduled-tasks.md) fires with the skill as its prompt. Default: `false`. |
 | `user-invocable` | No | Set to `false` when only Claude should invoke the skill: Claude Code hides it from the `/` menu and doesn’t run it when you type `/name`. Use for background knowledge users shouldn’t invoke directly. Default: `true`. |
 | `allowed-tools` | No | Tools Claude can use without asking permission during the turn that invokes this skill. The grant clears when you send your next message. Accepts a space- or comma-separated string, or a YAML list. See [Pre-approve tools for a skill](#pre-approve-tools-for-a-skill). |
-| `disallowed-tools` | No | Tools removed from Claude’s available pool while this skill is active. Use for autonomous skills that should never call certain tools, such as `AskUserQuestion` for a background loop. Accepts a space- or comma-separated string, or a YAML list. The restriction clears when you send your next message. Like deny rules, the field can’t remove [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) while any other tool remains. |
+| `disallowed-tools` | No | Tools removed from Claude’s available pool while this skill is active, such as the `AskUserQuestion` tool for a background loop. Accepts a space- or comma-separated string, or a YAML list. In the main conversation, the restriction clears when you send a message after the turn that invokes the skill ends. Like deny rules, the field can’t remove the [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) tool while any other tool remains. |
 | `model` | No | Model for the turn when you [run this skill with `/name`](#where-you-write-the-skills-name). Accepts [`/model`](../02-Claude-Code-CLI/model-config.md) values, or `inherit` for the active model. When Claude runs the skill, the session keeps its model. The same can happen in plan mode, in [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), or under [model restrictions](../02-Claude-Code-CLI/model-config.md#restrict-model-selection). With `context: fork`, the value is the forked subagent’s [per-invocation model](../09-Agents-Patterns/sub-agents.md#choose-a-model). |
 | `effort` | No | [Effort level](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) for the rest of the current turn. Overrides the session effort level, but not the [`CLAUDE_CODE_EFFORT_LEVEL`](../02-Claude-Code-CLI/env-vars.md#variables) environment variable. With `context: fork`, the value sets the forked subagent’s effort level instead. For a fork on another model, see [Effort level of subagents and teammates](../02-Claude-Code-CLI/model-config.md#effort-level-of-subagents-and-teammates). Options: `low`, `medium`, `high`, `xhigh`, `max`; available levels depend on the model. |
 | `context` | No | Set to `fork` to run in a forked subagent context. See [Run skills in a subagent](#run-skills-in-a-subagent). |
@@ -29037,7 +29077,7 @@ allowed-tools: Bash(git add *) Bash(git commit *) Bash(git status *)
 ---
 ```
 
-To remove tools from Claude’s available pool while a skill is active, list them in `disallowed-tools` in the skill’s frontmatter. The restriction clears when you send your next message. Like deny rules, the field can’t remove [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) while any other tool remains. To block tools across all skills and prompts, add deny rules in your [permission settings](../02-Claude-Code-CLI/permissions.md).
+To remove tools from Claude’s available pool while a skill is active, list them in the skill’s `disallowed-tools` field. In the main conversation, the restriction clears when you send a message after the turn that invokes the skill ends. Like deny rules, the field can’t remove the [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) tool while any other tool remains. To block tools across all skills and prompts, add deny rules in your [permission settings](../02-Claude-Code-CLI/permissions.md).
 
 #### [](#when-managed-settings-lock-hooks-to-plugins)When managed settings lock hooks to plugins
 
@@ -29209,7 +29249,7 @@ With `context: fork`, you write the task in your skill and pick an agent type to
 
 #### [](#example-research-skill-using-explore-agent)Example: Research skill using Explore agent
 
-This skill runs research in a forked Explore agent. The skill content becomes the task, and the agent provides read-only tools optimized for codebase exploration:
+This skill runs research in a forked Explore agent. The skill content becomes the task, and the agent provides tools optimized for codebase exploration:
 
 ```python
 ---

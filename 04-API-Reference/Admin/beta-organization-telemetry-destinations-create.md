@@ -2,7 +2,7 @@
 title: "Create a Telemetry Destination - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/create"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-24T06:25:57Z"
+fetched_at: "2026-12-02T06:25:22Z"
 tags: ["api"]
 ---
 
@@ -251,6 +251,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -474,7 +478,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations \
     -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "endpoint_url": "x",
+          "endpoint_url": "https://gateway.example.com",
           "workspaces": {
             "type": "all"
           }

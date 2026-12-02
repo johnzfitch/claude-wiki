@@ -2,7 +2,7 @@
 title: "Navigating the Claude desktop app · Claude Academy"
 source_url: "https://www.claude.com/resources/tutorials/navigating-the-claude-desktop-app"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-01T06:25:26Z"
+fetched_at: "2026-12-02T06:24:59Z"
 tags: ["desktop"]
 ---
 
@@ -95,7 +95,7 @@ The built-in browser is a browser panel inside the desktop app, next to your tas
 
 1.  In Settings, set the built-in browser as your preferred browser.
 2.  Ask Claude to use a website.
-3.  The first time Claude acts on that site, you choose to allow it once, allow it always for that site, or deny it. In [Auto mode(opens in new tab)](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5), Claude acts on most sites without asking first.
+3.  The first time Claude acts on that site, you choose to allow it once, allow it always for that site, or deny it. In [Auto mode(opens in new tab)](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5), Claude acts on most sites without asking first.
 
 Things to ask:
 
@@ -109,7 +109,7 @@ A task in Claude, on the web or the desktop app, can also work in your own Chrom
 
 
 
-Some pages carry hidden text meant to mislead an AI, and safety checks reduce that risk without removing it. Start with sites you trust, and handle anything sensitive yourself, like bank accounts or health records. See [Use Claude in Chrome safely(opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) and [Use the built-in browser(opens in new tab)](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md).
+Some pages carry hidden text meant to mislead an AI, and safety checks reduce that risk without removing it. Start with sites you trust, and handle anything sensitive yourself, like bank accounts or health records. See [Use Claude in Chrome safely(opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) and [Use the built-in browser(opens in new tab)](https://support.claude.com/en/articles/16607400).
 
 ### Your screen, through computer use[](#your-screen-through-computer-use-beta)
 
@@ -158,7 +158,7 @@ Working in your folders, the built-in browser, computer use, and Record a skill 
 - Computer use is on Mac and Windows. Check [Let Claude use your computer(opens in new tab)](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md) to see whether your plan includes it. On Team and Enterprise plans, it's in beta, and your admin decides whether to turn it on.
 - Record a skill is on Pro, Max, Ultra, and Team, on Mac.
 
-On Team and Enterprise plans, your admin can limit which extensions are allowed. See [Install Claude Desktop(opens in new tab)](https://support.claude.com/en/articles/10065433-install-claude-desktop).
+On Team and Enterprise plans, your admin can limit which extensions are allowed. See [Install Claude Desktop(opens in new tab)](install-claude-desktop.md).
 
 ### All of it together[](#all-of-it-together)
 

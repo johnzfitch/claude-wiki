@@ -2,7 +2,7 @@
 title: "Advolve Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/advolve"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:26Z"
+fetched_at: "2026-12-02T06:26:52Z"
 tags: ["api", "case-studies", "enterprise", "git"]
 ---
 
@@ -82,21 +82,6 @@ The transformation is even more dramatic for clients. Operations that previously
 As an AI-native company, Advolve views the future of advertising technology through the lens of deep tech innovation. “We aim to transform the adtech industry by building a deep tech company through AI,” said Sobreira. “We’re focused on exploring fine-tuning capabilities to combine Anthropic’s powerful models with our proprietary solutions.”
 
 Their partnership with Anthropic continues to evolve. Sobreira concludes, “We deeply value Anthropic’s team—they’re highly skilled and a pleasure to work with, making collaboration smooth and productive. Sobreira said, “Looking ahead, we’re excited to host joint events in Brazil, bringing together influential companies to showcase our combined strengths.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Challenges in evaluating AI systems \\ Anthropic"
 source_url: "https://www.anthropic.com/news/evaluating-ai-systems"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:22Z"
+fetched_at: "2026-12-02T06:26:49Z"
 tags: ["news-research"]
 ---
 
@@ -188,7 +188,7 @@ If you found this post helpful and want to discuss evaluations of AI systems wit
 
 04For example, a well-known issue with many facial recognition systems has been higher error rates for certain demographics, like women and people of color. The FRVT reports shined a spotlight on these accuracy discrepancies, which put pressure on vendors to improve their algorithms and mitigate systemic biases.
 
-## Authors & acknowledgements
+## Acknowledgments
 
 ### Citation
 

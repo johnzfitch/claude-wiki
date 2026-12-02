@@ -40,7 +40,7 @@ If your Claude Console sidebar doesn’t show **Account managed by AWS**, follow
 
 - You have a workspace with no key attached, ideally a new one, because [existing data stays under Anthropic’s key](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect). You need its compartment ID for the sample key policy.
 
-In the Claude Console, open the [Data retention](playground.md) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns it as `compartment_id`.
+In the Claude Console, open the [Data retention](platform-claude-com-playground.md) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns it as `compartment_id`.
 
 ## In AWS: create the key
 
@@ -213,7 +213,7 @@ Sign in to the Claude Console through AWS. To script this part instead, use the 
 
     ### Open the encryption key settings
 
-    In the Claude Console, open [Encryption keys](playground.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
+    In the Claude Console, open [Encryption keys](platform-claude-com-playground.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
 
 2.  2
 

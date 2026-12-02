@@ -2,8 +2,8 @@
 title: "Feature availability - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/feature-availability"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:30Z"
-last_modified: "Tue, 01 Dec 2026 04:42:29 GMT"
+fetched_at: "2026-12-02T06:24:34Z"
+last_modified: "Wed, 02 Dec 2026 05:07:14 GMT"
 tags: ["claude-code"]
 ---
 
@@ -79,7 +79,7 @@ These require signing in with a claude.ai account and are not reachable with an 
 - [Claude Approvals](approvals.md): Team and Enterprise plans
 - [Remote Control](remote-control.md)
 - [Chrome extension](../03-IDE-Integrations/chrome.md)
-- [Computer use](computer-use.md)
+- [Computer use](computer-use.md): Pro, Max, and Ultra plans
 - [Artifacts](artifacts.md): Pro, Max, Ultra, Team, and Enterprise plans
 - [Voice dictation](voice-dictation.md)
 
@@ -192,7 +192,7 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 | [Remote Control](remote-control.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Channels](channels.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Skills from MCP servers](../06-MCP-Tools/General/mcp.md#requirements-for-skills-from-mcp-servers) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
-| Computer use ([CLI](computer-use.md)) | ✓ | ✓ | ✓ | Owner-enabled, rolling out | Owner-enabled, rolling out |
+| Computer use ([CLI](computer-use.md)) | ✓ | ✓ | ✓ | ✗ | ✗ |
 | Dispatch ([Desktop](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)) | Not available to new users | Not available to new users | Not available to new users | Not available to new users | Not available to new users |
 | [Code Review](code-review.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [PR Steward](pr-steward.md) | ✗ | ✗ | ✗ | ✓ | ✓ |

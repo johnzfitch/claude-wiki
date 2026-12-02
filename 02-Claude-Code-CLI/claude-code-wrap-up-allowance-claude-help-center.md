@@ -2,7 +2,7 @@
 title: "Claude Code Wrap-Up Allowance | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17040437"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:26:29Z"
+fetched_at: "2026-12-02T06:26:22Z"
 tags: ["claude-code"]
 ---
 
@@ -51,7 +51,7 @@ The Wrap-Up Allowance does not apply when you use Claude Code with an API key or
 
 ## If you have usage credits turned on
 
-The included Wrap-Up Allowance is used first. After that, the response continues on usage credits at your standard rates, subject to your usage settings and any spend limit you or your admin have set. The Wrap-Up Allowance does not turn on usage credits or change your usage settings. Usage credits are governed by the **[Usage Credit Terms](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans)** and, where applicable, the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)**. The included amount may differ when usage credits are enabled.
+The included Wrap-Up Allowance is used first. After that, the response continues on usage credits at your standard rates, subject to your usage settings and any spend limit you or your admin have set. The Wrap-Up Allowance does not turn on usage credits or change your usage settings. Usage credits are governed by the **[Usage Credit Terms](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md)** and, where applicable, the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)**. The included amount may differ when usage credits are enabled.
 
 ## What it is not
 

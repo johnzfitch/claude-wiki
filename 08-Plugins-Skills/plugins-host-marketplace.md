@@ -2,8 +2,8 @@
 title: "Host and maintain a marketplace - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/host-marketplace"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-25T06:24:45Z"
-last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
+fetched_at: "2026-12-02T06:25:15Z"
+last_modified: "Wed, 02 Dec 2026 05:23:57 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -290,7 +290,7 @@ For a marketplace users added from a git repository or URL, a renamed plugin rep
 
 ### [](#uninstall-removed-plugins-from-users’-machines)Uninstall removed plugins from users’ machines
 
-To uninstall a removed plugin from users’ machines rather than leave a copy behind, set `"forceRemoveDeletedPlugins": true` at the top level of `marketplace.json`. Without the field, a removed plugin stays installed and reports `Plugin "<name>" not found in marketplace` when a session loads it. With it, Claude Code does the following at each session start:
+To uninstall a removed plugin from users’ machines rather than leave a copy behind, set `"forceRemoveDeletedPlugins": true` at the top level of `marketplace.json`. After a user’s copy of your marketplace [picks up your changes](#turn-on-auto-update), Claude Code does the following when it starts a session on that user’s machine:
 
 1.  Compares what users installed from your marketplace against the entries and the `renames` map, and treats any plugin that is neither listed nor renamed as removed.
 2.  Uninstalls each removed plugin from the user, project, and local scopes. Plugins that only managed settings installed stay in place.
@@ -383,7 +383,7 @@ You declare a marketplace `url` source’s `headersHelper` in a settings file, s
 |:---|:---|
 | User settings, a `--settings` file, or a managed settings file on the machine | Without asking, including during a background marketplace refresh |
 | A project’s `.claude/settings.json` or `.claude/settings.local.json` | Only after the user accepts the [workspace trust dialog](../02-Claude-Code-CLI/permissions.md#what-runs-before-you-trust-a-folder) for that folder itself. A `-p` or SDK session doesn’t count as accepting it, and neither does trust granted to a parent folder |
-| Server-managed settings | In an interactive session, only after the user approves the delivered settings in the [security approval dialog](../13-Enterprise-Admin/server-managed-settings.md#security-approval-dialogs) |
+| Server-managed settings | In an interactive session where Claude Code [asks for approval](../13-Enterprise-Admin/server-managed-settings.md#security-approval-dialogs), only after the user approves the delivered settings. In one where Claude Code skips the dialog, without asking |
 
 For an [inline plugin entry](../02-Claude-Code-CLI/settings-reference.md#extraknownmarketplaces) in one of these files, Claude Code requires the same folder trust or settings approval as for a marketplace-level command in that file, and the user also accepts the entry’s command on each install or update.
 

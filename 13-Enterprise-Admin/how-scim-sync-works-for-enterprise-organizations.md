@@ -2,7 +2,7 @@
 title: "How SCIM sync works for Enterprise organizations | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:26:08Z"
+fetched_at: "2026-12-02T06:26:02Z"
 tags: ["enterprise"]
 ---
 
@@ -13,7 +13,7 @@ September 2, 2026
 
 SCIM provisioning keeps your Enterprise organization's membership and groups in sync with your identity provider. This article covers what gets synced, how syncs are triggered, how to preview a sync before it applies, and what to watch for when resyncing.
 
-Available on the Enterprise plan. For setup instructions, see **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning.md)**.
+Available on the Enterprise plan. For setup instructions, see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**.
 
 ## What gets synced
 

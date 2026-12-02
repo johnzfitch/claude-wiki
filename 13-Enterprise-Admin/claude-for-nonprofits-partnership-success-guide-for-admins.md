@@ -2,7 +2,7 @@
 title: "Claude for nonprofits partnership success guide for admins · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923668-claude-for-nonprofits-partnership-success-guide-for-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:26:34Z"
+fetched_at: "2026-12-02T06:25:59Z"
 tags: ["enterprise"]
 ---
 
@@ -23,7 +23,6 @@ The framework below is flexible and self-paced. Move through the phases at whate
 #### Key resources
 
 - [Getting started guides(opens in new tab)](getting-started-with-claude-for-enterprise.md) covering SSO, user management, and technical configuration
-- [Driving adoption at your organization(opens in new tab)](https://anthropic.skilljar.com/driving-enterprise-adoption-of-claude) course with customizable templates for change management
 - [Deploying Claude Enterprise with confidence(opens in new tab)](https://support.claude.com/courses/deploying-claude-enterprise-with-confidence) course on the five decisions that shape a rollout, for Enterprise plans
 
 #### Recommended actions
@@ -74,7 +73,7 @@ The framework below is flexible and self-paced. Move through the phases at whate
 #### Key resources
 
 - [Use case library(opens in new tab)](https://support.claude.com/all?kind=use-case)
-- [View usage analytics for Team and Enterprise plans(opens in new tab)](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- [View usage analytics for Team and Enterprise plans(opens in new tab)](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)
 - [MCP connector directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md)
 
 #### Recommended actions
@@ -92,7 +91,6 @@ The framework below is flexible and self-paced. Move through the phases at whate
 
 #### Key resources
 
-- [Claude train the trainer program(opens in new tab)](https://anthropic.skilljar.com/enterprise-train-the-trainer) (self-paced course)
 - [Case studies hub(opens in new tab)](../18-Industry-UseCases/claude-com-customers.md)
 
 #### Recommended actions

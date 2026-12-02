@@ -2,7 +2,7 @@
 title: "Let Claude use your computer in Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:07Z"
+fetched_at: "2026-12-02T06:26:02Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -29,7 +29,7 @@ In Cowork, Claude uses the most precise tool first. When you assign a task, Clau
 
 1.  **Connectors.** If a connector is available—like Gmail, Google Drive, Microsoft 365, or Slack—Claude uses it. This is the fastest and most reliable path.
 
-2.  **Browser.** When there isn't a connector for the tool you need, Claude may work on your task in the browser built into the Claude Desktop app, or in your own Chrome browser through Claude in Chrome if that's your preferred browser. Learn more in **[Use the built-in browser in Claude Cowork](use-the-built-in-browser-in-claude-cowork-claude-help-center.md)**.
+2.  **Browser.** When there isn't a connector for the tool you need, Claude may work on your task in the browser built into the Claude Desktop app, or in your own Chrome browser through Claude in Chrome if that's your preferred browser. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
 
 3.  **Screen interaction.** Claude uses computer use to interact directly with your screen: clicking, typing, and navigating your desktop apps.
 
@@ -65,7 +65,7 @@ Seeing which apps you have doesn't let Claude see your screen or use those apps.
 
 To stop computer use from showing Claude which apps are installed or open, turn off the **Enable computer use** toggle in **Settings** (see **Get started with computer use** below), then quit and reopen Claude Desktop.
 
-Computer use isn't limited to the folders you've connected. Through the apps you approve, Claude can open, change, or delete files outside those folders. **[Cowork's deletion protection](https://support.claude.com/en/articles/13364135)** doesn't cover computer use.
+Computer use isn't limited to the folders you've connected. Through the apps you approve, Claude can open, change, or delete files outside those folders. **[Cowork's deletion protection](use-claude-cowork-safely-claude-help-center.md)** doesn't cover computer use.
 
 What Claude can do through computer use in an app you approve depends on the type of app:
 
@@ -121,7 +121,7 @@ We strongly advise against using computer use to manage or take actions on sensi
 
 ### Memory
 
-Cowork in the cloud shares the memory you use in chat, so Claude can start from what it already knows about how you work. By default, Claude doesn't save topics some people consider sensitive, such as health information, unless you turn on **Include sensitive topics in memory** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout). Some information is never saved, including government ID numbers, criminal history, financial account numbers, and immigration status. You can view, edit, and delete what Claude remembers at any time. Learn more about **[Claude's memory](use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_82126ebcc9)**.
+Cowork in the cloud shares the memory you use in chat, so Claude can start from what it already knows about how you work. By default, Claude doesn't save topics some people consider sensitive, such as health information, unless you turn on **Include sensitive topics in memory** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout). Some information is never saved, including government ID numbers, criminal history, financial account numbers, and immigration status. You can view, edit, and delete what Claude remembers at any time. Learn more about **[Claude's memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_82126ebcc9)**.
 
 ------------------------------------------------------------------------
 

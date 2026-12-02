@@ -2,9 +2,11 @@
 title: "Introducing Claude Opus 5 \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-opus-5"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:06Z"
+fetched_at: "2026-12-02T06:26:39Z"
 tags: ["news-research"]
 ---
+
+### 01Performance and cost-effectiveness
 
 # Introducing Claude Opus 5
 
@@ -14,24 +16,20 @@ tags: ["news-research"]
 - [04Safeguards for Opus 5](#safeguards-for-opus-5)
 - [05Getting started](#getting-started)
 
-- Published
+Published  
+Jul 24, 2026
 
-  Jul 24, 2026
+[Models](models.md)
 
-- Category
+Topics  
+- [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
+- [Coding](https://www.anthropic.com/search?topic=coding)
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
+- [Alignment](https://www.anthropic.com/search?topic=alignment)
+- [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
 
-  [Models](models.md)
-
-- Topics
-
-  - [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
-  - [Coding](https://www.anthropic.com/search?topic=coding)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-  - [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
-  - [Alignment](https://www.anthropic.com/search?topic=alignment)
-  - [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
-
-  See more...
+See more...
 
 Related articles
 

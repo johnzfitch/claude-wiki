@@ -2,8 +2,8 @@
 title: "Plugin manifest reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/manifest-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:34Z"
-last_modified: "Tue, 01 Dec 2026 04:42:25 GMT"
+fetched_at: "2026-12-02T06:24:38Z"
+last_modified: "Wed, 02 Dec 2026 05:07:12 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -233,7 +233,7 @@ Anthropic’s directory reads the `icon`, `documentationUrl`, `supportUrl`, `pri
 
 ### [](#defaultenabled)`defaultEnabled`
 
-Whether the plugin starts enabled when the user hasn’t set it in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins). Defaults to `true`. A plugin that an enabled plugin depends on starts enabled regardless. The same field in the marketplace entry overrides this one. Once a user’s `enabledPlugins` entry is written, it persists across plugin updates, so changing `defaultEnabled` in a later release doesn’t change the setting for an existing user.
+Whether the plugin starts enabled when the user hasn’t set it in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins). Defaults to `true`. The same field in the marketplace entry overrides this one. For a plugin synced from the user’s claude.ai account, see [Control which synced plugins load](plugins-loading.md#control-which-synced-plugins-load). When a user installs a marketplace plugin and it starts enabled, the marketplace plugins it depends on also start enabled, even when those plugins set this field to `false`. Once a user’s `enabledPlugins` entry is written, it persists across plugin updates, so changing `defaultEnabled` in a later release doesn’t change the setting for an existing user.
 
 ### [](#dependencies)`dependencies`
 
@@ -348,7 +348,7 @@ A bundle path or URL must end in `.mcpb` or `.dxt`. Any other extension fails va
 | `settings` | No | Settings sent by `workspace/didChangeConfiguration` |
 | `workspaceFolder` | No | Workspace folder path for the server |
 | `startupTimeout` | No | Milliseconds to wait for startup, a positive integer |
-| `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. When unset, no timeout applies |
+| `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. Defaults to `60000` on v2.1.333 or later |
 | `requestTimeout` | No | Milliseconds to wait for the server to answer a request, a positive integer. Defaults to `60000`, so a request the server never answers fails after 60 seconds. Requires v2.1.288 or later |
 | `restartOnCrash` | No | Whether to restart the server after it crashes. Defaults to `true`. Set to `false` to leave a crashed server stopped instead of restarting it |
 | `maxRestarts` | No | Restart attempts before giving up, zero or more |

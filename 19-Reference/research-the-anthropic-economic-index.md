@@ -2,7 +2,7 @@
 title: "Introducing the Anthropic Economic Index \\ Anthropic"
 source_url: "https://www.anthropic.com/research/the-anthropic-economic-index"
 category: "19-Reference"
-fetched_at: "2026-11-19T06:24:27Z"
+fetched_at: "2026-12-02T06:26:43Z"
 tags: ["news-research", "search"]
 ---
 
@@ -21,7 +21,7 @@ Published
 Feb 10, 2025
 
 Team  
-[Societal Impacts](team-societal-impacts.md)
+[Economics](team-economics.md)
 
 Topics  
 - [Economic Index](https://www.anthropic.com/search?topic=economic-index)
@@ -129,13 +129,13 @@ If you’re interested in working at Anthropic to research the effects of AI on 
 
 01Clio takes large numbers of conversations and aggregates them into higher-level categories for analysis. Importantly, for the preservation of user privacy it does so without human researchers being able to see the original conversations. You can read more about Clio [here](clio.md).[](#footnote-ref-1)
 
-## Authors & acknowledgements
+## Acknowledgments
 
 ### Contributors
 
 We appreciate the productive comments and discussion on early findings and drafts of the paper from Jonathon Hazell, Anders Humlum, Molly Kinder, Anton Korinek, Benjamin Krause, Michael Kremer, John List, Ethan Mollick, Lilach Mollick, Arjun Ramani, Will Rinehart, Robert Seamans, Michael Webb, and Chenzi Xu.
 
-### Acknowledgements
+### Acknowledgments
 
 We appreciate the productive comments and discussion on early findings and drafts of the paper from Jonathon Hazell, Anders Humlum, Molly Kinder, Anton Korinek, Benjamin Krause, Michael Kremer, John List, Ethan Mollick, Lilach Mollick, Arjun Ramani, Will Rinehart, Robert Seamans, Michael Webb, and Chenzi Xu.
 

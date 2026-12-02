@@ -2,7 +2,8 @@
 title: "Code Review | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/code-review"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:47Z"
+fetched_at: "2026-12-02T06:25:00Z"
+last_modified: "Wed, 02 Dec 2026 06:20:04 GMT"
 tags: ["plugins"]
 ---
 
@@ -18,7 +19,7 @@ Automated code review for pull requests using multiple specialized agents with c
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/code-review)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/code-review)
 - 
 
   Installs438,525

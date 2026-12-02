@@ -2,8 +2,8 @@
 title: "Track team usage with analytics - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/analytics"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-24T06:31:38Z"
-last_modified: "Tue, 24 Nov 2026 00:58:02 GMT"
+fetched_at: "2026-12-02T06:24:27Z"
+last_modified: "Wed, 02 Dec 2026 05:07:14 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -47,7 +47,7 @@ Claude Code provides analytics dashboards to help organizations understand devel
 | Plan | Dashboard URL | Includes | Read more |
 |----|----|----|----|
 | Claude for Teams / Enterprise | [claude.ai/analytics/claude-code](https://claude.ai/analytics/claude-code) | Usage metrics, contribution metrics with GitHub integration, leaderboard, data export | [Details](#access-analytics-for-team-and-enterprise) |
-| API (Claude Console) | [platform.claude.com/claude-code](../04-API-Reference/Other/playground.md) | Usage metrics, spend tracking, team insights | [Details](#access-analytics-for-api-customers) |
+| API (Claude Console) | [platform.claude.com/claude-code](../04-API-Reference/Other/platform-claude-com-playground.md) | Usage metrics, spend tracking, team insights | [Details](#access-analytics-for-api-customers) |
 
 Code Review has its own dashboard. For review activity and spend, see [View usage](../02-Claude-Code-CLI/code-review-costs.md#view-usage).
 
@@ -60,7 +60,7 @@ Navigate to [claude.ai/analytics/claude-code](https://claude.ai/analytics/claude
 - **Leaderboard**: top contributors ranked by Claude Code usage
 - **Data export**: download contribution data as CSV for custom reporting
 
-For per-user token counts and cost estimates, configure [OpenTelemetry export](monitoring-usage.md), or export the [spend report](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md) from your organization’s analytics settings, which lists token usage and estimated usage-credit spend per user and per model.
+For per-user token counts and cost estimates, configure [OpenTelemetry export](monitoring-usage.md), or export the [spend report](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) from your organization’s analytics settings, which lists token usage and estimated usage-credit spend per user and per model.
 
 ### [](#enable-contribution-metrics)Enable contribution metrics
 
@@ -94,12 +94,7 @@ Authenticate with GitHub
 
 Complete the GitHub authentication flow and select which GitHub organizations to include in the analysis.
 
-Data typically appears within 24 hours after enabling, with daily updates. If no data appears, you may see one of these messages:
-
-- **“GitHub app required”**: install the GitHub app to view contribution metrics
-- **“Data processing in progress”**: check back in a few days and confirm the GitHub app is installed if data doesn’t appear
-
-Contribution metrics cover repositories hosted on github.com. For repositories on [GitHub Enterprise Server](../02-Claude-Code-CLI/github-enterprise-server.md), the analytics dashboard shows usage metrics only.
+Data typically appears within 24 hours after enabling, with daily updates. If you see a “Data processing in progress” message, check back in a few days. If data still doesn’t appear, ask a GitHub admin to confirm that the Claude GitHub app is installed. Contribution metrics cover repositories hosted on github.com. For repositories on [GitHub Enterprise Server](../02-Claude-Code-CLI/github-enterprise-server.md), the analytics dashboard shows usage metrics only.
 
 ### [](#review-summary-metrics)Review summary metrics
 
@@ -204,7 +199,7 @@ On the Enterprise plan, the [Claude Enterprise Analytics API](../04-API-Referenc
 
 ## [](#access-analytics-for-api-customers)Access analytics for API customers
 
-API customers using the Claude Console can access analytics at [platform.claude.com/claude-code](../04-API-Reference/Other/playground.md). You need the UsageView permission to access the dashboard. The Developer, Billing, Admin, Owner, and Primary Owner roles have this permission. To pull daily per-user metrics programmatically, use the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) with an Admin API key.
+API customers using the Claude Console can access analytics at [platform.claude.com/claude-code](../04-API-Reference/Other/platform-claude-com-playground.md). You need the UsageView permission to access the dashboard. The Developer, Billing, Admin, Owner, and Primary Owner roles have this permission. To pull daily per-user metrics programmatically, use the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) with an Admin API key.
 
 Contribution metrics with GitHub integration are not currently available for API customers. The Console dashboard shows usage and spend metrics only.
 

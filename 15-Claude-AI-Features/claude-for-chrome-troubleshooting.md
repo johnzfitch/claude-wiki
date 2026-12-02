@@ -2,7 +2,7 @@
 title: "Claude in Chrome troubleshooting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:25Z"
+fetched_at: "2026-12-02T06:25:07Z"
 tags: ["claude-ai", "claude-code", "desktop"]
 ---
 
@@ -25,7 +25,7 @@ If you'd rather use the previous side panel, click the three dots in the upper r
 
 ## I don't see the Cowork side panel
 
-If you're on an Enterprise plan, the Cowork side panel requires your admin to enable Cowork in the cloud and Claude in Chrome for your organization. Contact your admin, or see **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls-claude-help-center.md)**.
+If you're on an Enterprise plan, the Cowork side panel requires your admin to enable Cowork in the cloud and Claude in Chrome for your organization. Contact your admin, or see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
 
 ## Claude can't see the webpage
 
@@ -61,7 +61,7 @@ If you're on an Enterprise plan, the Cowork side panel requires your admin to en
 
 ## Claude can't access a website
 
-- Check that you've granted permission for the site (see **[Claude in Chrome permissions guide](claude-for-chrome-permissions-guide.md)**).
+- Check that you've granted permission for the site (see **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)**).
 
 - The site may be in Claude's default blocked categories (financial services, banking, investment platforms, cryptocurrency exchanges, adult content, pirated content).
 
@@ -93,7 +93,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5e2b2d3b2c2d3f383b2a271e3f302a362c312e373d703d3133)** to report any safety issues or unexpected behaviors.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#592c2a3c2b2a383f3c2d201938372d312b3629303a773a3634)** to report any safety issues or unexpected behaviors.
 
 - **[Contact Support](how-to-get-support.md)** for technical issues or account problems.
 

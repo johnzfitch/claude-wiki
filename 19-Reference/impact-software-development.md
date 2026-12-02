@@ -2,9 +2,11 @@
 title: "Economic Index: AI's impact on software development \\ Anthropic"
 source_url: "https://www.anthropic.com/research/impact-software-development"
 category: "19-Reference"
-fetched_at: "2026-10-24T06:26:35Z"
+fetched_at: "2026-12-02T06:27:00Z"
 tags: ["claude-code", "news-research"]
 ---
+
+### 01How we analyzed conversations on Claude Code and Claude.ai
 
 # **Anthropic Economic Index: **AI’s impact on software development
 
@@ -16,24 +18,21 @@ tags: ["claude-code", "news-research"]
 - [06Looking ahead](#looking-ahead)
 - [07Appendix](#appendix)
 
-- Published
+Published  
+Apr 28, 2025
 
-  Apr 28, 2025
+Team  
+[Economics](team-economics.md)
 
-- Team
+Topics  
+- [Economic Index](https://www.anthropic.com/search?topic=economic-index)
+- [Coding](https://www.anthropic.com/search?topic=coding)
+- [Claude Code](https://www.anthropic.com/search?topic=claude-code)
+- [Labor market](https://www.anthropic.com/search?topic=labor-market)
+- [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
+- [Agents](https://www.anthropic.com/search?topic=agents)
 
-  [Societal Impacts](team-societal-impacts.md)
-
-- Topics
-
-  - [Economic Index](https://www.anthropic.com/search?topic=economic-index)
-  - [Coding](https://www.anthropic.com/search?topic=coding)
-  - [Claude Code](https://www.anthropic.com/search?topic=claude-code)
-  - [Labor market](https://www.anthropic.com/search?topic=labor-market)
-  - [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-
-  See more...
+See more...
 
 Related articles
 
@@ -59,7 +58,7 @@ We found three key patterns:
 
 ## How we analyzed conversations on Claude Code and Claude.ai
 
-We analyzed the 500,000 total Claude interactions (split between Claude Code and Claude.ai^([1](#footnote-1))) using our [privacy-preserving analysis tool](clio.md), which distills user conversations into higher-level, anonymized insights. Here, we used it to identify the topic of the conversation (e.g. “UI/UX component development”), or—as we’ll explain below—to categorize a conversation as focusing on “augmentation” versus “automation”.
+We analyzed the 500,000 total Claude interactions (split between Claude Code and Claude.ai^([^1])) using our [privacy-preserving analysis tool](clio.md), which distills user conversations into higher-level, anonymized insights. Here, we used it to identify the topic of the conversation (e.g. “UI/UX component development”), or—as we’ll explain below—to categorize a conversation as focusing on “augmentation” versus “automation”.
 
 ## How do developers interact with Claude?
 
@@ -73,7 +72,7 @@ This raises questions about the extent to which developers will still be involve
 
 ## What are developers building with Claude?
 
-Overall, we found that developers commonly use Claude for building user interfaces and interactive elements for websites and mobile applications. Although no single language dominated, the primarily web-focused development languages of JavaScript and TypeScript together accounted for 31% of all queries, and HTML^([2](#footnote-2)) and CSS (other languages for user-facing code) together added another 28%.
+Overall, we found that developers commonly use Claude for building user interfaces and interactive elements for websites and mobile applications. Although no single language dominated, the primarily web-focused development languages of JavaScript and TypeScript together accounted for 31% of all queries, and HTML^([^2]) and CSS (other languages for user-facing code) together added another 28%.
 
 Back-end development languages (used for behind-the-scenes logic, databases, and infrastructure, as well as API and AI development) were also represented: notably, Python was at 14% of queries. However, Python serves dual purposes—both for back-end development and data analysis. Combined with SQL (another data-focused language, making up 6% of queries), these languages likely included many data science and analytics applications beyond traditional back-end development.
 
@@ -87,7 +86,7 @@ Speculatively, these findings suggest that jobs that center on making simple app
 
 We also analyzed which groups of developers might be using Claude. We used our analysis system to identify the type of project (e.g. a personal project vs. a project done for a startup) that best described users’ coding-related interactions. Because we don’t know the real-world context in which Claude’s responses were being used, these analyses rely on uncertain inferences from incomplete data. We therefore treat these findings as more preliminary than the ones described above.
 
-Startups appear to be the primary early adopters of Claude Code, and enterprise adoption lags behind. Startup work accounted for 32.9% of Claude Code conversations (nearly 20% higher than their Claude.ai usage), whereas enterprise work represented only 23.8% of Claude Code conversations (slightly below their 25.9% share on Claude.ai^([3](#footnote-3))).
+Startups appear to be the primary early adopters of Claude Code, and enterprise adoption lags behind. Startup work accounted for 32.9% of Claude Code conversations (nearly 20% higher than their Claude.ai usage), whereas enterprise work represented only 23.8% of Claude Code conversations (slightly below their 25.9% share on Claude.ai^([^3])).
 
 In addition, uses involving students, academics, personal project builders, and tutorial/learning users collectively represent half of the interactions across both platforms. In other words, individuals—not just businesses—are significant adopters of coding assistance tools.
 
@@ -129,6 +128,12 @@ Compared to use cases that don’t involve software, software development is mor
 
 01Claude.ai conversations were specifically those from Claude.ai Free and Pro. This sample only includes Claude Code sessions powered by the first-party API (Claude Code can be powered by Anthropic first-party APIs or third party cloud provider APIs). All conversations used in our analysis across Claude.ai and Claude Code were from April 6-13, 2025. The initial sample was split evenly across Claude.ai and Claude Code and for Claude.ai, we applied a Claude-based filter to select conversations related to coding. To account for the filter, we renormalized analyses to equally weight Claude Code and Claude.ai interactions, where applicable.[](#footnote-ref-1)
 
-02The HTML numbers for Claude.ai are likely inflated slightly because [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) leverage HTML. While we filter out Artifacts that are unrelated to coding, we don’t explicitly filter out Artifacts that contain coding-related content from the analysis because significant coding usage happens within Artifacts.[](#footnote-ref-2)
+02The HTML numbers for Claude.ai are likely inflated slightly because [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md) leverage HTML. While we filter out Artifacts that are unrelated to coding, we don’t explicitly filter out Artifacts that contain coding-related content from the analysis because significant coding usage happens within Artifacts.[](#footnote-ref-2)
 
 03Claude.ai usage does not include Claude For Work (Team and Enterprise plans) usage, which implies that enterprise numbers for Claude.ai specifically are likely undercounted because a significant amount of enterprise usage on Claude.ai occurs within the Claude For Work product.[](#footnote-ref-3)
+
+[^1]:
+
+[^2]:
+
+[^3]:

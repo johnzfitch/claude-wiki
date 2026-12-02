@@ -2,7 +2,7 @@
 title: "Funding better evaluations of AI’s impact on wellbeing \\ Anthropic"
 source_url: "https://www.anthropic.com/news/wellbeing-research-grants"
 category: "19-Reference"
-fetched_at: "2026-11-17T06:25:31Z"
+fetched_at: "2026-12-02T06:26:13Z"
 tags: ["evaluation", "news-research"]
 ---
 

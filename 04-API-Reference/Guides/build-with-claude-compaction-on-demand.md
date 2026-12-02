@@ -2,7 +2,7 @@
 title: "Compaction on demand - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-24T06:25:39Z"
+fetched_at: "2026-12-02T06:25:25Z"
 tags: ["api", "prompting"]
 ---
 
@@ -344,6 +344,7 @@ You have a working loop that compacts a conversation and handles a missing summa
 ## Limits and interactions with other features
 
 - **Threshold compaction and context editing.** You can’t send `compaction` and `context_management` on the same request. Threshold compaction (`compact_20260112`) can’t run on a request that carries a signed block.
+- **Message threads.** Compaction on demand is not available with message threads (see [Features that threads don’t support](build-with-claude-message-threads.md#unsupported)). On the Claude API, Claude Platform on AWS, and Claude in Microsoft Foundry, a thread accepts one form of threshold compaction (see [Message threads](build-with-claude-compaction-threshold.md#message-threads) on Compaction at a token threshold).
 - **Prompt caching.** `cache_control` on the block places a breakpoint after the summary.
 - **Mid-conversation system messages and tool changes.** `role: "system"` messages inside the summarized range are summarized too, so their text instructions stop applying once the block replaces them. A [per-message effort](build-with-claude-effort-per-message.md) level they set isn’t carried over either: until a later message sets a level, turns run at the request’s top-level `output_config.effort`, or the model’s default if you don’t set one. If an instruction or effort level still matters, state it again in a `role: "system"` message. Send that message right after your next new `user` turn, and leave it in your history from then on. For [tool changes](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes), and for where that message goes when you keep turns after the block, see [Change the system prompt or tools](build-with-claude-compaction-thinking-blocks.md#change-the-system-prompt-or-tools).
 - **Task budgets.** Don’t send the `remaining` value of a [task budget](build-with-claude-task-budgets.md) (`output_config.task_budget.remaining`) with `compaction` or on requests that carry the block. Doing so returns a 400 error.

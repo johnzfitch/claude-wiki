@@ -20,7 +20,7 @@ See where the settings of a self-hosted Claude Managed Agents server go, and loo
 
 
 
-To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](playground.md) and switch to that organization. Then reload this page.
+To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](platform-claude-com-playground.md) and switch to that organization. Then reload this page.
 
 This page shows where the settings of a self-hosted Claude Managed Agents server go, and lists them. To set up a feature, see [Single sign-on](managed-agents-self-hosted-configure.md), [Agent identity and credentials](managed-agents-self-hosted-agent-identity.md), and [Inference provider](managed-agents-self-hosted-inference-provider.md).
 

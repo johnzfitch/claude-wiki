@@ -2,7 +2,7 @@
 title: "StudyFetch Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/studyfetch"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:55Z"
+fetched_at: "2026-12-02T06:27:17Z"
 tags: ["api", "case-studies", "rag"]
 ---
 
@@ -89,21 +89,6 @@ StudyFetch offers academic institutions enterprise-grade security and compliance
 StudyFetch sees AI as more than an educational tool—it’s a fundamental skill for the future workforce. “Today’s students need to master AI just like previous generations learned word processing,” said Durrani. “When we demonstrate this to institutions, we remind them how teaching students to use Microsoft Word or Google Docs became essential. AI is that next essential skill.”
 
 Looking ahead, StudyFetch is expanding their research initiatives through collaborations with institutions like Emory University, who are piloting the software to quantify and validate AI’s impact on learning outcomes. Their partnership with Anthropic enables them to create what they call “the golden demo”—a vision of AI-enhanced education that consistently impresses educators. “When professors see our platform, they tell us it’s a breath of fresh air,” said Durrani. “They immediately understand how AI can transform education.” As AI becomes increasingly central to both education and careers, StudyFetch is working to ensure that every student has the tools they need to succeed in an AI-powered future.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "External Storage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_storage"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-24T06:25:55Z"
+fetched_at: "2026-12-02T06:25:21Z"
 tags: ["api", "rag"]
 ---
 

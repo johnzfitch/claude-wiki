@@ -2,9 +2,11 @@
 title: "Introducing the Anthropic Cyber Mission \\ Anthropic"
 source_url: "https://www.anthropic.com/news/anthropic-cyber-mission"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:17Z"
+fetched_at: "2026-12-02T06:26:38Z"
 tags: ["news-research"]
 ---
+
+### 01Defending critical infrastructure
 
 # Introducing the Anthropic Cyber Mission
 
@@ -13,31 +15,27 @@ tags: ["news-research"]
 - [03Why we're doing this](#why-were-doing-this)
 - [04The path ahead](#the-path-ahead)
 
-- Published
+Published  
+Oct 8, 2026
 
-  Oct 8, 2026
+[Security](security.md)
 
-- Category
+Topics  
+- [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
+- [Open source](https://www.anthropic.com/search?topic=open-source)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [National security](https://www.anthropic.com/search?topic=national-security)
+- [Beneficial Deployments](https://www.anthropic.com/search?topic=beneficial-deployments)
 
-  [Security](security.md)
-
-- Topics
-
-  - [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
-  - [Open source](https://www.anthropic.com/search?topic=open-source)
-  - [Partnerships](https://www.anthropic.com/search?topic=partnerships)
-  - [National security](https://www.anthropic.com/search?topic=national-security)
-  - [Beneficial Deployments](https://www.anthropic.com/search?topic=beneficial-deployments)
-
-  See more...
+See more...
 
 Related articles
 
 - Frontier Red Team
 
-  Oct 8, 2026
+  Oct 22, 2026
 
-  [Launching an opt-in vulnerability-finding service for open-source software](launching-opt-in-vuln-finding-service-for-open-source.md)
+  [LLMs are making formal software verification feasible at a much larger scale](formal-verification.md)
 
 [View more](https://www.anthropic.com/search?topic=cybersecurity)
 

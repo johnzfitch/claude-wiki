@@ -2,7 +2,7 @@
 title: "CRED Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cred"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:34Z"
+fetched_at: "2026-12-02T06:26:59Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -88,21 +88,6 @@ CRED envisions a future where AI transforms not just individual coding tasks but
 “Next, our goal is to move toward agentic execution, where developers primarily focus on reviewing pull requests while Claude Code takes on the bulk of coding and testing,” the team said.
 
 Their roadmap includes implementing repository-level knowledge indexing, enabling the system to deeply understand and leverage the context of complex, multi-repository environments. The ultimate vision involves training Claude Code to make coordinated changes across multiple repositories using different programming languages, allowing developers to work end-to-end with greater efficiency and deliver larger impact across CRED’s platform. CRED’s transformative results underscore why Anthropic is growing it’s investments in India this year, enabling deeper partnerships with the country’s most innovative enterprises.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -3849,7 +3849,7 @@ Path: 04-API-Reference/Endpoints/http-beta-messages-create.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fmessages%2Fcreate)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fmessages%2Fcreate)
 
 
 
@@ -4046,7 +4046,7 @@ Claude Code
 
 [Trigger a routine](claude-code-routines-fire.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 Copy page
 
@@ -25679,7 +25679,7 @@ Path: 04-API-Reference/Endpoints/http-beta-webhooks-parse-unverified.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fwebhooks%2Fparse_unverified)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fwebhooks%2Fparse_unverified)
 
 
 
@@ -25904,7 +25904,7 @@ Claude Code
 
 [Trigger a routine](claude-code-routines-fire.md)
 
-[](../Other/playground.md)
+[](../Other/platform-claude-com-playground.md)
 
 Console
 
@@ -25947,7 +25947,7 @@ Path: 04-API-Reference/Endpoints/http-beta-webhooks-unwrap.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fwebhooks%2Funwrap)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fwebhooks%2Funwrap)
 
 
 
@@ -26149,7 +26149,7 @@ Claude Code
 
 [Trigger a routine](claude-code-routines-fire.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 Copy page
 
@@ -26190,7 +26190,7 @@ Path: 04-API-Reference/Endpoints/http-beta-webhooks.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fwebhooks)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fbeta%2Fwebhooks)
 
 
 
@@ -26415,7 +26415,7 @@ Claude Code
 
 [Trigger a routine](claude-code-routines-fire.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 Copy page
 
@@ -28799,7 +28799,7 @@ Retrieve information about the organization associated with the authenticated AP
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
@@ -30700,7 +30700,7 @@ Path: 04-API-Reference/Endpoints/http-compliance.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fcompliance)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp%2Fcompliance)
 
 
 
@@ -30897,7 +30897,7 @@ Claude Code
 
 [Trigger a routine](claude-code-routines-fire.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 To enable the Compliance API, see the setup guide.
 
@@ -31182,7 +31182,7 @@ Path: 04-API-Reference/Endpoints/http.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fapi%2Fhttp)
 
 
 
@@ -31379,7 +31379,7 @@ Claude Code
 
 [Trigger a routine](claude-code-routines-fire.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 Copy page
 

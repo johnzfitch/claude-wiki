@@ -2,7 +2,7 @@
 title: "What is the Ultra plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:26:16Z"
+fetched_at: "2026-12-02T06:26:10Z"
 tags: ["billing"]
 ---
 
@@ -63,7 +63,7 @@ Ultra plans have a weekly usage limit that applies across all models, and a sepa
 
 Additional usage limits may apply to manage capacity and ensure fair access to all users. For example, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. We don't guarantee uninterrupted service.
 
-Learn more about **[usage and length limits](https://support.claude.com/en/articles/11647753)** and **[usage limit best practices](usage-limit-best-practices-claude-help-center.md)**.
+Learn more about **[usage and length limits](../22-Safety-Policy/how-do-usage-and-length-limits-work-claude-help-center.md)** and **[usage limit best practices](usage-limit-best-practices-claude-help-center.md)**.
 
 **Note:** If you have a limit reset, you can use it to restore your usage. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
 

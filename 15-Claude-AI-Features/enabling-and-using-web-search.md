@@ -2,7 +2,7 @@
 title: "Enable and use web search | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10684626-enabling-and-using-web-search"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:25:51Z"
+fetched_at: "2026-12-02T06:25:47Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -155,6 +155,6 @@ You can re-enable it anytime you need current information.
 
 ## Support
 
-- For web search questions or support, please visit our **[Online Safety Contacts](https://support.claude.com/en/articles/11174660-online-safety-contacts)** page.
+- For web search questions or support, please visit our **[Online Safety Contacts](../22-Safety-Policy/online-safety-contacts.md)** page.
 
 - For content removal requests, please visit our **[Report, block, and remove content from Claude](https://support.claude.com/en/articles/10684638)** page.

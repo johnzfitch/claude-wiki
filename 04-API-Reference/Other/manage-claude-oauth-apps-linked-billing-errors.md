@@ -177,7 +177,7 @@ Check these causes in order:
     - **You hold no refresh token, or the refresh returns `invalid_grant`:** [Link the customer again](manage-claude-oauth-apps-linked-billing-manage-customers.md#link-a-customer-again).
 3.  **The customer’s organization.** You can’t see its status from your side, so ask the customer how their organization pays for its Claude API usage.
     - **It isn’t eligible:** It must [pay Anthropic directly](manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers). Some organizations billed through a cloud marketplace can link, and then every request that you bill to them gets this error.
-    - **It has no billing set up:** A new organization can link before it has billing set up. Until then, it gets this error, not the out-of-credit `402`. Ask the customer to buy credits on their [Billing page](playground.md) and then send the request again. A purchase can take some time to apply, so if you still get this error or [`linked_organization_spend_limit_reached`](#linked-organization-spend-limit-reached), try again later.
+    - **It has no billing set up:** A new organization can link before it has billing set up. Until then, it gets this error, not the out-of-credit `402`. Ask the customer to buy credits on their [Billing page](platform-claude-com-playground.md) and then send the request again. A purchase can take some time to apply, so if you still get this error or [`linked_organization_spend_limit_reached`](#linked-organization-spend-limit-reached), try again later.
 4.  **Something only Anthropic can see.** The customer shows as **Linked**, and your request is correct. Send a refused request’s ID to [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or to your Anthropic account team if you have one.
 
 ### 402 `linked_organization_spend_limit_reached`
@@ -185,8 +185,8 @@ Check these causes in order:
 Ask a person with the Admin or Billing role at the customer to check these in the Claude Console. The response doesn’t say which one applies:
 
 - **Their spend cap for your app:** On the page for your app under [Linked platforms](https://platform.claude.com/linked-platforms), they can set or raise it. A cap set there replaces the default cap that they set for all linked platforms.
-- **Their organization’s monthly spend limit:** Under [Spend limits](playground.md#spend-limits), they can raise it.
-- **Their credit balance:** On their [Billing page](playground.md), they can buy credits. A purchase can take some time to apply, so a request soon after it can still get this error. If so, try again later. Some credits can’t pay for these requests: see [Which credits can pay](manage-claude-oauth-apps-organization-billing-connections.md#which-credits-can-pay). A balance above \$0 USD can therefore still get this error.
+- **Their organization’s monthly spend limit:** Under [Spend limits](platform-claude-com-playground.md#spend-limits), they can raise it.
+- **Their credit balance:** On their [Billing page](platform-claude-com-playground.md), they can buy credits. A purchase can take some time to apply, so a request soon after it can still get this error. If so, try again later. Some credits can’t pay for these requests: see [Which credits can pay](manage-claude-oauth-apps-organization-billing-connections.md#which-credits-can-pay). A balance above \$0 USD can therefore still get this error.
 
 While your app isn’t live, a cap can’t go above \$50 USD. A refusal at \$50 USD then lasts until the next month begins (UTC): see [Caps while testing](manage-claude-oauth-apps-linked-billing-test-and-publish.md#caps-while-testing).
 
@@ -197,7 +197,7 @@ An organization that has billing set up but no credit gets this code. One whose 
 What to do depends on when the error arrives:
 
 - **Before a reply starts:** Anthropic can’t bill the customer’s organization, for example because it’s suspended. The response doesn’t say why. Ask the customer to check their Claude account and their billing status with Anthropic.
-- **After Claude has started a reply:** Usually, the organization’s credit ran out, though a suspension can also cut a reply. Ask the customer to buy credits on their [Billing page](playground.md) or to check their account.
+- **After Claude has started a reply:** Usually, the organization’s credit ran out, though a suspension can also cut a reply. Ask the customer to buy credits on their [Billing page](platform-claude-com-playground.md) or to check their account.
 
 A request that isn’t streamed gets an HTTP `402` in both cases, so follow both. A customer who has no credit when the request arrives gets [`linked_organization_spend_limit_reached`](#linked-organization-spend-limit-reached) instead.
 

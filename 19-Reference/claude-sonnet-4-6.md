@@ -2,7 +2,7 @@
 title: "Introducing Sonnet 4.6 \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-sonnet-4-6"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:28Z"
+fetched_at: "2026-12-02T06:26:58Z"
 tags: ["news-research"]
 ---
 
@@ -13,24 +13,20 @@ tags: ["news-research"]
 - [03Product updates](#product-updates)
 - [04How to use Claude Sonnet 4.6](#how-to-use-claude-sonnet-46)
 
-- Published
+Published  
+Feb 17, 2026
 
-  Feb 17, 2026
+[Models](models.md)
 
-- Category
+Topics  
+- [Claude Sonnet](https://www.anthropic.com/search?topic=claude-sonnet)
+- [Computer use](https://www.anthropic.com/search?topic=computer-use)
+- [Coding](https://www.anthropic.com/search?topic=coding)
+- [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
+- [Claude Code](https://www.anthropic.com/search?topic=claude-code)
+- [Safety evaluations](https://www.anthropic.com/search?topic=safety-evaluations)
 
-  [Models](models.md)
-
-- Topics
-
-  - [Claude Sonnet](https://www.anthropic.com/search?topic=claude-sonnet)
-  - [Computer use](https://www.anthropic.com/search?topic=computer-use)
-  - [Coding](https://www.anthropic.com/search?topic=coding)
-  - [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
-  - [Claude Code](https://www.anthropic.com/search?topic=claude-code)
-  - [Safety evaluations](https://www.anthropic.com/search?topic=safety-evaluations)
-
-  See more...
+See more...
 
 Related articles
 
@@ -184,7 +180,7 @@ Sonnet 4.6 offers strong performance at any thinking effort, even with extended 
 
 We find that Opus 4.6 remains the strongest option for tasks that demand the deepest reasoning, such as codebase refactoring, coordinating multiple agents in a workflow, and problems where getting it *just* *right* is paramount.
 
-For [Claude in Excel](../15-Claude-AI-Features/using-claude-in-excel.md) users, our add-in now supports MCP connectors, letting Claude work with the other tools you use day-to-day, like S&P Global, LSEG, Daloopa, PitchBook, Moody’s, and FactSet. You can ask Claude to pull in context from outside your spreadsheet without ever leaving Excel. If you’ve already set up MCP connectors in Claude.ai, those same connections will work in Excel automatically. This is available on Pro, Max, Team, and Enterprise plans.
+For [Claude in Excel](https://support.claude.com/en/articles/12650343-using-claude-in-excel) users, our add-in now supports MCP connectors, letting Claude work with the other tools you use day-to-day, like S&P Global, LSEG, Daloopa, PitchBook, Moody’s, and FactSet. You can ask Claude to pull in context from outside your spreadsheet without ever leaving Excel. If you’ve already set up MCP connectors in Claude.ai, those same connections will work in Excel automatically. This is available on Pro, Max, Team, and Enterprise plans.
 
 ## How to use Claude Sonnet 4.6
 

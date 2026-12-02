@@ -2,8 +2,8 @@
 title: "Automate work with scheduled tasks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:52Z"
-last_modified: "Tue, 01 Dec 2026 04:43:38 GMT"
+fetched_at: "2026-12-02T06:25:18Z"
+last_modified: "Wed, 02 Dec 2026 05:07:26 GMT"
 tags: ["claude-code"]
 ---
 
@@ -55,7 +55,7 @@ Put Claude Code on autopilot. Create scheduled tasks, formerly routines, that ru
 
 Copy pageCopy page
 
-Cloud scheduled tasks in Claude Code, which this page covers, are in research preview, including on Enterprise plans. Their behavior, limits, and API surface may change. On Enterprise plans with [Chat and Cowork unified](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md) turned on, cloud scheduled tasks in claude.ai chat and Claude Cowork are generally available.On Team and Enterprise plans, one scheduled tasks toggle at [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities) must be on for either kind of task. An Owner can’t use it to allow the generally available kind and block the preview kind.
+Cloud scheduled tasks in Claude Code, which this page covers, are in research preview, including on Enterprise plans. Their behavior, limits, and API surface may change. On Enterprise plans with [Chat and Cowork unified](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) turned on, cloud scheduled tasks in claude.ai chat and Claude Cowork are generally available.On Team and Enterprise plans, one scheduled tasks toggle at [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities) must be on for either kind of task. An Owner can’t use it to allow the generally available kind and block the preview kind.
 
 A cloud scheduled task, formerly a routine, is a saved Claude Code configuration: a prompt, one or more repositories, and a set of [connectors](../06-MCP-Tools/General/mcp.md), packaged once and run automatically. Scheduled tasks execute on Anthropic-managed cloud infrastructure, or on your organization’s [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) when routed there, so they keep working when your laptop is closed. Each scheduled task can have one or more triggers attached to it:
 

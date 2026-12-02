@@ -2,7 +2,7 @@
 title: "Human Review and Access Transparency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:26:19Z"
+fetched_at: "2026-12-02T06:25:28Z"
 tags: ["api"]
 ---
 
@@ -24,7 +24,7 @@ Enterprise Data Controls is in beta on Claude Platform. It’s available under y
 
 Anthropic’s automated safety monitoring checks your prompts and responses, and a small, specialized team at Anthropic can review what it finds. This is called Anthropic Human Review, and it’s on by default for new workspaces that use Anthropic-managed storage.
 
-On Claude Platform, Enterprise Data Controls allows you to [turn off Anthropic Human Review](#turn-off-anthropic-human-review) on Anthropic-managed storage. [Enterprise Frontier Safeguards (EFS)](manage-claude-enterprise-frontier-safeguards-overview.md) allows you to [bring your own storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) and [do your own review](manage-claude-enterprise-frontier-safeguards-flagged-cases.md). Eligible enterprise organizations on Claude Platform can get both by accepting the terms from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console. Before you accept, read [What getting access changes](manage-claude-enterprise-frontier-safeguards-setup-console.md#get-access).
+On Claude Platform, Enterprise Data Controls allows you to [turn off Anthropic Human Review](#turn-off-anthropic-human-review) on Anthropic-managed storage. [Enterprise Frontier Safeguards (EFS)](manage-claude-enterprise-frontier-safeguards-overview.md) allows you to [bring your own storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) and [do your own review](manage-claude-enterprise-frontier-safeguards-flagged-cases.md). Eligible enterprise organizations on Claude Platform can get both by accepting the terms from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console. Before you accept, read [What getting access changes](manage-claude-enterprise-frontier-safeguards-setup-console.md#what-getting-access-changes).
 
 [Access Transparency](#check-access-transparency) gives you a record each time someone at Anthropic views your data. Access Transparency does not cover every piece of data in your organization. See [what Access Transparency doesn’t cover](manage-claude-access-transparency.md#what-access-transparency-does-not-cover).
 
@@ -45,9 +45,9 @@ If you have configured Enterprise Frontier Safeguards for a workspace, your own 
 
 Anthropic’s Claude Managed Agents service doesn’t run sessions or [dreams](managed-agents-dreams.md) in a workspace with Anthropic Human Review off. That workspace’s existing sessions stop accepting new messages. The [Batch API](../Guides/build-with-claude-batch-processing.md) refuses new batches in that workspace too. To run sessions, dreams, or batches, create them in a workspace that has Anthropic Human Review on.
 
-To configure Anthropic Human Review for a workspace, go to the [Data retention](playground.md) page as an Organization Admin. A change can take up to 2 hours to apply. Workspaces that use Enterprise Frontier Safeguards always have Anthropic Human Review off. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, using Enterprise Frontier Safeguards is the only way to turn it off.
+To configure Anthropic Human Review for a workspace, go to the [Data retention](platform-claude-com-playground.md) page as an Organization Admin. A change can take up to 2 hours to apply. Workspaces that use Enterprise Frontier Safeguards always have Anthropic Human Review off. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, using Enterprise Frontier Safeguards is the only way to turn it off.
 
-You can enforce Anthropic Human Review settings across your new workspaces by [setting a workspace policy](manage-claude-enterprise-frontier-safeguards-setup-console.md#set-organization-defaults) on your organization’s [Data retention](playground.md) page.
+You can enforce Anthropic Human Review settings across your new workspaces by [setting a workspace policy](manage-claude-enterprise-frontier-safeguards-setup-console.md#set-organization-defaults) on your organization’s [Data retention](platform-claude-com-playground.md) page.
 
 For more, see [Set up Enterprise Frontier Safeguards on Claude Platform](manage-claude-enterprise-frontier-safeguards-setup-console.md), [Turn on EFS on Claude Platform on AWS](manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md#turn-on-efs-for-a-workspace), or [Turn on EFS on Claude Models on Google Cloud (Anthropic managed)](manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md#turn-on-efs-for-a-workspace).
 
@@ -55,7 +55,7 @@ For more, see [Set up Enterprise Frontier Safeguards on Claude Platform](manage-
 
 Access Transparency gives you a record whenever someone at Anthropic views your data. These records come through as `anthropic_access` events in your Compliance API Activity Feed. For the boundaries of what’s recorded, see [what Access Transparency covers](manage-claude-access-transparency.md#what-access-transparency-covers).
 
-For Claude Platform customers using Enterprise Frontier Safeguards or Enterprise Data Controls, Access Transparency turns on for your entire organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. Once it turns on, it starts recording within 2 hours.
+If you use Enterprise Frontier Safeguards or Enterprise Data Controls on Claude Platform or Claude Models on Google Cloud (Anthropic managed), Access Transparency turns on for your entire organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. Once it turns on, it starts recording within 2 hours.
 
 The Compliance API must be on for you to read these events.
 
@@ -101,7 +101,7 @@ Here’s how to read the response:
 - **An `anthropic_access` event:** Someone at Anthropic viewed your data. The [reason codes](manage-claude-access-transparency.md#reason-codes) explain why.
 - **A 400 error, `Compliance API is not enabled for this organization`:** The Compliance API is off. Turn it on with the **Compliance API** toggle, wait about 1 minute, then send the Activity Feed request again.
 
-To turn on the Compliance API, use the **Compliance API** toggle on the [Compliance](playground.md) page in the Claude Console. Your IAM principal needs the `aws-external-anthropic:UpdateComplianceSettings` action on `Resource: "*"`. The `AnthropicFullAccess` policy includes this action.
+To turn on the Compliance API, use the **Compliance API** toggle on the [Compliance](platform-claude-com-playground.md) page in the Claude Console. Your IAM principal needs the `aws-external-anthropic:UpdateComplianceSettings` action on `Resource: "*"`. The `AnthropicFullAccess` policy includes this action.
 
 ## Next steps
 

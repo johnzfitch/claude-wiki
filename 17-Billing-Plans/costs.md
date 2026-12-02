@@ -2,8 +2,8 @@
 title: "Manage costs effectively - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/costs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:25:29Z"
-last_modified: "Tue, 01 Dec 2026 04:42:27 GMT"
+fetched_at: "2026-12-02T06:24:33Z"
+last_modified: "Wed, 02 Dec 2026 05:07:11 GMT"
 tags: ["billing", "claude-code", "cli"]
 ---
 
@@ -153,7 +153,7 @@ Run [`/insights`](../02-Claude-Code-CLI/commands.md#all-commands) for a report o
 
 ### [](#add-usage-credits-to-your-subscription)Add usage credits to your subscription
 
-[Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) let you keep working past your plan’s usage limit. To manage them, run `/usage-credits` after signing in with your claude.ai subscription through `/login`; the command isn’t available with API key authentication. In self-serve Enterprise organizations, Enterprise trials, and Enterprise organizations billed through AWS Marketplace, the command requires Claude Code v2.1.248 or later; earlier versions reject it with [`Unknown command: /usage-credits`](../02-Claude-Code-CLI/errors.md#unknown-command). What it opens depends on your role:
+[Usage credits](extra-usage-for-paid-claude-plans.md) let you keep working past your plan’s usage limit. To manage them, run `/usage-credits` after signing in with your claude.ai subscription through `/login`; the command isn’t available with API key authentication. In self-serve Enterprise organizations, Enterprise trials, and Enterprise organizations billed through AWS Marketplace, the command requires Claude Code v2.1.248 or later; earlier versions reject it with [`Unknown command: /usage-credits`](../02-Claude-Code-CLI/errors.md#unknown-command). What it opens depends on your role:
 
 | Your role | What `/usage-credits` does |
 |:---|:---|
@@ -169,8 +169,8 @@ Which controls you have depends on how your organization accesses Claude Code: a
 
 | Your setup | See spend | Cap spend | Per-user reporting |
 |:---|:---|:---|:---|
-| [Claude for Teams or Enterprise](#claude-for-teams-and-enterprise) | [Spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) | Spend limits in admin settings | [Spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md); [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) on Enterprise |
-| [Claude Console (API)](#claude-console) | [Console Cost page](../04-API-Reference/Other/playground.md) | Workspace spend limits | [Console dashboard](../04-API-Reference/Other/playground.md), [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) |
+| [Claude for Teams or Enterprise](#claude-for-teams-and-enterprise) | [Spend report in org analytics](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) | Spend limits in admin settings | [Spend report CSV](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans); [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) on Enterprise |
+| [Claude Console (API)](#claude-console) | [Console Cost page](../04-API-Reference/Other/playground.md) | Workspace spend limits | [Console dashboard](../04-API-Reference/Other/platform-claude-com-playground.md), [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) |
 | [Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry](#cloud-providers) | Your cloud billing console | Your cloud’s budget controls | [OpenTelemetry](../13-Enterprise-Admin/monitoring-usage.md) or an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) |
 
 [OpenTelemetry export](../13-Enterprise-Admin/monitoring-usage.md) works on every setup and is the only option that streams per-user token and cost metrics into your own observability stack in near real time.
@@ -201,12 +201,12 @@ To confirm the rates are in effect, run `/usage` in a session that has [received
 
 ### [](#claude-for-teams-and-enterprise)Claude for Teams and Enterprise
 
-On Claude for Teams and Enterprise plans, each member’s Claude Code usage draws from a per-seat allowance that resets on a rolling five-hour window and a weekly window. The allowance is shared with Claude chat and Cowork, and its size depends on the member’s [seat tier](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan) (Standard or Premium). Your controls live in the claude.ai admin console, not the Claude Console.
+On Claude for Teams and Enterprise plans, each member’s Claude Code usage draws from a per-seat allowance that resets on a rolling five-hour window and a weekly window. The allowance is shared with Claude chat and Cowork, and its size depends on the member’s [seat tier](use-claude-code-with-your-team-or-enterprise-plan.md) (Standard or Premium). Your controls live in the claude.ai admin console, not the Claude Console.
 
-- **See spend**: the [spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) shows estimated spend per user and per model, with CSV export, updated daily. The report covers usage-credit spend and appears once usage credits are turned on. Usage inside the seat allowance isn’t metered in dollars.
+- **See spend**: the [spend report in org analytics](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) shows estimated spend per user and per model, with CSV export, updated daily. The report covers usage-credit spend and appears once usage credits are turned on. Usage inside the seat allowance isn’t metered in dollars.
 - **See adoption**: the [analytics dashboard](https://claude.ai/analytics/claude-code) shows daily active users, sessions, and contribution metrics, with CSV export of contribution data. See [track team usage with analytics](../13-Enterprise-Admin/analytics.md).
-- **Cap spend**: the seat allowance is the default ceiling. To let members continue past it, turn on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) and set spend limits at the organization, group, or individual member level.
-- **Pull per-user numbers**: on the Enterprise plan, the [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user usage and cost reports across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). On the Teams plan, export the [spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md), which lists token usage and estimated spend per user and per model.
+- **Cap spend**: the seat allowance is the default ceiling. To let members continue past it, turn on [usage credits](extra-usage-for-paid-claude-plans.md) and set spend limits at the organization, group, or individual member level.
+- **Pull per-user numbers**: on the Enterprise plan, the [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user usage and cost reports across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). On the Teams plan, export the [spend report CSV](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans), which lists token usage and estimated spend per user and per model.
 
 The [Claude Enterprise consumption guide](../13-Enterprise-Admin/claude-enterprise-consumption-guide.md) is the planning reference for admins. It explains how consumption differs across Claude chat, Claude Code, and Cowork. Budget more for a coding seat than a chat seat: each Claude Code turn carries file contents, tool calls, and multi-step reasoning, so one debugging session can consume more than a day of chat.
 
@@ -214,9 +214,9 @@ The [Claude Enterprise consumption guide](../13-Enterprise-Admin/claude-enterpri
 
 API organizations manage Claude Code spend through [workspaces](../04-API-Reference/Guides/build-with-claude-workspaces.md). You can [set workspace spend limits](../04-API-Reference/Guides/build-with-claude-workspaces.md#workspace-limits) and [view cost and usage reporting](../04-API-Reference/Guides/build-with-claude-workspaces.md#usage-and-cost-tracking) in the Console.
 
-The first time a member signs in and Claude Code [creates an API key](../02-Claude-Code-CLI/authentication.md#sign-in-without-an-api-key) for them, a workspace called “Claude Code” is automatically created in your Console organization. You can’t create API keys for this workspace yourself; it is exclusively for Claude Code authentication and usage.For organizations with custom rate limits, Claude Code traffic in this workspace counts toward your organization’s overall API rate limits. You can set a [rate limit for this workspace](../04-API-Reference/Endpoints/rate-limits.md#setting-lower-limits-for-workspaces) on the [Rate limits page](../04-API-Reference/Other/playground.md) in the Claude Console to cap the workspace’s share and protect other production workloads.
+The first time a member signs in and Claude Code [creates an API key](../02-Claude-Code-CLI/authentication.md#sign-in-without-an-api-key) for them, a workspace called “Claude Code” is automatically created in your Console organization. You can’t create API keys for this workspace yourself; it is exclusively for Claude Code authentication and usage.For organizations with custom rate limits, Claude Code traffic in this workspace counts toward your organization’s overall API rate limits. You can set a [rate limit for this workspace](../04-API-Reference/Endpoints/rate-limits.md#setting-lower-limits-for-workspaces) on the [Rate limits page](../04-API-Reference/Other/platform-claude-com-playground.md) in the Claude Console to cap the workspace’s share and protect other production workloads.
 
-For per-user reporting, the [Console dashboard](../04-API-Reference/Other/playground.md) shows spend and lines accepted per member, and the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) returns daily per-user metrics programmatically with an [Admin API key](../04-API-Reference/Other/playground.md). See [analytics for API customers](../13-Enterprise-Admin/analytics.md#access-analytics-for-api-customers).
+For per-user reporting, the [Console dashboard](../04-API-Reference/Other/platform-claude-com-playground.md) shows spend and lines accepted per member, and the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) returns daily per-user metrics programmatically with an [Admin API key](../04-API-Reference/Other/platform-claude-com-playground.md). See [analytics for API customers](../13-Enterprise-Admin/analytics.md#access-analytics-for-api-customers).
 
 #### [](#rate-limit-recommendations)Rate limit recommendations
 
@@ -248,7 +248,7 @@ On Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, Claud
 Developers usually bring limit questions to their admin, so it helps to know which ceiling they hit. These situations mean different things:
 
 - **“You’ve hit your session limit” or “You’ve hit your weekly limit”**: a seat-based usage window on a subscription plan, shared across all models, so the developer can’t restore access by switching models with `/model`. The message shows when the window resets. After the model-specific “You’ve hit your Opus limit” or “You’ve hit your Sonnet limit” message, switching to a model outside that family with `/model` does keep the developer working. See [usage limit errors](../02-Claude-Code-CLI/errors.md#youve-hit-your-session-limit). What the developer can do in the meantime:
-  - Run `/usage-credits` to request usage beyond the allowance, if you have [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) turned on.
+  - Run `/usage-credits` to request usage beyond the allowance, if you have [usage credits](extra-usage-for-paid-claude-plans.md) turned on.
   - On Claude Code v2.1.234 or later, [wait and continue the interrupted task automatically after the reset](../02-Claude-Code-CLI/interactive-mode.md#wait-for-a-usage-limit-to-reset); that section lists when Claude Code starts the wait on its own and when the developer picks it from `/rate-limit-options`. To control for your fleet whether Claude Code starts that wait on its own, set [`autoContinueAtUsageLimit`](../02-Claude-Code-CLI/settings-reference.md#autocontinueatusagelimit) in [managed settings](../02-Claude-Code-CLI/settings.md#settings-precedence).
 - **“You’ve hit your individual spend limit”, “org’s monthly spend limit”, or “team’s shared budget”**: the developer’s request would be billed to usage credits, and those credits have reached a spend limit you set. To let the developer continue, go to [**Organization settings \> Usage**](https://claude.ai/admin-settings/usage) and increase the limit the message names. When the message also names a plan reset time, the developer can instead wait until then. See [the error reference](../02-Claude-Code-CLI/errors.md#youve-hit-your-monthly-spend-limit) for each variant.
 - **A spend limit message from a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md)**: the developer passed a spend cap you set on your self-hosted gateway. The gateway blocks their requests until you raise the cap, or until the cap resets if it’s above \$0. See [gateway spend limits](../13-Enterprise-Admin/claude-apps-gateway-spend-limits.md) for caps, reset schedules, and the message the developer sees.
@@ -267,7 +267,7 @@ Developers usually bring limit questions to their admin, so it helps to know whi
 
 ## [](#reduce-token-usage)Reduce token usage
 
-Token costs scale with context size: the more context Claude processes, the more tokens you use. Claude Code automatically optimizes costs through [prompt caching](../02-Claude-Code-CLI/prompt-caching.md), which reduces costs for repeated content like system prompts, and auto-compaction, which summarizes conversation history when approaching context limits. The following strategies help you keep context small and reduce per-message costs.
+Token costs scale with context size: the more context Claude processes, the more tokens you use. Claude Code automatically optimizes costs through [prompt caching](../02-Claude-Code-CLI/prompt-caching.md), which reduces costs for repeated content like system prompts, and auto-compaction, which summarizes conversation history when it approaches the [auto-compact window](../02-Claude-Code-CLI/model-config.md#set-the-auto-compact-window). The following strategies help you keep context small and reduce per-message costs.
 
 ### [](#manage-context-proactively)Manage context proactively
 
@@ -401,7 +401,7 @@ To see what to change on a Pro, Max, Ultra, Team, or Enterprise plan, run [`/usa
 Claude Code regularly receives updates that may change how features work, including cost reporting. Run `claude --version` to check your current version. For billing questions about your specific account, contact Anthropic support through the in-product messenger:
 
 - **Subscription plans** (Pro, Max, Ultra, Team, Enterprise): sign in at [claude.ai](https://claude.ai), click your initials in the lower left, and select **Get help**
-- **Console (API) billing**: sign in at [platform.claude.com](../04-API-Reference/Other/playground.md), click your initials, and select **Get help**
+- **Console (API) billing**: sign in at [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md), click your initials, and select **Get help**
 
 See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the full flow, including who can reach a human agent on each plan.
 

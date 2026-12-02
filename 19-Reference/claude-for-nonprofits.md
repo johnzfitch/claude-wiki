@@ -2,9 +2,11 @@
 title: "Introducing Claude for Nonprofits \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-for-nonprofits"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:29:47Z"
+fetched_at: "2026-12-02T06:26:08Z"
 tags: ["enterprise", "news-research"]
 ---
+
+### 01Discounted access to Team and Enterprise plans
 
 # Claude for Nonprofits
 
@@ -14,23 +16,19 @@ tags: ["enterprise", "news-research"]
 - [04Learning from our partners and customers](#learning-from-our-partners-and-customers)
 - [05Getting started](#getting-started)
 
-- Published
+Published  
+Dec 2, 2025
 
-  Dec 2, 2025
+[Product](product.md)
 
-- Category
+Topics  
+- [Nonprofits](https://www.anthropic.com/search?topic=nonprofits)
+- [Access](https://www.anthropic.com/search?topic=access)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
+- [Education](https://www.anthropic.com/search?topic=education)
 
-  [Product](product.md)
-
-- Topics
-
-  - [Nonprofits](https://www.anthropic.com/search?topic=nonprofits)
-  - [Access](https://www.anthropic.com/search?topic=access)
-  - [Partnerships](https://www.anthropic.com/search?topic=partnerships)
-  - [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
-  - [Education](https://www.anthropic.com/search?topic=education)
-
-  See more...
+See more...
 
 Related articles
 

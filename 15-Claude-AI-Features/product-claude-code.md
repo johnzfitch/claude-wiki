@@ -2,8 +2,8 @@
 title: "Claude Code by Anthropic | AI coding agent and assistant"
 source_url: "https://www.claude.com/product/claude-code"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:27:22Z"
-last_modified: "Tue, 01 Dec 2026 06:24:02 GMT"
+fetched_at: "2026-12-02T06:26:49Z"
+last_modified: "Wed, 02 Dec 2026 06:21:23 GMT"
 tags: ["agents", "claude-ai", "claude-code", "slack"]
 ---
 
@@ -265,9 +265,9 @@ Everything in Team, plus Claude Security, usage and ROI analytics, role-based ac
 
 Deploying through the API or a cloud provider? [See your options](../02-Claude-Code-CLI/third-party-integrations.md)
 
-[Usage limits apply](../22-Safety-Policy/how-do-usage-and-length-limits-work.md). Prices shown don't include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits apply](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Prices shown don't include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
-[Usage limits apply](../22-Safety-Policy/how-do-usage-and-length-limits-work.md). Price and plans are subject to change at Anthropic's discretion.
+[Usage limits apply](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Price and plans are subject to change at Anthropic's discretion.
 
 ## Latest feature announcements
 

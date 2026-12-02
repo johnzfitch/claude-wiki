@@ -2,7 +2,7 @@
 title: "Newfront Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/newfront"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:46Z"
+fetched_at: "2026-12-02T06:27:09Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -71,21 +71,6 @@ Newfront’s AI-powered platform delivers measurable improvements across every a
 Newfront sees AI as key to making insurance work better for everyone. Wintrob said, “Even with today’s AI capabilities, we have hundreds of workflows to enhance.” The company is systematically identifying opportunities where AI can reduce friction and improve accuracy, while maintaining the human expertise that clients value.
 
 Newfront envisions a future where technology eliminates the administrative burden from insurance, allowing professionals to focus entirely on strategic guidance and complex problem-solving. Their AI-powered platform is already showing how this future might look: one where employees understand their benefits, businesses manage risk effectively, and insurance professionals focus on meaningful work. By combining Claude’s capabilities with human expertise, Newfront is making insurance more accessible, efficient, and transparent for everyone involved.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

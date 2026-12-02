@@ -2,7 +2,7 @@
 title: "Advancing Claude for Financial Services \\ Anthropic"
 source_url: "https://www.anthropic.com/news/advancing-claude-for-financial-services"
 category: "19-Reference"
-fetched_at: "2026-11-18T06:28:39Z"
+fetched_at: "2026-12-02T06:26:46Z"
 tags: ["agents", "news-research", "skills"]
 ---
 

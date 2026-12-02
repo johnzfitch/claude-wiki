@@ -2,23 +2,19 @@
 title: "Open call for guest investigators in the life sciences \\ Anthropic"
 source_url: "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences"
 category: "19-Reference"
-fetched_at: "2026-11-07T06:24:07Z"
+fetched_at: "2026-12-02T06:26:50Z"
 tags: ["news-research"]
 ---
 
 # Open call for guest investigators in the life sciences
 
-- Published
+Published  
+Oct 22, 2026
 
-  Oct 22, 2026
+[Announcements](announcements.md)
 
-- Category
-
-  [Announcements](announcements.md)
-
-- Topics
-
-  - [Life sciences](https://www.anthropic.com/search?topic=life-sciences)
+Topics  
+- [Life sciences](https://www.anthropic.com/search?topic=life-sciences)
 
 Related articles
 

@@ -2,9 +2,11 @@
 title: "Anthropic Education Report: How University Students Use Claude \\ Anthropic"
 source_url: "https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude"
 category: "19-Reference"
-fetched_at: "2026-10-24T06:26:15Z"
+fetched_at: "2026-12-02T06:26:51Z"
 tags: ["news-research"]
 ---
+
+### 01Identifying educational AI usage
 
 # **Anthropic Education Report: **How university students use Claude
 
@@ -18,22 +20,16 @@ tags: ["news-research"]
 - [08Conclusions and looking ahead](#conclusions-and-looking-ahead)
 - [09Anthropic’s approach to education](#anthropics-approach-to-education)
 
-- Published
+Published  
+Apr 8, 2025
 
-  Apr 8, 2025
+Topics  
+- [Education](https://www.anthropic.com/search?topic=education)
+- [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
+- [Privacy](https://www.anthropic.com/search?topic=privacy)
+- [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
 
-- Team
-
-  [Societal Impacts](team-societal-impacts.md)
-
-- Topics
-
-  - [Education](https://www.anthropic.com/search?topic=education)
-  - [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
-  - [Privacy](https://www.anthropic.com/search?topic=privacy)
-  - [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
-
-  See more...
+See more...
 
 Related articles
 
@@ -59,7 +55,7 @@ The key findings from our Education Report are:
 
 When researching how people use AI models, protecting user privacy is paramount. For this project, we used Claude Insights and Observations, or "[Clio](clio.md)," our automated analysis tool that provides insights into how people are using Claude. Clio enables bottom-up discovery of AI usage patterns by distilling user conversations into high-level usage summaries, such as “troubleshoot code” or “explain economic concepts.” Clio uses a multi-layered, automated process that removes private user information from conversations. We built this process so it minimizes the information that passes from one layer to the next. We describe Clio’s privacy-first design in this [earlier blog](clio.md).
 
-We used Clio to analyze approximately one million anonymized^([1](#footnote-1)) conversations from Claude.ai Free and Pro accounts tied to higher education email addresses.^([2](#footnote-2)) We then filtered these conversations for student and academic relevance—such as whether the conversation pertained to coursework or academic research—which yielded 574,740 conversations.^([3](#footnote-3)) Clio then grouped these conversations to derive aggregate education-related insights: how different academic subjects were represented; how students-AI interaction differed; and the types of cognitive tasks that students delegate to AI systems.
+We used Clio to analyze approximately one million anonymized^([^1]) conversations from Claude.ai Free and Pro accounts tied to higher education email addresses.^([^2]) We then filtered these conversations for student and academic relevance—such as whether the conversation pertained to coursework or academic research—which yielded 574,740 conversations.^([^3]) Clio then grouped these conversations to derive aggregate education-related insights: how different academic subjects were represented; how students-AI interaction differed; and the types of cognitive tasks that students delegate to AI systems.
 
 ## What are students using AI for?
 
@@ -69,7 +65,7 @@ Below is a more detailed breakdown of common requests across subjects.
 
 ## AI usage across academic disciplines
 
-We next examined which subjects showed *disproportionate* use of Claude. We did so by comparing Claude.ai usage patterns with the number of U.S. bachelor's degrees awarded.^([4](#footnote-4)) The most disproportionately heavy use of Claude was in Computer Science: despite representing only 5.4% of U.S. bachelor's degrees, Computer Science accounted for 38.6% of conversations on Claude.ai (this might reflect Claude’s particular strengths in computer coding). Natural Sciences and Mathematics also show higher representation in Claude.ai relative to student enrollment (15.2% vs. 9.2%, respectively).
+We next examined which subjects showed *disproportionate* use of Claude. We did so by comparing Claude.ai usage patterns with the number of U.S. bachelor's degrees awarded.^([^4]) The most disproportionately heavy use of Claude was in Computer Science: despite representing only 5.4% of U.S. bachelor's degrees, Computer Science accounted for 38.6% of conversations on Claude.ai (this might reflect Claude’s particular strengths in computer coding). Natural Sciences and Mathematics also show higher representation in Claude.ai relative to student enrollment (15.2% vs. 9.2%, respectively).
 
 Conversely, Business-related educational conversations accounted for just 8.9% of conversations despite constituting 18.6% of bachelor's degrees, showing a disproportionately low use of Claude. Health Professions (5.5% vs. 13.1%) and Humanities (6.4% vs. 12.5%) were also less represented relative to student enrollment in these disciplines.
 
@@ -79,7 +75,7 @@ These patterns suggest that STEM students, particularly those in Computer Scienc
 
 There are many ways of interacting with AI, and they’ll affect the learning process differently. In our analysis of how students interact with AI, we identified four distinct patterns of interaction, which we categorized along two different axes, as shown in the figure below.
 
-The first axis was “mode of interaction”. This could involve:^([5](#footnote-5)) (1) **Direct** conversations, where the user is looking to resolve their query as quickly as possible, and (2) **Collaborative** conversations, where the user actively seeks to engage in dialogue with the model to achieve their goals. The second axis was the “desired outcome” of the interaction. This could involve: (1) **Problem Solving**, where the user seeks solutions or explanations to questions, and (2) **Output Creation**, where the user seeks to produce longer outputs like presentations or essays. Combining the two axes gives us the four patterns presented below.
+The first axis was “mode of interaction”. This could involve:^([^5]) (1) **Direct** conversations, where the user is looking to resolve their query as quickly as possible, and (2) **Collaborative** conversations, where the user actively seeks to engage in dialogue with the model to achieve their goals. The second axis was the “desired outcome” of the interaction. This could involve: (1) **Problem Solving**, where the user seeks solutions or explanations to questions, and (2) **Output Creation**, where the user seeks to produce longer outputs like presentations or essays. Combining the two axes gives us the four patterns presented below.
 
 These four interaction styles were represented at similar rates (each between 23% and 29% of conversations), showing the range of uses students have for AI. Whereas traditional web search typically only supports direct answers, AI systems enable a much wider variety of interactions, and with them, new educational opportunities. Some selected positive learning examples include:
 
@@ -109,7 +105,7 @@ This suggests that educational approaches to AI integration would likely benefit
 
 ## Cognitive tasks students delegate to AI
 
-We also explored how students delegate cognitive responsibilities to AI systems. We used [Bloom's Taxonomy](https://www.researchgate.net/publication/235465787_A_Taxonomy_for_Learning_Teaching_and_Assessing_A_Revision_of_Bloom's_Taxonomy_of_Educational_Objectives),^([6](#footnote-6)) a hierarchical framework used in education to classify cognitive processes from simpler to more complex. While the framework was initially intended for student thinking, we adapted it to analyze Claude’s responses when conversing with a student.
+We also explored how students delegate cognitive responsibilities to AI systems. We used [Bloom's Taxonomy](https://www.researchgate.net/publication/235465787_A_Taxonomy_for_Learning_Teaching_and_Assessing_A_Revision_of_Bloom's_Taxonomy_of_Educational_Objectives),^([^6]) a hierarchical framework used in education to classify cognitive processes from simpler to more complex. While the framework was initially intended for student thinking, we adapted it to analyze Claude’s responses when conversing with a student.
 
 We saw an inverted pattern of Bloom's Taxonomy domains exhibited by the AI:
 
@@ -162,13 +158,13 @@ In addition to this Education Report, we are [partnering with universities](intr
 
 06 In particular, we use [Anderson and Krathwohl's (2001) revision](https://books.google.com/books/about/A_Taxonomy_for_Learning_Teaching_and_Ass.html?id=JPkXAQAAMAAJ&source=kp_book_description) of Bloom's Taxonomy and their taxonomy of cognitive processes.[](#footnote-ref-6)
 
-## Authors & acknowledgements
+## Acknowledgments
 
 ### Contributors
 
 Kunal Handa\* and Drew Bent\* designed and executed the experiments, made the figures, and wrote the blog post. Alex Tamkin proposed initial experiments and provided detailed direction and feedback. Miles McCain iterated on the technical infrastructure necessary for all experiments. Esin Durmus, Michael Stern, Mike Schiraldi, Saffron Huang, Stuart Ritchie, Steven Syverud, and Kamya Jagadish provided valuable feedback and discussion. Margaret Vo, Matt Bell, and Deep Ganguli provided detailed guidance, organizational support, and feedback throughout.
 
-### Acknowledgements
+### Acknowledgments
 
 Additionally, we appreciate helpful discussion and comments from Rose E. Wang, Laurence Holt, Michael Trucano, Ben Kornell, Patrick Methvin, Alexis Ross, and Joseph Feller.
 
@@ -176,10 +172,24 @@ Additionally, we appreciate helpful discussion and comments from Rose E. Wang, L
 
 Copy
 
-``` CodeBlock-module-scss-module__PbWBnq__code
+``` PbWBnq_code
 @online{handa2025education,
 author = {Kunal Handa and Drew Bent and Alex Tamkin and Miles McCain and Esin Durmus and Michael Stern and Mike Schiraldi and Saffron Huang and Stuart Ritchie and Steven Syverud and Kamya Jagadish and Margaret Vo and Matt Bell and Deep Ganguli},
 title = {Anthropic Education Report: How University Students Use Claude},
 date = {2025-04-08},
 year = {2025},
 url = {https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude},
+}
+```
+
+[^1]:
+
+[^2]:
+
+[^3]:
+
+[^4]:
+
+[^5]:
+
+[^6]:

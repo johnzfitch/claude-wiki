@@ -48,7 +48,7 @@ Claude for Foundation Models is **not** a general-purpose Messages API client. I
 
 - iOS 27, macOS 27, visionOS 27, or watchOS 27 (all in beta): the OS releases whose Foundation Models framework supports server-side language models
 - Xcode 27 (beta)
-- A Claude API key from the [Claude Console](playground.md) for development. See [Authentication](#authentication) for production options.
+- A Claude API key from the [Claude Console](platform-claude-com-playground.md) for development. See [Authentication](#authentication) for production options.
 
 ## Install the package
 
@@ -164,7 +164,7 @@ ClaudeLanguageModel(
 
 App Attest requires a physical device. The Simulator, and hardware without a Secure Enclave, cannot perform App Attest. Use `.apiKey` while iterating in the Simulator, and `.appAttest` when running on a device.
 
-To set up App Attest, you need your Apple Developer Team ID and the admin role in your Claude Console organization. Configure your Xcode project and register your app in the [Claude Console](playground.md):
+To set up App Attest, you need your Apple Developer Team ID and the admin role in your Claude Console organization. Configure your Xcode project and register your app in the [Claude Console](platform-claude-com-playground.md):
 
 1.  In Xcode, add the **App Attest** capability to your app target under **Signing & Capabilities**.
 2.  In the Claude Console, go to the [App integrations](https://platform.claude.com/settings/app-integrations) page (`platform.claude.com/settings/app-integrations`) and click **Create app integration**.

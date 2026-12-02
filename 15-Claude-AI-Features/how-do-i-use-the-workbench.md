@@ -2,7 +2,7 @@
 title: "How do I use the playground? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8606378-how-do-i-use-the-workbench"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:21Z"
+fetched_at: "2026-12-02T06:25:34Z"
 tags: ["claude-ai"]
 ---
 
@@ -31,7 +31,7 @@ Playground doesn't store your prompts or conversations on Anthropic's servers. Y
 
 ## Open the playground
 
-1.  Log in to the **[Claude Console](../04-API-Reference/Other/playground.md)**.
+1.  Log in to the **[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)**.
 
 2.  Go to the playground (platform.claude.com/playground).
 

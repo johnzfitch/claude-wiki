@@ -2,11 +2,13 @@
 title: "Create and edit files with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:28Z"
+fetched_at: "2026-12-02T06:25:53Z"
 tags: ["claude-ai", "enterprise", "security"]
 ---
 
 # Create and edit files with Claude
+
+Updated today
 
 
 Claude can execute code to create and work with files directly in your conversations. Prompt Claude using natural language to generate Excel spreadsheets, PowerPoint presentations, Word documents, and PDF files that you can download and use immediately.
@@ -60,7 +62,7 @@ To give Claude access to external data sources, toggle **Allow network egress** 
 
 ### Enabling on Claude Mobile
 
-To enable or disable this feature on Claude for iOS or Android, tap your initials or name in the left sidebar to open Settings. Select "Capabilities" and toggle **Code execution and file creation** on or off.
+To enable or disable this feature on Claude for iOS or Android on Free, Pro, Max, and Ultra plans, open the side menu and tap the gear (or your initials or photo) to open Settings. Select "Capabilities" and toggle **Code execution and file creation** on or off.
 
 ------------------------------------------------------------------------
 
@@ -118,7 +120,7 @@ Claude can create Excel spreadsheets (.xlsx), PowerPoint presentations (.pptx), 
 
 With this feature, Claude can also do more advanced data analysis and data science work. Claude can create Python scripts for data analysis. Claude can create data visualizations in image files like PNG. You can also upload CSV, TSV, and other files for data analysis and visualization.
 
-The maximum file size is 30MB per file for both uploads and downloads. Files you send to or save from connected apps have different limits. Learn more about **[file limits for connected apps](send-files-to-connected-apps-and-save-files-from-them-claude-help-center.md)**.
+The maximum file size is 30MB per file for both uploads and downloads. Files you send to or save from connected apps have different limits. Learn more about **[file limits for connected apps](https://support.claude.com/en/articles/18534325)**.
 
 ------------------------------------------------------------------------
 
@@ -303,7 +305,7 @@ File creation is supported on Claude for iOS and Android. Note that when you tap
 
 ### Can Claude create files in a chat that uses my linked accounts?
 
-Claude can make plain text files (such as .csv, .md, and .html) and show text and tables in the chat. After Claude uses your linked accounts in Personal Finance in a chat, it may not be able to run code, make other files (Word, Excel, PowerPoint, or PDF), or publish an artifact. Learn more in **[Use Personal Finance in Claude](use-personal-finance-with-claude.md)**.
+Claude can make plain text files (such as .csv, .md, and .html) and show text and tables in the chat. After Claude uses your linked accounts in Personal Finance in a chat, it may not be able to run code, make other files (Word, Excel, PowerPoint, or PDF), or publish an artifact. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
 ### Do artifacts work with file creation?
 

@@ -2,8 +2,8 @@
 title: "Share session output as artifacts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/artifacts"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:22:53Z"
-last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
+fetched_at: "2026-12-02T06:24:28Z"
+last_modified: "Wed, 02 Dec 2026 05:07:11 GMT"
 tags: ["claude-code", "connectors", "mcp"]
 ---
 
@@ -216,10 +216,10 @@ After your session publishes an artifact, Claude Code watches that artifact for 
 - **Claude waits for you**: outside plan mode, when posting the reply [would need your approval](#when-claude-code-asks-before-publishing), you see `Comments are waiting on Artifact: <name>`. Claude then asks you for approval to read the thread, and again to post the reply.
 - **Claude pauses in plan mode**: you see `Comments are waiting on Artifact: <name>`, and Claude doesn’t reply until you leave plan mode and ask it to read and reply.
 
-Claude also stops replying on its own to an artifact after it handles 60 sent comments or thread activations on that artifact within an hour. You see `Comments are waiting on Artifact: <name>` once, and Claude picks up again as that hour’s comments age out. Run `/tasks` to see the artifacts your session is watching. `/tasks` groups the watches Claude Code started on its own under the **System tasks** row. Press `Enter` on that row to list them. A watch you asked Claude to start appears under **Monitors**. You can stop Claude from replying on its own in any of these ways:
+Claude also stops replying on its own to an artifact after it handles 60 sent comments or thread activations on that artifact within an hour. You see `Comments are waiting on Artifact: <name>` once, and Claude picks up again as that hour’s comments age out. Run `/tasks` to see the artifacts your session is watching. `/tasks` groups the watches Claude Code started on its own under the **System tasks** row. Press `Enter` on that row to list them. You can stop Claude from replying on its own in any of these ways:
 
 - **Press Ctrl+C once at an idle, empty prompt**: Claude pauses replying on every artifact your session is watching. Replies start again after you send your next message.
-- **Stop the task in `/tasks`**: Claude stops replying on that artifact until you ask it to resume replies there. Publishing the artifact again doesn’t start replies again, and the stop still applies when you resume the session later.
+- **Stop the task in `/tasks`**: Claude stops replying on that artifact. Publishing the artifact again doesn’t start replies again, and the stop still applies when you resume the session later. You can ask Claude to resume replies on that artifact, but Claude can’t always do so.
 - **Press `Ctrl+X Ctrl+K` twice within 3 seconds**: the chord that [stops every running background subagent](interactive-mode.md#general-controls) also stops Claude from replying on every artifact for the rest of the session. Asking Claude to resume replies doesn’t undo this stop.
 
 If you see `Stopped watching Artifact: <name>` followed by `(idle)`, `(connection lost)`, or `(made room for a newer watch)`, ask Claude to republish the artifact to restart the watch. A watch that Claude Code started on its own can end after several hours without activity.
@@ -253,7 +253,7 @@ When a connector-backed page renders but its live sections stay empty for a view
 - **The viewer hasn’t connected the connector**: they can add it at [claude.ai/customize/connectors](https://claude.ai/customize/connectors), then reload the page.
 - **The viewer declined the permission ask**: a denial lasts for the rest of that page load. Reloading the page brings the permission ask back.
 - **Connector calls are turned off for the organization**: an Owner controls the [**Enable artifact connectors** toggle](#control-connector-calls-from-artifacts) in admin settings.
-- **The page calls tool names the connector doesn’t expose**: the affected sections stay empty for everyone, including you. This can happen when a page names the individual tools behind a gateway-style connector that exposes only a few tools of its own. Ask Claude to fix the tool names the page calls and publish it again. When Claude publishes the page and that connector’s tools are available in your session, Claude Code checks the tool names the page declares against them, warns Claude about names that don’t match, and refuses the publish when none do. Before v2.1.265, it published the page without checking them.
+- **The page calls tool names the connector doesn’t expose**: the affected sections stay empty for everyone, including you. This can happen when a page names the individual tools behind a gateway-style connector that exposes only a few tools of its own. Ask Claude to fix the tool names the page calls and publish it again.
 
 ## [](#offer-a-file-download)Offer a file download
 
@@ -311,7 +311,7 @@ Turn this migration plan into a checklist artifact. Check items off as you compl
 
 ## [](#improve-the-visual-design)Improve the visual design
 
-Claude applies a built-in design skill when it builds an artifact, so pages get a deliberate palette, typography, and layout without extra prompting. That skill also looks for an existing design system in your project before choosing its own. Design tokens are the named color, typography, and spacing values your design system reuses. To keep artifacts consistent with your product’s branding, record them where Claude can find them, such as the project’s [CLAUDE.md](memory.md) or a theme file in your repository:
+When Claude builds an artifact, it looks for an existing design system in your project before choosing its own palette, typography, and layout. Design tokens are the named color, typography, and spacing values your design system reuses. To keep artifacts consistent with your product’s branding, record your design tokens where Claude can find them, such as the project’s [CLAUDE.md](memory.md) or a theme file in your repository:
 
 ```python
 ## Design system
@@ -325,15 +325,15 @@ Claude treats your design system as higher precedence than its own choices, and 
 
 ## [](#start-from-a-slides-design-or-docs-template)Start an artifact from a template
 
-The [artifact templates](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md) template for a visual design, or the [Claude Docs](https://support.claude.com/en/articles/16923645-get-started-with-claude-docs) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
+The [artifact templates](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) template for a visual design, or the [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
 
 - A session where [artifacts are available](#availability)
-- On Team and Enterprise plans, the template turned on for your organization. If it’s off, ask an Owner to [turn the template on](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_6e06d8f1a8) under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts) on claude.ai.
-- On Enterprise plans with custom roles, a role that [includes the template](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_d830917488)
+- On Team and Enterprise plans, the template turned on for your organization. If it’s off, ask an Owner to [turn the template on](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_6e06d8f1a8) under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts) on claude.ai.
+- On Enterprise plans with custom roles, a role that [includes the template](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_d830917488)
 - For the Docs and Sheets templates, the [Claude Docs connector](#write-a-document-with-claude-docs), which Claude uses to write the content of both. If you [turned the connector off](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors), turn it back on first.
 - Claude Code v2.1.265 or later, if you start the Design template with its [`/design` command](#draft-a-design-canvas)
 
-To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8).
+To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8).
 
 ### [](#draft-a-design-canvas)Draft a design canvas
 
@@ -351,7 +351,7 @@ Claude Docs reaches Claude Code as a claude.ai [connector](../06-MCP-Tools/Gener
 
 ## [](#sync-a-design-system-from-your-repository)Sync a design system from your repository
 
-[`/design-sync`](commands.md#all-commands) publishes the components in a React design system’s repository to claude.ai as a [Design System artifact](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md), so your designs use your real components. Run `/design-sync` at the Claude Code prompt in the repository, optionally with a hint such as the design system’s name:
+[`/design-sync`](commands.md#all-commands) publishes the components in a React design system’s repository to claude.ai as a [Design System artifact](https://support.claude.com/en/articles/14604397), so your designs use your real components. Run `/design-sync` at the Claude Code prompt in the repository, optionally with a hint such as the design system’s name:
 
 ```python
 /design-sync Acme DS
@@ -377,7 +377,7 @@ When `/design-sync` asks “Move this design system to Claude now?”, select **
 
 Start the move
 
-If you own the design system, open the link and [start the move](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude). If someone else owns it, send them the link. Ask them to tell you when the move finishes and to make you an [editor](#let-someone-edit-with-you) of the artifact.
+If you own the design system, open the link and [start the move](../15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md). If someone else owns it, send them the link. Ask them to tell you when the move finishes and to make you an [editor](#let-someone-edit-with-you) of the artifact.
 
 3
 
@@ -396,14 +396,16 @@ You can’t undo this sync’s changes to the artifact. When Claude shows the ar
 
 ### [](#design-sync-requirements)Check why `/design-sync` didn’t publish an artifact
 
-If `/design-sync` says it can’t publish, offers only to build locally, or uploads to standalone Claude Design when you didn’t choose that, check each of these requirements:
+If `/design-sync` says it can’t publish, offers only to build locally, or uploads to standalone Claude Design when you didn’t choose that, find the requirement you’re missing in this table. Fix it, start a new session, and run `/design-sync` again.
 
-- Claude Code v2.1.329 or later, with [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) on
-- A local session where [artifacts are available](#availability) for your plan and sign-in. [Cloud sessions](claude-code-on-the-web.md) and sessions served by [`claude remote-control`](remote-control.md) can’t sync to an artifact.
-- On Team and Enterprise plans, **Design systems** turned on under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts). It’s on by default on Team plans and off on Enterprise plans. If your organization uses custom roles, your role also needs the [**Design systems** capability](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_d830917488). If either is missing, ask an Owner to turn on the setting or add the capability to your role.
-- If the design system already has an artifact, permission to edit that artifact as the owner or an [editor](#let-someone-edit-with-you), and no [public link](#share-an-artifact) to it. Ask the owner to make you an editor or remove the public link.
-
-If the design system has no artifact yet and your version or session misses one of the first two requirements, `/design-sync` uploads to standalone Claude Design at claude.ai/design. That site closes by December 14, 2026. After you fix what’s missing, start a new session and run `/design-sync` again.
+| Check | What you need |
+|:---|:---|
+| Version | Claude Code v2.1.334 or later, or v2.1.329 or later with [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) on |
+| Telemetry or feature flags off | You can keep `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, or `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` set on v2.1.334 or later, so update if your version is earlier. To publish with one set, also leave `ANTHROPIC_BASE_URL` unset or pointing at `api.anthropic.com`. |
+| Session | A local session where [artifacts are available](#availability) for your plan and sign-in. [Cloud sessions](claude-code-on-the-web.md) and [`claude remote-control`](remote-control.md) sessions can’t sync to an artifact. |
+| First artifact on Team or Enterprise | **Design systems** turned on under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts), plus the [**Design systems** capability](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_d830917488) if your organization uses custom roles. The setting is off by default on Enterprise. Ask an Owner for either. |
+| Existing artifact | You own the artifact or are an [editor](#let-someone-edit-with-you), and it has no [public link](#share-an-artifact). The owner can make you an editor or remove the public link. |
+| Size | At most 4,080 published files and 256 MiB in total. Count up to two files per component, plus the moved files on your first sync after a [move from standalone](#move-a-design-system-from-standalone-claude-design). To fit, tell Claude which components to exclude, and commit the `.design-sync/config.json` change. Before v2.1.334, a sync can stop at about 1,000 files, so update Claude Code. |
 
 ## [](#page-constraints)Page constraints
 

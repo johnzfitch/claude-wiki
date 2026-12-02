@@ -2,8 +2,7 @@
 title: "Claude Tag | Add @Claude in any Slack thread"
 source_url: "https://www.claude.com/product/tag"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:28:18Z"
-last_modified: "Tue, 01 Dec 2026 06:21:30 GMT"
+fetched_at: "2026-12-02T06:27:32Z"
 tags: ["claude-ai", "slack"]
 ---
 
@@ -243,7 +242,7 @@ What is Claude Tag?
 
 Learn more about @Claude and what happens to the former Claude for Slack experience.
 
-[Read more](https://support.claude.com/en/articles/15594475)
+[Read more](what-is-claude-tag-claude-help-center.md)
 
 Agent identity: a new security model for autonomous, team-wide AI
 

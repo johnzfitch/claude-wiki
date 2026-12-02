@@ -2,7 +2,7 @@
 title: "Purchase and manage seats on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:26:03Z"
+fetched_at: "2026-12-02T06:25:58Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -21,7 +21,7 @@ For information on adding and removing members from your organization, see **[Ma
 
 - If your organization was provisioned before the transition to the single Enterprise seat and you see **Chat** and **Chat + Claude Code** seat types in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**, refer to **[Information for Chat and Chat + Claude Code plans](#h_2673e097fb)**.
 
-  - **[HIPAA-ready Enterprise organizations](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)** are an exception: they are provisioned with separate Chat and Chat + Claude Code seat types and are not eligible for the single Enterprise seat billing model.
+  - **[HIPAA-ready Enterprise organizations](hipaa-ready-enterprise-plans.md)** are an exception: they are provisioned with separate Chat and Chat + Claude Code seat types and are not eligible for the single Enterprise seat billing model.
 
 - If you see **Standard** and **Premium** seat types, refer to **[Information for seat-based Enterprise plans](#h_6a78e30e26)**.
 
@@ -169,7 +169,7 @@ You can also use Advanced Group Mappings with JIT or SCIM to provision users dir
 
 ### Transition to the single Enterprise seat
 
-**Note: [HIPAA-ready organizations](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)** are provisioned with separate Chat and Chat + Claude Code seat types and are not eligible for the unified seat type.
+**Note: [HIPAA-ready organizations](hipaa-ready-enterprise-plans.md)** are provisioned with separate Chat and Chat + Claude Code seat types and are not eligible for the unified seat type.
 
 At your next renewal, you will switch to the single Enterprise seat model upon signing a new contract. This seat includes Claude Code, Cowork, Chat and more.
 

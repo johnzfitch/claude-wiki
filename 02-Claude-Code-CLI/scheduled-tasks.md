@@ -2,8 +2,8 @@
 title: "Run prompts on a schedule - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:37Z"
-last_modified: "Tue, 01 Dec 2026 04:42:30 GMT"
+fetched_at: "2026-12-02T06:24:41Z"
+last_modified: "Wed, 02 Dec 2026 05:07:12 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -131,7 +131,7 @@ Create a `loop.md` file to replace the [built-in maintenance prompt](#run-the-bu
 | `.claude/loop.md` | Project-level. Takes precedence when both files exist. |
 | `~/.claude/loop.md` | User-level. Applies in any project that does not define its own. |
 
-The file is plain Markdown with no required structure. Write it as if you were typing the `/loop` prompt directly. The following example keeps a release branch healthy:
+Write the `loop.md` file in plain Markdown, as in this example that keeps a release branch healthy:
 
 .claude/loop.md
 
@@ -252,7 +252,7 @@ Session-scoped scheduling has inherent constraints:
 - Tasks only fire while Claude Code is running and idle. Closing the terminal or letting the session exit stops them firing. [Backgrounding the session](../09-Agents-Patterns/agent-view.md#from-inside-a-session) carries `/loop` tasks over to a background session, which keeps running without a terminal.
 - No catch-up for missed fires. If a task’s scheduled time passes while Claude is busy on a long-running request, it fires once when Claude becomes idle, not once per missed interval.
 - In a [background session](../09-Agents-Patterns/agent-view.md#from-inside-a-session), a [self-paced loop](#let-claude-choose-the-interval) stops if its next wakeup comes due while the session’s process isn’t running, such as after a crash. When the process starts again, the transcript shows a [notice that the wakeup won’t fire](errors.md#restarted-after-its-next-loop-wakeup-was-due). To continue the loop, [reply to the session](../09-Agents-Patterns/agent-view.md#peek-and-reply) and ask Claude to keep it running.
-- When you resume with `claude --resume` or `claude --continue`, Claude Code restores tasks scheduled with `CronCreate`, except [expired](#seven-day-expiry) recurring tasks and one-shot tasks whose time has passed. You also lose session-scoped tasks if you exit between turns by choosing `Exit and stop tasks`. After you resume, rerun the same `/loop` command to restart a [self-paced loop](#let-claude-choose-the-interval) or another loop you lost.
+- When you resume with `claude --resume` or `claude --continue`, Claude Code restores tasks scheduled with `CronCreate`, except [expired](#seven-day-expiry) recurring tasks and one-shot tasks whose time has passed. You also lose session-scoped tasks if you exit between turns by choosing `Exit and stop tasks`. After you resume, rerun your earlier `/loop` command to restart a [self-paced loop](#let-claude-choose-the-interval) or another loop you lost.
 - A restored recurring task doesn’t fire for the runs it missed while the session wasn’t running. Its next run is the first one due after you resume, and [jitter](#jitter) applies to that run.
 - When you resume with `claude --resume` or `claude --continue`, Claude Code doesn’t restart the background Bash commands and monitors that were running when the session ended. If you still need one, ask Claude to start it again.
 - With [feature-flag fetching off](env-vars.md#features-that-need-feature-flag-fetching), Claude Code stores a task you asked to keep across sessions in the project’s `.claude/scheduled_tasks.json` file. When the `.claude` directory or that file is a symlink, Claude Code returns an error. To run a saved task in another folder, such as a new worktree, create it again in that folder.

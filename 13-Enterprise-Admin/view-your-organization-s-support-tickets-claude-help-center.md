@@ -61,7 +61,7 @@ If there are multiple organizations tied to your company, the organization names
 
 ### The portal won't load or redirects to a login page.
 
-Sign in at **[claude.ai](http://claude.ai)** or **[platform.claude.com](../04-API-Reference/Other/playground.md)** first, then open the portal through the support messenger. Authenticating directly from the portal isn't supported.
+Sign in at **[claude.ai](http://claude.ai)** or **[platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md)** first, then open the portal through the support messenger. Authenticating directly from the portal isn't supported.
 
 ------------------------------------------------------------------------
 

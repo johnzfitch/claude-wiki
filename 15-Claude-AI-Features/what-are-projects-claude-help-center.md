@@ -2,13 +2,11 @@
 title: "What are projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9517075"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:41Z"
+fetched_at: "2026-12-02T06:26:18Z"
 tags: ["claude-ai", "enterprise", "rag"]
 ---
 
 # What are projects?
-
-Updated today
 
 
 **Note:** A new version of projects is now available in beta, rolling out in stages. We've started moving existing projects for some Pro, Max, and Ultra users to the new version. See **[The new version of projects (beta)](#h_e9fb2a161e)** below.

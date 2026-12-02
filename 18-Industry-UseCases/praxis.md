@@ -2,7 +2,7 @@
 title: "Praxis Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/praxis"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:12Z"
+fetched_at: "2026-12-02T06:26:37Z"
 tags: ["api", "bedrock", "case-studies", "rag"]
 ---
 

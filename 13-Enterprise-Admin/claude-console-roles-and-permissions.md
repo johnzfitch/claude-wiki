@@ -2,13 +2,11 @@
 title: "Claude Console roles and permissions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10186004-claude-console-roles-and-permissions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:26:19Z"
+fetched_at: "2026-12-02T06:25:45Z"
 tags: ["enterprise"]
 ---
 
 # Claude Console roles and permissions
-
-Updated today
 
 
 The Claude Console uses a role-based access system with five organization roles: User, Claude Code User, Developer, Billing, and Admin. Each role has specific permissions and capabilities designed to help teams manage their API access securely.

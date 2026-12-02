@@ -2,8 +2,8 @@
 title: "Use Claude for M365 with third-party platforms - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/13945233-use-claude-in-excel-and-powerpoint-with-an-llm-gateway"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:33Z"
-last_modified: "Tue, 01 Dec 2026 05:45:45 GMT"
+fetched_at: "2026-12-02T06:25:15Z"
+last_modified: "Wed, 02 Dec 2026 04:46:37 GMT"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -75,11 +75,11 @@ Administration
 
 # Use Claude for M365 with third-party platforms
 
-Copy pageCopy page
+Open in Claude
 
 Deploy the Office add-ins through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an LLM gateway, without individual Claude accounts.
 
-Copy pageCopy page
+Open in Claude
 
 After the September and October 2026 Microsoft 365 updates on Windows, some users are missing their chat history and uploaded skills in the Claude add-in. Anthropic is working with Microsoft to solve this issue. In the meantime, see [what you and your IT team can do](https://support.claude.com/docs/office-agents/data-storage#chat-history-and-skills-missing-after-a-microsoft-365-update-on-windows).
 
@@ -270,7 +270,7 @@ The `disabled_features` configuration key turns off individual add-in features f
 | `permission_mode.accept_all_edits` | Keeps users in “Ask before edits”: “Accept all edits” and “Skip all permissions” can’t be turned on, and users already in either mode go back to “Ask before edits”. Connector “Always allow” choices and Outlook’s “Always allow mailbox search” are unaffected. |
 | `permission_mode.dangerously_always_allow` | Removes the “Dangerously always allow” button from approval cards. It switches users to the mode shown as “Skip all permissions”; users already in that mode are moved to “Accept all edits”. |
 
-Unknown slugs are ignored, so setting a slug from a newer add-in version on an older deployment is safe. Disabling `web_search` pairs with the `mcp_servers` key: attach your own search tool from a server inside your network, and with the built-in search disabled the model uses the tool you provide. This keeps search queries on infrastructure you control. For document-scoped control, such as disabling a feature only on files carrying certain sensitivity labels, use the `access_policies` key instead; a statement without a resource behaves exactly like `disabled_features`. The setup wizard’s `/claude-for-msft-365-install:manifest` and `/claude-for-msft-365-install:access-policies` commands document both keys in full. In `access_policies` statements, identify sensitivity labels with `mip_label_guid`, not `mip_label_name`. Office for the web, Office for Mac, and SharePoint can save only the label’s ID in a file, so a `deny` statement that compares a label’s name to a value does not block such a file. A label ID matches that one label and not its sublabels, so list the ID of each sublabel you want to cover.
+Unknown slugs are ignored, so setting a slug from a newer add-in version on an older deployment is safe. No slug or other configuration key removes the “Always allow” button, such as “Always allow FactSet tools”, from a connector’s approval card. To keep a connector from your users, leave its server out of `mcp_servers`. If you manage the add-in from the Enterprise Admin Console, [withhold the server](https://support.claude.com/docs/office-agents/admin-console#withhold-an-mcp-server) there instead. Disabling `web_search` pairs with the `mcp_servers` key: attach your own search tool from a server inside your network, and with the built-in search disabled the model uses the tool you provide. This keeps search queries on infrastructure you control. For document-scoped control, such as disabling a feature only on files carrying certain sensitivity labels, use the `access_policies` key instead; a statement without a resource behaves exactly like `disabled_features`. The setup wizard’s `/claude-for-msft-365-install:manifest` and `/claude-for-msft-365-install:access-policies` commands document both keys in full. In `access_policies` statements, identify sensitivity labels with `mip_label_guid`, not `mip_label_name`. Office for the web, Office for Mac, and SharePoint can save only the label’s ID in a file, so a `deny` statement that compares a label’s name to a value does not block such a file. A label ID matches that one label and not its sublabels, so list the ID of each sublabel you want to cover.
 
 ### [](#skill-limits-for-a-bootstrap-endpoint)Skill limits for a bootstrap endpoint
 

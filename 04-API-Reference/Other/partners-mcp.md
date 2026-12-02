@@ -2,8 +2,7 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-01T06:28:15Z"
-last_modified: "Tue, 01 Dec 2026 06:18:13 GMT"
+fetched_at: "2026-12-02T06:27:30Z"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -62,7 +61,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1245
+Show all 1260
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -136,14 +135,14 @@ Send messages, create canvases, and fetch Slack data
 
 Add Slack in Claude (opens in new tab)
 
-### [Atlassian MCP](https://www.claude.com/marketplace/connectors/atlassian)
+### [Atlassian](https://www.claude.com/marketplace/connectors/atlassian)
 
 Anthropic verified
 
 Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
 
 
-Add Atlassian MCP in Claude (opens in new tab)
+Add Atlassian in Claude (opens in new tab)
 
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
@@ -174,7 +173,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 558](https://www.claude.com/marketplace/plugins)
+[Show all 575](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -214,7 +213,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 7
+Show all 8
 
 ### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
 
@@ -243,6 +242,15 @@ Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural 
 
 Add Zoho CRM in Claude (opens in new tab)
 
+### [Hertz Car Rental](https://www.claude.com/marketplace/connectors/hertz-car-rental)
+
+Anthropic verifiedTrending
+
+Book Hertz rental cars
+
+
+Add Hertz Car Rental in Claude (opens in new tab)
+
 ### [Arca FDA, Trials & PubMed](https://www.claude.com/marketplace/connectors/arca-life-sciences)
 
 Anthropic verifiedTrending
@@ -252,14 +260,14 @@ Free biomedical research and regulatory intelligence: FDA guidance, warning lett
 
 Add Arca FDA, Trials & PubMed in Claude (opens in new tab)
 
-### [Hertz Car Rental](https://www.claude.com/marketplace/connectors/hertz-car-rental)
+### [Zoho Invoice](https://www.claude.com/marketplace/connectors/zohoinvoice)
 
 Anthropic verifiedTrending
 
-Book Hertz rental cars
+Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billing data using natural language.
 
 
-Add Hertz Car Rental in Claude (opens in new tab)
+Add Zoho Invoice in Claude (opens in new tab)
 
 ### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
 
@@ -281,7 +289,25 @@ Add Orla in Claude (opens in new tab)
 
 ## New connectors
 
-Show all 6
+Show all 8
+
+### [Concentriq LS](https://www.claude.com/marketplace/connectors/concentriq-ls)
+
+Anthropic verifiedNew
+
+Search, annotate, and get insights on your pathology images.
+
+
+Add Concentriq LS in Claude (opens in new tab)
+
+### [RailCore](https://www.claude.com/marketplace/connectors/railcore)
+
+Anthropic verifiedNew
+
+Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved trips and alerts.
+
+
+Add RailCore in Claude (opens in new tab)
 
 ### [Capital Group](https://www.claude.com/marketplace/connectors/capital-group)
 
@@ -339,7 +365,7 @@ Add Raindrop in Claude (opens in new tab)
 
 ## All connectors
 
-1245 connectors
+1260 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -368,15 +394,6 @@ Manage your schedule and coordinate meetings effortlessly
 
 Add Google Calendar in Claude (opens in new tab)
 
-### [Canva](https://www.claude.com/marketplace/connectors/canva)
-
-Anthropic verified
-
-Search, create, autofill, and export Canva designs
-
-
-Add Canva in Claude (opens in new tab)
-
 ### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
 
 Anthropic verified
@@ -385,6 +402,15 @@ Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
 
 
 Add Microsoft 365 in Claude (opens in new tab)
+
+### [Canva](https://www.claude.com/marketplace/connectors/canva)
+
+Anthropic verified
+
+Search, create, autofill, and export Canva designs
+
+
+Add Canva in Claude (opens in new tab)
 
 ### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
@@ -413,23 +439,14 @@ Send messages, create canvases, and fetch Slack data
 
 Add Slack in Claude (opens in new tab)
 
-### [Atlassian MCP](https://www.claude.com/marketplace/connectors/atlassian)
+### [Atlassian](https://www.claude.com/marketplace/connectors/atlassian)
 
 Anthropic verified
 
 Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
 
 
-Add Atlassian MCP in Claude (opens in new tab)
-
-### [Figma](https://www.claude.com/marketplace/connectors/figma)
-
-Anthropic verified
-
-Generate diagrams and better code from Figma context
-
-
-Add Figma in Claude (opens in new tab)
+Add Atlassian in Claude (opens in new tab)
 
 ### [Zoho Books](https://www.claude.com/marketplace/connectors/zohobooks)
 
@@ -439,6 +456,15 @@ Zoho Books MCP Server lets AI assistants access and manage accounting data using
 
 
 Add Zoho Books in Claude (opens in new tab)
+
+### [Figma](https://www.claude.com/marketplace/connectors/figma)
+
+Anthropic verified
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
 
 ### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
 
@@ -476,15 +502,6 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 Add Asana in Claude (opens in new tab)
 
-### [OpusClip](https://www.claude.com/marketplace/connectors/opusclip)
-
-Anthropic verified
-
-Turn long videos into viral short clips
-
-
-Add OpusClip in Claude (opens in new tab)
-
 ### [monday.com](https://www.claude.com/marketplace/connectors/monday)
 
 Anthropic verified
@@ -511,6 +528,15 @@ Build, manage, and analyze your Shopify store
 
 
 Add Shopify in Claude (opens in new tab)
+
+### [Zoho Invoice](https://www.claude.com/marketplace/connectors/zohoinvoice)
+
+Anthropic verifiedTrending
+
+Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billing data using natural language.
+
+
+Add Zoho Invoice in Claude (opens in new tab)
 
 ### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
 

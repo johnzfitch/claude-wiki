@@ -53,7 +53,7 @@ Anthropic notifies customers with active deployments for models with upcoming re
 
 To help identify usage of deprecated models, you can access an audit of your API usage. Follow these steps:
 
-1.  Go to the [Usage](../04-API-Reference/Other/playground.md) page in Claude Console.
+1.  Go to the [Usage](../04-API-Reference/Other/platform-claude-com-playground.md) page in Claude Console.
 2.  Click **Export**.
 3.  Review the downloaded CSV to see usage broken down by API key and model.
 

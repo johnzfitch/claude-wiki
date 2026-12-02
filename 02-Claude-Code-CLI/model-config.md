@@ -2,8 +2,8 @@
 title: "Model configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/model-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:47Z"
-last_modified: "Tue, 01 Dec 2026 04:43:52 GMT"
+fetched_at: "2026-12-02T06:25:15Z"
+last_modified: "Wed, 02 Dec 2026 05:07:40 GMT"
 tags: ["claude-code"]
 ---
 
@@ -86,15 +86,17 @@ On the Anthropic API, a Fable model appears in the `/model` picker unless [`avai
 
 #### [](#fable-and-usage-credits)Fable and usage credits
 
-Depending on your plan and seat tier, Fable usage can bill to [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) instead of drawing on your plan’s included limits. When it does, the `/model` picker shows “Requires usage credits” on the Fable row. To manage usage credits, see [Add usage credits to your subscription](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription). In interactive sessions, Claude Code can show a Fable usage-credits consent prompt. You can continue on Fable using usage credits or switch to your default model. You can also dismiss the prompt:
+Depending on your plan and seat tier, Fable usage can bill to [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) instead of drawing on your plan’s included limits. When it does, the `/model` picker shows “Requires usage credits” on the Fable row. To manage usage credits, see [Add usage credits to your subscription](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription). In interactive sessions, Claude Code can show a Fable usage-credits consent prompt. You can continue on Fable using usage credits or switch to your default model. You can also dismiss the prompt:
 
 - When you select a Fable model with `/model`, you keep your current model.
 - Mid-session, Claude Code either [ends the turn](errors.md#the-prompt-to-confirm-went-unanswered) or continues it on your default model.
 
 When you’re signed in with `/login` and continue on Fable at the terminal or in VS Code, Claude Code saves that choice for later sessions. With [Remote Control](remote-control.md) connected in an interactive terminal session, you can also answer the mid-session prompt on your device, and that answer lasts for that session. Answering on your device requires Claude Code v2.1.323 or later. The mid-session prompt waits until you answer. It can instead close at the [`dialogExpiry`](settings-reference.md#dialogexpiry) deadline, five minutes by default, in these sessions:
 
-- **Remote Control connected, or a [split-pane teammate](../09-Agents-Patterns/agent-teams.md#choose-a-display-mode)**: press the right arrow key at the terminal to cancel the deadline.
-- **[Background session](../09-Agents-Patterns/agent-view.md), or an [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) application such as VS Code**: answer before the deadline, even with Remote Control connected.
+- A session with Remote Control connected
+- A [split-pane teammate](../09-Agents-Patterns/agent-teams.md#choose-a-display-mode) session
+- A [background session](../09-Agents-Patterns/agent-view.md)
+- A session in an [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) application such as VS Code
 
 If the deadline passes, Claude Code ends the turn without sending the request and keeps your model. The prompt returns with your next message on Fable. If you send a message while the prompt is open, the turn can end the same way. In [non-interactive mode](headless.md) with the `-p` flag, and in an Agent SDK application that doesn’t show the prompt, Claude Code never asks for consent. When a Fable request there would bill to usage credits, Claude Code bills it without asking.
 
@@ -271,14 +273,12 @@ Every surface enforces the allowlist it receives. Which delivery mechanism reach
 
 #### [](#when-the-allowlist-limits-cowork)When the allowlist limits Cowork
 
-On Team plans, claude.ai applies a non-empty `availableModels` list from your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) to Cowork. On Enterprise plans, it does the same until Anthropic turns this off for your organization. With the list applied:
+On Team plans, claude.ai applies a non-empty `availableModels` list from your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) to Cowork. On an Enterprise plan, you can’t use the list to limit members’ Cowork sessions or their conversations in the [new unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization). claude.ai stopped applying it to them on November 30, 2026. Claude Code outside Cowork still follows the list. To keep a model out of Cowork and those conversations on an Enterprise plan, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models), which sets [organization model restrictions](#organization-model-restrictions). The Models page has no switch for Haiku models or for a model that isn’t generally available. You can’t disable a model there for one product alone, so members lose it in Claude Code and chat as well as Cowork. On a Team plan, members meet the list in Cowork’s picker and in sessions that run remotely:
 
 - **Model picker**: Cowork’s picker normally hides or greys out the models outside the list, wherever the session runs
 - **Remote Cowork sessions**: the server also checks the model a user picks, and rejects one outside the list
-- **Unified conversations**: a conversation in the [new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md) isn’t checked until it runs in a remote Cowork session, for example to run code or work with files. One that moves there on a model outside the list normally switches to a listed model with no notice. There, a pick outside the list fails, normally with a message starting `Your organization's settings don't allow this model here`.
+- **Unified conversations**: a conversation in the new unified Claude experience isn’t checked until it runs in a remote Cowork session, for example to run code or work with files. One that moves there on a model outside the list normally switches to a listed model with no notice. There, a pick outside the list fails, normally with a message starting `Your organization's settings don't allow this model here`.
 - **Sessions on the user’s machine**: the list isn’t enforced beyond the picker. [Where and when a policy applies](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies) covers which device policy reaches those sessions.
-
-After Anthropic turns this off, claude.ai doesn’t apply the list to members’ Cowork sessions or unified conversations. Claude Code outside Cowork still follows it. Models outside the list can then appear in Cowork’s picker, and a member whose default model in Cowork is outside the list can start on it without picking it. A scheduled Cowork task saved on such a model can run on it. On an Enterprise plan, don’t count on the list to keep a model out of Cowork or unified conversations. No setting shows whether Anthropic has turned this off. For any model but Haiku, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models), which sets [organization model restrictions](#organization-model-restrictions). You can’t disable a model there for one product alone, so members lose it in Claude Code and chat as well as Cowork.
 
 ### [](#default-model-behavior)Default model behavior
 
@@ -650,12 +650,12 @@ You can’t turn thinking off on Opus 5.5, Sonnet 5.5, Haiku 5.5, or the Fable m
 
 ### [](#extended-context)Extended context
 
-Long sessions with large codebases can use a [1 million token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-window-sizes-by-model). Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.6 and later, and Sonnet 4.6 support it. Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later run with the 1M window by default, with no `[1m]` suffix needed. That includes sessions on Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, and [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions. To run them with a 200K window instead, see [Turn off 1M context](#turn-off-1m-context). Opus 4.6 and Sonnet 4.6 reach 1M only through their `[1m]` variant, and access to that variant depends on your plan. On Max, Ultra, Team, and Enterprise plans, including both Team Standard and Team Premium seats, Opus 4.6 with 1M context is included with your subscription. Sonnet 4.6 with 1M context requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) on every subscription plan, including Max and Ultra.
+Long sessions with large codebases can use a [1 million token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-window-sizes-by-model). Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.6 and later, and Sonnet 4.6 support it. Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later run with the 1M window by default, with no `[1m]` suffix needed. That includes sessions on Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, and [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions. To run them with a 200K window instead, see [Turn off 1M context](#turn-off-1m-context). Opus 4.6 and Sonnet 4.6 reach 1M only through their `[1m]` variant, and access to that variant depends on your plan. On Max, Ultra, Team, and Enterprise plans, including both Team Standard and Team Premium seats, Opus 4.6 with 1M context is included with your subscription. Sonnet 4.6 with 1M context requires [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) on every subscription plan, including Max and Ultra.
 
 | Plan | Opus 4.6 with 1M context | Sonnet 4.6 with 1M context |
 |----|----|----|
-| Max, Ultra, Team, and Enterprise | Included with subscription | Requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
-| Pro | Requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) | Requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
+| Max, Ultra, Team, and Enterprise | Included with subscription | Requires [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
+| Pro | Requires [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) | Requires [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
 | API and pay-as-you-go | Full access | Full access |
 
 Claude Code checks these plan requirements only when it connects to the Anthropic API directly. If you point `ANTHROPIC_BASE_URL` at an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md#subscriptions-and-gateways) and your saved claude.ai login stays the active credential, Claude Code doesn’t check your plan’s usage credits. The `[1m]` options stay available in `/model`, and the gateway decides whether the request succeeds. Before v2.1.229, Claude Code rejected `/model sonnet[1m]` in that configuration when it couldn’t confirm usage credits on the account. On the Anthropic API, the 1M context window uses standard model pricing with no premium for tokens beyond 200K, except on Haiku 5.5, which [costs more on prompts longer than 100K tokens](#haiku-5-5-context-window-and-pricing). For plans where extended context is included with your subscription, usage remains covered by your subscription. For plans that access extended context through usage credits, tokens are billed to usage credits.
@@ -686,7 +686,7 @@ To keep sessions at a 200K window, set `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` in you
 
 #### [](#haiku-5-5-context-window-and-pricing)Haiku 5.5 context window and pricing
 
-On the Anthropic API, Haiku 5.5 runs with the 1M context window on every plan, with no `[1m]` suffix to select. Its model ID is `claude-haiku-5-5`. To use it, run `/model claude-haiku-5-5` in a session, or start Claude Code from your shell with `claude --model claude-haiku-5-5`. A Haiku 5.5 request costs more per token when its prompt is longer than 100K tokens. See [Anthropic pricing](../17-Billing-Plans/about-claude-pricing.md) for both rates. Sessions auto-compact at about 967K tokens by default. To compact earlier, [set a smaller auto-compact window](#set-the-auto-compact-window) for the model.
+On the Anthropic API, Haiku 5.5 runs with the 1M context window on every plan, with no `[1m]` suffix to select. Its model ID is `claude-haiku-5-5`. To use it, run `/model claude-haiku-5-5` in a session, or start Claude Code from your shell with `claude --model claude-haiku-5-5`. A Haiku 5.5 request costs more per token when its prompt is longer than 100K tokens. See [Anthropic pricing](../17-Billing-Plans/about-claude-pricing.md) for both rates. By default, a Haiku 5.5 session compacts [near 400K tokens](#compaction-near-400k-on-a-1m-model), or [later in some cases](#sessions-that-run-past-400k-on-auto). To compact earlier, [set a smaller auto-compact window](#set-the-auto-compact-window) for the model.
 
 ## [](#context-window-and-auto-compaction)Context window and auto-compaction
 
@@ -730,11 +730,53 @@ If you don’t set an auto-compact window, Claude Code compacts when the convers
 
 - Sonnet 4.6 and Opus 4.6 without [extended context](#extended-context) compact at the 200K boundary
 - When you set [`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`](env-vars.md), models with a native 1M window, such as Sonnet 5 and the Fable models, compact at the 200K boundary
-- Models running with a native 1M window compact before the window fills, at about 967K tokens by default. These include the Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later. Behind a custom `ANTHROPIC_BASE_URL`, see [the context window behind a gateway](#context-window-behind-a-gateway)
+- Current models with a native 1M window compact [near 400K tokens](#compaction-near-400k-on-a-1m-model) by default or [later in some cases](#sessions-that-run-past-400k-on-auto). These models include the Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later. Behind a custom `ANTHROPIC_BASE_URL`, see [the context window behind a gateway](#context-window-behind-a-gateway)
 - Sessions on a model ID Claude Code doesn’t recognize, such as an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) alias, compact at the context window Claude Code assumes for the ID; see [Correct the window for a gateway or custom model ID](#correct-the-window-for-a-gateway-or-custom-model-id)
-- [Cloud sessions](claude-code-on-the-web.md#manage-context) on most models compact before these thresholds
+- [Cloud sessions](claude-code-on-the-web.md#manage-context) can compact before these thresholds
 
 See the [`idleCompaction`](settings-reference.md#idlecompaction) setting for when Claude Code also compacts a conversation you leave idle.
+
+#### [](#compaction-near-400k-on-a-1m-model)Compaction near 400K on a 1M model
+
+By default, your session uses `auto`, an auto-compact window that Anthropic tunes per model for the best cost and performance. On [current models with a native 1M context window](#default-auto-compact-thresholds), `auto` is 400K, so your session compacts near 400K tokens, or [later in some cases](#sessions-that-run-past-400k-on-auto). Your later requests are smaller when compaction runs sooner, so long sessions use fewer tokens. A notice like this one means your session is on `auto` at 400K:
+
+```python
+This session is on auto, which now autocompacts near 400k tokens instead of 1m to lower the cost of long sessions. To opt out, run /autocompact 1m.
+```
+
+On `auto` at 400K, compaction runs at about 367K tokens. The [status line’s](statusline.md#context-window-fields) `used_percentage` then reads about 37%, because it counts against the full 1M. `auto` is the recommended setting, so you can keep working as you are. To use the full 1M, set the window yourself:
+
+- **Use the full 1M on the current model**: run `/autocompact 1M` in your session. On your own machine, the size is saved for later sessions on that model version, and compaction runs at about 967K tokens.
+- **Keep 1M for your organization**: in [managed settings](../13-Enterprise-Admin/managed-settings.md), add a [`modelSettings`](settings-reference.md#modelsettings) entry for each 1M model version, such as `"claude-opus-5-5": { "autoCompactWindow": 1000000 }`. The managed entry replaces the size a developer saved for that model. A developer can still override it with `--autocompact` or `CLAUDE_CODE_AUTO_COMPACT_WINDOW`. If a computer that runs the Desktop app has no managed settings yet, also set [`parentSettingsBehavior`](settings-reference.md#parentsettingsbehavior) to `"merge"` so [Desktop’s own policy](../13-Enterprise-Admin/managed-settings.md#let-an-embedding-host-add-policy) still applies. If Desktop users on Windows work in WSL, also [allow WSL sessions](../13-Enterprise-Admin/admin-setup.md#wsl-sessions-in-claude-code-desktop), which Desktop turns off on managed devices.
+- **Use the full 1M in cloud sessions**: run `/autocompact 1M` for the current [cloud session](claude-code-on-the-web.md#manage-context). For later sessions on one repository, commit the same `modelSettings` entry to its `.claude/settings.json`. Or add `CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000` to your cloud environment’s [variables](cloud-environments.md#set-environment-variables), which applies to every model. A [project’s threads](claude-projects.md#choose-models-and-let-claude-manage-context) keep their own window.
+- **Set a size for every model or in scripts**: see [Set the auto-compact window](#set-the-auto-compact-window).
+
+A conversation you leave idle can still compact below the size you set. To prevent that, turn off [idle compaction](settings-reference.md#idlecompaction). To check your session’s auto-compact window, run `/autocompact` with no value. In a resumed conversation, wait for a reply from Claude first. Check again after you switch to a newer model, because Anthropic continues to evaluate `auto` for future models and can set a different window.
+
+#### [](#answer-the-one-time-400k-prompt)Answer the one-time 400K prompt
+
+If you see a prompt titled **Autocompact now defaults to 400k tokens**, choose which of your native 1M models use [`auto` at 400K](#compaction-near-400k-on-a-1m-model):
+
+| If you choose | What happens to those models |
+|:---|:---|
+| **Apply (all models)** | They move to `auto`, and you lose the sizes you saved for them |
+| **Apply** for the current model only | That model moves to `auto`. The others keep their saved size, or get 1M saved if they were on `auto`. |
+| **Keep** | Your saved sizes stay, and models in your `/model` picker that were on `auto` get 1M saved. When you switch to a model version released later, you have no saved size for it. |
+
+If you close the prompt, no setting changes, so models on `auto` compact near 400K. In a cloud session, your answer lasts for that session. To change your answer later, run `/autocompact 1M` or `/autocompact auto` for the model you’re using.
+
+#### [](#sessions-that-run-past-400k-on-auto)Sessions that run past 400K by default
+
+In cases such as these, your session’s auto-compact window on a current native 1M model is larger than 400K, so the session can run past 400K tokens before it compacts:
+
+| Case | Auto-compact window your session uses |
+|:---|:---|
+| You send more than about 180K tokens of system prompt, tools, and instruction files with each request | Raised for that conversation |
+| You start the session by resuming a conversation that’s already past 400K tokens, such as with `claude --resume` | 1M until the conversation compacts |
+| You run a [Desktop scheduled task](../16-Mobile-Desktop/desktop-scheduled-tasks.md), a [cloud scheduled task](code-claude-com-web-scheduled-tasks.md), or a session in a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) | 1M |
+| You run a Claude Code version before v2.1.334. For a local Desktop session, check the [Code tab’s Claude Code version](../16-Mobile-Desktop/desktop.md#claude-code-version-in-the-code-tab), which can differ from your terminal’s. | 1M |
+
+To compact sooner, update Claude Code if you run an older version, or [set a smaller window](#set-the-auto-compact-window). If you see the notice `Raised this conversation's auto-compact window`, use fewer tools or shorter instruction files instead, because a smaller window can refill right after each compaction. In a terminal session, run `/autocompact` to see the raised size.
 
 ### [](#correct-the-window-for-a-gateway-or-custom-model-id)Correct the window for a gateway or custom model ID
 
@@ -813,8 +855,8 @@ On Amazon Bedrock and Google Cloud’s Agent Platform, a user who starts the ses
 
 Set the model environment variables to specific version IDs as part of your initial setup. Pinning lets you control when your users move to a new model.If you use [Google Cloud’s Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-4-5), [Microsoft Foundry, Claude Platform on AWS, or Claude Models on Google Cloud (Anthropic managed)](../20-Models/about-claude-model-deprecations.md), move off Sonnet 4.5. The model’s retirement date on these platforms is November 30, 2026, so update your configuration:
 
-- **On any Claude Code version**: replace Sonnet 4.5 wherever your configuration names it, such as `ANTHROPIC_DEFAULT_SONNET_MODEL`, `ANTHROPIC_MODEL`, `--model`, or `availableModels`.
-- **Before Claude Code v2.1.332, on Agent Platform or Microsoft Foundry**: the `sonnet` alias resolves to Sonnet 4.5, and so does the default model on Microsoft Foundry. Set `ANTHROPIC_DEFAULT_SONNET_MODEL` to a newer model such as `claude-sonnet-5`, or on Microsoft Foundry to your deployment’s name. Set `ANTHROPIC_DEFAULT_OPUS_MODEL` too, or the default model on Agent Platform can become the Sonnet model you set.
+- **On any Claude Code version**: replace Sonnet 4.5 wherever your configuration names it, such as in the `ANTHROPIC_DEFAULT_SONNET_MODEL` or `ANTHROPIC_MODEL` environment variable, the `--model` flag, or the `availableModels` allowlist.
+- **Before Claude Code v2.1.332, on Agent Platform or Microsoft Foundry**: the `sonnet` alias resolves to Sonnet 4.5, and so does the default model on Microsoft Foundry. Set the `ANTHROPIC_DEFAULT_SONNET_MODEL` environment variable to a newer model such as `claude-sonnet-5`, or on Microsoft Foundry to the newer model’s deployment name. Set the `ANTHROPIC_DEFAULT_OPUS_MODEL` environment variable too, or the default model on Agent Platform can become the Sonnet model you set.
   - If an enforced `availableModels` list has `sonnet` and no Opus, put the newer model’s ID there in its place.
 
 After Sonnet 4.5 retires on your platform, requests to it stop working, including background tasks.

@@ -2,7 +2,7 @@
 title: "I use Claude in Amazon Bedrock. Who do I contact for customer support inquiries? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/7996921-i-use-claude-in-amazon-bedrock-who-do-i-contact-for-customer-support-inquiries"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-01T06:26:58Z"
+fetched_at: "2026-12-02T06:26:27Z"
 tags: ["api", "bedrock"]
 ---
 

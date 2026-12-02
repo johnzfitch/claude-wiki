@@ -2,8 +2,8 @@
 title: "What PR Steward can access - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-security"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-24T06:25:18Z"
-last_modified: "Mon, 23 Nov 2026 23:07:40 GMT"
+fetched_at: "2026-12-02T06:25:16Z"
+last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
 tags: ["claude-code"]
 ---
 
@@ -71,7 +71,7 @@ Anthropic’s service refuses these requests from a PR Steward session that acts
 
 ### [](#requests-left-to-github’s-branch-rules)Requests left to GitHub’s branch rules
 
-Anthropic’s service allows requests such as these. GitHub’s branch rules control them, on the branches that have rules:
+Anthropic’s service allows requests such as these. You control them with GitHub’s branch rules, on the branches that have rules:
 
 - **Merging, turning on auto-merge, and force-pushing**: before GitHub’s branch rules apply, two checks run on the commands that Claude runs
 - **Pushing to a branch other than the pull request’s**: a session can push to any branch in that repository that GitHub lets the Claude GitHub App push to

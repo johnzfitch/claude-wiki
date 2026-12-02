@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:31Z"
-last_modified: "Tue, 01 Dec 2026 04:42:24 GMT"
+fetched_at: "2026-12-02T06:24:35Z"
+last_modified: "Wed, 02 Dec 2026 05:07:12 GMT"
 tags: ["claude-code"]
 ---
 
@@ -170,7 +170,7 @@ A reusable instruction you invoke by typing `/name` in the prompt. Built-in comm
 
 ### [](#compaction)Compaction
 
-Automatic summarization of your conversation when the [context window](#context-window) approaches its limit. Project-root CLAUDE.md and auto memory survive compaction, but instructions given only in conversation may not. Run `/compact` to trigger manually, optionally with a focus like `/compact focus on the API changes`. Learn more: [What survives compaction](context-window.md#what-survives-compaction) · [When context fills up](how-claude-code-works.md#when-context-fills-up) · [When Claude Code compacts a conversation you leave idle](settings-reference.md#idlecompaction)
+Automatic summarization of your conversation when it approaches the [auto-compact window](model-config.md#context-window-and-auto-compaction). Project-root CLAUDE.md and auto memory survive compaction, but instructions given only in conversation may not. Run `/compact` to trigger manually, optionally with a focus like `/compact focus on the API changes`. Learn more: [What survives compaction](context-window.md#what-survives-compaction) · [When context fills up](how-claude-code-works.md#when-context-fills-up) · [When Claude Code compacts a conversation you leave idle](settings-reference.md#idlecompaction)
 
 ### [](#connector)Connector
 
@@ -300,7 +300,7 @@ A `SKILL.md` file containing instructions, knowledge, or a workflow that Claude 
 
 ### [](#subagent)Subagent
 
-A specialized AI assistant that runs in its own context window with a custom system prompt, specific tool access, and independent permissions. It works on a delegated task and returns a summary to the main conversation. Use subagents to keep large explorations out of your primary context or to run parallel research. A subagent stays inside the session that spawned it. To pass findings between separate sessions you run yourself, use [cross-session messaging](cross-session-messaging.md). Built-in subagents include Explore, Plan, and general-purpose. Learn more: [Create custom subagents](../09-Agents-Patterns/sub-agents.md)
+A specialized AI assistant that runs in its own context window with a custom system prompt, specific tool access, and your permission rules. It works on a delegated task and returns a summary to the main conversation. Use subagents to keep large explorations out of your primary context or run parallel research. A subagent stays inside the session that spawned it. To pass findings between separate sessions, use [cross-session messaging](cross-session-messaging.md). Built-in subagents include Explore, Plan, and general-purpose. Learn more: [Create custom subagents](../09-Agents-Patterns/sub-agents.md)
 
 ### [](#surface)Surface
 

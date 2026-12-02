@@ -2,7 +2,7 @@
 title: "Expanding the Cyber Verification Program \\ Anthropic"
 source_url: "https://www.anthropic.com/news/cyber-verification-program"
 category: "19-Reference"
-fetched_at: "2026-11-19T06:23:51Z"
+fetched_at: "2026-12-02T06:26:40Z"
 tags: ["news-research"]
 ---
 
@@ -90,7 +90,7 @@ The changes we’re making to our Cyber Verification Program today are intended 
 
 ## Apply for access
 
-Interested organizations can [apply to CVP here](https://portal.anthropic.com/programs/cvp). As part of the application process, we will verify all applicants and request proof of the required security controls for the relevant access tier. Existing CVP members will keep their current settings for previous models and will be automatically evaluated for access to Claude Opus 5.5, Claude Sonnet 5.5, and Claude Mythos 5.1 through the updated program. Admins will need to assign access to specific workspaces by following [these steps](https://support.claude.com/en/articles/16764810-assign-a-program-to-workspaces-in-claude-console).
+Interested organizations can [apply to CVP here](https://portal.anthropic.com/programs/cvp). As part of the application process, we will verify all applicants and request proof of the required security controls for the relevant access tier. Existing CVP members will keep their current settings for previous models and will be automatically evaluated for access to Claude Opus 5.5, Claude Sonnet 5.5, and Claude Mythos 5.1 through the updated program. Admins will need to assign access to specific workspaces by following [these steps](../21-Account-Support/assign-a-program-to-workspaces-in-claude-console.md).
 
 CVP is available on the Claude Platform, Google Cloud’s Vertex AI, and Microsoft Foundry. CVP is only available on Amazon Bedrock for customers eligible for [Enterprise Frontier Safeguards](enterprise-frontier-safeguards.md).
 

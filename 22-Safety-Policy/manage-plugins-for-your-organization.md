@@ -2,13 +2,11 @@
 title: "Manage plugins for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-01T06:26:05Z"
+fetched_at: "2026-12-02T06:26:00Z"
 tags: ["plugins", "safety"]
 ---
 
 # Manage plugins for your organization
-
-Updated today
 
 
 Plugin marketplaces let Team and Enterprise plan owners distribute curated plugins to everyone in their organization. You create a marketplace, add plugins to it, and control exactly which plugins your team members can see and use. Plugins you distribute appear in chat (on the web and the Chat tab in Claude Desktop), in Claude Cowork, and in Claude Code sessions where members sign in with the same Claude account.

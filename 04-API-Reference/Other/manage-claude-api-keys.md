@@ -49,7 +49,7 @@ A personal or service account key is scoped to one workspace or to the organizat
 
 ## Key expiration
 
-You choose a key’s expiration when you create it on the [API keys](playground.md) page (`platform.claude.com/settings/keys`) in the Claude Console, and you can’t change the expiration afterward. The choices are:
+You choose a key’s expiration when you create it on the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`) in the Claude Console, and you can’t change the expiration afterward. The choices are:
 
 - A preset: 3 hours, 1 day, 7 days, or 30 days
 - A custom date and time
@@ -80,7 +80,7 @@ An organization admin can turn off key creation on the [Security](https://platfo
 
 If you can’t create the key you need, what to do depends on why:
 
-- **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](playground.md) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, set **Scope** to that workspace.
+- **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](platform-claude-com-playground.md) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, set **Scope** to that workspace.
 - **Create key is missing or disabled, or the Console says you don’t have permission:** Ask an organization admin. They can change your role, change the key creation settings, or create a service account key for your workload.
 
 ## Create and use a key
@@ -146,7 +146,7 @@ Whether a request names a workspace depends on the key’s scope:
 
 To find a workspace’s ID, use either of these:
 
-- The **ID** column on the [Workspaces](playground.md) page in the Claude Console. The page lists the default workspace too.
+- The **ID** column on the [Workspaces](platform-claude-com-playground.md) page in the Claude Console. The page lists the default workspace too.
 - [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the Admin API. It includes the default workspace only when you pass `include_default=true`.
 
 The following samples set the header on one request. With the SDK, you can also set it once for every request from a client:
@@ -217,7 +217,7 @@ The header itself can also cause an error:
 
 ## Keep a key safe
 
-Store API keys in a secrets manager, rotate them on a schedule, and disable or delete any key you think has leaked. The [API keys](playground.md) page in the Claude Console has two ways to stop a key:
+Store API keys in a secrets manager, rotate them on a schedule, and disable or delete any key you think has leaked. The [API keys](platform-claude-com-playground.md) page in the Claude Console has two ways to stop a key:
 
 - **Disable** can be undone: **Re-enable** turns the key back on. You can’t re-enable a key while **Allow creating new API keys** is turned off (see [Who can create which key](#who-can-create-which-key)).
 - **Delete** is permanent.
@@ -243,13 +243,13 @@ To replace a workspace key with a personal or service account key:
 1.  **Decide the key type.** This page’s [Key types](#key-types) section says which to use.
 2.  **Create the new key.** Scope it to the old key’s workspace unless the integration needs more than one workspace. For a service account key, ask an organization admin to create it.
 3.  **Deploy the new key.** Replace the old key wherever the integration reads it, usually the `ANTHROPIC_API_KEY` environment variable or a secrets manager entry. For a key scoped to the organization, also send the `anthropic-workspace-id` header (see [Select a workspace](#select-a-workspace)).
-4.  **Retire the old key.** Disable the workspace key on the [API keys](playground.md) page in the Claude Console. Confirm that requests still succeed, then delete it.
+4.  **Retire the old key.** Disable the workspace key on the [API keys](platform-claude-com-playground.md) page in the Claude Console. Confirm that requests still succeed, then delete it.
 
 ## Manage keys with the Admin API
 
 Organization admins who automate key management can use the endpoints in the [Admin API reference](../Endpoints/organization.md), such as [List API Keys](../Endpoints/organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [Retrieve API Key](../Endpoints/organization-api-keys-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. For the credentials these endpoints accept, see [Admin API authentication](manage-claude-admin-api.md#authentication). To get a Console Admin API key, see [Create a key for a Claude Console organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-console-organization).
 
-These endpoints return a partly hidden hint of a key’s secret, never the secret itself. To get a key, create one on the [API keys](playground.md) page in the Claude Console.
+These endpoints return a partly hidden hint of a key’s secret, never the secret itself. To get a key, create one on the [API keys](platform-claude-com-playground.md) page in the Claude Console.
 
 ## Special cases
 

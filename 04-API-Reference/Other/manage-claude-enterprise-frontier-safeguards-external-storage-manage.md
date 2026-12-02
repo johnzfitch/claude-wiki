@@ -2,7 +2,7 @@
 title: "Manage customer-owned storage - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:32:01Z"
+fetched_at: "2026-12-02T06:25:46Z"
 tags: ["api", "rag"]
 ---
 
@@ -38,7 +38,7 @@ Use this page after a workspace uses [customer-owned storage](manage-claude-ente
 
 ## Bucket statuses
 
-Find each bucket’s status under **Storage destinations** on the [Data retention](playground.md) page in the Claude Console, with **Organization** selected at the top:
+Find each bucket’s status under **Storage destinations** on the [Data retention](platform-claude-com-playground.md) page in the Claude Console, with **Organization** selected at the top:
 
 | Status | Meaning |
 |:---|:---|
@@ -138,7 +138,7 @@ How you restore your bucket depends on what changed:
 
 If your roles have fixed names, such as `anthropic-efs-ingest`, restore that same setup, as this list describes. Don’t move it to a different setup file. For reference, use the file you deployed.
 
-See [If your Cloud Storage bucket stops working](manage-claude-enterprise-frontier-safeguards-external-storage.md#gcs-if-your-bucket-stops-working).
+See [If your Cloud Storage bucket stops working](manage-claude-enterprise-frontier-safeguards-external-storage.md#gcs-if-your-bucket-stops-working). To get your bucket’s status, see [Check your bucket’s status](manage-claude-enterprise-frontier-safeguards-external-storage.md#gcs-api-check).
 
 ## Change or stop using your bucket
 
@@ -173,7 +173,7 @@ To stop using your bucket, take it off each workspace first, and remove Anthropi
 
     ### Take your bucket off each workspace
 
-    On the workspace’s [Data retention](playground.md) page, select a card other than **Enterprise Frontier Safeguards**, and save. By default, the **Anthropic managed** card turns [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) back on. The [Glossary](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) describes each card.
+    On the workspace’s [Data retention](platform-claude-com-playground.md) page, select a card other than **Enterprise Frontier Safeguards**, and save. By default, the **Anthropic managed** card turns [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) back on. The [Glossary](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) describes each card.
 
     To stop only Transcripts and Safety Cases, select **Not copied to your storage** under **Safety Case and Transcript storage** instead. If the bucket still receives Sealed Safety Data, don’t follow the rest of these steps.
 
@@ -355,7 +355,7 @@ Before you delete it, do the following:
 
 Deleting a storage destination removes nothing from your bucket. Transcripts, Safety Cases, and your team’s responses can still be there, and anyone with access to the bucket and its key can read them. Empty the bucket, including earlier file versions, before anyone uses it for customer-owned storage again.
 
-Under **Storage destinations** on the [Data retention](playground.md) page, select **Delete** in the row’s menu. If the Claude Console refuses the delete, its message says why. If the row is still listed after a few minutes, select **Finish deleting** in its menu. If it’s still listed after an hour, contact your Anthropic account team. Once the row has gone, follow the last step of [Stop using your bucket](#stop-using-your-bucket) to remove Anthropic’s access. You can then delete your bucket.
+Under **Storage destinations** on the [Data retention](platform-claude-com-playground.md) page, select **Delete** in the row’s menu. If the Claude Console refuses the delete, its message says why. If the row is still listed after a few minutes, select **Finish deleting** in its menu. If it’s still listed after an hour, contact your Anthropic account team. Once the row has gone, follow the last step of [Stop using your bucket](#stop-using-your-bucket) to remove Anthropic’s access. You can then delete your bucket.
 
 Send the delete request, as [Stop using your bucket](#api-stop) describes. It takes more than one call. Once it succeeds, [remove Anthropic’s access](#api-remove-access). You can then delete your bucket.
 
@@ -423,7 +423,15 @@ If the check still fails, or no other organization has used this AWS account, us
 
 [The attach request](manage-claude-enterprise-frontier-safeguards-external-storage.md#api-attach) can fail with the `already_registered` check too. If the check fails for `safeguards_storage`, the fix is the same. If the check fails for `transcripts_storage`, contact your Anthropic account team. If your roles have fixed names, an `already_registered` failure at attach can also mean that another organization has used this AWS account.
 
+If Anthropic refuses your bucket’s AWS account ID, bucket name, or region, the activate request returns a 400 error with no `error.details.error_code`. Its `message` says what to do.
+
 If the activate request or [the attach request](manage-claude-enterprise-frontier-safeguards-external-storage.md#api-attach) returns a 503 error with no `error.details.error_code`, Anthropic couldn’t run its check, so try again in a few minutes. If it keeps happening, tell your Anthropic account team.
+
+If a check fails, the request returns a 400 error with `error.details.error_code` set to `storage_verification_failed`. Do what each `message` in `error.details.failed_checks` says. If you apply again, wait 10 minutes. Then, send the request again. If a `message` says to create new External Storage, activate the new one instead. For common failures, see [If an apply or Test setup fails](manage-claude-enterprise-frontier-safeguards-external-storage.md#if-an-apply-fails) and [Update a bucket from an earlier setup file](manage-claude-enterprise-frontier-safeguards-external-storage.md#update-a-bucket).
+
+If Anthropic refuses your bucket’s region, project number, or bucket name, the request returns a 400 error with no `error.details.error_code`. Its `message` says what to do.
+
+If the request returns a 503 error with no `error.details.error_code`, Anthropic couldn’t run its check, so try again in a few minutes. If it keeps happening, tell your Anthropic account team.
 
 ### The attach request returns an error about Anthropic’s approval
 
@@ -442,7 +450,7 @@ The attach request can also return `approval_required`. To get Anthropic’s app
 
 The request returns a 400 error. A failed check changes nothing, so a `safeguards_storage` in the same request isn’t attached either. What to do depends on the error:
 
-- If `error.details.error_code` is `storage_verification_failed` and `error.details.failed_checks` holds one object whose `check` is `transcripts_support`, sending the request again doesn’t help. The object’s `message` says why. [Troubleshooting for customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md#troubleshooting) says what to do.
+- If `error.details.error_code` is `storage_verification_failed` and `error.details.failed_checks` holds one object whose `check` is `transcripts_support`, sending the request again doesn’t help. The object’s `message` says why. [Troubleshooting for customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md#troubleshooting) says what to do.do what the object’s `message` says, then send the request again.
 - If `check` is `already_registered`, or the error says that storage can’t be attached for transcripts yet, contact your Anthropic account team.
 - For any other check, fix what its `message` says and send the request again.
 
@@ -459,6 +467,12 @@ If your bucket’s default encryption key changed after you activated the bucket
 5.  Register your bucket again and activate it.
 
 Anthropic’s CloudFormation template and Terraform file set the roles up for one key and have no supported way to use another. For a setup with fixed role names, such as `anthropic-efs-ingest`, don’t register the same bucket again. Create a new bucket with the file from [Get your setup file](manage-claude-enterprise-frontier-safeguards-external-storage.md#get-the-setup-file).
+
+The setup file sets your bucket’s default key, so don’t change it. Each time you attach your bucket to a workspace, Anthropic checks that the default key is the one the bucket had when you activated it. If it isn’t, the attach request returns a 400 error with `error.details.error_code` set to `storage_verification_failed` and an `encryption` check in `error.details.failed_checks`.
+
+To set the key back, apply again from the same folder with the same values. Check that the plan destroys nothing. Then, send the attach request again. Objects written under the other key stay encrypted with it, so keep that key enabled.
+
+If you can’t set the key back or you want to use another key, contact your Anthropic account team. Do this before you register a new bucket with a new name and apply a new setup file from a new empty folder.
 
 ### Only some of a workspace request’s changes were saved
 

@@ -69,7 +69,7 @@ The examples use the Claude API. If you use one of the following cloud platforms
 
     ### Create a Claude Console account
 
-    [Sign up](playground.md) for a Claude Console account, or sign in to the one you have.
+    [Sign up](platform-claude-com-playground.md) for a Claude Console account, or sign in to the one you have.
 
 2.  2
 
@@ -148,7 +148,7 @@ The examples use the Claude API. If you use one of the following cloud platforms
 
     ### Create an API key
 
-    Create an [API key](playground.md) in the Claude Console.
+    Create an [API key](platform-claude-com-playground.md) in the Claude Console.
 
 2.  4
 

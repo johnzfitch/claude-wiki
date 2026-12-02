@@ -2,8 +2,8 @@
 title: "Deploy self-hosted environments to production - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-deploy"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-20T06:25:44Z"
-last_modified: "Fri, 20 Nov 2026 02:51:39 GMT"
+fetched_at: "2026-12-02T06:25:17Z"
+last_modified: "Wed, 02 Dec 2026 05:12:24 GMT"
 tags: ["claude-code", "docker", "enterprise", "git"]
 ---
 
@@ -234,7 +234,7 @@ RUN git config --system --add safe.directory '*'
 
 ### [](#use-the-anthropic-git-proxy)Use the Anthropic git proxy
 
-With the Anthropic git proxy, also called Anthropic-managed git, the runner image needs no SSH keys, credential helper, `.netrc`, or other git credentials for the session itself. Instead, the runner asks Anthropic to serve git for its sessions. For a user’s session that Anthropic serves, the runner’s clone and the session’s own fetches and pushes go through Anthropic, which uses the GitHub OAuth token stored for the session’s creator. [How Anthropic serves git for a session](#how-anthropic-serves-git-for-a-session) covers bot and agent sessions. The git proxy is off unless you [turn it on](#turn-the-anthropic-git-proxy-on). A runner that reaches your git host with its own credentials doesn’t need it, and its git works with any git host. In exchange, the git proxy limits what the runner supports and changes what it needs:
+With the Anthropic git proxy, also called Anthropic-managed git, the runner image needs no SSH keys, credential helper, `.netrc`, or other git credentials for the session itself. Instead, the runner asks Anthropic to serve git for its sessions. For a user’s session that Anthropic serves, the runner’s clone and the session’s own fetches and pushes go through Anthropic, which uses the GitHub OAuth token stored for the session’s creator. [How Anthropic serves git for a session](#how-anthropic-serves-git-for-a-session) covers bot and agent sessions. A runner that reaches your git host with its own credentials doesn’t need the git proxy, and its git works with any git host. In exchange, the git proxy limits what the runner supports and changes what it needs:
 
 - **github.com only**: Anthropic serves a session only when all of its repositories are on github.com, and the git proxy doesn’t support GitHub Enterprise Server yet. On a runner with the git proxy, a session with a repository on another git host [fails to start](#when-anthropic-doesnt-serve-a-session).
 - **Credentials for the session’s repositories only**: Anthropic supplies git credentials for the repositories that are part of the session, not for other repositories on the same git host. A private submodule, a dependency that your package manager fetches with git, or a plugin marketplace in another repository gets no credential from Anthropic. Ask the people who create sessions to [add every repository](../02-Claude-Code-CLI/web-quickstart.md#start-a-task) a session needs when they create it. Each run of a [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) is a session with the task’s repositories, so ask each task’s owner to [add every repository its runs need](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#edit-and-control-routines).
@@ -253,7 +253,7 @@ Keep git settings that aren’t secret, such as identity and `safe.directory`, i
 
 Before you start the runner with `--use-anthropic-git-proxy`, confirm that the runner host meets each of these requirements. The runner refuses to start when the capacity or git requirement is unmet:
 
-- **Claude Code v2.1.267 or later**: earlier versions accept the flag but don’t report the request for Anthropic to serve git or print the `Registering as opted in` line, so Anthropic doesn’t serve their sessions.
+- **Claude Code v2.1.267 or later**
 - **`--capacity 1`, the default**: each runner process handles one session at a time, so run more replicas for parallelism.
 - **Git 2.32 or later**: older git ignores the per-session git configuration that the runner sets up for the git proxy.
 
@@ -279,7 +279,7 @@ For a session that Anthropic serves, the runner’s clone and the session’s ow
 
 On a runner started with `--use-anthropic-git-proxy`, a session fails to start when Anthropic doesn’t serve its git. Look in the runner’s log for a git error that names an `api.anthropic.com` address containing `/git_proxy/`. For each session, a runner on Claude Code v2.1.267 or later also logs either a `[runner:session]` line containing `governed git ACTIVE` when Anthropic serves the session’s git, or one `[runner:warn]` line containing `the server withheld Anthropic-managed git for this session` when it doesn’t. Find the line you’re seeing among these cases:
 
-- **Neither `governed git ACTIVE` nor the `withheld` line**: if the runner is older than Claude Code v2.1.267, Anthropic doesn’t serve its sessions. Update the runner to v2.1.267 or later by following [Pin the version](#pin-the-version).
+- **Neither `governed git ACTIVE` nor the `withheld` line**: if the runner is older than Claude Code v2.1.267, update the runner by following [Pin the version](#pin-the-version).
 - **The `withheld` line**: Anthropic didn’t serve the session. A runner that worked with the git proxy before can fail this way with no change on your side.
   - **A repository isn’t on github.com**: a session with even one repository on another git host, such as GitHub Enterprise Server, isn’t served, including its github.com repositories. [Turn the Anthropic git proxy off](#turn-the-anthropic-git-proxy-off) for that environment’s runners.
   - **Every repository is on github.com**: report the failure to [your Anthropic account team](#report-an-issue) with the session ID from the `withheld` line. Anthropic records the reason on its side.
@@ -1035,3 +1035,9 @@ The session keeps the message pending, and a runner that can serve the session�
 - [Customize sessions](self-hosted-environments-configuration.md): wrapper scripts, lifecycle hooks, on-demand runners, MCP servers, and permissions
 - [Test end to end](self-hosted-environments-testing.md): verify a new runner image from CI before promoting it
 - [Reference](self-hosted-environments-reference.md): every CLI flag, environment variable, and metric
+
+
+Quickstart
+
+
+Customize sessions

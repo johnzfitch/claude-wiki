@@ -2,9 +2,11 @@
 title: "Claude for Life Sciences \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-for-life-sciences"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:21Z"
+fetched_at: "2026-12-02T06:26:47Z"
 tags: ["news-research", "search", "skills"]
 ---
+
+### 01Making Claude a better research partner
 
 # Claude for Life Sciences
 
@@ -16,32 +18,28 @@ tags: ["news-research", "search", "skills"]
 - [06Supporting the life sciences](#supporting-the-life-sciences)
 - [07Getting started](#getting-started)
 
-- Published
+Published  
+Oct 20, 2025
 
-  Oct 20, 2025
+[Product](product.md)
 
-- Category
+Topics  
+- [Life sciences](https://www.anthropic.com/search?topic=life-sciences)
+- [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
+- [Agent Skills](https://www.anthropic.com/search?topic=agent-skills)
+- [Discovery](https://www.anthropic.com/search?topic=discovery)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [Claude Sonnet](https://www.anthropic.com/search?topic=claude-sonnet)
 
-  [Product](product.md)
-
-- Topics
-
-  - [Life sciences](https://www.anthropic.com/search?topic=life-sciences)
-  - [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
-  - [Agent Skills](https://www.anthropic.com/search?topic=agent-skills)
-  - [Discovery](https://www.anthropic.com/search?topic=discovery)
-  - [Partnerships](https://www.anthropic.com/search?topic=partnerships)
-  - [Claude Sonnet](https://www.anthropic.com/search?topic=claude-sonnet)
-
-  See more...
+See more...
 
 Related articles
 
-- Product
+- Announcements
 
-  Jun 30, 2026
+  Oct 28, 2026
 
-  [Claude Science, an AI workbench for scientists, is now available](claude-science-ai-workbench.md)
+  [AI for Science expands to foundations and research institutions](ai-for-science-expands-foundations-research-institutions.md)
 
 [View more](https://www.anthropic.com/search?topic=life-sciences)
 
@@ -55,7 +53,7 @@ To do this, we’re rolling out [several improvements](../18-Industry-UseCases/l
 
 ## Making Claude a better research partner
 
-First, we’ve improved Claude’s underlying performance. Our most capable model, Claude Sonnet 4.5, is significantly better than previous models at a range of life sciences tasks. For example, on Protocol QA, a benchmark that tests the model’s understanding and facility with laboratory protocols, Sonnet 4.5 scores 0.83, against a human baseline of 0.79, and Sonnet 4’s performance of 0.74.^([1](#footnote-1)) Sonnet 4.5 shows a similar improvement on its predecessor on BixBench, an evaluation that measures its performance on bioinformatics tasks.
+First, we’ve improved Claude’s underlying performance. Our most capable model, Claude Sonnet 4.5, is significantly better than previous models at a range of life sciences tasks. For example, on Protocol QA, a benchmark that tests the model’s understanding and facility with laboratory protocols, Sonnet 4.5 scores 0.83, against a human baseline of 0.79, and Sonnet 4’s performance of 0.74.^([^1]) Sonnet 4.5 shows a similar improvement on its predecessor on BixBench, an evaluation that measures its performance on bioinformatics tasks.
 
 To make Claude more useful for scientific work, we’re now adding several [new connectors](../04-API-Reference/Other/partners-mcp.md) to scientific platforms, the ability to use Agent Skills, and life sciences-specific support in the form of a prompt library and dedicated support.
 
@@ -213,3 +211,5 @@ To learn more about Claude for Life Sciences or set up a demo with our team, see
 ## Footnotes
 
 01 Protocol QA score (multiple choice format) with 10 shot prompting. For more, see our [Sonnet 4.5 System Card](https://assets.anthropic.com/m/12f214efcc2f457a/original/Claude-Sonnet-4-5-System-Card.pdf), pages 132-133.[](#footnote-ref-1)
+
+[^1]:

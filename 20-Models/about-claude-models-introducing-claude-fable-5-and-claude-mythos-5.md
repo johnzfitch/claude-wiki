@@ -22,7 +22,7 @@ tags: ["models"]
 
 
 
-[Console](../04-API-Reference/Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fintroducing-claude-fable-5-and-claude-mythos-5)
+[Console](../04-API-Reference/Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmodels%2Ffable-5%2Fintroducing-claude-fable-5-and-claude-mythos-5)
 
 
 
@@ -58,7 +58,7 @@ Lifecycle and reference
 
 System prompts
 
-[](../04-API-Reference/Other/playground.md)
+[](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Console
 

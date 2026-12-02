@@ -2,7 +2,7 @@
 title: "Control project sharing for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9927533"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:43Z"
+fetched_at: "2026-12-02T06:26:19Z"
 tags: ["claude-ai"]
 ---
 

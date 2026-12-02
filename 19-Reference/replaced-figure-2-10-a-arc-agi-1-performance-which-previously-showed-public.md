@@ -2,7 +2,7 @@
 title: "●​ Replaced Figure 2.10.A (ARC-AGI-1 performance) which previously showed public"
 source_url: "https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:21Z"
+fetched_at: "2026-12-02T06:26:37Z"
 tags: ["news-research"]
 ---
 

@@ -347,7 +347,7 @@ Claude Sonnet 5.5 is now available on all platforms, including Amazon Web Servic
 - [Claude on AWS](../04-API-Reference/Other/partners-claude-on-aws.md)
 - [Google Cloud](../04-API-Reference/Other/partners-google-cloud.md)
 - [Microsoft Foundry](../04-API-Reference/Other/partners-microsoft-foundry.md)
-- [Console login](../04-API-Reference/Other/playground.md)
+- [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 ### Resources
 

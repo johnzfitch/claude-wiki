@@ -2,7 +2,7 @@
 title: "JAKALA Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jakala"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:26Z"
+fetched_at: "2026-12-02T06:26:54Z"
 tags: ["agents", "case-studies"]
 ---
 

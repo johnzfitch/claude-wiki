@@ -2,7 +2,7 @@
 title: "Monthly API credits for Max, Ultra, and Team plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:26:43Z"
+fetched_at: "2026-12-02T06:25:26Z"
 tags: ["api", "billing"]
 ---
 
@@ -41,7 +41,7 @@ Before you begin, you need:
 
   - **Team:** to be a Primary Owner or Owner
 
-- **In the Console organization:** the Owner, Admin, or Billing role. If you don't have a Console organization yet, you can create one during the claim flow or at **[platform.claude.com](../04-API-Reference/Other/playground.md)**.
+- **In the Console organization:** the Owner, Admin, or Billing role. If you don't have a Console organization yet, you can create one during the claim flow or at **[platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md)**.
 
 To claim your credit:
 

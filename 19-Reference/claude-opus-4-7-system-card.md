@@ -2,7 +2,7 @@
 title: "Claude Opus 4 7 System Card Bac05932B0"
 source_url: "https://www.anthropic.com/claude-opus-4-7-system-card"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:35Z"
+fetched_at: "2026-12-02T06:26:55Z"
 tags: ["news-research"]
 ---
 

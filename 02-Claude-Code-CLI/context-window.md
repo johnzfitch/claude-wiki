@@ -2,8 +2,8 @@
 title: "Explore the context window - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/context-window"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-17T06:24:28Z"
-last_modified: "Tue, 17 Nov 2026 03:13:49 GMT"
+fetched_at: "2026-12-02T06:25:15Z"
+last_modified: "Wed, 02 Dec 2026 05:09:15 GMT"
 tags: ["claude-code"]
 ---
 
@@ -85,15 +85,15 @@ Right after compaction, Claude Code re-reads up to five of the files Claude has 
 
 ## [](#when-your-context-fills-up)When your context fills up
 
-Claude Code compacts automatically as you approach the limit, so a full context window doesn’t end your session. The automatic pass works the same way as the `/compact` step in the timeline. See [When context fills up](how-claude-code-works.md#when-context-fills-up) for what it preserves. For when Claude Code also compacts a conversation you leave idle, see [idle compaction](settings-reference.md#idlecompaction). You can also act before the automatic pass runs:
+Claude Code compacts automatically as you approach the [auto-compact window](model-config.md#context-window-and-auto-compaction), so a long conversation doesn’t end your session. The automatic pass works the same way as the `/compact` step in the timeline. See [When context fills up](how-claude-code-works.md#when-context-fills-up) for what it preserves. For when Claude Code also compacts a conversation you leave idle, see [idle compaction](settings-reference.md#idlecompaction). You can also act before the automatic pass runs:
 
 - **Compact with a focus**: run `/compact` with instructions, like `/compact focus on the auth bug fix`, before starting a long new task. The summary keeps what you choose instead of what the automatic pass guesses is important.
 - **Compact part of the conversation**: run `/rewind`, select a message, and choose **Summarize from here** or **Summarize up to here**. See [Rewind and summarize](checkpointing.md#rewind-and-summarize) for what each option keeps and how to guide the summary.
-- **Compact earlier**: run [`/autocompact`](commands.md#all-commands) with a token count, like `/autocompact 500k`, to set how full the context window gets before the automatic pass runs. See [Set the auto-compact window](model-config.md#set-the-auto-compact-window) for accepted values and overrides.
+- **Compact earlier or later**: run [`/autocompact`](commands.md#all-commands) with a token count, like `/autocompact 500k`, to set how full the context window gets before the automatic pass runs. See [Set the auto-compact window](model-config.md#set-the-auto-compact-window) for accepted values and overrides.
 - **Clear between tasks**: run `/clear` when switching to unrelated work. Old conversation crowds out the files you need next and costs tokens on every message.
 - **Delegate large reads**: send research to a [subagent](../09-Agents-Patterns/sub-agents.md) so the file contents stay in its context window, not yours.
 
-If you need a larger window rather than a smaller conversation, Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.6 and later, and Sonnet 4.6 support a 1 million token context window. See [Extended context](model-config.md#extended-context) for availability by plan and how to select a `[1m]` model variant. Compaction works the same way at the larger limit. The point where automatic compaction runs depends on your model and configuration. See [Default auto-compact thresholds](model-config.md#default-auto-compact-thresholds) for the boundaries per model, and [Correct the window for a gateway or custom model ID](model-config.md#correct-the-window-for-a-gateway-or-custom-model-id) if Claude Code assumes the wrong window for your model ID, such as an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) alias.
+If you need a larger window rather than a smaller conversation, choose a model with a 1 million token context window. Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.6 and later, and Sonnet 4.6 support it. See [Extended context](model-config.md#extended-context) for availability by plan and how to select a `[1m]` model variant. To keep a session from compacting well before 1M, see [Compaction near 400K on a 1M model](model-config.md#compaction-near-400k-on-a-1m-model). The point where automatic compaction runs depends on your model and configuration. See [Default auto-compact thresholds](model-config.md#default-auto-compact-thresholds) for the boundaries per model, and [Correct the window for a gateway or custom model ID](model-config.md#correct-the-window-for-a-gateway-or-custom-model-id) if Claude Code assumes the wrong window for your model ID, such as an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) alias.
 
 ## [](#check-your-own-session)Check your own session
 
@@ -109,3 +109,9 @@ For deeper coverage of the features shown in the timeline, see these pages:
 - [Best practices](best-practices.md#keep-cost-and-context-down): keep sessions focused and costs down
 - [Prompt caching](prompt-caching.md): which actions invalidate the cached prefix
 - [Reduce token usage](../17-Billing-Plans/costs.md#reduce-token-usage): strategies for keeping context usage low
+
+
+Explore the .claude directory
+
+
+Prompt caching

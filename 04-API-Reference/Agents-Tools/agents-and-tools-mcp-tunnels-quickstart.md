@@ -31,7 +31,7 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 ## What you need
 
 - [Docker and Docker Compose](https://docs.docker.com/get-docker/) on a machine with outbound internet access.
-- A role in the [Claude Console](../Other/playground.md) that can manage MCP tunnels. See the [Console guide prerequisites](agents-and-tools-mcp-tunnels-console.md#prerequisites).
+- A role in the [Claude Console](../Other/platform-claude-com-playground.md) that can manage MCP tunnels. See the [Console guide prerequisites](agents-and-tools-mcp-tunnels-console.md#prerequisites).
 - [OpenSSL](https://openssl-library.org/source/) 1.1.1 or later. Preinstalled on macOS and most Linux distributions. On Windows, install it separately (the `openssl` binary must be on your `PATH`).
 
 1.  1
@@ -314,7 +314,7 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ### Call it from Claude
 
-    In the Console, go to the [Sessions](../Other/playground.md) page (`platform.claude.com/sessions`) and click **Create session**. From the **Agent** dropdown menu, select **Create new agent**, give the agent a name, and keep the prefilled model. Under **MCP servers**, click **MCP server**, select your tunnel, and set **Subdomain** to `echo` and **Path** to `mcp`. The sample server requires no authentication, so ignore **Connect** or **Needs vault** on the card. Select an environment. If a warning says that the environment blocks MCP servers, see [Use the tunnel in an agent](agents-and-tools-mcp-tunnels-console.md#use-the-tunnel-in-an-agent). Click **Create session**, then ask:
+    In the Console, go to the [Sessions](../Other/platform-claude-com-playground.md) page (`platform.claude.com/sessions`) and click **Create session**. From the **Agent** dropdown menu, select **Create new agent**, give the agent a name, and keep the prefilled model. Under **MCP servers**, click **MCP server**, select your tunnel, and set **Subdomain** to `echo` and **Path** to `mcp`. The sample server requires no authentication, so ignore **Connect** or **Needs vault** on the card. Select an environment. If a warning says that the environment blocks MCP servers, see [Use the tunnel in an agent](agents-and-tools-mcp-tunnels-console.md#use-the-tunnel-in-an-agent). Click **Create session**, then ask:
 
     > Use the hello tool to greet tunnel.
 

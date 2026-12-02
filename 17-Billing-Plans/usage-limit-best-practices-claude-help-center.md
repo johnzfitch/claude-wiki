@@ -2,7 +2,7 @@
 title: "Usage limit best practices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797557"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:26:42Z"
+fetched_at: "2026-12-02T06:26:19Z"
 tags: ["billing", "prompting", "search"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["billing", "prompting", "search"]
 October 30, 2026
 
 
-To learn how usage limits work, see **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753)**
+To learn how usage limits work, see **[How do usage and length limits work?](../22-Safety-Policy/how-do-usage-and-length-limits-work-claude-help-center.md)**
 
 The number of messages you can send will vary based on your Claude plan. For more information on your plan’s usage, refer to the following resources.
 

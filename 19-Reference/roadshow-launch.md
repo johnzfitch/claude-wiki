@@ -2,7 +2,7 @@
 title: "Anthropic launches roadshow for proposed initial public offering \\ Anthropic"
 source_url: "https://www.anthropic.com/news/roadshow-launch"
 category: "19-Reference"
-fetched_at: "2026-11-11T06:26:15Z"
+fetched_at: "2026-12-02T06:26:59Z"
 tags: ["news-research"]
 ---
 
@@ -12,6 +12,19 @@ Published
 Nov 10, 2026
 
 [Announcements](announcements.md)
+
+Topics  
+- [Funding](https://www.anthropic.com/search?topic=funding)
+
+Related articles
+
+- Announcements
+
+  Nov 20, 2026
+
+  [Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement](ipo-close.md)
+
+[View more](https://www.anthropic.com/search?topic=funding)
 
 Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.
 

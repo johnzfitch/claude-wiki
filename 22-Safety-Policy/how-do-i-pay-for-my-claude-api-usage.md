@@ -2,7 +2,7 @@
 title: "How do I pay for my Claude API usage? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-01T06:26:22Z"
+fetched_at: "2026-12-02T06:25:34Z"
 tags: ["api", "safety"]
 ---
 
@@ -43,7 +43,7 @@ Purchased credits are available immediately. Your organization's available credi
 
 Auto-reload purchases additional credits automatically when your balance falls below a threshold you set.
 
-1.  Go to the **[Billing page](../04-API-Reference/Other/playground.md)**.
+1.  Go to the **[Billing page](../04-API-Reference/Other/platform-claude-com-playground.md)**.
 
 2.  In the **Credit balance** section, click “Set up auto-reload.” If auto-reload is already on, the button reads “Manage auto-reload.”
 

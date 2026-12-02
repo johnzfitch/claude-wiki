@@ -1,6 +1,1739 @@
 {
  "entries": [
   {
+   "date": "2026-12-02",
+   "added": [
+    {
+     "url": "https://support.claude.com/en/articles/18692342-manage-claude-in-academy-for-your-organization",
+     "title": "Manage Claude in Academy for your organization | Claude Help Center",
+     "path": "22-Safety-Policy/manage-claude-in-academy-for-your-organization.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18637277",
+     "title": "Use Claude for Apple Watch | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md"
+    }
+   ],
+   "changed": [
+    {
+     "url": "https://support.claude.com/en/articles/9970975-how-to-access-audit-logs",
+     "title": "Access audit logs | Claude Help Center",
+     "path": "13-Enterprise-Admin/how-to-access-audit-logs.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/external_storage/activate",
+     "title": "Activate External Storage - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-external-storage-activate.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/cmek-admin-api",
+     "title": "Add and attach an encryption key with the Admin API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-cmek-admin-api.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9927624-i-need-to-add-or-update-my-team-plan-s-tax-or-vat-id",
+     "title": "Add or update your Team plan's tax or VAT ID | Claude Help Center",
+     "path": "17-Billing-Plans/i-need-to-add-or-update-my-team-plan-s-tax-or-vat-id.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/healthcare-life-sciences",
+     "title": "Advancing Claude in healthcare and the life sciences \\ Anthropic",
+     "path": "19-Reference/healthcare-life-sciences.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/advolve",
+     "title": "Advolve Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/advolve.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/python",
+     "title": "Agent SDK reference - Python - Claude Code Docs",
+     "path": "05-Agent-SDK/agent-sdk-python.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+     "title": "Agent SDK reference - TypeScript - Claude Code Docs",
+     "path": "05-Agent-SDK/agent-sdk-typescript.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/finance-agents",
+     "title": "Agents for financial services \\ Anthropic",
+     "path": "19-Reference/finance-agents.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+     "title": "AI for Science expands to foundations and institutions \\ Anthropic",
+     "path": "19-Reference/ai-for-science-expands-foundations-research-institutions.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/airtree",
+     "title": "Airtree Claude Cowork case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/airtree.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/team/alignment",
+     "title": "Alignment \\ Anthropic",
+     "path": "19-Reference/team-alignment.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/settings-reference",
+     "title": "All settings - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/settings-reference.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude",
+     "title": "Anthropic Education Report: How University Students Use Claude \\ Anthropic",
+     "path": "19-Reference/research-anthropic-education-report-how-university-students-use-claude.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/roadshow-launch",
+     "title": "Anthropic launches roadshow for proposed initial public offering \\ Anthropic",
+     "path": "19-Reference/roadshow-launch.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/anything",
+     "title": "Anything Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/anything.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers",
+     "title": "API credits for Max, Ultra, and Team plans - Claude Platform Docs",
+     "path": "04-API-Reference/About/about-claude-api-credits-for-subscribers.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure",
+     "title": "API key best practices: keep your keys safe and secure | Claude Help Center",
+     "path": "04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/artemis",
+     "title": "Artemis Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/artemis.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16994751",
+     "title": "Artifacts admin guide for Team and Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/assembled",
+     "title": "Assembled Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/assembled.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13947068",
+     "title": "Assign tasks from anywhere in Claude Cowork | Claude Help Center",
+     "path": "21-Account-Support/assign-tasks-from-anywhere-in-claude-cowork-claude-help-center.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/audience-strategies",
+     "title": "Audience Strategies Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/audience-strategies.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude",
+     "title": "Auto-connect your organization’s apps to Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/auto-connect-your-organization-s-apps-to-claude.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/hooks-guide",
+     "title": "Automate actions with hooks - Claude Code Docs",
+     "path": "07-Hooks/hooks-guide.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14503520-available-beta-and-research-preview-features",
+     "title": "Available beta and research preview features | Claude Help Center",
+     "path": "15-Claude-AI-Features/available-beta-and-research-preview-features.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/base44",
+     "title": "Base44 Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/base44.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/best-practices",
+     "title": "Best practices for Claude Code - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/best-practices.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/bito",
+     "title": "Bito Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/bito.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label",
+     "title": "Block files and email from Claude by sensitivity label | Claude Help Center",
+     "path": "15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/bluenote",
+     "title": "Bluenote Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/bluenote.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/braintrust",
+     "title": "Braintrust Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/braintrust.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/bristol-myers-squibb",
+     "title": "Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/bristol-myers-squibb.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory",
+     "title": "Browse skills, connectors, and plugins in one directory | Claude Help Center",
+     "path": "14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk",
+     "title": "Browser and computer use with the SDK toolsets - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-tool-use-browser-use-sdk.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/building-effective-agents",
+     "title": "Building effective AI agents \\ Anthropic",
+     "path": "19-Reference/building-effective-agents.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/canva",
+     "title": "Canva Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/canva.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/canva",
+     "title": "Canva Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/canva.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/evaluating-ai-systems",
+     "title": "Challenges in evaluating AI systems \\ Anthropic",
+     "path": "19-Reference/evaluating-ai-systems.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/charm-industrial",
+     "title": "Charm Industrial Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/charm-industrial.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/permission-modes",
+     "title": "Choose a permission mode - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/permission-modes.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment",
+     "title": "Choosing an agent environment - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-choosing-an-environment.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/chronograph",
+     "title": "Chronograph Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/chronograph.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/classmethod",
+     "title": "Classmethod Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/classmethod.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/approvals-policy",
+     "title": "Claude Approvals policy file reference - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/approvals-policy.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/claude-apps-gateway-config",
+     "title": "Claude apps gateway configuration - Claude Code Docs",
+     "path": "13-Enterprise-Admin/claude-apps-gateway-config.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits",
+     "title": "Claude apps gateway spend limits - Claude Code Docs",
+     "path": "13-Enterprise-Admin/claude-apps-gateway-spend-limits.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-code-best-practices",
+     "title": "Claude Code Best Practices \\ Anthropic",
+     "path": "19-Reference/claude-code-best-practices.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/changelog",
+     "title": "Claude Code changelog - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/changelog.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/llm-gateway-protocol",
+     "title": "Claude Code gateway compatibility guide - Claude Code Docs",
+     "path": "13-Enterprise-Admin/llm-gateway-protocol.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/slack",
+     "title": "Claude Code in Slack - Claude Code Docs",
+     "path": "14-Connectors/slack.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14554000-claude-code-power-user-tips",
+     "title": "Claude Code power user tips | Claude Help Center",
+     "path": "02-Claude-Code-CLI/claude-code-power-user-tips.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10186004-claude-console-roles-and-permissions",
+     "title": "Claude Console roles and permissions | Claude Help Center",
+     "path": "13-Enterprise-Admin/claude-console-roles-and-permissions.md"
+    },
+    {
+     "url": "https://www.anthropic.com/claude-corps",
+     "title": "Claude Corps \\ Anthropic",
+     "path": "15-Claude-AI-Features/claude-corps.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude",
+     "title": "Claude Cowork and chat are one Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15330651-claude-enterprise-admin-api-reference-guide",
+     "title": "Claude Enterprise Admin API reference guide | Claude Help Center",
+     "path": "13-Enterprise-Admin/claude-enterprise-admin-api-reference-guide.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide",
+     "title": "Claude Enterprise consumption guide | Claude Help Center",
+     "path": "13-Enterprise-Admin/claude-enterprise-consumption-guide.md"
+    },
+    {
+     "url": "https://www.claude.com/solutions/financial-advisors",
+     "title": "Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/financial-advisors.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-for-life-sciences",
+     "title": "Claude for Life Sciences \\ Anthropic",
+     "path": "19-Reference/claude-for-life-sciences.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12923901-claude-for-nonprofits-partnership-guide-for-all-users",
+     "title": "Claude for nonprofits partnership guide for all users · Claude Academy",
+     "path": "15-Claude-AI-Features/claude-for-nonprofits-partnership-guide-for-all-users.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12923668-claude-for-nonprofits-partnership-success-guide-for-admins",
+     "title": "Claude for nonprofits partnership success guide for admins · Claude Academy",
+     "path": "13-Enterprise-Admin/claude-for-nonprofits-partnership-success-guide-for-admins.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide",
+     "title": "Claude Haiku 5.5 migration guide - Claude Platform Docs",
+     "path": "20-Models/models-haiku-5-5-migration-guide.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+     "title": "Claude is providing incorrect or misleading responses. What’s going on? | Claude Help Center",
+     "path": "15-Claude-AI-Features/claude-is-providing-incorrect-or-misleading-responses-what-s-going-on.md"
+    },
+    {
+     "url": "https://www.claude.com/solutions/legal",
+     "title": "Claude legal solutions | Claude by Anthropic",
+     "path": "18-Industry-UseCases/legal.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed",
+     "title": "Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed",
+     "title": "Claude Models on Google Cloud (Google managed) - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-opus-4-6",
+     "title": "Claude Opus 4.6 \\ Anthropic",
+     "path": "19-Reference/claude-opus-4-6.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/claude-ship",
+     "title": "Claude Ship - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/claude-ship.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/cli-reference",
+     "title": "CLI reference - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/cli-reference.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/cogent",
+     "title": "Cogent Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/cogent.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/commands",
+     "title": "Commands - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/commands.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold",
+     "title": "Compaction at a token threshold - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-compaction-threshold.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand",
+     "title": "Compaction on demand - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-compaction-on-demand.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/auto-mode-config",
+     "title": "Configure auto mode - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/auto-mode-config.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/cloud-environments",
+     "title": "Configure cloud environments - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/cloud-environments.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10440198-custom-data-retention-controls-for-enterprise-plans",
+     "title": "Configure custom data retention controls for Enterprise plans | Claude Help Center",
+     "path": "13-Enterprise-Admin/custom-data-retention-controls-for-enterprise-plans.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/server-managed-settings",
+     "title": "Configure server-managed settings - Claude Code Docs",
+     "path": "13-Enterprise-Admin/server-managed-settings.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/terminal-config",
+     "title": "Configure your terminal for Claude Code - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/terminal-config.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/mcp",
+     "title": "Connect Claude Code to tools via MCP - Claude Code Docs",
+     "path": "06-MCP-Tools/General/mcp.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/mcp",
+     "title": "Connect to external tools with MCP - Claude Code Docs",
+     "path": "05-Agent-SDK/agent-sdk-mcp.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365",
+     "title": "Connect to Microsoft 365 | Claude Help Center",
+     "path": "14-Connectors/connect-to-microsoft-365.md"
+    },
+    {
+     "url": "https://www.claude.com/partners/mcp",
+     "title": "Connectors and plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "04-API-Reference/Other/partners-mcp.md"
+    },
+    {
+     "url": "https://www.claude.com/partners/mcp",
+     "title": "Connectors and plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "04-API-Reference/Other/partners-mcp.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/constitutional-classifiers",
+     "title": "Constitutional Classifiers \\ Anthropic",
+     "path": "19-Reference/constitutional-classifiers.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/contextual-retrieval",
+     "title": "Contextual retrieval in AI systems \\ Anthropic",
+     "path": "19-Reference/contextual-retrieval.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/remote-control",
+     "title": "Continue local sessions from any device with Remote Control - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/remote-control.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/cove",
+     "title": "Cove Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/cove.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/messages/create",
+     "title": "Create a Message - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-messages-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/create",
+     "title": "Create a Telemetry Destination - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-telemetry-destinations-create.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+     "title": "Create and edit files with Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/create-and-edit-files-with-claude.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/sub-agents",
+     "title": "Create custom subagents - Claude Code Docs",
+     "path": "09-Agents-Patterns/sub-agents.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/external_storage/create",
+     "title": "Create External Storage - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-external-storage-create.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12109679-creating-a-new-account-after-deletion",
+     "title": "Creating a new account after deletion | Claude Help Center",
+     "path": "21-Account-Support/creating-a-new-account-after-deletion.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/cred",
+     "title": "CRED Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/cred.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage",
+     "title": "Customer-owned storage - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/cyera",
+     "title": "Cyera Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/cyera.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/debug-your-config",
+     "title": "Debug your configuration - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/debug-your-config.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/delete",
+     "title": "Delete a Telemetry Destination - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-telemetry-destinations-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/external_storage/delete",
+     "title": "Delete External Storage - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-external-storage-delete.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation",
+     "title": "Delete or rename a conversation | Claude Help Center",
+     "path": "15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account",
+     "title": "Delete your Claude account | Claude Help Center",
+     "path": "21-Account-Support/how-can-i-delete-my-claude-account.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/delightai-qa",
+     "title": "Delight.ai Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/delightai-qa.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/managed-settings",
+     "title": "Deploy managed settings - Claude Code Docs",
+     "path": "13-Enterprise-Admin/managed-settings.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/self-hosted-environments-deploy",
+     "title": "Deploy self-hosted environments to production - Claude Code Docs",
+     "path": "13-Enterprise-Admin/self-hosted-environments-deploy.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/desktop",
+     "title": "Desktop application - Claude Code Docs",
+     "path": "16-Mobile-Desktop/desktop.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint",
+     "title": "Develop an Inference hooks integration - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-inference-hooks-endpoint.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/enterprise-frontier-safeguards",
+     "title": "Developing Enterprise Frontier Safeguards with our customers \\ Anthropic",
+     "path": "19-Reference/enterprise-frontier-safeguards.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/llms.txt",
+     "title": "Docs Llms Txt Cc59D2A156",
+     "path": "02-Claude-Code-CLI/llms.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/dolly",
+     "title": "Dolly Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/dolly.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/mods/interface",
+     "title": "Draw in the interface with a mod - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-mods-interface.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/dxc",
+     "title": "DXC Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/dxc.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/impact-software-development",
+     "title": "Economic Index: AI's impact on software development \\ Anthropic",
+     "path": "19-Reference/impact-software-development.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7",
+     "title": "Economic Index: Insights from Claude 3.7 Sonnet \\ Anthropic",
+     "path": "19-Reference/research-anthropic-economic-index-insights-from-claude-sonnet-3-7.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/team/economics",
+     "title": "Economics \\ Anthropic",
+     "path": "19-Reference/team-economics.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude",
+     "title": "Education Report: How educators use Claude \\ Anthropic",
+     "path": "19-Reference/research-anthropic-education-report-how-educators-use-claude.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12592343-enabling-and-using-the-desktop-extension-allowlist",
+     "title": "Enabling and using the desktop extension allowlist | Claude Help Center",
+     "path": "16-Mobile-Desktop/enabling-and-using-the-desktop-extension-allowlist.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12622667-enterprise-configuration",
+     "title": "Enterprise configuration for Claude Desktop | Claude Help Center",
+     "path": "13-Enterprise-Admin/enterprise-configuration.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview",
+     "title": "Enterprise Frontier Safeguards - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq",
+     "title": "Enterprise Frontier Safeguards FAQ - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-faq.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform",
+     "title": "Enterprise Frontier Safeguards on Google Cloud's Agent Platform - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-google-cloud-agent-platform.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/network-config",
+     "title": "Enterprise network configuration - Claude Code Docs",
+     "path": "13-Enterprise-Admin/network-config.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/env-vars",
+     "title": "Environment variables - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/env-vars.md"
+    },
+    {
+     "url": "https://platform.claude.com/environments",
+     "title": "Environments | Claude Platform",
+     "path": "04-API-Reference/Other/playground.md"
+    },
+    {
+     "url": "https://platform.claude.com/environments",
+     "title": "Environments | Claude Platform",
+     "path": "04-API-Reference/Other/playground.md"
+    },
+    {
+     "url": "https://platform.claude.com/environments",
+     "title": "Environments | Claude Platform",
+     "path": "04-API-Reference/Other/playground.md"
+    },
+    {
+     "url": "https://platform.claude.com/environments",
+     "title": "Environments | Claude Platform",
+     "path": "04-API-Reference/Other/playground.md"
+    },
+    {
+     "url": "https://platform.claude.com/environments",
+     "title": "Environments | Claude Platform",
+     "path": "04-API-Reference/Other/playground.md"
+    },
+    {
+     "url": "https://platform.claude.com/environments",
+     "title": "Environments | Claude Platform",
+     "path": "04-API-Reference/Other/playground.md"
+    },
+    {
+     "url": "https://platform.claude.com/environments",
+     "title": "Environments | Claude Platform",
+     "path": "04-API-Reference/Other/playground.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/epilepsy-foundation",
+     "title": "Epilepsy Foundation Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/epilepsy-foundation.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/errors",
+     "title": "Error reference - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/errors.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/advisor",
+     "title": "Escalate hard decisions with the advisor tool - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/advisor.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/evenup",
+     "title": "EvenUp Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/evenup.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/claude-directory",
+     "title": "Explore the .claude directory - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/claude-directory.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/context-window",
+     "title": "Explore the context window - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/context-window.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/skills",
+     "title": "Extend Claude with skills - Claude Code Docs",
+     "path": "08-Plugins-Skills/skills.md"
+    },
+    {
+     "url": "https://modelcontextprotocol.io/extensions/client-matrix",
+     "title": "Extension Support Matrix - Model Context Protocol",
+     "path": "06-MCP-Tools/Extensions/extensions-client-matrix.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/feature-availability",
+     "title": "Feature availability - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/feature-availability.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/fountain",
+     "title": "Fountain Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/fountain.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/team/frontier-red-team",
+     "title": "Frontier Red Team \\ Anthropic",
+     "path": "19-Reference/team-frontier-red-team.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/gamma",
+     "title": "Gamma Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/gamma.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/ship-command",
+     "title": "Get a pull request ready with /ship and /steward - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/ship-command.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/external_storage/retrieve",
+     "title": "Get External Storage - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-external-storage-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/retrieve",
+     "title": "Get Slack Channel - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-tag-slack-channels-retrieve.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/web-quickstart",
+     "title": "Get started with Claude Code in the cloud - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/web-quickstart.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13345190",
+     "title": "Get started with Claude Cowork | Claude Help Center",
+     "path": "15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs",
+     "title": "Get started with Claude Docs | Claude Help Center",
+     "path": "15-Claude-AI-Features/get-started-with-claude-docs.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets",
+     "title": "Get started with Claude Sheets | Claude Help Center",
+     "path": "15-Claude-AI-Features/get-started-with-claude-sheets.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8114491-getting-started-with-claude",
+     "title": "Get started with Claude | Claude Help Center",
+     "path": "01-Getting-Started/getting-started-with-claude.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp",
+     "title": "Get started with custom connectors using remote MCP | Claude Help Center",
+     "path": "14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/gitlab",
+     "title": "GitLab Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/customers-gitlab.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/glossary",
+     "title": "Glossary - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/glossary.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/gradient-labs",
+     "title": "Gradient Labs Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/gradient-labs.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/greptile",
+     "title": "Greptile Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/greptile.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/hebbia",
+     "title": "Hebbia Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/hebbia.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/hooks",
+     "title": "Hooks reference - Claude Code Docs",
+     "path": "07-Hooks/hooks.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/host-marketplace",
+     "title": "Host and maintain a marketplace - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-host-marketplace.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+     "title": "How can I create and manage projects? | Claude Help Center",
+     "path": "22-Safety-Policy/how-can-i-create-and-manage-projects.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/how-claude-code-works",
+     "title": "How Claude Code works - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/how-claude-code-works.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios",
+     "title": "How do I sign up for Claude Pro on the Claude app for iOS? | Claude Help Center",
+     "path": "21-Account-Support/how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+     "title": "How the agent loop works - Claude Code Docs",
+     "path": "05-Agent-SDK/agent-sdk-agent-loop.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10185996-how-to-change-your-pro-plan-from-monthly-to-annual-billing",
+     "title": "How to change your Pro plan from monthly to annual billing | Claude Help Center",
+     "path": "17-Billing-Plans/how-to-change-your-pro-plan-from-monthly-to-annual-billing.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/humach",
+     "title": "Humach Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/humach.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency",
+     "title": "Human Review and Access Transparency - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/impel",
+     "title": "Impel Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/impel.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/interactive-mode",
+     "title": "Interactive mode - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/interactive-mode.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+     "title": "Intercept and control agent behavior with hooks - Claude Code Docs",
+     "path": "05-Agent-SDK/agent-sdk-hooks.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/mods/gallery",
+     "title": "Interface gallery for mods - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-mods-gallery.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/team/interpretability",
+     "title": "Interpretability \\ Anthropic",
+     "path": "19-Reference/team-interpretability.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-corps",
+     "title": "Introducing Claude Corps \\ Anthropic",
+     "path": "19-Reference/claude-corps.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-design-anthropic-labs",
+     "title": "Introducing Claude Design by Anthropic Labs \\ Anthropic",
+     "path": "19-Reference/claude-design-anthropic-labs.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-for-nonprofits",
+     "title": "Introducing Claude for Nonprofits \\ Anthropic",
+     "path": "19-Reference/claude-for-nonprofits.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-for-small-business",
+     "title": "Introducing Claude for Small Business \\ Anthropic",
+     "path": "19-Reference/claude-for-small-business.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-haiku-4-5",
+     "title": "Introducing Claude Haiku 4.5 \\ Anthropic",
+     "path": "19-Reference/claude-haiku-4-5.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-opus-4-5",
+     "title": "Introducing Claude Opus 4.5 \\ Anthropic",
+     "path": "19-Reference/claude-opus-4-5.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-opus-4-7",
+     "title": "Introducing Claude Opus 4.7 \\ Anthropic",
+     "path": "19-Reference/claude-opus-4-7.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-opus-4-8",
+     "title": "Introducing Claude Opus 4.8 \\ Anthropic",
+     "path": "19-Reference/claude-opus-4-8.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-opus-5",
+     "title": "Introducing Claude Opus 5 \\ Anthropic",
+     "path": "19-Reference/claude-opus-5.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+     "title": "Introducing Claude Sonnet 4.5 \\ Anthropic",
+     "path": "19-Reference/claude-sonnet-4-5.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-sonnet-4-6",
+     "title": "Introducing Sonnet 4.6 \\ Anthropic",
+     "path": "19-Reference/claude-sonnet-4-6.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/anthropic-cyber-mission",
+     "title": "Introducing the Anthropic Cyber Mission \\ Anthropic",
+     "path": "19-Reference/anthropic-cyber-mission.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/the-anthropic-economic-index",
+     "title": "Introducing the Anthropic Economic Index \\ Anthropic",
+     "path": "19-Reference/research-the-anthropic-economic-index.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/jamf-qa",
+     "title": "Jamf Claude Cowork case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/jamf-qa.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/jumpcut",
+     "title": "Jumpcut Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/jumpcut.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/kodif",
+     "title": "Kodif Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/kodif.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/deep-links",
+     "title": "Launch sessions from links - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/deep-links.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/league-qa",
+     "title": "League Q&A | Claude Enterprise | Claude by Anthropic",
+     "path": "18-Industry-UseCases/league-qa.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/claude-projects",
+     "title": "Let Claude coordinate ongoing work with Projects - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/claude-projects.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/computer-use",
+     "title": "Let Claude use your computer from the CLI - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/computer-use.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/lindy",
+     "title": "Lindy Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/lindy.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/external_storage/list",
+     "title": "List External Storage - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-external-storage-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/list",
+     "title": "List Slack Channels - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-tag-slack-channels-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/list",
+     "title": "List Telemetry Destination Workspaces - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-telemetry-destinations-workspaces-list.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/lovable",
+     "title": "Lovable Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/lovable.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/costs",
+     "title": "Manage costs effectively - Claude Code Docs",
+     "path": "17-Billing-Plans/costs.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans",
+     "title": "Manage custom roles on Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage",
+     "title": "Manage customer-owned storage - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-external-storage-manage.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13799932",
+     "title": "Manage groups and group spend limits on Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans-claude-help-center.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/mods/admin",
+     "title": "Manage mods for your organization - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-mods-admin.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-view",
+     "title": "Manage multiple agents with agent view - Claude Code Docs",
+     "path": "09-Agents-Patterns/agent-view.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization",
+     "title": "Manage plugins for your organization | Claude Help Center",
+     "path": "22-Safety-Policy/manage-plugins-for-your-organization.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page",
+     "title": "Manage plugins, skills, and connectors from one Plugins page | Claude Help Center",
+     "path": "22-Safety-Policy/manage-plugins-skills-and-connectors-from-one-plugins-page.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17005973-manage-pooled-group-budgets-on-enterprise-plans",
+     "title": "Manage pooled group budgets on Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/manage-pooled-group-budgets-on-enterprise-plans.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9519189",
+     "title": "Manage project visibility and sharing | Claude Help Center",
+     "path": "15-Claude-AI-Features/manage-project-visibility-and-sharing-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12005970-extra-usage-for-team-and-seat-based-enterprise-plans",
+     "title": "Manage usage credits for Team and seat-based Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/extra-usage-for-team-and-seat-based-enterprise-plans.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13124001-managing-your-active-sessions",
+     "title": "Managing your active sessions | Claude Help Center",
+     "path": "15-Claude-AI-Features/managing-your-active-sessions.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/marketplace-reference",
+     "title": "Marketplace reference - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-marketplace-reference.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/matillion",
+     "title": "Matillion Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/matillion.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/cross-session-messaging",
+     "title": "Message your other Claude Code sessions - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/cross-session-messaging.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide",
+     "title": "Microsoft 365 connector security guide | Claude Help Center",
+     "path": "14-Connectors/microsoft-365-connector-security-guide.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/mid-ohio-food-collective",
+     "title": "Mid-Ohio Food Collective Claude case study | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/mid-ohio-food-collective.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/model-config",
+     "title": "Model configuration - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/model-config.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/mods/overview",
+     "title": "Mods overview - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-mods-overview.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/monitoring-usage",
+     "title": "Monitoring - Claude Code Docs",
+     "path": "13-Enterprise-Admin/monitoring-usage.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude",
+     "title": "Move from standalone Claude Design to Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/newfront",
+     "title": "Newfront Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/newfront.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news",
+     "title": "Newsroom \\ Anthropic",
+     "path": "19-Reference/news.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/notion",
+     "title": "Notion Claude Managed Agents case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/customers-notion.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/novo-nordisk",
+     "title": "Novo Nordisk Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/novo-nordisk.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
+     "title": "Open call for guest investigators in the life sciences \\ Anthropic",
+     "path": "19-Reference/open-call-guest-investigators-life-sciences.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/orange",
+     "title": "Orange Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/orange.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-teams",
+     "title": "Orchestrate teams of Claude Code sessions - Claude Code Docs",
+     "path": "09-Agents-Patterns/agent-teams.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork",
+     "title": "Organize your tasks with projects in Claude Cowork | Claude Help Center",
+     "path": "15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/palo-alto-networks",
+     "title": "Palo Alto Networks Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/palo-alto-networks.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/paypal",
+     "title": "PayPal Case Study | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/paypal.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/perplexity",
+     "title": "Perplexity Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/perplexity.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/dependencies",
+     "title": "Plugin dependencies - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-dependencies.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/loading",
+     "title": "Plugin loading reference - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-loading.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/manifest-reference",
+     "title": "Plugin manifest reference - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-reference.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/manifest-reference",
+     "title": "Plugin manifest reference - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-reference.md"
+    },
+    {
+     "url": "https://www.claude.com/plugins",
+     "title": "Plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "08-Plugins-Skills/claude-com-plugins.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/pratham-international",
+     "title": "Pratham International Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/pratham-international.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/publish",
+     "title": "Publish and distribute a plugin - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-publish.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/qodo",
+     "title": "Qodo Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/qodo.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/quantium-qa",
+     "title": "Quantium Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/quantium-qa.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/rakuten-qa",
+     "title": "Rakuten Claude Managed Agents case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/rakuten-qa.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12138966-release-notes",
+     "title": "Release notes | Claude Help Center",
+     "path": "19-Reference/release-notes.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/remove",
+     "title": "Remove a Telemetry Destination Workspace - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-telemetry-destinations-workspaces-remove.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research",
+     "title": "Research \\ Anthropic",
+     "path": "19-Reference/anthropic-com-research.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/anthropic-public-record",
+     "title": "Results from first Anthropic Public Record \\ Anthropic",
+     "path": "19-Reference/research-anthropic-public-record.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/reversia",
+     "title": "Reversia Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/reversia.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases",
+     "title": "Review Safety Cases - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-flagged-cases.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/rocket-money",
+     "title": "Rocket Money Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/rocket-money.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions",
+     "title": "Roles and permissions | Claude Help Center",
+     "path": "13-Enterprise-Admin/roles-and-permissions.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agents",
+     "title": "Run agents in parallel - Claude Code Docs",
+     "path": "09-Agents-Patterns/agents.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/headless",
+     "title": "Run Claude Code programmatically - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/headless.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/worktrees",
+     "title": "Run parallel sessions with worktrees - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/worktrees.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/scheduled-tasks",
+     "title": "Run prompts on a schedule - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/scheduled-tasks.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/code-mode",
+     "title": "Run tool calls from code with Code Mode - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/code-mode.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files",
+     "title": "Safety Case files - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-safety-case-files.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api",
+     "title": "Safety Cases API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/satispay",
+     "title": "Satispay Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/satispay.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13854387",
+     "title": "Schedule recurring tasks in Claude Cowork | Claude Help Center",
+     "path": "15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork-claude-help-center.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/security",
+     "title": "Security - Claude Code Docs",
+     "path": "13-Enterprise-Admin/security.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15672559-see-your-monthly-recap",
+     "title": "See your monthly recap | Claude Help Center",
+     "path": "15-Claude-AI-Features/see-your-monthly-recap.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/sentry",
+     "title": "Sentry Claude Managed Agents case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/sentry.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/budgets",
+     "title": "Session budgets - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-budgets.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15672868",
+     "title": "Set break reminders and quiet hours | Claude Help Center",
+     "path": "15-Claude-AI-Features/set-break-reminders-and-quiet-hours-claude-help-center.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/large-codebases",
+     "title": "Set up Claude Code in a monorepo or large codebase - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/large-codebases.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17203415-set-up-claude-for-intune",
+     "title": "Set up Claude for Intune | Claude Help Center",
+     "path": "15-Claude-AI-Features/set-up-claude-for-intune.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/code-review-setup",
+     "title": "Set up Code Review - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/code-review-setup.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage",
+     "title": "Set up customer-owned storage - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-external-storage.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed",
+     "title": "Set up Enterprise Frontier Safeguards on Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console",
+     "title": "Set up Enterprise Frontier Safeguards on Claude Platform - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-console.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws",
+     "title": "Set up Enterprise Frontier Safeguards on Claude Platform on AWS - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/pr-steward-setup",
+     "title": "Set up PR Steward - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/pr-steward-setup.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13930458-",
+     "title": "Set up role-based permissions on Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/13930458.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16952184-set-up-salesforce-in-claude-for-your-organization",
+     "title": "Set up Salesforce in Claude for your organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/set-up-salesforce-in-claude-for-your-organization.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/create",
+     "title": "Set Up Slack Channel - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-tag-slack-channels-create.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11725453-set-up-the-claude-lti-in-canvas-by-instructure",
+     "title": "Set up the Claude LTI in Canvas by Instructure | Claude Help Center",
+     "path": "15-Claude-AI-Features/set-up-the-claude-lti-in-canvas-by-instructure.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector",
+     "title": "Set up the Microsoft 365 connector | Claude Help Center",
+     "path": "14-Connectors/set-up-the-microsoft-365-connector.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/settings",
+     "title": "Settings files and precedence - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/settings.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people",
+     "title": "Share a chat with specific people | Claude Help Center",
+     "path": "15-Claude-AI-Features/share-a-chat-with-specific-people.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10593882-share-and-unshare-chats",
+     "title": "Share and unshare chats | Claude Help Center",
+     "path": "15-Claude-AI-Features/share-and-unshare-chats.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9547008-publishing-and-sharing-artifacts",
+     "title": "Share artifacts | Claude Help Center",
+     "path": "15-Claude-AI-Features/publishing-and-sharing-artifacts.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/artifacts",
+     "title": "Share session output as artifacts - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/artifacts.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/skillfully",
+     "title": "Skillfully Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/skillfully.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/snowflake",
+     "title": "Snowflake Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/snowflake.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/team/societal-impacts",
+     "title": "Societal Impacts \\ Anthropic",
+     "path": "19-Reference/team-societal-impacts.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/fast-mode",
+     "title": "Speed up responses with fast mode - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/fast-mode.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/spellbook",
+     "title": "Spellbook Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/spellbook.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/stairwell",
+     "title": "Stairwell Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/stairwell.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/studyfetch",
+     "title": "StudyFetch Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/studyfetch.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+     "title": "Subagents in the SDK - Claude Code Docs",
+     "path": "05-Agent-SDK/agent-sdk-subagents.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/syracuse-university",
+     "title": "Syracuse University Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/syracuse-university.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/telus",
+     "title": "TELUS Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/telus.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/test",
+     "title": "Test a Telemetry Destination - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-telemetry-destinations-test.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/irc",
+     "title": "The IRC turns fragmented health data into faster decisions with Claude | Claude by Anthropic",
+     "path": "18-Industry-UseCases/irc.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/tines",
+     "title": "Tines Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/tines.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/tools-reference",
+     "title": "Tools reference - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/tools-reference.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags",
+     "title": "Track spend by cost code with project tags | Claude Help Center",
+     "path": "15-Claude-AI-Features/track-spend-by-project-with-tags.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/analytics",
+     "title": "Track team usage with analytics - Claude Code Docs",
+     "path": "13-Enterprise-Admin/analytics.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/trellix",
+     "title": "Trellix Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/trellix.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/ship-command-troubleshooting",
+     "title": "Troubleshoot /ship and /steward - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/ship-command-troubleshooting.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/mods/troubleshoot",
+     "title": "Troubleshoot a mod - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-mods-troubleshoot.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/code-review-troubleshooting",
+     "title": "Troubleshoot Code Review - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/code-review-troubleshooting.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/pr-steward-troubleshooting",
+     "title": "Troubleshoot PR Steward - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/pr-steward-troubleshooting.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18672918",
+     "title": "Turn on the new version of projects for your Team or Enterprise organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization-claude-help.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/twilio-qa",
+     "title": "Twilio Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/twilio-qa.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/update",
+     "title": "Update a Telemetry Destination - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-telemetry-destinations-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/external_storage/update",
+     "title": "Update External Storage - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-external-storage-update.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9301722-updates-to-our-acceptable-use-policy-now-usage-policy-consumer-terms-of-service-and-privacy-policy",
+     "title": "Updates to our Acceptable Use Policy (now “Usage Policy”), Consumer Terms of Service, and Privacy Policy | Claude Help Center",
+     "path": "22-Safety-Policy/updates-to-our-acceptable-use-policy-now-usage-policy-consumer-terms-of-service-and.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys",
+     "title": "Use a customer-managed key - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+     "title": "Use Claude Code in the cloud - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/claude-code-on-the-web.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/vs-code",
+     "title": "Use Claude Code in VS Code - Claude Code Docs",
+     "path": "03-IDE-Integrations/vs-code.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile",
+     "title": "Use Claude Cowork on web, desktop, and mobile | Claude Help Center",
+     "path": "16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12650343-claude-in-excel",
+     "title": "Use Claude for Excel - Claude.ai Documentation",
+     "path": "15-Claude-AI-Features/claude-in-excel.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13945233-use-claude-in-excel-and-powerpoint-with-an-llm-gateway",
+     "title": "Use Claude for M365 with third-party platforms - Claude.ai Documentation",
+     "path": "15-Claude-AI-Features/use-claude-for-microsoft-365-with-third-party-platforms.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13521390-using-claude-in-powerpoint",
+     "title": "Use Claude for PowerPoint - Claude.ai Documentation",
+     "path": "15-Claude-AI-Features/using-claude-in-powerpoint.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides",
+     "title": "Use Claude in Google Docs, Sheets, and Slides | Claude Help Center",
+     "path": "14-Connectors/use-claude-in-google-docs-sheets-and-slides.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12864745-using-claude-in-microsoft-foundry",
+     "title": "Use Claude in Microsoft Foundry | Claude Help Center",
+     "path": "15-Claude-AI-Features/using-claude-in-microsoft-foundry.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11869619-using-claude-with-ios-apps",
+     "title": "Use Claude with iOS apps | Claude Help Center",
+     "path": "16-Mobile-Desktop/using-claude-with-ios-apps.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11817273-how-does-claude-s-memory-work",
+     "title": "Use Claude’s chat search and memory to build on previous context | Claude Help Center",
+     "path": "15-Claude-AI-Features/how-does-claude-s-memory-work.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+     "title": "Use connectors to extend Claude's capabilities | Claude Help Center",
+     "path": "14-Connectors/use-connectors-to-extend-claude-s-capabilities.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile",
+     "title": "Use dictation on Claude Mobile | Claude Help Center",
+     "path": "16-Mobile-Desktop/using-dictation-on-claude-mobile.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12260368",
+     "title": "Use incognito chats | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-incognito-chats-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude",
+     "title": "Use Personal Finance in Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-personal-finance-in-claude.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13837440-use-plugins-in-cowork",
+     "title": "Use plugins in Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-plugins-in-cowork.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10167454-using-the-github-integration",
+     "title": "Use the GitHub integration | Claude Help Center",
+     "path": "14-Connectors/using-the-github-integration.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11101966-using-voice-mode-on-claude-mobile-apps",
+     "title": "Use voice mode | Claude Help Center",
+     "path": "15-Claude-AI-Features/using-voice-mode-on-claude-mobile-apps.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/vapi",
+     "title": "Vapi Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/vapi.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12883420-usage-analytics-for-team-and-enterprise-plans",
+     "title": "View usage analytics for Team and Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/usage-analytics-for-team-and-enterprise-plans.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13641943-visual-and-interactive-content",
+     "title": "Visual and interactive content | Claude Help Center",
+     "path": "15-Claude-AI-Features/visual-responses-and-interactive-widgets.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/voice-dictation",
+     "title": "Voice dictation - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/voice-dictation.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/warp",
+     "title": "Warp Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/warp.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17153992",
+     "title": "What are artifacts and how do I use them? | Claude Help Center",
+     "path": "15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17153992",
+     "title": "What are artifacts and how do I use them? | Claude Help Center",
+     "path": "15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9517075",
+     "title": "What are projects? | Claude Help Center",
+     "path": "15-Claude-AI-Features/what-are-projects-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization",
+     "title": "What happens to a user's data when they are removed from a Team or Enterprise organization? | Claude Help Center",
+     "path": "13-Enterprise-Admin/what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/pr-steward-security",
+     "title": "What PR Steward can access - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/pr-steward-security.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8384961-what-should-i-do-if-i-suspect-my-api-key-has-been-compromised",
+     "title": "What should I do if I suspect my API key has been compromised? | Claude Help Center",
+     "path": "04-API-Reference/Other/what-should-i-do-if-i-suspect-my-api-key-has-been-compromised.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5",
+     "title": "What's new in Claude Opus 5.5 - Claude Platform Docs",
+     "path": "20-Models/models-opus-5-5-whats-new-opus-5-5.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11818288-why-am-i-being-asked-to-verify-my-payment-method",
+     "title": "Why am I being asked to verify my payment method? | Claude Help Center",
+     "path": "17-Billing-Plans/why-am-i-being-asked-to-verify-my-payment-method.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9205721-why-am-i-receiving-an-output-blocked-by-content-filtering-policy-error",
+     "title": "Why am I receiving an 'Output blocked by content filtering policy' error? | Claude Help Center",
+     "path": "22-Safety-Policy/why-am-i-receiving-an-output-blocked-by-content-filtering-policy-error.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9205721-why-am-i-receiving-an-output-blocked-by-content-filtering-policy-error",
+     "title": "Why am I receiving an 'Output blocked by content filtering policy' error? | Claude Help Center",
+     "path": "22-Safety-Policy/why-am-i-receiving-an-output-blocked-by-content-filtering-policy-error.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11107691-why-is-a-coupon-or-promotion-not-available-for-my-account",
+     "title": "Why is a coupon or promotion not available for my account? | Claude Help Center",
+     "path": "21-Account-Support/why-is-a-coupon-or-promotion-not-available-for-my-account.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/wondr-health",
+     "title": "Wondr Health Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/wondr-health.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13892150-work-across-apps-with-cowork",
+     "title": "Work across M365 apps - Claude.ai Documentation",
+     "path": "15-Claude-AI-Features/work-across-microsoft-365-apps.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12461605-using-claude-in-slack",
+     "title": "Work with Claude Tag - Claude.ai Documentation",
+     "path": "14-Connectors/using-claude-in-slack.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12461605-using-claude-in-slack",
+     "title": "Work with Claude Tag - Claude.ai Documentation",
+     "path": "14-Connectors/using-claude-in-slack.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/pr-steward-pull-requests",
+     "title": "Work with PR Steward on a pull request - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/pr-steward-pull-requests.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/zapier",
+     "title": "Zapier Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/zapier.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/zingage",
+     "title": "Zingage Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/zingage.md"
+    }
+   ],
+   "removed": []
+  },
+  {
    "date": "2026-12-01",
    "added": [
     {

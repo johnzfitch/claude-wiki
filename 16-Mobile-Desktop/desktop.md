@@ -2,8 +2,8 @@
 title: "Desktop application - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-01T06:25:38Z"
-last_modified: "Tue, 01 Dec 2026 04:48:49 GMT"
+fetched_at: "2026-12-02T06:25:11Z"
+last_modified: "Wed, 02 Dec 2026 05:07:14 GMT"
 tags: ["claude-code", "cli", "desktop", "enterprise"]
 ---
 
@@ -45,6 +45,7 @@ Back to top
   - [App permissions](#app-permissions)
 - [Manage sessions](#manage-sessions)
   - [Work in parallel with sessions](#work-in-parallel-with-sessions)
+  - [Ask Claude to open another session](#ask-claude-to-open-another-session)
   - [Run a session in its own worktree](#run-a-session-in-its-own-worktree)
   - [Add folders to a session](#add-folders-to-a-session)
   - [Archive a session](#archive-a-session)
@@ -100,6 +101,7 @@ Back to top
   - [MCP servers from claude_desktop_config.json](#mcp-servers-from-claude_desktop_config-json)
   - [Use MCP servers set up on the remote machine](#use-mcp-servers-set-up-on-the-remote-machine)
   - [Plugin hooks that don’t run in an SSH session](#plugin-hooks-that-dont-run-in-an-ssh-session)
+  - [Restrict hooks in SSH sessions](#restrict-hooks-in-ssh-sessions)
   - [Open an SSH session from a link](#open-an-ssh-session-from-a-link)
   - [Create an SSH connection from a command](#create-an-ssh-connection-from-a-command)
   - [Pre-configure SSH connections for your team](#pre-configure-ssh-connections-for-your-team)
@@ -119,6 +121,7 @@ Back to top
   - [Authentication and SSO](#authentication-and-sso)
   - [Data handling](#data-handling)
   - [Deployment](#deployment)
+  - [Run the Code tab on Windows virtual desktops (VDI)](#run-the-code-tab-on-windows-virtual-desktops-vdi)
 - [Coming from the CLI?](#coming-from-the-cli)
   - [CLI flag equivalents](#cli-flag-equivalents)
   - [Shared configuration](#shared-configuration)
@@ -136,6 +139,8 @@ Back to top
   - [Session not finding installed tools](#session-not-finding-installed-tools)
   - [Git and Git LFS errors](#git-and-git-lfs-errors)
   - [MCP servers not working on Windows](#mcp-servers-not-working-on-windows)
+  - [Sign in to an MCP server on an SSH host](#sign-in-to-an-mcp-server-on-an-ssh-host)
+  - [Finish an mcp-remote sign-in from a terminal](#finish-an-mcp-remote-sign-in-from-a-terminal)
   - [SSH host key verification failed](#ssh-host-key-verification-failed)
   - [Check the host key from a terminal](#check-the-host-key-from-a-terminal)
   - [SSH host key refused on Windows without an OpenSSH client](#ssh-host-key-refused-on-windows-without-an-openssh-client)
@@ -309,7 +314,7 @@ The Browser pane uses a clean browser profile, separate from your personal brows
 
 #### [](#restrict-external-browsing-for-your-organization)Restrict external browsing for your organization
 
-The Browser follows the same [site allowlist and blocklist controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
+The Browser follows the same [site allowlist and blocklist controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
 
 ### [](#review-changes-with-diff-view)Review changes with diff view
 
@@ -384,7 +389,7 @@ To open a file Claude mentions, click its path in the chat. To edit a file yours
 
 #### [](#save-edits-in-the-file-pane)Save edits in the file pane
 
-By default, your edits in the file pane save on their own, so the pane shows no **Save** button. To save your edits yourself, uncheck **Auto save** in the pane’s **⋮** menu. With **Auto save** off, click **Save** after you change a file to write your edits, or **Cancel** to revert them. If the pane warns that the file changed on disk, click **Override** to write your edits over the version on disk, or **Discard** to drop your edits.
+By default, your edits in the file pane save on their own, so the pane shows no **Save** button. To save your edits yourself, uncheck **Auto save** in the pane’s **⋮** menu. With **Auto save** off, click **Save** after you change a file to write your edits, or **Cancel** to revert them. If the pane warns that the file changed on disk, choose in the warning whether to save your edits over that version or discard them.
 
 ### [](#open-files-in-other-apps)Open files in other apps
 
@@ -537,6 +542,25 @@ Click **+ New** in the sidebar, or press **Cmd+N** on macOS or **Ctrl+N** on Win
 
 In the split view, the pane you opened or clicked last has focus, and the other pane is dimmed. To change which session a pane shows, click in that pane to give it focus, then click a session in the sidebar. To take the focused session out of the split view, press **Cmd+Ctrl+W** on macOS or **Ctrl+Alt+W** on Windows.
 
+#### [](#ask-claude-to-open-another-session)Ask Claude to open another session
+
+From a local session, ask Claude to show another local or SSH session in split view. For example, type “Open auth-fix in split view.” Requires Claude Desktop v8.23656.0 or later. You see an approval card first, except for sessions started from this one or when this session is in certain [permission modes](#choose-a-permission-mode):
+
+- **Sessions started from this one**, such as [suggested tasks](#start-a-task-that-claude-suggests): usually no card appears, unless this session is in Plan.
+- **Other sessions**: when this session is in Auto or Bypass permissions, Claude usually opens the session without a card. You still see a card in some cases, such as Auto with the other session in Bypass permissions.
+
+Work that resumes when you open a session yourself also resumes when Claude opens it, in that session’s permission mode. One example is a turn interrupted by quitting Desktop. To stop Claude in local sessions from opening sessions on screen, add this [deny rule](../02-Claude-Code-CLI/permissions.md#manage-permissions) to `~/.claude/settings.json` or your organization’s [managed settings](#managed-settings):
+
+```python
+{
+  "permissions": {
+    "deny": ["mcp__ccd_window__open_session_in"]
+  }
+}
+```
+
+If your organization sets [`allowManagedPermissionRulesOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly), ask your administrator to add the rule to managed settings.
+
 #### [](#run-a-session-in-its-own-worktree)Run a session in its own worktree
 
 In a project that’s a Git repository, turn on **Worktree** before you start a session to run it in its own [Git worktree](../02-Claude-Code-CLI/worktrees.md), an isolated copy of the project. By default, **Worktree** is off and Claude works in the project folder itself. On the [current layout](#check-which-layout-you-have), turn on **Worktree** in the [row under the prompt box](#start-a-session).
@@ -657,9 +681,9 @@ To hide a session that already appears on your other devices, archive it in Desk
 
 ### [](#sessions-from-dispatch)Sessions from Dispatch
 
-Dispatch is being retired and isn’t available to new users. If you still use Dispatch, see the [Dispatch help article](https://support.claude.com/en/articles/13947068) for what to do before Dispatch turns off. If Dispatch doesn’t appear in your Claude app, or you want a replacement, see [other ways to work away from your terminal](../02-Claude-Code-CLI/platforms.md#work-when-you-are-away-from-your-terminal).
+Dispatch is being retired and isn’t available to new users. If you still use Dispatch, see the [Dispatch help article](../21-Account-Support/assign-tasks-from-anywhere-in-claude-cowork-claude-help-center.md) for what to do before Dispatch turns off. If Dispatch doesn’t appear in your Claude app, or you want a replacement, see [other ways to work away from your terminal](../02-Claude-Code-CLI/platforms.md#work-when-you-are-away-from-your-terminal).
 
-[Dispatch](https://support.claude.com/en/articles/13947068) is a persistent conversation with Claude that lives in [Cowork](../15-Claude-AI-Features/product-cowork.md). You message Dispatch a task, and it decides how to handle it. A task can end up as a Code session in two ways: you ask for one directly, such as “open a Claude Code session and fix the login bug”, or Dispatch decides the task is development work and spawns one on its own. Tasks that typically route to Code include fixing bugs, updating dependencies, running tests, or opening pull requests. Research, document editing, and spreadsheet work stay in Cowork.
+[Dispatch](../21-Account-Support/assign-tasks-from-anywhere-in-claude-cowork-claude-help-center.md) is a persistent conversation with Claude that lives in [Cowork](../15-Claude-AI-Features/product-cowork.md). You message Dispatch a task, and it decides how to handle it. A task can end up as a Code session in two ways: you ask for one directly, such as “open a Claude Code session and fix the login bug”, or Dispatch decides the task is development work and spawns one on its own. Tasks that typically route to Code include fixing bugs, updating dependencies, running tests, or opening pull requests. Research, document editing, and spreadsheet work stay in Cowork.
 
 #### [](#follow-a-session-that-dispatch-started)Follow a session that Dispatch started
 
@@ -1411,7 +1435,7 @@ If you filled in **SSH port** or **SSH key (optional)** on the connection, add `
 
 A Windows remote machine requires Claude Desktop v2.31226.0 or later. Use Microsoft’s OpenSSH Server. The machine can be x64 or ARM64. The shell that the SSH server starts can be `cmd.exe`, Windows PowerShell 5.1, or Git Bash. Windows remote machines get less testing than Linux ones. Try your own work there before you rely on it. Expect these limits, among others, on a Windows remote machine:
 
-- **Terminal**: the [terminal](#run-commands-in-the-terminal) doesn’t open in a session whose folder is a Windows path, such as `C:/projects/app`
+- **Terminal**: if the [terminal](#run-commands-in-the-terminal) doesn’t open in a session whose folder is a Windows path, such as `C:/projects/app`, ask Claude to run your commands or use `ssh` in your own terminal
 - **Sandbox**: Claude Code runs there on native Windows, where it runs commands unsandboxed. See [where the sandbox runs](../02-Claude-Code-CLI/sandboxing.md).
 - **Plugins**: Desktop doesn’t copy a plugin that holds a file or folder name Windows can’t store, such as a name with `:`. The session lists the plugins that Desktop left out.
 - **MCP servers while disconnected**: to use MCP servers from your computer’s `claude_desktop_config.json` [while Desktop is disconnected](#limits-while-desktop-is-disconnected), [connect through the OpenSSH client](#use-your-ssh-configuration) with Claude Desktop v6.6395.0 or later. Otherwise, keep Desktop connected while a task uses those servers.
@@ -1702,20 +1726,20 @@ To use an [MCP server](../06-MCP-Tools/General/mcp.md) from `~/.claude.json` or 
 
 #### [](#plugin-hooks-that-dont-run-in-an-ssh-session)Plugin hooks that don’t run in an SSH session
 
-Desktop doesn’t always send a plugin’s [hooks](../07-Hooks/hooks.md) with the copy of the plugin that it puts on the remote machine, and hooks that it omits don’t run. When your computer or the remote machine runs Windows, Desktop omits them. When both run macOS or Linux, you might not get them either:
+When Desktop copies a plugin to the remote machine, it sometimes omits the plugin’s [hooks](../07-Hooks/hooks.md), and those hooks don’t run. When your computer or the remote machine runs Windows, Desktop omits them. When both run macOS or Linux, you might not get them either:
 
-- **With a Claude account**: Anthropic has turned on sending hooks for only some people’s accounts, and you can’t look up which, so don’t count on them for a guardrail.
+- **With a Claude account**: Desktop sends hooks for only some accounts, and you can’t look up which, so don’t count on them for a guardrail.
 - **With a [third-party provider](../02-Claude-Code-CLI/third-party-integrations.md)**: see [Plugin hooks on the remote host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions#plugin-hooks-on-the-remote-host) for when Desktop sends them.
 
 A message in the session that the plugin “runs without its hooks” confirms that Desktop omitted them, though not every session shows one. If a message says instead that a hook “gave no usable answer”, skip to [Fix a hook that gave no usable answer](#fix-a-hook-that-gave-no-usable-answer). If the hook is a guardrail, one that your organization relies on to block actions, [define it on the remote machine](#define-a-plugins-hook-on-the-remote-machine) whatever the session shows. For any other hook, take the step that fits what the session shows:
 
 - **A message says to install the plugin on the remote machine**: see [Install a plugin on the remote machine](#install-a-plugin-on-the-remote-machine)
 - **The “runs without its hooks” message names a step**: take that step, then start a new session. If the step is to ask your administrator, leave the rest of this section to them.
-- **That message names no step or comes back, or the hook doesn’t run and the session shows no message**: define the hook on the remote machine
+- **That message comes back, or anything else**: define the hook on the remote machine
 
 ##### Define a plugin’s hook on the remote machine
 
-To make a plugin’s hook run in SSH sessions whether or not Desktop sends it, define the same hook in [settings](../07-Hooks/hooks.md#hook-locations) on the remote machine. Do this on each machine that people connect to.
+To make a plugin’s hook run in SSH sessions whether or not Desktop sends it, define the same hook in [settings](../07-Hooks/hooks.md#hook-locations) on each remote machine that people connect to.
 
 1
 
@@ -1740,7 +1764,7 @@ Add the hook to settings on the machine
 Copy the hook from the plugin’s `hooks/hooks.json`. In it, replace `${CLAUDE_PLUGIN_ROOT}` with the new folder’s path, and `${user_config.<key>}` with the option’s value. Take out each argument that holds `${CLAUDE_PLUGIN_DATA}` or a secret option, and have the script work those out itself.Put a guardrail in managed settings, and a hook for your own use in your user settings:
 
 - **A guardrail**: add the hook to a [managed settings file or policy](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy) on that machine, and make sure that everyone the hook applies to can read the file. Keep the hook out of [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), because those settings also reach other computers where people sign in to your organization, and those computers lack its scripts.
-- **Your own use**: add the hook to `~/.claude/settings.json` on the remote machine. If your organization limits hooks, as [`allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedhooksonly) and [`strictPluginOnlyCustomization.hooks`](../02-Claude-Code-CLI/settings-reference.md#strictpluginonlycustomization-hooks) do, ask your administrator to add it to managed settings instead. Ask them wherever the limit is set: on your computer, on the remote machine, or in [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md).
+- **Your own use**: add the hook to `~/.claude/settings.json` on the remote machine. If your organization limits hooks, as [`allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedhooksonly) and [`strictPluginOnlyCustomization.hooks`](../02-Claude-Code-CLI/settings-reference.md#strictpluginonlycustomization-hooks) do, ask your administrator to add it to managed settings instead.
 
 For example, suppose that the plugin’s `hooks/hooks.json` runs `"${CLAUDE_PLUGIN_ROOT}/scripts/guard.sh"` before each Bash command, and that you copied the plugin’s `scripts` folder to `/opt/claude-hooks/`.On a Linux machine that had no managed settings file, the new file looks like this:
 
@@ -1788,13 +1812,13 @@ To tell the new hook from the plugin’s own, have the copied script create a fi
 2.  Try a harmless action that the new hook blocks or changes, and one that it leaves alone
 3.  Check both results, and check that the file is there
 
-When the test passes, undo the change to the script and delete the file. If the new hook doesn’t act, go over the variables, permissions and programs in the first two steps again. See [How Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) for when Claude Code skips a managed settings file. For other causes, see [Hook not firing](../07-Hooks/hooks-guide.md#hook-not-firing).If you later start to deliver server-managed settings or an MDM policy for Claude Code, go through the previous step and test the hook again.
+When the test passes, undo the change to the script and delete the file. If the new hook doesn’t act, go over the variables, permissions and programs in the first two steps again. For other causes, see [Hook not firing](../07-Hooks/hooks-guide.md#hook-not-firing).If you later start to deliver server-managed settings or an MDM policy for Claude Code, go through the previous step and test the hook again.
 
 5
 
 Block the action when the hook fails
 
-For a guardrail, add `"onFailure": "block"` beside `"command"` in the new hook, so that Claude Code blocks the action when the hook itself fails. Add it only once the test has passed, because with it a broken hook blocks the action too. To test the setting, follow [Block the action when a hook fails](../07-Hooks/hooks.md#block-the-action-when-a-hook-fails).
+For a guardrail, once the test passes, add `"onFailure": "block"` beside `"command"`, so that Claude Code blocks the action when the hook itself fails. Then [test the setting](../07-Hooks/hooks.md#block-the-action-when-a-hook-fails).
 
 If Desktop sends the plugin’s hooks as well, both copies can run. If you see a hook that isn’t a guardrail act twice, remove the copy in settings. None of these steps makes the hook tamper-proof. It runs under each user’s own login, so a user can get around it, and so can Claude where it’s allowed to change that user’s files. For a limit that users can’t lift, use the machine’s own accounts and permissions.
 
@@ -1805,6 +1829,15 @@ If a message in the session says to install the plugin on the remote machine, [i
 ##### Fix a hook that gave no usable answer
 
 If the session shows `A hook of the "<plugin>" plugin gave no usable answer, so it didn't check this action`, the hook failed on the remote machine. Check that the programs the hook’s command calls, such as `python3` or `jq`, are installed on that machine. For other causes, see [Hook error in output](../07-Hooks/hooks-guide.md#hook-error-in-output). To block the action when the hook fails, set [`onFailure: "block"`](../07-Hooks/hooks.md#block-the-action-when-a-hook-fails) on the hook.
+
+#### [](#restrict-hooks-in-ssh-sessions)Restrict hooks in SSH sessions
+
+To restrict the hooks that run in SSH sessions, set one of these keys to `true` in [managed settings](#managed-settings) on the remote machine, not on your computer:
+
+- **[`allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedhooksonly)**: only [hooks that your organization deploys](../02-Claude-Code-CLI/settings-reference.md#what-runs-under-allowmanagedhooksonly) run. Hooks from the plugins that Desktop copies don’t
+- **[`disableAllHooks`](../02-Claude-Code-CLI/settings-reference.md#disableallhooks)**: every configured hook is disabled, managed ones included
+
+On a machine that had no managed settings before, also set [`parentSettingsBehavior`](../02-Claude-Code-CLI/settings-reference.md#parentsettingsbehavior) to `"merge"`. If you deliver server-managed settings or an MDM policy for Claude Code, see [Check how your managed settings combine](#define-a-plugins-hook-on-the-remote-machine). Then start a new session, and check that a hook that the key disables doesn’t run.
 
 #### [](#open-an-ssh-session-from-a-link)Open an SSH session from a link
 
@@ -2395,7 +2428,7 @@ sso.claude.com
 *.claudemcpcontent.com
 ```
 
-If your organization has [IP allowlisting](../13-Enterprise-Admin/restrict-access-to-claude-with-ip-allowlisting.md) enabled for Claude, route `bridge.claudeusercontent.com` through the same proxy egress as `claude.ai` and `api.anthropic.com`. If you can’t route it that way, add the egress address your proxy uses for that host to your organization’s IP allowlist, but only when that address is dedicated to your organization: a shared proxy egress range also admits the proxy vendor’s other customers. Anthropic checks connections to that host against your organization’s IP allowlist using the address they arrive from. If your proxy sends traffic for it out through an address that isn’t on that allowlist, Claude in Chrome and other features that connect through the bridge stop working while the rest of the app keeps working. An [artifact](../02-Claude-Code-CLI/artifacts.md) that loads a typeface from [Google Fonts](../02-Claude-Code-CLI/artifacts.md#improve-the-visual-design) also requests `fonts.googleapis.com` and `fonts.gstatic.com`. Both hosts are optional. If you block them, artifacts render in fallback typefaces. Block with a fast rejection rather than a silent drop so the font request fails immediately instead of delaying the page’s first render. Artifacts can also load JavaScript libraries, such as React or a charting package, from `cdnjs.cloudflare.com`, `cdn.jsdelivr.net`, `cdn.tailwindcss.com`, `code.jquery.com`, and `unpkg.com`, and from no other external host. If you block those hosts, the parts of an artifact that depend on a library don’t work, and unlike a blocked font, a blocked library has no fallback. Block with a fast rejection here too, so a blocked library request fails at once rather than hanging until it times out.
+With either list, also allow `hcaptcha.com` and `*.hcaptcha.com` for the [hCaptcha](https://www.hcaptcha.com) check at sign-in. If you block the hCaptcha hosts, sign-in can fail with a “couldn’t verify your browser” message. If your organization has [IP allowlisting](../13-Enterprise-Admin/restrict-access-to-claude-with-ip-allowlisting.md) enabled for Claude, route `bridge.claudeusercontent.com` through the same proxy egress as `claude.ai` and `api.anthropic.com`. If you can’t route it that way, add the egress address your proxy uses for that host to your organization’s IP allowlist, but only when that address is dedicated to your organization: a shared proxy egress range also admits the proxy vendor’s other customers. Anthropic checks connections to that host against your organization’s IP allowlist using the address they arrive from. If your proxy sends traffic for it out through an address that isn’t on that allowlist, Claude in Chrome and other features that connect through the bridge stop working while the rest of the app keeps working. An [artifact](../02-Claude-Code-CLI/artifacts.md) that loads a typeface from [Google Fonts](../02-Claude-Code-CLI/artifacts.md#improve-the-visual-design) also requests `fonts.googleapis.com` and `fonts.gstatic.com`. Both hosts are optional. If you block them, artifacts render in fallback typefaces. Block with a fast rejection rather than a silent drop so the font request fails immediately instead of delaying the page’s first render. Artifacts can also load JavaScript libraries, such as React or a charting package, from `cdnjs.cloudflare.com`, `cdn.jsdelivr.net`, `cdn.tailwindcss.com`, `code.jquery.com`, and `unpkg.com`, and from no other external host. If you block those hosts, the parts of an artifact that depend on a library don’t work, and unlike a blocked font, a blocked library has no fallback. Block with a fast rejection here too, so a blocked library request fails at once rather than hanging until it times out.
 
 ### [](#authentication-and-sso)Authentication and SSO
 
@@ -2412,7 +2445,18 @@ Desktop can be distributed through enterprise deployment tools:
 - **macOS**: distribute via MDM such as Jamf or Kandji using the `.dmg` installer
 - **Windows**: deploy via the MSIX package. See [Deploy Claude Desktop for Windows](deploy-claude-desktop-for-windows.md) for enterprise deployment options including silent installation
 
-For the domains to allowlist in your firewall, see [network access requirements](#network-access-requirements) above. For proxy settings, custom certificate authorities, and LLM gateways, see [network configuration](../13-Enterprise-Admin/network-config.md). For the full enterprise configuration reference, see the [enterprise configuration guide](https://support.claude.com/en/articles/12622667-enterprise-configuration).
+For the domains to allowlist in your firewall, see [network access requirements](#network-access-requirements) above. For proxy settings, custom certificate authorities, and LLM gateways, see [network configuration](../13-Enterprise-Admin/network-config.md). For the full enterprise configuration reference, see the [enterprise configuration guide](../13-Enterprise-Admin/enterprise-configuration.md).
+
+#### [](#run-the-code-tab-on-windows-virtual-desktops-vdi)Run the Code tab on Windows virtual desktops (VDI)
+
+[Local, cloud, and SSH sessions](#environment-configuration) in the Code tab don’t need nested virtualization on a Windows virtual desktop. [Cowork](https://claude.com/docs/cowork/overview) and [WSL sessions](desktop-wsl.md) need nested virtualization for the virtual machine that each uses inside the virtual desktop. You can install and start Desktop without nested virtualization. To deploy Desktop, add it to your base image and persist its data:
+
+- **Base image**: with administrator rights, run the [provisioning command](deploy-claude-desktop-for-windows.md) to add the MSIX package to the image
+- **User data**: on non-persistent virtual desktops, persist each user’s Windows profile. If you use roaming profiles, add a profile container or another tool that persists `%LOCALAPPDATA%`, because roaming profiles exclude it by default. Make sure that your tool persists all of these folders under `%LOCALAPPDATA%`: `Claude-Data`, `Claude-3p`, and `Packages\Claude_pzs8sxrjxfjjc`. If you use FSLogix, check [what it keeps](https://claude.com/docs/third-party/claude-desktop/data-storage#virtual-desktops).
+
+Without those folders, users lose Desktop’s data at each Windows sign-in. For example, they sign in to their Claude account again, lose their list of local and SSH sessions, and re-add their own SSH connections. Desktop also can’t [rejoin a task](#reopen-a-session-after-you-quit-desktop) still running on a remote machine. To run Code tab sessions on remote machines instead of on your virtual desktops, [turn off local sessions and distribute SSH connections](#turn-off-local-sessions-and-distribute-ssh-connections).
+
+For what Cowork shows without nested virtualization, see [Deploy Claude Desktop for Windows](deploy-claude-desktop-for-windows.md).
 
 ## [](#coming-from-the-cli)Coming from the CLI?
 
@@ -2509,7 +2553,7 @@ To see which version of the desktop app you’re running:
 - **macOS**: click **Claude** in the menu bar, then **About Claude**
 - **Windows**: click **Help**, then **About Claude**
 
-Click the version number to copy it to your clipboard. To get new versions sooner on Claude Desktop v4.29.0 or later, set **Release channel** to **Latest**. Go to **Settings \> This computer \> System**, or to **Settings \> Desktop app** if the menu doesn’t list **This computer**. For where the setting is available and what to expect when you switch back to **Stable**, see [Choose a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde).
+Click the version number to copy it to your clipboard. To get new versions sooner on Claude Desktop v4.29.0 or later, set **Release channel** to **Latest**. Go to **Settings \> This computer \> System**, or to **Settings \> Desktop app** if the menu doesn’t list **This computer**. For where the setting is available and what to expect when you switch back to **Stable**, see [Choose a release channel](install-claude-desktop.md#h_ac219b3bde).
 
 #### [](#claude-code-version-in-the-code-tab)Claude Code version in the Code tab
 
@@ -2562,6 +2606,62 @@ Sessions that run in their own worktree need Git. If you see “Git is required,
 ### [](#mcp-servers-not-working-on-windows)MCP servers not working on Windows
 
 If MCP server toggles don’t respond or servers fail to connect on Windows, check that the server is properly configured in your settings, restart the app, verify the server process is running in Task Manager, and review server logs for connection errors.
+
+### [](#sign-in-to-an-mcp-server-on-an-ssh-host)Sign in to an MCP server on an SSH host
+
+When an MCP server waits for a browser sign-in on a Linux remote machine, open its sign-in link on your computer, then pass the result back to the remote machine. If a line in the SSH session says that a server `didn’t start in time on` the remote machine, check for this cause. Enter `/mcp` in the prompt box, select the server in the **MCP servers** dialog, and select **View details**. A line such as `Authentication required. Waiting for authorization...` or `Another instance is running the sign-in for this server` in the server’s output confirms it.
+
+#### [](#finish-an-mcp-remote-sign-in-from-a-terminal)Finish an `mcp-remote` sign-in from a terminal
+
+Use these steps if the remote machine runs Linux and the server’s entry in `claude_desktop_config.json` on your computer runs [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) with no `env` block, for example `npx mcp-remote https://mcp.example.com/mcp`:
+
+1
+
+Stop processes that wait for the same sign-in
+
+In a terminal on the remote machine, list your `mcp-remote` processes:
+
+```python
+pgrep -u "$(id -un)" -af '^[^ ]*node [^ ]*/mcp-remote '
+```
+
+If the command prints nothing, go to the next step. For each line that has your server’s URL, run `kill <pid>`, where `<pid>` is the process ID at the start of the line. If another session under your user account on that machine uses the same server, the server stops there until [Claude Code starts it again](../06-MCP-Tools/General/mcp.md#stdio-servers-that-exit-or-fail-to-start).If you leave one of these processes running, the command in the next step can print `Another instance is running the sign-in for this server` without the sign-in link.
+
+2
+
+Run the server's command
+
+In the same terminal, run the command and arguments from the server’s entry, and leave the command running:
+
+```python
+npx mcp-remote https://mcp.example.com/mcp
+```
+
+The command prints a sign-in link under `Please authorize this client by visiting:`.
+
+3
+
+Approve the sign-in on your computer
+
+Open the link in a browser on your computer and approve the sign-in. The browser then goes to an address that starts with `http://localhost:`, where the page can fail to load. Copy the whole address from the address bar.
+
+4
+
+Send the address to the remote machine
+
+In a second terminal on the remote machine, run this command, paste the address that you copied, and press **Enter**:
+
+```python
+read -r url && printf 'url = "%s"\n' "$url" | curl --noproxy localhost -K -
+```
+
+The output includes `Authorization successful!`, and the first terminal prints `Connected to remote server`.
+
+5
+
+Reconnect the server in Desktop
+
+Press `Ctrl+C` in the first terminal to stop `mcp-remote`, which has saved the sign-in under `~/.mcp-auth` on the remote machine. Then enter `/mcp` in the prompt box again and select **Reconnect** in the server’s row. When the server connects, a check mark takes the button’s place.
 
 ### [](#ssh-host-key-verification-failed)SSH host key verification failed
 

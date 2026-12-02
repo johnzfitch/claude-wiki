@@ -43,7 +43,7 @@ Copy pageCopy page
 
 Setting up and enforcing Approvals takes each of these:
 
-- A Claude organization that [qualifies](approvals.md#availability), with [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) to pay for the model runs that a policy starts
+- A Claude organization that [qualifies](approvals.md#availability), with [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) to pay for the model runs that a policy starts
 - The [Claude GitHub App](https://github.com/apps/claude), installed on the repository and [linked to your Claude organization](../13-Enterprise-Admin/admin-setup.md#connected-github-accounts)
 - Permission to merge into the default branch
 - Admin access to the repository on GitHub, to require the **Claude Approvals** check. A private repository also needs a [paid GitHub plan](https://docs.github.com/en/get-started/learning-about-github/githubs-plans)

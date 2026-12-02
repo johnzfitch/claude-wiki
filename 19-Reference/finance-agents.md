@@ -2,9 +2,11 @@
 title: "Agents for financial services \\ Anthropic"
 source_url: "https://www.anthropic.com/news/finance-agents"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:26Z"
+fetched_at: "2026-12-02T06:26:40Z"
 tags: ["agents", "news-research"]
 ---
+
+### 01New agent templates for finance work
 
 # Agents for financial services
 
@@ -14,24 +16,20 @@ tags: ["agents", "news-research"]
 - [04Claude's impact in financial services](#claudes-impact-in-financial-services)
 - [05Getting started](#getting-started)
 
-- Published
+Published  
+May 5, 2026
 
-  May 5, 2026
+[Product](product.md)
 
-- Category
+Topics  
+- [Financial services](https://www.anthropic.com/search?topic=financial-services)
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Claude Code](https://www.anthropic.com/search?topic=claude-code)
+- [Claude Developer Platform](https://www.anthropic.com/search?topic=claude-developer-platform)
+- [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
 
-  [Product](product.md)
-
-- Topics
-
-  - [Financial services](https://www.anthropic.com/search?topic=financial-services)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-  - [Claude Code](https://www.anthropic.com/search?topic=claude-code)
-  - [Claude Developer Platform](https://www.anthropic.com/search?topic=claude-developer-platform)
-  - [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
-  - [Partnerships](https://www.anthropic.com/search?topic=partnerships)
-
-  See more...
+See more...
 
 Related articles
 
@@ -89,7 +87,7 @@ Claude can work directly in Microsoft [Excel](../14-Connectors/claude-for-excel.
 
 In Outlook, it can act as a chief of staff that triages your inbox, arranges meetings, and drafts responses in your voice. In Excel, it builds financial models from filings and data feeds, audits formulas across linked workbooks, and runs sensitivity analyses. In PowerPoint, it drafts decks that update automatically when the underlying numbers change. In Word, it edits credit memos against a firm’s own templates. Claude carries its knowledge and context across all four platforms: an analyst who’s started a model in Excel doesn’t need to re-explain it when that work moves to PowerPoint.
 
-In Claude Cowork, users can also assign Claude work tasks from anywhere—by text or by voice—using [Dispatch](../21-Account-Support/assign-tasks-from-anywhere-in-claude-cowork.md). Claude can keep working on analysts’ local files while they’re away from their desk, with finished work ready for review by the time they’re back.
+In Claude Cowork, users can also assign Claude work tasks from anywhere—by text or by voice—using [Dispatch](https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork). Claude can keep working on analysts’ local files while they’re away from their desk, with finished work ready for review by the time they’re back.
 
 ## The broadest ecosystem for financial services
 

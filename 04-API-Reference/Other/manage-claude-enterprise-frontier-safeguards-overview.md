@@ -2,7 +2,7 @@
 title: "Enterprise Frontier Safeguards - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:32:01Z"
+fetched_at: "2026-12-02T06:25:46Z"
 tags: ["api", "enterprise"]
 ---
 
@@ -22,7 +22,7 @@ Zero Data Retention (ZDR) for eligible organizations that use Claude’s most ca
 
 Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
 
-Enterprise Frontier Safeguards (EFS) is [Zero Data Retention (ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) for eligible organizations that use [Claude’s most capable models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), such as Claude Fable 5.1. Anthropic doesn’t retain your prompts and responses. Sealed Safety Data is written to storage that you own. EFS requires your own bucket. A workspace on [Anthropic-managed storage](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) isn’t on EFS, because Anthropic stores encrypted copies of that workspace’s prompts and responses.
+Enterprise Frontier Safeguards (EFS) is [Zero Data Retention (ZDR)](manage-claude-api-and-data-retention.md) for eligible organizations that use [Claude’s most capable models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), such as Claude Fable 5.1. Anthropic doesn’t retain your prompts and responses. Sealed Safety Data is written to storage that you own. EFS requires your own bucket. A workspace on [Anthropic-managed storage](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) isn’t on EFS, because Anthropic stores encrypted copies of that workspace’s prompts and responses.
 
 Use EFS when you want Claude’s most capable models but need to keep your Sealed Safety Data in your own cloud account. With EFS, people at your organization, not reviewers at Anthropic, review [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md). EFS includes both:
 
@@ -32,6 +32,16 @@ Use EFS when you want Claude’s most capable models but need to keep your Seale
 Anthropic doesn’t charge for EFS, and EFS doesn’t change model behavior, API pricing, or rate limits. Your cloud provider bills you for that storage as usual, including reads, writes, and data egress.
 
 EFS covers requests to the Messages API in a workspace configured for EFS regardless of model. It does not cover data that is stored by Claude Platform features for their own use, even within a Messages API request, such as code execution containers, Files API uploads, Batch API results, and Claude Managed Agents sessions. See [Data and retention](manage-claude-enterprise-frontier-safeguards-faq.md#data-and-retention) in the FAQ.
+
+## Get access
+
+To get EFS, follow these steps:
+
+1.  If the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console already shows **Enterprise Frontier Safeguards**, skip to step 2. Otherwise, contact your Anthropic account team to request access. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).
+2.  Once Anthropic confirms that your organization is eligible, an Organization Admin accepts the terms from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console.
+3.  To set up EFS, follow the [EFS setup guide for your platform](manage-claude-enterprise-frontier-safeguards-setup-console.md).
+
+On Amazon Bedrock, you get access through AWS. See [Enterprise Frontier Safeguards on Amazon Bedrock](manage-claude-enterprise-frontier-safeguards-setup-amazon-bedrock.md).
 
 ## On Claude Platform, EFS applies to a whole workspace
 

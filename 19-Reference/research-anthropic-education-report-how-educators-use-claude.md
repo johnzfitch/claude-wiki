@@ -2,9 +2,11 @@
 title: "Education Report: How educators use Claude \\ Anthropic"
 source_url: "https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude"
 category: "19-Reference"
-fetched_at: "2026-10-24T06:26:32Z"
+fetched_at: "2026-12-02T06:26:59Z"
 tags: ["news-research"]
 ---
+
+### 01Identifying educators’ use of Claude
 
 # **Anthropic Education Report: **How educators use Claude
 
@@ -16,24 +18,18 @@ tags: ["news-research"]
 - [06Limitations and considerations](#limitations-and-considerations)
 - [07Looking ahead](#looking-ahead)
 
-- Published
+Published  
+Aug 27, 2025
 
-  Aug 27, 2025
+Topics  
+- [Education](https://www.anthropic.com/search?topic=education)
+- [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
+- [Economic Index](https://www.anthropic.com/search?topic=economic-index)
+- [Productivity](https://www.anthropic.com/search?topic=productivity)
+- [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
+- [Privacy](https://www.anthropic.com/search?topic=privacy)
 
-- Team
-
-  [Societal Impacts](team-societal-impacts.md)
-
-- Topics
-
-  - [Education](https://www.anthropic.com/search?topic=education)
-  - [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
-  - [Economic Index](https://www.anthropic.com/search?topic=economic-index)
-  - [Productivity](https://www.anthropic.com/search?topic=productivity)
-  - [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
-  - [Privacy](https://www.anthropic.com/search?topic=privacy)
-
-  See more...
+See more...
 
 Related articles
 
@@ -47,15 +43,15 @@ Related articles
 
 Understandably, much of the conversation of AI in education focuses on how students are using large language models to help them study and write. But educators use AI too. In a recent Gallup survey, teachers reported that AI tools saved them an average of 5.9 hours per week. And in an inversion of the usual discussion, students have begun expressing concerns about *professors* using AI in the classroom.
 
-We previously [reported data](anthropic-education-report-how-university-students-use-claude.md) on how students were using AI. Our new analysis looks at professors: we analyzed ~74,000 anonymized conversations from higher education professionals across the world on Claude.ai this past May and June.^([1](#footnote-1)) We also partnered with Northeastern University to hear directly from faculty how they were using AI within the university. Our findings provide an empirical snapshot of educator AI adoption, specifically in university settings.
+We previously [reported data](anthropic-education-report-how-university-students-use-claude.md) on how students were using AI. Our new analysis looks at professors: we analyzed ~74,000 anonymized conversations from higher education professionals across the world on Claude.ai this past May and June.^([^1]) We also partnered with Northeastern University to hear directly from faculty how they were using AI within the university. Our findings provide an empirical snapshot of educator AI adoption, specifically in university settings.
 
 ## We find that:
 
 **Educators use AI in and out of the classroom**  
 Educators’ uses range from developing course materials and writing grant proposals to academic advising and managing administrative tasks like admissions and financial planning.
 
-**Educators aren't just using chatbots; they're building their own custom tools with AI  
-**Faculty are using [Claude Artifacts](https://www.anthropic.com/news/build-artifacts) to create interactive educational materials, such as chemistry simulations, automated grading rubrics, and data visualization dashboards.
+**Educators aren't just using chatbots; they're building their own custom tools with AI  **
+Faculty are using [Claude Artifacts](https://www.anthropic.com/news/build-artifacts) to create interactive educational materials, such as chemistry simulations, automated grading rubrics, and data visualization dashboards.
 
 **Educators tend to automate the drudgery while staying in the loop for everything else**  
 Tasks requiring significant context, creativity, or direct student interaction—like designing lessons, advising students, and writing grant proposals—are where educators are more likely to use AI as an enhancement. In contrast, routine administrative work such as financial management and record-keeping are more automation-heavy.
@@ -69,7 +65,7 @@ In this research, we used [our automated analysis research tool](clio.md) that r
 
 Studying higher education professionals’ use of Claude.ai presents unique challenges, as we don’t currently collect self-reported occupational data on our platform. Unlike students who often explicitly mention coursework or assignments, educators’ AI interactions span teaching, research, administration, and personal learning, making them harder to identify and categorize.
 
-Using our privacy-preserving tool, we analyzed conversations from Claude.ai Free and Pro accounts associated with higher education email addresses and then automatically filtered conversations for educator-specific tasks—such as creating syllabi, grading assignments, or developing course materials.^([2](#footnote-2)) This filtering yielded approximately 74,000 conversations from a period in May and June. Our analysis should be viewed as an exploration of how educators use AI for profession-specific tasks, not a comprehensive view of all educator AI usage.
+Using our privacy-preserving tool, we analyzed conversations from Claude.ai Free and Pro accounts associated with higher education email addresses and then automatically filtered conversations for educator-specific tasks—such as creating syllabi, grading assignments, or developing course materials.^([^2]) This filtering yielded approximately 74,000 conversations from a period in May and June. Our analysis should be viewed as an exploration of how educators use AI for profession-specific tasks, not a comprehensive view of all educator AI usage.
 
 We also matched each conversation to the most appropriate task from the comprehensive list of educator tasks in the O\*NET database of occupational information from the U.S. Department of Labor. We identified educator tasks as tasks associated with “Postsecondary” teaching or administrative occupations.
 
@@ -104,8 +100,8 @@ As one surveyed Northeastern faculty member put it: *“*What was prohibitively 
 
 ## Key creations built by educators
 
-**Interactive educational games:  
-**web-based games including escape rooms, platform games, and simulations that teach concepts through gamification across various subjects and levels
+**Interactive educational games:  **
+web-based games including escape rooms, platform games, and simulations that teach concepts through gamification across various subjects and levels
 
 **Assessment and evaluation tools**:  
 HTML-based quizzes with automatic feedback systems, CSV data processors for analyzing student performance, and comprehensive grading rubrics
@@ -119,8 +115,8 @@ specialized resources like chemistry stoichiometry games, genetics quizzes with 
 **Academic calendars and scheduling tools**:  
 interactive calendars that can be automatically populated, downloaded as images, or exported as PDFs for displaying class periods, exam times, professional development sessions, and institutional events
 
-**Budget planning and analysis tools:  
-**budget documents for educational institutions with specific expense categories, cost allocations, and budgetary management tools
+**Budget planning and analysis tools:  **
+budget documents for educational institutions with specific expense categories, cost allocations, and budgetary management tools
 
 **Academic documents**:  
 meeting minutes, emails for grade-related communications and academic integrity issues, recommendation letters for faculty awards, tenure appeals, grant applications, interview invitations, and committee appointments
@@ -154,7 +150,7 @@ This variation demonstrates that educators’ likelihood to delegate entirely to
 
 Educators also seem more likely to use AI in an augmentative manner for work requiring creativity or complex decision-making, such as writing grant proposals. When brainstorming, one surveyed professor wrote,
 
-> ““It's the conversation with the LLM that's valuable, not the first response. This is also what I try to teach students. Use it as a thought partner, not a thought substitute.””
+> “It's the conversation with the LLM that's valuable, not the first response. This is also what I try to teach students. Use it as a thought partner, not a thought substitute.”
 
 That said, 48.9% of grading-related conversations being identified as automation-heavy remains concerning. Although surveyed professors thought this was the single task that AI was *least* effective at, it was seen in the Claude.ai data. And even if this represents only 7% of the Claude.ai conversations we studied, it emerged as the second most automation-heavy task. This includes sub-tasks like providing feedback on student assignments and grading their work using rubrics. While it’s not clear to what degree these AI-generated responses factor into the final grades and feedback, the interactions surfaced by our research do show some amount of delegation to Claude.
 
@@ -166,7 +162,7 @@ While there are ways AI feedback can support a student’s development, such as 
 
 Many educators recognize that AI tools are changing the way students learn. That in turn puts pressure on educators to change the way they’re teaching. As one surveyed professor put it:
 
-> ““AI is forcing me to totally change how I teach. I am expending a lot of effort trying to figure out how to deal with the cognitive offloading issue.” ”
+> “AI is forcing me to totally change how I teach. I am expending a lot of effort trying to figure out how to deal with the cognitive offloading issue.”
 
 It’s also changing what professors are teaching. In coding, for example, according to one professor, “AI-based coding has completely revolutionized the analytics teaching/learning experience. Instead of debugging commas and semicolons, we can spend our time talking about the concepts around the application of analytics in business.”
 
@@ -174,7 +170,7 @@ More broadly, the ability to evaluate AI-generated content for accuracy is becom
 
 Assessments also are starting to look different. While student cheating and cognitive offloading remain a concern, some educators are rethinking their assessments.
 
-> ““If Claude or a similar AI tool can complete an assignment, I don’t worry about students cheating; I \[am\] concerned that we are not doing our job as educator\[s\].” ”
+> “If Claude or a similar AI tool can complete an assignment, I don’t worry about students cheating; I \[am\] concerned that we are not doing our job as educator\[s\].”
 
 In one particular Northeastern professor’s case, they shared that they “will never again assign a traditional research paper” after struggling with too many students submitting AI-written assignments. Instead, they shared: “I will redesign the assignment so it can't be done with AI next time. I had one student complain that the weekly homework was hard to do and they were annoyed because Claude and ChatGPT was useless in completing the work. I told them that was a compliment, and I will endeavor to hear that more from students.”
 
@@ -211,13 +207,13 @@ Our research captures educators in a moment of active experimentation, building 
 
 \*In cases where the augmentation/automation category could not be identified, we excluded those from the chart. For more information on these categories, please see our Anthropic Economic Index [research](https://arxiv.org/pdf/2503.04761).
 
-## Authors & acknowledgements
+## Acknowledgments
 
 ### Contributors
 
 Drew Bent\* and Kunal Handa\* designed and executed the experiments and wrote the blog post.
 
-### Acknowledgements
+### Acknowledgments
 
 Esin Durmus, Alex Tamkin, Miles McCain, Stuart Ritchie, Jennifer Martinez, Ryan Donegan, and Jason Jones provided valuable feedback and discussion.
 
@@ -225,10 +221,16 @@ Esin Durmus, Alex Tamkin, Miles McCain, Stuart Ritchie, Jennifer Martinez, Ryan 
 
 Copy
 
-``` CodeBlock-module-scss-module__PbWBnq__code
+``` PbWBnq_code
 @online{benthand2025education,
  author = {Drew Bent and Kunal Handa and Esin Durmus and Alex Tamkin and Miles McCain and Stuart Ritchie and Ryan Donegan and Jennifer Martinez and Jason Jones},
  title = {Anthropic Education Report: How Educators Use Claude},
  date = {2025-08-26},
  year = {2025},
  url = {https://www.anthropic.com/news/anthropic-education-report-how-educators-use-claude},
+ }
+```
+
+[^1]:
+
+[^2]:

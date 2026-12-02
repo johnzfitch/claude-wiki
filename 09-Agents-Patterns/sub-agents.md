@@ -2,8 +2,8 @@
 title: "Create custom subagents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sub-agents"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-01T06:26:10Z"
-last_modified: "Tue, 01 Dec 2026 04:50:44 GMT"
+fetched_at: "2026-12-02T06:25:29Z"
+last_modified: "Wed, 02 Dec 2026 05:12:30 GMT"
 tags: ["agents", "claude-code", "subagents"]
 ---
 
@@ -84,7 +84,7 @@ Create and use specialized AI subagents in Claude Code for task-specific workflo
 
 Copy pageCopy page
 
-Subagents are specialized AI assistants that handle specific types of tasks. Use one when a side task would flood your main conversation with search results, logs, or file contents you won’t reference again: the subagent does that work in its own context and returns only the summary. Define a custom subagent when you keep spawning the same kind of worker with the same instructions. Each subagent runs in its own context window with a custom system prompt, specific tool access, and independent permissions. It also sends its own requests, which count toward the same [usage limits](../17-Billing-Plans/costs.md#plan-usage-breakdown) as your main conversation. When Claude encounters a task that matches a subagent’s description, it delegates to that subagent, which works independently and returns results. To see the context savings in practice, the [context window visualization](../02-Claude-Code-CLI/context-window.md) walks through a session where a subagent handles research in its own separate window.
+Subagents are specialized AI assistants that handle specific types of tasks. Use one when a side task would flood your main conversation with search results, logs, or file contents you won’t reference again: the subagent does that work in its own context and returns only the summary. Define a custom subagent when you keep spawning the same kind of worker with the same instructions. Each subagent runs in its own context window with a custom system prompt, specific tool access, and your [permission rules](../02-Claude-Code-CLI/permissions.md). It also sends its own requests, which count toward the same [usage limits](../17-Billing-Plans/costs.md#plan-usage-breakdown) as your main conversation. To see how a subagent saves context, open the [context window visualization](../02-Claude-Code-CLI/context-window.md).
 
 Subagents work within a single session. To run many independent sessions in parallel and monitor them from one place, see [background agents](agent-view.md). For separate sessions that pass messages to each other, see [cross-session messaging](../02-Claude-Code-CLI/cross-session-messaging.md). For a coordinated team of sessions Claude spawns and supervises, see [agent teams](agent-teams.md).
 
@@ -110,12 +110,12 @@ Claude Code includes built-in subagents that Claude automatically uses when appr
 
 - Other
 
-A fast, read-only agent optimized for searching and analyzing codebases.
+A fast agent optimized for searching and analyzing codebases.
 
 - **Model**: the [parent conversation’s](#which-model-a-nested-subagent-runs-on) model. When the parent conversation runs Fable, Explore runs on Opus or stays on Fable, based on how you connect.
   - With a Claude subscription, an Anthropic Console account, or an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) reached through `ANTHROPIC_BASE_URL`, Explore runs on the Opus model that the [`opus` alias](../02-Claude-Code-CLI/model-config.md#model-aliases) resolves to.
   - On Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md), or a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), Explore stays on Fable.
-- **Tools**: read-only tools; Write and Edit are denied
+- **Tools**: includes Bash and MCP tools; excludes Edit, Write, and NotebookEdit
 - **Purpose**: file discovery, code search, codebase exploration
 
 A [user or project subagent](#choose-the-subagent-scope) named `Explore` overrides the built-in and keeps its own `model` field, so define one with `model: haiku` to run exploration on a lower-cost model. To force one model onto every subagent, Explore included, see [Run every subagent on one model](#run-every-subagent-on-one-model).Claude delegates to Explore when it needs to search or understand a codebase without making changes. This keeps exploration results out of your main conversation context.When invoking Explore, Claude specifies a thoroughness level: **quick** for targeted lookups, **medium** for balanced exploration, or **very thorough** for comprehensive analysis.
@@ -123,7 +123,7 @@ A [user or project subagent](#choose-the-subagent-scope) named `Explore` overrid
 A research agent used during [plan mode](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) to gather context before presenting a plan.
 
 - **Model**: inherits from the [parent conversation](#which-model-a-nested-subagent-runs-on), unless you set `CLAUDE_CODE_SUBAGENT_MODEL` and [force it onto every subagent](#run-every-subagent-on-one-model)
-- **Tools**: read-only tools; Write and Edit are denied
+- **Tools**: includes Bash and MCP tools; excludes Edit, Write, and NotebookEdit
 - **Purpose**: codebase research for planning
 
 When you’re in plan mode and Claude needs to understand your codebase, it delegates research to the Plan subagent so that exploration output stays in a separate context window while the main conversation remains read-only.
@@ -327,7 +327,7 @@ Configure a subagent with YAML [frontmatter](../02-Claude-Code-CLI/glossary.md#f
 | `maxTurns` | No | Maximum number of agentic turns before the subagent stops. When the subagent reaches the limit, Claude Code returns its output marked as partial, and Claude can [resume it](#resume-subagents) to continue. The partial marking requires Claude Code v2.1.246 or later |
 | `autoCompactWindow` | No | Lower the [auto-compact window](#subagent-auto-compact-window) for this subagent to a token count of `100000` or more. Requires Claude Code v2.1.296 or later |
 | `skills` | No | [Skills](../08-Plugins-Skills/skills.md) to preload into the subagent’s context at startup. The full skill content is injected, not only the description. Subagents can still invoke unlisted project, user, and plugin skills through the Skill tool |
-| `mcpServers` | No | [MCP servers](../06-MCP-Tools/General/mcp.md) available to this subagent. Each entry is either a server name referencing an already-configured server (e.g., `"slack"`) or an inline definition with the server name as key and a full [MCP server config](../06-MCP-Tools/General/mcp.md#installing-mcp-servers) as value. Ignored for [plugin subagents](#choose-the-subagent-scope) |
+| `mcpServers` | No | [MCP servers](../06-MCP-Tools/General/mcp.md) to add to any that this subagent inherits. Each entry is the name of an already-configured server, such as `"slack"`, or an inline definition with the server name as key and a full [MCP server config](../06-MCP-Tools/General/mcp.md#installing-mcp-servers) as value. Ignored for [plugin subagents](#choose-the-subagent-scope) |
 | `hooks` | No | [Lifecycle hooks](#define-hooks-for-subagents) scoped to this subagent. Ignored for [plugin subagents](#choose-the-subagent-scope) |
 | `memory` | No | [Persistent memory scope](#enable-persistent-memory): `user`, `project`, or `local`. Enables cross-session learning |
 | `background` | No | Set to `true` to keep this subagent in the background even when Claude asks to wait for it. By default, custom subagents Claude spawns from the main conversation already [start in the background](#run-subagents-in-foreground-or-background) |
@@ -473,7 +473,7 @@ In a session where Claude reads web pages through the built-in [`web-fetch` suba
 
 #### [](#restrict-which-tools-a-subagent-can-use)Restrict which tools a subagent can use
 
-To restrict tools, use the `tools` field as an allowlist or the `disallowedTools` field as a denylist. If both are set, `disallowedTools` is applied first, then `tools` is resolved against the remaining pool. A tool listed in both is removed. This example uses `tools` to allow only Read, Grep, Glob, and Bash. The subagent has no Edit, Write, or MCP tools but can still change files through Bash:
+To restrict tools, use the `tools` field as an allowlist or the `disallowedTools` field as a denylist. If both are set, `disallowedTools` is applied first, then `tools` is resolved against the remaining pool. A tool listed in both is removed. This example uses `tools` to allow only Read, Grep, Glob, and Bash. The subagent can still change files through Bash:
 
 ```python
 ---
@@ -661,7 +661,7 @@ Subagent memory is part of [auto memory](../02-Claude-Code-CLI/memory.md#auto-me
 
 - The subagent’s system prompt includes instructions for reading and writing to the memory directory.
 - The subagent’s system prompt also includes the first 200 lines or 25KB of `MEMORY.md` in the memory directory, whichever comes first, with instructions to curate `MEMORY.md` if it exceeds that limit.
-- Read, Write, and Edit tools are automatically enabled so the subagent can manage its memory files.
+- Claude Code adds Read, Write, and Edit to the subagent’s tools, and they work outside the memory directory too. To remove one, list it in `disallowedTools`.
 
 ##### Persistent memory tips
 
@@ -679,7 +679,7 @@ Subagent memory is part of [auto memory](../02-Claude-Code-CLI/memory.md#auto-me
 
 #### [](#conditional-rules-with-hooks)Conditional rules with hooks
 
-For more dynamic control over tool usage, use `PreToolUse` hooks to validate operations before they execute. This is useful when you need to allow some operations of a tool while blocking others. This example creates a subagent that only allows read-only database queries. The `PreToolUse` hook runs the script specified in `command` before each Bash tool call executes:
+For more dynamic control over tool usage, use `PreToolUse` hooks to validate operations before they execute. This is useful when you need to allow some operations of a tool while blocking others. This example creates a subagent whose hook blocks commands that contain common SQL write keywords. The hook lets other writes through, so connect with a read-only database user. The `PreToolUse` hook runs the script specified in `command` before each Bash tool call executes:
 
 ```python
 ---
@@ -846,7 +846,7 @@ Have the code-reviewer subagent look at my recent changes
 @"code-reviewer (agent)" look at the auth changes
 ```
 
-Your full message still goes to Claude, which writes the subagent’s task prompt based on what you asked. Subagents provided by an enabled [plugin](../08-Plugins-Skills/plugins.md) appear in the typeahead under their scoped name, such as `my-plugin:code-reviewer` or `my-plugin:review:security` when the plugin [organizes agents into subfolders](#choose-the-subagent-scope). Named background subagents currently running in the session also appear in the typeahead, showing their status next to the name. You can also type the mention manually without using the picker: `@agent-<name>` for local subagents, or `@agent-` followed by the scoped name for plugin subagents, for example `@agent-my-plugin:code-reviewer`. While you type this form the typeahead shows file matches rather than agents. The agent mention still resolves when you submit. **Run the whole session as a subagent.** Pass [`--agent <name>`](../02-Claude-Code-CLI/cli-reference.md) to start a session where the main thread itself takes on that subagent’s tool restrictions and model:
+Your full message still goes to Claude, which writes the subagent’s task prompt based on what you asked. Subagents from an enabled [plugin](../08-Plugins-Skills/plugins.md) appear in the typeahead under their scoped name, such as `my-plugin:code-reviewer` or `my-plugin:review:security` when the plugin [organizes agents into subfolders](#choose-the-subagent-scope). You can also type the mention manually without using the picker: `@agent-<name>` for local subagents, or `@agent-` followed by the scoped name for plugin subagents, for example `@agent-my-plugin:code-reviewer`. While you type this form the typeahead shows file matches rather than agents. The agent mention still resolves when you submit. **Run the whole session as a subagent.** Pass [`--agent <name>`](../02-Claude-Code-CLI/cli-reference.md) to start a session where the main thread itself takes on that subagent’s tool restrictions and model:
 
 ```python
 claude --agent code-reviewer
@@ -1017,7 +1017,7 @@ With this value, your subagents can delegate to a second layer of their own, and
 
 ### [](#concurrent-subagent-limit)Concurrent subagent limit
 
-By default, when 20 subagents are running in a session, spawning another with the Agent tool fails with `Concurrent subagent limit reached`, and the error tells Claude not to retry. Spawning succeeds again when the running count drops below the limit. To change the limit, set [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) to any positive whole number. Sessions with [ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) active are exempt: the limit isn’t enforced there. Requires Claude Code v2.1.217 or later. The limit blocks only subagents Claude spawns with the Agent tool, but other runs occupy the same slots:
+By default, at least 20 subagents can run at once in a session. At the limit, spawning another with the Agent tool fails with `Concurrent subagent limit reached`, and the error tells Claude not to retry. Spawning succeeds again when the running count drops below the limit. To change the limit, set [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) to any positive whole number. Requires Claude Code v2.1.217 or later. Sessions with [ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) active are exempt from the limit. The limit blocks only subagents Claude spawns with the Agent tool, but other runs occupy the same slots:
 
 - An in-session fork you start with [`/subtask`](#fork-the-current-conversation) takes a slot while it runs and is never blocked by the limit.
 - [Resuming a subagent](#resume-subagents) that already finished takes a fresh slot without checking the limit, so resumes can push the running count past it.
@@ -1079,7 +1079,7 @@ If Claude can’t message a subagent by name after you restart Claude Code and r
 
 #### [](#auto-compaction)Auto-compaction
 
-Subagents support automatic compaction. Compaction triggers as the subagent’s own context window fills, and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` applies to subagents as well. See [environment variables](../02-Claude-Code-CLI/env-vars.md) for when the override takes effect. Compaction events are logged in subagent transcript files:
+Subagents support automatic compaction. Compaction triggers as the subagent’s own context approaches the [auto-compact window](../02-Claude-Code-CLI/model-config.md#context-window-and-auto-compaction), and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` applies to subagents as well. See [environment variables](../02-Claude-Code-CLI/env-vars.md) for when the override takes effect. Compaction events are logged in subagent transcript files:
 
 ```python
 {
@@ -1181,7 +1181,7 @@ These examples demonstrate effective patterns for building subagents. Use them a
 
 ### [](#code-reviewer)Code reviewer
 
-A subagent that reviews code without the Edit and Write tools. It can still change files through Bash.
+A subagent that reviews code. It can change files through Bash.
 
 ```python
 ---
@@ -1292,7 +1292,7 @@ Always ensure queries are efficient and cost-effective.
 
 ### [](#database-query-validator)Database query validator
 
-A subagent that allows Bash access but validates commands to permit only read-only SQL queries. This example shows how to use `PreToolUse` hooks for conditional validation when you need finer control than the `tools` field provides.
+A subagent with Bash access whose hook blocks commands that contain common SQL write keywords. The hook lets other writes through, so connect with a read-only database user. Use a `PreToolUse` hook like this when you need finer control than the `tools` field provides.
 
 ```python
 ---
@@ -1348,7 +1348,9 @@ On macOS and Linux, make the script executable:
 chmod +x ./scripts/validate-readonly-query.sh
 ```
 
-On Windows, write the validation script in PowerShell and add `shell: powershell` to the hook entry. See [running hooks in PowerShell](../07-Hooks/hooks.md#windows-powershell-tool). See [Hooks](../07-Hooks/hooks.md#exit-code-output) for details on exit codes and [Hook input](../07-Hooks/hooks.md#pretooluse-input) for the complete input schema. The system prompt tells the subagent to refuse write requests, so the hook is a backstop: if the subagent attempts a write anyway, Claude Code blocks the command and the subagent sees the `Blocked: Write operations not allowed. Use SELECT queries only.` message.
+On Windows, write the validation script in PowerShell and add `shell: powershell` to the hook entry. See [running hooks in PowerShell](../07-Hooks/hooks.md#windows-powershell-tool). See [Hooks](../07-Hooks/hooks.md#exit-code-output) for details on exit codes and [Hook input](../07-Hooks/hooks.md#pretooluse-input) for the complete input schema.
+
+The system prompt tells the subagent to refuse write requests, so the hook is a backstop. If a command contains one of the keywords in the script, Claude Code blocks the command and the subagent sees the `Blocked: Write operations not allowed. Use SELECT queries only.` message.
 
 ## [](#next-steps)Next steps
 

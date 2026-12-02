@@ -2,7 +2,7 @@
 title: "Get External Storage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_storage/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-24T06:31:55Z"
+fetched_at: "2026-12-02T06:24:45Z"
 tags: ["api", "rag"]
 ---
 
@@ -252,6 +252,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 

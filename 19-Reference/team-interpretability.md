@@ -2,7 +2,7 @@
 title: "Interpretability \\ Anthropic"
 source_url: "https://www.anthropic.com/research/team/interpretability"
 category: "19-Reference"
-fetched_at: "2026-11-25T06:25:48Z"
+fetched_at: "2026-12-02T06:26:52Z"
 tags: ["news-research"]
 ---
 
@@ -193,21 +193,21 @@ Studies and monitors the impact of AI systems on individuals, firms, and economi
 
 ### Engineering
 
-29 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-38 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
 
 ### Societal Impacts
 
-30 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 
@@ -242,21 +242,21 @@ Studies and monitors the impact of AI systems on individuals, firms, and economi
 
 ### Engineering
 
-29 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-38 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
 
 ### Societal Impacts
 
-30 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 

@@ -2,7 +2,7 @@
 title: "Economic Index: New building blocks for AI use \\ Anthropic"
 source_url: "https://www.anthropic.com/news/economic-index-primitives"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:21Z"
+fetched_at: "2026-12-02T06:26:48Z"
 tags: ["news-research"]
 ---
 

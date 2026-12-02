@@ -2,7 +2,7 @@
 title: "Set up Enterprise Frontier Safeguards on Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:32:02Z"
+fetched_at: "2026-12-02T06:25:47Z"
 tags: ["api", "enterprise"]
 ---
 
@@ -67,8 +67,10 @@ To set up EFS and review Safety Cases afterward, you need these people:
 To set up Enterprise Frontier Safeguards, you need the following:
 
 - [`roles/claude.admin`](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#using-the-claude-console) on the Google Cloud project whose organization will use EFS.
-- [Access to EFS](#what-getting-access-changes) for your organization, from your Anthropic account team. Getting access can change settings that you can’t change back.
+- [Access to EFS](#what-getting-access-changes) for your organization. Getting access can change settings that you can’t change back.
 - To use your own key: [customer-managed keys turned on](manage-claude-cmek.md#availability) for your organization.
+
+To open the Claude Console, go to [Claude Platform](https://console.cloud.google.com/agent-platform/claude-platform) in the Google Cloud console and select your project. Then, select **Anthropic managed** and click **Open Claude Console**. Do this before you follow links on this page to the Claude Console. Each link opens in the Anthropic organization that your browser is signed in to. To check which organization you’re in, go to **Settings** \> **Organization**. **Google Cloud project number** must show your project’s number, not its ID. If the page has no such row, you’re probably in another organization.
 
 ## What getting access changes
 
@@ -86,8 +88,8 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
 
 [Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency) records Anthropic personnel access to [the data that it covers](manage-claude-access-transparency.md#what-access-transparency-covers). When it turns on depends on where you use Claude:
 
-- On Claude Platform, it turns on the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. If a workspace already has a key, a bucket, or Anthropic Human Review off, Access Transparency turns on when you get access.
-- On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, it turns on when you get access.
+- On Claude Platform or Claude Models on Google Cloud (Anthropic managed), it turns on the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. If a workspace already has a key, a bucket, or Anthropic Human Review off, Access Transparency turns on when you get access.
+- On Claude Platform on AWS, it turns on when you get access.
 
 Once it’s on, it’s on for every workspace in the organization. If another Claude Console organization under the same [parent organization](manage-claude-compliance-api-access.md#which-key-do-you-need) has Access Transparency, now or later, you can’t turn it off in that organization either. An organization linked to your Verification Portal profile, now or later, can also get Access Transparency. To find out which of your organizations have Access Transparency, ask your Anthropic account team.
 
@@ -99,11 +101,15 @@ If any of those organizations has a [parent organization](manage-claude-complian
 
 Getting access also means that workspaces that are configured to retain data, either in Anthropic-managed storage or in your own bucket, may keep copies of your API requests and responses. Your team can read a copy only if you connect **Safety Case and Transcript storage** or if Anthropic [flags it for your review](manage-claude-enterprise-frontier-safeguards-flagged-cases.md). Reconfiguring workspace or organization settings later doesn’t remove copies already kept.
 
+### Accept the terms
+
+To accept the terms, go to the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console and click **Accept terms** on the **Enterprise Frontier Safeguards** card. If you don’t see **Accept terms** there, click **Open Verification Portal** on the same page, and then click **Accept terms** in the Verification Portal.
+
+Ask your Anthropic account team for access if you can’t open the Verification Portal or don’t see **Accept terms** there either. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).
+
 ## 1. Add cloud resources
 
-To open the Claude Console, go to [Claude Platform](https://console.cloud.google.com/agent-platform/claude-platform) in the Google Cloud console and select your project. Then, select **Anthropic managed** and click **Open Claude Console**. Do this before you follow links on this page to the Claude Console. Each link opens in the Anthropic organization that your browser is signed in to. To check which organization you’re in, go to **Settings** \> **Organization**. **Google Cloud project number** must show your project’s number, not its ID. If the page has no such row, you’re probably in another organization.
-
-To use EFS, you need your own bucket. Your own encryption key is optional. Without one, a workspace uses an Anthropic-managed key. To add your bucket and key, go to the [Data retention](playground.md) page in the Claude Console and select **Organization** at the top of the page.
+To use Enterprise Frontier Safeguards, you need your own bucket. Your own encryption key is optional. Without one, a workspace uses an Anthropic-managed key. To add your bucket and key, go to the [Data retention](platform-claude-com-playground.md) page in the Claude Console and select **Organization** at the top of the page.
 
 To use your own key, create a [customer-managed key](manage-claude-cmek-google-cloud-kms.md) in Google Cloud KMS, then register it with Anthropic under **Encryption keys**. Follow the **Claude Platform** tab and stop before **Attach the key to a workspace**. Use a different key from your bucket’s own key, which you create with the bucket.
 
@@ -119,7 +125,7 @@ To turn on Enterprise Frontier Safeguards, create a workspace. Then, select the 
 
     ### Create a workspace
 
-    Create a new workspace for EFS on the [Workspaces](playground.md) page, even if you already have workspaces. The Default Workspace can’t use EFS.
+    Create a new workspace for EFS on the [Workspaces](platform-claude-com-playground.md) page, even if you already have workspaces. The Default Workspace can’t use EFS.
 
     - **If you can select an Enterprise Frontier Safeguards card:** You can turn on EFS as you create the workspace. First, read the rest of this part. Then, select the card, your bucket under both storage settings, and your key if you use one. Create the workspace and go to [Check your setup](#check-your-setup).
     - **Otherwise, if your organization has a Legacy Zero Data Retention (ZDR) arrangement:** Don’t create the workspace. Check that your bucket passed **Test setup**. If it did, contact your Anthropic account team.
@@ -131,7 +137,7 @@ To turn on Enterprise Frontier Safeguards, create a workspace. Then, select the 
 
     ### Select Enterprise Frontier Safeguards
 
-    Go to the [Data retention](playground.md) page in the Claude Console. At the top of the page, switch from **Organization** to the workspace that you created for EFS. Then, select the **Enterprise Frontier Safeguards** card. Stay on this page for the remaining steps, and don’t save until the last one.
+    Go to the [Data retention](platform-claude-com-playground.md) page in the Claude Console. At the top of the page, switch from **Organization** to the workspace that you created for EFS. Then, select the **Enterprise Frontier Safeguards** card. Stay on this page for the remaining steps, and don’t save until the last one.
 
     If you can’t select the card, check that your bucket passed **Test setup**. If it did, contact your Anthropic account team.
 
@@ -151,7 +157,7 @@ To turn on Enterprise Frontier Safeguards, create a workspace. Then, select the 
     If the Claude Console doesn’t show **Safety Case and Transcript storage**, contact your Anthropic account team before you save. If it refuses your bucket, contact them before you connect another bucket. After you save a bucket under **Safety Case and Transcript storage**, you can’t clear that setting while the workspace is on EFS.
 
     
-    Check that the [Compliance API](manage-claude-compliance-api.md) is on before you send requests, and keep it on. Requests that you send while it’s off might not have a Transcript, even after you turn it on. In another tab, find the **Compliance API** toggle on the [Compliance](playground.md) page.
+    Check that the [Compliance API](manage-claude-compliance-api.md) is on before you send requests, and keep it on. Requests that you send while it’s off might not have a Transcript, even after you turn it on. In another tab, find the **Compliance API** toggle on the [Compliance](platform-claude-com-playground.md) page.
 
 4.  4
 
@@ -175,7 +181,7 @@ Send test requests to the workspace. Use the [new workspace’s ID](../Guides/bu
 
 Send nothing but test requests until 10 minutes after the first new object arrives under `safeguards-data/slab/` in your organization’s folder of the bucket. Keep your traffic on your existing workspaces until then. If another workspace already sends data to this bucket, new objects don’t show that this change took effect. In that case, ask your Anthropic account team before you send real traffic.
 
-On the [Workspaces](playground.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows your bucket. If it’s missing or shows anything else, contact your Anthropic account team before you send real traffic.
+On the [Workspaces](platform-claude-com-playground.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows your bucket. If it’s missing or shows anything else, contact your Anthropic account team before you send real traffic.
 
 ## Next steps
 

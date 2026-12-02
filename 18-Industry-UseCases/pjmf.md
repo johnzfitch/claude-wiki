@@ -2,7 +2,7 @@
 title: "The Patrick J. McGovern Foundation Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pjmf"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:34Z"
+fetched_at: "2026-12-02T06:27:00Z"
 tags: ["case-studies", "enterprise", "evaluation"]
 ---
 

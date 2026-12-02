@@ -38,7 +38,7 @@ An individual Claude Console account cannot create this key, so [set up an organ
 
     ### Open Admin keys settings
 
-    Sign in to the Claude Console as an [organization admin](manage-claude-admin-api.md#organization-roles-and-permissions). Go to the [Admin keys](playground.md) page (`platform.claude.com/settings/admin-keys`).
+    Sign in to the Claude Console as an [organization admin](manage-claude-admin-api.md#organization-roles-and-permissions). Go to the [Admin keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/admin-keys`).
 
 2.  2
 

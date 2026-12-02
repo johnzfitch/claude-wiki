@@ -2,13 +2,11 @@
 title: "Set up Salesforce in Claude for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16952184-set-up-salesforce-in-claude-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:26:51Z"
+fetched_at: "2026-12-02T06:26:14Z"
 tags: ["enterprise"]
 ---
 
 # Set up Salesforce in Claude for your organization
-
-Updated today
 
 
 Salesforce in Claude is a plugin built by Salesforce that brings your organization's Salesforce data and workflows into Claude. This article walks admins through enabling the plugin and connecting Salesforce for your organization.

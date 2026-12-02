@@ -2,8 +2,8 @@
 title: "Alignment \\ Anthropic"
 source_url: "https://www.anthropic.com/research/team/alignment"
 category: "19-Reference"
-fetched_at: "2026-11-25T06:25:34Z"
-tags: ["evaluation", "news-research", "security"]
+fetched_at: "2026-12-02T06:26:14Z"
+tags: ["agents", "evaluation", "news-research", "security"]
 ---
 
 # The Alignment team works to understand the risks of AI models and develops ways to ensure that future ones remain helpful, honest, and harmless. We also work to develop and implement the ideal persona for our AI assistant, Claude.
@@ -19,6 +19,15 @@ Our researchers develop methods, environments, and datasets for training Claude 
 
 We test to ensure our models remain honest and harmless under a broad range of circumstances, and work to understand and manage the risks of unexpected model behavior, through work on the models themselves and the safety structures we build around them.
 
+
+[Alignment](team-alignment.md)
+
+Oct 27, 2026
+
+
+## How AI agents shape experts’ judgment calls
+
+As AI does more of the hands-on work, the hope is that experts still make the judgment calls, meaning the decisions with more than one defensible answer. We tested this with 50 professional analysts who did a statistical analysis with Claude Code. On each key decision, we randomly assigned which of two defensible options the agent would favor. Analysts mostly went with the agent’s side, and few named the agent as a reason afterward.
 
 [Alignment](team-alignment.md)
 
@@ -57,7 +66,7 @@ Why would AI assistants behave like they’re human? We articulate a theory—dr
 
 /
 
-03
+04
 
 50
 
@@ -184,14 +193,14 @@ Studies and monitors the impact of AI systems on individuals, firms, and economi
 
 ### Engineering
 
-29 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-38 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -205,7 +214,7 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-30 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 
@@ -233,14 +242,14 @@ Studies and monitors the impact of AI systems on individuals, firms, and economi
 
 ### Engineering
 
-29 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-38 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -254,7 +263,7 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-30 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 

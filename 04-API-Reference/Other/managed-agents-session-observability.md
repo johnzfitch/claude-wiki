@@ -43,7 +43,7 @@ Use the session viewer in the Claude Console to inspect what an agent did in a s
 
 ## Inspect a session in the Console
 
-The session viewer is only accessible to Developers and Admins. To open it, go to the [Sessions](playground.md) page (`platform.claude.com/sessions`) in the Claude Console. The list shows every session in the workspace with its status, agent, token usage, cost, creator, and creation time. Select a session to open it.
+The session viewer is only accessible to Developers and Admins. To open it, go to the [Sessions](platform-claude-com-playground.md) page (`platform.claude.com/sessions`) in the Claude Console. The list shows every session in the workspace with its status, agent, token usage, cost, creator, and creation time. Select a session to open it.
 
 The session viewer shows:
 
@@ -127,7 +127,7 @@ To enforce a spend limit, set a session budget rather than polling usage and sto
 
 ### Find session usage across your organization
 
-Session usage counts toward your organization’s totals on the [Usage](playground.md) page (`platform.claude.com/usage`) and the [Cost](playground.md) page (`platform.claude.com/cost`) in the Claude Console. To see token usage by agent, set **Group by** to **Agent** on the **Usage** page.
+Session usage counts toward your organization’s totals on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](playground.md) page (`platform.claude.com/cost`) in the Claude Console. To see token usage by agent, set **Group by** to **Agent** on the **Usage** page.
 
 To see session usage by agent or by session, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) and group by `agent_id` or `session_id`. Session usage also appears in the [usage report](../Admin/beta-organization-usage-report-retrieve-messages.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. from the legacy [Usage and Cost API](manage-claude-usage-cost-api.md). To see which account it’s reported under, group that report by one of these fields:
 
@@ -136,7 +136,7 @@ To see session usage by agent or by session, use the [Usage and Cost Analytics A
 
 Anthropic creates one of these service accounts in each workspace where sessions run. It isn’t listed with the service accounts that you create, and the Admin API’s service account endpoints don’t return it. On the **Usage** page, the **Account** filter lists it by its ID. When you set **Group by** to **API key**, its usage is labeled **Managed Agents**.
 
-To see who started a session, check the **Created by** column on the [Sessions](playground.md) page.
+To see who started a session, check the **Created by** column on the [Sessions](platform-claude-com-playground.md) page.
 
 ## Debugging tips
 

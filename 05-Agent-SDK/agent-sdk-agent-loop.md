@@ -2,8 +2,8 @@
 title: "How the agent loop works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/agent-loop"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-20T06:25:27Z"
-last_modified: "Fri, 20 Nov 2026 02:54:36 GMT"
+fetched_at: "2026-12-02T06:24:23Z"
+last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk"]
 ---
 
@@ -279,7 +279,7 @@ Large tool outputs consume significant context. Reading a big file or running a 
 
 ### [](#automatic-compaction)Automatic compaction
 
-When the context window approaches its limit, the SDK automatically compacts the conversation: it summarizes older history to free space, keeping your most recent exchanges and key decisions intact. The SDK emits a message with `type: "system"` and `subtype: "compact_boundary"` in the stream when this happens (in Python this is a `SystemMessage`; in TypeScript it is a separate `SDKCompactBoundaryMessage` type). Compaction replaces older messages with a summary, so specific instructions from early in the conversation may not be preserved. Persistent rules belong in CLAUDE.md (loaded via [`settingSources`](agent-sdk-claude-code-features.md)) rather than in the initial prompt, because CLAUDE.md content is re-injected on every request. You can customize compaction behavior in several ways:
+When the conversation approaches the [auto-compact window](../02-Claude-Code-CLI/model-config.md#default-auto-compact-thresholds), the SDK automatically compacts it, summarizing older history to free space and keeping your most recent exchanges and key decisions intact. The SDK emits a message with `type: "system"` and `subtype: "compact_boundary"` in the stream when this happens. In Python this is a `SystemMessage`, and in TypeScript it is a separate `SDKCompactBoundaryMessage` type. Compaction replaces older messages with a summary, so specific instructions from early in the conversation may not be preserved. Persistent rules belong in CLAUDE.md (loaded via [`settingSources`](agent-sdk-claude-code-features.md)) rather than in the initial prompt, because CLAUDE.md content is re-injected on every request. You can customize compaction behavior in several ways:
 
 - **Summarization instructions in CLAUDE.md:** The compactor reads your CLAUDE.md like any other context, so you can include a section telling it what to preserve when summarizing. The compactor matches on intent, so the section header is free-form.
 - **`PreCompact` hook:** Run custom logic before compaction occurs, for example to archive the full transcript. The hook receives a `trigger` field (`manual` or `auto`). See [hooks](agent-sdk-hooks.md).
@@ -476,3 +476,9 @@ Now that you understand the loop, here’s where to go depending on what you’r
 - **Deploying as a service?** See [Hosting the Agent SDK](agent-sdk-hosting.md) for container and serverless guidance, and [Session storage](agent-sdk-session-storage.md) to persist sessions to your own backend.
 
 For the broader conceptual picture of the agentic loop (not SDK-specific), see [How Claude Code works](../02-Claude-Code-CLI/how-claude-code-works.md). For a practical guide to designing loops in Claude Code, from turn-based to goal-based and proactive loops, see [Loop engineering: getting started with loops](https://claude.com/blog/getting-started-with-loops) on the blog.
+
+
+Examples
+
+
+Use Claude Code features

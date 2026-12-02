@@ -22,7 +22,7 @@ tags: ["api", "claude-code"]
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fclaude-code-analytics-api)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fclaude-code-analytics-api)
 
 
 
@@ -58,7 +58,7 @@ Compliance API
 
 [Overview](../Other/manage-claude-compliance-api.md)[Set up the Compliance API](../Other/manage-claude-compliance-api-access.md)[Activity Feed](../Other/manage-claude-compliance-activity-feed.md)[Chats, files, and projects](../Other/manage-claude-compliance-content-data.md)[Session transcripts](../Other/manage-claude-compliance-sessions.md)[Organizations, users, roles, groups, and settings](../Other/manage-claude-compliance-org-data.md)[Design your integration](../Other/manage-claude-compliance-integration-patterns.md)[Errors](../Other/manage-claude-compliance-errors.md)[FAQ](../Other/manage-claude-compliance-faq.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 [Admin](../Other/manage-claude-admin-api.md)Monitoring
 
@@ -78,7 +78,7 @@ Programmatically access your organization's Claude Code usage analytics and prod
 
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 
-The Claude Code Analytics Admin API provides programmatic access to daily aggregated usage metrics for Claude Code users, enabling organizations to analyze developer productivity and build custom dashboards. This API provides more detail than the basic [Analytics dashboard](../Other/playground.md) without the complexity of the OpenTelemetry integration.
+The Claude Code Analytics Admin API provides programmatic access to daily aggregated usage metrics for Claude Code users, enabling organizations to analyze developer productivity and build custom dashboards. This API provides more detail than the basic [Analytics dashboard](../Other/platform-claude-com-playground.md) without the complexity of the OpenTelemetry integration.
 
 This API enables you to better monitor, analyze, and optimize your Claude Code adoption:
 
@@ -358,7 +358,7 @@ The Claude Code Analytics API helps you understand and optimize your team's deve
 
 - [Admin API](../Other/manage-claude-admin-api.md)
 - [Admin API reference](../Admin/http-beta-organization.md)
-- [Claude Code Analytics dashboard](../Other/playground.md)
+- [Claude Code Analytics dashboard](../Other/platform-claude-com-playground.md)
 - [Usage and Cost API](../Other/manage-claude-usage-cost-api.md) - Track API usage across all Anthropic services
 - [Compliance API](../Other/manage-claude-compliance-api.md) - Retrieve audit and activity data
 - [Identity and access management](../../13-Enterprise-Admin/iam.md)

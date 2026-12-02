@@ -2,8 +2,8 @@
 title: "Claude apps gateway configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-25T06:24:24Z"
-last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
+fetched_at: "2026-12-02T06:24:31Z"
+last_modified: "Wed, 02 Dec 2026 05:07:11 GMT"
 tags: ["claude-code", "cli", "enterprise"]
 ---
 
@@ -294,7 +294,7 @@ For example, the gateway replaces Amazon Bedrock’s `Input is too long for requ
 
 #### [](#anthropic-api)Anthropic API
 
-The minimal Anthropic upstream is an API key from the [Claude Console](../04-API-Reference/Other/playground.md):
+The minimal Anthropic upstream is an API key from the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md):
 
 ```python
 upstreams:
@@ -1168,7 +1168,7 @@ managed:
 | `hooks` | CLI | Org-wide [hooks](../07-Hooks/hooks.md) |
 | `managedMcpServers` | CLI | Remote MCP servers [provided to every matching developer](../06-MCP-Tools/General/managed-mcp.md#provide-servers-through-managed-settings) alongside the servers they add themselves, `http` and `sse` only. See [MCP servers in a policy](#mcp-servers-in-a-policy). Requires Claude Code v2.1.259 or later on the gateway server and on clients. Earlier clients ignore the key. |
 
-Because these settings arrive over the network, the CLI shows each developer a security approval dialog before applying the settings listed below:
+Because these settings arrive over the network, the CLI shows each developer a security approval dialog before applying settings such as the following:
 
 - `hooks`
 - `env` variables that require the developer’s approval, such as proxy and base-URL variables
@@ -1184,7 +1184,12 @@ To test a policy change, start the gateway against a throwaway Postgres database
 
 #### [](#context-window-in-terminal-sessions)Context window in terminal sessions
 
-Terminal sessions signed in through `/login` use the 1M context window for Opus 4.7 and later, Sonnet 5 and later, and the Fable models. The model ID needs no `[1m]` suffix, and sessions compact at about 967K tokens. Before Claude Code v2.1.287 on the developer’s machine, Claude Code treated the Opus and Fable models as having a 200K window unless the model ID ended in `[1m]`. To have terminal sessions compact at the 200K boundary instead, set the [auto-compact window](../02-Claude-Code-CLI/model-config.md#set-the-auto-compact-window) in the policy’s `env`:
+Terminal sessions signed in through `/login` use the 1M context window for Opus 4.7 and later, Sonnet 5 and later, and the Fable models. By default, sessions compact near the [auto-compact window tuned for the model](../02-Claude-Code-CLI/model-config.md#compaction-near-400k-on-a-1m-model), which is 400K tokens on current models. To get these defaults on a machine with an older Claude Code version, have the developer update:
+
+- **Before v2.1.334**: sessions with the 1M window compacted at about 967K tokens
+- **Before v2.1.287**: Claude Code treated the Opus and Fable models as having a 200K window unless the model ID ended in `[1m]`
+
+To keep the full window in these sessions, put the [`modelSettings` entries for your organization](../02-Claude-Code-CLI/model-config.md#compaction-near-400k-on-a-1m-model) in the policy’s `cli` block. To have terminal sessions compact at the 200K boundary instead, set the [auto-compact window](../02-Claude-Code-CLI/model-config.md#set-the-auto-compact-window) in the policy’s `env`:
 
 ```python
 managed:

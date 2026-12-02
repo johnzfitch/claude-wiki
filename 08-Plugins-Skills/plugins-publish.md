@@ -2,8 +2,8 @@
 title: "Publish and distribute a plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/publish"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-25T06:24:43Z"
-last_modified: "Wed, 25 Nov 2026 06:23:38 GMT"
+fetched_at: "2026-12-02T06:25:12Z"
+last_modified: "Wed, 02 Dec 2026 05:07:17 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -25,6 +25,7 @@ Back to top
 - [Ship updates, renames, and removals](#ship-updates-renames-and-removals)
   - [Release a new version](#release-a-new-version)
   - [Tag a release](#tag-a-release)
+  - [Offer an earlier compatible release](#offer-an-earlier-compatible-release)
   - [Rename or remove a plugin](#rename-or-remove-a-plugin)
 - [Declare dependencies](#declare-dependencies)
 - [Next steps](#next-steps)
@@ -211,6 +212,24 @@ If you publish through your own marketplace and your `plugin.json` sets `version
 ### [](#tag-a-release)Tag a release
 
 Tag the release in git when other plugins declare a version range on yours, because those ranges resolve against tags. To tag, run `claude plugin tag` in your shell from the plugin directory. It creates a `{name}--v{version}` tag. Add `--push` to send the tag to `origin`. The [`plugin tag` reference](plugins-cli-reference.md#plugin-tag) lists its flags.
+
+### [](#offer-an-earlier-compatible-release)Offer an earlier compatible release
+
+To keep serving users whose Claude Code version is outside your newest release’s [`engines` range](plugins-reference.md#fields), tag an earlier release that supports their version. Those users can then get that release when they install from your marketplace or update from a lower version. They need Claude Code v2.1.323 or later. For a `github`, `url`, `git-subdir`, or relative-path [source](plugins-marketplace-reference.md#plugin-sources), set up your tags and marketplace entry so that Claude Code can find the release:
+
+- **Tag each release**: set `version` in `plugin.json`, then [create and push a tag](plugins-dependencies.md#create-a-release-tag) in [the repository that hosts the plugin](plugins-dependencies.md#tag-plugin-releases-for-version-resolution). To tag a past release, check out its commit first
+- **Keep a compatible release among your five highest tags**: Claude Code tries up to five, highest first. It skips pre-release versions and tags at or above the out-of-range release’s version, so increment `version` when you change the range
+- **Match the names**: give the entry the same `name` as `plugin.json`, because Claude Code looks up tags by the entry’s name
+- **Leave `engines` out of the entry**: set the range in `plugin.json`. Claude Code applies the entry’s range to an earlier release that sets none, which can exclude those users
+- **Leave the source unpinned**: omit `ref` and `sha` from the source. For a relative path, tell users to add your marketplace’s git repository without a ref such as `#stable`
+- **Plan for users with no GitHub SSH key**: for a source written as `owner/repo`, or a relative path in a marketplace added that way, tell them to set [`CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`](../02-Claude-Code-CLI/env-vars.md#variables) so that the tag lookup uses HTTPS
+
+To test the setup:
+
+1.  [Install a Claude Code version](../01-Getting-Started/setup.md#install-a-specific-version), v2.1.323 or later, that the earlier release supports and the newest doesn’t.
+2.  Add the marketplace from its git host.
+3.  With the plugin not yet installed, run `claude plugin install deploy-helper@your-marketplace` in your shell.
+4.  Look for text such as `Installed 1.4.0, the newest that works on your version`.
 
 ### [](#rename-or-remove-a-plugin)Rename or remove a plugin
 

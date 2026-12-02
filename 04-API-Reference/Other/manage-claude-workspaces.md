@@ -43,7 +43,7 @@ The Claude Code workspace keeps Claude Code traffic separate from your other API
 
 - Claude Code mints a per-user API key in this workspace at sign-in. You cannot create keys in it manually from the Console.
 - A Claude Code key stops working if its owner is removed from the workspace or organization, unlike a workspace key.
-- Claude Code usage is rate-limited separately, and admins can cap its share of the organization’s limits under [Rate limits in the Claude Console](playground.md).
+- Claude Code usage is rate-limited separately, and admins can cap its share of the organization’s limits under [Rate limits in the Claude Console](platform-claude-com-playground.md).
 - It is the only workspace that supports per-user monthly spend limits.
 
 
@@ -65,7 +65,7 @@ Members can have different roles in each workspace, allowing fine-grained access
 The following limits apply only to the Claude Console’s interface, not to the API. In the Console, a Workspace Limited Developer cannot:
 
 - Open or start sessions, open memory stores, or manage deployments for [Claude Managed Agents](managed-agents-overview.md)
-- Download or delete files on the [Files](playground.md) page
+- Download or delete files on the [Files](platform-claude-com-playground.md) page
 
 ### Role inheritance
 
@@ -98,7 +98,7 @@ Only organization admins can create workspaces. Organization users and developer
 
 ### Using the Console
 
-Create and manage workspaces on the [Workspaces](playground.md) page in the Claude Console.
+Create and manage workspaces on the [Workspaces](platform-claude-com-playground.md) page in the Claude Console.
 
 #### Create a workspace
 
@@ -106,7 +106,7 @@ Create and manage workspaces on the [Workspaces](playground.md) page in the Clau
 
     ### Open workspace settings
 
-    In the Claude Console, go to the [Workspaces](playground.md) page (`platform.claude.com/settings/workspaces`).
+    In the Claude Console, go to the [Workspaces](platform-claude-com-playground.md) page (`platform.claude.com/settings/workspaces`).
 
 2.  2
 
@@ -128,7 +128,7 @@ Create and manage workspaces on the [Workspaces](playground.md) page in the Clau
 
 
 
-To switch between workspaces in the Console, open a page that belongs to a workspace, such as [Files](playground.md) (`platform.claude.com/files`), and use the workspace picker in the sidebar.
+To switch between workspaces in the Console, open a page that belongs to a workspace, such as [Files](platform-claude-com-playground.md) (`platform.claude.com/files`), and use the workspace picker in the sidebar.
 
 #### Edit workspace details
 
@@ -144,14 +144,14 @@ The Default Workspace cannot be renamed or deleted.
 
 #### Add members to a workspace
 
-1.  In the Claude Console, go to the [Members](playground.md) page (`platform.claude.com/settings/members`).
+1.  In the Claude Console, go to the [Members](platform-claude-com-playground.md) page (`platform.claude.com/settings/members`).
 2.  Click **Add to workspace**.
 3.  Select the workspace, the organization member to add, and their [workspace role](#workspace-roles-and-permissions).
 4.  Click **Add to workspace** to confirm.
 
 #### Remove members from a workspace
 
-1.  On the [Members](playground.md) page in the Claude Console, select the workspace from the **Workspace** dropdown menu. If it shows **All**, **Remove member** removes the member from your organization instead.
+1.  On the [Members](platform-claude-com-playground.md) page in the Claude Console, select the workspace from the **Workspace** dropdown menu. If it shows **All**, **Remove member** removes the member from your organization instead.
 2.  At the end of the member’s row, open the **More actions** menu (three dots) and select **Remove member**.
 3.  Click **Remove** to confirm.
 
@@ -427,7 +427,7 @@ Some resources are managed differently:
   - In the Claude Console, managing tunnels requires the admin organization role. Organization developers can view tunnels there but not change them.
 - **Workspaces** themselves and **organization members** are managed at the organization level through the [Admin API](manage-claude-admin-api.md), using an Admin API key, an `org:admin` OAuth token, or a personal or service account key that isn’t scoped to a specific workspace.
 
-To look up your organization’s workspace IDs, call the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint (pass `include_default=true` to include the Default Workspace) or find them on the [Workspaces](playground.md) page in the Claude Console.
+To look up your organization’s workspace IDs, call the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint (pass `include_default=true` to include the Default Workspace) or find them on the [Workspaces](platform-claude-com-playground.md) page in the Claude Console.
 
 ## Identify the workspace behind an API response
 
@@ -496,7 +496,7 @@ With the workspace ID from a response, you can:
 - Match it against the `workspace_id` field in [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) rows, which carry this same ID for the Default Workspace
 - Match it against the `scope` field of API keys in the [Admin API](manage-claude-admin-api.md), which carries the real ID of the workspace that a key is bound to, including the Default Workspace
 - Check whether it’s your Default Workspace’s ID by passing it to [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with an [Admin API key](manage-claude-admin-api-keys.md): the Default Workspace comes back with `"name": "Default"`, even though [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. omits it unless you pass `include_default=true`
-- Find the request’s resources, such as sessions, files, message batches, and skills: look up the workspace’s name on the [Workspaces](playground.md) page in the Claude Console, then select it in the workspace picker on a page such as [Files](playground.md)
+- Find the request’s resources, such as sessions, files, message batches, and skills: look up the workspace’s name on the [Workspaces](platform-claude-com-playground.md) page in the Claude Console, then select it in the workspace picker on a page such as [Files](platform-claude-com-playground.md)
 
 ## Workspace limits
 
@@ -507,7 +507,7 @@ You can set custom spend and rate limits for each workspace to protect against o
 Workspace limits can keep a workspace below your organization’s limits, but they can’t raise those limits:
 
 - **Spend limits:** Cap monthly spending for a workspace. To set these, go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`). Under **Workspace limits**, select the workspace from the dropdown menu. Then click **Set limit** or **Adjust limit** next to **Monthly spend limit**. If Anthropic bills your organization directly, you can also set up email alerts for when spending reaches an amount you choose: click **Add notification** or **Edit** next to **Email notifications**.
-- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. To set these, go to [Rate limits in the Claude Console](playground.md), select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
+- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. To set these, go to [Rate limits in the Claude Console](platform-claude-com-playground.md), select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
 
 
 

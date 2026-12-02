@@ -2,7 +2,7 @@
 title: "Coding | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/coding"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:48Z"
+fetched_at: "2026-12-02T06:27:11Z"
 tags: ["case-studies"]
 ---
 
@@ -10,7 +10,7 @@ tags: ["case-studies"]
 
 Claude is the not-so-secret advantage for world class engineering teams and software companies.
 
-[Start building (opens in new tab)](../04-API-Reference/Other/playground.md)[Contact sales](https://www.claude.com/contact-sales)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)[Contact sales](https://www.claude.com/contact-sales)
 
 - 
 

@@ -12,7 +12,7 @@ Everything you need to integrate Claude into your applications. From first API c
 
 Search⌘KCtrlK
 
-[Quickstart](../../01-Getting-Started/get-started.md)[Get API key in Claude Console](playground.md)[API reference](../Endpoints/overview.md)
+[Quickstart](../../01-Getting-Started/get-started.md)[Get API key in Claude Console](platform-claude-com-playground.md)[API reference](../Endpoints/overview.md)
 
 Python
 
@@ -98,13 +98,13 @@ Managed Agents
 
     [Quickstart](../../01-Getting-Started/get-started.md)
 
-    [Get API key in Claude Console](playground.md)
+    [Get API key in Claude Console](platform-claude-com-playground.md)
 
     [Choose a model](../../20-Models/about-claude-models-overview.md)
 
     [Install an SDK](cli-sdks-libraries-overview.md)
 
-    [Try the API in Console playground](playground.md)
+    [Try the API in Console playground](platform-claude-com-playground.md)
 
 2.  2
 
@@ -150,7 +150,7 @@ Managed Agents
 
     [Workspaces and admin](manage-claude-workspaces.md)
 
-    [API keys in Claude Console](playground.md)
+    [API keys in Claude Console](platform-claude-com-playground.md)
 
     [Usage monitoring](manage-claude-usage-cost-analytics-api.md)
 

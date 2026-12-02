@@ -2,7 +2,7 @@
 title: "Update a Telemetry Destination - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-24T06:31:57Z"
+fetched_at: "2026-12-02T06:25:43Z"
 tags: ["api"]
 ---
 
@@ -258,6 +258,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 

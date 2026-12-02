@@ -2,7 +2,7 @@
 title: "How Claude marks AI-generated content | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:27Z"
+fetched_at: "2026-12-02T06:26:20Z"
 tags: ["claude-ai"]
 ---
 

@@ -24,7 +24,7 @@ Make your first API call to Claude and build a simple web search assistant.
 
     ### Create a Claude Console account
 
-    [Sign up](../04-API-Reference/Other/playground.md) for a Claude Console account, or sign in to the one you have.
+    [Sign up](../04-API-Reference/Other/platform-claude-com-playground.md) for a Claude Console account, or sign in to the one you have.
 
 2.  2
 
@@ -103,7 +103,7 @@ Make your first API call to Claude and build a simple web search assistant.
 
     ### Create an API key
 
-    Create an [API key](../04-API-Reference/Other/playground.md) in the Claude Console.
+    Create an [API key](../04-API-Reference/Other/platform-claude-com-playground.md) in the Claude Console.
 
 2.  4
 

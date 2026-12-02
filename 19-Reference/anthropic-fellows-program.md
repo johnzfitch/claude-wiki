@@ -2,7 +2,7 @@
 title: "Anthropic Fellows Program"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/dd5feddcb3b7d20aadda6af4093ac1fb0c9d419e.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:32Z"
+fetched_at: "2026-12-02T06:26:52Z"
 tags: ["evaluation", "news-research"]
 ---
 

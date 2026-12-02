@@ -2,7 +2,7 @@
 title: "Customer-owned storage - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:25:46Z"
+fetched_at: "2026-12-02T06:24:47Z"
 tags: ["api", "rag"]
 ---
 
@@ -84,13 +84,17 @@ Fix a bucket that stops working, or stop using it.
 
 [Set up customer-owned storage with the Admin API](manage-claude-enterprise-frontier-safeguards-external-storage.md)
 
-Script the Claude Console’s part with the Admin API, where an External Storage is Anthropic’s record of your bucket.
+Register, activate, and attach your bucket with the Admin API. You still get the setup file from the Claude Console.
 
 ## What’s stored, and where
 
 The three data categories differ in who can read them and in what happens if Anthropic can’t write to your bucket. [Transcripts and Safety Cases in your bucket](manage-claude-enterprise-frontier-safeguards-external-storage.md#case-and-transcript-bucket) says which buckets can receive Transcripts and Safety Cases.[Use your Cloud Storage bucket in a workspace](manage-claude-enterprise-frontier-safeguards-external-storage.md#gcs-use-your-bucket-in-a-workspace) says how to select your bucket for Transcripts and Safety Cases.EFS requires your bucket for Transcripts and Safety Cases too.EFS requires your bucket for Transcripts and Safety Cases too.
 
-[TABLE]
+| Data category | Who can read it | If Anthropic can’t write to your bucket |
+|:---|:---|:---|
+| Sealed Safety Data: prompts, responses, and model reasoning, encrypted in Anthropic’s format. | Your team can’t read it, even in storage you own. It’s for automated safety monitoring. For the detail, see [When does automated safety monitoring access your data?](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#who-at-anthropic-can-access-your-data) | Requests to the workspace keep working during a [grace period of up to 24 hours](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#if-your-bucket-stops-working). After that, Anthropic might refuse them. Anthropic retries writes for a limited time and doesn’t send that data to Anthropic-managed storage instead. Tell your Anthropic account team as soon as you notice a failure, because Anthropic deletes data that hasn’t reached your bucket. On Claude Platform, it deletes that data about 72 hours after the request. On any other platform, it can do so as early as about a day after the request.Requests to the workspace keep working during a grace period of up to 24 hours. After that, Anthropic might refuse them. Anthropic retries a failed write. Restore your bucket within about 46 hours of the request and keep each workspace on it, or you can lose that data. Anthropic stops retrying by about 72 hours after the request, then deletes the data. Nobody can recover that data, and it doesn’t go to Anthropic-managed storage. Tell your Anthropic account team as soon as you notice a failure. See [If your bucket stops working](manage-claude-enterprise-frontier-safeguards-external-storage.md#gcs-if-your-bucket-stops-working). |
+| Transcripts of your prompts and responses. The Transcripts might include requests that never lead to a Safety Case, so plan who can read your bucket. | Your team. Anthropic writes them in a form your team can read. | A failure of this storage alone doesn’t block requests. You don’t receive Transcripts or Safety Cases there while Anthropic can’t write to it. |
+| Safety Correspondence: Safety Cases, Safety Notices, and your Safety Case Responses. | Your team, and Anthropic (see the paragraph after this table). | The same as for Transcripts. |
 
 Safety Cases, Safety Notices, and your Safety Case Responses (together, Safety Correspondence) never contain your prompts or responses. A Safety Case contains identifiers and details, such as status, timestamps, policy categories, any enforcement action taken, and references to the related Transcripts. Anthropic can read Safety Cases and your Safety Case Responses in your bucket through [the review role](manage-claude-enterprise-frontier-safeguards-external-storage.md#create-the-roles), but its identities can’t read your Transcripts or write or change your Safety Case Responses.Anthropic can read Safety Cases and your Safety Case Responses in your bucket, but its identities can’t read your Transcripts or write or change your Safety Case Responses. Wherever your Safety Cases are delivered, Anthropic also keeps a record of Safety Correspondence, which authorized Anthropic personnel can read. That record doesn’t contain prompts or responses.
 

@@ -2,13 +2,11 @@
 title: "Turn on the new version of projects for your Team or Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18672918"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:26:57Z"
+fetched_at: "2026-12-02T06:26:13Z"
 tags: ["enterprise"]
 ---
 
 # Turn on the new version of projects for your Team or Enterprise organization
-
-Updated today
 
 
 This article explains how owners turn the new version of projects on or off for their organization, and what happens to existing projects.

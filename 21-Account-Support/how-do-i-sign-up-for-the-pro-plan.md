@@ -2,7 +2,7 @@
 title: "How do I sign up for the Pro plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan"
 category: "21-Account-Support"
-fetched_at: "2026-12-01T06:26:51Z"
+fetched_at: "2026-12-02T06:26:22Z"
 tags: ["account"]
 ---
 

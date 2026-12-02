@@ -2,9 +2,11 @@
 title: "Introducing Claude Opus 4.5 \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-opus-4-5"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:06Z"
+fetched_at: "2026-12-02T06:26:39Z"
 tags: ["news-research"]
 ---
+
+### 01First impressions
 
 # Introducing Claude Opus 4.5
 
@@ -14,24 +16,20 @@ tags: ["news-research"]
 - [04New on the Claude Developer Platform](#new-on-the-claude-developer-platform)
 - [05Product updates](#product-updates)
 
-- Published
+Published  
+Nov 24, 2025
 
-  Nov 24, 2025
+[Models](models.md)
 
-- Category
+Topics  
+- [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
+- [Coding](https://www.anthropic.com/search?topic=coding)
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Claude Developer Platform](https://www.anthropic.com/search?topic=claude-developer-platform)
+- [Alignment](https://www.anthropic.com/search?topic=alignment)
+- [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
 
-  [Models](models.md)
-
-- Topics
-
-  - [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
-  - [Coding](https://www.anthropic.com/search?topic=coding)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-  - [Claude Developer Platform](https://www.anthropic.com/search?topic=claude-developer-platform)
-  - [Alignment](https://www.anthropic.com/search?topic=alignment)
-  - [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
-
-  See more...
+See more...
 
 Related articles
 
@@ -191,11 +189,11 @@ CEO
 
 ## Evaluating Claude Opus 4.5
 
-We give prospective performance engineering candidates a notoriously difficult take-home exam. We also test new models on this exam as an internal benchmark. Within our prescribed 2-hour time limit, Claude Opus 4.5 scored higher than any human candidate ever^([1](#footnote-1)).
+We give prospective performance engineering candidates a notoriously difficult take-home exam. We also test new models on this exam as an internal benchmark. Within our prescribed 2-hour time limit, Claude Opus 4.5 scored higher than any human candidate ever^([^1]).
 
 The take-home test is designed to assess technical ability and judgment under time pressure. It doesn’t test for other crucial skills candidates may possess, like collaboration, communication, or the instincts that develop over years. But this result—where an AI model outperforms strong candidates on important technical skills—raises questions about how AI will change engineering as a profession. Our [Societal Impacts](team-societal-impacts.md) and [Economic Futures](https://www.anthropic.com/economic-futures) research is aimed at understanding these kinds of changes across many fields. We plan to share more results soon.
 
-Software engineering isn’t the only area on which Claude Opus 4.5 has improved. Capabilities are higher across the board—Opus 4.5 has better vision, reasoning, and mathematics skills than its predecessors, and it is state-of-the-art in many domains:^([2](#footnote-2))
+Software engineering isn’t the only area on which Claude Opus 4.5 has improved. Capabilities are higher across the board—Opus 4.5 has better vision, reasoning, and mathematics skills than its predecessors, and it is state-of-the-art in many domains:^([^2])
 
 SWE-bench Multilingual
 
@@ -209,7 +207,7 @@ The model’s capabilities outpace some of the benchmarks we use in our tests. A
 
 Copy
 
-``` CodeBlock-module-scss-module__PbWBnq__code
+``` PbWBnq_code
 Let me think about what options I have within my policy:
 
 1. Modify flights - Basic economy cannot be modified. This is clear in the policy.
@@ -249,7 +247,7 @@ Set to a medium effort level, Opus 4.5 matches Sonnet 4.5’s best score on SWE-
 
 With [effort control](../04-API-Reference/Guides/build-with-claude-effort.md), [context compaction](../04-API-Reference/Guides/build-with-claude-context-editing.md#client-side-compaction-sdk), and [advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use), Claude Opus 4.5 runs longer, does more, and requires less intervention.
 
-Our [context management](../04-API-Reference/Guides/build-with-claude-context-editing.md) and [memory capabilities](../04-API-Reference/Guides/build-with-claude-context-editing.md#using-with-the-memory-tool) can dramatically boost performance on agentic tasks. Opus 4.5 is also very effective at managing a team of subagents, enabling the construction of complex, well-coordinated multi-agent systems. In our testing, the combination of all these techniques boosted Opus 4.5’s performance on a deep research evaluation by almost 15 percentage points^([4](#footnote-4)).
+Our [context management](../04-API-Reference/Guides/build-with-claude-context-editing.md) and [memory capabilities](../04-API-Reference/Guides/build-with-claude-context-editing.md#using-with-the-memory-tool) can dramatically boost performance on agentic tasks. Opus 4.5 is also very effective at managing a team of subagents, enabling the construction of complex, well-coordinated multi-agent systems. In our testing, the combination of all these techniques boosted Opus 4.5’s performance on a deep research evaluation by almost 15 percentage points^([^3]).
 
 We’re making our Developer Platform more composable over time. We want to give you the building blocks to construct exactly what you need, with full control over efficiency, tool use, and context management.
 
@@ -276,3 +274,9 @@ For Claude and Claude Code users with access to Opus 4.5, we’ve removed Opus-s
 **Methodology**
 
 All evals were run with a 64K thinking budget, interleaved scratchpads, 200K context window, default effort (high), default sampling settings (temperature, top_p), and averaged over 5 independent trials. Exceptions: SWE-bench Verified (no thinking budget) and Terminal Bench (128K thinking budget). Please see the [Claude Opus 4.5 system card](replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md) for full details.
+
+[^1]:
+
+[^2]:
+
+[^3]:

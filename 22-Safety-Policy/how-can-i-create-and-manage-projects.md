@@ -2,7 +2,7 @@
 title: "How can I create and manage projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-01T06:26:24Z"
+fetched_at: "2026-12-02T06:25:37Z"
 tags: ["safety"]
 ---
 
@@ -93,9 +93,9 @@ Your **[Projects page](https://claude.ai/projects)** has three tabs: "Your proje
 
 ------------------------------------------------------------------------
 
-## Star projects for quick access
+## Pin projects for quick access
 
-Starring a project allows for quick access from your projects and chats list, visible when hovering over the left side of your account. You can star a project from two different areas:
+Pinning a project allows for quick access from your projects and chats list, visible when hovering over the left side of your account. You can pin a project from two different areas:
 
 ### From the “Projects” page
 
@@ -103,15 +103,15 @@ Starring a project allows for quick access from your projects and chats list, vi
 
 2.  Click on the three dots ("..." button) on the upper right corner of the project.
 
-3.  Select "Star" from the menu that appears.
+3.  Select "Pin" from the menu that appears.
 
 ### From the project
 
 1.  Open the relevant project.
 
-2.  Click on the star icon in the upper right corner.
+2.  Click on the pin icon in the upper right corner.
 
-3.  The project will now appear in your starred items in the left side panel of your account.
+3.  The project will now appear in your pinned items in the left side panel of your account.
 
 ------------------------------------------------------------------------
 
@@ -136,7 +136,7 @@ Each project has its own memory. While working in a project, Claude uses the pro
 
 You can turn memory off for a single chat, inside or outside a project, by turning off "Memory" in the "+" menu before you send your first message. A project chat started this way doesn't use or add to the project's memory.
 
-Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](../15-Claude-AI-Features/use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_82126ebcc9)**
+Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_82126ebcc9)**
 
 ------------------------------------------------------------------------
 
@@ -206,7 +206,7 @@ There are two ways to make archived project active again:
 
 1.  Navigate to the project
 
-2.  Click on the three dots ("..." button) next to the star.
+2.  Click on the three dots ("..." button) next to the pin.
 
 3.  Select "Delete."
 

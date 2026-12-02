@@ -44,7 +44,7 @@ Detailed documentation of Claude Opus 5.5.
 
 
 
-[Claude Fable 5.1 and Mythos 5.1 System Card](../../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md)
+[Claude Fable 5.1 and Mythos 5.1 System Card](../../15-Claude-AI-Features/claude-fable-5-1-mythos-5-1-system-card.md)
 
 Detailed documentation of Claude Fable 5.1 and Claude Mythos 5.1.
 
@@ -92,7 +92,7 @@ Detailed documentation of Claude Sonnet 4.6.
 
 
 
-[Claude Opus 4.6 System Card](../../19-Reference/updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md)
+[Claude Opus 4.6 System Card](../../15-Claude-AI-Features/claude-opus-4-6-system-card.md)
 
 Detailed documentation of Claude Opus 4.6.
 
@@ -110,7 +110,7 @@ Detailed documentation of Claude Haiku 4.5.
 
 
 
-[Claude Sonnet 4.5 System Card](../../19-Reference/updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md)
+[Claude Sonnet 4.5 System Card](../../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md)
 
 Detailed documentation of Claude Sonnet 4.5.
 

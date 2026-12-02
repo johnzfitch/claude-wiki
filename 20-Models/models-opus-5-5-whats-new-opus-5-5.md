@@ -2,7 +2,7 @@
 title: "What's new in Claude Opus 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5"
 category: "20-Models"
-fetched_at: "2026-11-24T06:32:04Z"
+fetched_at: "2026-12-02T06:25:49Z"
 tags: ["models"]
 ---
 
@@ -25,7 +25,7 @@ Claude Opus 5.5 is built for long-running agentic coding and knowledge work, pri
 - [Thinking blocks are tied to the model and the conversation](#thinking-blocks-are-tied-to-the-model-that-produced-them).
 - [Some computer use tool versions are not supported](#computer-20251124-is-not-supported).
 
-The first three also apply on Claude Fable 5.1. A further change alters the response shape without failing any request: [text between tool calls comes back in `thinking` blocks](#text-between-tool-calls) whose text is empty at the default `display` setting. An application that streams that text to its users as progress updates goes quiet between tool calls until it sets a `display` value that returns the text.
+A further change alters the response shape without failing any request: [text between tool calls comes back in `thinking` blocks](#text-between-tool-calls). At the default `display` setting, their `thinking` field is empty. An application that reads only `text` blocks misses that text.
 
 ## New model
 
@@ -145,7 +145,10 @@ Claude Opus 5.5 costs \$4 USD per million input tokens and \$20 USD per million 
 Claude Opus 5.5 is available on:
 
 - **Claude API:** all customers, as `claude-opus-5-5`
-- **AWS:** [Claude in Amazon Bedrock (`bedrock-mantle`)](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md), as `anthropic.claude-opus-5-5`, and [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), as `claude-opus-5-5`
+- **AWS:**
+  - [Claude on Amazon Bedrock (`bedrock-runtime`)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md), as `global.anthropic.claude-opus-5-5` or with a [regional prefix](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md#api-model-ids)
+  - [Claude in Amazon Bedrock (`bedrock-mantle`)](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md), as `anthropic.claude-opus-5-5`
+  - [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), as `claude-opus-5-5`
 - **Google Cloud:** [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), as `claude-opus-5-5`, and [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), as `claude-opus-5-5`
 - **Microsoft Foundry:** [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md), as `claude-opus-5-5`
 

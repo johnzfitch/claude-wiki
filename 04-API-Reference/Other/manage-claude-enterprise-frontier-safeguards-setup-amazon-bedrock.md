@@ -2,7 +2,7 @@
 title: "Enterprise Frontier Safeguards on Amazon Bedrock - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:26:19Z"
+fetched_at: "2026-12-02T06:25:28Z"
 tags: ["api", "bedrock", "enterprise"]
 ---
 

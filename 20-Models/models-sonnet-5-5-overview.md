@@ -16,7 +16,7 @@ The best combination of speed and intelligence
 
 claude-sonnet-5-5
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Copy page
 

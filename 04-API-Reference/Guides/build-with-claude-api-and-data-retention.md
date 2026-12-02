@@ -22,7 +22,7 @@ tags: ["api"]
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fapi-and-data-retention)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fapi-and-data-retention)
 
 
 
@@ -58,7 +58,7 @@ Compliance API
 
 [Overview](../Other/manage-claude-compliance-api.md)[Set up the Compliance API](../Other/manage-claude-compliance-api-access.md)[Activity Feed](../Other/manage-claude-compliance-activity-feed.md)[Chats, files, and projects](../Other/manage-claude-compliance-content-data.md)[Session transcripts](../Other/manage-claude-compliance-sessions.md)[Organizations, users, roles, groups, and settings](../Other/manage-claude-compliance-org-data.md)[Design your integration](../Other/manage-claude-compliance-integration-patterns.md)[Errors](../Other/manage-claude-compliance-errors.md)[FAQ](../Other/manage-claude-compliance-faq.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 [Admin](../Other/manage-claude-admin-api.md)Data & compliance
 
@@ -171,7 +171,7 @@ There are two ways to set up HIPAA-ready API access. Most organizations can enab
 
     ### Open your organization's data retention settings
 
-    In [Claude Console \> Settings \> Data retention](../Other/playground.md), organization admins with the HIPAA management permission see a **HIPAA compliance** card. If your organization is eligible but you don't see the option to enable, ask an organization admin to complete these steps.
+    In [Claude Console \> Settings \> Data retention](../Other/platform-claude-com-playground.md), organization admins with the HIPAA management permission see a **HIPAA compliance** card. If your organization is eligible but you don't see the option to enable, ask an organization admin to complete these steps.
 
 2.  2
 
@@ -223,7 +223,7 @@ Organizations with a ZDR arrangement can make these models available in a specif
 
     ### Open the workspace's privacy controls
 
-    In [Claude Console \> Settings \> Workspaces](../Other/playground.md), select the workspace and open its **Privacy controls** tab.
+    In [Claude Console \> Settings \> Workspaces](../Other/platform-claude-com-playground.md), select the workspace and open its **Privacy controls** tab.
 
 2.  2
 
@@ -325,7 +325,7 @@ No. HIPAA readiness is enforced at the organization level and automatically bloc
 
 ### How do I request HIPAA-ready API access?
 
-Eligible organizations can enable HIPAA readiness directly in [Claude Console \> Settings \> Data retention](../Other/playground.md) by reviewing and executing Anthropic's standard BAA; see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, or self-serve enablement isn't available for your organization, contact the [Anthropic sales team](https://claude.com/contact-sales).
+Eligible organizations can enable HIPAA readiness directly in [Claude Console \> Settings \> Data retention](../Other/platform-claude-com-playground.md) by reviewing and executing Anthropic's standard BAA; see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, or self-serve enablement isn't available for your organization, contact the [Anthropic sales team](https://claude.com/contact-sales).
 
 ### Does this apply to Amazon Bedrock or Google Cloud?
 

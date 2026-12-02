@@ -80,7 +80,7 @@ This page covers the Console side of an MCP tunnels deployment: creating a tunne
     | With programmatic access | Without programmatic access |
     |----|----|
     | The **federation rule ID** (`fdrl_...`) of the rule you selected. The rule is org-level, not stored on the tunnel; find it on the **Rules** tab of the [Workload identity](https://platform.claude.com/settings/workload-identity-federation?tab=rules) page (`platform.claude.com/settings/workload-identity-federation?tab=rules`) in the Claude Console. | The **tunnel token**, revealed with the eye icon next to **Token** on the detail page. Treat it as a secret. See [Get the connection details](#get-the-connection-details). |
-    | The **organization ID** (a UUID), shown on the [Organization](../Other/playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console. | A **CA certificate** that you generate and [register on the tunnel](#add-a-ca-certificate). |
+    | The **organization ID** (a UUID), shown on the [Organization](../Other/platform-claude-com-playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console. | A **CA certificate** that you generate and [register on the tunnel](#add-a-ca-certificate). |
 
     With programmatic access, your stack fetches the tunnel token through the Tunnels API, generates the CA and server certificate locally (the private key never leaves your environment), and registers only the CA’s public certificate with Anthropic. You’re still responsible for securing the private keys and renewing the server certificate before it expires.
 
@@ -147,7 +147,7 @@ Once your stack is running, add a tunneled MCP server to an agent when you creat
 
     ### Open the Create session dialog box
 
-    In the Claude Console, go to the [Sessions](../Other/playground.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
+    In the Claude Console, go to the [Sessions](../Other/platform-claude-com-playground.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
 
 2.  2
 

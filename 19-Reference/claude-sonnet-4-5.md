@@ -2,9 +2,11 @@
 title: "Introducing Claude Sonnet 4.5 \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-sonnet-4-5"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:06Z"
+fetched_at: "2026-12-02T06:26:39Z"
 tags: ["agents", "news-research", "sdk", "search"]
 ---
+
+### 01Frontier intelligence
 
 # Introducing Claude Sonnet 4.5
 
@@ -14,28 +16,24 @@ tags: ["agents", "news-research", "sdk", "search"]
 - [04Bonus research preview](#bonus-research-preview)
 - [05Further information](#further-information)
 
-- Published
+Published  
+Sep 29, 2025
 
-  Sep 29, 2025
+[Models](models.md)
 
-- Category
+Topics  
+- [Claude Sonnet](https://www.anthropic.com/search?topic=claude-sonnet)
+- [Coding](https://www.anthropic.com/search?topic=coding)
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Computer use](https://www.anthropic.com/search?topic=computer-use)
+- [Alignment](https://www.anthropic.com/search?topic=alignment)
+- [Claude Code](https://www.anthropic.com/search?topic=claude-code)
 
-  [Models](models.md)
-
-- Topics
-
-  - [Claude Sonnet](https://www.anthropic.com/search?topic=claude-sonnet)
-  - [Coding](https://www.anthropic.com/search?topic=coding)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-  - [Computer use](https://www.anthropic.com/search?topic=computer-use)
-  - [Alignment](https://www.anthropic.com/search?topic=alignment)
-  - [Claude Code](https://www.anthropic.com/search?topic=claude-code)
-
-  See more...
+See more...
 
 Related articles
 
-- Product
+- Features
 
   Feb 23, 2026
 
@@ -51,7 +49,7 @@ Claude Sonnet 4.5 makes this possible. We're releasing it along with a set of ma
 
 We're also giving developers the building blocks we use ourselves to make Claude Code. We're calling this the [Claude Agent SDK](https://anthropic.com/engineering/building-agents-with-the-claude-agent-sdk). The infrastructure that powers our frontier products—and allows them to reach their full potential—is now yours to build with.
 
-This is the [most aligned frontier model](updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md) we’ve ever released, showing large improvements across several areas of alignment compared to previous Claude models.
+This is the [most aligned frontier model](../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md) we’ve ever released, showing large improvements across several areas of alignment compared to previous Claude models.
 
 Claude Sonnet 4.5 is available everywhere today. If you’re a developer, simply use `claude-sonnet-4-5` via [the Claude API](https://docs.claude.com/en/docs/about-claude/models/overview). Pricing remains the same as Claude Sonnet 4, at \$3/\$15 per million tokens.
 
@@ -163,11 +161,11 @@ Head of AI and Machine Learning
 
 As well as being our most capable model, Claude Sonnet 4.5 is our most aligned frontier model yet. Claude’s improved capabilities and our extensive safety training have allowed us to substantially improve the model’s behavior, reducing concerning behaviors like sycophancy, deception, power-seeking, and the tendency to encourage delusional thinking. For the model’s agentic and computer use capabilities, we’ve also made considerable progress on defending against prompt injection attacks, one of the most serious risks for users of these capabilities.
 
-You can read a detailed set of safety and alignment evaluations, which for the first time includes tests using techniques from mechanistic interpretability, in the Claude Sonnet 4.5 [system card](updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md).
+You can read a detailed set of safety and alignment evaluations, which for the first time includes tests using techniques from mechanistic interpretability, in the Claude Sonnet 4.5 [system card](../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md).
 
 Claude Sonnet 4.5 is being released under our AI Safety Level 3 (ASL-3) protections, as per [our framework](announcing-our-updated-responsible-scaling-policy.md) that matches model capabilities with appropriate safeguards. These safeguards include filters called classifiers that aim to detect potentially dangerous inputs and outputs—in particular those related to chemical, biological, radiological, and nuclear (CBRN) weapons.
 
-These classifiers might sometimes inadvertently flag normal content. We’ve made it easy for users to continue any interrupted conversations with Sonnet 4, a model that poses a lower CBRN risk. We've already made significant progress in reducing these false positives, reducing them by a factor of ten since [we originally described them](constitutional-classifiers.md), and a factor of two since Claude Opus 4 was released in May. We’re continuing to make progress in making the classifiers more discerning^([1](#footnote-1)).
+These classifiers might sometimes inadvertently flag normal content. We’ve made it easy for users to continue any interrupted conversations with Sonnet 4, a model that poses a lower CBRN risk. We've already made significant progress in reducing these false positives, reducing them by a factor of ten since [we originally described them](constitutional-classifiers.md), and a factor of two since Claude Opus 4 was released in May. We’re continuing to make progress in making the classifiers more discerning^([^1]).
 
 ## The Claude Agent SDK
 
@@ -191,7 +189,7 @@ It's a fun demonstration showing what Claude Sonnet 4.5 can do—a way to see wh
 
 We recommend upgrading to Claude Sonnet 4.5 for all uses. Whether you’re using Claude through our apps, our API, or Claude Code, Sonnet 4.5 is a drop-in replacement that provides much improved performance for the same price. Claude Code updates are available to all users. [Claude Developer Platform](https://claude.com/platform/api) updates, including the Claude Agent SDK, are available to all developers. Code execution and file creation are available on all paid plans in the Claude apps.
 
-For complete technical details and evaluation results, see our [system card](updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md), [model page](../15-Claude-AI-Features/claude-sonnet.md), and [documentation](https://docs.claude.com/en/docs/about-claude/models/overview). For more information, explore our [engineering](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk) [posts](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and research post on [cybersecurity](https://red.anthropic.com/2025/ai-for-cyber-defenders).
+For complete technical details and evaluation results, see our [system card](../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md), [model page](../15-Claude-AI-Features/claude-sonnet.md), and [documentation](https://docs.claude.com/en/docs/about-claude/models/overview). For more information, explore our [engineering](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk) [posts](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and research post on [cybersecurity](https://red.anthropic.com/2025/ai-for-cyber-defenders).
 
 ### Methodology
 
@@ -214,3 +212,5 @@ For complete technical details and evaluation results, see our [system card](upd
 ## Footnotes
 
 01Customers in the cybersecurity and biological research industries can work with their account teams to join our allowlist in the meantime.[](#footnote-ref-1)
+
+[^1]:

@@ -17,7 +17,7 @@ Path: 04-API-Reference/Guides/build-with-claude-administration-api.md
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 </Tip>
 
-The [Admin API](../Admin/admin.md) allows you to programmatically manage your organization's resources, including organization members, workspaces, and API keys. This provides programmatic control over administrative tasks that would otherwise require manual configuration in the [Claude Console](../Other/playground.md).
+The [Admin API](../Admin/admin.md) allows you to programmatically manage your organization's resources, including organization members, workspaces, and API keys. This provides programmatic control over administrative tasks that would otherwise require manual configuration in the [Claude Console](../Other/platform-claude-com-playground.md).
 
 <Check>
   **The Admin API requires special access**
@@ -277,7 +277,7 @@ Path: 04-API-Reference/Guides/build-with-claude-api-and-data-retention.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fapi-and-data-retention)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fapi-and-data-retention)
 
 
 
@@ -313,7 +313,7 @@ Compliance API
 
 [Overview](../Other/manage-claude-compliance-api.md)[Set up the Compliance API](../Other/manage-claude-compliance-api-access.md)[Activity Feed](../Other/manage-claude-compliance-activity-feed.md)[Chats, files, and projects](../Other/manage-claude-compliance-content-data.md)[Session transcripts](../Other/manage-claude-compliance-sessions.md)[Organizations, users, roles, groups, and settings](../Other/manage-claude-compliance-org-data.md)[Design your integration](../Other/manage-claude-compliance-integration-patterns.md)[Errors](../Other/manage-claude-compliance-errors.md)[FAQ](../Other/manage-claude-compliance-faq.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 [Admin](../Other/manage-claude-admin-api.md)Data & compliance
 
@@ -426,7 +426,7 @@ There are two ways to set up HIPAA-ready API access. Most organizations can enab
 
     ### Open your organization's data retention settings
 
-    In [Claude Console \> Settings \> Data retention](../Other/playground.md), organization admins with the HIPAA management permission see a **HIPAA compliance** card. If your organization is eligible but you don't see the option to enable, ask an organization admin to complete these steps.
+    In [Claude Console \> Settings \> Data retention](../Other/platform-claude-com-playground.md), organization admins with the HIPAA management permission see a **HIPAA compliance** card. If your organization is eligible but you don't see the option to enable, ask an organization admin to complete these steps.
 
 2.  2
 
@@ -478,7 +478,7 @@ Organizations with a ZDR arrangement can make these models available in a specif
 
     ### Open the workspace's privacy controls
 
-    In [Claude Console \> Settings \> Workspaces](../Other/playground.md), select the workspace and open its **Privacy controls** tab.
+    In [Claude Console \> Settings \> Workspaces](../Other/platform-claude-com-playground.md), select the workspace and open its **Privacy controls** tab.
 
 2.  2
 
@@ -580,7 +580,7 @@ No. HIPAA readiness is enforced at the organization level and automatically bloc
 
 ### How do I request HIPAA-ready API access?
 
-Eligible organizations can enable HIPAA readiness directly in [Claude Console \> Settings \> Data retention](../Other/playground.md) by reviewing and executing Anthropic's standard BAA; see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, or self-serve enablement isn't available for your organization, contact the [Anthropic sales team](https://claude.com/contact-sales).
+Eligible organizations can enable HIPAA readiness directly in [Claude Console \> Settings \> Data retention](../Other/platform-claude-com-playground.md) by reviewing and executing Anthropic's standard BAA; see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, or self-serve enablement isn't available for your organization, contact the [Anthropic sales team](https://claude.com/contact-sales).
 
 ### Does this apply to Amazon Bedrock or Google Cloud?
 
@@ -694,7 +694,7 @@ This is especially useful for bulk operations that don’t require immediate res
 - A Message Batch is limited to either 100,000 Message requests or 256 MB in size, whichever is reached first.
 - The system processes each batch as fast as possible, with most batches completing within 1 hour. You can access batch results when all messages have completed or after 24 hours, whichever comes first. Batches expire if processing does not complete within 24 hours.
 - Batch results are available for 29 days after creation. After that, you can still view the batch, but its results are no longer available for download.
-- Batches are scoped to a [Workspace in the Claude Console](../Other/playground.md). You can view all batches (and their results) that were created within the Workspace your request runs in.
+- Batches are scoped to a [Workspace in the Claude Console](../Other/platform-claude-com-playground.md). You can view all batches (and their results) that were created within the Workspace your request runs in.
 - Rate limits apply to both Batches API HTTP requests and the number of requests within a batch waiting to be processed. See [Message Batches API rate limits](../Endpoints/rate-limits.md#message-batches-api). Additionally, processing might be slowed down based on current demand and your request volume. In that case, you might see more requests expiring after 24 hours.
 - Because of high throughput and concurrent processing, batches might go slightly over the [spend limit](../Other/manage-claude-workspaces.md#setting-workspace-limits) configured in the Claude Console for your Workspace.
 - Each batched request must have [`max_tokens`](../Endpoints/messages-create.md#create.max_tokens)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. of at least `1`. `max_tokens: 0` ([cache pre-warming](build-with-claude-prompt-caching.md#pre-warming-the-cache)) is not supported inside a batch, because an ephemeral cache entry written during batch processing would likely expire before the follow-up request runs.
@@ -2748,7 +2748,7 @@ Path: 04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fclaude-code-analytics-api)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fclaude-code-analytics-api)
 
 
 
@@ -2784,7 +2784,7 @@ Compliance API
 
 [Overview](../Other/manage-claude-compliance-api.md)[Set up the Compliance API](../Other/manage-claude-compliance-api-access.md)[Activity Feed](../Other/manage-claude-compliance-activity-feed.md)[Chats, files, and projects](../Other/manage-claude-compliance-content-data.md)[Session transcripts](../Other/manage-claude-compliance-sessions.md)[Organizations, users, roles, groups, and settings](../Other/manage-claude-compliance-org-data.md)[Design your integration](../Other/manage-claude-compliance-integration-patterns.md)[Errors](../Other/manage-claude-compliance-errors.md)[FAQ](../Other/manage-claude-compliance-faq.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 [Admin](../Other/manage-claude-admin-api.md)Monitoring
 
@@ -2804,7 +2804,7 @@ Programmatically access your organization's Claude Code usage analytics and prod
 
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 
-The Claude Code Analytics Admin API provides programmatic access to daily aggregated usage metrics for Claude Code users, enabling organizations to analyze developer productivity and build custom dashboards. This API provides more detail than the basic [Analytics dashboard](../Other/playground.md) without the complexity of the OpenTelemetry integration.
+The Claude Code Analytics Admin API provides programmatic access to daily aggregated usage metrics for Claude Code users, enabling organizations to analyze developer productivity and build custom dashboards. This API provides more detail than the basic [Analytics dashboard](../Other/platform-claude-com-playground.md) without the complexity of the OpenTelemetry integration.
 
 This API enables you to better monitor, analyze, and optimize your Claude Code adoption:
 
@@ -3084,7 +3084,7 @@ The Claude Code Analytics API helps you understand and optimize your team's deve
 
 - [Admin API](../Other/manage-claude-admin-api.md)
 - [Admin API reference](../Admin/http-beta-organization.md)
-- [Claude Code Analytics dashboard](../Other/playground.md)
+- [Claude Code Analytics dashboard](../Other/platform-claude-com-playground.md)
 - [Usage and Cost API](../Other/manage-claude-usage-cost-api.md) - Track API usage across all Anthropic services
 - [Compliance API](../Other/manage-claude-compliance-api.md) - Retrieve audit and activity data
 - [Identity and access management](../../13-Enterprise-Admin/iam.md)
@@ -3876,7 +3876,7 @@ If you have an existing discount, contact your Anthropic or Google Cloud account
     2.  Click **Subscribe** and complete the purchase flow.
     3.  Return to the listing and click **Manage on Console**. This opens the Claude page in the Google Cloud console.
 
-    To return to the Claude page later, select your project in the Google Cloud console. Then go to **Agent Platform \> Models \> Claude Platform** and select **Anthropic managed**.
+    To return later, open the [Claude page in the Google Cloud console](https://console.cloud.google.com/agent-platform/claude-platform). Select your project. Then, select **Anthropic managed**.
 
 2.  2
 
@@ -3911,7 +3911,7 @@ If you have an existing discount, contact your Anthropic or Google Cloud account
     4.  Fill in the organization’s name, entity type, country, and intended use.
     5.  Accept Anthropic’s Commercial Terms of Service and Usage Policy.
 
-    The contact address is used only for setup and service notices. For how people open the Claude Console after setup, see [Using the Claude Console](#using-the-claude-console).
+    Anthropic uses the contact address for setup and service notices. If you [enable HIPAA readiness](#hipaa-readiness), Anthropic also records this address with your acceptance of the Business Associate Agreement (BAA). For how people open the Claude Console after setup, see [Using the Claude Console](#using-the-claude-console).
 
 4.  4
 
@@ -4121,7 +4121,7 @@ To call the API over raw HTTP, send an access token from Application Default Cre
 
 ### API model IDs
 
-Claude Models on Google Cloud (Anthropic managed) uses the same model IDs as the Claude API. Available models include the following:
+Claude Models on Google Cloud (Anthropic managed) uses the same model IDs as the Claude API. It offers the following models:
 
 | Model | Model ID |
 |----|----|
@@ -4140,13 +4140,12 @@ Claude Models on Google Cloud (Anthropic managed) uses the same model IDs as the
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4-5-20250929` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | Claude Haiku 4.5 | `claude-haiku-4-5-20251001` |
 
 Claude Models on Google Cloud (Anthropic managed) follows the Claude API’s lifecycle schedule. For the dates, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md). To compare models, see [Models overview](../../20-Models/about-claude-models-overview.md).
 
-In Claude Models on Google Cloud (Anthropic managed), a request for a model that isn’t available to your Anthropic organization returns an error. The error message reads `Model {model} is not available for this organization's inference configuration.`
+A request for a model that your Anthropic organization doesn’t have access to returns a [404 `not_found_error`](../Endpoints/errors.md#http-errors).
 
 ## Project, location, and workspace resolution
 
@@ -4248,7 +4247,8 @@ The following sections list features that are available on Claude Models on Goog
 
 - **[Messages API features](#messages-api-features):** Model capabilities, tools, context management, files, and skills
 - **[Claude Managed Agents features](#claude-managed-agents):** Agents, sessions, sandboxes, and scheduled deployments
-- **[Administration and compliance](#administration-and-compliance):** Workspaces, user profiles, usage and cost reports, the Compliance API setting, encryption keys, and Zero Data Retention
+- **[Claude Code](#claude-code):** Setup and feature availability
+- **[Administration and compliance](#administration-and-compliance):** Workspaces, user profiles, usage and cost reports, rate limits, the Compliance API setting and Activity Feed, encryption keys, zero data retention, and HIPAA readiness
 
 For features that aren’t supported, see the [Features not supported](#features-not-supported) section. If none of these sections lists a feature that you need, ask your Anthropic account representative whether it’s available.
 
@@ -4323,7 +4323,9 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 - [Vision (images)](build-with-claude-vision.md)
 - [Web domain restrictions](../Other/managed-agents-tools-web-restrictions.md)
 - [Web fetch tool](../Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md)
+  - [Dynamic filtering](../Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#dynamic-filtering)
 - [Web search tool](../Agents-Tools/agents-and-tools-tool-use-web-search-tool.md)
+  - [Dynamic filtering](../Agents-Tools/agents-and-tools-tool-use-web-search-tool.md#dynamic-filtering)
 
 ### Claude Managed Agents
 
@@ -4363,19 +4365,26 @@ To stop a running session, follow these steps:
 
 When you remove a user or rotate a service account, review the sessions and deployments that identity created.
 
+### Claude Code
+
+You can use Claude Code with your Google Cloud project. For setup steps and feature availability, see [Claude Code with Claude Models on Google Cloud (Anthropic managed)](../../02-Claude-Code-CLI/claude-models-on-google-cloud-anthropic-managed.md).
+
 ### Administration and compliance
 
 The following are also available on Claude Models on Google Cloud (Anthropic managed):
 
-- [Workspaces](#workspaces)
+- [Workspaces](#workspaces), in the Claude Console and through the [Admin API](../Other/manage-claude-admin-api.md#cloud-platforms)
 - [User profiles for end-customer attribution](../Other/manage-claude-user-profiles.md)
 - [Usage and Cost Analytics API](../Other/manage-claude-usage-cost-analytics-api.md) (beta)
 - [Usage and Cost API](../Other/manage-claude-usage-cost-api.md) (legacy), usage endpoint only
+- [Rate Limits API](../Other/manage-claude-rate-limits-api.md), for reading limits
 - [Compliance API setting](#compliance-api) in the Claude Console
+- [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) through the API (see [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md))
 - [Customer-managed encryption keys](../Other/manage-claude-cmek.md) (CMEK), with Google Cloud KMS keys
-- [Zero Data Retention](#data-retention) (ZDR), on request
+- [Zero data retention](#data-retention) (ZDR), on request
+- [HIPAA readiness](#hipaa-readiness)
 
-The usage and cost endpoints use the [base URL without the workspace](#making-requests). Of the three predefined [IAM roles](#iam-roles), only `roles/claude.admin` allows these calls.
+The workspace, usage, cost, and rate limit endpoints and the Activity Feed use the [base URL without the workspace](#making-requests). Of the three predefined [IAM roles](#iam-roles), only `roles/claude.admin` allows the usage and cost calls.
 
 #### Compliance API
 
@@ -4384,7 +4393,7 @@ While the [Compliance API](../Other/manage-claude-compliance-api.md) is off, it 
 To change the Compliance API setting for the Anthropic organization that setup creates, follow these steps:
 
 1.  [Open the Claude Console](#using-the-claude-console).
-2.  Go to [Compliance in the Claude Console](../Other/playground.md) (`platform.claude.com/settings/security`).
+2.  Go to [Compliance in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/settings/security`).
 3.  Use the **Compliance API** toggle.
 
 #### Customer-managed encryption keys
@@ -4394,6 +4403,29 @@ To use your own Google Cloud KMS key with the Anthropic organization that setup 
 1.  Contact your Anthropic account representative to turn on CMEK for the organization. For details, see [Who can use CMEK](../Other/manage-claude-cmek.md#availability).
 2.  [Open the Claude Console](#using-the-claude-console).
 3.  Follow [Set up CMEK with Google Cloud KMS](../Other/manage-claude-cmek-google-cloud-kms.md) to create, add, verify, and attach the key. For the steps in the Claude Console, use that page’s **Claude Platform** tab.
+
+#### HIPAA readiness
+
+HIPAA readiness is available on Claude Models on Google Cloud (Anthropic managed). To enable it in the Claude Console, you need the following:
+
+- **Negotiated pricing:** Your organization needs active negotiated pricing with Anthropic. After your pricing takes effect, the **HIPAA compliance** card in the Claude Console can take a day or more to appear.
+- **An organization without ZDR:** If your organization has a zero data retention (ZDR) arrangement, set up a separate organization in another Google Cloud project. The separate organization also needs active negotiated pricing with Anthropic.
+- **The `roles/claude.admin` role:** [Open the Claude Console](#using-the-claude-console) with this role.
+
+If your organization doesn’t meet these requirements or the **HIPAA compliance** card still doesn’t appear, contact your Anthropic account representative or the [Anthropic sales team](https://claude.com/contact-sales).
+
+HIPAA readiness applies to your whole organization, and it doesn’t carry over from another Anthropic organization. Before you enable it, check the [feature eligibility table](../Other/manage-claude-api-and-data-retention.md#feature-eligibility) and [What HIPAA readiness does not cover](../Other/manage-claude-api-and-data-retention.md#what-hipaa-readiness-does-not-cover). For requirements, covered features, and what to confirm with your Anthropic account representative, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+
+
+
+After you enable HIPAA readiness for your organization, the configuration is permanent. An administrator can’t disable it.
+
+To accept Anthropic’s Business Associate Agreement (BAA), follow the steps in [Enable in the Console (standard BAA)](../Other/manage-claude-api-and-data-retention.md#enable-in-the-console-standard-baa).
+
+When you accept, Anthropic emails a record of your acceptance to the email address entered during [account setup](#set-up-your-account). Keep the following in mind:
+
+- **A copy for a second address:** Before you accept, you can enter one more address in the same domain as the account setup address. If the account setup address uses a public email provider, you can’t add a second address.
+- **Customer-managed encryption keys:** If any workspace has a [customer-managed encryption key](../Other/manage-claude-cmek.md), Anthropic might not email the record. After you accept, download the BAA from the card instead.
 
 ### Access to beta features
 
@@ -4419,7 +4451,11 @@ Context window sizes on Claude Models on Google Cloud (Anthropic managed) are th
 
 Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic managed). For how rate limits are measured and reported, see [Rate limits](../Endpoints/rate-limits.md).
 
-To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/playground.md) (`platform.claude.com/usage/limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
+Claude Models on Google Cloud (Anthropic managed) is also subject to [ramp limits](../Endpoints/rate-limits.md#ramp-limits), which cap how fast your Anthropic organization’s token usage on a model can grow.
+
+To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/usage/limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
+
+To read your limits from code, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
 To request higher limits, use the form in the Claude Console:
 
@@ -4437,7 +4473,7 @@ To request higher limits, use the form in the Claude Console:
 
 Anthropic Support reviews your request and replies to the contact email address. Your organization can send one request every 24 hours.
 
-If your organization has a Zero Data Retention (ZDR) arrangement or has [customer-managed encryption keys (CMEK) turned on](../Other/manage-claude-cmek.md#availability), it can’t use the form. The page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [contact sales](https://claude.com/contact-sales) instead.
+Your organization can’t use the form if it has HIPAA readiness enabled, a zero data retention (ZDR) arrangement, or [customer-managed encryption keys (CMEK) turned on](../Other/manage-claude-cmek.md#availability). The page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [contact sales](https://claude.com/contact-sales) instead.
 
 Any other organization can also contact its account representative or sales.
 
@@ -4459,7 +4495,9 @@ A ZDR arrangement on another Anthropic organization doesn’t carry over to your
 
 ### Monitoring and logging
 
-[Cloud Audit Logs](https://cloud.google.com/logging/docs/audit) records API activity for Claude Models on Google Cloud (Anthropic managed) in your project. The entries appear under the `claude.googleapis.com` service. Each API route belongs to one of two log types:
+[Cloud Audit Logs](https://cloud.google.com/logging/docs/audit) records API activity for Claude Models on Google Cloud (Anthropic managed) in your project. The entries appear under the `claude.googleapis.com` service. They cover only requests that pass through that service. They show when someone opens the Claude Console (in the Admin Activity logs), but they can miss what happens after that. To record changes made in the Claude Console, [turn on the Compliance API](#compliance-api) and read its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md).
+
+Each API route belongs to one of two log types:
 
 - **Data Access logs:** These cover most routes, including messages, batches, files, skills, models, and Claude Managed Agents resources such as credential vaults. These logs are off by default.
 - **Admin Activity logs:** These cover the encryption key routes and some other [organization-level routes](#iam-roles) that the IAM permissions page doesn’t list. Admin Activity logs are always on.
@@ -4732,13 +4770,12 @@ print(message)
 | Claude Opus 4.8 | `claude-opus-4-8` |
 | Claude Opus 4.7 | `claude-opus-4-7` |
 | Claude Opus 4.6 | `claude-opus-4-6` |
-| Claude Opus 4.5 | `claude-opus-4-5@20251101` |
+| Claude Opus 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4-5@20251101` |
 | Claude Opus 4.1 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4-1@20250805` |
 | Claude Opus 4 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4@20250514` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4-5@20250929` |
 | Claude Sonnet 4 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4@20250514` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | Claude Haiku 4.5 | `claude-haiku-4-5@20251001` |
@@ -4779,7 +4816,7 @@ Regional endpoints serve Claude Sonnet 4.6 and earlier models only. For newer mo
 
 
 
-The premium for multi-region and regional endpoints applies only to Claude Sonnet 4.5 (deprecated) and later models. For the models that keep their earlier pricing, see [Cloud platform pricing](../../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing). For regional endpoints, the premium reflects infrastructure costs for dedicated regional capacity.
+The premium for multi-region and regional endpoints applies only to Claude 4.5 and later models (see [Cloud platform pricing](../../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing)). For regional endpoints, the premium reflects infrastructure costs for dedicated regional capacity.
 
 The following examples use the `us` multi-region endpoint. The highlighted lines set the region. For a full request on the global endpoint, see [Making requests](#accessing-vertex-ai).
 
@@ -4838,7 +4875,7 @@ Features supported on Claude Models on Google Cloud (Google managed) include the
 
 Claude Models on Google Cloud (Google managed) doesn’t support the following:
 
-- **Input sources:** URL sources for images and documents, and the Files API
+- **Input sources:** The Files API and URL sources for images and documents
 - **Server-side tools:** Code execution, web fetch, and advisor
 - **Agent infrastructure:** Agent Skills, MCP connector, and programmatic tool calling
 - **API endpoints:** Message Batches API, Models API, Admin API, Compliance API, and Usage and Cost API
@@ -4867,7 +4904,7 @@ Claude Models on Google Cloud (Google managed) offers a [1M-token context window
 - Claude Sonnet 4.6
 - Claude Haiku 5.5
 
-Other Claude models have a 200k-token context window. These include Claude Sonnet 4.5 (deprecated) and Claude Sonnet 4 (deprecated).
+Other Claude models have a 200k-token context window.
 
 Agent Platform limits request payloads to 30 MB. When you send large documents or many images, you might reach this limit before the token limit.
 
@@ -5831,7 +5868,7 @@ Path: 04-API-Reference/Guides/build-with-claude-claude-on-vertex-ai.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fbuild-with-claude%2Fclaude-on-vertex-ai)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fbuild-with-claude%2Fclaude-on-vertex-ai)
 
 
 
@@ -5887,7 +5924,7 @@ Claude on cloud platforms
 
 [Amazon Bedrock (Opus 4.7 and later)](build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (Opus 4.6 and earlier)](build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md)[Google Cloud](build-with-claude-claude-on-vertex-ai.md)[Microsoft Foundry](build-with-claude-claude-in-microsoft-foundry.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 [Messages](../../01-Getting-Started/intro.md)Claude on cloud platforms
 
@@ -6513,7 +6550,7 @@ Generate API keys in the **AWS Console** under **Claude Platform on AWS → API 
 
 
 
-API keys for Claude Platform on AWS are managed in the AWS Console, not the Claude Console. Keys created in the standard Claude Console at [platform.claude.com](../Other/playground.md) (for first-party API access) don’t work with the Claude Platform on AWS endpoint.
+API keys for Claude Platform on AWS are managed in the AWS Console, not the Claude Console. Keys created in the standard Claude Console at [platform.claude.com](../Other/platform-claude-com-playground.md) (for first-party API access) don’t work with the Claude Platform on AWS endpoint.
 
 #### Short-term API keys
 
@@ -6836,7 +6873,7 @@ Create additional workspaces, rename a workspace, or archive a workspace from th
 
 ## Using the Claude Console
 
-Claude Platform on AWS uses the standard Claude Console at [platform.claude.com](../Other/playground.md). When you sign in from the AWS Console, an **Account managed by AWS** indicator appears in the bottom-left of the Claude Console sidebar, and the Console scopes to your Claude Platform on AWS organization. It provides usage analytics, cost breakdowns, rate limit visibility, workspace management, and pages for managing files, Agent Skills, batch jobs, and Claude Managed Agents resources (agents, sessions, environments, credential vaults, memory stores, and webhooks).
+Claude Platform on AWS uses the standard Claude Console at [platform.claude.com](../Other/platform-claude-com-playground.md). When you sign in from the AWS Console, an **Account managed by AWS** indicator appears in the bottom-left of the Claude Console sidebar, and the Console scopes to your Claude Platform on AWS organization. It provides usage analytics, cost breakdowns, rate limit visibility, workspace management, and pages for managing files, Agent Skills, batch jobs, and Claude Managed Agents resources (agents, sessions, environments, credential vaults, memory stores, and webhooks).
 
 ### Signing in
 
@@ -6859,7 +6896,7 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Rate limits** | Yes | No (except the **Request higher limits** button) | View rate limits. With the Admin role, you can also request higher limits; see [Rate limits and quotas](#rate-limits-and-quotas). |
 | **Logs** | Yes (Admin role) | No | View per-request metadata such as time, model, workspace, token counts, and status. Log entries do not include prompts or responses. |
 | **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces. |
-| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/playground.md#encryption-keys) page (`platform.claude.com/settings/privacy`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
+| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/platform-claude-com-playground.md#encryption-keys) page (`platform.claude.com/settings/privacy`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
 | **Files** | Yes | Yes | View and manage uploaded files. |
 | **Skills** | Yes | Yes | View and manage Agent Skills. |
 | **Batches** | Yes | Yes | View and manage batch processing jobs. |
@@ -6891,7 +6928,7 @@ To request higher limits or a higher tier, use the form in the Claude Console:
 
 1.  [Sign in to the Claude Console](#signing-in) with the Admin role.
 
-2.  Go to [Rate limits in the Claude Console](../Other/playground.md) (`platform.claude.com/usage/limits`) and click **Request higher limits**.
+2.  Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/usage/limits`) and click **Request higher limits**.
 
 3.  Fill in every field. Rough estimates are fine for the numbers:
 
@@ -7153,7 +7190,7 @@ As safer and more capable models launch, Anthropic regularly retires older ones.
 
 ## Additional resources
 
-[Claude Console](../Other/playground.md)
+[Claude Console](../Other/platform-claude-com-playground.md)
 
 View usage, cost, and workspaces in the Claude Console. Sign in through the AWS Console.
 
@@ -8105,6 +8142,7 @@ You have a working loop that compacts a conversation and handles a missing summa
 ## Limits and interactions with other features
 
 - **Threshold compaction and context editing.** You can’t send `compaction` and `context_management` on the same request. Threshold compaction (`compact_20260112`) can’t run on a request that carries a signed block.
+- **Message threads.** Compaction on demand is not available with message threads (see [Features that threads don’t support](build-with-claude-message-threads.md#unsupported)). On the Claude API, Claude Platform on AWS, and Claude in Microsoft Foundry, a thread accepts one form of threshold compaction (see [Message threads](build-with-claude-compaction-threshold.md#message-threads) on Compaction at a token threshold).
 - **Prompt caching.** `cache_control` on the block places a breakpoint after the summary.
 - **Mid-conversation system messages and tool changes.** `role: "system"` messages inside the summarized range are summarized too, so their text instructions stop applying once the block replaces them. A [per-message effort](build-with-claude-effort-per-message.md) level they set isn’t carried over either: until a later message sets a level, turns run at the request’s top-level `output_config.effort`, or the model’s default if you don’t set one. If an instruction or effort level still matters, state it again in a `role: "system"` message. Send that message right after your next new `user` turn, and leave it in your history from then on. For [tool changes](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes), and for where that message goes when you keep turns after the block, see [Change the system prompt or tools](build-with-claude-compaction-thinking-blocks.md#change-the-system-prompt-or-tools).
 - **Task budgets.** Don’t send the `remaining` value of a [task budget](build-with-claude-task-budgets.md) (`output_config.task_budget.remaining`) with `compaction` or on requests that carry the block. Doing so returns a 400 error.
@@ -9203,6 +9241,69 @@ To track cost or audit usage when compaction is enabled, aggregate across `usage
 
 When using server tools (such as web search), the compaction trigger is checked at the start of each sampling iteration. Compaction might occur multiple times within a single request depending on your trigger threshold and the amount of output generated.
 
+### Message threads
+
+A [message thread](build-with-claude-message-threads.md) accepts the `compact_20260112` edit in one form: `pause_after_compaction` set to `true` and no `instructions`. You can set `trigger`. This form is available on the Claude API, Claude Platform on AWS, and Claude in Microsoft Foundry. Any other form returns a 400 error.
+
+A thread is append-only, so you can’t replace its earlier turns with a summary. The API doesn’t store the response that contains the `compaction` block, so you can’t append that response and continue the thread. Instead, start a new thread from the summary. For create requests, continue requests, and replay, see [How message threads work](build-with-claude-message-threads.md#how-message-threads-work).
+
+Follow these steps:
+
+1.  Send the edit and the beta headers `message-threads-2026-08-12` and `compact-2026-01-12` on every request of the thread, starting with the create request. They are fixed fields, so keep them the same, `trigger` included (see [What to send on each request](build-with-claude-message-threads.md#what-to-send)). Below the trigger, the thread works as usual.
+2.  Look for a `compaction` block in each response. When the input tokens reach the trigger, the API writes the summary and stops. The response contains a `compaction` block, and `stop_reason` is `"compaction"`. It might contain other blocks too, for example those of server tools. The API doesn’t store this response or the request’s messages, so a continue request from this response’s `id` returns a 404 error.
+3.  Check the block’s `content`. If it is `null`, there is no summary. Stop here and see [When a thread gets no summary](#when-a-thread-gets-no-summary).
+4.  Send a create request with `system`, `tools`, the edit (still with `pause_after_compaction` set to `true`), and the same beta headers. Make its first message an `assistant` message that contains only the `compaction` block. Leave out the other blocks of that response and every message from before the block. The summary covers the whole conversation, including the new messages of the request that reached the trigger, such as your `tool_result` blocks. You don’t need to send those messages again.
+5.  Continue the new thread from its first response `id`. Your copy of the conversation now starts at the `assistant` message that contains the block: replay from there after a 404 error.
+
+The following example shows the body of the create request in step 4:
+
+```python
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 1024,
+  "cache_control": { "type": "ephemeral" },
+  "system": "You are a support agent for Acme. Keep replies short.",
+  "thread": { "type": "create" },
+  "context_management": {
+    "edits": [{ "type": "compact_20260112", "pause_after_compaction": true }]
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "compaction",
+          "content": "Summary of the conversation: the user asked about a late order. The agent confirmed that it shipped on Monday. The user then asked how long standard shipping usually takes."
+        }
+      ]
+    }
+  ]
+}
+```
+
+
+
+You can also keep recent turns word for word: add them as messages after that `assistant` message, and end with a `user` message. On the models named in [What to send on each request](build-with-claude-message-threads.md#what-to-send), leave the `thinking` and `redacted_thinking` blocks out of the turns that you add.
+
+These limits apply:
+
+- Put the block in an `assistant` message, with no messages before it, and don’t end the request with an `assistant` message that contains anything besides the block. Otherwise, the API might serve the request but not store it, and the next continue request returns a 404 error.
+- Don’t send the `task-budgets-2026-03-13` beta header for [task budgets](build-with-claude-task-budgets.md) on a thread that uses this edit. With that header, the block might contain a value in `encrypted_content`, and the API serves but doesn’t store a create request with such a block. If you need task budgets, send the conversation without `thread`.
+- Send the edit on every request that contains a `compaction` block. Without it, the request returns a 400 error.
+- Use a model that supports threshold compaction. Claude Opus 4.5, Claude Sonnet 4.5, and Claude Haiku 4.5 don’t, and a request with the edit returns a 400 error on them. See [API support for threshold compaction](#availability-feature-support).
+
+#### When a thread gets no summary
+
+The API stops at the trigger even if it writes no summary. The block’s `content` is then `null`, and `stop_reason` is `"compaction"`, or `"refusal"` if safeguards blocked the summary. So look for the block, and don’t test `stop_reason` alone. The API stored nothing from the request that reached the trigger, so [After a refusal](build-with-claude-message-threads.md#after-a-refusal) doesn’t apply.
+
+Don’t start a thread from a block whose `content` is `null`. The API ignores such a block and returns no error, so the new thread holds none of the conversation. With the `compact-2026-09-04` beta header, the request returns a 400 error instead.
+
+Do one of the following:
+
+- Send the same request again. For a continue request, keep the same `previous_message_id`. The API makes another summary call, which might fail again, for example when the request has `tools` (see [Current limitations](#current-limitations)). If `stop_reason` is `"refusal"`, the same request might be refused again, so prefer the other two options.
+- Write your own summary (see [Compact a conversation](build-with-claude-message-threads.md#compaction)).
+- Send the full conversation without `thread`. That request accepts `instructions`.
+
 ### Token counting
 
 The token counting endpoint (`/v1/messages/count_tokens`) applies existing `compaction` blocks in your prompt but does not trigger new compactions. Use it to check your effective token count after previous compactions:
@@ -9442,6 +9543,8 @@ print(chat("Briefly, add rate limiting and error handling"))
 
   
 
+  A [message thread](build-with-claude-message-threads.md) doesn’t accept `instructions`. For threads, see [When a thread gets no summary](#when-a-thread-gets-no-summary).
+
 ## Next steps
 
 
@@ -9522,10 +9625,11 @@ Requires
 compact-2026-01-12
 
 Models  
-- Claude Fable 5.2
-- Claude Mythos 5.2
-- Claude Opus 4.6
-- Claude Sonnet 4.6
+- Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Mythos 5.2, Mythos 5.1
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Haiku 5.5
 
 Claude Platform on AWS
 
@@ -13159,7 +13263,7 @@ The response includes headers that indicate your fast mode rate limit status:
 | `anthropic-fast-output-tokens-remaining` | Remaining fast mode output tokens |
 | `anthropic-fast-output-tokens-reset` | Time when the fast mode output token limit resets |
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/playground.md) page in the Claude Console.
+To see your fast mode rate limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console.
 
 ## Checking which speed was used
 
@@ -20995,7 +21099,7 @@ Use this API to:
 <Check>
   **Admin API key required**
 
-  This API is part of the [Admin API](build-with-claude-administration-api.md). These endpoints require an Admin API key (starting with `sk-ant-admin...`) that differs from standard API keys. Only organization members with the admin role can provision Admin API keys through the [Claude Console](../Other/playground.md).
+  This API is part of the [Admin API](build-with-claude-administration-api.md). These endpoints require an Admin API key (starting with `sk-ant-admin...`) that differs from standard API keys. Only organization members with the admin role can provision Admin API keys through the [Claude Console](../Other/platform-claude-com-playground.md).
 </Check>
 
 ## Quick start
@@ -21083,7 +21187,7 @@ The response only includes overrides, so anything missing from it is inherited f
 For complete parameter details and response schemas, see the [Workspace Rate Limits API reference](../Admin/admin-workspaces-rate-limits-list.md).
 
 <Tip>
-To retrieve your organization's workspace IDs, use the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint, or find them in the [Claude Console](../Other/playground.md). The default workspace cannot have rate limit overrides, so it has no entry on this endpoint; use the organization endpoint to read its limits.
+To retrieve your organization's workspace IDs, use the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint, or find them in the [Claude Console](../Other/platform-claude-com-playground.md). The default workspace cannot have rate limit overrides, so it has no entry on this endpoint; use the organization endpoint to read its limits.
 </Tip>
 
 ```bash cURL
@@ -21142,7 +21246,7 @@ The workspace has no override for that group and inherits the organization-level
 
 ### Can I update rate limits with this API?
 
-No. To set workspace rate limits, open the workspace in the [Claude Console](../Other/playground.md) and use the **Limits** tab.
+No. To set workspace rate limits, open the workspace in the [Claude Console](../Other/platform-claude-com-playground.md) and use the **Limits** tab.
 
 ## See also
 
@@ -29113,7 +29217,7 @@ Path: 04-API-Reference/Guides/build-with-claude-usage-cost-api.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fusage-cost-api)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fusage-cost-api)
 
 
 
@@ -29147,7 +29251,7 @@ Compliance API
 
 [Overview](../Other/manage-claude-compliance-api.md)[Set up the Compliance API](../Other/manage-claude-compliance-api-access.md)[Activity Feed](../Other/manage-claude-compliance-activity-feed.md)[Chats, files, and projects](../Other/manage-claude-compliance-content-data.md)[Session transcripts](../Other/manage-claude-compliance-sessions.md)[Organizations, users, roles, groups, and settings](../Other/manage-claude-compliance-org-data.md)[Design your integration](../Other/manage-claude-compliance-integration-patterns.md)[Errors](../Other/manage-claude-compliance-errors.md)[FAQ](../Other/manage-claude-compliance-faq.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 [Admin](../Other/manage-claude-admin-api.md)Monitoring
 
@@ -29167,7 +29271,7 @@ Programmatically access your organization's API usage and cost data with the Usa
 
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 
-The Usage & Cost Admin API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to the information available in the [Usage](../Other/playground.md) and [Cost](../Other/playground.md) pages of the Claude Console.
+The Usage & Cost Admin API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to the information available in the [Usage](../Other/platform-claude-com-playground.md) and [Cost](../Other/playground.md) pages of the Claude Console.
 
 This API enables you to better monitor, analyze, and optimize your Claude implementations:
 
@@ -29850,7 +29954,7 @@ This guide describes how to send images to Claude, the limits and costs that app
 Use Claude’s vision capabilities through:
 
 - [claude.ai](https://claude.ai/). Upload an image like you would a file, or drag and drop an image directly into the chat window.
-- [Playground](../Other/playground.md) in the Claude Console. Add images directly to any **User** message block.
+- [Playground](../Other/platform-claude-com-playground.md) in the Claude Console. Add images directly to any **User** message block.
 - API request. See the following examples.
 
 On the API, provide images to Claude as `image` content blocks using one of three source types:
@@ -30841,7 +30945,7 @@ Path: 04-API-Reference/Guides/build-with-claude-workspaces.md
 
 
 
-[Console](../Other/playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fworkspaces)
+[Console](../Other/platform-claude-com-playground.md)[Log in](https://platform.claude.com/login?returnTo=%2Fdocs%2Fen%2Fmanage-claude%2Fworkspaces)
 
 
 
@@ -30875,7 +30979,7 @@ Compliance API
 
 [Overview](../Other/manage-claude-compliance-api.md)[Set up the Compliance API](../Other/manage-claude-compliance-api-access.md)[Activity Feed](../Other/manage-claude-compliance-activity-feed.md)[Chats, files, and projects](../Other/manage-claude-compliance-content-data.md)[Session transcripts](../Other/manage-claude-compliance-sessions.md)[Organizations, users, roles, groups, and settings](../Other/manage-claude-compliance-org-data.md)[Design your integration](../Other/manage-claude-compliance-integration-patterns.md)[Errors](../Other/manage-claude-compliance-errors.md)[FAQ](../Other/manage-claude-compliance-faq.md)
 
-[Console](../Other/playground.md)
+[Console](../Other/platform-claude-com-playground.md)
 
 [Admin](../Other/manage-claude-admin-api.md)Organization
 
@@ -30912,7 +31016,7 @@ The Claude Code workspace keeps Claude Code traffic separate from your other API
 
 - Claude Code mints a per-user API key in this workspace at sign-in. You cannot create keys in it manually from the Console.
 - A Claude Code key stops working if its owner is removed from the workspace or organization, unlike a workspace key.
-- Claude Code usage is rate-limited separately, and admins can cap its share of the organization's limits under [Settings \> Workspaces](../Other/playground.md).
+- Claude Code usage is rate-limited separately, and admins can cap its share of the organization's limits under [Settings \> Workspaces](../Other/platform-claude-com-playground.md).
 - It is the only workspace that supports per-user monthly spend limits.
 
 
@@ -30950,7 +31054,7 @@ Only organization admins can create workspaces. Organization users and developer
 
 ### Using the Console
 
-Create and manage workspaces in the [Claude Console](../Other/playground.md).
+Create and manage workspaces in the [Claude Console](../Other/platform-claude-com-playground.md).
 
 #### Create a workspace
 
@@ -31258,7 +31362,7 @@ Some resources are managed differently:
 - **[MCP tunnels](../Agents-Tools/agents-and-tools-mcp-tunnels-overview.md)** are managed with a `workspace:manage_tunnels` OAuth token obtained through [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md), not an API key. Tunnels are created in a workspace, and the Console **MCP tunnels** list and the Managed Agent server picker show tunnels in the current workspace only; the cap of 10 active tunnels applies organization-wide. Tunnel management requires a role with tunnel management permissions; organization developers can view but not change them.
 - **Workspaces** themselves and **organization members** are managed at the organization level through the [Admin API](../Other/manage-claude-admin-api.md), using an Admin API key, an `org:admin` OAuth token, or a personal or service account key that isn't scoped to a specific workspace.
 
-To look up your organization's workspace IDs, call the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint or find them in the [Claude Console](../Other/playground.md).
+To look up your organization's workspace IDs, call the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint or find them in the [Claude Console](../Other/platform-claude-com-playground.md).
 
 
 
@@ -31328,7 +31432,7 @@ With the workspace ID from a response, you can:
 - Confirm which workspace's usage, cost, and [rate limits](../Endpoints/rate-limits.md) the request counted toward
 - Match it against the `workspace_id` field in [Usage and Cost API](../Other/manage-claude-usage-cost-api.md) reports and on [Admin API](../Other/manage-claude-admin-api.md) objects such as API keys (both report `null` for the Default Workspace, as API keys also do for all-workspaces keys; an API key's `scope` field tells the two apart and, for a key bound to one workspace, carries that workspace's real ID)
 - Check whether it's your Default Workspace's ID by passing it to [Get Workspace](../Admin/admin-workspaces-retrieve.md) with an [Admin API key](../Other/manage-claude-admin-api-keys.md): the Default Workspace comes back with `"name": "Default"`, even though [List Workspaces](../Admin/admin-workspaces-list.md) omits it
-- Open that workspace in the [Console](../Other/playground.md) to find the request's resources, such as sessions, files, message batches, and skills
+- Open that workspace in the [Console](../Other/platform-claude-com-playground.md) to find the request's resources, such as sessions, files, message batches, and skills
 
 ## Workspace limits
 
@@ -31338,8 +31442,8 @@ You can set custom spend and rate limits for each workspace to protect against o
 
 You can set workspace limits lower than (but not higher than) your organization's limits:
 
-- **Spend limits:** Cap monthly spending for a workspace. Set these on the workspace's **Spend limits** settings tab in the [Claude Console](../Other/playground.md).
-- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. Set these on the workspace's **Rate limits** settings tab in the [Claude Console](../Other/playground.md).
+- **Spend limits:** Cap monthly spending for a workspace. Set these on the workspace's **Spend limits** settings tab in the [Claude Console](../Other/platform-claude-com-playground.md).
+- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. Set these on the workspace's **Rate limits** settings tab in the [Claude Console](../Other/platform-claude-com-playground.md).
 
 
 

@@ -2,7 +2,7 @@
 title: "●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos…"
 source_url: "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:08Z"
+fetched_at: "2026-12-02T06:26:20Z"
 tags: ["news-research"]
 ---
 

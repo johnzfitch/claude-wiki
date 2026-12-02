@@ -2,7 +2,7 @@
 title: "Models, usage, and limits in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-01T06:26:21Z"
+fetched_at: "2026-12-02T06:26:16Z"
 tags: ["claude-code", "safety"]
 ---
 

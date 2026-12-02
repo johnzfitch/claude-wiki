@@ -2,7 +2,7 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-01T06:26:16Z"
+fetched_at: "2026-12-02T06:26:10Z"
 tags: ["claude-ai"]
 ---
 
@@ -77,7 +77,7 @@ The **Tasks** tab shows what Claude Duet is working on and highlights tasks that
 
 Claude Duet can use the apps you've already connected in Claude. You can manage access in your Claude settings. It works with the connectors you've connected in Claude, such as Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign, and Calendly. You start every connection yourself, and you can disconnect any app at any time. Disconnecting an app stops Claude Duet from accessing it from that point on, but memory of past information from earlier conversations is kept.
 
-Learn more about **[using connectors](../14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md)**.
+Learn more about **[using connectors](https://support.claude.com/en/articles/11176164)**.
 
 ### Partner integrations
 
@@ -87,7 +87,7 @@ Claude Duet also works with a few partner services:
 
 - **Link:** Pay for purchases you approve with Link, Stripe’s digital wallet. Learn more about **[how to use Link by Stripe with Claude Duet](https://support.claude.com/en/articles/17666484)**.
 
-- **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify’s wallet. Learn more about **[how to use Shop Pay with Claude Duet](how-to-use-shop-pay-with-claude-duet-claude-help-center.md)**.
+- **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify’s wallet. Learn more about **[how to use Shop Pay with Claude Duet](https://support.claude.com/en/articles/17666489)**.
 
 Claude Duet is designed to ask before each purchase, and each purchase uses a one-time card that only works for that purchase. Link and Shop Pay are available only in Claude Duet for now, and you connect them in Claude Duet, not in the connectors directory.
 
@@ -95,7 +95,7 @@ Claude Duet is designed to ask before each purchase, and each purchase uses a on
 
 Claude Duet can search your past chats to pick up context from earlier work, so you don't have to repeat yourself. It searches your Claude Duet chats and your chats in Claude outside of projects. When you delete a chat, it's removed from search.
 
-This uses the same **[Search and reference chats](use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_a11816bb20)** setting as Claude. To stop Claude Duet from searching your past chats, turn off **Search and reference chats** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout).
+This uses the same **[Search and reference chats](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_a11816bb20)** setting as Claude. To stop Claude Duet from searching your past chats, turn off **Search and reference chats** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout).
 
 ## Limitations
 
@@ -123,7 +123,7 @@ Claude Duet can also make mistakes, such as misreading a thread or misjudging wh
 
 **Pricing.** During the research preview, Claude Duet is included with Pro, Max, and Ultra plans at no extra cost.
 
-**Usage limits.** Claude Duet uses your plan's usage limits, including any five-hour session limit and your weekly limits, at the same rate as chats in Claude. Work it does in the background, like the morning brief and check-ins, also counts, so you may reach your limits sooner than with chat alone. Learn more about **[usage limits](../22-Safety-Policy/how-do-usage-and-length-limits-work.md#h_673be3815f)**.
+**Usage limits.** Claude Duet uses your plan's usage limits, including any five-hour session limit and your weekly limits, at the same rate as chats in Claude. Work it does in the background, like the morning brief and check-ins, also counts, so you may reach your limits sooner than with chat alone. Learn more about **[usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work#h_673be3815f)**.
 
 **Limit resets.** During the research preview, we add full limit resets to your account so you have room to try Claude Duet. Each one refills both your five-hour session and weekly limits when you choose to use it in **[Settings \> Usage](https://claude.ai/settings/usage)** on the web or in Claude Desktop. The number you get depends on your plan:
 

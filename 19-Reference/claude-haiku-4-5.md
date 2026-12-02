@@ -2,30 +2,26 @@
 title: "Introducing Claude Haiku 4.5 \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-haiku-4-5"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:05Z"
+fetched_at: "2026-12-02T06:26:39Z"
 tags: ["news-research"]
 ---
 
 # Introducing Claude Haiku 4.5
 
-- Published
+Published  
+Oct 15, 2025
 
-  Oct 15, 2025
+[Models](models.md)
 
-- Category
+Topics  
+- [Claude Haiku](https://www.anthropic.com/search?topic=claude-haiku)
+- [Coding](https://www.anthropic.com/search?topic=coding)
+- [Safety evaluations](https://www.anthropic.com/search?topic=safety-evaluations)
+- [Responsible Scaling Policy](https://www.anthropic.com/search?topic=responsible-scaling-policy)
+- [Computer use](https://www.anthropic.com/search?topic=computer-use)
+- [Agents](https://www.anthropic.com/search?topic=agents)
 
-  [Models](models.md)
-
-- Topics
-
-  - [Claude Haiku](https://www.anthropic.com/search?topic=claude-haiku)
-  - [Coding](https://www.anthropic.com/search?topic=coding)
-  - [Safety evaluations](https://www.anthropic.com/search?topic=safety-evaluations)
-  - [Responsible Scaling Policy](https://www.anthropic.com/search?topic=responsible-scaling-policy)
-  - [Computer use](https://www.anthropic.com/search?topic=computer-use)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-
-  See more...
+See more...
 
 Related articles
 

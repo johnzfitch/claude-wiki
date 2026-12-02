@@ -27,7 +27,7 @@ Use this API to:
 <Check>
   **Admin API key required**
 
-  This API is part of the [Admin API](build-with-claude-administration-api.md). These endpoints require an Admin API key (starting with `sk-ant-admin...`) that differs from standard API keys. Only organization members with the admin role can provision Admin API keys through the [Claude Console](../Other/playground.md).
+  This API is part of the [Admin API](build-with-claude-administration-api.md). These endpoints require an Admin API key (starting with `sk-ant-admin...`) that differs from standard API keys. Only organization members with the admin role can provision Admin API keys through the [Claude Console](../Other/platform-claude-com-playground.md).
 </Check>
 
 ## Quick start
@@ -115,7 +115,7 @@ The response only includes overrides, so anything missing from it is inherited f
 For complete parameter details and response schemas, see the [Workspace Rate Limits API reference](../Admin/admin-workspaces-rate-limits-list.md).
 
 <Tip>
-To retrieve your organization's workspace IDs, use the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint, or find them in the [Claude Console](../Other/playground.md). The default workspace cannot have rate limit overrides, so it has no entry on this endpoint; use the organization endpoint to read its limits.
+To retrieve your organization's workspace IDs, use the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint, or find them in the [Claude Console](../Other/platform-claude-com-playground.md). The default workspace cannot have rate limit overrides, so it has no entry on this endpoint; use the organization endpoint to read its limits.
 </Tip>
 
 ```bash cURL
@@ -174,7 +174,7 @@ The workspace has no override for that group and inherits the organization-level
 
 ### Can I update rate limits with this API?
 
-No. To set workspace rate limits, open the workspace in the [Claude Console](../Other/playground.md) and use the **Limits** tab.
+No. To set workspace rate limits, open the workspace in the [Claude Console](../Other/platform-claude-com-playground.md) and use the **Limits** tab.
 
 ## See also
 

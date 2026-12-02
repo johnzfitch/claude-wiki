@@ -2,7 +2,7 @@
 title: "Use Claude Code (local mode) and Claude Cowork (local mode) on a HIPAA-ready Enterprise plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17318731-use-claude-code-local-mode-and-claude-cowork-local-mode-on-a-hipaa-ready-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-01T06:26:15Z"
+fetched_at: "2026-12-02T06:26:09Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -29,7 +29,7 @@ This article is for the Primary Owner, who applies the configuration, and for an
 
 **Note:**
 
-- If your organization hasn't enabled HIPAA, start with **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**. Enabling HIPAA brings chat under your BAA. That step alone doesn't bring Claude Code (local mode) or Cowork (local mode) under your BAA.
+- If your organization hasn't enabled HIPAA, start with **[HIPAA-ready Enterprise plans](hipaa-ready-enterprise-plans.md)**. Enabling HIPAA brings chat under your BAA. That step alone doesn't bring Claude Code (local mode) or Cowork (local mode) under your BAA.
 
 - If you prepare members' computers, see **[Set up Claude Code (local mode) for a HIPAA-ready organization](../02-Claude-Code-CLI/hipaa-setup.md)** and **[Set up Cowork (local mode) for a HIPAA-ready organization](https://claude.com/docs/cowork/hipaa-setup)**.
 

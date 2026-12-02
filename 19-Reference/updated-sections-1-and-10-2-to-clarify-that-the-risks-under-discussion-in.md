@@ -2,7 +2,7 @@
 title: "●​ Updated sections 1 and 10.2 to clarify that the risks under discussion in…"
 source_url: "https://www-cdn.anthropic.com/3edfc1a7f947aa81841cf88305cb513f184c36ae.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:02Z"
+fetched_at: "2026-12-02T06:26:38Z"
 tags: ["news-research"]
 ---
 

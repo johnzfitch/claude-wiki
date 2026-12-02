@@ -1,6 +1,6 @@
 # Industry Use Cases
 
-327 pages. The full text of every page is in [llms.txt](llms.txt).
+325 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [A conversation with IRC on frontline health data | Claude by Anthropic](irc-qa.md) — health facilities across 40 countries
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](adalat-ai.md) — 50–200% productivity gains
@@ -133,7 +133,6 @@
 - [Genspark.ai Claude Platform (API) case study | Claude by Anthropic](genspark.md) — \$250M ARR since pivoting to the Super Agent
 - [GitLab Claude Enterprise case study | Claude by Anthropic](gitlab-enterprise.md) — reported by GitLab team members
 - [GitLab Claude Platform (API) case study | Claude by Anthropic](customers-gitlab.md) — 25-50% productivity gains
-- [GitLab Claude Platform (API) case study | Claude by Anthropic](gitlab.md) — 25-50% productivity gains
 - [Grab Claude Platform (API) case study | Claude by Anthropic](grab.md) — in merchant issue resolution rate
 - [Gradial Claude Platform (API) case study | Claude by Anthropic](gradial.md) — 300+ hours of bulk content operations now take less than 10 hours
 - [Gradient Labs Claude Platform (API) case study | Claude by Anthropic](gradient-labs.md) — rates for automated support
@@ -209,7 +208,6 @@
 - [Nonprofits | Claude by Anthropic](nonprofits.md) — Claude helps nonprofits turn limited resources into lasting impact. Fund your mission, change how your organization runs, and build new tools or services for…
 - [Notability Claude Platform (API) case study | Claude by Anthropic](notability.md) — 220 million quiz questions
 - [Notion Claude Managed Agents case study | Claude by Anthropic](customers-notion.md) — 30+ concurrent agent tasks from a single task board
-- [Notion Claude Managed Agents case study | Claude by Anthropic](notion.md) — 30+ concurrent agent tasks from a single task board
 - [Notion Q&A | Claude Managed Agents | Claude by Anthropic](notion-qa.md) — created in the first three weeks
 - [Novo Nordisk Claude Code case study | Claude by Anthropic](novo-nordisk.md) — time spent producing clinical study documentation reduced from 10+ weeks to 10 minutes
 - [NRI Claude Platform (API) case study | Claude by Anthropic](nri.md) — for complex Japanese business documents

@@ -2,7 +2,7 @@
 title: "Triple Whale Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/triple-whale"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:41Z"
+fetched_at: "2026-12-02T06:27:06Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

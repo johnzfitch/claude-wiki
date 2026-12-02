@@ -2,7 +2,7 @@
 title: "Slack Channels - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-24T06:25:33Z"
+fetched_at: "2026-12-02T06:25:20Z"
 tags: ["api", "slack"]
 ---
 

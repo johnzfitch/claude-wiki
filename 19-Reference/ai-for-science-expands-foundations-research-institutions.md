@@ -2,11 +2,11 @@
 title: "AI for Science expands to foundations and institutions \\ Anthropic"
 source_url: "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions"
 category: "19-Reference"
-fetched_at: "2026-10-29T06:26:41Z"
+fetched_at: "2026-12-02T06:26:57Z"
 tags: ["news-research", "search"]
 ---
 
-### Chapter 01: Science funders and societies
+### 01Science funders and societies
 
 # AI for Science expands to foundations and research institutions
 
@@ -15,13 +15,29 @@ tags: ["news-research", "search"]
 - [03Research projects and initiatives](#research-projects-and-initiatives)
 - [04What’s next](#whats-next)
 
-- Published
+Published  
+Oct 28, 2026
 
-  Oct 28, 2026
+[Announcements](announcements.md)
 
-- Category
+Topics  
+- [Discovery](https://www.anthropic.com/search?topic=discovery)
+- [Research programs](https://www.anthropic.com/search?topic=research-programs)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [Access](https://www.anthropic.com/search?topic=access)
+- [Life sciences](https://www.anthropic.com/search?topic=life-sciences)
 
-  [Announcements](announcements.md)
+See more...
+
+Related articles
+
+- Science
+
+  Nov 6, 2026
+
+  [Teaching AI to build scientific models](teaching-ai-to-build-scientific-models.md)
+
+[View more](https://www.anthropic.com/search?topic=discovery)
 
 We’re highlighting 20 scientific foundations, institutions, and research groups from around the world that we’ve partnered with in an expansion of our [AI for Science program](ai-for-science-program.md), which gives free Claude credits to researchers working on high-impact scientific projects.
 

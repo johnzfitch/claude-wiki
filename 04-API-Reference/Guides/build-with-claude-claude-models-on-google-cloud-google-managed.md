@@ -2,7 +2,7 @@
 title: "Claude Models on Google Cloud (Google managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-24T06:25:46Z"
+fetched_at: "2026-12-02T06:25:45Z"
 tags: ["api", "billing"]
 ---
 
@@ -130,13 +130,12 @@ print(message)
 | Claude Opus 4.8 | `claude-opus-4-8` |
 | Claude Opus 4.7 | `claude-opus-4-7` |
 | Claude Opus 4.6 | `claude-opus-4-6` |
-| Claude Opus 4.5 | `claude-opus-4-5@20251101` |
+| Claude Opus 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4-5@20251101` |
 | Claude Opus 4.1 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4-1@20250805` |
 | Claude Opus 4 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4@20250514` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4-5@20250929` |
 | Claude Sonnet 4 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4@20250514` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | Claude Haiku 4.5 | `claude-haiku-4-5@20251001` |
@@ -177,7 +176,7 @@ Regional endpoints serve Claude Sonnet 4.6 and earlier models only. For newer mo
 
 
 
-The premium for multi-region and regional endpoints applies only to Claude Sonnet 4.5 (deprecated) and later models. For the models that keep their earlier pricing, see [Cloud platform pricing](../../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing). For regional endpoints, the premium reflects infrastructure costs for dedicated regional capacity.
+The premium for multi-region and regional endpoints applies only to Claude 4.5 and later models (see [Cloud platform pricing](../../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing)). For regional endpoints, the premium reflects infrastructure costs for dedicated regional capacity.
 
 The following examples use the `us` multi-region endpoint. The highlighted lines set the region. For a full request on the global endpoint, see [Making requests](#accessing-vertex-ai).
 
@@ -236,7 +235,7 @@ Features supported on Claude Models on Google Cloud (Google managed) include the
 
 Claude Models on Google Cloud (Google managed) doesn’t support the following:
 
-- **Input sources:** URL sources for images and documents, and the Files API
+- **Input sources:** The Files API and URL sources for images and documents
 - **Server-side tools:** Code execution, web fetch, and advisor
 - **Agent infrastructure:** Agent Skills, MCP connector, and programmatic tool calling
 - **API endpoints:** Message Batches API, Models API, Admin API, Compliance API, and Usage and Cost API
@@ -265,7 +264,7 @@ Claude Models on Google Cloud (Google managed) offers a [1M-token context window
 - Claude Sonnet 4.6
 - Claude Haiku 5.5
 
-Other Claude models have a 200k-token context window. These include Claude Sonnet 4.5 (deprecated) and Claude Sonnet 4 (deprecated).
+Other Claude models have a 200k-token context window.
 
 Agent Platform limits request payloads to 30 MB. When you send large documents or many images, you might reach this limit before the token limit.
 

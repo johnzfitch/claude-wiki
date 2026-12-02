@@ -2,8 +2,8 @@
 title: "Interface gallery for mods - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/gallery"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:56Z"
-last_modified: "Tue, 01 Dec 2026 06:24:41 GMT"
+fetched_at: "2026-12-02T06:25:12Z"
+last_modified: "Wed, 02 Dec 2026 05:07:16 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -130,7 +130,7 @@ At the Claude Code prompt, run `/gallery`. A pane opens with `Plain text` in it.
 
 Swap in a sample
 
-Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows `return`, and save the file. Run `/gallery` again to see the new sample.
+Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows the `return` keyword, and save the file. Run `/gallery` again to see the new sample.
 
 ## [](#pick-an-element)Pick an element
 

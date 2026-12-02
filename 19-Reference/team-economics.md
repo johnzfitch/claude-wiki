@@ -2,8 +2,8 @@
 title: "Economics \\ Anthropic"
 source_url: "https://www.anthropic.com/research/team/economics"
 category: "19-Reference"
-fetched_at: "2026-10-23T06:29:30Z"
-tags: ["agents", "news-research"]
+fetched_at: "2026-12-02T06:26:42Z"
+tags: ["news-research", "search"]
 ---
 
 # The Economics team studies and monitors the impact of AI systems on individuals, firms, and economies. We publish and fund research that helps policymakers and the public understand and prepare for the transformations ahead.
@@ -28,6 +28,33 @@ The speed of AI development means the stakes are unusually high. We need reliabl
 
 [Economics](team-economics.md)
 
+Nov 23, 2026
+
+
+## Working with AI
+
+We interviewed people at 58 companies that use Claude about how AI is changing their work. They described few layoffs but reduced hiring, and said the most valuable uses of AI often involved reorganizing roles and workplaces around it.
+
+[Economics](team-economics.md)
+
+Nov 5, 2026
+
+
+## AI for scientific discovery: How researchers use Claude
+
+We analyzed 207,000 research sessions to learn how Claude is used in science, why some tasks get more use than others, and how AI could speed up discovery.
+
+[Economics](team-economics.md)
+
+Oct 16, 2026
+
+
+## Working at the frontier shapes expectations for the future
+
+We’re sharing two reports: the first covers how AI is changing employment inside Anthropic, and the second looks at the gap between how the public and Anthropic employees expect AI to affect work and the economy.
+
+[Economics](team-economics.md)
+
 Sep 9, 2026
 
 
@@ -37,35 +64,13 @@ Anthropic’s Economics team is sharing a new model of how AI may affect economi
 
 [Read more](https://www.anthropic.com/institute/econ-scenarios)
 
-[Economics](team-economics.md)
-
-Sep 30, 2026
-
-
-## What work can robots do?
-
-We built an index of how well today’s robots can perform US job tasks. Robots can already do three-quarters of physical tasks, mostly in limited settings, but are cost-competitive for just 0.3% of them.
-
-[Read more](what-work-can-robots-do.md)
-
-[Economics](team-economics.md)
-
-Sep 24, 2026
-
-
-## Project Swap: What happens when agents trade for us?
-
-To see what works and what breaks when agents are sent into a market, we made a miniature market of Claudes.
-
-[Read more](project-swap.md)
-
 01
 
 /
 
-03
+04
 
-25
+28
 
 ARTICLES
 
@@ -79,6 +84,14 @@ Grid view
 - 
 - 
 - 
+
+Nov 23, 2026
+
+### [Working with AI](working-with-ai.md)
+
+Nov 5, 2026
+
+### [AI for scientific discovery: How researchers use Claude](how-researchers-use-claude.md)
 
 Oct 16, 2026
 
@@ -120,6 +133,10 @@ Jun 16, 2026
 
 ### [Agentic coding and persistent returns to expertise](claude-code-expertise.md)
 
+May 27, 2026
+
+### [Coding agents in the social sciences](coding-agents-social-sciences.md)
+
 Apr 22, 2026
 
 ### [What 81,000 people told us about the economics of AI](81k-economics.md)
@@ -135,10 +152,6 @@ Mar 31, 2026
 Mar 24, 2026
 
 ### [Anthropic Economic Index report: Learning curves](economic-index-march-2026-report.md)
-
-Mar 18, 2026
-
-### [What 81,000 people want from AI](https://www.anthropic.com/features/81k-interviews)
 
 Mar 5, 2026
 
@@ -168,14 +181,6 @@ Sep 15, 2025
 
 ### [Anthropic Economic Index: Tracking AI’s role in the US and global economy](economic-index-geography.md)
 
-Sep 15, 2025
-
-### [Anthropic Economic Index report: Uneven geographic and enterprise AI adoption](anthropic-economic-index-september-2025-report.md)
-
-Apr 28, 2025
-
-### [Anthropic Economic Index: AI’s impact on software development](impact-software-development.md)
-
 See more
 
 ## Explore work from other teams
@@ -183,21 +188,21 @@ See more
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ### Engineering
 
-27 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-34 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -211,42 +216,42 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-24 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
 
 
 ### Alignment
 
-47 posts
+50 posts
 
-Works to understand the risks of AI models and develop ways to ensure future ones remain helpful, honest, and harmless.
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
 
 
 ### Engineering
 
-27 posts
+30 posts
 
 Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 
 ### Frontier Red Team
 
-34 posts
+39 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -260,20 +265,22 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-24 posts
+23 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-18 posts
+20 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
 
 ### Economics
 
-25 posts
+28 posts
 
 Studies and monitors the impact of AI systems on individuals, firms, and economies.
+
+01/07

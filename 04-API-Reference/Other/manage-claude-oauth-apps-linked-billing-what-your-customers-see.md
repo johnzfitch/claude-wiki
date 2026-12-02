@@ -89,7 +89,7 @@ If your app still exists and no new connection replaces the ended one, requests 
 
 Your app’s spend cap is an amount in US dollars that limits what your app can bill a customer each month. The approval page labels it a monthly spend limit. Two other settings are easy to confuse with it:
 
-- **The organization’s Monthly spend limit:** It limits all of the organization’s usage and is set under [Spend limits](playground.md#spend-limits). Your app’s cap can be higher than it.
+- **The organization’s Monthly spend limit:** It limits all of the organization’s usage and is set under [Spend limits](platform-claude-com-playground.md#spend-limits). Your app’s cap can be higher than it.
 - **The customer’s default cap:** It applies in full to each linked app that has no cap of its own.
 
 Your app’s cap or the organization’s limit can refuse the requests that you bill to the customer, with the [`linked_organization_spend_limit_reached`](manage-claude-oauth-apps-linked-billing-errors.md#linked-organization-spend-limit-reached) error. So can a lack of [credit that can pay](manage-claude-oauth-apps-organization-billing-connections.md#which-credits-can-pay). The error doesn’t say which. Your app’s cap works this way:

@@ -2,8 +2,8 @@
 title: "Voice dictation - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/voice-dictation"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-26T06:25:35Z"
-last_modified: "Thu, 26 Nov 2026 05:03:09 GMT"
+fetched_at: "2026-12-02T06:25:30Z"
+last_modified: "Wed, 02 Dec 2026 05:40:45 GMT"
 tags: ["claude-code"]
 ---
 
@@ -99,7 +99,7 @@ Tap mode toggles recording with a single keypress: tap once to start, speak, the
 - **Three words or more**: Claude Code submits the prompt automatically.
 - **Fewer words**: the transcript is inserted but not submitted, so an accidental tap does not send a stray word.
 
-The three-word threshold counts words for languages written without spaces. Japanese, Chinese, and Thai transcripts count individual words, so they auto-submit in tap mode and in hold mode with `autoSubmit`. You tap once to start or resume a recording, and it can stop without a second tap:
+The three-word threshold counts words for languages written without spaces. Japanese, Chinese, and Thai transcripts count individual words, so they auto-submit in tap mode and in hold mode with `autoSubmit`. In [shell mode](interactive-mode.md#shell-mode-with-prefix), Claude Code inserts the transcript and waits for you to press `Enter`, both in tap mode and with the `autoSubmit` setting on. Requires Claude Code v2.1.333 or later. You tap once to start or resume a recording, and it can stop without a second tap:
 
 - **Start**: the first tap starts recording when the prompt input is empty, so you can still type spaces normally while composing a message. To add to a recording that stopped by itself, [resume it](#resume-a-recording-that-stopped-by-itself).
 - **Stop**: recording also stops when you send or edit the prompt. It stops by itself after 60 seconds with no recognized words or after 10 minutes total.

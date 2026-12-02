@@ -2,7 +2,7 @@
 title: "What are skills? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512176-what-are-skills"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:26:09Z"
+fetched_at: "2026-12-02T06:26:06Z"
 tags: ["agents", "claude-code", "skills"]
 ---
 
@@ -57,7 +57,7 @@ For Team and Enterprise plans, organization Owners can provision skills for all 
 
 - Deploy new capabilities without requiring individual uploads
 
-Learn more about provisioning skills in **[Provision and manage skills for your organization](../15-Claude-AI-Features/managing-skills-as-an-admin.md)**.
+Learn more about provisioning skills in **[Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-managing-skills-as-an-admin)**.
 
 ### Partner skills
 

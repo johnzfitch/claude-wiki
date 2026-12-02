@@ -2,7 +2,7 @@
 title: "PayPal Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/paypal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:48Z"
+fetched_at: "2026-12-02T06:27:11Z"
 tags: ["case-studies"]
 ---
 
@@ -28,21 +28,6 @@ Merchant underwriting, compliance review, and deal cycles are enhanced with Clau
 Account management teams use AMOS (an Account Management Operating System), an AI-powered analytics platform built on Claude, to get portfolio insights, merchant health diagnostics, and pipeline intelligence in minutes instead of days. This AI-powered analytics platform replaces manual dashboarding with conversational access to live data. AMOS has cut report prep time to 5–10 minutes and surfaces weekly merchant growth signals, some of which were previously undetected. This frees up account managers to spend more time with merchants.
 
 In addition, PayPal is a partner on Anthropic’s AI Fluency for Small Business course, which helps small business staff—whether in customer interactions, back-office management, supply chain operations, or leadership—build practical collaboration skills.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

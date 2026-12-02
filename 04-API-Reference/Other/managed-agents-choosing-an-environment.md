@@ -2,8 +2,8 @@
 title: "Choosing an agent environment - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:25:50Z"
-tags: ["agents", "api"]
+fetched_at: "2026-12-02T06:24:50Z"
+tags: ["agents", "api", "bedrock"]
 ---
 
 # Choosing an agent environment
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -90,13 +91,24 @@ You also give up these cloud environment features:
 - [Environment variable credentials](managed-agents-vaults.md#add-a-credential) in vaults.
 - The [preinstalled runtimes and packages](managed-agents-cloud-sandboxes-reference.md) of a cloud sandbox. A self-hosted sandbox has whatever your worker provides.
 
-## Differences on Claude Platform on AWS
+## Differences on Amazon Bedrock
 
-If you use Claude Managed Agents through Claude Platform on AWS, Anthropic still operates the service. There, memory stores aren’t available in a self-hosted sandbox, workers don’t use an environment key, and MCP tunnels aren’t available. See [Claude Managed Agents on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#claude-managed-agents) and [Features not supported](../Guides/build-with-claude-claude-platform-on-aws.md#features-not-supported).
+If you use Claude Managed Agents through Amazon Bedrock, AWS operates the service. The agent’s built-in tools run in your own AWS account or on your own machine. To set that up, follow AWS’s documentation. See [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock).
 
-## Differences on Claude Models on Google Cloud (Anthropic managed)
+## Differences on cloud platforms
 
-If you use Claude Managed Agents through Claude Models on Google Cloud (Anthropic managed), Anthropic still operates the service. There, memory stores aren’t available in a self-hosted sandbox, and MCP tunnels aren’t available. Workers authenticate with Google Cloud credentials, not an environment key. You write your own worker, because the prebuilt workers in the `ant` CLI and the Python, TypeScript, and Go SDKs don’t work there. See [Feature support](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#feature-support) in the Claude Models on Google Cloud (Anthropic managed) guide.
+Anthropic operates the service when you use Claude Managed Agents through the following cloud platforms. Each platform’s guide describes what differs there:
+
+- [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#feature-support)
+- [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#feature-support)
+
+On both platforms, these differences affect your choice:
+
+- In a self-hosted sandbox, the worker uses the platform’s credentials instead of an environment key. See [Worker authentication on cloud platforms](managed-agents-self-hosted-sandboxes.md#worker-authentication-on-cloud-platforms).
+- Only sessions in a cloud environment can use memory stores.
+- MCP tunnels are available only on the Claude API, whichever option you choose.
+
+On Claude Models on Google Cloud (Anthropic managed), you also write your own worker instead of running a [prebuilt worker](managed-agents-self-hosted-sandboxes-workers.md).
 
 ## Switch from a cloud environment to a self-hosted sandbox
 
@@ -106,6 +118,4 @@ To switch to a self-hosted sandbox, you keep the agent, create a `self_hosted` e
 - **What is new:** A `self_hosted` environment, an environment key that you generate in the Claude Console, and a worker that you run. The [self-hosted sandboxes quickstart](managed-agents-self-hosted-sandboxes.md#quickstart) covers all three.
 - **What stops working:** The features listed in [What you take on and give up with a self-hosted sandbox](#what-you-take-on-and-give-up-with-a-self-hosted-sandbox).
 
-On Claude Platform on AWS, memory stores don’t carry over to a self-hosted sandbox, and the worker doesn’t use an environment key. See [Differences on Claude Platform on AWS](#differences-on-claude-platform-on-aws).
-
-On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t available in a self-hosted sandbox, and you write your own worker, which doesn’t use an environment key. See [Differences on Claude Models on Google Cloud (Anthropic managed)](#differences-on-claude-models-on-google-cloud-anthropic-managed).
+If you use Managed Agents through a cloud platform, memory stores don’t carry over, and the worker doesn’t use an environment key. See [Differences on cloud platforms](#differences-on-cloud-platforms).

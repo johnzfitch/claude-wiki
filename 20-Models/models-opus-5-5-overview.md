@@ -16,7 +16,7 @@ For long-running agentic coding and knowledge work
 
 claude-opus-5-5
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Copy page
 

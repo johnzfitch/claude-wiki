@@ -2,7 +2,7 @@
 title: "Safety Cases API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-24T06:25:48Z"
+fetched_at: "2026-12-02T06:24:48Z"
 tags: ["api"]
 ---
 
@@ -29,19 +29,19 @@ Enterprise Frontier Safeguards is in beta. It’s available under your agreement
 To get access to the Safety Cases API:
 
 1.  **Turn on the Compliance API.** You must have it on for your organization. If it’s off, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api) to turn it on.
-2.  **Create an Admin API key.** As an organization admin, create an [Admin API key](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-console-organization) in the Claude Console. There are no scopes to select. An Admin API key gets access to the Safety Cases API only if you create it while the API is available to your organization. An Admin API key that you created earlier never gains this access. If you turn the Compliance API off, the Safety Cases API refuses your key’s requests with a 400 error.
+2.  **Create a Console Admin API key.** As an organization admin, [create the key](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-console-organization) in the Claude Console. There are no scopes to select. The key gets access to the Safety Cases API only if you create it while the API is available to your organization. A Console Admin API key that you created earlier never gains this access. If you turn the Compliance API off, the Safety Cases API refuses your key’s requests with a 400 error.
 
 To test the key, [list your Safety Cases](#poll) with it:
 
 | Response | What it means and what to do |
 |:---|:---|
 | 200, even with an empty list | Your key can list Safety Cases. You get Safety Cases only for workspaces without Anthropic Human Review. |
-| 401, 403, or 404 | Your key can’t list Safety Cases. Check that you sent the whole key, then create another Admin API key and try again. |
+| 401, 403, or 404 | Your key can’t list Safety Cases. Check that you sent the whole key, then create another Console Admin API key and try again. |
 | 403 or 404 with the new key | The API isn’t available to your organization. |
 
-Delete any Admin API keys that you don’t need.
+Delete any Console Admin API keys that you don’t need.
 
-The key reaches only its own organization’s Safety Cases and messages, even under a parent organization. It’s a full Admin API key. While the API is available to your organization, every Admin API key that you create gets this access. For that reason, limit who can create and hold these keys. A test organization’s keys don’t get this access.
+The key reaches only its own organization’s Safety Cases and messages, even under a parent organization. It’s a full Console Admin API key. While the API is available to your organization, every Console Admin API key that you create gets this access. For that reason, limit who can create and hold these keys. A test organization’s keys don’t get this access.
 
 The key gets all three of the following scopes:
 
@@ -53,7 +53,7 @@ The key gets all three of the following scopes:
 
 Other keys can also read this data:
 
-- **Safety Cases and Safety Notices:** Where the API is available, keys with [`read:org_audit`](manage-claude-admin-api-keys.md#choose-scopes-for-a-claude-enterprise-key) can read only their own organization’s Safety Cases and Safety Notices. They can do this only if that organization has a parent organization.
+- **Safety Cases and Safety Notices:** Where the API is available, keys with [`read:org_audit`](manage-claude-enterprise-admin-api-key-scopes.md#across-several-apis) can read only their own organization’s Safety Cases and Safety Notices. They can do this only if that organization has a parent organization.
 - **Flagged messages:** In some organizations, keys with `read:org_audit` can also read the flagged messages, and so can keys with `read:compliance_user_data`. Some of these keys reach the flagged messages of every organization under their parent organization.
 
 Send the [`anthropic-version`](../Endpoints/versioning.md) header on every request. A request without it can return a 400 error. After a 429 or 503 error, retry the request later.
@@ -66,17 +66,39 @@ On your first run, leave `updated_at[gte]` out. Then, store the largest `updated
 
 cURL
 
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Python
+
 
 
 ```python
-curl --fail-with-body -sS -G \
-  "https://api.anthropic.com/v1/compliance/review/cases" \
-  --data-urlencode "updated_at[gte]=2026-11-23T18:15:34Z" \
-  -d "order_by=updated_at" \
-  -d "order=asc" \
-  -d "limit=100" \
-  -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
-  -H "anthropic-version: 2026-10-21"
+client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_ADMIN_KEY"])
+
+cases = client.beta.compliance.review.cases.list(
+    updated_at_gte="2026-11-23T18:15:34Z",
+    order_by="updated_at",
+    order="asc",
+    limit=100,
+)
+
+# Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+for case in cases:
+    print(case.id, case.status.type, case.updated_at)
 ```
 
 Response
@@ -188,18 +210,37 @@ Anthropic can also write Safety Cases to a bucket in your own cloud account, as 
 
 Fetch each `item_id` in `transcripts`. Whether you can read a message that you sent with a user profile depends on the key:
 
-- **An Admin API key from the Claude Console** can’t read such a message. That request returns a 404 error. Anthropic writes the message’s [Transcript](manage-claude-enterprise-frontier-safeguards-safety-case-files.md#transcript) to the workspace’s Case bucket, if it has one.
-- **Other keys** can read such a message in some organizations (see [Get access](#get-access)). With such a key, send the user profile’s ID in the `anthropic-user-profile-id` header. For any other message, leave the header out. A wrong or missing ID returns a 404 error, and so does an ID on a message that you sent with no user profile.
+- **A Console Admin API key** can’t read such a message. That request returns a 404 error. Anthropic writes the message’s [Transcript](manage-claude-enterprise-frontier-safeguards-safety-case-files.md#transcript) to the workspace’s Case bucket, if it has one.
+- **Other keys** can read such a message in some organizations (see [Get access](#get-access)). With such a key, send the user profile’s ID in the `anthropic-user-profile-id` header. For any other message, leave the header out. A missing ID or another user profile’s ID returns a 404 error, and so does an ID on a message that you sent with no user profile.
 
 cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Python
 
 
 
 ```python
-curl --fail-with-body -sS \
-  "https://api.anthropic.com/v1/compliance/safeguards/items/msg_01XFDUDYJgAACzvnptvVoYEL" \
-  -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
-  -H "anthropic-version: 2026-10-21"
+client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_ADMIN_KEY"])
+
+item = client.beta.compliance.review.items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL")
+
+print(item.to_json())
 ```
 
 The response holds the message and the sender that Anthropic recorded:
@@ -210,54 +251,55 @@ Response
 
 ```python
 {
-  "type": "compliance_safeguards_review_item",
+  "type": "compliance_review_item",
   "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
-  "organization_uuid": "abcdef01-2345-6789-abcd-ef0123456789",
-  "sampled_at": "2026-11-23T17:58:12.482913Z",
+  "organization_id": "abcdef01-2345-6789-abcd-ef0123456789",
+  "created_at": "2026-11-23T17:58:12.482913Z",
   "content_expires_at": "2026-12-21T17:58:12.482913Z",
-  "product_surface": "api",
-  "model": "claude-opus-5-5",
   "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-  "api_key_id": null,
-  "user": { "id": "user_01JkWm4Rt7YpXc2NvBq9sZdH", "email_address": "user@example.com" },
+  "actor": {
+    "type": "user_actor",
+    "user_id": "user_01JkWm4Rt7YpXc2NvBq9sZdH",
+    "email_address": "user@example.com"
+  },
   "user_profile_id": null,
-  "refs": {
-    "batch_id": null,
-    "local_session_id": null,
-    "claude_chat_id": null,
-    "claude_chat_message_id": null,
-    "remote_session_id": null,
-    "remote_session_event_id": null,
-    "agent_session_id": null
-  },
-  "content": {
-    "request": {
-      "model": "claude-opus-5-5",
-      "max_tokens": 1024,
-      "messages": [{ "role": "user", "content": "Hello, Claude" }]
+  "read_reason": { "type": "safeguards_review" },
+  "details": {
+    "type": "message",
+    "model": "claude-opus-5-5",
+    "content": {
+      "type": "create_message",
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 1024,
+        "messages": [{ "role": "user", "content": "Hello, Claude" }]
+      },
+      "response": {
+        "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
+        "type": "message",
+        "role": "assistant",
+        "content": [{ "type": "text", "text": "Hello! How can I help you today?" }]
+      }
     },
-    "response": {
-      "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
-      "type": "message",
-      "role": "assistant",
-      "content": [{ "type": "text", "text": "Hello! How can I help you today?" }]
-    }
-  },
-  "content_unavailable_reason": null
+    "content_unavailable_reason": null
+  }
 }
 ```
 
-`content` holds the stored request and response. It’s not an exact copy: Anthropic cuts URLs to their host, removes credentials and thinking blocks, and resizes images and documents.
+`details.content` holds the stored request and response. It’s not an exact copy: Anthropic cuts some URLs to their host, redacts MCP server tokens, removes thinking blocks, and can replace an image or a document with resized images or a placeholder. `details.content.response` is `null` if no response was stored.
 
-Anthropic records one sender for each message:
+Anthropic records one sender for each message, in `actor`:
 
-| Sender | `user` | `api_key_id` |
-|:---|:---|:---|
-| A [personal key](manage-claude-authentication.md#key-types) or a user’s sign-in | The account’s ID and email address | `null` |
-| A workspace key | `null` | The key’s ID |
-| A service account, or no sender recorded | `null` | `null` |
+| Sender | `actor` |
+|:---|:---|
+| A [personal key](manage-claude-api-keys.md#key-types) or a user’s sign-in | A `user_actor`, with the account’s `user_id` and `email_address` |
+| A workspace key | An `api_actor`, with the key’s `api_key_id` |
+| A service account | A `service_account_actor`, with its `service_account_id` |
+| No sender recorded | `null` |
 
-`user` identifies the account, not the person who wrote the prompt. To find that person, use your own logs (see [Log message IDs](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#log-message-ids)). `email_address` is always `null` in an organization with no parent organization, and it can be `null` in others.
+A `user_actor` identifies the account, not the person who wrote the prompt. To find that person, use your own logs (see [Log message IDs](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#log-message-ids)). `email_address` is always `null` in an organization with no parent organization, and it can be `null` in others.
+
+Anthropic can add other `actor`, `read_reason`, and `content_unavailable_reason` types, so accept the ones you don’t know.
 
 A Safety Case can list a message that you can’t read. This table shows what the request can return:
 
@@ -265,10 +307,11 @@ A Safety Case can list a message that you can’t read. This table shows what th
 |:---|:---|:---|
 | A 404 error | For example, the message has expired or is no longer flagged. | A 404 error can be temporary, so try again later before you treat a message as unreadable. |
 | A 404 error for every message | This happens if Anthropic hasn’t turned on message reads for your organization, or if your organization no longer has Anthropic’s approval to turn off Anthropic Human Review. | See [Reach out for help](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#get-help). A 404 error can be temporary, so try again later before you treat a message as unreadable. |
-| A 503 error | The error can be temporary. | Try again later before you treat a message as unreadable. |
-| The message, with `content` set to `null` | Anthropic has no copy of the text. `content_unavailable_reason` is `not_captured` or `use_ref`, and Anthropic can add values. | With `use_ref`, `refs` can hold an ID that names the conversation. Read the conversation through the Compliance API endpoint for that ID, with a key that has access to it. |
+| A 503 error | The error can be temporary. | Try again later before you treat a message as unreadable. If the error continues and the workspace has a customer-managed key, check that key. |
+| A 400 error with `error.details.error_code` set to `cmek_key_disabled`, `storage_bucket_unreadable`, or `customer_storage_refusal_unattributed` | Your customer-managed key refused the read, your bucket refused it, or Anthropic can’t tell which. | See [`cmek_key_disabled`](manage-claude-cmek-troubleshooting.md#cmek-key-disabled) or [If your bucket stops working](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#if-your-bucket-stops-working), then try again. If nothing changed on your side, see [Reach out for help](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#get-help). |
+| The message, with `details.content` set to `null` | Anthropic can’t return the text. `details.content_unavailable_reason.type` is `not_captured` if no copy was stored, or `stored_copy_unavailable` if Anthropic can’t return the stored copy. `details.model` can be `null` too. | Use your own logs (see [Log message IDs](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#log-message-ids)). |
 
-Read and save each message as soon as the Safety Case arrives, and no later than `content_expires_at`. That time is at most 28 days after `sampled_at`, and an open Safety Case doesn’t extend it. A message can stop being readable before that time.
+Read and save each message as soon as the Safety Case arrives, and no later than `content_expires_at`. That time is at most 28 days after `created_at`, and an open Safety Case doesn’t extend it. A message can stop being readable before that time.
 
 ## Respond to a Safety Case
 
@@ -282,18 +325,36 @@ Send one request within 7 calendar days of the Safety Case’s `created_at`:
 
 cURL
 
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Python
+
 
 
 ```python
-curl --fail-with-body -sS \
-  "https://api.anthropic.com/v1/compliance/review/cases/rvc_01Hq3Zt8KpWv5NcR2yLbXs7D/respond" \
-  -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
-  -H "anthropic-version: 2026-10-21" \
-  -H "content-type: application/json" \
-  -d '{
-    "determination": "violation",
-    "policy_categories": ["cyber"]
-  }'
+client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_ADMIN_KEY"])
+
+case = client.beta.compliance.review.cases.respond(
+    "rvc_01Hq3Zt8KpWv5NcR2yLbXs7D",
+    determination="violation",
+    policy_categories=["cyber"],
+)
+
+print(case.status.type)
 ```
 
 `determination` is required, `policy_categories` is required with `violation`, and `verdicts` is optional:

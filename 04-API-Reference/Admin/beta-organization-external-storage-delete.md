@@ -2,7 +2,7 @@
 title: "Delete External Storage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_storage/delete"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-24T06:25:44Z"
+fetched_at: "2026-12-02T06:25:42Z"
 tags: ["api", "rag"]
 ---
 
@@ -252,6 +252,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 

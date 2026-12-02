@@ -2,7 +2,7 @@
 title: "This memo is a summary of research conducted at Anthropic. Ganguli, D., et al.…"
 source_url: "https://www-cdn.anthropic.com/4ff80d7f8a98bf096cd543ec61ddc50de3ad8b16/Anthropic_PredictabilityAndSurprise.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-01T06:27:13Z"
+fetched_at: "2026-12-02T06:25:49Z"
 tags: ["news-research", "search"]
 ---
 

@@ -2,7 +2,7 @@
 title: "TELUS Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/telus"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:56Z"
+fetched_at: "2026-12-02T06:27:18Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 
@@ -88,21 +88,6 @@ As TELUS expands Claude’s integration into operational areas like finance, pla
 “We’re rooting for Anthropic because we believe responsible AI development must win out in the market,” said Watts. This commitment extends beyond its own operations. TELUS is actively shaping Canada’s AI future and driving nationwide adoption by empowering businesses of all sizes with Fuel iX – a safe, secure and flexible solution offering access to cutting-edge models like Claude to unlock their AI potential.
 
 Looking ahead, TELUS envisions Claude enabling seamless information flow across their complex organization, creating unprecedented opportunities for collaboration and empowering team members to be more productive and find new, innovative ways to solve business challenges. With 13,000 custom AI solutions already deployed and growing, the vision is to create a workforce where AI amplifies human creativity at every level, proving that large organizations can embrace transformative technology without compromising on their fundamental values.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,8 +2,8 @@
 title: "Settings files and precedence - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:37Z"
-last_modified: "Tue, 01 Dec 2026 04:42:28 GMT"
+fetched_at: "2026-12-02T06:24:41Z"
+last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
 tags: ["claude-code"]
 ---
 
@@ -249,7 +249,7 @@ Your team’s `.claude/settings.json` sets it to `true`. Claude Code uses the pr
 
 #### [](#organization-settings-override-everything)Organization settings override everything
 
-Your organization’s managed settings set it to `true`. Nothing you put in user, project, or local settings turns tips off, and neither does `--settings`. Managed is the top level. You can’t get your value back. Run `/status` to see which managed source applies, and ask your administrator if the policy should change.
+If your organization’s managed settings set the `spinnerTipsEnabled` key to `true`, that value overrides user, project, and local settings and the `--settings` flag. To turn the tips off, ask your administrator to change the managed value. Run `/status` to see which managed source applies.
 
 #### [](#the-command-line-overrides-your-files-for-one-session)The command line overrides your files for one session
 

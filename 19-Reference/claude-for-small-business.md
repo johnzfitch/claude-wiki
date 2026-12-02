@@ -2,38 +2,34 @@
 title: "Introducing Claude for Small Business \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-for-small-business"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:05Z"
+fetched_at: "2026-12-02T06:26:39Z"
 tags: ["news-research"]
 ---
 
 # Introducing Claude for Small Business
 
-- Published
+Published  
+May 13, 2026
 
-  May 13, 2026
+[Product](product.md)
 
-- Category
+Topics  
+- [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Agent Skills](https://www.anthropic.com/search?topic=agent-skills)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [Education](https://www.anthropic.com/search?topic=education)
+- [Access](https://www.anthropic.com/search?topic=access)
 
-  [Product](product.md)
-
-- Topics
-
-  - [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-  - [Agent Skills](https://www.anthropic.com/search?topic=agent-skills)
-  - [Partnerships](https://www.anthropic.com/search?topic=partnerships)
-  - [Education](https://www.anthropic.com/search?topic=education)
-  - [Access](https://www.anthropic.com/search?topic=access)
-
-  See more...
+See more...
 
 Related articles
 
 - Product
 
-  Jul 14, 2026
+  Oct 22, 2026
 
-  [Introducing Claude for Teachers](claude-for-teachers.md)
+  [Donating Agent Skills to the Agentic AI Foundation](donating-agent-skills-to-the-agentic-ai-foundation.md)
 
 [View more](https://www.anthropic.com/search?topic=claude-apps)
 

@@ -2,7 +2,7 @@
 title: "Trellix Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/trellix"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:57Z"
+fetched_at: "2026-12-02T06:27:18Z"
 tags: ["agents", "api", "case-studies", "security"]
 ---
 
@@ -89,21 +89,6 @@ The most unexpected benefit was the impact on staff development. Security profes
 Trellix believes AI will reshape cybersecurity by enabling truly comprehensive protection for the first time. The traditional security landscape has been marked by an endless game of catch-up, with defenders scrambling to respond to increasingly sophisticated threats. But that dynamic is about to change.
 
 Holste explains, “The security industry has always moved too slowly compared to attackers. AI fundamentally changes the equation—it’s like giving defenders a jetpack when they’ve been limited to walking.” This transformation isn’t just about speed—it heralds a new era where security teams can finally get ahead of threats, predict attacks before they happen, and protect digital assets with unprecedented effectiveness. For the first time in cybersecurity history, defenders will have the tools to not just keep pace with attackers, but to take the lead in safeguarding our digital future.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

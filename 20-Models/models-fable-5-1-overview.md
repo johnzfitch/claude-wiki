@@ -181,7 +181,7 @@ The system prompt Claude Fable 5.1 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md)
+[System card](../15-Claude-AI-Features/claude-fable-5-1-mythos-5-1-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Fable 5.1 and Claude Mythos 5.1.
 

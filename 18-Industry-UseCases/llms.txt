@@ -328,21 +328,6 @@ As an AI-native company, Advolve views the future of advertising technology thro
 
 Their partnership with Anthropic continues to evolve. Sobreira concludes, “We deeply value Anthropic’s team—they’re highly skilled and a pleasure to work with, making collaboration smooth and productive. Sobreira said, “Looking ahead, we’re excited to host joint events in Brazil, bringing together influential companies to showcase our combined strengths.”
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -462,7 +447,7 @@ Path: 18-Industry-UseCases/agents.md
 
 With Claude, you can build AI agents that plan, act, and collaborate more effectively.
 
-[Start building (opens in new tab)](../04-API-Reference/Other/playground.md)[Contact sales](https://www.claude.com/contact-sales)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)[Contact sales](https://www.claude.com/contact-sales)
 
 - 
 
@@ -571,7 +556,7 @@ Claude Code is an agentic tool. Developers work with Claude directly from their 
 
 ## See why industry leaders choose Claude
 
-[Start building (opens in new tab)](../04-API-Reference/Other/playground.md)[See customer stories](claude-com-customers.md)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)[See customer stories](claude-com-customers.md)
 
 - 
 
@@ -599,7 +584,7 @@ Claude Code is an agentic tool. Developers work with Claude directly from their 
 
 ## AI agent resources
 
-[Start building (opens in new tab)](../04-API-Reference/Other/playground.md)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 
 See how other companies are building AI agents with Claude
@@ -889,21 +874,6 @@ How to create Skills
 Follow our step-by-step guide to write custom skills that extend Claude's capabilities with real examples and practical patterns.
 
 [Read more](https://claude.com/resources/articles/how-to-create-skills-key-steps-limitations-and-examples)
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -1258,21 +1228,6 @@ Building agents with the Claude Agent SDK
 The Claude Agent SDK is a collection of tools that helps developers build powerful agents on top of Claude Code.
 
 [Read more](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk)
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -1678,21 +1633,6 @@ Analysts can also query their security data in English, asking to see suspicious
 
 What’s less visible but equally important: Artemis uses Claude not just in the product, but to build the product. 100% of the engineers work with Claude Code as a core part of their development workflow. Over 300 custom Claude skills encode the team’s operational playbook, from creating new detectors to managing infrastructure and reviewing code. Internal tools become product features. The engineering team ships faster the more it builds.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -2060,21 +2000,6 @@ Their approach has gained traction with industry leaders. For these companies, m
 Assembled is developing features to help companies deploy the right resource at the right time, using Claude 3.5 Sonnet for complex reasoning tasks and Claude 3 Haiku for high-speed operations. Their platform analyzes the skills required for different types of issues and automatically routes cases to the optimal handler—whether that’s an AI agent or a human with specific expertise.
 
 Wang concludes, “We’re not just playing a deflection game, because support is more complicated than that. It’s also time-consuming and expensive work, especially at a global scale. We’re building something that actually powers better, faster work for support teams and their customers; for example, we’re working on leveraging LLMs to take language barriers out of the global support delivery. Through their work with Anthropic, Assembled aims to make this vision a reality—transforming customer support from a cost center into a strategic advantage that builds stronger relationships between companies and their customers.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -2494,21 +2419,6 @@ Audience Strategies envisions a future where AI democratizes high-quality resear
 As Claude’s capabilities evolve, the team anticipates even more sophisticated applications. They look forward to incorporating historical material from previous report editions for longitudinal analysis of how the industry evolves over time. They also expect Claude to help identify gaps in their research proactively, suggesting missing perspectives based on its understanding of the electronic music ecosystem.
 
 “This approach represents the future of industry research and cultural documentation—not replacing human expertise but amplifying it to create more inclusive, insightful, and impactful storytelling,” Boyle concluded. For the UK electronic music industry—and countless other cultural sectors waiting to tell their stories—this AI-enhanced approach to research and documentation offers a powerful new voice in shaping public understanding and policy.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -2930,21 +2840,6 @@ Looking forward, Base44 continues to deepen its use of Claude across the platfor
 “As Anthropic delivers models with stronger reasoning, bigger context windows, and safer outputs, we’ll fold those into Base44,” the team explained. “The partnership is about more than technology—it’s about making sure the people using our platform can trust the apps they build, and scale them with confidence.”
 
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -3324,21 +3219,6 @@ Bito delivers exceptional value for mission-critical applications. On-Board Data
 Bito envisions AI transforming the coding experience. Goel said, “Bito Wingman pushes the boundaries of ‘coding’ in 2025,” highlighting the shift from assistive tools to agentic systems acting on developers’ behalf. This vision centers on tools that don’t just augment existing workflows but pioneer new approaches to software creation.
 
 The ongoing partnership with Anthropic is crucial to this transformation. Goel said, “Anthropic’s innovation and platform accessibility are crucial to Bito’s mission to redefine developer productivity.” Together, Bito and Anthropic aim to refine Claude’s capabilities for software development, building a future where AI and human developers collaborate seamlessly to create better software faster than ever before.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -3738,21 +3618,6 @@ The future promises agents that not only process documents and execute operation
 “We envision Bluenote as a deeply embedded layer of intelligence that supports life sciences from discovery through development and delivery, and evolves alongside the science itself.” says Sabar. “Partnering with Anthropic means we can bring the most advanced AI capabilities into life sciences operations—while holding to the highest standards of accuracy, traceability, and quality.”
 
 For patients waiting for life-saving treatments, this collaboration represents hope. Every hour saved from administrative tasks is an hour that scientists can dedicate to innovation. In this vision of the future, AI augments human expertise, creating a world where medical breakthroughs happen faster and reach those who need them most.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -4168,21 +4033,6 @@ The company is excited about Claude’s potential to reduce hiring bias. Luneva 
 
 As Braintrust continues to innovate with Claude, they aim to create a recruiting ecosystem that unlocks human potential, fosters diversity, and efficiently connects talent with opportunities. By harnessing AI, Braintrust is working towards a future where companies and candidates can thrive in a streamlined, transparent, and equitable hiring landscape.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -4508,21 +4358,6 @@ In May 2026, BMS selected Claude Enterprise as its company-wide AI platform, cho
 BMS is embedding Claude into the work of bringing medicines from research to patients. Across the company, the goal is to make decades of siloed data instantly accessible and actionable, no matter where it lives or which function owns it. Using Claude, researchers can query, work with, and analyze company data directly instead of relying on dashboards built by internal teams. Claude now works across the 30 to 40 external medical records and claims databases BMS subscribes to, cutting the time to generate an answer to a real-world data question from up to two months to five minutes or less. Scientists connect lab notebooks and past studies to find drug discovery opportunities and pursue investigations faster, across a broader span of data. BMS’s teams are already exploring how Anthropic’s newly announced Claude Science can help the company move faster across early-stage discovery. That same spirit of exploration extends beyond the lab: operations teams are beginning to query HR software and IT service management systems in plain language, without relying on engineering teams.
 
 Each model generation widens the scope of work that BMS entrusts to Claude. With Claude Opus, the company’s experts are treating Claude as a PhD-level advisor and thought partner. There are also several new use cases currently under evaluation. Looking ahead, BMS is considering how it might apply Claude’s most powerful available models to explore autonomous task work with a human in the loop. For example, an employee could hand Claude a task—resolving an HR or IT request that spans several systems, or connecting lab notebooks and past studies to find new avenues for drug discovery—with Claude reasoning through which internal systems to use and how to structure the work, drawing on the company’s library of MCP integrations.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -4893,21 +4728,6 @@ Looking ahead, the company is shifting from “AI everywhere” to “AI impact,
 Canva’s AI journey represents a shift in technology adoption within organizations. Garrett reflects, “Never before have we seen new technologies adopted so quickly and integrated so meaningfully as part of the day-to-day.”
 
 In this evolving landscape, Canva employees value Claude’s enterprise capabilities, user-friendly interface, and high-quality outputs. Garrett concludes, “It’s key to encourage teams to experiment and learn as they go in a space that’s changing so quickly. Rather than waiting for all the answers, giving people the space to test ideas and adapt helps us grow with the technology—and shape where it goes next, together.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -5437,21 +5257,6 @@ As Charm expands their fleet of pyrolyzers and develops new carbon storage sites
 
 With Claude accelerating operations, Charm is demonstrating how AI can amplify human efforts to reverse climate change, allowing more companies to join the carbon removal movement and create measurable impact on our planet’s future.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -5821,21 +5626,6 @@ Claude has become a core problem-solving tool at Chronograph through a combinati
 
 The AI-first operating model has become a competitive advantage in client pitches, enabling faster turnaround times and more responsive service. Chronograph handles more complex client needs and product development without traditional headcount scaling, improving unit economics as the company grows.
 
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -6211,21 +6001,6 @@ They plan to include infrastructure integration for automatic Cloud Run Function
 By sharing AI-driven development know-how and deployment strategies, they’re positioning themselves to help other Japanese companies navigate the transition to AI-augmented engineering.
 
 Their vision is clear: transform how software gets built in Japan, enabling small teams to match the productivity of much larger organizations with Claude Code.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -6690,7 +6465,7 @@ Create modern documentation from undocumented legacy code, capturing institution
 
 ## Coding modernization resources
 
-[Start building (opens in new tab)](../04-API-Reference/Other/playground.md)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 
 Claude Code for Financial Services
@@ -6900,7 +6675,7 @@ Path: 18-Industry-UseCases/coding.md
 
 Claude is the not-so-secret advantage for world class engineering teams and software companies.
 
-[Start building (opens in new tab)](../04-API-Reference/Other/playground.md)[Contact sales](https://www.claude.com/contact-sales)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)[Contact sales](https://www.claude.com/contact-sales)
 
 - 
 
@@ -7246,21 +7021,6 @@ Claude is also embedded in how Cogent builds its own product. The team developed
 Cogent is working toward two capabilities next: fully autonomous remediation, where systems identify and fix vulnerabilities with minimal intervention, and offensive security simulation, where agents replicate attacker behavior.
 
 “We are exploring Claude-powered agents that simulate sophisticated attackers, chaining misconfigurations and privilege escalations to uncover attack paths before adversaries do,” said CTO Geng Sng. “Our goal is fully autonomous systems, reducing millions of exploitable issues toward zero.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -8088,21 +7848,6 @@ Cove envisions a future where AI is integral to complex thinking and problem-sol
 
 As Cove evolves, the team remains focused on their core mission: empowering people to think brilliantly. Chau emphasizes, “We are excited to see models like Claude continue to advance their capabilities in reasoning and thinking. We hope Cove will be the user interface that complements these model advances so that people can get the most out of AI.” With Claude’s advanced capabilities at its core, Cove is poised to redefine human-AI collaboration, ensuring that in the future, no one has to think alone.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -8548,21 +8293,6 @@ CRED envisions a future where AI transforms not just individual coding tasks but
 
 Their roadmap includes implementing repository-level knowledge indexing, enabling the system to deeply understand and leverage the context of complex, multi-repository environments. The ultimate vision involves training Claude Code to make coordinated changes across multiple repositories using different programming languages, allowing developers to work end-to-end with greater efficiency and deliver larger impact across CRED’s platform. CRED’s transformative results underscore why Anthropic is growing it’s investments in India this year, enabling deeper partnerships with the country’s most innovative enterprises.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -8878,7 +8608,7 @@ Path: 18-Industry-UseCases/customer-support.md
 
 With enhanced reasoning and a human-like tone, Claude uses your internal knowledge to take relevant action across systems and tools.
 
-[Start building (opens in new tab)](../04-API-Reference/Other/playground.md)[Contact sales](https://www.claude.com/contact-sales)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)[Contact sales](https://www.claude.com/contact-sales)
 
 - 
 
@@ -9120,21 +8850,6 @@ GitLab values Anthropic’s commitment to transparency and privacy in this rapid
 As GitLab continues to evolve their platform, the company is well-positioned to lead in AI-driven DevSecOps. With Claude powering key Duo features and providing a foundation for exploring future use cases, GitLab can focus on delivering cutting-edge capabilities that their customers can rely on.
 
 By choosing Claude, GitLab has found foundation models that provide powerful AI capabilities and align with their commitment to stability and security in software development.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -9727,7 +9442,7 @@ Titlecontent typeDate
 
 ## Give defenders an edge with Claude
 
-[Contact sales](https://www.claude.com/contact-sales)[Start building](../04-API-Reference/Other/playground.md)
+[Contact sales](https://www.claude.com/contact-sales)[Start building](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 ---
 
@@ -9976,21 +9691,6 @@ The broadest effect runs through Snowflake. “Everyone in the company is doing 
 The same reallocation shows up company-wide. “People are finding it’s not that it was never part of their job, but they never had time to do that part of their job,” Tustin explained. “Once people get to that point where they’re like, now I’m creating things because I’m having fun, I think people are enjoying it a lot more.”
 
 With access solved, attention turns to what teams do with it. “Learning these tools requires time in them, so we have to invest in enablement.” Klementowski said. “Now we’re focusing on the most strategic projects that we can take on, and how we can help level up our teams.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -10305,21 +10005,6 @@ Claude Code on the web
 Delegate coding tasks directly from your browser. Kick off multiple sessions in parallel across repositories, with real-time progress tracking.
 
 [Read more](https://claude.com/resources/articles/claude-code-on-the-web)
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -10747,21 +10432,6 @@ Dolly’s ambitions extend beyond administrative efficiency. Morgan said, “Dol
 The team envisions Claude in Amazon Bedrock helping generate fully personalized assignments based on individual student ability, prior knowledge, and engagement patterns. They’re developing support for inquiry-based learning, with AI scaffolding open-ended questions and practical tasks aligned with proven educational frameworks.
 
 “Our goal is to help teachers do what only humans can do,” Morgan explained. He sees teachers focusing on insight, creativity, and genuine care while Dolly handles repetitive tasks. “With Anthropic as our AI partner, we’re reimagining what’s possible in education, giving teachers the tools to achieve more with less stress.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -11240,21 +10910,6 @@ The workers’ comp Smart App running on Claude was 80% right on the first pass.
 The hours matter because of who’s waiting on them. “These are injured people,” Pieroni added. “This is making a real difference. These people need this money. They can’t wait for it. It’s not about compliance. It’s about doing the right thing for the insured.”
 
 Regulatory change is getting the same treatment. Across the industry, embedding a new rule has historically taken 12 to 18 months. Claude ingests complex legislation in seconds to minutes, and “stuff that took months now is days,” Pieroni said. Speed like that is capacity, and in an industry facing a talent crisis, Pieroni argues carriers “should be clamoring to increase capacity and competency of their workers.” His yardstick for where this goes is autonomy. “Right now in the insurance industry, about 1% of decisions are autonomous,” he said. “I’m talking no one touches, no one thinks about it. My vision is that it goes to 50%.” That would be a fifty-fold jump in a business that makes millions of judgment calls per carrier. And in Pieroni’s vision, the friction goes away at the source: regulation itself becomes “living code” that updates itself as the rules change.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -12111,7 +11766,7 @@ Everything you need to ship production-grade agents, including Claude Managed Ag
 
 Controls to deploy and manage agents across your organization, including authorization, governance, and observability.
 
-[Learn more](../04-API-Reference/Other/playground.md)
+[Learn more](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Customer story
 
@@ -12285,7 +11940,7 @@ If you're a developer building user-facing experiences or new products with Clau
 
 ### Where do I get an API key for Claude Platform and how does billing work?
 
-Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
+Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
 
 ## Enterprise resources
 
@@ -12660,21 +12315,6 @@ Another user had lived with uncontrolled seizures for two years, along with seve
 
 That pattern points to where the Foundation is headed. Power users are treating Sage as a diary, which matters most for community members with cognitive challenges, and the current version cannot carry memory across sessions yet. The next iteration, Sage Next, is being built on [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) with authentication and short-term and long-term memory, so Sage can carry what someone shared weeks ago into a later conversation. “The vision for Sage was to really help you navigate all of that content,” Jost said. “But now Sage is more than this. It’s your companion in your epilepsy journey.”
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -13003,21 +12643,6 @@ The same shift runs inside EvenUp itself, where 200+ employees use Claude Enterp
 The change reads differently from inside a firm. “I’ve been doing medical billing spreadsheets for over 25 years,” said a paralegal at an Ohio personal injury firm on EvenUp. “At first, I was hesitant to give up control, but with the way our firm is growing, I just don’t have the time I used to. EvenUp has been a huge stress relief. It helps us move cases faster, benefits the client, and supports the whole firm.”
 
 That relief is what EvenUp wants to build on. Yamangil’s advice to anyone building AI for a specialized industry hasn’t changed: “Spend your expensive model where you can’t verify cheaply,” he said. “The case doesn’t end when the demand goes out, and neither does the opportunity to save a firm time on it.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -13890,20 +13515,7 @@ Claude only reaches the systems you connect, with the access you already have in
 
 Streamline work across the systems you already use while protecting client data.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Install the plugin (opens in new tab)](../08-Plugins-Skills/claude-com-plugins.md)[Contact sales](https://www.claude.com/contact-sales)
 
 ---
 
@@ -14080,21 +13692,6 @@ Internally, development velocity has accelerated dramatically.
 Fountain envisions a future where AI operates autonomously to handle complete workflows. They’re developing fully autonomous hiring agents that can reason across systems and take action on behalf of HR teams, along with an Agent Studio that gives customers the ability to create and deploy their own task-specific agents built on top of Claude.
 
 “We see Anthropic as a core partner in co-developing the next generation of our platform,” noted Jernite. “As we continue building the agentic Frontline OS and Copilot, Claude models will power the intelligence layer behind every agent, workflow, and insight.” Together, they aim to move from assistance to autonomy, proving that agentic AI can unlock real-world outcomes for the world’s 2.7 billion frontline workers.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -14475,21 +14072,6 @@ For their next act, Gamma is taking on websites. The team recently released a fe
 > Implementing Claude took a couple days and about ten lines of code. Claude has driven 30% improvement in user satisfaction, which has translated into a 20% improvement in our free-to-pay conversion rate.
 
 — Jon Noronha, Co-Founder at Gamma
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -14926,91 +14508,6 @@ McCaslin sees the partnership between GitLab and Anthropic as a key driver of th
 
 ---
 
-## GitLab Claude Platform (API) case study | Claude by Anthropic
-
-Source: https://www.anthropic.com/customers/gitlab
-Path: 18-Industry-UseCases/gitlab.md
-
-# GitLab powers stable, secure software development with Claude
-
-[Try Claude](https://claude.ai)
-
-Industry:  
-Software
-
-Company size:  
-Medium
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-25-50% productivity gains
-
-across internal workflows with Claude
-
-Weeks not years
-
-AI feature development time with Claude
-
-GitLab, the most comprehensive DevSecOps platform, uses Claude to drive AI-powered features across their software development, deployment and security platform. By leveraging Claude’s capabilities, GitLab delivers innovative AI solutions while maintaining the stability and security its customers demand.
-
-- Several Claude-powered features are implemented across the platform
-- Claude delivers high-context and accurate code generation for users
-- Accelerates development and deployment of AI features for Gitlab engineering team
-
-## Balancing innovation with stability in DevSecOps
-
-GitLab’s AI-powered platform helps companies manage the entire software development lifecycle. With security and speed at the core of its value proposition, GitLab needed to balance AI’s potential with taking a privacy-first approach to embedding AI capabilities across the platform.
-
-“Our mission is to enable everyone to contribute to and co-create the software that powers our world,” says Taylor McCaslin, Group Manager of Product, Data Science AI/ML at GitLab. “That’s a major undertaking we do not take lightly.”
-
-As GitLab embarked on its journey to integrate generative AI, they recognized that collaborating with an AI company like Anthropic would be the most effective way to integrate the technology into their platform. GitLab Principal Engineer Jessie Young explains, “As a company that specializes in APIs, we wanted to weave AI into various features without reinventing the wheel. Partnering with Anthropic allowed us to access powerful and easy-to-use AI models that could seamlessly integrate with our platform.”
-
-## Implementing a multi-model approach with Claude
-
-GitLab hit its stride when more advanced AI models became available. The company has now integrated AI throughout its platform, with features for generative coding, interactive chat, planning summarization, and explaining and remediating software vulnerabilities. To ensure they’re using the best tool for each task, GitLab created a model evaluation team that assesses new vendors and new versions of models.
-
-“Since we have AI-powered use cases across the entire software development lifecycle, we need an approach that enables us to choose the right model for the right use case. This makes the Claude model family approach a huge advantage for our team,” says McCaslin.
-
-GitLab chose Claude 3 models to power their AI-powered Duo features due to their performance and the fully featured developer experience. “We see consistently strong performance from Claude 3 models for thoughtful, holistic, and contextualized code generation and other software development-related tasks,” McCaslin notes, attributing this partly to Claude’s long context window.
-
-## Empowering engineers and ensuring reliability
-
-For GitLab, Anthropic’s intuitive developer tools have enabled their team to build AI-powered features efficiently.
-
-“The tooling Anthropic provides us is approachable for somebody who doesn’t have a machine learning background,” says Young. “Anthropic’s developer tools and docs enable us to have dozens of people with more traditional software engineering backgrounds work on AI features.”
-
-GitLab values Anthropic’s commitment to transparency and privacy in this rapidly evolving AI landscape. This reliability is essential for GitLab as they work to deliver stable, secure software development tools to their customers.
-
-> Anthropic shares our values of privacy and transparency and are straightforward to work with. That’s especially important for us as an enterprise organization that builds reliable software.
-
-— Taylor McCaslin, Group Manager of Product, Data Science AI/ML
-
-## Looking to an AI-powered future
-
-As GitLab continues to evolve their platform, the company is well-positioned to lead in AI-driven DevSecOps. With Claude powering key Duo features and providing a foundation for exploring future use cases, GitLab can focus on delivering cutting-edge capabilities that their customers can rely on.
-
-By choosing Claude, GitLab has found foundation models that provide powerful AI capabilities and align with their commitment to stability and security in software development.
-
-## Related stories
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
----
-
 ## Claude for Government | Claude by Anthropic
 
 Source: https://www.claude.com/solutions/government
@@ -15262,7 +14759,7 @@ For most other government agencies like State and Local handling PHI or PII, Ant
 You can learn more here:
 
 - BAA details: [Business Associate Agreements (BAA) for Commercial Customers](https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)
-- HIPAA-ready plans: [HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)
+- HIPAA-ready plans: [HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)
 - Certifications overview (HIPAA, SOC 2, ISO 27001, ISO 42001): [What Certifications has Anthropic obtained?](https://privacy.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained)
 
 ### What is Claude’s FedRAMP authorization level?
@@ -15625,21 +15122,6 @@ For customers, the experience feels seamless and professional. The AI handles co
 Gradient Labs envisions AI transforming customer support by handling repetitive tasks while enabling human agents to focus on complex, relationship-building work. “AI handles the repetitive and often tedious aspects of customer support, freeing human agents to focus on more complex issues and providing exceptional, above-and-beyond service, similar to the early days of Monzo,” said Masin.
 
 Gradient Labs continues refining its platform to handle complex scenarios while maintaining the regulatory compliance and quality standards that financial services demand. With Claude as their core AI foundation, they can tackle advanced customer operations use cases, such as money laundering and fraud investigations, transforming how financial services deliver customer support.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -16036,21 +15518,6 @@ The results show up in production. In one example from an NVIDIA open-source rep
 Customers have noticed the difference. “Despite having a tech stack that has repeatedly proven difficult for AI to grasp, Greptile has delivered consistent review insights with a good signal-to-noise ratio that has won over even our most discerning engineers,” says Jarrod Ruhdland, Principal Engineer at Brex.
 
 Greptile continues to expand what’s possible with the Agent SDK, building new capabilities that would have been far more difficult to develop and maintain without it. For a company reviewing over a billion lines of code each month, the ability to focus on domain expertise rather than infrastructure has become a strategic advantage.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -16710,21 +16177,6 @@ Looking ahead, Hebbia is advancing toward their vision of a fully autonomous AI 
 
 With Claude as a key enabler, Hebbia is not just changing document analysis—they’re reimagining the future of knowledge work, creating a world where humans are empowered to think bigger, dive deeper, and achieve more than ever before.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -17135,21 +16587,6 @@ As Humach innovates in the CX space, they see AI playing a crucial role in shapi
 Humach plans to expand its use of Claude and other AI technologies to enhance its mAI Pilot platform. They’re exploring advanced features like AI-powered testing and evaluation of their own systems, deeper sentiment analysis, and sophisticated content generation.
 
 By partnering with Anthropic and leveraging Claude’s capabilities, Humach aims to stay at the forefront of CX innovation. They see Claude as a key enabler in their mission to provide more personalized, efficient, and satisfying customer experiences while empowering human agents to focus on high-value interactions.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -17564,21 +17001,6 @@ Ramp time on new products, which used to run 3 to 6 months, now averages 1 month
 Other clusters show results too. Support reps handle 20% more cases with Claude-based triage agents that read open cases against account history and draft resolution notes, and the reclaimed time goes to platform migrations and what DeJohn calls “plenty of side quests.” Account teams build monthly business reviews in about 30 minutes, with Claude drafting each brief straight from Snowflake and surfacing the moments worth spotlighting, which helped the team deliver close to 1,000 reviews in a single week, a company record.
 
 Leadership re-scores the portfolio each month against whatever new problems the company is seeing, with the team aiming for an agent for every job, department, role, and process. Rob Murphy, Impel CMO, sees the whole effort as a mirror of Impel’s own pitch to dealers. “Our entire business is about bringing highly specialized vertical AI solutions to dealers and OEMs,” he said. “The things we’ve done with Anthropic’s models and tools have delivered the same impact that we have with dealers: making the employee experience better, driving business results, and improving relationships with our customers.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ---
 
@@ -18052,21 +17474,6 @@ The pilot in Burkina Faso ran about six months from onboarding to active use, an
 
 “The lesson from Burkina Faso is not simply that AI can make analysis faster,” Crabtree added. “It’s that, when paired with local expertise and appropriate safeguards, it can help teams turn existing information into earlier action—strengthening how programs respond to the needs of the people and communities they serve.”
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -18278,21 +17685,6 @@ Claude Enterprise, now available self-serve
 Any organization can now purchase Claude Enterprise directly—no sales conversation required. Set up SSO, invite team members, and start working in minutes.
 
 [Read more](https://claude.com/resources/articles/self-serve-enterprise)
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -18708,21 +18100,6 @@ After integrating Claude, Jumpcut observed a dramatic increase in both the quali
 With the increased quality of script coverage, Jumpcut was able to close several key enterprise deals. To date, users at 200+ companies are using ScriptSense and have saved 35,000+ hours in reading scripts to save time in finding their next big hit. As a creative executive at a leading production company put it, “ScriptSense gives me a superpower — it helps me kiss all the toads to find the diamond in the rough”.
 
 Even better, building Claude into ScriptSense was a smooth and straightforward process for Jumpcut. “The workbench in the Anthropic Console made it easy for the team to collaborate, iterate, and test the various prompts involved in the script breakdown process,” says Rajan. “The prompt engineering process was faster than with other LLMs that Jumpcut had previously tested—and the team found Claude to be more responsive to detailed instructions and easier to steer.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -19152,21 +18529,6 @@ The company emphasizes building explainable interfaces for human operators to un
 
 “Every company is a customer experience company,” said Dzhumanazarov. “We’re building for the best companies to have personalized conversations with their customers, with an interface that makes it easy for humans to manage these AI agents. We don’t want to eliminate customer service jobs—we want to elevate them.” With Anthropic and AWS, Kodif aims to transform customer support from a cost center into a strategic driver of business value, empowering teams to deliver exceptional experiences at scale.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -19439,21 +18801,6 @@ Claude helps healthcare organizations move faster without sacrificing accuracy, 
 
 **Galperin:** Security is the first question on everything we do, and Anthropic clearly treats it the same way. The controls reflect that: we can tier model access, manage which connectors are available and to whom, and set the boundaries we need. Claude Security itself has been excellent. The spend and usage transparency is the best we have seen in this market. Most importantly, Anthropic already understands what it takes to operate in a regulated industry, and that shows up in how they build. What it adds up to is that our whole R&D process now runs on what we call bets: a small team takes two or three weeks to build out an ambitious idea we would previously have ruled out as taking too long, and comes back with a working prototype we can put in front of the market. The cycle is insanely fast, and our ability to experiment and execute on those bets is phenomenal.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -19594,7 +18941,7 @@ Practice better judgment with Claude
 
 Claude’s ready-to-use artifacts are built for legal work, from scanning regulatory change to reviewing contracts to tracking renewals.
 
-[Explore plans](#enterprise-plan)[Contact sales](https://www.claude.com/contact-sales)
+[Get started](https://claude.ai/artifacts?templates=legal)[Contact sales](https://www.claude.com/contact-sales)
 
 > “PI law presents some of the toughest challenges for AI: reasoning across large volumes of medical records and billing data, identifying critical facts, and executing complex workflows with consistency and accuracy. Claude Opus 4.8 delivers a new level of reasoning, reliability, and long-context performance. EvenUp adds proprietary PI data, domain expertise, and purpose-built workflows on top.”
 
@@ -19839,20 +19186,7 @@ Guide
 
 Claude handles the first pass on contracts, regulatory change, and renewals, so your team can spend its time on the decisions that need a lawyer.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Get started](https://claude.ai/artifacts?templates=legal)[Contact sales](https://www.claude.com/contact-sales)
 
 ---
 
@@ -20716,21 +20050,6 @@ As Claude’s capabilities expand, Lindy plans to create agents that can support
 
 “We believe Claude will be the foundation for a new kind of work, one where humans and AI collaborate to achieve things neither could do alone,” said Butler. “And we’re building Lindy to make that future real, today.”
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -21264,7 +20583,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources
@@ -21732,21 +21051,6 @@ What those numbers represent matters to Osika as much as their size. “Fundamen
 That belief shows in what people build. The people closest to a problem can now create the software to solve it. Alan, a non-technical founder, set out to fix healthcare staffing and built an AI-powered staffing platform on Lovable in five months that was generating a million dollars in revenue. A team in Portugal stood up a coordination platform to respond quickly to multiple weather emergencies. Doctors Without Borders staff working in the Amazon jungle run scheduling and inventory on software they built and adjust themselves as they use it. Large enterprises build on Lovable too, among them Uber, HubSpot, and Zendesk.
 
 Osika expects that to widen as the friction keeps falling. “There is fundamentally more human agency that’s unlocked when frictions for starting a company and building your product start disappearing,” he said. “We’re entering an era where there are more societal problems that are getting solved. We’re seeing that live with millions of people building on top of our platform.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -22531,21 +21835,6 @@ The impact extends beyond external customers. Eighty percent of Matillion’s de
 Looking ahead, Matillion plans to expand Maia’s capabilities to capture semantic information from data catalogs, existing pipelines, and documentation. The goal is to give Maia domain expertise about each customer’s unique data landscape and business terminology—understanding not just that there are revenue fields in a database, but which ones represent the true source of truth for specific business contexts.
 
 “Capturing these types of semantic detail and having Maia use them efficiently is our next challenge,” Julian explains. “Anthropic’s models will be key to that.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -23575,21 +22864,6 @@ The next build is for neighbors themselves. The FreshTrak mobile app will carry 
 For Mollenkopf, the measure of all of it is the same as it was on his first day in a pantry. “The idea that we can achieve the things that were never achievable, that I can feed more people, find more food, help more people,” he said. “That’s a big thing.”
 
 “Hunger is an income and root cause problem, and software is how we get at the problem one household at a time,” Davis said. “Claude did not change what we believe. It changed how fast we can act on it.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -24791,21 +24065,6 @@ Newfront sees AI as key to making insurance work better for everyone. Wintrob sa
 
 Newfront envisions a future where technology eliminates the administrative burden from insurance, allowing professionals to focus entirely on strategic guidance and complex problem-solving. Their AI-powered platform is already showing how this future might look: one where employees understand their benefits, businesses manage risk effectively, and insurance professionals focus on meaningful work. By combining Claude’s capabilities with human expertise, Newfront is making insurance more accessible, efficient, and transparent for everyone involved.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -25393,137 +24652,6 @@ The question becomes: how can humans become the reviewers of agentic work rather
 
 ---
 
-## Notion Claude Managed Agents case study | Claude by Anthropic
-
-Source: https://www.anthropic.com/customers/notion
-Path: 18-Industry-UseCases/notion.md
-
-# Notion builds agent orchestration where teams and Claude collaborate on real work
-
-[Try Claude](https://claude.ai)
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Managed Agents
-
-Location:  
-North America
-
-30+ concurrent agent tasks from a single task board
-
-with Claude handling coding, artifact creation, and client deliverables
-
-90% cost reduction with prompt caching
-
-while cutting latency by up to 85%
-
-Notion is a collaborative AI workspace where teams and agents work together, used by millions of people from individuals to Fortune 100 companies. Claude powers AI features across the product, helping users write, search, and automate data entry. Now Notion is also building agent orchestration with Claude Managed Agents, letting teams delegate real work, from coding to client deliverables, directly from their task boards.
-
-## With Claude, Notion:
-
-- Helps large enterprises like Osaka Gas reduce time spent searching for information by 35%
-- Reduced costs by 90% and latency by up to 85% with prompt caching
-- Saves customers like Remote an estimated 10 minutes per search across 300 daily queries
-- Helps companies like dbt Labs save over \$35k annually by eliminating the need for additional AI tools
-- Teams can kick off 30+ concurrent agent tasks from a single task board, with results routed to the right people for review
-- Supports artifact creation across formats, including code, PowerPoints, PDFs, and websites, for both technical and non-technical teams
-
-## The challenge
-
-## From finding information to doing the work
-
-Notion users generate enormous amounts of knowledge: meeting notes, project docs, process guides, product specs. The first challenge was making it all findable. Customer support teams need troubleshooting steps. New sales reps need Salesforce processes. Product designers need brand guidelines. Before Claude, answering these questions meant searching across pages manually or waiting for a colleague who knew where to look.
-
-“We want to automate busy work out of knowledge work and free up humans so they can do more high-value activities,” said Simon Last, co-founder at Notion leading its AI efforts.
-
-But as AI agents became capable of producing real work, a second challenge emerged: most agent interactions are one-to-one, a single person working with a single agent on a single machine. There’s no visibility into what agents produce, no approval workflows, no way for colleagues to step in and iterate together. “People are building super powerful agents for every vertical slice of work, from customer support to coding,” said Eric Liu, Product Manager at Notion. “Why don’t we bring it all into Notion?”
-
-Q&A: Notion Product Manager Eric Liu
-
-Notion product manager Eric Liu explains how his team built agent orchestration with Claude managed agents.
-
-[Read more](notion-qa.md)
-
-## The solution
-
-## Selection Claude for agent workflows
-
-When evaluating models for its AI features, Notion looked for quality that matched the product’s standards. Last’s team tested multiple providers and found Claude Opus consistently ahead on the criteria that mattered most: reasoning, instruction-following, and tone.
-
-“Claude powers many use cases where we really care about the response’s feel and vibe,” Last said. “Claude’s model quality really impressed us, especially as we wanted to expand to one-click skills where certain tasks like writing and editing were better served by Anthropic’s models. Ultimately, we found Claude to be the best across the board.”
-
-As Notion expanded into agent workflows, Claude’s strengths proved equally relevant. “We’ve found that Opus 4.6 excels at interpreting what users actually want, producing shareable content on the first try,” said Sarah Sachs, AI Lead Engineer at Notion. “Combined with its speed, token efficiency, and surprisingly low cost, it’s the first time we’re making Opus available in Notion Agent.”
-
-Claude Managed Agents: Get to production 10x faster
-
-We're launching Claude Managed Agents, a suite of composable APIs for building and deploying cloud-hosted agents at scale.
-
-[Read more](https://claude.com/resources/articles/claude-managed-agents)
-
-## The outcome
-
-## Notion builds agent orchestration on Claude Managed Agents
-
-Notion’s customers made the case for natively building agents within Notion’s workspace. After a demo showing agents working on a kanban board went viral, customers began building their own integrations, rigging together webhooks and custom servers to get Claude running inside Notion. “We saw that customers were willing to jump through hoops to have a native experience of agents within Notion,” Liu said, “and Claude was the one people wanted most.”
-
-Claude Managed Agents gave Notion a way to offer that experience natively. “We want Notion to be the best place for teams to work with agents and get things done,” Liu said. “We integrated Claude Managed Agents, which can handle long-running sessions, manage memory, and deliver high-quality outputs over time, to make that possible. Our users can now delegate open-ended, complex tasks, everything from coding to generating slides and spreadsheets, without ever leaving Notion.”
-
-The result is a workflow where teams create a task, move it to “ready to start,” and Notion invokes a Claude session. Claude picks up context from connected pages, design systems, API docs, and product requirements documents, then gets to work. For engineering teams, this means prototyping: a product manager records a meeting note, Notion transcribes it into action items, and Claude writes the code. For non-technical teams, Claude generates client deliverables: presentations, brand strategy decks, sample websites.
-
-“Our agent is good at using Notion, but it’s not the best at coding, and Claude is very good at that,” Liu explained. “And there’s a whole world of files beyond Notion pages. Claude is really good at generating that long tail of artifacts.”
-
-The workflow isn’t one task at a time. Liu described kicking off 30 prototype tasks at once, leaving, and returning to find them all completed. “We turned what used to be solo work into a collaborative moment,” he said. The completed work also feeds back into Notion’s shared skills database: Claude identifies lessons from finished tasks and updates the skills that future sessions draw from, so agent performance improves over time without manual maintenance.
-
-## Claude powers AI features for millions of users
-
-Alongside agent workflows, Claude continues to power the AI features Notion’s users rely on daily. AI Writer helps users create and refine content. Autofill populates database fields automatically. And Enterprise Search lets users ask questions about anything in their workspace and get answers drawn from their entire knowledge base and connected apps.
-
-“We’ve integrated our retrieval system throughout the platform, including in our writing assistance,” Last explained. “This allows users to instantly access relevant information from their entire workspace, whether drafting a document or asking a specific question.”
-
-The results at enterprise scale have been significant. Osaka Gas estimates a 35% reduction in time spent searching for information. Remote saves an estimated 10 minutes per search across 300 daily queries. For companies like dbt Labs, the comprehensive functionality has eliminated the need for separate AI tools, saving over \$35k annually. On the infrastructure side, prompt caching reduced Notion’s costs by 90% and latency by up to 85%. “Prompt caching makes Notion AI faster and cheaper, all while maintaining quality,” Last said. “This enables us to create a more responsive user experience for our customers.”
-
-The AI assistant has proven especially valuable for onboarding. “When someone new joins the company, they use it 10-20 times daily,” Last shared. “We get consistent feedback that it’s amazingly useful for the first few weeks.”
-
-## Looking ahead
-
-Notion is building toward a workspace where the same tools that organize human collaboration, task boards, suggested edits, version history, also serve as the interface for working with agents. “Approval flows, suggested edits, all those things that humans already understand,” Liu said. “We are the translation layer to agents.” As Claude’s capabilities advance, Notion plans to expand with broader data sources, additional connectors, and deeper agent workflows that extend across both technical and non-technical work. Liu added: “We want to be the place where people and agents meet to do work.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-## Related stories
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
----
-
 ## Novo Nordisk Claude Code case study | Claude by Anthropic
 
 Source: https://www.claude.com/customers/novo-nordisk
@@ -25605,21 +24733,6 @@ The company continues expanding Claude’s application across the organization, 
 Looking ahead, Novo Nordisk is exploring Claude’s potential for data analysis to extract deeper insights from clinical trials and modernize their data infrastructure. The partnership with Anthropic has fundamentally changed how the company thinks about AI’s role in pharmaceutical development.
 
 “We’ve consistently been one of the first movers when it comes to document and content automation in pharma development,” said Louise Lind Skov, Director Content Digitalisation. “Our work with Anthropic and Claude has set a new standard — we’re not just automating tasks, we’re transforming how medicines get from discovery to the patients who need them.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -26040,21 +25153,6 @@ Orange aims to use AI to break down language barriers in entertainment. They pla
 
 Kuroda concludes, “We hope to continue being partners who engage in open communication while exploring how this new technology can enrich us creatively. We aspire to collaborate beyond the boundaries of countries like Japan and the United States, creating global value together.”
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -26422,21 +25520,6 @@ The company is already pioneering innovative uses of Claude, including an AI pos
 
 Palo Alto Networks is creating a new paradigm for secure, efficient software development by combining Claude’s advanced AI capabilities with Google Cloud’s enterprise-grade infrastructure and unified AI development platform. Their implementation shows how enterprises can leverage AI to transform development practices while maintaining high security standards. As they scale to thousands more developers, Palo Alto Networks is showing how AI can enhance human capabilities rather than replace them—enabling teams to build better, more secure software that protects organizations worldwide.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -26769,21 +25852,6 @@ Merchant underwriting, compliance review, and deal cycles are enhanced with Clau
 Account management teams use AMOS (an Account Management Operating System), an AI-powered analytics platform built on Claude, to get portfolio insights, merchant health diagnostics, and pipeline intelligence in minutes instead of days. This AI-powered analytics platform replaces manual dashboarding with conversational access to live data. AMOS has cut report prep time to 5–10 minutes and surfaces weekly merchant growth signals, some of which were previously undetected. This frees up account managers to spend more time with merchants.
 
 In addition, PayPal is a partner on Anthropic’s AI Fluency for Small Business course, which helps small business staff—whether in customer interactions, back-office management, supply chain operations, or leadership—build practical collaboration skills.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -27183,21 +26251,6 @@ Looking ahead, Perplexity will continue to work with Anthropic to push the bound
 
 “We want to serve the best AI and make sure that we give such a good experience to our users that they feel like they can’t get it anywhere else,” says Heydari. “We’re excited to work with Anthropic to further customize the Claude 3 models to behave in ways that are tailored specifically to our service. There is immense potential in using Claude as a base model so that we can serve our users in the best possible way.”
 
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -27625,21 +26678,6 @@ Chavan sees assessment as just the starting point for something larger: a system
 “Instead of asking children questions about the curriculum, ask them what they know,” Chavan said. “If we flip that, we can flip the education system from being a filtration mechanism to one that offers differentiated pathways based on a child’s interests and background knowledge. Before AI, this was not possible.”
 
 The partnership is already expanding. Anthropic will support Pratham’s Tech in TaRL (Teaching at the Right Level) initiative, an AI-powered teacher support system with a randomized controlled trial planned for several thousand students. The two organizations are also exploring educational digital public infrastructure (including knowledge graphs), as well as geographic expansion to Kenya, Rwanda, and communities across the Global South. Pratham’s three-year goal is to evolve the ATM into a learning and credentialing engine that recognizes competencies gained through non-linear pathways, available to learners worldwide.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -28485,21 +27523,6 @@ Qodo’s vision extends beyond traditional AI pair programming to reimagining ho
 
 In the future, the company sees additional opportunities to leverage Claude for continuous validation of architectural patterns, automated refactoring at scale and proactive detection of quality risks before they reach production. “Claude’s ability to reason deeply and respect organizational constraints makes it a strong foundation for enterprise-grade development,” said Bikowsky. By putting code quality at the center of AI-assisted development, Qodo and Claude are ensuring that the future of software is both fast and reliable, proving that enterprises no longer need to choose between speed and quality.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -28830,21 +27853,6 @@ The thing most enterprises don’t realize yet is that the agent layer doesn’t
 ## Claude Cowork is the newest piece of this picture. Where does it fit for you, and what’s holding broader enterprise rollout back?
 
 **Spratt:** With the increased capability of Cowork, we’re carefully weighing how we balance this with our trust obligations. Identity management is one of the major components we’re thinking about. Rolling out Cowork well requires admins to actually set up their roles for knowledge workers so agents can act autonomously.Once that mapping exists, the information security guardrails fall into place. The demand for Cowork is enormous. Every CIO and CISO we talk to is asking about it.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -29284,21 +28292,6 @@ Case Study: Rakuten
 Rakuten uses Claude Code to accelerate software development, achieving 7 hours of autonomous coding and reducing feature delivery time from 24 days to 5 with 99.9% accuracy.
 
 [Read more](rakuten.md)
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -29882,21 +28875,6 @@ Reversia’s roadmap deepens its use of Claude on two fronts. Automatic quality 
 
 “Our customers tell us the translations feel like they were written by a native speaker who actually knows their brand,” Rozan said. “That’s what we were after. Claude makes that possible at scale.”
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -30286,21 +29264,6 @@ As Rowan came together, the team’s monthly code commits climbed from 11 in Dec
 Expanding what Rowan does depends on it staying reliable. Across Rowan’s beta, the team has seen near-zero hallucinations. “We haven’t had any meaningful hallucination patterns with our beta users so far,” Adams said, “and when someone thinks they’ve found one, it usually turns out to be a data problem under the hood, not the model making something up.” That track record matters for an agent trusted to act on people’s finances.
 
 Rowan is now beginning a phased private rollout, starting with its first paying users and expanding through the second half of the year, and the discipline, the team says, is staying focused rather than saying yes to everything. “Our hypothesis is that people will eventually hire a handful of specialized agents for the major roles in their life, not one agent for everything,” Dignan said. “Specialization is what delivers a high quality experience, so Rowan will continue to think about one thing: money.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -30872,21 +29835,6 @@ Across the organization, more than 75% of code committed each month is generated
 ## Looking ahead: From task automation to agentic workflows
 
 Two pilots already running point to what comes next. Issue-to-PR automation has Claude draft pull requests from tickets filed by other teams, with engineers owning the review and the merge. Agentic fraud investigation moves a workflow tied directly to financial loss from human-in-every-step to agent-led, with people kept in the loop on the decisions that warrant it. “Right now we’re focused on automating the task and keeping a human in the loop for critical decisions,” Rapposelli said. “The work ahead is understanding which decisions genuinely need a person, and which ones we’ve simply been used to making ourselves.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -31878,21 +30826,6 @@ Claude helps security teams investigate threats, validate findings, and resolve 
 
 [Read more](https://claude.com/solutions/security)
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -32234,21 +31167,6 @@ Major employers like Bloomberg use Skillfully to transform campus recruiting at 
 Skillfully envisions a fundamental transformation in how organizations evaluate talent. Their roadmap includes expanding Claude’s role in providing personalized feedback and coaching to job seekers, helping candidates understand their strengths and potential growth areas, plus powering new automations that help employers deliver a brand-positive candidate experience at a global scale.
 
 Through their partnership with Claude, Skillfully aims to make hiring both more efficient and more human. “Instead of reducing candidates to checkboxes on a resume, we want to create rich, dynamic interactions where people can truly showcase their abilities and feel seen for who they are,” explained Waikart. By combining Claude’s advanced capabilities with their commitment to human-centric hiring, Skillfully is working to create a future where everyone has the opportunity to demonstrate—and benefit from—their true potential.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -32982,21 +31900,6 @@ Snowflake aims to transform how organizations interact with their data—moving 
 
 This partnership represents more than just technological advancement. By combining Claude’s advanced capabilities with Snowflake’s trusted platform, customers are creating a future where data insights aren’t confined to technical specialists. Instead, every employee can engage with their organization’s data naturally and confidently, unlocking new possibilities for innovation, decision-making, and growth. Together, Snowflake and Anthropic are democratizing data intelligence and, as AI technology advances, extending its benefits across [every level of the enterprise](enterprise.md).
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -33363,21 +32266,6 @@ Behind the volume, an agreement that took 10 hours of work now takes about one, 
 Spellbook has grown to 5,000 customers and 250 employees, with growth accelerating after the Claude-powered features launched. In-house legal teams are adopting fastest, because every contract they automate makes the businesses they support faster. “They were just waiting for something that actually worked,” Stevenson noted.
 
 Looking ahead, the team wants Claude to move from reviewing agreements to actually running them. Spellbook recently launched autonomous contract management, which moves agreements through an organization from the moment a salesperson requests one, through triage, review, and negotiation, to storage and long-term monitoring. Each new model has pushed the ceiling higher, and Spellbook is built to capture whatever comes next. “We’ve built an incredibly differentiated product by building on top of foundation models and capturing the gains of their continued improvement,” Stevenson said.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -34422,21 +33310,6 @@ As cybersecurity threats grow in sophistication and frequency, Stairwell stands 
 
 Looking ahead, Stairwell plans to expand Claude’s capabilities across their platform, democratizing access to sophisticated security analysis. Through their partnership with Anthropic, they aim to create a future where advanced threat detection isn’t limited to seasoned experts, but is accessible to all security professionals working to protect critical systems. By combining Stairwell’s security expertise with Claude’s AI capabilities, they’re building a more secure digital future—one where organizations of all sizes can defend against sophisticated threats.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -34820,21 +33693,6 @@ StudyFetch sees AI as more than an educational tool—it’s a fundamental skill
 
 Looking ahead, StudyFetch is expanding their research initiatives through collaborations with institutions like Emory University, who are piloting the software to quantify and validate AI’s impact on learning outcomes. Their partnership with Anthropic enables them to create what they call “the golden demo”—a vision of AI-enhanced education that consistently impresses educators. “When professors see our platform, they tell us it’s a breath of fresh air,” said Durrani. “They immediately understand how AI can transform education.” As AI becomes increasingly central to both education and careers, StudyFetch is working to ensure that every student has the tools they need to succeed in an AI-powered future.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -35113,21 +33971,6 @@ Claude Code
 Anthropic's agentic coding tool. Claude Code understands your codebase, edits files, runs commands, and helps you ship faster.
 
 [Read more](../15-Claude-AI-Features/product-claude-code.md)
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -35894,21 +34737,6 @@ As TELUS expands Claude’s integration into operational areas like finance, pla
 
 Looking ahead, TELUS envisions Claude enabling seamless information flow across their complex organization, creating unprecedented opportunities for collaboration and empowering team members to be more productive and find new, innovative ways to solve business challenges. With 13,000 custom AI solutions already deployed and growing, the vision is to create a workforce where AI amplifies human creativity at every level, proving that large organizations can embrace transformative technology without compromising on their fundamental values.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -36320,21 +35148,6 @@ Beyond platform expansion, Tines is exploring ways to embed their capabilities d
 
 “Our work with Anthropic is essential in this regard and we can’t wait to see where it goes next.”
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -36666,21 +35479,6 @@ The most unexpected benefit was the impact on staff development. Security profes
 Trellix believes AI will reshape cybersecurity by enabling truly comprehensive protection for the first time. The traditional security landscape has been marked by an endless game of catch-up, with defenders scrambling to respond to increasingly sophisticated threats. But that dynamic is about to change.
 
 Holste explains, “The security industry has always moved too slowly compared to attackers. AI fundamentally changes the equation—it’s like giving defenders a jetpack when they’ve been limited to walking.” This transformation isn’t just about speed—it heralds a new era where security teams can finally get ahead of threats, predict attacks before they happen, and protect digital assets with unprecedented effectiveness. For the first time in cybersecurity history, defenders will have the tools to not just keep pace with attackers, but to take the lead in safeguarding our digital future.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -37104,21 +35902,6 @@ Skills
 Get consistent results on specialized tasks. Skills package your expertise so Claude delivers expert-level output every time.
 
 [Read more](https://www.claude.com/skills)
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -38060,21 +36843,6 @@ One moment captures the shift well: a customer flagged a configuration option th
 
 “We knew that if we could compress the time from ‘I signed up’ to ‘I have a working voice agent,’ we would materially change the trajectory of the business,” Dearsley said.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -38623,7 +37391,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources
@@ -39128,21 +37896,6 @@ Warp is also picking up an audience no one expected. “People who didn’t know
 
 Warp’s next focus is expanding on its support for teams using multiple agent harnesses with cross-agent memory. The team plans to add a persistent memory layer to the cloud platform so agents don’t start every task from scratch. “We want it to be multi-harness,” Gupta said. “Whether you’re using Claude Code, our own harness, or another agent platform, your memories carry forward.”
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -39551,21 +38304,6 @@ The deeper result echoes what the Zendesk data first revealed: evaluators told W
 The design also keeps coaches at the center: every repetitive onboarding question Wonda takes on is meant to free a coach for the conversations that require a human. The coaches’ expertise, empathy, and clinical judgment remain the core of the program. “The hybrid model was the design principle from day one: AI handles scale, humans handle depth,” the team said.
 
 Phase 1 was scoped to prove the experience works before putting it in front of real participants. Phase 2 does exactly that: a beta rollout measuring retention and activation. The published research behind Wonda’s design suggests what’s possible: in comparable programs, AI onboarding has shown 13.6 percentage points higher completion than traditional onboarding, and roughly 2x retention with empathetic persona design. Those are the outcomes Wonda is being built toward.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -40469,21 +39207,6 @@ Looking ahead, Robinson sees AI as a powerful tool for anyone wanting to start a
 
 Zapier continues to push the boundaries of what’s possible with their MCP platform strategy. They are creating internal servers that help Claude navigate their codebase and building team-specific tools for areas like developer experience and design. They’re also exploring how Claude can power more sophisticated customer-facing agents through their platform. With Claude as their strategic partner, Zapier is making this vision a reality for their distributed team and millions of customers worldwide.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
 
 
@@ -40790,21 +39513,6 @@ Zingage is expanding beyond care coordination into every major operational funct
 82% reduction
 
 in after-hours labor costs at one Medicaid agency
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

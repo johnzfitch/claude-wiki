@@ -2,9 +2,11 @@
 title: "Results from first Anthropic Public Record \\ Anthropic"
 source_url: "https://www.anthropic.com/research/anthropic-public-record"
 category: "19-Reference"
-fetched_at: "2026-10-24T06:26:32Z"
+fetched_at: "2026-12-02T06:26:42Z"
 tags: ["news-research"]
 ---
+
+### 01Method in brief
 
 # Results from the first Anthropic Public Record
 
@@ -17,23 +19,17 @@ tags: ["news-research"]
 - [07Anthropic initiatives and what comes next](#anthropic-initiatives-and-what-comes-next)
 - [08Appendix: Methodology](#appendix-methodology)
 
-- Published
+Published  
+Jun 12, 2026
 
-  Jun 12, 2026
+Topics  
+- [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
+- [Labor market](https://www.anthropic.com/search?topic=labor-market)
+- [Legal guardrails](https://www.anthropic.com/search?topic=legal-guardrails)
+- [Transparency](https://www.anthropic.com/search?topic=transparency)
+- [Research programs](https://www.anthropic.com/search?topic=research-programs)
 
-- Team
-
-  [Societal Impacts](team-societal-impacts.md)
-
-- Topics
-
-  - [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
-  - [Labor market](https://www.anthropic.com/search?topic=labor-market)
-  - [Legal guardrails](https://www.anthropic.com/search?topic=legal-guardrails)
-  - [Transparency](https://www.anthropic.com/search?topic=transparency)
-  - [Research programs](https://www.anthropic.com/search?topic=research-programs)
-
-  See more...
+See more...
 
 Related articles
 

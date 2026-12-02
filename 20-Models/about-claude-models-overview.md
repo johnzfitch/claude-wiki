@@ -266,7 +266,7 @@ Lifecycle status and retirement commitments for every model.
 
 
 
-[Claude Console](../04-API-Reference/Other/playground.md)
+[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)
 
 Craft and test prompts directly in your browser.
 

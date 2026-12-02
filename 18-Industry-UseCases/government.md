@@ -2,7 +2,7 @@
 title: "Claude for Government | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/government"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-01T06:27:49Z"
+fetched_at: "2026-12-02T06:27:12Z"
 tags: ["authorization", "case-studies", "security"]
 ---
 
@@ -252,7 +252,7 @@ For most other government agencies like State and Local handling PHI or PII, Ant
 You can learn more here:
 
 - BAA details: [Business Associate Agreements (BAA) for Commercial Customers](https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)
-- HIPAA-ready plans: [HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)
+- HIPAA-ready plans: [HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)
 - Certifications overview (HIPAA, SOC 2, ISO 27001, ISO 42001): [What Certifications has Anthropic obtained?](https://privacy.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained)
 
 ### What is Claude’s FedRAMP authorization level?

@@ -525,7 +525,7 @@ Claude Platform
 
 - Console login
 
-  [Console login](../04-API-Reference/Other/playground.md)
+  [Console login](../04-API-Reference/Other/platform-claude-com-playground.md)
   Console login
 
 Resources
