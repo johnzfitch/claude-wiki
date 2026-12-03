@@ -2,18 +2,16 @@
 title: "Use voice mode | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11101966-using-voice-mode-on-claude-mobile-apps"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:47Z"
+fetched_at: "2026-12-03T06:30:45Z"
 tags: ["claude-ai"]
 ---
 
 # Use voice mode
 
-Updated today
-
 
 Voice mode allows you to have complete spoken conversations with Claude. Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.
 
-Voice mode is available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone. You can also talk with Claude from your Apple Watch. Learn more about **[Claude for Apple Watch](use-claude-for-apple-watch-claude-help-center.md)**.
+Voice mode is available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone. You can also talk with Claude from your Apple Watch. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ## What is voice mode?
 

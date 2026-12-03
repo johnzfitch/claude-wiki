@@ -2,11 +2,13 @@
 title: "Manage custom roles on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:25:14Z"
+fetched_at: "2026-12-03T06:29:10Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Manage custom roles on Enterprise plans
+
+Updated today
 
 
 Custom roles are available for Enterprise plan organizations. Owners, Primary Owners, and custom roles with the **Identity & Access** permission set to "Can manage" can go to **[Organization settings \> Roles](https://claude.ai/admin-settings/roles)** to manage custom roles.
@@ -133,7 +135,7 @@ You can also assign custom roles when creating or editing a group in **[Organiza
 
 If a member belongs to multiple groups with different custom roles, their permissions are **additive**—they get the union of all permissions from all roles in their chain. If any role grants a feature, the member has access to it.
 
-This means you can't use one role to remove a permission granted by another role. This is by design — it enables a layered approach where a base role covers common features and additional roles layer on specific capabilities and admin permissions.
+This means you can't use one role to remove a permission granted by another role. This is by design — it enables a layered approach where a base role covers common features and additional roles layer on specific capabilities and admin permissions. Mobile app restrictions work differently: if any of a member's custom roles restricts mobile apps, that restriction applies. Learn more about **[restricting access to Claude Mobile apps](../13-Enterprise-Admin/restrict-access-to-claude-mobile-apps.md)**.
 
 **Example:** A member is in two groups. The "All Users" group is assigned a "Standard Access" role with web search and memory. The "Engineering" group is assigned a "Developer" role with Cowork and Claude Code. The member gets all four: web search, memory, Cowork, and Claude Code.
 

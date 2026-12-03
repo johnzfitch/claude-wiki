@@ -2,7 +2,7 @@
 title: "Decagon Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/decagon"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:49Z"
+fetched_at: "2026-12-03T06:31:31Z"
 tags: ["api", "case-studies", "enterprise", "security"]
 ---
 
@@ -60,6 +60,21 @@ Decagon sees AI-powered support as the start of a broader revolution in customer
 Looking ahead, Sreenivas envisions a future of universal personalized service, saying “For consumers, the impact will be transformative. Everyone will have access to hyper-personalized, on-demand support - even at 2AM on Christmas morning. For businesses, it’s a game-changer because they can finally give all customers a white-glove experience without breaking the bank. And for support agents, it’s a positive shift. They can move away from repetitive questions and focus on what humans excel at - building relationships and solving complex problems that require empathy and nuanced understanding.”
 
 With Claude’s help, Decagon is working to make this vision a reality for businesses of all sizes across diverse industries. By combining Claude’s advanced capabilities with their deep understanding of customer interactions, they’re not just improving support - they’re transforming how businesses and customers connect, one conversation at a time.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

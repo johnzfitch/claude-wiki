@@ -2,7 +2,7 @@
 title: "View usage analytics for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12883420-usage-analytics-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:25:55Z"
+fetched_at: "2026-12-03T06:30:53Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -286,7 +286,7 @@ Navigate to **[Analytics \> Cowork](https://claude.ai/analytics/cowork)** to vie
 
 ## Surveys
 
-Navigate to **[Analytics \> Surveys](https://claude.ai/analytics/surveys)** to ask users short, in-product questions about what they're getting out of Claude and review the aggregated answers. Surveys appear to users as a small card in Cowork or chat, and results include response rates, a breakdown by surface and group, and a CSV export per survey. Learn more about **[creating surveys for your organization](https://support.claude.com/en/articles/16764057)**.
+Navigate to **[Analytics \> Surveys](https://claude.ai/analytics/surveys)** to ask users short, in-product questions about what they're getting out of Claude and review the aggregated answers. Surveys appear to users as a small card in Cowork or chat, and results include response rates, a breakdown by surface and group, and a CSV export per survey. Learn more about **[creating surveys for your organization](../13-Enterprise-Admin/create-surveys-for-your-organization-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

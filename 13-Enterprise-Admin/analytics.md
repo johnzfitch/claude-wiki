@@ -218,7 +218,7 @@ The team insights table shows these per-user columns for the date range you sele
 - **Spend**: per-user total API costs.
 - **Lines accepted**: per-user total of lines that the Edit and Write tools added or removed in accepted edits.
 
-Spend figures in the Console dashboard are estimates for analytics purposes. For actual costs, refer to the [Cost page](../04-API-Reference/Other/playground.md).
+Spend figures in the Console dashboard are estimates for analytics purposes. For actual costs, refer to the [Cost page](../04-API-Reference/Other/settings-profile.md).
 
 ## [](#related-resources)Related resources
 

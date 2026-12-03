@@ -2,7 +2,7 @@
 title: "Get Token Usage Over Time - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/usage_report/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-26T06:24:59Z"
+fetched_at: "2026-12-03T06:30:16Z"
 tags: ["api"]
 ---
 

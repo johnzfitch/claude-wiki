@@ -2,13 +2,11 @@
 title: "Manage Claude in Academy for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18692342-manage-claude-in-academy-for-your-organization"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-02T06:26:20Z"
+fetched_at: "2026-12-03T06:29:22Z"
 tags: ["safety"]
 ---
 
 # Manage Claude in Academy for your organization
-
-Updated today
 
 
 Claude in Academy is an organization setting that controls whether your users can use Claude while they learn in **[Claude Academy](https://academy.claude.com)**. This article explains what the setting controls, how Owners and Primary Owners can turn it on or off, and how usage and data are handled.

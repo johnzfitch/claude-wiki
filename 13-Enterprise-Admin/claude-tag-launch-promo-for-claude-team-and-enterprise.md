@@ -2,7 +2,7 @@
 title: "Claude Tag launch promo for Claude Team and Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15575654"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:26:11Z"
+fetched_at: "2026-12-03T06:31:04Z"
 tags: ["enterprise"]
 ---
 

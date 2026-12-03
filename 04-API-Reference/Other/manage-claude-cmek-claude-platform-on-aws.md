@@ -2,7 +2,7 @@
 title: "Set up CMEK on Claude Platform on AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-claude-platform-on-aws"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-26T06:26:21Z"
+fetched_at: "2026-12-03T06:30:36Z"
 tags: ["api"]
 ---
 

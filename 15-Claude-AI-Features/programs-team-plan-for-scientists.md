@@ -2,7 +2,7 @@
 title: "Claude Team plan for scientists | Claude by Anthropic"
 source_url: "https://www.claude.com/programs/team-plan-for-scientists"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:27:32Z"
+fetched_at: "2026-12-03T06:31:54Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -84,7 +84,7 @@ Work across your literature databases, research platforms, and productivity tool
 
 ### Claude Science
 
-The Claude Science app is your workbench for rigorous scientific research. It runs analyses, searches databases, and traces steps from data wrangling to publication, so you can spend more time on science.
+Claude Science is your workbench for rigorous scientific research. It runs analyses, searches databases, and traces steps from data wrangling to publication, so you can spend more time on science.
 
 [Learn more (opens in new tab)](product-claude-science.md)
 
@@ -137,7 +137,7 @@ Apply for credits
 
 When a project outgrows existing capacity, apply for extra usage credits through the AI for Science program.
 
-\*Extra [usage limits](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax and may change at Anthropic’s discretion.
+\*Extra [usage limits](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax and may change at Anthropic’s discretion.
 
 Promotional pricing is not guaranteed, given limited availability. Final pricing confirmed after verification at sign up.
 

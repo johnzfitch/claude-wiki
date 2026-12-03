@@ -2,7 +2,7 @@
 title: "Rate Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/rate_limits"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:54Z"
+fetched_at: "2026-12-03T06:30:34Z"
 tags: ["api"]
 ---
 

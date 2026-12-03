@@ -2,8 +2,8 @@
 title: "Configure your terminal for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:15Z"
-last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
+fetched_at: "2026-12-03T06:29:59Z"
+last_modified: "Thu, 03 Dec 2026 06:22:57 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -234,7 +234,7 @@ Control the primary brand accent and the foreground text shades used throughout 
 | `inactive` | Secondary text such as hints, timestamps, and disabled items |
 | `subtle` | Faint borders, dividers, and symbols |
 | `suggestion` | Autocomplete suggestions and selection highlight in pickers |
-| `permission` | Dialog borders, including permission prompts and pickers |
+| `permission` | Permission prompt borders |
 | `remember` | Memory and `CLAUDE.md` indicators |
 
 #### [](#status-colors)Status colors
@@ -255,7 +255,7 @@ Set the input box border color and the accent shown while a permission mode or i
 | Token | Controls |
 |:---|:---|
 | `promptBorder` | Input box border |
-| `planMode` | Plan mode accent, plan messages, and plan-mode dialogs |
+| `planMode` | Plan mode accent and plan messages |
 | `autoAccept` | Accept-edits mode accent |
 | `bashBorder` | Input box border when entering a `!` shell command |
 | `ide` | IDE connection indicator |

@@ -150,7 +150,7 @@ The system prompt Claude Sonnet 4.6 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md)
+[System card](../15-Claude-AI-Features/claude-sonnet-4-6-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Sonnet 4.6.
 

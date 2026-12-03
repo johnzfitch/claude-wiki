@@ -2,8 +2,8 @@
 title: "Automate work with scheduled tasks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:18Z"
-last_modified: "Wed, 02 Dec 2026 05:07:26 GMT"
+fetched_at: "2026-12-03T06:30:14Z"
+last_modified: "Thu, 03 Dec 2026 06:23:00 GMT"
 tags: ["claude-code"]
 ---
 
@@ -55,7 +55,7 @@ Put Claude Code on autopilot. Create scheduled tasks, formerly routines, that ru
 
 Copy pageCopy page
 
-Cloud scheduled tasks in Claude Code, which this page covers, are in research preview, including on Enterprise plans. Their behavior, limits, and API surface may change. On Enterprise plans with [Chat and Cowork unified](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) turned on, cloud scheduled tasks in claude.ai chat and Claude Cowork are generally available.On Team and Enterprise plans, one scheduled tasks toggle at [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities) must be on for either kind of task. An Owner can’t use it to allow the generally available kind and block the preview kind.
+Cloud scheduled tasks in Claude Code, which this page covers, are in research preview, including on Enterprise plans. Their behavior, limits, and API surface may change. On Enterprise plans with [Chat and Cowork unified](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md) turned on, cloud scheduled tasks in claude.ai chat and Claude Cowork are generally available.On Team and Enterprise plans, one scheduled tasks toggle at [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities) must be on for either kind of task. An Owner can’t use it to allow the generally available kind and block the preview kind.
 
 A cloud scheduled task, formerly a routine, is a saved Claude Code configuration: a prompt, one or more repositories, and a set of [connectors](../06-MCP-Tools/General/mcp.md), packaged once and run automatically. Scheduled tasks execute on Anthropic-managed cloud infrastructure, or on your organization’s [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) when routed there, so they keep working when your laptop is closed. Each scheduled task can have one or more triggers attached to it:
 
@@ -154,7 +154,7 @@ Find **Cloud environment** below **Trigger**, or under **Advanced settings \> Ge
 - **Environment variables**: provide values Claude can use during each run. They’re [visible to anyone who uses the environment](cloud-environments.md#what-carries-over-from-your-setup), so in an Anthropic-hosted environment, store keys for the APIs Claude calls during a run as [network secrets](cloud-environments.md#add-network-secrets) instead. That section also lists the requests that never get a secret
 - **Setup script**: install dependencies and tools the task needs. The result is [cached](cloud-environments.md#environment-caching), so the script doesn’t re-run on every session
 
-A **Default** environment is provided with **Limited** network access and **Allow package managers** checked. Its runs reach the [default allowlist](cloud-environments.md#default-allowed-domains): package registries, cloud provider APIs, container registries, and common development domains. Connectors you add to the task reach their services through Anthropic’s servers, so they don’t need allowlist changes.If your task needs to reach your own services directly, or a domain outside that list, edit the environment’s [network access](cloud-environments.md#network-access) before running. To use a separate environment, [create one](cloud-environments.md#configure-your-environment) first.
+A **Default** environment is provided with **Limited** network access and **Allow package managers** checked. Its runs reach the [default allowlist](cloud-environments.md#default-allowed-domains): package registries, cloud provider APIs, container registries, and common development domains. See [Network access](cloud-environments.md#network-access) for when connectors need their hosts allowed.If your task needs to reach your own services directly, or a domain outside that list, edit the environment’s [network access](cloud-environments.md#network-access) before running. To use a separate environment, [create one](cloud-environments.md#configure-your-environment) first.
 
 6
 
@@ -393,7 +393,7 @@ If your GitHub connection is missing or expired when a run is due, the scheduled
 
 ### [](#connectors)Connectors
 
-Scheduled tasks can use your connected MCP connectors to read from and write to external services during each run. For example, a task that triages support requests might read from a Slack channel and create issues in Linear. Connectors are the [claude.ai integrations](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) on your account. MCP servers you added locally in the CLI with `claude mcp add` are stored on your machine rather than your claude.ai account, so they do not appear in the connectors list. To use one of those servers in a scheduled task:
+Scheduled tasks can use your connected MCP connectors to read from and write to external services during each run. For example, a task that triages support requests might read from a Slack channel and create issues in Linear. Connectors are the [claude.ai integrations](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) on your account. MCP servers you added locally in the CLI with `claude mcp add` are stored on your machine rather than your claude.ai account, so they do not appear in the connectors list. To use one of those servers in a scheduled task, add it as a connector or declare it in the repository:
 
 - **As a connector**: add it as a connector at [claude.ai/customize/connectors](https://claude.ai/customize/connectors)
 - **In the repository**: for a scheduled task with one repository, you can instead declare the server in a committed [`.mcp.json`](../06-MCP-Tools/General/mcp.md#project-scope), unless the task runs as threads in a [project](claude-projects.md#what-threads-pick-up-from-your-repositories). If it does, add the server as a connector.
@@ -431,7 +431,7 @@ In every other case, including a run that an API or GitHub trigger starts, Claud
 
 ### [](#environments-and-network-access)Environments and network access
 
-Each scheduled task uses a [cloud environment](cloud-environments.md) that controls network access, environment variables, and setup scripts. The task inherits the environment’s network policy on every run. The **Default** environment uses **Limited** access with **Allow package managers** checked, so its runs reach the [default allowlist](cloud-environments.md#default-allowed-domains). A request to a blocked host fails with [an error such as a `403` or `ENOTFOUND`](errors.md#host-not-allowed-in-a-cloud-session). MCP connector traffic is routed through Anthropic’s servers, so the connectors you add to the task work without adding their hosts to **Allowed domains**. Remove any connectors you don’t need under [Connectors](#connectors). To allow additional domains on one of your own environments, follow these steps. An [organization-shared environment](cloud-environments.md#organization-shared-environments) opens read-only here, so an Owner changes its network access from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings) instead.
+Each scheduled task uses a [cloud environment](cloud-environments.md) that controls network access, environment variables, and setup scripts. The task inherits the environment’s network policy on every run. The **Default** environment uses **Limited** access with **Allow package managers** checked, so its runs reach the [default allowlist](cloud-environments.md#default-allowed-domains). A request to a blocked host fails with [an error such as a `403` or `ENOTFOUND`](errors.md#host-not-allowed-in-a-cloud-session). To allow additional domains on one of your own environments, follow these steps. An [organization-shared environment](cloud-environments.md#organization-shared-environments) opens read-only here, so an Owner changes its network access from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings) instead.
 
 1
 
@@ -514,7 +514,7 @@ If a task’s model [requires usage credits](model-config.md#fable-and-usage-cre
 
 ### [](#the-last-run-didnt-start)Warnings under History
 
-When a warning under **History** begins with “The last run” or “This didn’t run”, find it in the first column and do what its row says. The warning clears once a later run starts.
+The following table gives the next step for warnings under **History** that begin with “The last run” or “This didn’t run”. The warning clears once a later run starts.
 
 | Warning | What to do |
 |:---|:---|

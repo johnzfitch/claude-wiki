@@ -2,8 +2,8 @@
 title: "Connect Claude Code to tools via MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-02T06:25:09Z"
-last_modified: "Wed, 02 Dec 2026 05:07:11 GMT"
+fetched_at: "2026-12-03T06:29:53Z"
+last_modified: "Thu, 03 Dec 2026 06:23:00 GMT"
 tags: ["claude-code", "desktop", "mcp", "prompting", "search", "skills"]
 ---
 
@@ -238,7 +238,7 @@ claude mcp add --transport sse private-api https://api.company.com/sse \
 
 ### [](#option-3-add-a-local-stdio-server)Option 3: Add a local stdio server
 
-Stdio servers run as local processes on your machine. They’re ideal for tools that need direct system access or custom scripts. Claude Code sets `CLAUDE_PROJECT_DIR` in the spawned server’s environment to the project root, so your server can resolve project-relative paths without depending on the working directory. This is the same directory hooks receive in their `CLAUDE_PROJECT_DIR` variable. Read it from inside your server process, for example `process.env.CLAUDE_PROJECT_DIR` in Node or `os.environ["CLAUDE_PROJECT_DIR"]` in Python. `CLAUDE_PROJECT_DIR` is the stable project root and doesn’t change when you add or remove working directories mid-session. A server that limits its own filesystem access to a set of allowed directories should implement the MCP `roots/list` request instead. Claude Code answers `roots/list` with the session’s launch directory plus every [additional working directory](../../02-Claude-Code-CLI/permissions.md#working-directories) you’ve granted with `--add-dir`, `/add-dir`, or the `additionalDirectories` setting. Claude Code sends `notifications/roots/list_changed` when that set changes. This variable is set in the server’s environment, not in Claude Code’s own environment, so referencing it via `${VAR}` expansion in the `command` or `args` of a project-scoped `.mcp.json` entry or a local- or user-scoped server entry in `~/.claude.json` requires a default such as `${CLAUDE_PROJECT_DIR:-.}`. Plugin-provided MCP configurations substitute `${CLAUDE_PROJECT_DIR}` directly and don’t need the default.
+Stdio servers run as local processes on your machine. They’re ideal for tools that need direct system access or custom scripts. Claude Code sets `CLAUDE_PROJECT_DIR` in the spawned server’s environment to the project root, so your server can resolve project-relative paths without depending on the working directory. This is the same directory hooks receive in their `CLAUDE_PROJECT_DIR` variable. Read it from inside your server process, for example `process.env.CLAUDE_PROJECT_DIR` in Node or `os.environ["CLAUDE_PROJECT_DIR"]` in Python. This variable is set in the server’s environment, not in Claude Code’s own environment, so referencing it via `${VAR}` expansion in the `command` or `args` of a project-scoped `.mcp.json` entry or a local- or user-scoped server entry in `~/.claude.json` requires a default such as `${CLAUDE_PROJECT_DIR:-.}`. Plugin-provided MCP configurations substitute `${CLAUDE_PROJECT_DIR}` directly and don’t need the default.
 
 ```python
 # Basic syntax
@@ -488,7 +488,7 @@ When an HTTP or SSE server’s first connection fails with a transient error, su
 
 #### [](#stdio-servers-that-exit-or-fail-to-start)Stdio servers that exit or fail to start
 
-To start a stdio server again, read the column that matches what happened to it. Find your row by how you run Claude Code: an interactive session, a `claude -p` run, or an Agent SDK session.
+The following table shows what happens when a stdio server exits or fails to start in an interactive session, a `claude -p` run, or an Agent SDK session.
 
 | How you run Claude Code | The server’s process exits mid-session | The server’s first connection fails |
 |----|----|----|
@@ -539,7 +539,7 @@ The per-server `timeout` is a hard wall-clock limit per tool call, and progress 
 
 ### [](#automatic-backgrounding-of-long-tool-calls)Automatic backgrounding of long tool calls
 
-If a background call’s detail view in [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands) says the call keeps running after you exit, see [MCP tasks that run on the server](#mcp-tasks-that-run-on-the-server). An MCP tool call in the main conversation that is still running after two minutes moves to a background task instead of blocking the session. Claude receives the task ID immediately and keeps working, and the result arrives as a task notification when the call settles. The task appears in [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands), where you can also stop it, and it doesn’t survive exiting the session. The task’s entry shows the latest progress the server has reported. If you stop the task, Claude Code cancels the call and tells Claude that no result is coming. Stopping doesn’t guarantee the server stops: it may already have done some of the work, or may still finish it. The per-call limits still apply while the call runs in the background: the wall-clock limit set by the per-server `timeout` or [`MCP_TOOL_TIMEOUT`](../../02-Claude-Code-CLI/env-vars.md), and the idle timeout set by [`CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`](../../02-Claude-Code-CLI/env-vars.md). To change or turn off automatic backgrounding:
+If a background call’s detail view in [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands) says the call keeps running after you exit, see [MCP tasks that run on the server](#mcp-tasks-that-run-on-the-server). An MCP tool call in the main conversation that is still running after two minutes moves to a background task instead of blocking the session. Claude receives the task ID immediately and keeps working, and the result arrives as a task notification when the call settles. The task appears in [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands), where you can also stop it, and it doesn’t survive exiting the session. The task’s entry shows the latest progress the server has reported. If you stop the task, Claude Code cancels the call and tells Claude that no result is coming. Stopping doesn’t guarantee the server stops: it may already have done some of the work, or may still finish it. The per-call limits still apply while the call runs in the background: the wall-clock limit set by the per-server `timeout` or [`MCP_TOOL_TIMEOUT`](../../02-Claude-Code-CLI/env-vars.md), and the idle timeout set by [`CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`](../../02-Claude-Code-CLI/env-vars.md). You can change or turn off automatic backgrounding with these environment variables:
 
 - Set the [`CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`](../../02-Claude-Code-CLI/env-vars.md) environment variable in milliseconds to change the threshold, or set it to `0` to turn automatic backgrounding off. With `0`, Claude also [waits for MCP tasks](#make-claude-wait-for-the-result-of-an-mcp-task) in an interactive terminal session
 - Set [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](../../02-Claude-Code-CLI/env-vars.md) to `1` to turn off automatic backgrounding and [background commands](../../02-Claude-Code-CLI/tools-reference.md#background-commands)
@@ -631,7 +631,7 @@ If the call still doesn’t become a task after these checks, use a terminal ses
 MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-claude-ai) that support them on [protocol revision 2026-07-28](#mcp-client-runtimes). Tool calls can become tasks in these places:
 
 - [Cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start yourself in Anthropic-hosted environments
-- New chats in the [unified Claude experience](../../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md) on Pro, Max, Ultra, and Team plans
+- New chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) on Pro, Max, Ultra, and Team plans
 
 Not every existing chat has tasks. If a tool that works only as a task fails in an existing chat on one of those plans, try a new chat. Only some accounts get MCP tasks in these other places:
 
@@ -645,7 +645,7 @@ You can’t turn MCP tasks on for your account in a setting. If a tool that work
 - Incognito chats
 - Claude Code’s [cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md)
 
-In cloud sessions and chats that have tasks, a [subagent](../../09-Agents-Patterns/sub-agents.md)’s call can become a task too. This needs a subagent that the main conversation started and that isn’t a [fork](../../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation). The subagent gets the result if the task ends within two minutes. For a longer task, expect Claude to pick up the result in the main conversation.
+In cloud sessions and chats that have tasks, a [subagent](../../09-Agents-Patterns/sub-agents.md)’s call can become a task too. This needs a subagent that the main conversation started and that isn’t a [fork](../../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation). The subagent gets the result if the task ends within two minutes. For a longer task, [the result](#mcp-task-results-in-the-cloud) goes to the main conversation.
 
 #### [](#mcp-task-questions-in-the-cloud)Answer an MCP task’s question in the cloud
 
@@ -657,7 +657,7 @@ To check on or stop a running MCP task, ask Claude in the cloud session or claud
 
 #### [](#mcp-task-results-in-the-cloud)Get an MCP task’s result in the cloud
 
-If a task’s result hasn’t arrived in a cloud session or chat, send a message so Claude Code checks the task again. You can leave while a task runs. When it completes or fails, Claude usually picks up the result unprompted, even in a session that stopped for inactivity. If Claude reports one of these problems with the task, take the step that matches its report:
+If a task’s result hasn’t arrived in a cloud session or chat, send a message so Claude Code checks the task again. You can leave while a task runs. When it completes or fails, Claude usually picks up the result unprompted, even in a session that stopped for inactivity. These are the next steps when Claude reports a problem with the task:
 
 - **The task was cancelled because it asked you a question**: you [can’t answer](#mcp-task-questions-in-the-cloud) in that session or chat, so start the task again from an interactive terminal session
 - **Tracking stopped after failed status checks**: the job can still be running, so ask Claude to check it again. If no result follows, ask Claude to find the outcome with the server’s other tools
@@ -1051,7 +1051,7 @@ When an OAuth server you already signed in to rejects your stored token with `40
 - **Your stored login has a refresh token**: it refreshes the token, reconnects, and retries the request once. The server is flagged in `/mcp` only if that retry also fails.
 - **Your stored login has no refresh token**: it connects once without the token. If the server answers, its tools work while you’re signed out, and the rejected token is deleted. If the server rejects that connection too, `/mcp` shows that the server needs authentication.
 
-In a `claude -p` or Agent SDK run on macOS, a request that Claude Code sent while it couldn’t read your stored token fails with a [stored-credentials error](../../02-Claude-Code-CLI/errors.md#couldnt-read-the-stored-credentials-for-mcp-server). When the server rejects the stored refresh token, Claude Code immediately shows a notice pointing at `/mcp`. Open `/mcp` and select **Re-authenticate** on the server to sign in again before the next tool call fails. A custom server that returns a `WWW-Authenticate` header pointing to its authorization server gets the same automatic discovery as any other remote server. Claude Code also shows a startup notice when one or more configured servers need authentication, so you don’t have to open `/mcp` to discover which servers need sign-in. The notice counts only servers you can sign in to from Claude Code. Before v2.1.218, it also counted [claude.ai connectors](#use-mcp-servers-from-claude-ai) that weren’t connected in claude.ai, which you can connect only from claude.ai settings. The notice announces each server once and leaves it out of the count at later launches until that server has connected and needs sign-in again. `/mcp` still lists every server that needs sign-in. A `claude -p` or Agent SDK run has no `/mcp` panel, so Claude Code can’t run the OAuth flow there. To use a server that needs authentication, complete the sign-in from an interactive session first: run `/mcp` in the session, or `claude mcp login <name>` in your shell. When a configured server needs authentication during a `claude -p` or Agent SDK run with [tool search](#scale-with-mcp-tool-search) enabled, Claude Code tells Claude that the server’s tools are unavailable until you authorize it. If you configured `headers.Authorization` for the server and the server rejects that header, Claude Code reports the connection as failed instead of falling back to OAuth. Check that the token is valid for the MCP endpoint, or remove the header to use the OAuth flow.
+To sign in again, run `/mcp`, select the server, and sign in from its menu. In a `claude -p` or Agent SDK run on macOS, a request that Claude Code sent while it couldn’t read your stored token fails with a [stored-credentials error](../../02-Claude-Code-CLI/errors.md#couldnt-read-the-stored-credentials-for-mcp-server). A custom server that returns a `WWW-Authenticate` header pointing to its authorization server gets the same automatic discovery as any other remote server. Claude Code also shows a startup notice when one or more configured servers need authentication, so you don’t have to open `/mcp` to discover which servers need sign-in. The notice counts only servers you can sign in to from Claude Code. Before v2.1.218, it also counted [claude.ai connectors](#use-mcp-servers-from-claude-ai) that weren’t connected in claude.ai, which you can connect only from claude.ai settings. The notice announces each server once and leaves it out of the count at later launches until that server has connected and needs sign-in again. `/mcp` still lists every server that needs sign-in. A `claude -p` or Agent SDK run has no `/mcp` panel, so Claude Code can’t run the OAuth flow there. To use a server that needs authentication, complete the sign-in from an interactive session first: run `/mcp` in the session, or `claude mcp login <name>` in your shell. When a configured server needs authentication during a `claude -p` or Agent SDK run with [tool search](#scale-with-mcp-tool-search) enabled, Claude Code tells Claude that the server’s tools are unavailable until you authorize it. If you configured `headers.Authorization` for the server and the server rejects that header, Claude Code reports the connection as failed instead of falling back to OAuth. Check that the token is valid for the MCP endpoint, or remove the header to use the OAuth flow.
 
 1
 
@@ -1554,7 +1554,7 @@ Claude Code applies [`disableClaudeAiConnectors`](../../02-Claude-Code-CLI/setti
 }
 ```
 
-This setting uses any-source-true semantics: `true` in any settings source takes precedence. A checked-in project `.claude/settings.json` can opt a repository out of the connectors Claude Code fetches itself, but a project-level `false` can’t re-enable connectors that a user- or policy-level `true` has disabled. Servers passed explicitly via `--mcp-config` are unaffected. You can also set the `ENABLE_CLAUDEAI_MCP_SERVERS` environment variable to `false`, which has the same effect for the current shell session:
+This setting uses any-source-true semantics: `true` in any settings source takes precedence, so a project-level `false` can’t re-enable connectors that a user- or policy-level `true` has disabled. Servers passed explicitly via `--mcp-config` are unaffected. You can also set the `ENABLE_CLAUDEAI_MCP_SERVERS` environment variable to `false`, which has the same effect for the current shell session:
 
 ```python
 ENABLE_CLAUDEAI_MCP_SERVERS=false claude
@@ -1571,7 +1571,7 @@ You can use Claude Code itself as an MCP server that other applications can conn
 claude mcp serve
 ```
 
-The command prints nothing when it starts. A stdio MCP server communicates over stdin and stdout, so a silent, blocked terminal means the server is running and waiting for a client to connect. You can use this in Claude Desktop by adding this configuration to claude_desktop_config.json:
+The command keeps running in your terminal while it waits for a client to connect over stdin and stdout. You can use this in Claude Desktop by adding this configuration to claude_desktop_config.json:
 
 ```python
 {
@@ -1724,7 +1724,7 @@ If you’re building an MCP server, you can mark a tool as requiring explicit ap
 }
 ```
 
-Some surfaces, such as [Remote Control](../../02-Claude-Code-CLI/remote-control.md) and applications built on the [Agent SDK](../../05-Agent-SDK/agent-sdk-overview.md), normally let you approve tool calls with one tap. For a tool marked with this annotation, Claude Code withholds the one-tap action and shows the tool’s full permission prompt instead, so approval still comes from a person answering the prompt rather than a tap. Claude Code withholds one-tap approval the same way for any permission request that only the terminal dialog can render in full, such as one that carries a safety warning or an always-allow option the remote surface can’t show. You answer that request in the terminal dialog rather than from Remote Control.
+Some surfaces, such as [Remote Control](../../02-Claude-Code-CLI/remote-control.md) and applications built on the [Agent SDK](../../05-Agent-SDK/agent-sdk-overview.md), normally let you approve tool calls with one tap. For a tool marked with this annotation, Claude Code withholds the one-tap action and shows the tool’s full permission prompt instead, so approval still comes from a person answering the prompt rather than a tap.
 
 ## [](#tool-calls-pending-when-a-connection-closes)Mark tools that are safe to call twice
 
@@ -1855,7 +1855,7 @@ Add the `allow` rule to user or managed settings. It works for servers you added
 Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For these connectors, a version loads only after it passes the scan:
 
 - Third-party [Directory](https://claude.ai/directory) connectors you add on claude.ai
-- Custom connectors, while your Enterprise organization keeps **Skill and plugin security scanning** on in [**Organization settings \> Plugins & skills \> Policy**](https://claude.ai/admin-settings/skills?tab=policy)
+- Custom connectors, while your Enterprise organization keeps the **Skill and plugin security scanning** setting on in [**Organization settings \> Plugins & skills \> Policy**](https://claude.ai/admin-settings/skills?tab=policy). In the newer layout, the setting is **Plugin security scanning** in **Organization settings \> Policy**
 
 Anthropic doesn’t scan skills from other connectors or servers, including Directory servers added with `claude mcp add`.
 
@@ -1886,7 +1886,7 @@ Each server shows up to 100 skills. [Scanned skills](#safety-of-mcp-skills) have
 
 To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 
-- **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on **Skills over MCP** in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on.
+- **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on. In the newer layout, the **Skills** setting is the **Plugins** setting in **Organization settings \> Policy**.
 - **Other servers**: set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `false` in [managed settings](../../13-Enterprise-Admin/managed-settings.md), in the highest-ranked [admin source](../../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) you use
 
 Turn skills on only if you trust your members’ servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](../../13-Enterprise-Admin/security.md#protect-against-prompt-injection).

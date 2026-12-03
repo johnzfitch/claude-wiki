@@ -2,8 +2,7 @@
 title: "Claude in Microsoft Foundry | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/microsoft-foundry"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:27:23Z"
-last_modified: "Wed, 02 Dec 2026 06:18:24 GMT"
+fetched_at: "2026-12-03T06:31:51Z"
 tags: ["api"]
 ---
 
@@ -55,7 +54,7 @@ Claude can extract relevant information from business emails and documents, cate
 
 Claude can handle everything from entry-level financial analysis to advanced predictive modeling, connecting insights across regulatory filings, market reports, and internal data.
 
-[Learn more](../../18-Industry-UseCases/finance.md)
+[Learn more](../../18-Industry-UseCases/financial-services.md)
 
 Claude API
 

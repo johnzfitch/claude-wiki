@@ -2,7 +2,7 @@
 title: "Manage usage credits for Team and seat-based Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12005970-extra-usage-for-team-and-seat-based-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:25:51Z"
+fetched_at: "2026-12-03T06:30:48Z"
 tags: ["billing", "enterprise"]
 ---
 

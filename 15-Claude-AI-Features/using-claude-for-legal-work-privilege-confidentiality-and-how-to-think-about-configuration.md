@@ -2,11 +2,13 @@
 title: "Using Claude for Legal Work: Privilege, Confidentiality, and How to Think About Configuration | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15707726-using-claude-for-legal-work-privilege-confidentiality-and-how-to-think-about-configuration"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:06Z"
+fetched_at: "2026-12-03T06:31:05Z"
 tags: ["claude-ai"]
 ---
 
 # Using Claude for Legal Work: Privilege, Confidentiality, and How to Think About Configuration
+
+November 2, 2026
 
 
 Lawyers and legal teams increasingly want to use Claude for research, drafting, contract review, and litigation prep. One of the most common questions we hear is some version of: *can I do that without putting privilege or client confidentiality at risk?* We think the answer is yes, with the right configuration and the right practices—and we want to be transparent about both how Claude is built and where the law currently stands.

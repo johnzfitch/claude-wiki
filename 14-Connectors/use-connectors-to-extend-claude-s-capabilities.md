@@ -2,20 +2,18 @@
 title: "Use connectors to extend Claude's capabilities | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
 category: "14-Connectors"
-fetched_at: "2026-12-02T06:25:48Z"
+fetched_at: "2026-12-03T06:30:46Z"
 tags: ["connectors", "enterprise", "security"]
 ---
 
 # Use connectors to extend Claude's capabilities
-
-Updated today
 
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
 
 Web connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude Mobile (iOS and Android). Desktop extensions are available to all users on Claude Desktop.
 
-**Note:** Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to **[use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+**Note:** Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to **[use Personal Finance in Claude](../15-Claude-AI-Features/use-personal-finance-with-claude.md)**.
 
 ## What are connectors?
 

@@ -2,7 +2,7 @@
 title: "Audience Strategies Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/audience-strategies"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:54Z"
+fetched_at: "2026-12-03T06:31:27Z"
 tags: ["case-studies", "enterprise", "search"]
 ---
 

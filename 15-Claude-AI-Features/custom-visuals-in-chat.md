@@ -2,7 +2,7 @@
 title: "Custom visuals in chat and Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:01Z"
+fetched_at: "2026-12-03T06:31:00Z"
 tags: ["claude-ai"]
 ---
 
@@ -51,7 +51,7 @@ However, if you do want to keep a visual, you have a few options:
 
 - **Save as artifact** — convert it into an artifact you can keep, publish, and iterate on over time.
 
-This is the main practical difference from artifacts: artifacts are persistent and shareable from the start, while custom visuals help you think in the moment and only stick around if you choose to keep them. If you want to build something persistent—a tool, an app, a document to share—ask Claude to create an artifact instead. For more information, see **[What are artifacts and how do I use them?](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**
+This is the main practical difference from artifacts: artifacts are persistent and shareable from the start, while custom visuals help you think in the moment and only stick around if you choose to keep them. If you want to build something persistent—a tool, an app, a document to share—ask Claude to create an artifact instead. For more information, see **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them)**
 
 ## How are custom visuals built?
 

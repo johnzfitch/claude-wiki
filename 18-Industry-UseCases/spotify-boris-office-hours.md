@@ -2,7 +2,7 @@
 title: "Spotify | Office Hours with Boris Cherny | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/spotify-boris-office-hours"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:27:03Z"
+fetched_at: "2026-12-03T06:29:53Z"
 tags: ["case-studies"]
 ---
 

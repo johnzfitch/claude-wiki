@@ -2,7 +2,7 @@
 title: "What is the Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:25:39Z"
+fetched_at: "2026-12-03T06:31:19Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -13,7 +13,7 @@ September 1, 2026
 
 The **[Enterprise plan](../18-Industry-UseCases/enterprise.md)** is designed for organizations that need advanced security, compliance controls, and scalable AI across their teams. It includes everything in the **[Team plan](what-is-the-team-plan.md)**, plus additional security and compliance features. Enterprise plan pricing works differently than Team plans: the seat fee covers access only, and all usage is billed separately at API rates.
 
-For more information on Enterprise plan pricing, refer to **[our pricing page](pricing-enterprise.md)**.
+For more information on Enterprise plan pricing, refer to **[our pricing page](../18-Industry-UseCases/enterprise.md)**.
 
 Enterprise plans are available two ways:
 

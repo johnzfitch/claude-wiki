@@ -1,9 +1,8 @@
 ---
 title: "Claude | The AI assistant for work"
-source_url: "https://www.claude.com/product/overview"
+source_url: "https://www.anthropic.com/claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:27:10Z"
-last_modified: "Wed, 02 Dec 2026 06:22:42 GMT"
+fetched_at: "2026-12-03T06:31:19Z"
 tags: ["claude-ai"]
 ---
 
@@ -251,7 +250,7 @@ Learn more
 - [Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) — Set up work Claude runs again on a schedule you choose.
 - [Voice](https://support.claude.com/en/articles/11101966-use-voice-mode) — Talk to Claude instead of typing.
 - [Finished, editable work](create-and-edit-files-with-claude.md) — Get editable, polished files, ready for your review.
-- [Artifacts](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
+- [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
 - [Interactive visuals](visual-responses-and-interactive-widgets.md) — Build charts, diagrams, and interactive visuals right in the conversation.
 
 ### Access tools
@@ -285,7 +284,7 @@ Learn more
 ### Don’t start over
 
 - [Memory](https://claude.com/import-memory) — Remember context from past conversations.
-- [Projects](https://support.claude.com/en/articles/9517075-what-are-projects) — Keep context, instructions, and files organized by project.
+- [Projects](what-are-projects.md) — Keep context, instructions, and files organized by project.
 - [Instructions for Claude](understanding-claude-s-personalization-features.md) — Set preferences that apply across every conversation.
 
 ## I'm in Marketing and I need to make the Campaign readout.

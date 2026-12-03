@@ -2,8 +2,8 @@
 title: "Extend Claude with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-02T06:25:15Z"
-last_modified: "Wed, 02 Dec 2026 05:07:11 GMT"
+fetched_at: "2026-12-03T06:29:59Z"
+last_modified: "Thu, 03 Dec 2026 06:22:57 GMT"
 tags: ["claude-code", "plugins", "skills"]
 ---
 
@@ -66,6 +66,7 @@ Back to top
 - [Share skills](#share-skills)
 - [Troubleshooting](#troubleshooting)
   - [Skill not triggering](#skill-not-triggering)
+  - [Skill paths don’t match](#skill-paths-dont-match)
   - [Skill triggers too often](#skill-triggers-too-often)
   - [Claude stops following a skill](#claude-stops-following-a-skill)
   - [Skill descriptions are cut short](#skill-descriptions-are-cut-short)
@@ -146,6 +147,7 @@ The bundled `/claude-api` skill loads [Claude API](../04-API-Reference/Endpoints
 | `managed-agents-onboard <quickstart-name>` | Build one of the Console’s quickstart templates, such as `deep-researcher`. If you give one word that isn’t a template name, Claude lists the valid names | v2.1.290 or later |
 | `managed-agents-secure [<agent-id>]` | Read the settings of one Managed Agent and report where they match the [Secure your Managed Agents deployment](../04-API-Reference/Other/managed-agents-secure-deployment.md) guide or differ from it. Requires the [`ant` CLI](../04-API-Reference/Other/cli-sdks-libraries-cli-quickstart.md) | v2.1.304 or later |
 | `prompt-audit` | Flag instructions written for older models in your prompts, skills, and tool descriptions and propose fixes as a diff | v2.1.221 or later |
+| `harness-audit` | Flag agent harness code written for older models, such as loop limits, subagents, or context management, and propose fixes as a diff | v2.1.335 or later |
 | `cost-optimize` | Profile where your project’s Claude API spend goes and propose savings from options such as prompt caching, trimming unneeded input and output tokens, batch processing, effort, and model choice, one change at a time | v2.1.247 or later |
 | `latency-optimize` | Find where the time goes in your existing Claude API code and propose changes that reduce how long people wait | v2.1.319 or later |
 | `build-eval` | Build an eval set for your Claude-powered app | v2.1.259 or later |
@@ -233,7 +235,11 @@ Skill folders also follow these rules:
 
 ### [](#discovery-from-parent-and-nested-directories)Load skills in monorepos and subdirectories
 
-Claude Code loads project skills from `.claude/skills/` in the directory where you start it and in every parent directory up to the repository root, so starting in `packages/frontend/` still picks up skills defined at the root. When you [move the session with `/cd`](../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory) on v2.1.246 or later, Claude Code adds the new directory’s project skills. In a session running in a linked [git worktree](../02-Claude-Code-CLI/worktrees.md) that you created with `--worktree` or `git worktree add`, Claude Code searches parent directories only up to the worktree root. On Claude Code v2.1.277 or later, when the worktree checkout has no `.claude/skills` directory at its root, Claude Code loads the main checkout’s project skills instead. See [What worktrees share with the main checkout](../02-Claude-Code-CLI/worktrees.md#what-worktrees-share-with-the-main-checkout). Skills in a `.claude/skills/` directory below where you started don’t load at startup. They load the first time Claude reads or edits a file in that subdirectory and stay available for the rest of the session. Until then they don’t appear in the `/` menu and you can’t invoke them by name. To load them sooner, run `/add-dir` with the subdirectory’s path, which requires Claude Code v2.1.257 or later. For a worktree session that you start from the desktop app, see [What worktrees share with the main checkout](../02-Claude-Code-CLI/worktrees.md#what-worktrees-share-with-the-main-checkout). When a nested skill’s directory name matches another skill’s name, both stay available. With a `deploy` skill at the repository root and another in `apps/web/.claude/skills/`:
+Claude Code loads project skills from `.claude/skills/` in the directory where you start it and in every parent directory up to the repository root, so starting in `packages/frontend/` still picks up skills defined at the root. When you [move the session with `/cd`](../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory) on v2.1.246 or later, Claude Code adds the new directory’s project skills. In a session running in a linked [git worktree](../02-Claude-Code-CLI/worktrees.md) that you created with `--worktree` or `git worktree add`, Claude Code searches parent directories only up to the worktree root. On Claude Code v2.1.277 or later, when the worktree checkout has no `.claude/skills` directory at its root, Claude Code loads the main checkout’s project skills instead. See [What worktrees share with the main checkout](../02-Claude-Code-CLI/worktrees.md#what-worktrees-share-with-the-main-checkout). Skills in a `.claude/skills/` directory below where you started don’t load at startup. They load the first time Claude reads or edits a file in that subdirectory and stay available for the rest of the session. Until then they don’t appear in the `/` menu and you can’t invoke them by name. To load them sooner, run `/add-dir` with the subdirectory’s path, which requires Claude Code v2.1.257 or later. For a worktree session that you start from the desktop app, see [What worktrees share with the main checkout](../02-Claude-Code-CLI/worktrees.md#what-worktrees-share-with-the-main-checkout).
+
+While the [sandbox](../02-Claude-Code-CLI/sandboxing.md) is on, and until you restart after turning it off, nested skills don’t load when Claude works on files in their subdirectory. To use them, start Claude Code in the subdirectory or run `/cd` with its path.
+
+When a nested skill’s directory name matches another skill’s name, both stay available. With a `deploy` skill at the repository root and another in `apps/web/.claude/skills/`:
 
 - `/deploy` runs the root skill. Claude Code also lists the directory-qualified variants for Claude, with an instruction to invoke the one whose directory holds the files it’s working on, so the nested skill still applies to work in `apps/web/`.
 - `/apps/web:deploy` runs the nested skill on its own. Its description names the directory it applies to.
@@ -268,7 +274,7 @@ When two skills share a directory or file name, where each one came from decides
 
 ### [](#skills-in-cowork-and-cloud-sessions)Use skills in Cowork and cloud sessions
 
-[Cowork](../15-Claude-AI-Features/product-cowork.md) sessions and [cloud sessions](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup), including [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), don’t read `~/.claude/skills/` on your machine. Both interactive and scheduled Cowork sessions load the skills enabled for your claude.ai account, synced at session start. Manage those skills at [claude.ai/customize/skills/yours](https://claude.ai/customize/skills/yours). If a skill exists only in `~/.claude/skills/` on your machine, Claude Code reports that the skill was not found when a [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) invokes it. This happens because each run starts as a fresh cloud session. To make a personal skill available in these sessions:
+[Cowork](../15-Claude-AI-Features/product-cowork.md) sessions and [cloud sessions](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup), including [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), don’t read `~/.claude/skills/` on your machine. Both interactive and scheduled Cowork sessions load the skills enabled for your claude.ai account, synced at session start. Manage those skills at [claude.ai/customize/skills/yours](https://claude.ai/customize/skills/yours). If a skill exists only in `~/.claude/skills/` on your machine, Claude Code reports that the skill was not found when a [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) invokes it. This happens because each run starts as a fresh cloud session. You can make a personal skill available in these sessions through your claude.ai account or the repository:
 
 - For Cowork sessions, cloud sessions, and cloud threads in a [project](../02-Claude-Code-CLI/claude-projects.md#what-threads-pick-up-from-your-repositories), enable the skill for your claude.ai account. [Some sessions in a self-hosted environment](../13-Enterprise-Admin/self-hosted-environments-configuration.md#how-each-session%E2%80%99s-config-is-assembled) don’t load your account’s skills.
 - For cloud sessions, you can instead commit the skill to the repository’s `.claude/skills/`. For a project, check [which threads load it](../02-Claude-Code-CLI/claude-projects.md#what-threads-pick-up-from-your-repositories). Plugins enabled only in your user settings [don’t load in cloud sessions](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup).
@@ -310,7 +316,7 @@ Claude Code labels synced skills so you can tell where they came from. The `/ski
 
 #### [](#names-reserved-for-synced-skills)Names reserved for synced skills
 
-Claude Code reserves the name `anthropic-skills`, and every name inside that namespace such as `anthropic-skills:pdf`, for skills synced from claude.ai, so a synced skill’s full name never runs anything else. The name is reserved in every session, whether or not you sign in with a claude.ai account.
+Claude Code reserves the name `anthropic-skills`, and every name inside that namespace such as `anthropic-skills:pdf`, for skills synced from claude.ai. The name is reserved in every session.
 
 - **A skill folder, a frontmatter `name`, a file or subfolder in `.claude/commands/`, or a [saved workflow](../02-Claude-Code-CLI/workflows.md#save-the-workflow-for-reuse)**: it doesn’t load. A [startup notice](../02-Claude-Code-CLI/errors.md#a-skill-command-or-workflow-wasnt-loaded-because-its-name-is-reserved) names the first item to rename or edit.
 - **A plugin named `anthropic-skills`**: it loads. When one of its skills and a synced skill are both named `<name>`, `/anthropic-skills:<name>` runs the synced skill.
@@ -320,16 +326,18 @@ Claude Code reserves the name `anthropic-skills`, and every name inside that nam
 
 Claude Code applies two rules to a synced skill’s frontmatter:
 
-- The frontmatter applies in every kind of session, so an `allowed-tools` grant goes through the normal [permission flow](../02-Claude-Code-CLI/permissions.md). If your organization sets `allowManagedPermissionRulesOnly`, the grant [doesn’t apply](#when-only-managed-permission-rules-apply).
+- The skill’s [`allowed-tools` field](#pre-approve-tools-for-a-skill) applies in terminal, VS Code, and Agent SDK sessions on your machine. If your organization turns on the `allowManagedPermissionRulesOnly` setting, the field [doesn’t apply](#when-only-managed-permission-rules-apply).
 - Claude Code sanitizes the display text the skill supplies, such as its description. It removes control characters, and in text that reaches Claude, such as the description, it also escapes angle brackets so the text can’t imitate Claude Code’s internal formatting. This sanitization requires Claude Code v2.1.228 or later.
 
 #### [](#how-claude-code-handles-the-body-of-a-synced-skill)How Claude Code handles the body of a synced skill
 
 What Claude Code does with a synced skill’s body depends on where the session runs:
 
-- In a cloud session, the body keeps the behavior a local skill has, because the session runs in an isolated container.
+- In a cloud session, [`!` commands](#inject-dynamic-context) can run under the usual [permission checks](#permission-checks-on-injected-commands).
 - In a Cowork session on your desktop, the body keeps the behavior a local skill has, except that Claude Code replaces every `!` command line with the [`disableSkillShellExecution` placeholder](#inject-dynamic-context), as it does for every skill you supply there.
-- In a terminal or VS Code session, Claude Code doesn’t run [`!` commands](#inject-dynamic-context), doesn’t attach the files that `@` references name, and doesn’t substitute the `${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SESSION_ID}` placeholders. The `@` references and both placeholders reach Claude as literal text. A `!` command line reaches Claude as literal text too, or as the `disableSkillShellExecution` placeholder when that setting is on. This handling requires Claude Code v2.1.228 or later.
+- In a terminal or VS Code session, [`!` commands](#inject-dynamic-context) can run under the usual [permission checks](#permission-checks-on-injected-commands). To stop them, turn on the [`disableSkillShellExecution`](../02-Claude-Code-CLI/settings-reference.md#disableskillshellexecution) setting, which also stops `!` commands in your own skills and in plugins.
+
+In a terminal or VS Code session, a synced skill’s `!` lines, `@` file references, and `${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SESSION_ID}` placeholders can also reach Claude as literal text.
 
 ### [](#skills-from-mcp-servers)Skills from MCP servers
 
@@ -433,9 +441,9 @@ All fields are optional. Only `description` is recommended so Claude knows when 
 | `context` | No | Set to `fork` to run in a forked subagent context. See [Run skills in a subagent](#run-skills-in-a-subagent). |
 | `agent` | No | Which subagent type to use when `context: fork` is set. |
 | `background` | No | Only applies with `context: fork`. Set to `false` to wait for the forked subagent’s result in the turn that invoked the skill, instead of [running it in the background](#run-skills-in-a-subagent). Default: `true`. |
-| `hooks` | No | Hooks that Claude Code registers when the skill is invoked and keeps running for the rest of the session. See [Hooks in skills and agents](../07-Hooks/hooks.md#hooks-in-skills-and-agents) for the configuration format, the `once` option, and the [limits on skill hooks](../07-Hooks/hooks.md#limits-on-skill-hooks). |
-| `paths` | No | Glob patterns for the files that activate this skill. Accepts a comma-separated string or a YAML list. Patterns are relative to Claude’s current working directory. In the main conversation, they stay relative to the [primary working directory](../02-Claude-Code-CLI/permissions.md#working-directories) after a `cd` into one of its subdirectories in the same Git worktree. Patterns match only files inside the directory they’re relative to. Uses the same glob format as [path-specific rules](../02-Claude-Code-CLI/memory.md#path-specific-rules). |
-| `shell` | No | Shell to use for `` !`command` `` and ```` ```! ```` blocks in this skill. Accepts `bash` (default) or `powershell`. Setting `powershell` runs inline shell commands via PowerShell when the [PowerShell tool](../02-Claude-Code-CLI/tools-reference.md#powershell-tool) is enabled: it’s on by default on Windows without Git Bash, on by default with Git Bash for claude.ai and Console accounts, and needs `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` in Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry sessions and on macOS, Linux, and WSL. Set it to `0` to turn the tool off. |
+| `hooks` | No | Hook definitions as a YAML map keyed by event name, such as `PreToolUse`. See [Hooks in skills and agents](../07-Hooks/hooks.md#hooks-in-skills-and-agents) for the configuration format, the `once` option, and the [limits on skill hooks](../07-Hooks/hooks.md#limits-on-skill-hooks). |
+| `paths` | No | Glob patterns for the files that activate this skill, as a comma-separated string or a YAML list. Write them in the same format as [path-specific rules](../02-Claude-Code-CLI/memory.md#path-specific-rules), relative to your [primary working directory](../02-Claude-Code-CLI/permissions.md#working-directories). [Some cases](#skill-paths-dont-match) use Claude’s current directory instead. |
+| `shell` | No | Shell to use for `` !`command` `` and ```` ```! ```` blocks in this skill. Accepts `bash` or `powershell`. Defaults to `bash`, or to `powershell` on Windows without Git Bash. Setting `powershell` runs these commands via PowerShell when the [PowerShell tool](../02-Claude-Code-CLI/tools-reference.md#powershell-tool) is enabled. See [How injected commands run](#how-injected-commands-run). |
 | `metadata` | No | Free-form YAML map for your own key-value data, such as entitlement or catalog fields, read by your own tooling from `SKILL.md`. Claude Code doesn’t act on its contents, and drops a value that isn’t a map. Don’t reuse frontmatter field names such as `paths` as keys. |
 | `license` | No | License covering the skill. Part of the [Agent Skills](https://agentskills.io) spec; see [Using skill frontmatter outside Claude Code](#using-skill-frontmatter-outside-claude-code). Claude Code accepts the field but doesn’t act on it. |
 | `compatibility` | No | Environment requirements for the skill, such as intended products or system prerequisites, as defined by the [Agent Skills](https://agentskills.io) spec; see [Using skill frontmatter outside Claude Code](#using-skill-frontmatter-outside-claude-code). Accepts a string of up to 500 characters. Claude Code accepts the field but doesn’t act on it. |
@@ -581,7 +589,7 @@ Deploy $ARGUMENTS to production:
 4. Verify the deployment succeeded
 ```
 
-If Claude tries when your message doesn’t include `/deploy` as a [separate word with no punctuation attached](#where-you-write-the-skills-name), Claude Code blocks the call. Expect Claude to suggest running `/deploy` yourself. Here’s how the two fields affect invocation and context loading:
+If Claude tries when your message doesn’t include `/deploy` as a [separate word with no punctuation attached](#where-you-write-the-skills-name), Claude Code blocks the call. To deploy, run `/deploy` yourself. Here’s how the two fields affect invocation and context loading:
 
 | Frontmatter | You can invoke | Claude can invoke | When loaded into context |
 |:---|:---|:---|:---|
@@ -630,7 +638,7 @@ When your organization’s managed settings list `hooks` in `strictPluginOnlyCus
 
 #### [](#when-only-managed-permission-rules-apply)When only managed permission rules apply
 
-When your organization sets `allowManagedPermissionRulesOnly` in managed settings, Claude Code ignores `allowed-tools` in project and personal skills and in the [other sources the setting’s entry lists](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly). This requires Claude Code v2.1.282 or later. The tools an affected skill lists go through your organization’s managed rules and the normal permission prompt instead. Run `/status` to list each skill whose `allowed-tools` Claude Code has ignored so far in the session. An injected command in the skill that no managed rule allows follows [Permission checks on injected commands](#permission-checks-on-injected-commands).
+When your organization sets `allowManagedPermissionRulesOnly` in managed settings, Claude Code ignores `allowed-tools` in project and personal skills and in the [other sources the setting’s entry lists](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly). For project and personal skills, this requires Claude Code v2.1.282 or later. The tools an affected skill lists go through your organization’s managed rules and the normal permission prompt instead. Run `/status` to list each skill whose `allowed-tools` Claude Code has ignored so far in the session. An injected command in the skill that no managed rule allows follows [Permission checks on injected commands](#permission-checks-on-injected-commands).
 
 ### [](#pass-arguments-to-skills)Pass arguments to skills
 
@@ -719,7 +727,7 @@ git status --short
 ```
 ````
 
-To disable this behavior for skills and custom commands from user, project, plugin, or [additional-directory](#skills-from-additional-directories) sources, set `"disableSkillShellExecution": true` in [settings](../02-Claude-Code-CLI/settings.md). Each command is replaced with `[shell command execution disabled by policy]` instead of being run. Bundled and managed skills are not affected. This setting is most useful in [managed settings](../13-Enterprise-Admin/managed-settings.md), where users cannot override it. In a terminal or VS Code session, Claude Code doesn’t run these commands in skills [synced from your claude.ai account](#how-synced-skills-behave), regardless of this setting. This restriction requires Claude Code v2.1.228 or later.
+To disable this behavior for skills and custom commands from user, project, plugin, synced, or [additional-directory](#skills-from-additional-directories) sources, set `"disableSkillShellExecution": true` in [settings](../02-Claude-Code-CLI/settings.md). Each command is replaced with `[shell command execution disabled by policy]` instead of being run. Bundled and managed skills are not affected. This setting is most useful in [managed settings](../13-Enterprise-Admin/managed-settings.md), where users cannot override it.
 
 To request deeper reasoning when a skill runs, include `ultrathink` anywhere in the skill content. See [Use ultrathink for one-off deep reasoning](../02-Claude-Code-CLI/model-config.md#use-ultrathink-for-one-off-deep-reasoning).
 
@@ -850,7 +858,7 @@ Permission syntax: `Skill(name)` for exact match, `Skill(name *)` for prefix mat
 Before v2.1.260, Claude Code didn’t block a nested skill listed under its qualified name when the deny rule named only the unqualified name. Claude Code matches an `allow` rule only against the skill’s own name and the name in Claude’s invocation. To approve a [synced skill](#how-synced-skills-behave) without a prompt, name it inside its [reserved namespace](#names-reserved-for-synced-skills):
 
 - `Skill(anthropic-skills:pdf)` approves the synced `pdf` skill
-- `Skill(anthropic-skills *)` approves every synced skill
+- `Skill(anthropic-skills *)` approves every synced skill in that namespace
 - `Skill(anthropic *)` doesn’t cover `anthropic-skills:pdf`, because a prefix outside the namespace doesn’t match the names inside it
 
 For a [skill from an MCP server](#skills-from-mcp-servers), [set a rule for its server](../06-MCP-Tools/General/mcp.md#block-a-servers-skills-or-ask-first) instead. You can’t skip its prompt with an `allow` rule for the skill’s name. **Hide individual skills** by adding `disable-model-invocation: true` to their frontmatter. This removes the skill from Claude’s context entirely.
@@ -938,9 +946,19 @@ If Claude doesn’t use your skill when expected:
 3.  Try rephrasing your request to match the description more closely
 4.  Invoke it directly with `/skill-name` if the skill is user-invocable
 5.  If `/skill-name` isn’t recognized either, check whether Claude Code [refused the skill’s name](#characters-a-skill-name-cant-hold)
-6.  If the skill sets `paths`, check that the files Claude reads, edits, or writes are inside the [directory the patterns are relative to](#frontmatter-reference). The skill doesn’t activate for files outside it, such as those in a sibling git worktree, even one you added with `/add-dir`. To have the skill activate for those files, start Claude Code in that worktree or [move the session there with `/cd`](../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory).
+6.  If the skill sets the `paths` field, see [Skill paths don’t match](#skill-paths-dont-match)
 
 If the frontmatter YAML is malformed, Claude Code loads the skill body with empty metadata, so `/skill-name` still works but Claude can’t match against your `description`. Run with `--debug` to see the parse error. If the skill ships in a plugin, you can measure how often it triggers across realistic prompts rather than checking one at a time: write an eval case with a [`tool_used: Skill` grader](plugin-evals.md#create-your-first-eval-suite) and run it with `claude plugin eval` after each description change. To find `SKILL.md` files whose frontmatter doesn’t parse, run [`claude plugin validate`](plugins-cli-reference.md#validate-a-directory) on the skills directory, for example `claude plugin validate .claude/skills` for project skills or `claude plugin validate ~/.claude/skills` for personal skills. Requires Claude Code v2.1.233 or later.
+
+### [](#skill-paths-dont-match)Skill paths don’t match
+
+If a skill that sets the `paths` field doesn’t activate, check that its patterns are relative to your [primary working directory](../02-Claude-Code-CLI/permissions.md#working-directories). Also check that the files Claude reads, edits, or writes are inside that directory. Check against Claude’s current directory instead when:
+
+- A subagent from the Agent tool or from a workflow works on the files
+- You’re outside a Git repository
+- Claude ran `cd` into a directory you added outside your primary one, or into a nested repository or worktree
+
+To have the skill activate for files in a sibling git worktree, start Claude Code in that worktree or [move the session there with `/cd`](../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory). If you add the worktree with `/add-dir`, also ask Claude to `cd` there.
 
 ### [](#skill-triggers-too-often)Skill triggers too often
 
@@ -951,7 +969,7 @@ If Claude uses your skill when you don’t want it:
 
 ### [](#claude-stops-following-a-skill)Claude stops following a skill
 
-If Claude follows a skill in its first response and stops following it later, start with whichever of these cases matches:
+When Claude follows a skill in its first response and stops following it later, the fix depends on what it skipped or whether the conversation was compacted:
 
 - **Claude skipped a rule that must hold every time**: move the rule into a [hook](../07-Hooks/hooks-guide.md) in a [settings file](../07-Hooks/hooks.md#hook-locations) or a plugin’s `hooks/hooks.json`. Claude Code runs that hook when its event occurs, such as before a file edit, whether or not Claude is following the skill.
 - **Claude skipped guidance it should apply with judgment**: word the guidance so it applies to the whole task, for example “Run the tests after every edit” rather than “Run the tests”. Claude Code adds the skill’s content to the conversation when the skill is invoked and [doesn’t re-read the file](#skill-content-lifecycle) on later turns.

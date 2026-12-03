@@ -2,7 +2,7 @@
 title: "Navigating the Claude desktop app · Claude Academy"
 source_url: "https://www.claude.com/resources/tutorials/navigating-the-claude-desktop-app"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-02T06:24:59Z"
+fetched_at: "2026-12-03T06:29:48Z"
 tags: ["desktop"]
 ---
 

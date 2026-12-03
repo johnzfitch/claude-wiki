@@ -2,8 +2,8 @@
 title: "Claude Code gateway compatibility guide - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-protocol"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:25:07Z"
-last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
+fetched_at: "2026-12-03T06:29:51Z"
+last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
 tags: ["api", "claude-code", "cli", "enterprise", "prompting"]
 ---
 
@@ -201,7 +201,7 @@ Claude Code reads these response headers to detect stalled streams, to decide wh
 
 ## [](#system-prompt-attribution-block)System prompt attribution block
 
-Claude Code prepends a short attribution block to the system prompt containing the client version and a fingerprint derived from the conversation. The `api.anthropic.com` endpoint strips the block before processing when it arrives unchanged as the first system block, so it doesn’t affect first-party prompt caching. Any other upstream receives it as part of the prompt. The strip is positional, so it only works when the gateway forwards the `system` array unchanged. To keep the block out of the prompt without losing other system content:
+Claude Code prepends a short attribution block to the system prompt containing the client version and a fingerprint derived from the conversation. The `api.anthropic.com` endpoint strips the block before processing when it arrives unchanged as the first system block, so it doesn’t affect first-party prompt caching. Any other upstream receives it as part of the prompt. The strip is positional, so it only works when the gateway forwards the `system` array unchanged. To keep the block out of the prompt without losing other system content, do the following:
 
 - Forward the `system` array exactly as received, keeping the block first. Prepending another system block or reordering the array defeats the strip, and the block then reaches the model and the prompt cache key.
 - Keep the block in its own array entry, and don’t convert `system` to a single string. The endpoint treats a merged block that starts with the attribution header as attribution in its entirety and drops everything merged into it, including the rest of the system prompt.
@@ -265,7 +265,7 @@ If Claude Code doesn’t recognize the error body of your gateway’s `400` or `
 1.  The same body again
 2.  The same body without those blocks, sent only if your gateway answers the first retry with another `400` or `422` that Claude Code doesn’t recognize
 
-Find your gateway’s response to the retries in the first column:
+The following table shows what Claude Code does after your gateway accepts or rejects the retries, and what you do:
 
 | Your gateway | What follows | What you do |
 |:---|:---|:---|

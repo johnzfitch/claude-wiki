@@ -2,7 +2,7 @@
 title: "Set up Salesforce in Claude for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16952184-set-up-salesforce-in-claude-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:26:14Z"
+fetched_at: "2026-12-03T06:29:18Z"
 tags: ["enterprise"]
 ---
 

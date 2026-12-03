@@ -2,7 +2,7 @@
 title: "How to get support | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9015913-how-to-get-support"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:16Z"
+fetched_at: "2026-12-03T06:31:15Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -115,7 +115,7 @@ Free Claude users have access to:
 
 - Fin, our AI support bot
 
-- **[Account deletion](https://support.claude.com/en/articles/9028421)** support in cases where self-serve is unavailable
+- **[Account deletion](../21-Account-Support/delete-your-claude-account-claude-help-center.md)** support in cases where self-serve is unavailable
 
 To get support:
 

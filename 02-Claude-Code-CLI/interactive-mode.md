@@ -2,8 +2,8 @@
 title: "Interactive mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/interactive-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:24:36Z"
-last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
+fetched_at: "2026-12-03T06:28:29Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -61,6 +61,7 @@ Back to top
   - [Ask /btw about a subagent](#ask-btw-about-a-subagent)
 - [Task list](#task-list)
 - [Session recap](#session-recap)
+- [Keep working briefly past a usage limit](#keep-working-briefly-past-a-usage-limit)
 - [Wait for a usage limit to reset](#wait-for-a-usage-limit-to-reset)
   - [Cancel the wait](#cancel-the-wait)
   - [Start a wait yourself](#start-a-wait-yourself)
@@ -475,7 +476,7 @@ To turn prompt suggestions off across an organization, set `promptSuggestionEnab
 “You should know” looks for one thing you should know but might have missed, such as a tradeoff Claude chose without calling it out or a result that may be off. When it finds one, it shows a short note above the prompt input:
 
 ```python
-✦ Heads up · There was a change to how folder sharing starts in June, which may have bumped usage metrics artificially.
+  Heads up · There was a change to how folder sharing starts in June, which may have bumped usage metrics artificially.
   1: Learn more   2: Knew this already   0: Dismiss
 ```
 
@@ -705,6 +706,16 @@ The task list is Claude’s to-do checklist: items Claude created to plan multi-
 ## [](#session-recap)Session recap
 
 When you return to the terminal after stepping away, Claude Code shows a one-line recap of what happened in the session so far. The recap generates in the background once at least three minutes have passed since the last completed turn and the terminal is unfocused, so it’s ready when you switch back. Recaps only appear once the session has at least three turns, and never twice in a row. Run `/recap` to generate a summary on demand. It runs only when you ask for it yourself. When it arrives in a message relayed from a Slack, Teams, or project thread, you get a [notice](errors.md#recap-only-runs-when-you-ask-for-it-yourself) instead of a recap. You also get the notice when `/recap` arrives in a prompt a cloud scheduled task sent. Session recap is on by default for every plan and provider. To turn automatic recaps off, open `/config` and turn off **Session recap**. The automatic recap never appears in non-interactive mode. Claude Code caps both automatic recaps and `/recap` output at 400 characters.
+
+## [](#keep-working-briefly-past-a-usage-limit)Keep working briefly past a usage limit
+
+If you reach your claude.ai plan’s 5-hour [usage limit](errors.md#youve-hit-your-session-limit) partway through a task, Claude can keep working briefly to reach a stopping point. That work runs on a wrap-up allowance and counts toward your weekly limit. While Claude uses the allowance, a line under the prompt starts like this:
+
+```python
+Usage limit reached · wrapping up · limit resets 3:45pm · clau.de/wrap-up
+```
+
+To keep working after the allowance ends, run [`/usage-credits`](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription) at the Claude Code prompt, or [wait for the reset](#wait-for-a-usage-limit-to-reset). For who is eligible and how often the allowance applies, see [Claude Code Wrap-Up Allowance](https://support.claude.com/en/articles/17040437-claude-code-wrap-up-allowance) in the Help Center.
 
 ## [](#wait-for-a-usage-limit-to-reset)Wait for a usage limit to reset
 

@@ -2,7 +2,7 @@
 title: "Connect to a Managed Agents session from your terminal - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/sessions-connect"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-26T06:25:24Z"
+fetched_at: "2026-12-03T06:30:36Z"
 tags: ["agents", "api"]
 ---
 

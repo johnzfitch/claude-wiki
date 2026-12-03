@@ -2,7 +2,7 @@
 title: "Workflow runs - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/workflow-runs"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-26T06:26:00Z"
+fetched_at: "2026-12-03T06:30:35Z"
 tags: ["api"]
 ---
 
@@ -433,7 +433,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

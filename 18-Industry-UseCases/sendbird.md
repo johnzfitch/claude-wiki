@@ -336,7 +336,7 @@ Products
 
 - Enterprise plan
 
-  [Enterprise plan](../17-Billing-Plans/pricing-enterprise.md)
+  [Enterprise plan](enterprise.md)
   Enterprise plan
 
 - Download app
@@ -431,7 +431,7 @@ Solutions
 
 - Financial services
 
-  [Financial services](finance.md)
+  [Financial services](financial-services.md)
   Financial services
 
 - Government
@@ -530,7 +530,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](claude-com-customers.md)
+  [Customer stories](customers.md)
   Customer stories
 
 - Engineering at Anthropic

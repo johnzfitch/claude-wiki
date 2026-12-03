@@ -2,7 +2,7 @@
 title: "Get started with Claude for Education at your university (for Owners/Admins) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139094-getting-started-with-claude-for-education-at-your-university-for-owners-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:25:48Z"
+fetched_at: "2026-12-03T06:30:45Z"
 tags: ["enterprise"]
 ---
 
@@ -50,7 +50,7 @@ When enforcing SSO on your Education account, there are two distinct categories 
 
 After getting started with your plan, choose which Education features you’d like use and configure them in your account:
 
-- **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**
+- **[Project visibility and sharing](../15-Claude-AI-Features/project-visibility-and-sharing.md)**
 
 - **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164)**
 
@@ -66,7 +66,7 @@ Familiarize yourself with audit logs, data retention controls, and other adminis
 
 - **[Manage user feedback settings](../17-Billing-Plans/manage-user-feedback-settings-on-team-and-enterprise-plans-claude-help-center.md)**
 
-- **[How can I disable public projects?](https://support.claude.com/en/articles/9927533-how-can-i-disable-public-projects)**
+- **[How can I disable public projects?](../15-Claude-AI-Features/how-can-i-disable-public-projects.md)**
 
 ## Set up support paths
 

@@ -2,7 +2,8 @@
 title: "Claude Science (beta) | Claude by Anthropic"
 source_url: "https://www.claude.com/product/claude-science"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:27:24Z"
+fetched_at: "2026-12-03T06:31:52Z"
+last_modified: "Thu, 03 Dec 2026 06:25:08 GMT"
 tags: ["claude-ai", "search"]
 ---
 
@@ -10,28 +11,21 @@ tags: ["claude-ai", "search"]
 
 ## Your research partner for rigorous science
 
-The Claude Science app runs analyses, searches databases, and traces every step from data wrangling to publication, so you can spend time on science.
+Claude Science runs analyses, searches databases, and traces every step from data wrangling to publication, so you can spend time on science.
 
-Download now
-
-- [Mac (Apple Silicon)](https://downloads.claude.ai/claude-science/latest/mac-arm64.dmg)
-- [Mac (Intel)](https://downloads.claude.ai/claude-science/latest/mac-x64.dmg)
-- [Windows](https://downloads.claude.ai/claude-science/latest/windows-x64.exe)
-- [Linux](https://downloads.claude.ai/claude-science/latest/linux-x64)
-
-[Contact sales](https://www.claude.com/contact-sales/life-sciences)
+[Get started](https://claude.ai/science)[Contact sales](https://www.claude.com/contact-sales/life-sciences)
 
 ## Built for scientific research
 
 ### Rich scientific artifacts, fully reproducible
 
-View proteins, structures, and molecules natively, with every result designed to be reproducible and traced to their code.
+View figures, proteins, structures, and molecules natively, with every result designed to be reproducible and traced to its code.
 
 Interactive demo — open this page on a larger screen to try it
 
 ### Every artifact ships with its history
 
-Figures, tables, and notebooks include the exact code, environment, and conversation that produced them, so they can be reproduced, edited, or defended months later.
+Figures, tables, and notebooks include the exact code and environment that produced them, so they can be reproduced, edited, or defended months later.
 
 ### Built-in scientific renderers
 
@@ -61,7 +55,7 @@ Claude manages the environments each analysis needs, whether on your laptop, a L
 
 ### From one GPU to hundreds
 
-Writes batch scripts, then submits and manages jobs over SSH on your own machine or HPC cluster, or through your Modal account.
+Writes batch scripts, then submits and manages jobs on your own machine or remote compute cluster.
 
 ### Persistent Python and R kernels
 
@@ -87,7 +81,7 @@ Includes fully sourced indication dossiers available today, and a growing set of
 
 ## How researchers use Claude Science
 
-The app is pre-configured for every major domain in life sciences. When a project spans disciplines, it can help solve hard problems.
+Claude Science is pre-configured for every major domain in life sciences. When a project spans disciplines, it can help solve hard problems.
 
 Single-cell RNA-seq
 
@@ -183,16 +177,16 @@ Prasad Shirvalkar, Associate Professor of Neurosurgery and Anesthesiology, UCSF
 
 ## Works with your stack
 
-Connectors bring your internal APIs, ELNs, and bespoke pipelines into the workflow, so the Claude Science app works with the tools your lab already runs.
+Connectors bring your internal APIs, ELNs, and bespoke pipelines into the workflow, so Claude works with the tools your lab already runs.
 
 [Explore connectors](../04-API-Reference/Other/partners-mcp.md)
 
 ## Claude Science resources
 
 
-Introducing Claude Science, an AI workbench for scientists
+Get started with Claude Science
 
-Blog
+Docs
 
 
 See how you can accelerate scientific discovery with Claude
@@ -205,54 +199,60 @@ Claude Science AMA: How to accelerate scientific discovery
 Webinar
 
 
-Get started with Claude Science
+Introducing Claude Science, an AI workbench for scientists
 
-Docs
+Blog
 
 ## FAQ
 
+### I used the Claude Science app before. How do I access my previous work in Claude?
+
+Your previous work from the Claude Science desktop app is still stored on the computer or server you used to access the app. From that same device, visit [claude.ai/move-claude-science (opens in new tab)](https://claude.ai/move-claude-science) and follow the steps to select which Claude Science app work you’d like to add to Claude. On Team and Enterprise plans, your admin may need to set this up first. Adding work uploads a copy to your Claude account. The originals stay where they are. Because your work is stored on your own computer or server, you can add your Claude Science app work to Claude even after access to the app ends.
+
 ### Is Claude Science a new model?
 
-No. Claude Science is a public beta app, not a model. It runs on the same Claude models your plan includes, with the same safeguards. As elsewhere in Claude, some sensitive life-sciences requests may be handled by a different Claude model, and expanded access for vetted research organizations is available through our trusted-access programs. What’s new is everything around them: the scientific tools, database connections, and compute integrations that let Claude run full analyses on your own infrastructure.
+No. Claude Science, now in public beta, runs on the Claude models already included in your plan. It adds scientific skills and tools, and connects to databases and computing resources, so you can run full analyses with Claude.
 
-### What can the Claude Science app do that a general AI assistant can’t?
+The same safeguards apply. As in other Claude products, some sensitive life sciences requests may go to a different Claude model. Research organizations can apply for expanded access through our [Life Sciences Verification Program (opens in new tab)](../19-Reference/life-sciences-verification-program.md).
 
-General AI assistants can discuss biology, but they typically can’t run a pipeline, navigate scientific databases, orchestrate cluster jobs, or keep track of what happened in a previous session. Claude Science manages compute environments per specialist, and saves full provenance on every result. The app ships with analysis specialists for genomics, single-cell, proteomics, structural biology, cheminformatics, and more. It can connect natively to 60+ scientific databases and domain-specific open models. Claude Science uses the skills in NVIDIA’s [BioNeMo Agent Toolkit (opens in new tab)](https://nvidianews.nvidia.com/news/nvidia-launches-bionemo-agent-toolkit-giving-ai-agents-the-tools-to-accelerate-scientific-discovery) to connect natively to the life sciences models and libraries in [BioNeMo (opens in new tab)](https://github.com/NVIDIA-BioNeMo), including Evo 2, Boltz-2, and OpenFold3.
+### What can Claude Science do that a general AI assistant can’t?
+
+General AI assistants can discuss and write about scientific topics, but they typically can’t run a pipeline, navigate scientific databases, orchestrate cluster jobs, or keep track of what happened in a previous session. Claude Science manages compute environments, generates interactive artifacts, and saves provenance on every result. Its life sciences plugin includes analysis skills and tools for genomics, single-cell, proteomics, structural biology, cheminformatics, and more. It can connect natively to dozens of scientific databases and domain-specific open models.
 
 ### What about the pipelines and code I already have?
 
-The Claude Science app is designed to work with what you’ve already built. Connect your existing tools, ELNs, and internal systems through connectors. Bring your own scripts—it can read, run, and build on existing Python, R, and shell workflows without requiring you to rebuild anything from scratch.
+Claude Science is designed to work with what you’ve already built. Connect your existing tools, ELNs, and internal systems through connectors, skills, and plugins. Bring your own scripts—it can read, run, and build on existing Python, R, and shell workflows without requiring you to rebuild anything from scratch.
 
 ### Does this replace specialized tools?
 
-No. The Claude Science app is the workbench where specialized tools work together. Scientific tools, platforms, and domain-specific open models can plug in as skills or connectors. You keep what works and fill in the gaps.
+No. Claude Science is the workbench where specialized tools work together. Scientific tools, platforms, and domain-specific open models can connect via plugins.
 
 ### Is my research data private?
 
-The Claude Science app runs on your infrastructure; raw datasets and compute stay on the machines, clusters, or cloud accounts you choose; content included in prompts and model responses is processed by Anthropic under standard retention. Contact sales to discuss your team's specific needs.
+Claude Science runs in Claude, so your chats and files are stored under the same data policies as the rest of your Claude account. On Team and Enterprise plans, [by default, we don’t use your inputs or outputs to train our models (opens in new tab)](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training). On Free, Pro, and Max plans, you can view your settings at Settings \> Privacy. See how we handle data for [Team and Enterprise plans (opens in new tab)](https://privacy.claude.com/en/articles/9267385-does-anthropic-act-as-a-data-processor-or-controller) and for [Free, Pro, and Max plans (opens in new tab)](https://privacy.claude.com/en/articles/10458704-how-does-anthropic-protect-the-personal-data-of-claude-users). Contact sales to discuss your team’s specific needs.
 
-### Where does the Claude Science app run?
+### Where can I use Claude Science?
 
-Install the app wherever your data lives: your laptop, a lab Linux box, an HPC login node, or a cloud VM. Connect from your browser. Jobs run on local kernels, your Slurm cluster over SSH, or through your Modal account.
+Access [Claude Science (opens in new tab)](https://claude.ai/science) directly through Claude. You can configure Claude Science’s code execution tools to run isolated on your local computer, in Anthropic’s cloud, in a lab Linux box, an HPC login node, or on your own compute cluster.
 
 ### What does ‘provenance’ mean?
 
-Every artifact the Claude Science app produces includes the exact code that generated it, the environment it ran in, a plain-language description of what was done, and the conversation that led there. Results are designed to be reproducible months later, by anyone on your team. A background reviewer also works to flag any claim it can’t trace to evidence before results surface.
+Provenance is the record of how a result was made. Artifacts you create in Claude Science include the exact code behind them and the environment that code ran in. That record is designed to let anyone on your team reproduce your results months later. Before you see results, a background reviewer can look for claims it can’t trace to evidence and flag what it finds.
 
 ### Is this available now?
 
-Yes. The Claude Science app is in beta for macOS, Windows, and Linux on Pro, Max, Ultra, Team, and Enterprise plans. Team and Enterprise users need their admin to enable it first, except on the Claude Team plan for Scientists, where it’s on by default.
+Yes. Claude Science is in beta on Pro, Max, Ultra, Team, and Enterprise plans. Team and Enterprise users need their admin to enable it first.
 
 ### Is there a discount for academic or nonprofit groups?
 
-Yes. The discounted [Claude Team plan for scientists](programs-team-plan-for-scientists.md) includes access to the Claude Science app, and is available to active scientists at academic and nonprofit research institutions around the world. Eligibility is verified through the group's principal investigator.
+Yes. The discounted [Claude Team plan for scientists](programs-team-plan-for-scientists.md) includes access to Claude Science, and is available to active scientists at academic and nonprofit research institutions around the world. Eligibility is verified through the group's principal investigator.
 
 If you are a for-profit company, contract research organization, or industry R&D team, please see our [Team and Enterprise plans](../17-Billing-Plans/pricing.md#team-&-enterprise).
 
 ### Is there enterprise support?
 
-Yes. The Claude Science app is available on the Enterprise plan with SSO, SCIM provisioning, custom roles, usage analytics, Compliance API, and control over app features like connectors, skills, remote compute, memory, and more. It’s currently in beta, so admins should review the [documentation (opens in new tab)](http://claude.com/docs/claude-science) before rolling out. Contact sales to discuss your team’s requirements.
+Yes. Claude Science is available on the Enterprise plan with SSO, SCIM provisioning, custom roles, usage analytics, Compliance API, and control over features like connectors, skills, remote compute, package mirrors, and more. It’s currently in beta, so admins should review the [documentation (opens in new tab)](http://claude.com/docs/claude-science) before rolling out. Contact sales to discuss your team’s requirements.
 
 ### Where can I learn more?
 
-Start with the [documentation (opens in new tab)](https://claude.com/docs/claude-science/overview). It covers installation, connecting your tools and compute, and admin setup for Team and Enterprise.
+Start with the [documentation (opens in new tab)](https://claude.com/docs/claude-science/overview). It covers getting started, connecting your tools and compute, and admin setup for Team and Enterprise.

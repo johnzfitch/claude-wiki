@@ -2,7 +2,7 @@
 title: "Set up single sign-on (SSO) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso"
 category: "21-Account-Support"
-fetched_at: "2026-12-02T06:25:09Z"
+fetched_at: "2026-12-03T06:29:06Z"
 tags: ["account", "cli"]
 ---
 

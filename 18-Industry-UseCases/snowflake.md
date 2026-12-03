@@ -2,7 +2,7 @@
 title: "Snowflake Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/snowflake"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:27:16Z"
+fetched_at: "2026-12-03T06:31:45Z"
 tags: ["api", "case-studies", "enterprise", "security"]
 ---
 

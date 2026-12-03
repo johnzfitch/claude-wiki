@@ -1,6 +1,6 @@
 # Industry Use Cases
 
-325 pages. The full text of every page is in [llms.txt](llms.txt).
+330 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [A conversation with IRC on frontline health data | Claude by Anthropic](irc-qa.md) — health facilities across 40 countries
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](adalat-ai.md) — 50–200% productivity gains
@@ -93,6 +93,7 @@
 - [Cubic Claude Platform (API) case study | Claude by Anthropic](cubic.md) — feedback cycle - 2 min vs 2 hours
 - [Cursor Claude case study | Claude by Anthropic](cursor-qa.md) — builds software with Cursor
 - [Customer stories | Claude by Anthropic](claude-com-customers.md) — \$1.9 trillion a year counts on Stripe Stripe counts on Claude
+- [Customer stories | Claude by Anthropic](customers.md) — \$1.9 trillion a year counts on Stripe Stripe counts on Claude
 - [Customer story | Sendbird | Claude](sendbird.md) — competitive win rate increase
 - [Customer story | Spring.new | Claude | Claude by Anthropic](spring-new.md) — time savings on R&D projects
 - [Customer story | StackBlitz | Claude](stackblitz.md) — in application development costs
@@ -122,6 +123,7 @@
 - [Factory Claude Platform (API) case study | Claude by Anthropic](factory.md) — of development time saved
 - [Figma Claude Platform (API) case study | Claude by Anthropic](figma.md) — Working prototypes in minutes
 - [Financial services | Claude by Anthropic](finance.md) — Claude helps leading financial institutions across banking, insurance, asset and wealth management, and fintech improve how they serve clients and markets and…
+- [Financial services | Claude by Anthropic](financial-services.md) — Claude helps leading financial institutions across banking, insurance, asset and wealth management, and fintech improve how they serve clients and markets and…
 - [Firecrawl Case Study | Claude by Anthropic | Claude by Anthropic](firecrawl.md) — pull requests opened through Claude Tag since late June
 - [Fountain Claude Platform (API) case study | Claude by Anthropic](fountain.md) — in manual screening effort
 - [Freedom Forever Claude Platform (API) case study | Claude by Anthropic](freedom-forever.md) — on complex web automation tests (39 of 40 runs passed), compared to 20–60% for alternative frameworks
@@ -153,6 +155,7 @@
 - [IG Group Claude Enterprise case study | Claude by Anthropic](ig-group.md) — increase in certain cases
 - [Impel Claude case study | Claude by Anthropic](impel.md) — down from the 3 to 6 months reps once needed per new product
 - [Inscribe Claude Platform (API) case study | Claude by Anthropic](inscribe.md) — in output for one client example
+- [Intercom Claude Platform (API) case study | Claude by Anthropic](customers-intercom.md) — rate with human-quality support responses
 - [Intercom Claude Platform (API) case study | Claude by Anthropic](intercom.md) — rate with human-quality support responses
 - [Intuit Claude Platform (API) case study | Claude by Anthropic](intuit.md) — TurboTax customers during peak season
 - [JAKALA Claude case study | Claude by Anthropic](jakala.md) — ~70% reduction in time spent
@@ -208,6 +211,7 @@
 - [Nonprofits | Claude by Anthropic](nonprofits.md) — Claude helps nonprofits turn limited resources into lasting impact. Fund your mission, change how your organization runs, and build new tools or services for…
 - [Notability Claude Platform (API) case study | Claude by Anthropic](notability.md) — 220 million quiz questions
 - [Notion Claude Managed Agents case study | Claude by Anthropic](customers-notion.md) — 30+ concurrent agent tasks from a single task board
+- [Notion Claude Managed Agents case study | Claude by Anthropic](notion.md) — 30+ concurrent agent tasks from a single task board
 - [Notion Q&A | Claude Managed Agents | Claude by Anthropic](notion-qa.md) — created in the first three weeks
 - [Novo Nordisk Claude Code case study | Claude by Anthropic](novo-nordisk.md) — time spent producing clinical study documentation reduced from 10+ weeks to 10 minutes
 - [NRI Claude Platform (API) case study | Claude by Anthropic](nri.md) — for complex Japanese business documents
@@ -270,6 +274,7 @@
 - [Snowflake Claude Platform (API) case study | Claude by Anthropic](snowflake.md) — on complex text-to-SQL tasks
 - [Solvely.ai Claude Platform (API) case study | Claude by Anthropic](solvely.md) — app on App Store with 4.8/5 star rating
 - [Sourcegraph Claude Enterprise case study | Claude by Anthropic](sourcegraph-claude-for-work.md) — accuracy in identifying board meeting issues
+- [Sourcegraph Claude Platform (API) case study | Claude by Anthropic](customers-sourcegraph.md) — improvement over previous model
 - [Sourcegraph Claude Platform (API) case study | Claude by Anthropic](sourcegraph.md) — improvement over previous model
 - [Spellbook Claude Platform (API) case study | Claude by Anthropic](spellbook.md) — 530,000 contract reviews per month
 - [Spotify Claude Agent SDK case study | Claude by Anthropic](spotify.md) — Claude Agent SDKClaude Platform

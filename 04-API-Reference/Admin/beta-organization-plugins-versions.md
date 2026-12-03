@@ -2,7 +2,7 @@
 title: "Versions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/versions"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-26T06:26:01Z"
+fetched_at: "2026-12-03T06:30:21Z"
 tags: ["api"]
 ---
 

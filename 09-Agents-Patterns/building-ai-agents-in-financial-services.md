@@ -2,7 +2,7 @@
 title: "Building AI agents for financial services | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/building-ai-agents-in-financial-services"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-02T06:25:00Z"
+fetched_at: "2026-12-03T06:29:35Z"
 tags: ["agents"]
 ---
 
@@ -203,7 +203,7 @@ Learn how organizations like NBIM, Brex, and Verisk build and deply AI agents a
 
 Learn more about how organizations like Visa, Citi, and NBIM are transforming their industries with Claude for Financial Services.
 
-[See here](../18-Industry-UseCases/finance.md)
+[See here](../18-Industry-UseCases/financial-services.md)
 
 ## Related articles
 

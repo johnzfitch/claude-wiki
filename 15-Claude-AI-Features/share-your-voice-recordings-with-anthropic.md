@@ -2,7 +2,7 @@
 title: "Share your voice recordings with Anthropic | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:17Z"
+fetched_at: "2026-12-03T06:29:19Z"
 tags: ["claude-ai"]
 ---
 
@@ -35,7 +35,7 @@ We only keep audio you choose to share. If you tap "No thanks," the recording is
 
 - To delete every recording you've shared, across every organization you use Claude in, tap "Delete shared recordings." Deleting your Claude account also deletes them.
 
-- When you **[export your Claude data](../22-Safety-Policy/export-your-claude-data.md)**, any recordings you've shared are included in the download.
+- When you **[export your Claude data](https://support.claude.com/en/articles/9450526-export-your-claude-data)**, any recordings you've shared are included in the download.
 
 ## How we use your recordings
 

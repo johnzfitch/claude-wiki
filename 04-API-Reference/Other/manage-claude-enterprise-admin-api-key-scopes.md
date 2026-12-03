@@ -43,7 +43,7 @@ For the endpoints these scopes cover, see [User management](manage-claude-user-m
 
 Both scopes act on every project in your organization, private projects included.
 
-Project tags are in beta. The Claude Help Center’s [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) article says which organizations can use them. It also says how to set tags through the Admin API.
+Project tags are in beta. The Claude Help Center’s [Track spend by cost code with project tags](../../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md) article says which organizations can use them. It also says how to set tags through the Admin API.
 
 ### Plugins API
 

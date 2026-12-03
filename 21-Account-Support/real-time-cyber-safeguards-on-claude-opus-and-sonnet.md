@@ -2,7 +2,7 @@
 title: "Cyber Verification Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet"
 category: "21-Account-Support"
-fetched_at: "2026-12-02T06:26:04Z"
+fetched_at: "2026-12-03T06:31:02Z"
 tags: ["account"]
 ---
 

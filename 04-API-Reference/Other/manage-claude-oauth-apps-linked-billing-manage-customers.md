@@ -2,7 +2,7 @@
 title: "Manage linked customers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-25T06:24:39Z"
+fetched_at: "2026-12-03T06:30:38Z"
 tags: ["api", "billing"]
 ---
 

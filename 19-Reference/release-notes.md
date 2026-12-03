@@ -2,13 +2,11 @@
 title: "Release notes | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:25:53Z"
+fetched_at: "2026-12-03T06:30:49Z"
 tags: ["news-research"]
 ---
 
 # Release notes
-
-Updated today
 
 
 ## December 2026
@@ -21,7 +19,7 @@ The monthly recap on the Reflect page in Settings now shows an estimate of your 
 
 **Claude for Apple Watch**
 
-You can now have voice conversations with Claude from your Apple Watch. Claude for Apple Watch is available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise). It's off by default on Enterprise plans and isn't available in Claude for Intune or to some organizations. For requirements and setup, see **[Use Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
+You can now have voice conversations with Claude from your Apple Watch. Claude for Apple Watch is available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise). It's off by default on Enterprise plans and isn't available in Claude for Intune or to some organizations. For requirements and setup, see **[Use Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ## November 2026
 
@@ -29,7 +27,7 @@ You can now have voice conversations with Claude from your Apple Watch. Claude f
 
 **Projects (beta) for Team and Enterprise plans**
 
-The new version of projects is now in beta on Team and Enterprise plans. Users can hand Claude a stream of related work in one conversation, and an owner turns it on in Organization settings. For eligible Team organizations, it starts turning on by default December 9 unless an owner selects "Keep disabled." For more information, see **[Turn on the new version of projects for your Team or Enterprise organization](../13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization-claude-help.md)**.
+The new version of projects is now in beta on Team and Enterprise plans. Users can hand Claude a stream of related work in one conversation, and an owner turns it on in Organization settings. For eligible Team organizations, it starts turning on by default December 9 unless an owner selects "Keep disabled." For more information, see **[Turn on the new version of projects for your Team or Enterprise organization](https://support.claude.com/en/articles/18672918)**.
 
 ### November 24, 2026
 
@@ -71,7 +69,7 @@ Claude Meetings is rolling out in beta on Team and Enterprise plans in Claude an
 
 **Track spend by cost code with project tags (beta)**
 
-Eligible Enterprise organizations can now tag projects with the codes they already use, like a charge code or client-matter number, and see most spend in those projects by tag. This feature is available in beta. For more information, see **[Track spend by cost code with project tags](../15-Claude-AI-Features/track-spend-by-project-with-tags.md)**.
+Eligible Enterprise organizations can now tag projects with the codes they already use, like a charge code or client-matter number, and see most spend in those projects by tag. This feature is available in beta. For more information, see **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
 
 ### November 5, 2026
 
@@ -125,11 +123,11 @@ We just launched Claude Opus 5.5, the first model in our new Claude 5.5 family. 
 
 **Claude Cowork comes to every conversation**
 
-We're rolling out a new Claude experience that makes everything Claude Cowork does available from any conversation. Ask a quick question or hand Claude a bigger task, like a report, spreadsheet, or presentation, without choosing a mode first. Your chats, Cowork tasks, projects, connectors, and skills carry over. The new experience is rolling out gradually to Pro and Max plans on web, desktop, and mobile. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+We're rolling out a new Claude experience that makes everything Claude Cowork does available from any conversation. Ask a quick question or hand Claude a bigger task, like a report, spreadsheet, or presentation, without choosing a mode first. Your chats, Cowork tasks, projects, connectors, and skills carry over. The new experience is rolling out gradually to Pro and Max plans on web, desktop, and mobile. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
 
 **Create designs, decks, and docs in any conversation**
 
-You can now ask for a design, deck, or document in any conversation with Claude, including in Claude Code and the **Artifacts** tab, and edit it with Claude or directly as you work. Claude Design works inside your conversations with all of its features, including on-canvas editing and importing your design system. Claude Slides gives presentations their own starting point, and Claude Docs is a new way to write living documents with Claude and your team. Artifacts, including Claude Design, Claude Slides, and Claude Docs, are available on every plan, including Free. On Enterprise plans, Claude Design, Claude Slides, and Claude Docs are in beta. Learn more in **[What are artifacts and how do I use them?](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)** and **[Get started with Claude Docs](https://support.claude.com/en/articles/16923645)**.
+You can now ask for a design, deck, or document in any conversation with Claude, including in Claude Code and the **Artifacts** tab, and edit it with Claude or directly as you work. Claude Design works inside your conversations with all of its features, including on-canvas editing and importing your design system. Claude Slides gives presentations their own starting point, and Claude Docs is a new way to write living documents with Claude and your team. Artifacts, including Claude Design, Claude Slides, and Claude Docs, are available on every plan, including Free. On Enterprise plans, Claude Design, Claude Slides, and Claude Docs are in beta. Learn more in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992)** and **[Get started with Claude Docs](https://support.claude.com/en/articles/16923645)**.
 
 ### September 15, 2026
 
@@ -161,7 +159,7 @@ Memory now works across chat and Cowork in the cloud. Everything Claude remember
 
 **Skill and plugin security scanning (beta)**
 
-Enterprise plans can now turn on skill and plugin security scanning to automatically check third-party skills and plugins for malicious content when someone uploads or edits them. For more information, see **[Get started with skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
+Enterprise plans can now turn on skill and plugin security scanning to automatically check third-party skills and plugins for malicious content when someone uploads or edits them. For more information, see **[Get started with skill and plugin scanning](../15-Claude-AI-Features/get-started-with-skill-and-plugin-scanning-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -240,7 +238,7 @@ We've suspended access to Claude Fable 5 and Claude Mythos 5. We aim to return a
 
 **Edit Claude’s drafts in place**
 
-When Claude writes a draft in chat or Claude Cowork (a report, a plan, a brief), it opens right beside your chat. Highlight the part you want changed, type the change, and Claude makes the edit right where you marked it. No switching apps, no re-describing paragraphs in chat. For more information, see **[Work with artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_9cbf05e668)**.
+When Claude writes a draft in chat or Claude Cowork (a report, a plan, a brief), it opens right beside your chat. Highlight the part you want changed, type the change, and Claude makes the edit right where you marked it. No switching apps, no re-describing paragraphs in chat. For more information, see **[Work with artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them#h_9cbf05e668)**.
 
 ### June 9, 2026
 
@@ -704,6 +702,6 @@ Claude Opus 4.1 (an incremental update to Opus 4) brings enhanced performance as
 
 **Project Sharing**
 
-Enabled project permissions and sharing for Team and Enterprise plans. See **[Organization-wide sharing](https://support.anthropic.com/en/articles/9519189-project-visibility-and-sharing#h_0b584425bc)** for more information.
+Enabled project permissions and sharing for Team and Enterprise plans. See **[Organization-wide sharing](../15-Claude-AI-Features/project-visibility-and-sharing.md#h_0b584425bc)** for more information.
 
 **Note:** Refer to **[our docs](https://docs.anthropic.com/en/release-notes/overview)** for historical release notes.

@@ -2,11 +2,13 @@
 title: "Set up the Microsoft 365 connector | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector"
 category: "14-Connectors"
-fetched_at: "2026-12-02T06:25:04Z"
+fetched_at: "2026-12-03T06:29:03Z"
 tags: ["connectors", "security"]
 ---
 
 # Set up the Microsoft 365 connector
+
+Updated today
 
 
 This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. You can also enable write tools, which let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
@@ -333,7 +335,7 @@ The Microsoft 365 connector searches SharePoint across the entire tenant using t
 
 - **Permission inheritance:** Claude mirrors each user's existing Microsoft 365 permissions. Members can't access anything through Claude that they couldn't already see directly in Microsoft 365.
 
-- **Sensitivity labels (beta, Enterprise plans):** Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block. Learn more in **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
+- **Sensitivity labels (Enterprise plans):** Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block. Learn more in **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
 
 - **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it.
 
@@ -403,7 +405,7 @@ To check whether this is the cause:
 
 ### Claude can't open a file or email, or leaves email out of a list
 
-If your organization blocks sensitivity labels (beta, Enterprise plans), the connector refuses content with a blocked label, and content whose label it can't determine, such as a password-protected file. Mail folder lists leave these emails out. Members can still open the content in Microsoft 365. An Owner or Primary Owner can check which labels are blocked in **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** under **Blocked sensitivity labels**.
+If your organization blocks sensitivity labels (Enterprise plans), the connector refuses content with a blocked label, and content whose label it can't determine, such as a password-protected file. Mail folder lists leave these emails out. Members can still open the content in Microsoft 365. An Owner or Primary Owner can check which labels are blocked in **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** under **Blocked sensitivity labels**.
 
 ### Conditional Access is blocking the connection
 

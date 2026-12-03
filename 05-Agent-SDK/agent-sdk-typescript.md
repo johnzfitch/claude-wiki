@@ -2,8 +2,8 @@
 title: "Agent SDK reference - TypeScript - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/typescript"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-02T06:25:05Z"
-last_modified: "Wed, 02 Dec 2026 05:08:41 GMT"
+fetched_at: "2026-12-03T06:29:55Z"
+last_modified: "Thu, 03 Dec 2026 06:23:00 GMT"
 tags: ["agents", "claude-code", "sdk", "typescript"]
 ---
 
@@ -1323,7 +1323,7 @@ Read token attribution from the collection fields:
 - `memoryFiles` lists each loaded memory file with its cost.
 - `skills.skillFrontmatter` attributes the skill listing’s tokens to each included skill. The per-skill counts measure each skill’s listing entry as Claude Code actually sends it, which can be shorter than the skill’s full frontmatter. Compare `skills.totalSkills` with `skills.includedSkills` to see whether every discovered skill made it into the listing.
 
-`totalTokens` is the session’s current context usage, and `maxTokens` is the window that usage is measured against. That window is the model’s context window, or the lower auto-compaction window when one applies. `rawMaxTokens` carries the same value as `maxTokens`, and `percentage` is `totalTokens` as a rounded percentage of that window. `apiUsage` holds the usage from the latest API response, not a running total for the session. Claude Code leaves the optional `deferredBuiltinTools`, `systemTools`, and `systemPromptSections` diagnostics unset, so expect them to be absent even though the type declares them.
+`totalTokens` is the session’s current context usage, and `maxTokens` is the window that usage is measured against. That window is the model’s context window, or the lower auto-compaction window when one applies. `rawMaxTokens` carries the same value as `maxTokens`, and `percentage` is `totalTokens` as a rounded percentage of that window. `apiUsage` holds the usage from the latest API response, not a running total for the session. The optional `deferredBuiltinTools`, `systemTools`, and `systemPromptSections` fields are absent from the response.
 
 #### [](#trace-context-tokens)Find a row by ID, a server’s instruction tokens, or an entry’s plugin and file
 
@@ -6228,7 +6228,7 @@ type SandboxNetworkConfig = {
 
 | Property | Type | Default | Description |
 |:---|:---|:---|:---|
-| `allowedDomains` | `string[]` | `[]` | Domain names that sandboxed processes can access |
+| `allowedDomains` | `string[]` | `[]` | Domain names that sandboxed processes can access [without approval](../02-Claude-Code-CLI/sandboxing.md#hosts-outside-your-allowed-domains) |
 | `deniedDomains` | `string[]` | `[]` | Domain names that sandboxed processes cannot access. Takes precedence over `allowedDomains` |
 | `strictAllowlist` | `boolean` | `false` | Deny sandboxed commands access to hosts outside the [network allowlist](../02-Claude-Code-CLI/sandboxing.md#network-isolation) instead of prompting. Enforced for sandboxed commands only; in-process tools such as WebFetch aren’t gated by it. Only honored from user, managed, or CLI `--settings` settings; project settings are ignored. Requires Claude Code v2.1.219 or later |
 | `allowManagedDomainsOnly` | `boolean` | `false` | Managed-settings only. When set in [managed settings](../13-Enterprise-Admin/managed-settings.md), only `allowedDomains` entries and `WebFetch(domain:...)` allow rules from managed settings are honored, and allow entries from user, project, or local settings are ignored. From the SDK, pass it through the [`managedSettings`](#options) option |
@@ -6260,7 +6260,7 @@ type SandboxFilesystemConfig = {
 
 ### [](#permissions-fallback-for-unsandboxed-commands)Permissions Fallback for Unsandboxed Commands
 
-When `allowUnsandboxedCommands` is enabled, the model can request to run commands outside the sandbox by setting `dangerouslyDisableSandbox: true` in the tool input. These requests fall back to the existing permissions system, meaning your `canUseTool` handler is invoked, allowing you to implement custom authorization logic. Your `excludedCommands` entries instead take a call out of the sandbox with no model involvement; [`sandbox.excludedCommands`](../02-Claude-Code-CLI/settings-reference.md#sandbox-excludedcommands) covers when an entry applies. In the example below, `isCommandAuthorized` stands in for an authorization check you define.
+When the `allowUnsandboxedCommands` option is enabled, the model can request to run commands outside the sandbox by setting `dangerouslyDisableSandbox: true` in the tool input. Claude Code [evaluates permissions](agent-sdk-permissions.md#how-permissions-are-evaluated) for these requests, and some skip your `canUseTool` handler. For example, Claude Code skips the handler when an [allow rule like `Bash(curl *)`](../02-Claude-Code-CLI/sandboxing.md#the-unsandboxed-retry-escape-hatch) approves the command. Your `excludedCommands` entries instead take a call out of the sandbox with no model involvement; [`sandbox.excludedCommands`](../02-Claude-Code-CLI/settings-reference.md#sandbox-excludedcommands) covers when an entry applies. This example’s handler denies the unsandboxed Bash requests it receives unless your `isCommandAuthorized` function approves them:
 
 ```python
 import { query } from "@anthropic-ai/claude-agent-sdk";

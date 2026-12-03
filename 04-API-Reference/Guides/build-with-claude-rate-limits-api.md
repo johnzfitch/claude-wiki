@@ -16,7 +16,7 @@ Programmatically query your organization's API rate limits with the Rate Limits 
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 </Tip>
 
-The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Limits](../Other/playground.md) page in the Claude Console.
+The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Limits](../Other/settings-profile.md) page in the Claude Console.
 
 Use this API to:
 

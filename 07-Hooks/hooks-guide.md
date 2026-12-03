@@ -2,8 +2,8 @@
 title: "Automate actions with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks-guide"
 category: "07-Hooks"
-fetched_at: "2026-12-02T06:25:20Z"
-last_modified: "Wed, 02 Dec 2026 05:07:16 GMT"
+fetched_at: "2026-12-03T06:29:58Z"
+last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting"]
 ---
 
@@ -821,7 +821,7 @@ For decisions that require judgment rather than deterministic rules, use `type: 
   - `PostToolUse`: by default the turn ends and the `reason` appears in the chat as a warning line. Set `continueOnBlock: true` to feed the `reason` back to Claude and continue the turn instead
   - `PostToolBatch`, `UserPromptSubmit`, and `UserPromptExpansion`: the turn ends and the `reason` appears in the chat as a warning line
 
-This example uses a `Stop` hook to ask the model whether all requested tasks are complete. If the model returns `"ok": false` because the condition isn’t met yet, Claude keeps working and uses the `reason` as its next instruction:
+This example uses a `Stop` hook to ask the model whether all requested tasks are complete. If the model returns `"ok": false` because some requested tasks aren’t complete yet, Claude receives the `reason` and keeps working:
 
 ```python
 {
@@ -943,7 +943,7 @@ The hook is configured but never executes.
 
 ### [](#hook-error-in-output)Hook error in output
 
-You see a message like “PreToolUse hook error: …” in the transcript.
+You see a message such as `PreToolUse:Bash hook failed` or `PreToolUse:Bash hook error: ...` in the transcript.
 
 - Your script exited with a non-zero code unexpectedly. Test it manually by piping sample JSON:
 
@@ -1016,10 +1016,10 @@ When your hook returns `permissionDecision` or `additionalContext` at the top le
 
 Press `Ctrl+O` to open the transcript view and look for the hook’s outcome:
 
-- **Success**: you see nothing, unless the hook’s JSON surfaces something, such as `systemMessage` or Stop hook feedback.
+- **Success**: look for any `systemMessage` text from your hook on [events that show it](hooks.md#json-output). For a `Stop` hook’s `additionalContext` field, look for a `Stop hook says` line.
   - To confirm the hook ran, check for its effect, like a reformatted file
 - **Blocking error**: on most events you see the message that came with the block, for example `Blocked: rm commands are not allowed`. On a few events, such as `ConfigChange` and `Elicitation`, you see no message. [Exit code 2](hooks.md#exit-code-2) covers where the message comes from.
-- **Non-blocking error**: a `<hook name> hook error` notice with `Failed with non-blocking status code:` means your hook didn’t stop the action. You don’t see this notice when a command hook on an event such as `Notification` fails.
+- **Non-blocking error**: if you see a `PreToolUse:<tool> hook failed` notice with your hook’s stderr under it, your hook didn’t stop the call. On some events, such as `Notification`, you see no notice when a command hook fails.
 
 To look up the outcome for a combination of exit code and stdout on an event such as `PreToolUse`, see [Exit code output](hooks.md#exit-code-output) in the reference. Check the same section for events with their own exit code rules, such as `WorktreeCreate`. For execution details, read the [debug log](hooks.md#debug-hooks). Start Claude Code with `claude --debug-file /tmp/claude.log` to write to a known path, then `tail -f /tmp/claude.log` in another terminal. If you started without that flag, run `/debug` mid-session to enable logging and find the log path.
 

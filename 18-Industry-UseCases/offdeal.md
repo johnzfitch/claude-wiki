@@ -2,7 +2,7 @@
 title: "OffDeal Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/offdeal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:59Z"
+fetched_at: "2026-12-03T06:29:48Z"
 tags: ["agents", "case-studies", "sdk", "subagents"]
 ---
 
@@ -80,7 +80,7 @@ Financial services
 
 Accelerate financial due diligence, modeling, and analysis with enterprise-grade AI built for compliance and security.
 
-[Read more](finance.md)
+[Read more](financial-services.md)
 
 ## The outcome
 

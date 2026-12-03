@@ -2,7 +2,7 @@
 title: "Figma Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/figma"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:51Z"
+fetched_at: "2026-12-03T06:31:33Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -100,6 +100,21 @@ This acceleration enables entirely new workflows. Early users have shared compel
 Beyond individual productivity, Claude also democratizes who can contribute to product development. Mullans observed, “Product managers who think in spreadsheets and data tables can now create visual prototypes to communicate their ideas. Engineers can quickly mock up interfaces without spending time with CSS. Everyone across the organization can contribute more effectively to the design process.”
 
 The shift goes deeper than tools—it’s changing how teams approach product development. Now, engineers can design, product managers can prototype, and designers can ship software. Figma Make is blurring the boundaries between different roles, helping everyone visualize an idea, participate in the design process, and bring a product to life.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

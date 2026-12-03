@@ -2,11 +2,13 @@
 title: "Use Claude Cowork safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13364135"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:58Z"
+fetched_at: "2026-12-03T06:30:56Z"
 tags: ["claude-ai"]
 ---
 
 # Use Claude Cowork safely
+
+Updated today
 
 
 Cowork sessions run in the cloud on Anthropic's servers, and Claude reaches your files, browser, and apps through the Claude Desktop app. These capabilities come with risks worth understanding. This article covers what we've built to keep you safe, what you should watch for, and how to protect yourself when using Cowork.
@@ -15,7 +17,7 @@ Cowork sessions run in the cloud on Anthropic's servers, and Claude reaches your
 
 Claude Cowork is available on desktop on all paid plans (Pro, Max, Ultra, Team, and Enterprise). On web and mobile, it's available on Pro, Max, Ultra, and Team plans (in beta on Team), and on Enterprise plans when an owner enables it. For where to find it on each surface and what's available where, see **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -105,11 +107,13 @@ Scheduled tasks run in the cloud, which means Claude can work when you're away f
 
 - **Avoid sensitive data and consequential actions.** Don't schedule tasks that access sensitive files, send messages on your behalf, make purchases, or take other actions that are difficult to undo.
 
-- **Review outputs after each run.** Check the results of scheduled tasks regularly to make sure Claude is performing as expected. You can review past runs from the "Scheduled" page in the left sidebar.
+- **Be specific when a task browses the web.** Name the sites Claude should use and the actions it should take there. This lowers the chance that Claude follows misleading instructions on a page or does something you didn't intend.
+
+- **Review outputs after each run.** Check the results of scheduled tasks regularly to make sure Claude is performing as expected. You can review past runs from **[your scheduled tasks page](https://claude.ai/scheduled-task)**.
 
 - **Pause tasks you're not actively using.** If you no longer need a scheduled task, pause or delete it rather than leaving it running in the background.
 
-Scheduled tasks run on their own even when your computer is off. Review past runs from the “Scheduled” page in the left sidebar on any surface. For more on setting up and managing scheduled tasks, see **[Schedule recurring tasks in Cowork](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork)**.
+Scheduled tasks run on their own even when your computer is off. Review past runs from **[your scheduled tasks page](https://claude.ai/scheduled-task)** on any surface. For more on setting up and managing scheduled tasks, see **[Schedule recurring tasks in Cowork](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork)**.
 
 **4. Match your oversight to the stakes**
 
@@ -145,6 +149,8 @@ Only give Claude internet access to sites you trust. Web content is a primary ve
 
 When you run a Cowork session in the Chrome side panel, Claude can see the page you're on, including pages behind a login. Be deliberate about which tabs are open when you use it, and remember that the session is saved to your history.
 
+When you type into a page in the built-in browser or Claude in Chrome, Claude is designed not to see passwords in password fields, credit card information, one-time codes, and other information we detect as sensitive. Detection won't catch everything, so don't enter information you don't want Claude to see. Learn more about **[sensitive information in the built-in browser](https://support.claude.com/en/articles/16607400)** and **[sensitive information in Claude in Chrome](use-claude-in-chrome-safely-claude-help-center.md)**.
+
 **Important:** Network egress permissions don't apply to the web fetch or **[web search](enabling-and-using-web-search.md)** tools or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team or Enterprise plan owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**, or Claude in Chrome via **[Organization settings \> Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
 
 **7. Be especially cautious with unfamiliar MCPs and plugins**
@@ -153,7 +159,7 @@ Desktop extensions (MCPs) and plugins expand what Claude can do, but each one in
 
 Local MCP servers bundled with plugins and desktop extensions run on your computer with the same permissions as any other program you run. Stick to verified extensions from the Claude Desktop directory, and carefully evaluate the permissions any extension or plugin requests before installing.
 
-On the Enterprise plan, your organization can turn on skill scanning to check skills and plugins for malicious content when they're installed. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
+On the Enterprise plan, your organization can turn on skill scanning to check skills and plugins for malicious content when they're installed. Learn more about **[skill and plugin scanning](get-started-with-skill-and-plugin-scanning-claude-help-center.md)**.
 
 For more on plugins, see **[Use plugins in Claude](https://support.claude.com/en/articles/13837440)**.
 
@@ -169,7 +175,7 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#6a1f190f18190b0c0f1e132a0b041e0218051a030944090507) or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1d686e786f6e7c7b7869645d7c7369756f726d747e337e7270) or use the in-app feedback button. Your reports help us improve our defenses.
 
 ------------------------------------------------------------------------
 

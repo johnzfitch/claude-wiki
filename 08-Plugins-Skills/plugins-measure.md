@@ -2,8 +2,8 @@
 title: "Measure plugin cost and usage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/measure"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-19T06:22:39Z"
-last_modified: "Thu, 19 Nov 2026 03:47:58 GMT"
+fetched_at: "2026-12-03T06:30:03Z"
+last_modified: "Thu, 03 Dec 2026 06:26:14 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -86,7 +86,7 @@ Each part of the output answers a different question:
 
 ### [](#lower-the-always-on-figure)Lower the always-on figure
 
-If you maintain the plugin, these changes reduce what it adds to every session. If you only use it, your options are to disable or uninstall it; see [Manage installed plugins](discover-plugins.md#manage-installed-plugins). The always-on figure counts each component’s name plus its `description` and `when_to_use` frontmatter. To lower it:
+If you maintain the plugin, these changes reduce what it adds to every session. If you only use it, your options are to disable or uninstall it; see [Manage installed plugins](discover-plugins.md#manage-installed-plugins). The always-on figure counts each component’s name plus its `description` and `when_to_use` frontmatter. You can lower it in the following ways:
 
 - Shorten skill and agent descriptions.
 - Split a large plugin so users install only the components they need.
@@ -170,3 +170,9 @@ On the Enterprise plan, the Analytics API answers “which plugins does my organ
 - [Lower the always-on figure](#lower-the-always-on-figure): what to change in the plugin to reduce its per-turn cost
 - [Plugin security and trust](plugins-security.md#find-plugins-in-telemetry): which telemetry fields carry plugin names and when they’re redacted
 - [Monitoring usage](../13-Enterprise-Admin/monitoring-usage.md): the full OpenTelemetry event reference
+
+
+Publish a plugin
+
+
+Recommend from your CLI

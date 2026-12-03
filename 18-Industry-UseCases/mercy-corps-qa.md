@@ -158,7 +158,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 ## Industries
 
 - [Financial advisors](financial-advisors.md)
-- [Financial services](finance.md)
+- [Financial services](financial-services.md)
 - [Government](government.md)
 - [Healthcare](healthcare.md)
 - [Higher education](education.md)
@@ -176,7 +176,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -197,7 +197,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 - [Webinars](https://www.claude.com/resources/webinars)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Claude Academy](https://academy.claude.com/)
-- [Customer stories](claude-com-customers.md)
+- [Customer stories](customers.md)
 - [Events](https://www.anthropic.com/events)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](https://www.claude.com/marketplace/service-partners)
@@ -282,7 +282,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 ## Industries
 
 - [Financial advisors](financial-advisors.md)
-- [Financial services](finance.md)
+- [Financial services](financial-services.md)
 - [Government](government.md)
 - [Healthcare](healthcare.md)
 - [Higher education](education.md)
@@ -300,7 +300,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -321,7 +321,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 - [Webinars](https://www.claude.com/resources/webinars)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Claude Academy](https://academy.claude.com/)
-- [Customer stories](claude-com-customers.md)
+- [Customer stories](customers.md)
 - [Events](https://www.anthropic.com/events)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](https://www.claude.com/marketplace/service-partners)

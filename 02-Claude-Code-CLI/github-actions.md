@@ -2,8 +2,8 @@
 title: "Claude Code GitHub Actions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/github-actions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-20T06:25:36Z"
-last_modified: "Fri, 20 Nov 2026 03:02:43 GMT"
+fetched_at: "2026-12-03T06:28:28Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -155,7 +155,7 @@ After setup, test the Claude Code GitHub Action by tagging `@claude` in an issue
 
 ### [](#set-up-for-an-organization)Set up for an organization
 
-With quick setup or manual setup, you configure one repository at a time. To roll the Claude Code GitHub Action out across an organization:
+With quick setup or manual setup, you configure one repository at a time. To roll the Claude Code GitHub Action out across an organization, do the following:
 
 - Install the [Claude GitHub App](https://github.com/apps/claude) once at the organization level, choosing all repositories or a selected list
 - Store the authentication secret as an organization-level Actions secret so each repository doesn’t need its own copy
@@ -455,3 +455,6 @@ For the full input mapping and before-and-after examples, see the [migration gui
 - [Configuration reference](https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md#inputs): the full list of action inputs
 - [Examples directory](https://github.com/anthropics/claude-code-action/tree/main/examples): ready-to-use workflows for more scenarios
 - [Code Review](code-review.md): automatic pull request review without maintaining a workflow file
+
+
+Claude Security plugin

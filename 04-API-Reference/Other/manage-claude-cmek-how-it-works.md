@@ -2,7 +2,7 @@
 title: "How CMEK works - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-25T06:25:29Z"
+fetched_at: "2026-12-03T06:30:35Z"
 tags: ["api"]
 ---
 

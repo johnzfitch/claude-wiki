@@ -2,7 +2,7 @@
 title: "Compare cloud providers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466110-compare-cloud-providers"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:19Z"
+fetched_at: "2026-12-03T06:29:21Z"
 tags: ["claude-ai"]
 ---
 
@@ -13,7 +13,7 @@ Claude Desktop on 3P works with Amazon Bedrock, Google Cloud, and Microsoft Foun
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
 
 [TABLE]
 

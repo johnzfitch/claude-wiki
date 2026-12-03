@@ -2,7 +2,7 @@
 title: "Self-hosted worker reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-26T06:25:58Z"
+fetched_at: "2026-12-03T06:30:40Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -137,6 +137,7 @@ The Python, TypeScript, and Go SDKs provide three helpers at different levels of
 |----|----|
 | `tools` | A factory that receives the session’s `AgentToolContext` and returns the tool list. Defaults to the standard agent toolset. |
 | `max_idle` | How long the worker waits while a session is idle before it finishes with the session. Idle time with a [`requires_action` stop reason](managed-agents-events-and-streaming.md#respond-when-the-session-goes-idle) does not count. Defaults to 60 seconds. To wait 5 minutes, set it to `300`. To turn the limit off, set it to `None`. |
+| `max_concurrent_calls` | How many tool calls of a session can run at the same time. Defaults to 1, so calls run one at a time. With a higher value, the calls of different [session threads](managed-agents-session-threads.md) run concurrently, so your tools must be safe to call concurrently. The calls of one thread still run one at a time. To turn the limit off, set it to `None`. |
 | `memory_sync_interval` | The shortest time between two syncs of the attached memory stores while the session runs. The worker checks the interval after each call to a tool that runs in your sandbox, not on a timer. Defaults to 15 seconds. See [Sync interval](managed-agents-self-hosted-sandboxes-memory.md#sync-interval). |
 | `memory_sync_deletions` | Whether files the agent deletes locally are also deleted from the store. See [Deletions](managed-agents-self-hosted-sandboxes-memory.md#deletions). |
 
@@ -220,7 +221,7 @@ For a complete example, see [Launch sandboxes from the SDK poller](managed-agent
 
 ### Session tool runner
 
-`client.beta.sessions.events.tool_runner()` takes a tool list as `tools`. To build that list, set up `AgentToolContext` yourself and call `beta_agent_toolset_20260401(env)`:
+`client.beta.sessions.events.tool_runner()` takes the same [`max_concurrent_calls`](#environment-worker) option as `EnvironmentWorker`. It also takes a tool list as `tools`. To build that list, set up `AgentToolContext` yourself and call `beta_agent_toolset_20260401(env)`:
 
 cURL
 

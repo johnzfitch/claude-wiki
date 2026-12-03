@@ -2,8 +2,8 @@
 title: "Give Claude custom tools - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/custom-tools"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-20T06:25:29Z"
-last_modified: "Fri, 20 Nov 2026 02:51:26 GMT"
+fetched_at: "2026-12-03T06:28:19Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -213,7 +213,6 @@ async def main():
         prompt="What's the temperature in San Francisco?",
         options=options,
     ):
-        # ResultMessage is the final message after all tool calls complete
         if isinstance(message, ResultMessage) and message.subtype == "success":
             print(message.result)
 
@@ -231,7 +230,6 @@ for await (const message of query({
     allowedTools: ["mcp__weather__get_temperature"]
   }
 })) {
-  // "result" is the final message after all tool calls complete
   if (message.type === "result" && message.subtype === "success") {
     console.log(message.result);
   }
@@ -973,3 +971,9 @@ You can mix the patterns on this page in the same server: a single server can ho
 - If your server grows to dozens of tools, see [tool search](agent-sdk-tool-search.md) to defer loading them until Claude needs them.
 - To connect to external MCP servers (filesystem, GitHub, Slack) instead of building your own, see [Connect MCP servers](agent-sdk-mcp.md).
 - To control which tools run automatically versus requiring approval, see [Configure permissions](agent-sdk-permissions.md).
+
+
+Get structured output from agents
+
+
+Connect to external tools with MCP

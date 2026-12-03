@@ -2,7 +2,7 @@
 title: "API key best practices: keep your keys safe and secure | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:26:26Z"
+fetched_at: "2026-12-03T06:31:17Z"
 tags: ["api", "git", "github", "security"]
 ---
 

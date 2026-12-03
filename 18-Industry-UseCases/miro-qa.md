@@ -2,7 +2,7 @@
 title: "Miro Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/miro-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:56Z"
+fetched_at: "2026-12-03T06:31:39Z"
 tags: ["case-studies"]
 ---
 
@@ -111,6 +111,21 @@ The best version starts by zooming out: you keep each piece clean and simple, th
 **Woods:** My number one piece of advice is to nominate a few champions within your team to lead the charge. Having dedicated people who stay on top of updates, filter down what the team actually needs to know, and act as a first line of defense for questions makes adopting a powerful new tool feel a lot less overwhelming.
 
 And don’t let a lack of control paralyze you. Early on, I was actually afraid to connect my Google Drive or Gmail because I was worried about accidentally deleting something or sending an email I didn’t mean to. That fear definitely delayed some of the workflows I could have built sooner. Once I took the time to read into how the permissions were structured, those concerns completely vanished. You pick which folders and tools Claude can reach, and it can’t touch anything outside that.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

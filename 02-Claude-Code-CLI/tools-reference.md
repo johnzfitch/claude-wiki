@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:30Z"
-last_modified: "Wed, 02 Dec 2026 05:19:12 GMT"
+fetched_at: "2026-12-03T06:30:12Z"
+last_modified: "Thu, 03 Dec 2026 06:26:14 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -31,6 +31,8 @@ Back to top
 - [EndConversation tool behavior](#endconversation-tool-behavior)
 - [EnterWorktree tool behavior](#enterworktree-tool-behavior)
 - [Glob tool behavior](#glob-tool-behavior)
+  - [Glob patterns and results](#glob-patterns-and-results)
+  - [Glob permission and input checks](#glob-permission-and-input-checks)
 - [Grep tool behavior](#grep-tool-behavior)
 - [LSP tool behavior](#lsp-tool-behavior)
 - [Monitor tool](#monitor-tool)
@@ -182,7 +184,7 @@ To cap how many turns a subagent runs, set `maxTurns` in the [subagent definitio
 
 - **Neither field set**: the subagent inherits every [tool available to subagents](../09-Agents-Patterns/sub-agents.md#available-tools).
 - **`tools` only**: the subagent gets the listed tools. With [`memory`](../09-Agents-Patterns/sub-agents.md#enable-persistent-memory) enabled, it also gets Read, Write, and Edit.
-- **`disallowedTools` only**: the subagent gets every parent tool except the listed ones.
+- **`disallowedTools` only**: the subagent can’t use the listed tools.
 - **Both set**: `disallowedTools` takes precedence. A tool listed in both is removed.
 
 In every case, the resolved set is limited to the [tools available to subagents](../09-Agents-Patterns/sub-agents.md#available-tools): a tool that isn’t available to subagents is never granted, even when listed in `tools`. Where the conditions in the `SubagentHandback` tools-table entry hold, Claude Code also gives the subagent that tool, even if you leave it out of `tools` or list it in `disallowedTools`. If no entry in `tools` matches a usable tool, see [Agent would be spawned with zero tools](errors.md#agent-would-be-spawned-with-zero-tools). Launching the subagent doesn’t itself prompt for permission. Claude Code checks the subagent’s own tool calls against your permission rules as it runs. Where you see a subagent’s permission prompts depends on whether it runs in the foreground or the background. Claude Code runs subagents in the background by default, apart from the [cases that run in the foreground](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background).
@@ -232,7 +234,7 @@ Claude Code streams a command’s output to a working file as the command runs; 
 
 | Result | What Claude gets |
 |:---|:---|
-| Valid | Inline up to roughly 30,000 characters by default; past that, the path of a file saved to the session directory and truncated past 64 MiB, plus a preview of up to the first 2,000 characters, and Claude reads or searches the file when it needs the rest |
+| Valid | Inline up to roughly 30,000 characters by default. Past that, the path of a file saved to the session directory and truncated past 64 MiB, plus a preview of up to 2,000 characters. The preview shows the start of the output, or its start and end in some [cloud sessions](claude-code-on-the-web.md). Claude reads or searches the file when it needs the rest |
 | Failure | Inline up to roughly 10,000 characters; past that, a head-and-tail excerpt of that size cut from the read-back window, with no file path |
 
 A command that exits 1 counts as a valid result for the Bash tool only when Claude Code recognizes exit code 1 as a benign outcome for that command: `grep`, `rg`, `egrep`, `fgrep`, `find`, `diff`, `test`, and `[`, plus `git diff` and `git grep`. Every other command that exits 1 counts as a failure, even when exit 1 is a benign informational outcome: no matches for `pgrep` and `jq -e`, files that differ for `cmp`. [`BASH_MAX_OUTPUT_LENGTH`](env-vars.md) sets how many characters of output Claude Code reads back from the working file into a command’s result: 30,000 by default, up to a hard ceiling of 150,000. Raise it when your commands routinely overflow that window, such as a verbose build or a full test-suite log. Raising it enlarges the read-back window, which is also the window a failing command’s excerpt is cut from. It doesn’t raise the inline ceilings: a valid result over the inline ceiling arrives as a file path plus preview regardless of this variable. To change how much of a valid result Claude receives inline, set the [`bashOutputMaxChars`](settings-reference.md#bashoutputmaxchars) setting instead, up to 128,000 characters. It sizes the inline ceiling and the read-back window together, and Claude Code then ignores `BASH_MAX_OUTPUT_LENGTH`. Requires Claude Code v2.1.261 or later.
@@ -347,6 +349,9 @@ The Glob tool finds files by name pattern. On Windows, it’s part of the defaul
 - You name `Glob` or `Grep` in [`--tools` or `--allowedTools`](cli-reference.md#cli-flags) when you start the session, or in the equivalent [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) options. With `--tools` you get the ones you list, and naming either tool in `--allowedTools` restores both. An allow rule in a settings file doesn’t have this effect.
 - A permissions [deny rule](permissions.md#match-all-uses-of-a-tool), the `--disallowedTools` flag, or [`--restricted`](cli-reference.md#cli-flags) removes `Bash` from the session.
 - A [subagent](../09-Agents-Patterns/sub-agents.md#available-tools) lists `Glob` or `Grep` in its `tools` field and leaves out `Bash`. The listed tools come back for that subagent only, or for the whole session when it runs as the main session agent through [`--agent`](../09-Agents-Patterns/sub-agents.md#invoke-subagents-explicitly) or the `agent` setting.
+- You use [Code Mode](code-mode.md), where the code that Claude writes can call both tools by default. If you check searches with `Bash` rules or hooks, [add checks for both tools](code-mode.md#check-file-searches-from-code).
+
+### [](#glob-patterns-and-results)Glob patterns and results
 
 Glob supports standard glob syntax including `**` for recursive directory matching:
 
@@ -354,7 +359,11 @@ Glob supports standard glob syntax including `**` for recursive directory matchi
 - `src/**/*.ts` matches all `.ts` files under `src/`
 - `*.{json,yaml}` matches `.json` and `.yaml` files in the current directory
 
-Results are sorted by modification time and capped at 100 files. If the cap is hit, Claude sees a truncation flag in the result and can narrow the pattern. Glob doesn’t respect `.gitignore` by default, so it finds gitignored files alongside tracked ones. This differs from [Grep](#grep-tool-behavior), which skips gitignored files. To make Glob respect `.gitignore`, set `CLAUDE_CODE_GLOB_NO_IGNORE=false` before launching Claude Code. Claude Code decides permission for a Glob call before it checks whether the search directory exists. It still runs the read-permission check for a missing `path` outside the [working directories](permissions.md#working-directories), so a permission prompt for a path doesn’t mean the path exists. A `pattern` or `path` value that contains a null byte returns an error asking Claude to remove it.
+Results are sorted by modification time and capped at 100 files. If the cap is hit, Claude sees a truncation flag in the result and can narrow the pattern. Glob doesn’t respect `.gitignore` by default, so it finds gitignored files alongside tracked ones. This differs from [Grep](#grep-tool-behavior), which skips gitignored files. To make Glob respect `.gitignore`, set `CLAUDE_CODE_GLOB_NO_IGNORE=false` before launching Claude Code.
+
+### [](#glob-permission-and-input-checks)Glob permission and input checks
+
+Claude Code decides permission for a Glob call before it checks whether the search directory exists. It still runs the read-permission check for a missing `path` outside the [working directories](permissions.md#working-directories), so a permission prompt for a path doesn’t mean the path exists. A `pattern` or `path` value that contains a null byte returns an error asking Claude to remove it.
 
 ## [](#grep-tool-behavior)Grep tool behavior
 
@@ -638,7 +647,7 @@ Outside the sandbox, if Bash is allowed, Claude can still use `curl`, `wget`, or
 
 ### [](#fix-unexpected-webfetch-prompts-and-denials)Fix unexpected WebFetch prompts and denials
 
-If a fetch is blocked or denied, or you see a permission prompt you didn’t expect or none at all, find what you see in the first column.
+The following table has fixes for a fetch that’s blocked or denied, and for a permission prompt you didn’t expect or didn’t get.
 
 | Symptom | Fix |
 |:---|:---|
@@ -652,7 +661,7 @@ If a fetch is blocked or denied, or you see a permission prompt you didn’t exp
 
 ### [](#fix-a-failed-webfetch-request)Fix a failed WebFetch request
 
-If Claude says it couldn’t fetch a page, find what happened in the first column.
+These fixes cover cases where Claude says it couldn’t fetch a page.
 
 | Symptom | Fix |
 |:---|:---|

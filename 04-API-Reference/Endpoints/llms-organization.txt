@@ -4243,7 +4243,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for a key to call Claude? You might not need one: see [Choose your path](../Other/manage-claude-authentication.md#choose-your-path) on the Authentication page. To create a key, see [Get your Claude API key](../Other/get-api-key.md).
 
 
 
@@ -4607,7 +4607,7 @@ Response 200
 {
   "data": [
     {
-      "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+      "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
       "created_at": "2024-10-30T23:58:27.427722Z",
       "created_by": {
         "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -4622,7 +4622,7 @@ Response 200
       },
       "scope": {
         "type": "workspace",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "status": "active",
       "type": "api_key"
@@ -4648,7 +4648,7 @@ Response 200
 {
   "data": [
     {
-      "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+      "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
       "created_at": "2024-10-30T23:58:27.427722Z",
       "created_by": {
         "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -4663,7 +4663,7 @@ Response 200
       },
       "scope": {
         "type": "workspace",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 
 ---
 
@@ -4676,7 +4676,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for a key to call Claude? You might not need one: see [Choose your path](../Other/manage-claude-authentication.md#choose-your-path) on the Authentication page. To create a key, see [Get your Claude API key](../Other/get-api-key.md).
 
 
 
@@ -4750,7 +4750,7 @@ Response 200
 
 ```python
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -4765,7 +4765,7 @@ Response 200
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -4784,7 +4784,7 @@ Response 200
 
 ```python
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -4799,7 +4799,7 @@ Response 200
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 
 ---
 
@@ -4812,7 +4812,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for a key to call Claude? You might not need one: see [Choose your path](../Other/manage-claude-authentication.md#choose-your-path) on the Authentication page. To create a key, see [Get your Claude API key](../Other/get-api-key.md).
 
 
 
@@ -4914,6 +4914,10 @@ error code [workspace_api_key_limit_exceeded](https://platform.claude.com/docs/e
 
 The workspace has reached its limit of active API keys.
 
+error code [api_key_requester_unconfirmed](https://platform.claude.com/docs/en/api/http/organization#api_key_requester_unconfirmed)HTTP status 403
+
+The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -4942,7 +4946,7 @@ Response 200
 
 ```python
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -4957,7 +4961,7 @@ Response 200
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -4976,7 +4980,7 @@ Response 200
 
 ```python
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -4991,7 +4995,7 @@ Response 200
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 
 ---
 
@@ -5004,7 +5008,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for a key to call Claude? You might not need one: see [Choose your path](../Other/manage-claude-authentication.md#choose-your-path) on the Authentication page. To create a key, see [Get your Claude API key](../Other/get-api-key.md).
 
 
 
@@ -9266,7 +9270,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules \
             "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
             "type": "service_account"
           },
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }'
 ```
 
@@ -10390,7 +10394,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }'
 ```
 
@@ -15732,6 +15736,10 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
+error code [api_key_requester_unconfirmed](https://platform.claude.com/docs/en/api/http/organization#api_key_requester_unconfirmed)HTTP status 403
+
+The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -20745,7 +20753,7 @@ Response 200
 
 ```python
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -20778,7 +20786,7 @@ Response 200
 
 ```python
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -21082,7 +21090,7 @@ Response 200
 {
   "data": [
     {
-      "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "archived_at": "2024-11-01T23:59:27.427722Z",
       "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
       "created_at": "2024-10-30T23:58:27.427722Z",
@@ -21122,7 +21130,7 @@ Response 200
 {
   "data": [
     {
-      "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "archived_at": "2024-11-01T23:59:27.427722Z",
       "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
       "created_at": "2024-10-30T23:58:27.427722Z",
@@ -21538,7 +21546,7 @@ Response 200
     {
       "type": "workspace_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "workspace_role": "workspace_admin"
     }
   ],
@@ -21564,7 +21572,7 @@ Response 200
     {
       "type": "workspace_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "workspace_role": "workspace_admin"
 
 ---
@@ -21684,7 +21692,7 @@ Response 200
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```
 
@@ -21700,7 +21708,7 @@ Response 200
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 
 ---
 
@@ -21844,7 +21852,7 @@ Response 200
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -21861,7 +21869,7 @@ Response 200
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 
 ---
@@ -24420,6 +24428,10 @@ error code [storage_profile_mismatch](https://platform.claude.com/docs/en/api/ht
 
 The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
 
+error code [user_profile_cleared](https://platform.claude.com/docs/en/api/http/organization/workspaces#user_profile_cleared)HTTP status 400
+
+Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
 error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
@@ -24473,7 +24485,7 @@ Response 200
 
 ```python
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -24506,7 +24518,7 @@ Response 200
 
 ```python
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -24825,6 +24837,16 @@ The storage setting that doesn't match the Workspace's user profile.
 
 
 
+UserProfileClearedErrorDetails object{ error_code }
+
+
+
+error_code: "user_profile_cleared"
+
+
+
+
+
 Workspace object{ type: "workspace", id, archived_at, 8 more }
 
 
@@ -25006,6 +25028,24 @@ field: string
 
 
 The storage setting that doesn't match the Workspace's user profile.
+
+
+
+"user_profile_cleared"⁠HTTP status 400
+
+
+
+Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
+
+
+details: [UserProfileClearedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#user_profile_cleared_error_details) { error_code }
+
+
+
+error_code: "user_profile_cleared"
+
+
 
 
 
@@ -25194,6 +25234,16 @@ Retrieve information about the organization associated with the authenticated AP
 
 
 
+APIKeyRequesterUnconfirmedErrorDetails object{ error_code }
+
+
+
+error_code: "api_key_requester_unconfirmed"
+
+
+
+
+
 ChangeOutcomeUnknownErrorDetails object{ error_code }
 
 
@@ -25327,6 +25377,24 @@ details: [OrgMemberLimitExceededErrorDetails](https://platform.claude.com/docs/e
 
 
 error_code: "org_member_limit_exceeded"
+
+
+
+
+
+"api_key_requester_unconfirmed"⁠HTTP status 403
+
+
+
+The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
+
+
+details: [APIKeyRequesterUnconfirmedErrorDetails](https://platform.claude.com/docs/en/api/http/organization#api_key_requester_unconfirmed_error_details) { error_code }
+
+
+
+error_code: "api_key_requester_unconfirmed"
 
 
 

@@ -2,7 +2,7 @@
 title: "Update Federation Issuer - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/federation/issuers/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:13Z"
+fetched_at: "2026-12-03T06:30:25Z"
 tags: ["api"]
 ---
 

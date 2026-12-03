@@ -2,8 +2,8 @@
 title: "Publish and distribute a plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/publish"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-02T06:25:12Z"
-last_modified: "Wed, 02 Dec 2026 05:07:17 GMT"
+fetched_at: "2026-12-03T06:29:55Z"
+last_modified: "Thu, 03 Dec 2026 06:23:00 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -166,7 +166,7 @@ Users receive a release when they ask for it or when auto-update is on for your 
 
 ## [](#submit-to-anthropics-directory)Submit to Anthropic’s directory
 
-[Anthropic’s directory](https://claude.ai/directory) is the catalog people browse on claude.ai and in Cowork to add plugins and connectors. One listing there reaches people on claude.ai, in Cowork, and in Claude Code. You submit from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage), and [Submit a plugin](https://claude.com/docs/plugins/submit#submit-a-plugin) on claude.com walks through the portal. Anthropic’s official marketplace, `claude-plugins-official`, doesn’t take submissions through the directory portal. If you work with an Anthropic partner contact, ask them about an official-marketplace listing. To submit a plugin:
+[Anthropic’s directory](https://claude.ai/directory) is the catalog people browse on claude.ai and in Cowork to add plugins and connectors. One listing there reaches people on claude.ai, in Cowork, and in Claude Code. You submit from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage), and [Submit a plugin](https://claude.com/docs/plugins/submit#submit-a-plugin) on claude.com walks through the portal. Anthropic’s official marketplace, `claude-plugins-official`, doesn’t take submissions through the directory portal. To submit a plugin:
 
 1
 

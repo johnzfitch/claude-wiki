@@ -2,7 +2,7 @@
 title: "Augment Code Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/augment-code"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:18Z"
+fetched_at: "2026-12-03T06:29:36Z"
 tags: ["api", "case-studies"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Deploying enterprise-grade MCP servers with desktop extensions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12702546-deploying-enterprise-grade-mcp-servers-with-desktop-extensions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:25:06Z"
+fetched_at: "2026-12-03T06:29:04Z"
 tags: ["desktop", "enterprise", "mcp"]
 ---
 

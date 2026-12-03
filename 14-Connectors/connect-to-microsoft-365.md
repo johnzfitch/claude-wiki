@@ -2,11 +2,13 @@
 title: "Connect to Microsoft 365 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365"
 category: "14-Connectors"
-fetched_at: "2026-12-02T06:26:04Z"
+fetched_at: "2026-12-03T06:31:03Z"
 tags: ["connectors"]
 ---
 
 # Connect to Microsoft 365
+
+Updated today
 
 
 Connecting Microsoft 365 lets Claude search, analyze, and act on your Outlook email, calendar, and your OneDrive files, plus SharePoint and Teams with a work or school account. Ask Claude for what you need, and it pulls the right information or takes the action.
@@ -163,7 +165,7 @@ Only ones you're a member of. Claude mirrors your Microsoft 365 permissions, so 
 
 **Why can't Claude open a file or email I can open?**
 
-Your organization may block some Microsoft Purview sensitivity labels in Claude (beta, Enterprise plans). The connector then refuses a file or email with a blocked label, or one whose label can't be determined, even when you can open it in Microsoft 365. Mail folder lists leave these emails out. Learn more in **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
+Your organization may block some Microsoft Purview sensitivity labels in Claude (Enterprise plans). The connector then refuses a file or email with a blocked label, or one whose label can't be determined, even when you can open it in Microsoft 365. Mail folder lists leave these emails out. Learn more in **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
 
 **What if I try to connect before my admin has set things up?**
 
@@ -355,7 +357,7 @@ Microsoft 365 stays under your control once connected. A few things to keep in m
 
 4.  With a work or school account:
 
-    1.  Your organization may block the document's sensitivity label (beta, Enterprise plans), which can leave it out of search results. See **Why can't Claude open a file or email I can open?** in **[Frequently asked questions](#h_7d17060986)**.
+    1.  Your organization may block the document's sensitivity label (Enterprise plans), which can leave it out of search results. See **Why can't Claude open a file or email I can open?** in **[Frequently asked questions](#h_7d17060986)**.
 
     2.  Try specifying the SharePoint site or library name in your prompt.
 

@@ -2,7 +2,7 @@
 title: "YMCA South Australia Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ymca-south-australia"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:27:21Z"
+fetched_at: "2026-12-03T06:31:49Z"
 tags: ["case-studies", "skills"]
 ---
 

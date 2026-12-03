@@ -127,7 +127,7 @@ To enforce a spend limit, set a session budget rather than polling usage and sto
 
 ### Find session usage across your organization
 
-Session usage counts toward your organization’s totals on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](playground.md) page (`platform.claude.com/cost`) in the Claude Console. To see token usage by agent, set **Group by** to **Agent** on the **Usage** page.
+Session usage counts toward your organization’s totals on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](settings-profile.md) page (`platform.claude.com/cost`) in the Claude Console. To see token usage by agent, set **Group by** to **Agent** on the **Usage** page.
 
 To see session usage by agent or by session, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) and group by `agent_id` or `session_id`. Session usage also appears in the [usage report](../Admin/beta-organization-usage-report-retrieve-messages.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. from the legacy [Usage and Cost API](manage-claude-usage-cost-api.md). To see which account it’s reported under, group that report by one of these fields:
 

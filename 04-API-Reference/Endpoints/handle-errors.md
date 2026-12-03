@@ -2,7 +2,7 @@
 title: "Handle errors - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/handle-errors"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-25T06:24:52Z"
+fetched_at: "2026-12-03T06:30:21Z"
 tags: ["api"]
 ---
 

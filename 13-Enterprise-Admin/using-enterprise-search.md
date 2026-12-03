@@ -2,7 +2,7 @@
 title: "Use enterprise search | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12489464-using-enterprise-search"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:25:53Z"
+fetched_at: "2026-12-03T06:30:51Z"
 tags: ["enterprise", "search"]
 ---
 
@@ -15,7 +15,7 @@ Enterprise search adds a dedicated project for searching across your organizatio
 
 ## What is enterprise search?
 
-We’ve added a pre-configured “Ask Your Org” **[project](https://support.claude.com/en/articles/9517075-what-are-projects)** that appears in your sidebar. This project is designed specifically for unified knowledge access across your company's tools and data sources. This dedicated workspace provides:
+We’ve added a pre-configured “Ask Your Org” **[project](../15-Claude-AI-Features/what-are-projects.md)** that appears in your sidebar. This project is designed specifically for unified knowledge access across your company's tools and data sources. This dedicated workspace provides:
 
 - **Guided setup:** Easy onboarding flow for connecting your work apps.
 

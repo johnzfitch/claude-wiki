@@ -2,7 +2,7 @@
 title: "Claude Code on the web | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:24:57Z"
+fetched_at: "2026-12-03T06:29:46Z"
 tags: ["claude-code", "security"]
 ---
 
@@ -73,6 +73,24 @@ Cloud-based sessions share rate limits with all other Claude Code usage. [Explor
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleDec 2, 2026
+
+### Claude Managed Agents for Amazon Bedrock is now available in public preview
+
+Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
+
+Claude Managed Agents
+
+
+ArticleDec 2, 2026
+
+### Run Claude on premises via AWS AI Factories
+
+Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
+
+Claude Platform
+
+
 ArticleNov 30, 2026
 
 ### Claude projects are now in beta on Team and Enterprise plans
@@ -87,19 +105,3 @@ ArticleNov 30, 2026
 Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
 
 Claude Platform
-
-
-ArticleNov 24, 2026
-
-### Turn artifacts into Mac and Windows apps
-
-Open the artifacts you use every day like any other app, and let them do more on your computer
-
-Claude apps
-
-
-ArticleNov 24, 2026
-
-### MCP servers can now ship skills, run tasks, and more with Claude
-
-Claude appsClaude Platform

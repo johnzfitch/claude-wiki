@@ -2,8 +2,8 @@
 title: "Fullscreen rendering - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/fullscreen"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:57Z"
-last_modified: "Tue, 01 Dec 2026 05:29:46 GMT"
+fetched_at: "2026-12-03T06:29:57Z"
+last_modified: "Thu, 03 Dec 2026 06:23:00 GMT"
 tags: ["claude-code", "search"]
 ---
 
@@ -15,6 +15,7 @@ Back to top
   - [Fullscreen by default](#fullscreen-by-default)
 - [What changes](#what-changes)
 - [Use the mouse](#use-the-mouse)
+  - [View a file beside the conversation](#view-a-file-beside-the-conversation)
 - [Scroll the conversation](#scroll-the-conversation)
   - [Auto-follow](#auto-follow)
   - [Turn off Auto-scroll](#turn-off-auto-scroll)
@@ -120,12 +121,12 @@ Fullscreen rendering captures mouse events and handles them inside Claude Code:
 - **Click a collapsed tool result** to expand it and see the full output. Click again to collapse. The tool call and its result expand together. Only messages that have more to show are clickable.
   - Clicking also expands the output of a `!` shell command, whether an older truncated result or the live progress row while the command runs. Requires Claude Code v2.1.257 or later.
   - Clicking also expands a dim `Message from @<sender>` line when the sender is a [teammate](../09-Agents-Patterns/agent-teams.md) or another agent running in your session.
-- **Hold `Cmd` on macOS, or `Ctrl` on Linux and Windows, and click a URL or file path** to open it. Plain `http://` and `https://` URLs open in your browser. When Claude Code handles the click, file paths in tool output, like the ones printed after an Edit or Write, open in your file manager with the file selected. A plain click without the modifier doesn’t open links, matching native terminal behavior.
+- **Hold `Cmd` on macOS, or `Ctrl` on Linux and Windows, and click a URL or file path** to open it. When Claude Code handles the click, file paths in tool output open in your file manager with the file selected.
   - On Linux and WSL, clicking a file path needs a file manager that provides the `org.freedesktop.FileManager1` D-Bus interface. Without one, nothing opens.
   - Claude Code renders a network (UNC) path, such as `\\server\share\file.ts`, as plain text with no link, because opening a network path can send your Windows credentials to the host it names.
-  - Some macOS terminals forward `Cmd`+click to the running app instead of opening the link themselves, and the terminal mouse protocol has no way to encode the `Cmd` key, so Claude Code receives a plain click. In Ghostty, and in Warp on macOS, Claude Code detects this and lets a plain click on a link open it, and holding `Cmd` still works.
+  - On macOS, in Ghostty or Warp, hold `Cmd` and click a file path to open it [beside the conversation](#view-a-file-beside-the-conversation) when Claude Code can show it there.
   - In the VS Code integrated terminal and similar xterm.js-based terminals, Claude Code defers to the terminal’s own link handler, which uses the same gesture.
-- **Click and drag** to select text anywhere in the conversation. Double-click selects a word, matching iTerm2’s word boundaries so a file path selects as one unit. Double-clicking a URL selects the whole URL, including the scheme. Triple-click selects the line.
+- **Click and drag** to select text anywhere in the conversation. Double-click to select a word, file path, or URL. Triple-click to select the line.
 - **Scroll with the mouse wheel** to move through the conversation.
 
 Selected text copies to your clipboard automatically on mouse release. To turn this off, toggle Copy on select in `/config`. With Copy on select off, press `Ctrl+Shift+c` to copy manually. On terminals that support the kitty keyboard protocol, such as kitty, WezTerm, Ghostty, and iTerm2, `Cmd+c` also works. If you have a selection active, `Ctrl+c` copies instead of cancelling. With a selection active, hold `Shift` and press the arrow keys to extend it from the keyboard. `Shift+↑` and `Shift+↓` scroll the viewport when the selection reaches the top or bottom edge. `Shift+Home` and `Shift+End` extend to the start or end of the current line. In the normal prompt view, what happens to an active selection depends on the key you press:
@@ -136,6 +137,10 @@ Selected text copies to your clipboard automatically on mouse release. To turn t
 - **A key bound to [`selection:clear`](keybindings.md#scroll-actions)**: Claude Code clears the selection, even when the key is `Esc` or another key that otherwise keeps it. The action has no default binding.
 
 In [transcript mode](#search-and-review-the-conversation), the navigation keys listed there also keep the selection.
+
+### [](#view-a-file-beside-the-conversation)View a file beside the conversation
+
+To view a file from your working directory beside the conversation, click an underlined file path in Claude’s reply or a file link in a tool call. You need a git repository and a terminal at least 110 columns wide, other than the VS Code integrated terminal. Requires Claude Code v2.1.335 or later.
 
 ## [](#scroll-the-conversation)Scroll the conversation
 

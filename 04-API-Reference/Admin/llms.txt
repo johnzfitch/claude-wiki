@@ -63634,6 +63634,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -63814,8 +63818,8 @@ Response 200
     }
   },
   "slack": {
-    "channel_id": "xx",
-    "workspace_id": "xx"
+    "channel_id": "C0456EFGH",
+    "workspace_id": "T0123ABCD"
   },
   "sources": {
     "enabled": {
@@ -63877,8 +63881,8 @@ Response 200
     }
   },
   "slack": {
-    "channel_id": "xx",
-    "workspace_id": "xx"
+    "channel_id": "C0456EFGH",
+    "workspace_id": "T0123ABCD"
   },
   "sources": {
     "enabled": {
@@ -86976,6 +86980,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -87591,6 +87599,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -87988,6 +88000,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -88428,6 +88444,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -88888,6 +88908,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -89513,6 +89537,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -90028,6 +90056,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -90491,6 +90523,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -91052,6 +91088,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -91468,6 +91508,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -92073,6 +92117,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -92917,6 +92965,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -93424,6 +93476,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -93982,6 +94038,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -94479,6 +94539,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -94983,6 +95047,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -95381,6 +95449,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -96099,6 +96171,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -110473,6 +110549,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -111244,6 +111324,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -119289,6 +119373,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 

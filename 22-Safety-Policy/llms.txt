@@ -4,6 +4,40 @@
 
 ---
 
+## Report, block, and remove content from Claude | Claude Help Center
+
+Source: https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude
+Path: 22-Safety-Policy/7996906-reporting-blocking-and-removing-content-from-claude.md
+
+# Report, block, and remove content from Claude
+
+September 4, 2026
+
+
+Anthropic supports a variety of ways to allow people to control their content and personal information. As a site owner, you can control what shows up in Claude outputs that use web search. As a user or member of the public, you can report problematic content that another user shares publicly or that you receive in a Claude output. For each type of concern, follow the reporting instructions below.
+
+Please note, we reserve the right to suspend users who frequently provide manifestly illegal content and suspend the processing of notices for users who frequently submit notices which are manifestly unfounded. We will provide a warning before suspension.
+
+## How to report safety issues
+
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#99eceafcebeaf8fffcede0d9f8f7edf1ebf6e9f0fab7faf6f4) with enough detail for us to replicate the issue.
+
+## How to block or remove content
+
+### Block or remove websites from Claude web search
+
+[TABLE]
+
+### Block or remove content from shared Claude content
+
+[TABLE]
+
+### Block or remove content from Claude outputs or shared Claude content
+
+[TABLE]
+
+---
+
 ## Claude Help Center
 
 Source: https://support.claude.com/en/articles/8324991-about-claude-pro-usage
@@ -541,7 +575,7 @@ Claude doesn’t generate photos or illustrations the way image-generation tools
 
 Claude can, however, build diagrams, charts, and interactive visuals directly in your conversation to assist with your understanding. These are generated using HTML and SVG—so you can interact with them, ask follow-up questions, and have Claude adjust them as you go. This feature is in beta on Claude web and desktop. For additional details, see **[Custom visuals in chat](../15-Claude-AI-Features/custom-visuals-in-chat.md)**.
 
-Claude can also view and analyze images you upload. For more, see **[Uploading files to Claude](https://support.claude.com/en/articles/8241126-uploading-files-to-claude)**.
+Claude can also view and analyze images you upload. For more, see **[Uploading files to Claude](../15-Claude-AI-Features/uploading-files-to-claude.md)**.
 
 ---
 
@@ -567,7 +601,7 @@ All developers building on Anthropic's API are required to comply with our **[Us
 
 These obligations apply regardless of your platform's size or use case. While you may already prohibit this activity, your end users or customers may upload CSAM, elicit sexualized content involving minors, or use outputs to facilitate grooming or sextortion. You are responsible for implementing appropriate safeguards against these risks on your deployment. We monitor API usage for violations of the Usage Policy and take enforcement action consistent with our policies and legal obligations.
 
-Additionally, if your product allows minors to interact directly with our models, please refer to our **[Guidelines for Organizations Serving Minors](../13-Enterprise-Admin/responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors-claude.md)**, which sets out the additional safeguards Anthropic requires for that audience. This guidance covers a range of possible measures, including but not limited to age verification systems, content moderation and filtering, monitoring and reporting mechanisms, and regulatory compliance and disclosure requirements.
+Additionally, if your product allows minors to interact directly with our models, please refer to our **[Guidelines for Organizations Serving Minors](https://support.claude.com/en/articles/9307344)**, which sets out the additional safeguards Anthropic requires for that audience. This guidance covers a range of possible measures, including but not limited to age verification systems, content moderation and filtering, monitoring and reporting mechanisms, and regulatory compliance and disclosure requirements.
 
 Whether you've received a notification from Anthropic about prohibited content or are proactively building out your safeguards, the resources below can help you get oriented in standing up detection, reporting, and response infrastructure appropriate to your platform.
 
@@ -579,7 +613,7 @@ There is no single correct architecture for a child safety program. The viable a
 
 **Detection & blocking services.** If your deployment allows users to upload or generate images or videos, or interact with other users, you can implement detection on your own infrastructure. Organizations may choose to build custom classifiers tailored to their threat model, though for many, a vendor or partner solution may be the more practical path. There are several providers that offer hash-matching, image, video, or text classifier solutions. For example, one widely deployed option is **[Thorn's Safer](https://safer.io/solutions/)**, which provides hash-matching against known CSAM and classifiers for novel material and grooming signals. The **[Internet Watch Foundation](https://www.iwf.org.uk/our-technology/our-services/)** (IWF) offers its member companies a **[suite of services](https://www.iwf.org.uk/our-technology/our-services/)** for detecting, blocking, and responding to CSAM on their platforms, including hash lists and a URL blocklist. The Tech Coalition's Pathways program (described below) can help companies evaluate and access detection options suited to their platform.
 
-**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#9bf6ffdbeffef8f3f5f4f7f4fce2f8f4faf7f2eff2f4f5b5f4e9fc)** for an initial consultation.
+**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#38555c784c5d5b50565754575f415b575954514c51575616574a5f)** for an initial consultation.
 
 **Reporting.** US-based platforms with actual knowledge of apparent CSAM are legally required to report to **[NCMEC's CyberTipline](https://report.cybertip.org/)**. Platforms can **[register with NCMEC](https://esp.ncmec.org/registration)** to gain access to the CyberTipline reporting system, and NCMEC publishes additional **[legal resources](https://www.missingkids.org/gethelpnow/support/legalresources)** on reporting obligations. Platforms operating in other jurisdictions should consult local reporting requirements; INHOPE maintains a **[directory of national hotlines](https://www.inhope.org/EN#hotlineReferral)**. As you build your program, consider incorporating logging for the purposes of transparency reporting.
 
@@ -1472,7 +1506,7 @@ Anthropic strictly prohibits Child Sexual Abuse Material (CSAM) on our services.
 
 As just one example of how we are combatting CSAM distribution: on our first-party services, we use a hash-matching tool to detect and report known CSAM that is included in a user or organization’s inputs. This tool provides access to NCMEC’s database of known CSAM hash values. When an image is sent in an input to our services, we will calculate a perceptual hash of the image. This hash will be automatically compared against the database. In the case of a match, we will notify and provide NCMEC information about the input and the related Account.
 
-As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7d080e180f0e1c1b1809043d1c1309150f120d141e531e1210).
+As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3c494f594e4f5d5a5948457c5d5248544e534c555f125f5351).
 
 ---
 
@@ -1505,58 +1539,6 @@ Our evaluation of whether to tailor use restrictions to the mission and legal au
 - The safeguards in place to prevent misuse and mitigate risks of mistakes.
 
 - The degree of independent and democratic oversight of the organizations and their uses of AI technologies, including legislative or regulatory constraints and other relevant public commitments.
-
----
-
-## Export your Claude data | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9450526-export-your-claude-data
-Path: 22-Safety-Policy/export-your-claude-data.md
-
-# Export your Claude data
-
-
-Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](../15-Claude-AI-Features/see-your-monthly-recap.md)**.
-
-If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
-
-Individual Claude users can export user information and chat history from **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)** on the web app or Claude Desktop. It's not possible to run an export from Claude for iOS or Android.
-
-To export your data:
-
-1.  Go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
-
-2.  Click “Export data”.
-
-Once the export has been processed, you will receive a download link via email.
-
-Please note:
-
-- There may be a small delay while the export is generated.
-
-- The email will be sent to the address associated with your account.
-
-- You must be signed in to your account to download your data using this link.
-
-- The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
-
-- If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
-
-------------------------------------------------------------------------
-
-## Export your data on a Team or Enterprise plan
-
-If you’re on a Team or Enterprise plan, you can export your own chats by following the steps above once an owner turns on the “Allow members to export their own data” setting for your organization. If you don’t see the “Export data” button, ask an owner whether the setting is on. The export includes your own chats. It doesn’t include the contents of files you uploaded.
-
-**Important:** Primary Owners don’t see the “Export data” button in their personal settings. Primary Owners export the whole organization’s data from **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** instead. Learn more about **[exporting your organization’s data](https://support.claude.com/en/articles/13346720)**.
-
-------------------------------------------------------------------------
-
-## Can I import or migrate this data to another Claude account?
-
-Exported data can't be imported into another personal Claude account, and we don't support migrating data between personal accounts.
-
-If you're joining a Team or Enterprise organization, you can bring much of your work directly into the organization's workspace without an export. Not everything moves. You can do this only if you use the same email address for your personal account and your organization. For details, see **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)**.
 
 ---
 
@@ -1782,7 +1764,7 @@ Dashboards are one format you can make. You can also ask for:
 
 Dashboards are made for quick, exploratory questions, like how this week’s signups compare with last month’s. When a question needs deeper analysis, send the dashboard to another tool and continue there.
 
-Everything you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**.
+Everything you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
 
 ## Connect your data
 
@@ -1884,7 +1866,7 @@ Claude Data counts toward your plan’s usage limits, like the rest of your work
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ---
 
@@ -2020,17 +2002,15 @@ Additional usage is available from December 25, 2025 at 12:00 AM UTC through Dec
 
 ## How can I create and manage projects? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects
-Path: 22-Safety-Policy/how-can-i-create-and-manage-projects.md
+Source: https://support.claude.com/en/articles/9519177
+Path: 22-Safety-Policy/how-can-i-create-and-manage-projects-claude-help-center.md
 
 # How can I create and manage projects?
-
-Updated today
 
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
 
-This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**.
+This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)**.
 
 ## How to create a project
 
@@ -2046,7 +2026,7 @@ This article describes classic projects. On Team and Enterprise plans where an o
 
     - **Share with your broader organization:** Everyone in your organization can view and use this project (where enabled by administrators).
 
-5.  If you're on an Enterprise plan and your organization requires project tags (beta), set a value for each required tag. See **[Track spend by cost code with project tags](../15-Claude-AI-Features/track-spend-by-project-with-tags.md)**. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
+5.  If you're on an Enterprise plan and your organization requires project tags (beta), set a value for each required tag. See **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
 
 Once your project is set up, you can initiate chats with Claude within the project.
 
@@ -2231,6 +2211,76 @@ There are two ways to make archived project active again:
 
 ---
 
+## Export your Claude data | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data
+Path: 22-Safety-Policy/how-can-i-export-my-claude-data.md
+
+# Export your Claude data
+
+Updated today
+
+
+Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](../15-Claude-AI-Features/see-your-monthly-recap.md)**. Exports list artifacts as links.
+
+If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
+
+Individual Claude users can export user information and chat history from **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)** on the web app or Claude Desktop. It's not possible to run an export from Claude for iOS or Android.
+
+To export your data:
+
+1.  Go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
+
+2.  Click “Export data”.
+
+Once the export has been processed, you will receive a download link via email.
+
+Please note:
+
+- There may be a small delay while the export is generated.
+
+- The email will be sent to the address associated with your account.
+
+- You must be signed in to your account to download your data using this link.
+
+- The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
+
+- If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
+
+------------------------------------------------------------------------
+
+## Export your data on a Team or Enterprise plan
+
+If you’re on a Team or Enterprise plan, you can export your own chats by following the steps above once an owner turns on the “Allow members to export their own data” setting for your organization. If you don’t see the “Export data” button, ask an owner whether the setting is on. The export includes your own chats and links to artifacts you own. It doesn’t include the contents of files you uploaded. If you leave the organization, you may not be able to open those links.
+
+**Important:** Primary Owners don’t see the “Export data” button in their personal settings. Primary Owners export the whole organization’s data from **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** instead. Learn more about **[exporting your organization’s data](https://support.claude.com/en/articles/13346720)**.
+
+------------------------------------------------------------------------
+
+## Artifacts in your export
+
+**Note:** This change is rolling out. Until it reaches you, your export may still include artifacts’ contents.
+
+Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
+
+The export doesn’t include artifacts’ text, files, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
+
+To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_1403132eb8)**.
+
+A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
+
+**Important:** Save any artifacts you want to keep before you delete or close your account. You can’t open the links afterward. The export we email you when your personal account closes doesn’t include artifacts.
+
+------------------------------------------------------------------------
+
+## Can I import or migrate this data to another Claude account?
+
+Exported data can't be imported into another personal Claude account, and we don't support migrating data between personal accounts.
+
+If you're joining a Team or Enterprise organization, you can bring much of your work directly into the organization's workspace without an export. Not everything moves. You can do this only if you use the same email address for your personal account and your organization. For details, see **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)**.
+
+---
+
 ## How do I pay for my Claude API usage? | Claude Help Center
 
 Source: https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage
@@ -2253,7 +2303,7 @@ If you run out of credits, you can no longer call the API or use the playground 
 
 ## Monthly API credits for Max, Ultra, and Team plans
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**.
 
 If your organization is invoiced through Anthropic sales, usage beyond the credits is billed as usual. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
@@ -2345,7 +2395,7 @@ Your usage is affected by several factors, including the length and complexity o
 
 Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit.
 
-Learn more about **[changing model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+Learn more about **[changing model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ### How does the five-hour limit work?
 
@@ -2353,7 +2403,7 @@ The five-hour limit controls how much you can use Claude within a five-hour peri
 
 You can see how much you've used and the time remaining under Current session in **[Settings \> Usage](https://claude.ai/settings/usage)**.
 
-Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](../17-Billing-Plans/what-is-the-ultra-plan.md#h_ff4fcea367)**.
+Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**.
 
 ### How do weekly limits work?
 
@@ -2375,7 +2425,7 @@ There are a couple of different ways to increase your usage depending on your pl
 
 - If your organization has a usage-based Enterprise plan, your usage is based on consumption. See this article for additional information: **[How am I billed for my Enterprise plan?](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
 
-For strategies to maximize your message allotment, see **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+For strategies to maximize your message allotment, see **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
 
 ## What are length limits?
 
@@ -2415,7 +2465,7 @@ While you can't increase the fixed context window size for your plan, you can us
 
 The main distinction is that usage limits control *how much* you can use Claude across all your conversations, while length limits control *how long* any single conversation can become. Usage limits are about quantity over time, while length limits are about the depth and complexity of individual conversations.
 
-If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you hit a length limit, you can start a new conversation or use **[features like projects](https://support.claude.com/en/articles/9517075-what-are-projects)** to work with larger amounts of information more efficiently.
+If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you hit a length limit, you can start a new conversation or use **[features like projects](../15-Claude-AI-Features/what-are-projects.md)** to work with larger amounts of information more efficiently.
 
 ---
 
@@ -2499,7 +2549,7 @@ Written claims concerning copyright infringement must contain the following info
 
 - A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.
 
-For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#41252c222001202f3529332e3128226f222e2c) or call (415) 326-6303.
+For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8aeee7e9ebcaebe4fee2f8e5fae3e9a4e9e5e7) or call (415) 326-6303.
 
 ---
 
@@ -2527,7 +2577,7 @@ Path: 22-Safety-Policy/law-enforcement-requests.md
 March 16, 2026
 
 
-Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3854594f155d565e574a5b5d555d564c154a5d494d5d4b4c4b7859564c504a5748515b165b5755).
+Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#6e020f19430b0008011c0d0b030b001a431c0b1f1b0b1d1a1d2e0f001a061c011e070d400d0103).
 
 Please include the following information with your request:
 
@@ -2643,8 +2693,6 @@ Source: https://support.claude.com/en/articles/18692342-manage-claude-in-academy
 Path: 22-Safety-Policy/manage-claude-in-academy-for-your-organization.md
 
 # Manage Claude in Academy for your organization
-
-Updated today
 
 
 Claude in Academy is an organization setting that controls whether your users can use Claude while they learn in **[Claude Academy](https://academy.claude.com)**. This article explains what the setting controls, how Owners and Primary Owners can turn it on or off, and how usage and data are handled.
@@ -3284,8 +3332,6 @@ Path: 22-Safety-Policy/manage-plugins-skills-and-connectors-from-one-plugins-pag
 
 # Manage plugins, skills, and connectors from one Plugins page
 
-Updated today
-
 
 Plugins, skills, and connectors are coming together in one Plugins experience. This article explains what's changing, which accounts are affected, and what you need to do. Most organizations don't need to do anything.
 
@@ -3599,7 +3645,7 @@ October 15, 2026
 
 # Designated Point of Contact for Authorities and Regulators
 
-Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#681a0d0f1d04091c071a450106191d011a010d1b2809061c001a0718010b460b0705). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
+Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#22504745574e43564d500f4b4c53574b504b475162434c564a504d524b410c414d4f). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
 
  For other types of inquiries, please use the mechanisms described below. ￼
 
@@ -3627,7 +3673,7 @@ User safety is core to Anthropic’s mission of creating reliable, interpretable
 
 - Enhanced safety filters, which allow us to increase the sensitivity of our detection models. We may temporarily apply enhanced safety filters to users who repeatedly violate our policies, and remove these controls after a period of no or few violations.
 
-These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9feaecfaedecfef9faebe6dffef1ebf7edf0eff6fcb1fcf0f2) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
+These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#ec999f899e9f8d8a899895ac8d8298849e839c858fc28f8381) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
 
 ---
 
@@ -3688,40 +3734,6 @@ red.anthropic.com is Anthropic's dedicated cybersecurity research site, publishi
 
 ## Report, block, and remove content from Claude | Claude Help Center
 
-Source: https://support.claude.com/en/articles/7996906
-Path: 22-Safety-Policy/report-block-and-remove-content-from-claude-claude-help-center.md
-
-# Report, block, and remove content from Claude
-
-September 4, 2026
-
-
-Anthropic supports a variety of ways to allow people to control their content and personal information. As a site owner, you can control what shows up in Claude outputs that use web search. As a user or member of the public, you can report problematic content that another user shares publicly or that you receive in a Claude output. For each type of concern, follow the reporting instructions below.
-
-Please note, we reserve the right to suspend users who frequently provide manifestly illegal content and suspend the processing of notices for users who frequently submit notices which are manifestly unfounded. We will provide a warning before suspension.
-
-## How to report safety issues
-
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#443137213637252221303d04252a302c362b342d276a272b29) with enough detail for us to replicate the issue.
-
-## How to block or remove content
-
-### Block or remove websites from Claude web search
-
-[TABLE]
-
-### Block or remove content from shared Claude content
-
-[TABLE]
-
-### Block or remove content from Claude outputs or shared Claude content
-
-[TABLE]
-
----
-
-## Report, block, and remove content from Claude | Claude Help Center
-
 Source: https://support.claude.com/en/articles/10684638-reporting-blocking-and-removing-content-from-claude
 Path: 22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md
 
@@ -3736,7 +3748,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#96e3e5f3e4e5f7f0f3e2efd6f7f8e2fee4f9e6fff5b8f5f9fb) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#334640564140525556474a73525d475b415c435a501d505c5e) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 
@@ -3823,7 +3835,7 @@ Path: 22-Safety-Policy/safety.md
 
 A voluntary framework for addressing catastrophic risks from advanced AI systems.
 
-Last updated Aug 14, 2026
+Last updated Dec 2, 2026
 
 [Read Anthropic's Responsible Scaling Policy](https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf)
 
@@ -3853,8 +3865,13 @@ In September 2023, we released the first version of our Responsible Scaling Poli
 
 ### Risk Reports
 
+- [Excerpts from an internal adversarial review of the August 2026 Risk Report](https://www.anthropic.com/document/aug-2026-risk-report-review)
 - [Redacted Risk Report August 2026](https://anthropic.com/aug-2026-risk-report)
 - [Redacted Risk Report February 2026](https://anthropic.com/feb-2026-risk-report)
+
+### December 2, 2026
+
+We’ve published excerpts from our Alignment Stress-Testing Team’s (AST) adversarial review of the [August 2026 Risk Report](https://www.anthropic.com/aug-2026-risk-report), along with notes on the review process. The comments reflect the authors’ views. The reviews conducted by AST have usually only been shared internally, but we’ve published these excerpts to provide an example of how an internal adversarial review process works at Anthropic and hope they’re helpful for other safety teams and external reviewers when conducting similar reviews of safety assessments. Internal reviews like this supplement other reviews being conducted by external evaluators. Regular feedback, both internal and external, to our safety, security, and research teams informs and strengthens our safety work over time.
 
 ### August 14, 2026
 
@@ -3900,7 +3917,7 @@ This new version of the RSP involves the publication of [Frontier Safety Roadmap
 
 Our RSP requires that once models cross the AI R&D-4 capability threshold, we develop an affirmative case identifying the most immediate and relevant misalignment risks from models pursuing misaligned goals and explaining how we have mitigated them. Our determination is that Claude Opus 4.6 does not cross this threshold.  
   
-However, as we noted in the [Claude Opus 4.5 System Card](../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md) and the [Claude Opus 4.6 System Card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md), confidently ruling out this threshold is becoming increasingly difficult, and doing so requires assessments that are more subjective than we would like. Rather than rely solely on those assessments, we committed during the launch of Claude Opus 4.5 to writing sabotage risk reports for all future frontier models clearly exceeding Opus 4.5's capabilities. Today, consistent with that commitment, we are publishing the external-facing version of the Sabotage Risk Report we prepared for Claude Opus 4.6.
+However, as we noted in the [Claude Opus 4.5 System Card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md) and the [Claude Opus 4.6 System Card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md), confidently ruling out this threshold is becoming increasingly difficult, and doing so requires assessments that are more subjective than we would like. Rather than rely solely on those assessments, we committed during the launch of Claude Opus 4.5 to writing sabotage risk reports for all future frontier models clearly exceeding Opus 4.5's capabilities. Today, consistent with that commitment, we are publishing the external-facing version of the Sabotage Risk Report we prepared for Claude Opus 4.6.
 
 [Read the Sabotage Risk Report](https://anthropic.com/claude-opus-4-6-risk-report)
 
@@ -4044,7 +4061,7 @@ Your plan has a weekly limit and, except on verified Ultra accounts, a five-hour
 
 If you reach a limit and don’t have usage credits enabled, you’ll see an error message letting you know when you can use Claude again: "5-hour limit reached - resets \[time\]" or "You've reached your weekly limit. It resets \[day\] at \[time\]."
 
-Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
 
 ### Usage credits
 
@@ -4095,6 +4112,336 @@ Capacity issues will not appear on our status page because they represent normal
 ## Service incidents and outages
 
 Service incidents are disruptions where Claude is unavailable or significantly degraded for all or most users. These represent actual technical problems with our systems. To check for confirmed incidents, visit status.claude.com, where you'll find real-time updates on scope, impact, and resolution progress for any active incidents.
+
+---
+
+## Unified Claude Coverage for HIPAA customers | Claude Help Center
+
+Source: https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers
+Path: 22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md
+
+# Unified Claude Coverage for HIPAA customers
+
+Updated today
+
+
+The unified HIPAA configuration is an organization setting on Enterprise plans. It includes chat, Claude Code, and Claude Cowork on members' computers, and several cloud features, and your Business Associate Agreement (BAA) with Anthropic can cover them under one configuration. This article is for the Primary Owner, who applies the configuration, and for Owners who help prepare for it.
+
+"HIPAA-ready" means the product is configured to support your HIPAA obligations under the BAA. Compliance remains your organization's responsibility.
+
+## Find your path
+
+Start here:
+
+- **[What the unified HIPAA configuration is](#h_02e6b6fe31)**
+
+- **[Compare the configurations](#h_d7ce2e58e2)**
+
+Choose where your organization is today:
+
+- **[We use HIPAA for chat only](#h_8fa7e371d8)**
+
+- **[We use HIPAA for Claude Code and Cowork (local mode)](#h_0661d987dc)**
+
+- **[We haven't enabled HIPAA](#h_931ca6916f)**
+
+- **[We have ZDR for Claude Code](#h_4ba8fc7e17)**
+
+Then:
+
+- **[Check what's covered, and what isn't](#h_4ac1002022)**
+
+- **[Apply the configuration](#h_bb86e1da33)**
+
+- **[Turn features on](#h_0b64169fca)**
+
+- **[Confirm the configuration and manage data](#h_37d57d42d5)**
+
+------------------------------------------------------------------------
+
+## What the unified HIPAA configuration is
+
+The unified HIPAA configuration includes:
+
+- Chat
+
+- Claude Code (local mode): Claude Code in the terminal and in the Code tab of Claude Desktop
+
+- Cowork (local mode): Cowork in Claude Desktop
+
+- Unified Claude, which combines chat and Cowork in one experience
+
+- Claude Code cloud sessions, such as Claude Code on the web
+
+- Scheduled tasks that run in the cloud
+
+- Remote Control
+
+Know these points before you start:
+
+- **Applying it doesn't turn any cloud feature on.** Your BAA covers unified Claude, cloud sessions, cloud scheduled tasks, and Remote Control only after the configuration is applied and an Owner has the feature turned on.
+
+- **It applies to your whole organization, and you can't undo it.** Some settings turn off, and your earlier settings aren't restored automatically.
+
+- **It doesn't cover every feature.** Cowork in the cloud, for example, isn't included. See **[Check what's covered](#h_4ac1002022)**.
+
+- **Two names sound alike.** "Unified Claude" is a product experience. The "unified HIPAA configuration" is the organization setting that this article describes. You can have the configuration without turning on unified Claude.
+
+Only the Primary Owner can apply the configuration. If **Apply** is grayed out and tells you to contact Anthropic Support, your organization can't apply it on its own.
+
+------------------------------------------------------------------------
+
+## Compare the configurations
+
+An organization that has enabled HIPAA has one of these configurations. "Covered" means your BAA covers the feature once it's on, on the conditions in **[Check what's covered](#h_4ac1002022)**.
+
+[TABLE]
+
+What changes depends on where your organization starts:
+
+[TABLE]
+
+------------------------------------------------------------------------
+
+## Move from chat only
+
+Use this section if your organization has enabled HIPAA but hasn't applied a HIPAA configuration to Claude Code and Cowork. You move in one step. These changes affect chat too, where chat uses the same setting.
+
+### What turns off
+
+An Owner can turn these back on. Turning a feature on doesn't change whether your BAA covers it. Pages are in **Organization settings**.
+
+[TABLE]
+
+Members also need to approve their local scheduled tasks again.
+
+**Cloud features that are already on:** Cloud sessions, Remote Control, and cloud scheduled tasks stay on only if they were already on and available to your members. If one was off, or never set, it's off after you apply. Remote Control stays on only if cloud sessions do. Unified Claude starts off.
+
+### What becomes unavailable
+
+No setting turns these on after you apply:
+
+- Cowork in the cloud, and Dispatch
+
+- Claude Code Review, Claude Security, and Claude Tag
+
+- Self-hosted environments and MCP tunnels, including existing tunnels
+
+- Web fetch in Claude Code. Web fetch in Cowork is already unavailable
+
+- The built-in browser, and "Skip all approvals" mode
+
+- Claude Code usage and GitHub analytics, and Channels
+
+- The plugin directory, team memory, and memory sync in Claude Code, and export of Cowork and local sessions
+
+Chat, Projects in chat, web search, and Research keep working. Claude Code in the terminal stays available, with the limits above.
+
+### Do these first
+
+1.  Record which settings are on, and each connector's tool permissions.
+
+2.  In GitHub, remove any required Claude Code Review check. Otherwise, pull requests that need it can't merge.
+
+3.  Plan how to replace MCP tunnels, and who turns inference hooks back on right away.
+
+4.  Ask members to save work from Cowork in the cloud. They can't open it after you apply.
+
+5.  Ask members to back up local work. Their computers can permanently delete Code tab sessions, Cowork (local mode) tasks, and Claude Code transcripts and prompt history that have been idle for 30 days, or for the cleanup period you set. This can start within minutes of the app next opening.
+
+6.  Ask your IT team to update Claude Code and Claude Desktop and prepare members' computers. Older versions stop working. See **[Set up Claude Code (local mode) for a HIPAA-ready organization](../02-Claude-Code-CLI/hipaa-setup.md)**.
+
+Next: **[Apply the configuration](#h_bb86e1da33)**.
+
+------------------------------------------------------------------------
+
+## Move from Claude Code and Cowork (local mode)
+
+Use this section if your organization already has the HIPAA configuration for Claude Code (local mode) and Cowork (local mode). You keep that coverage, and no feature you can use today becomes unavailable.
+
+### What turns off
+
+Only these settings turn off, and only if they're on today. An Owner can turn them back on in **Organization settings**. If none of them is on, nothing you use today turns off.
+
+[TABLE]
+
+### What stays the same
+
+- Cowork (local mode), the Code tab, code execution, Skills, and Claude in Chrome stay as you've set them.
+
+- Features that are unavailable today stay unavailable, except the four newly covered features: unified Claude, cloud sessions, cloud scheduled tasks, and Remote Control. They start off until an Owner turns them on.
+
+- The move itself doesn't delete local work. The cleanup that already runs on members' computers continues.
+
+### Do these first
+
+1.  Record which of the four settings above are on, and each connector's tool permissions.
+
+2.  Review your own network policy before you turn network egress or GitHub back on. Both can open an outbound path from cloud sessions.
+
+3.  Tell members what will turn off, and when.
+
+4.  Read the local Cowork note in **[Turn features on](#h_0b64169fca)** before you turn on unified Claude.
+
+Next: **[Apply the configuration](#h_bb86e1da33)**.
+
+------------------------------------------------------------------------
+
+## Enable HIPAA for the first time
+
+Use this section if your organization hasn't enabled HIPAA. When the Primary Owner enables HIPAA, the unified HIPAA configuration is applied in the same step. Enabling HIPAA for chat only does not confer coverage for unified Claude, please review your settings to configure the correct coverage. For eligibility and steps, see **[HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)**.
+
+Everything in **[Move from chat only](#h_8fa7e371d8)** applies, with these differences:
+
+- **Connectors and extensions:** All connectors, built-in integrations, and desktop extensions turn off, and some default connectors are removed. Network egress also turns off.
+
+- **Cloud features:** Cloud sessions, Remote Control, and cloud scheduled tasks turn off, even if they were on. Only unified Claude can stay on, with code execution, if members could already use it.
+
+- **Also unavailable:** Computer use, feedback, ratings and surveys, sharing chats outside your organization, and some other features.
+
+Enabling HIPAA can't be undone from organization settings. Before you enable it, download and review the BAA and the Implementation Guide, and follow the steps in **[Do these first](#h_b88fe29411)**.
+
+------------------------------------------------------------------------
+
+## Move from zero data retention (ZDR) for Claude Code
+
+Use this section if your organization has ZDR for Claude Code. If you want to keep your existing access through ZDR, don't apply the configuration. With ZDR, your BAA covers Claude Code (local mode) through ZDR. It doesn't cover Cowork, unified Claude, cloud sessions, cloud scheduled tasks, or Remote Control.
+
+The configuration is meant to replace ZDR for Claude Code, but applying it doesn't remove ZDR. Contact your Anthropic account team before you change anything. They'll help you switch.
+
+When you switch:
+
+- The changes in **[Move from chat only](#h_8fa7e371d8)** apply. If you haven't enabled HIPAA, the changes in **[Enable HIPAA for the first time](#h_931ca6916f)** apply too.
+
+- Once ZDR is removed, Anthropic keeps Claude Code data under standard retention, as it does for your chat data.
+
+------------------------------------------------------------------------
+
+## Check what's covered
+
+These tables apply after the unified HIPAA configuration is applied. Process protected health information (PHI) only with features marked ✅. The Implementation Guide for HIPAA Entities on the **[Anthropic Trust Center](https://trust.anthropic.com/resources)** is the authoritative list. For more detail, see **[Business Associate Agreements (BAA) for Commercial Customers](../13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md)**.
+
+### ✅ Covered
+
+Coverage depends on the version of your BAA. Chat and Cowork (local mode) need a BAA accepted after December 2, 2025.
+
+[TABLE]
+
+### ⚠️ Available but not covered
+
+Keep PHI out of these features, even after an Owner turns them on:
+
+- Connectors and MCP servers, including the GitHub integration, and Ask your org. An Owner must accept the terms for each connector managed in organization settings before members can use it. *Accepting the terms doesn't add BAA coverage.*
+
+- Plugins, desktop extensions, and Claude in Chrome
+
+- Network access from code execution or cloud sessions, and external websites
+
+- New artifacts, Claude for Microsoft 365, Claude Design, and Claude Science
+
+- Claude Code extensions for VS Code and JetBrains
+
+- Claude Code through a cloud provider, LLM gateway, or custom base URL
+
+- Claude Code with a Claude Console API key, unless that Console organization has ZDR
+
+- Computer access
+
+- Any other beta or research preview feature that isn't marked ✅ above
+
+### ❌ Not available
+
+No setting turns these on:
+
+- Web fetch, including in cloud sessions
+
+- Cowork in the cloud, and Dispatch
+
+- Claude Tag, Claude Code Review, and Claude Security
+
+- Self-hosted environments and MCP tunnels
+
+- Computer use, the built-in browser, and "Skip all approvals" mode
+
+- The new version of projects (beta). Classic projects in chat stay covered
+
+- The plugin directory, Channels, and Claude Code usage analytics
+
+- Sharing artifacts outside your organization, session export, and feedback
+
+------------------------------------------------------------------------
+
+## Apply the configuration
+
+Use these steps if you're moving from chat only or from Claude Code and Cowork (local mode). You must be the Primary Owner and have a verified email address. Choose a quiet time, and keep an Owner available afterward to turn features back on.
+
+**Warning:** Settings start turning off as soon as you confirm. You can't undo this, and earlier settings aren't restored automatically.
+
+1.  Sign in to Claude as the Primary Owner and go to **[Organization settings](https://claude.ai/admin-settings/data-privacy-controls)** [\> **Data and privacy**](https://claude.ai/admin-settings/data-privacy-controls).
+
+2.  Find **Unified HIPAA configuration** and select **Apply unified HIPAA configuration**.
+
+3.  Review what changes. Download the Implementation Guide, and the BAA if your organization has none on file. Have your legal and compliance teams review both.
+
+4.  Select **Apply unified HIPAA configuration**. This accepts Anthropic's updated BAA.
+
+5.  Check which features are on. *Wait one hour before you turn on any cloud feature.*
+
+Sessions and scheduled runs that started before, or just after, you apply aren't stopped. They can keep their earlier network access.
+
+If the button is grayed out, check that you're the Primary Owner and that your email address is verified. If it's still grayed out, follow the message next to it, or contact your account team if you have one.
+
+------------------------------------------------------------------------
+
+## Turn features on
+
+Turn on only what your policies allow. To restore a setting that turned off, use the table for your path. For new cloud features, wait one hour after you apply, then use this order. If you use custom roles, also check that each role includes the feature.
+
+1.  **Unified Claude:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)** [\> **Capabilities**](https://claude.ai/admin-settings/capabilities). Make sure chat and code execution are on, then turn on **Chat and Cowork unified**.
+
+2.  **Cloud sessions and Remote Control:** Go to **[Organization settings](https://claude.ai/admin-settings/claude-code)** [\> **Claude Code**](https://claude.ai/admin-settings/claude-code). Turn on cloud sessions before Remote Control.
+
+3.  **Scheduled tasks:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)** [\> **Capabilities**](https://claude.ai/admin-settings/capabilities) \> **Remote sessions**. Turn on unified Claude first, or cloud tasks created in chat or Cowork fail. Existing Claude Code routines start running again by themselves when you turn scheduled tasks on, so review them first. Some organizations see **Routines** instead of **Scheduled tasks**.
+
+4.  **Network access and GitHub:** Review your own network policy first. Both can open an outbound path from cloud sessions, and your BAA doesn't cover data that leaves through them.
+
+**Important:** After unified Claude is on for a member, their new tasks run in the cloud, and they can't start a new Cowork (local mode) task. To keep some members on Cowork (local mode), give them a custom role without unified Claude.
+
+------------------------------------------------------------------------
+
+## Confirm the configuration and manage data
+
+### Confirm it's applied
+
+Keep PHI out of newly covered features until all the checks that apply pass:
+
+- **Organization settings:** **Data and privacy** shows that the unified HIPAA configuration is applied. If your organization was already on Claude Code and Cowork (local mode), an older HIPAA label doesn't confirm the move.
+
+- **Cloud features:** At least one hour has passed, and an Owner has turned on the feature you plan to use.
+
+- **Claude Code (local mode):** After a restart, `/status` lists **HIPAA** on the **Organization configuration** line.
+
+- **Claude Desktop:** After a restart, the title bar shows a **HIPAA configured** label. On a Mac, open the sidebar to see it.
+
+The Claude Code and Claude Desktop checks confirm local coverage only. They don't confirm that the unified HIPAA configuration is applied.
+
+### Manage local data
+
+Claude Code (local mode) and Cowork (local mode) store session data on members' computers. Securing and deleting that data is your organization's responsibility. Automatic cleanup runs only when a member opens the app. Keep full-disk encryption on, and wipe a computer when a member leaves.
+
+### Monitor sessions
+
+- **Compliance API:** Reads chat activity, and local Claude Code and Cowork sessions for up to 30 days, or for your retention period if it's shorter. It must be on for your organization. Claude Code sessions aren't captured while you have ZDR for Claude Code. The Compliance API also reads cloud sessions.
+
+- **Audit logs:** Record administrative changes, such as applying the configuration. They don't include session content.
+
+- **OpenTelemetry:** Sends local Claude Code and Cowork events to your own tools. Exported data isn't covered. By default, Cowork events include prompts, responses, and tool inputs, which may contain PHI. Your IT team can turn this content off on each computer.
+
+------------------------------------------------------------------------
+
+## Get help
+
+For questions about your BAA, the Implementation Guide, or the configuration, contact your Anthropic account team. If you don't have one, contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**. Don't include PHI in a support request.
 
 ---
 
@@ -4309,6 +4656,8 @@ Path: 22-Safety-Policy/use-claude-security.md
 
 # Use Claude Security
 
+Updated today
+
 
 ## Overview
 
@@ -4484,11 +4833,11 @@ Claude writes the threat model from your code, so it can miss deployment context
 
 **How do I fix a finding?**
 
-Click “Fix” on a finding to open Claude Code and fix that specific vulnerability. Without **[Claude Code in the cloud](../02-Claude-Code-CLI/claude-code-on-the-web.md)**, you copy a prompt into your own Claude Code. Claude will detect the code fixes in future scans and automatically resolve the finding. Additionally, you can always manually mark findings as fixed in the UI.
+Click “Fix” on a finding to open Claude Code and fix that specific vulnerability. Without **[Claude Code in the cloud](../02-Claude-Code-CLI/claude-code-on-the-web.md)**, you copy a prompt into your own Claude Code. When the code a finding points to changes, Claude re-checks the finding and marks it fixed once that check confirms the fix. Additionally, you can always manually mark findings as fixed in the UI.
 
 **How does fix tracking work?**
 
-Claude re-checks findings when the code changes on the repository. Regardless if the finding was manually or automatically marked as fixed, Claude reopens the finding automatically if it later finds the issue is unresolved.
+Claude re-checks findings when the code changes on the repository. If a fixed issue comes back and a later scan finds it, it normally shows up as a new open finding. The earlier finding stays fixed unless it’s reopened manually or from the project’s chat.
 
 **What happens when I dismiss a finding?**
 
@@ -5478,7 +5827,7 @@ Anthropic respects the privacy of everyone that engages with our products! For m
 
 ## Why am I receiving an 'Output blocked by content filtering policy' error? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9205721-why-am-i-receiving-an-output-blocked-by-content-filtering-policy-error
+Source: https://support.claude.com/en/articles/10023638-why-am-i-receiving-an-output-blocked-by-content-filtering-policy-error
 Path: 22-Safety-Policy/why-am-i-receiving-an-output-blocked-by-content-filtering-policy-error.md
 
 # Why am I receiving an 'Output blocked by content filtering policy' error?

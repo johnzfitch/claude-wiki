@@ -2,7 +2,7 @@
 title: "Notion Q&A | Claude Managed Agents | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/notion-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:27:17Z"
+fetched_at: "2026-12-03T06:31:41Z"
 tags: ["agents", "case-studies", "skills"]
 ---
 
@@ -34,9 +34,9 @@ Case Study: Notion
 
 Learn how Notion uses Claude to power enterprise AI search, reduce costs by 90% with prompt caching, and build agent workflows.
 
-[Read more](customers-notion.md)
+[Read more](notion.md)
 
-Three weeks after launching External Agents, collaborative AI workspace [Notion](customers-notion.md) had 18,000 agents created by customers, and 90% of agent activity running on automated triggers rather than chat. Notion built the feature on Claude Managed Agents, Anthropic’s suite of composable APIs for building and deploying agents at scale. Product manager Eric Liu spoke with Anthropic about what Managed Agents handled and what’s surprised him since launch.
+Three weeks after launching External Agents, collaborative AI workspace [Notion](notion.md) had 18,000 agents created by customers, and 90% of agent activity running on automated triggers rather than chat. Notion built the feature on Claude Managed Agents, Anthropic’s suite of composable APIs for building and deploying agents at scale. Product manager Eric Liu spoke with Anthropic about what Managed Agents handled and what’s surprised him since launch.
 
 ## Anthropic: You shipped External Agents on Managed Agents recently. How are people actually using them?
 

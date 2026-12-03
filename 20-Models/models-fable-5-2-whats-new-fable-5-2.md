@@ -2,7 +2,7 @@
 title: "What's new in Claude Fable 5.2 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2"
 category: "20-Models"
-fetched_at: "2026-11-26T06:26:01Z"
+fetched_at: "2026-12-03T06:30:36Z"
 tags: ["billing", "models"]
 ---
 

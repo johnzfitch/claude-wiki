@@ -2,8 +2,8 @@
 title: "Intercept and control agent behavior with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/hooks"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-02T06:25:03Z"
-last_modified: "Wed, 02 Dec 2026 05:07:14 GMT"
+fetched_at: "2026-12-03T06:29:44Z"
+last_modified: "Thu, 03 Dec 2026 06:23:08 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk"]
 ---
 
@@ -53,11 +53,11 @@ Intercept and customize agent behavior at key execution points with hooks
 
 Copy pageCopy page
 
-Hooks are callback functions that run your code in response to agent events, like a tool being called, a session starting, or execution stopping. With hooks, you can:
+Hooks are callback functions that run your code in response to agent events, like a tool being called or execution stopping. With hooks, you can:
 
 - **Block dangerous operations** before they execute, like destructive shell commands or unauthorized file access
 - **Log and audit** tool calls for compliance, debugging, or analytics
-- **Transform inputs and outputs** to sanitize data, inject credentials, or redirect file paths
+- **Transform inputs and outputs** to inject credentials or redirect file paths
 - **Require human approval** for sensitive actions like database writes or API calls
 - **Track session lifecycle** to manage state, clean up resources, or send notifications
 
@@ -381,9 +381,9 @@ These events don’t always block with `"block"` set:
 
 - **`Stop`, `SubagentStop`, `TaskCompleted`, and `TeammateIdle`**: these events ignore the option, so the action goes ahead.
 - **`PermissionRequest`**: the block counts only if it arrives before your `canUseTool` callback answers.
-- **`PostToolUse`**: the tool has already run, so Claude receives the failure as feedback.
+- **`PostToolUse`**: the tool has already run, so Claude receives the failure as feedback and still reads the tool’s original output.
 
-A callback that exceeds its timeout follows [Hook timeout](#hook-timeout). With `"block"` set, a timeout also blocks `PreCompact` and `Elicitation`.
+A callback that exceeds its timeout follows [Hook timeout](#hook-timeout). With `"block"` set, a timeout also blocks `PreCompact` and `Elicitation`. After a `PostToolUse` timeout, Claude reads the original output with no failure feedback.
 
 #### [](#startup-errors-for-onfailure)Startup errors for `onFailure`
 
@@ -879,7 +879,7 @@ When a `Notification` event fires, the hook posts the notification’s `message`
 - Check that your matcher pattern matches the tool name exactly
 - Ensure the hook is under the correct event type in `options.hooks`
 - For non-tool hooks that support matchers, like `Notification` and `SubagentStop`, matchers match against different fields, and `Stop` ignores matchers entirely (see [matcher patterns](../07-Hooks/hooks.md#matcher-patterns))
-- Hooks may not fire when the agent hits the [`max_turns`](agent-sdk-python.md#claudeagentoptions) limit because the session ends before hooks can execute
+- Hooks may not fire when the agent hits the [`max_turns`](agent-sdk-python.md#claudeagentoptions) limit
 
 ### [](#matcher-not-filtering-as-expected)Matcher not filtering as expected
 
@@ -898,7 +898,7 @@ const myHook: HookCallback = async (input, toolUseID, { signal }) => {
 
 ### [](#hook-timeout)Hook timeout
 
-Claude Code runs each callback with a timeout, which you set in seconds with the `timeout` field on its `HookMatcher`. When you don’t set one, Claude Code uses the event’s default: 600 seconds for most events, 30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`, and 10 seconds for `MessageDisplay`. Claude Code runs `SessionEnd` callbacks during shutdown under the shorter [SessionEnd timeout budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds by default. When a callback exceeds its timeout, Claude Code cancels it and discards its output. On the events below, Claude Code then blocks the action or continues without the callback:
+Claude Code runs each callback with a timeout, which you set in seconds with the `timeout` field on its `HookMatcher`. When you don’t set one, Claude Code uses the event’s default: 600 seconds for most events, 30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`, and 10 seconds for `MessageDisplay`. Claude Code runs `SessionEnd` callbacks under the shorter [SessionEnd timeout budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds by default. When a callback exceeds its timeout, Claude Code cancels it and discards its output. On the events below, Claude Code then blocks the action or continues without the callback:
 
 - `PreToolUse`: Claude Code blocks the tool call. If every other hook returned nothing or only an `allow` decision, the tool result tells Claude the hook didn’t respond before its timeout, and the turn continues. If another of your hooks already denied the call, its deny still reaches Claude: the tool result includes that hook’s reason, and the timeout text can follow it. Before v2.1.210, Claude Code reported the timeout to Claude as a user rejection, which made unattended sessions stop and wait for input.
 - `PostToolUse` and `PostToolUseFailure`: Claude Code keeps the tool result and the turn continues.
@@ -962,7 +962,7 @@ When spawning multiple subagents, each one may request permissions separately fo
 
 ### [](#recursive-hook-loops-with-subagents)Recursive hook loops with subagents
 
-A `UserPromptSubmit` hook that spawns subagents can create infinite loops if those subagents trigger the same hook. To prevent this:
+A `UserPromptSubmit` hook that spawns subagents can create infinite loops if those subagents trigger the same hook. You can prevent the loop in the following ways:
 
 - Use a shared variable or session state to track whether you’re already inside a subagent
 - Scope hooks to only run for the top-level agent session

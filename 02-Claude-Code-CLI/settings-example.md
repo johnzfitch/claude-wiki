@@ -2,8 +2,8 @@
 title: "Example settings files - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-example"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:51Z"
-last_modified: "Tue, 01 Dec 2026 05:22:28 GMT"
+fetched_at: "2026-12-03T06:30:12Z"
+last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
 tags: ["claude-code"]
 ---
 
@@ -119,7 +119,7 @@ One team’s shared settings, committed to the repository so everyone who clones
 - **Telemetry goes in managed or personal settings.** Claude Code ignores the [OpenTelemetry exporter variables](settings-reference.md#variables-claude-code-ignores-in-env) in a repository’s settings files, apart from some values that turn telemetry off. Set them in [managed settings](../13-Enterprise-Admin/monitoring-usage.md#administrator-configuration) for your organization, or in each person’s `~/.claude/settings.json`.
 - **Allow rules wait for trust.** Allow rules and `extraKnownMarketplaces` entries take effect after each person [trusts this folder itself](permissions.md#project-allow-rules-and-workspace-trust), not only a parent folder; deny and ask rules apply in every session, trusted or not.
 - **The hook is a script in the repo.** This file’s hook runs `.claude/hooks/block-rm.sh`; [How a hook resolves](../07-Hooks/hooks.md#how-a-hook-resolves) walks through writing it.
-- **Rules match the command and path as written.** `Bash(git push *)` doesn’t match [`git -C . push`](permissions.md#bash-rule-limits). `Read(./.env)` on its own stops the file tools and commands that name the file, such as `cat .env`, but not [`grep -r` run over the directory](permissions.md#read-and-edit); the `sandbox` block in this file closes that gap, because the sandbox [adds your `Read` deny paths](settings-reference.md#sandbox-filesystem-denyread) to what every sandboxed command can’t read.
+- **Rules match the command and path as written.** `Bash(git push *)` doesn’t match [`git -C . push`](permissions.md#bash-rule-limits). Outside the sandbox, some Bash commands [can still read a file that a `Read` deny rule covers](permissions.md#what-read-and-edit-rules-cover), such as `grep -r` run from the directory that holds the file.
 
 - Copyable settings file
 
@@ -201,7 +201,7 @@ The same file with a comment above each key. Read it here; copy from the other t
     "ask": [
       "Bash(git push *)"
     ],
-    // Deny reads of env files and the secrets folder by the file tools and file-reading commands
+    // Deny reads of env files and the secrets folder by the file tools and file commands Claude Code recognizes, such as cat
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
@@ -350,7 +350,7 @@ managed-settings.json
   ],
   "enforceAvailableModels": true,
   "permissions": {
-    // Deny curl commands and reads of the project's .env file and secrets folder on every machine
+    // On every machine, deny curl commands, and deny reads of the project's .env file and secrets folder by the file tools and file commands Claude Code recognizes
     "deny": [
       "Bash(curl *)",
       "Read(./.env)",

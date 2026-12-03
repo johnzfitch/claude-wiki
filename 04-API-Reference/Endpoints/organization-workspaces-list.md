@@ -2,7 +2,7 @@
 title: "List Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:20Z"
+fetched_at: "2026-12-03T06:30:31Z"
 tags: ["api"]
 ---
 
@@ -284,7 +284,7 @@ Response 200
 {
   "data": [
     {
-      "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "archived_at": "2024-11-01T23:59:27.427722Z",
       "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
       "created_at": "2024-10-30T23:58:27.427722Z",
@@ -324,7 +324,7 @@ Response 200
 {
   "data": [
     {
-      "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "archived_at": "2024-11-01T23:59:27.427722Z",
       "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
       "created_at": "2024-10-30T23:58:27.427722Z",

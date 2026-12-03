@@ -2,8 +2,8 @@
 title: "Deploy self-hosted environments to production - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-deploy"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:25:17Z"
-last_modified: "Wed, 02 Dec 2026 05:12:24 GMT"
+fetched_at: "2026-12-03T06:30:11Z"
+last_modified: "Thu, 03 Dec 2026 06:22:59 GMT"
 tags: ["claude-code", "docker", "enterprise", "git"]
 ---
 
@@ -202,7 +202,9 @@ Start the runner with `--configure-git`, or set `SELF_HOSTED_RUNNER_CONFIGURE_GI
 - `push.negotiate = true`, so git asks your git host which commits it already has before packing a push. Requires Claude Code v2.1.257 or later.
 - `core.hooksPath` pointing at a runner-managed hooks directory. Its `commit-msg` and `prepare-commit-msg` hooks add a `Co-authored-by:` trailer for the session’s creator to each commit. The trailer is built from the email in [`CCR_SESSION_ACCOUNT_EMAIL`](self-hosted-environments-configuration.md#wrapper-scripts) and omitted when that variable is unset. If your image already sets `core.hooksPath` and the runner doesn’t use [Anthropic-managed git](#use-the-anthropic-git-proxy), the runner keeps your setting, skips installing these hooks, and prints a `[runner:git]` warning.
 
-Commit signing requires git 2.34 or later; the runner checks at startup and exits with an error if your git is older. This flag doesn’t configure push credentials, which you still provide in the image. On a runner on v2.1.280 or later, commits you make from a `checkout` or `post-session` lifecycle hook are signed as the session too, without the `Co-authored-by:` trailer. [Git configuration inside lifecycle hooks](self-hosted-environments-configuration.md#git-configuration-inside-lifecycle-hooks) describes the git settings the runner fixes inside those hooks. With or without `--configure-git`, Claude Code instructs Claude to end its commit messages with a `Claude-Session: <url>` trailer and its pull request descriptions with the session’s URL. To omit both, set [`attribution.sessionUrl`](../02-Claude-Code-CLI/settings-reference.md#attribution-sessionurl) to `false` in the runner host’s [`~/.claude/settings.json`](self-hosted-environments-configuration.md#how-each-session%E2%80%99s-config-is-assembled), then restart the runner.
+Commit signing requires git 2.34 or later; the runner checks at startup and exits with an error if your git is older. This flag doesn’t configure push credentials, which you still provide in the image. On a runner on v2.1.280 or later, commits you make from a `checkout` or `post-session` lifecycle hook are signed as the session too, without the `Co-authored-by:` trailer. [Git configuration inside lifecycle hooks](self-hosted-environments-configuration.md#git-configuration-inside-lifecycle-hooks) describes the git settings the runner fixes inside those hooks.
+
+With or without `--configure-git`, Claude Code instructs Claude to end its commit messages with a `Claude-Session: <url>` trailer. To turn off that trailer instruction, set [`attribution.sessionUrl`](../02-Claude-Code-CLI/settings-reference.md#attribution-sessionurl) to `false` in the runner host’s [`~/.claude/settings.json`](self-hosted-environments-configuration.md#how-each-session%E2%80%99s-config-is-assembled), then restart the runner.
 
 ### [](#ship-git-config-in-your-image)Ship git config in your image
 
@@ -389,7 +391,13 @@ Repository URLs arrive from the control plane as HTTPS, with the hostname of you
 - `--git-host-rewrite <from>=<to>`: for split-horizon DNS, where Anthropic reaches your git host via an external hostname but runners must use an internal one
 - `--git-ssh-rewrite <host>`: for git hosts that only accept SSH, or a runner host that has only an SSH key. For example, to clone github.com repositories over SSH, add `--git-ssh-rewrite github.com` to the runner command. The runner then rewrites `https://github.com/owner/repo` to `git@github.com:owner/repo`. SSH must [connect without a prompt](#git-must-work-without-a-prompt).
 
-Host rewriting runs first, so list the internal hostname in `--git-ssh-rewrite` if you need both. For full control over checkout, use a [`checkout` lifecycle hook](self-hosted-environments-configuration.md#checkout).
+Host rewriting runs first, so list the internal hostname in `--git-ssh-rewrite` if you need both. For full control over checkout, use a [`checkout` lifecycle hook](self-hosted-environments-configuration.md#checkout). To clone Bitbucket Cloud repositories over SSH, update the runner to v2.1.335 or later, then point it at `ssh.bitbucket.org`:
+
+1.  Add `--git-ssh-rewrite ssh.bitbucket.org` to the runner command. If you already pass `--git-ssh-rewrite bitbucket.org`, remove that flag.
+2.  Allow egress to `ssh.bitbucket.org` on port 22, and add its host key to the runner’s `known_hosts` file.
+3.  If the runner’s SSH config has a `Host bitbucket.org` block, copy its settings other than `HostName bitbucket.org` to a `Host ssh.bitbucket.org` block.
+
+If you already pass `ssh.bitbucket.org` or `altssh.bitbucket.org` to a runner’s `--git-ssh-rewrite` flag without `bitbucket.org`, update the runner and keep the flag as it is.
 
 ### [](#start-a-session-on-a-repository-outside-github)Start a session on a repository outside GitHub
 

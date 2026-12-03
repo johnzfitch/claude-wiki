@@ -2,7 +2,7 @@
 title: "Using the 10x Genomics Extension in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614803-using-the-10x-genomics-extension-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:54Z"
+fetched_at: "2026-12-03T06:30:52Z"
 tags: ["claude-ai"]
 ---
 

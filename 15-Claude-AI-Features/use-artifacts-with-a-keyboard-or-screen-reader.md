@@ -2,7 +2,7 @@
 title: "Use artifacts with a keyboard or screen reader | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17457950-use-artifacts-with-a-keyboard-or-screen-reader"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:16Z"
+fetched_at: "2026-12-03T06:29:19Z"
 tags: ["claude-ai"]
 ---
 
@@ -139,9 +139,9 @@ These work for every artifact that opens in the current artifact panel, beside y
 
 ## Keys for each template
 
-- Claude Docs: see **[Get started with Claude Docs](get-started-with-claude-docs.md#h_3762015b90)**, and the full list in **[Claude Docs keyboard shortcuts](https://support.claude.com/en/articles/17458093)**.
+- Claude Docs: see **[Get started with Claude Docs](get-started-with-claude-docs.md#h_3762015b90)**, and the full list in **[Claude Docs keyboard shortcuts](claude-docs-keyboard-shortcuts-claude-help-center.md)**.
 
-- Claude Slides: see **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_11975db891)**
+- Claude Slides: see **[What are artifacts and how do I use them?](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_11975db891)**
 
 - Claude Design: see **[Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design#h_f646e56e6f)**.
 

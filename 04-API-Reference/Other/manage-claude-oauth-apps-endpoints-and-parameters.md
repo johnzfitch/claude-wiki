@@ -2,7 +2,7 @@
 title: "OAuth endpoints and parameters - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/endpoints-and-parameters"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-25T06:25:30Z"
+fetched_at: "2026-12-03T06:30:30Z"
 tags: ["api", "authentication", "authorization", "cli", "oauth"]
 ---
 

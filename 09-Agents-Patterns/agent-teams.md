@@ -2,8 +2,8 @@
 title: "Orchestrate teams of Claude Code sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-teams"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-02T06:24:27Z"
-last_modified: "Wed, 02 Dec 2026 05:07:14 GMT"
+fetched_at: "2026-12-03T06:28:23Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -249,7 +249,7 @@ To gracefully end a teammate’s session, refer to it by name. For example, with
 Ask the researcher teammate to shut down
 ```
 
-The lead sends a shutdown request. The teammate can approve, exiting gracefully, or reject with an explanation. The team’s shared directories are cleaned up automatically when the session ends, so there’s no separate cleanup step. See [Architecture](#architecture) for which directories are removed and which stay on disk.
+The lead sends a shutdown request. The teammate can approve, exiting gracefully, or reject with an explanation. Claude Code removes the team config directory when the lead’s session exits normally. See [Architecture](#architecture) for which directories are removed and which stay on disk.
 
 ### [](#enforce-quality-gates-with-hooks)Enforce quality gates with hooks
 
@@ -280,7 +280,7 @@ An agent team consists of:
 
 Each agent’s mailbox is a JSON file at `~/.claude/teams/{team-name}/inboxes/{agent-name}.json`. Claude Code validates every entry when it reads a mailbox file. Entries that don’t match the message format are reported as errors and removed from the file; the valid messages are still delivered. Claude Code reports a message as sent only when the write to the recipient’s mailbox file succeeds, whether the message is plain text or a structured protocol message such as a plan approval or shutdown request. When the write fails, for example because the disk is full or the mailbox directory isn’t writable, the sending agent receives an error and nothing is sent. See [Failed to write to a teammate’s inbox](../02-Claude-Code-CLI/errors.md#failed-to-write-to-a-teammate-inbox) for the error messages and recovery steps. Claude Code manages task dependencies automatically: when a teammate completes a task that other tasks depend on, it unblocks the dependent tasks without any action from you. Teams and tasks are stored locally under a session-derived name. The name is `session-` followed by the first eight characters of the session ID:
 
-- **Team config**: `~/.claude/teams/{team-name}/config.json`. Claude Code removes the team config directory when the session ends.
+- **Team config**: `~/.claude/teams/{team-name}/config.json`. Claude Code removes the team config directory when the lead’s session exits normally.
 - **Task list**: `~/.claude/tasks/{team-name}/`. This directory stays on disk after the session ends. To change [how long Claude Code keeps it](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically), set [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays).
 
 Claude Code generates both of these automatically at session startup and updates them as teammates join, go idle, or leave. The team config holds runtime state such as session IDs and tmux pane IDs, so don’t edit it by hand or pre-author it: your changes are overwritten on the next state update. To define reusable teammate roles, use [subagent definitions](#use-subagent-definitions-for-teammates) instead. The team config contains a `members` array with each member’s name and agent ID. The lead’s entry always carries the agent type `team-lead`. A teammate’s entry carries whatever agent type the lead named when spawning it, whether a [built-in type](sub-agents.md#built-in-subagents) or a [subagent definition](#use-subagent-definitions-for-teammates), and omits the field when the lead named none. Teammates can read this file to discover other team members. There is no project-level equivalent of the team config. A file like `.claude/teams/teams.json` in your project directory is not recognized as configuration; Claude treats it as an ordinary file.
@@ -475,12 +475,46 @@ A message from the lead or another teammate wakes an in-process teammate that is
 
 ### [](#orphaned-tmux-sessions)Orphaned tmux sessions
 
-If a tmux session persists after the Claude Code session ends, it may not have been fully cleaned up. List sessions and end the one created by the team:
+How you stop teammates still running in tmux after the lead’s session ends depends on where you started the lead:
+
+- **Inside tmux**: close the teammate panes in your own tmux window
+- **Outside tmux**: the panes are in a session named `claude-swarm` on a separate tmux server, which you reach with tmux’s `-L` flag
+
+To end a leftover `claude-swarm` session, follow these steps in your shell:
+
+1
+
+Find the server's socket
+
+List tmux’s sockets, and look for any named `claude-swarm-` followed by the lead’s process ID:
 
 ```python
-tmux ls
-tmux kill-session -t <session-name>
+ls "${TMUX_TMPDIR:-/tmp}/tmux-$(id -u)/"
 ```
+
+2
+
+Check that the lead has exited
+
+Replace `<lead-pid>` with the process ID from the socket name:
+
+```python
+ps -p <lead-pid>
+```
+
+Continue if the output shows only a header line. If it lists a process, skip this socket so you don’t end a team that’s still running.
+
+3
+
+End the session
+
+Use the same `<lead-pid>` value to end the `claude-swarm` session:
+
+```python
+tmux -L claude-swarm-<lead-pid> kill-session -t claude-swarm
+```
+
+If you see `no server running`, the session has already ended.
 
 ## [](#limitations)Limitations
 

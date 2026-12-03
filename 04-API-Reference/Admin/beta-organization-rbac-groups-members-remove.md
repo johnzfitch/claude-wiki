@@ -2,7 +2,7 @@
 title: "Remove RBAC Group Member - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/remove"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-26T06:25:07Z"
+fetched_at: "2026-12-03T06:30:22Z"
 tags: ["api"]
 ---
 

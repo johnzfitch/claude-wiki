@@ -2,7 +2,7 @@
 title: "Update Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:54Z"
+fetched_at: "2026-12-03T06:30:25Z"
 tags: ["api"]
 ---
 
@@ -178,6 +178,10 @@ error code [storage_profile_mismatch](https://platform.claude.com/docs/en/api/ht
 
 The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
 
+error code [user_profile_cleared](https://platform.claude.com/docs/en/api/http/organization/workspaces#user_profile_cleared)HTTP status 400
+
+Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
 error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
@@ -231,7 +235,7 @@ Response 200
 
 ```python
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -264,7 +268,7 @@ Response 200
 
 ```python
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",

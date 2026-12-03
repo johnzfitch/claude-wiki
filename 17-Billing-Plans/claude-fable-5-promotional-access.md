@@ -2,7 +2,7 @@
 title: "Claude Fable models on your plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:26:18Z"
+fetched_at: "2026-12-03T06:31:05Z"
 tags: ["billing"]
 ---
 

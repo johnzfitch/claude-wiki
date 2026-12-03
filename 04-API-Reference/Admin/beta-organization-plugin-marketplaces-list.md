@@ -2,7 +2,7 @@
 title: "List Plugin Marketplaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-26T06:25:32Z"
+fetched_at: "2026-12-03T06:28:39Z"
 tags: ["api"]
 ---
 
@@ -322,6 +322,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 

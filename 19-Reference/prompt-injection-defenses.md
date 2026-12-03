@@ -52,7 +52,7 @@ By that, we mean that when an agent browses the internet, it encounters content 
 
 Below, we explain how prompt injections threaten browser agents, and the improvements we've made to Claude's robustness in response.
 
-These improvements have informed our decision to expand the [Claude for Chrome](claude-for-chrome.md) extension from research preview to beta. It's now available for all users on the Max plan.
+These improvements have informed our decision to expand the [Claude for Chrome](../03-IDE-Integrations/blog-claude-for-chrome.md) extension from research preview to beta. It's now available for all users on the Max plan.
 
 ## Why browser use creates unique prompt injection risks
 
@@ -62,7 +62,7 @@ While all agents that process untrusted content are subject to prompt injection 
 
 ## Claude's progress on browser use robustness
 
-We have made significant progress on prompt injection robustness since launching [Claude for Chrome](claude-for-chrome.md) in research preview. The chart below compares the version of the Claude browser extension that we’re launching today against our original launch configuration, when evaluated against an internal adaptive "Best-of-N" attacker that tries and combines many different prompt injection techniques that are known to be effective.
+We have made significant progress on prompt injection robustness since launching [Claude for Chrome](../03-IDE-Integrations/blog-claude-for-chrome.md) in research preview. The chart below compares the version of the Claude browser extension that we’re launching today against our original launch configuration, when evaluated against an internal adaptive "Best-of-N" attacker that tries and combines many different prompt injection techniques that are known to be effective.
 
 Claude Opus 4.5 demonstrates stronger prompt injection robustness in browser use than previous models. In addition, since the original preview of the browser extension, we've implemented new safeguards that substantially improve safety across all Claude models.
 

@@ -251,7 +251,7 @@ To gracefully end a teammate’s session, refer to it by name. For example, with
 Ask the researcher teammate to shut down
 ```
 
-The lead sends a shutdown request. The teammate can approve, exiting gracefully, or reject with an explanation. The team’s shared directories are cleaned up automatically when the session ends, so there’s no separate cleanup step. See [Architecture](#architecture) for which directories are removed and which stay on disk.
+The lead sends a shutdown request. The teammate can approve, exiting gracefully, or reject with an explanation. Claude Code removes the team config directory when the lead’s session exits normally. See [Architecture](#architecture) for which directories are removed and which stay on disk.
 
 ### [](#enforce-quality-gates-with-hooks)Enforce quality gates with hooks
 
@@ -282,7 +282,7 @@ An agent team consists of:
 
 Each agent’s mailbox is a JSON file at `~/.claude/teams/{team-name}/inboxes/{agent-name}.json`. Claude Code validates every entry when it reads a mailbox file. Entries that don’t match the message format are reported as errors and removed from the file; the valid messages are still delivered. Claude Code reports a message as sent only when the write to the recipient’s mailbox file succeeds, whether the message is plain text or a structured protocol message such as a plan approval or shutdown request. When the write fails, for example because the disk is full or the mailbox directory isn’t writable, the sending agent receives an error and nothing is sent. See [Failed to write to a teammate’s inbox](../02-Claude-Code-CLI/errors.md#failed-to-write-to-a-teammate-inbox) for the error messages and recovery steps. Claude Code manages task dependencies automatically: when a teammate completes a task that other tasks depend on, it unblocks the dependent tasks without any action from you. Teams and tasks are stored locally under a session-derived name. The name is `session-` followed by the first eight characters of the session ID:
 
-- **Team config**: `~/.claude/teams/{team-name}/config.json`. Claude Code removes the team config directory when the session ends.
+- **Team config**: `~/.claude/teams/{team-name}/config.json`. Claude Code removes the team config directory when the lead’s session exits normally.
 - **Task list**: `~/.claude/tasks/{team-name}/`. This directory stays on disk after the session ends. To change [how long Claude Code keeps it](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically), set [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays).
 
 Claude Code generates both of these automatically at session startup and updates them as teammates join, go idle, or leave. The team config holds runtime state such as session IDs and tmux pane IDs, so don’t edit it by hand or pre-author it: your changes are overwritten on the next state update. To define reusable teammate roles, use [subagent definitions](#use-subagent-definitions-for-teammates) instead. The team config contains a `members` array with each member’s name and agent ID. The lead’s entry always carries the agent type `team-lead`. A teammate’s entry carries whatever agent type the lead named when spawning it, whether a [built-in type](sub-agents.md#built-in-subagents) or a [subagent definition](#use-subagent-definitions-for-teammates), and omits the field when the lead named none. Teammates can read this file to discover other team members. There is no project-level equivalent of the team config. A file like `.claude/teams/teams.json` in your project directory is not recognized as configuration; Claude treats it as an ordinary file.
@@ -477,12 +477,46 @@ A message from the lead or another teammate wakes an in-process teammate that is
 
 ### [](#orphaned-tmux-sessions)Orphaned tmux sessions
 
-If a tmux session persists after the Claude Code session ends, it may not have been fully cleaned up. List sessions and end the one created by the team:
+How you stop teammates still running in tmux after the lead’s session ends depends on where you started the lead:
+
+- **Inside tmux**: close the teammate panes in your own tmux window
+- **Outside tmux**: the panes are in a session named `claude-swarm` on a separate tmux server, which you reach with tmux’s `-L` flag
+
+To end a leftover `claude-swarm` session, follow these steps in your shell:
+
+1
+
+Find the server's socket
+
+List tmux’s sockets, and look for any named `claude-swarm-` followed by the lead’s process ID:
 
 ```python
-tmux ls
-tmux kill-session -t <session-name>
+ls "${TMUX_TMPDIR:-/tmp}/tmux-$(id -u)/"
 ```
+
+2
+
+Check that the lead has exited
+
+Replace `<lead-pid>` with the process ID from the socket name:
+
+```python
+ps -p <lead-pid>
+```
+
+Continue if the output shows only a header line. If it lists a process, skip this socket so you don’t end a team that’s still running.
+
+3
+
+End the session
+
+Use the same `<lead-pid>` value to end the `claude-swarm` session:
+
+```python
+tmux -L claude-swarm-<lead-pid> kill-session -t claude-swarm
+```
+
+If you see `no server running`, the session has already ended.
 
 ## [](#limitations)Limitations
 
@@ -794,34 +828,27 @@ When a [`PermissionRequest`](../07-Hooks/hooks.md#permissionrequest) or [`PreToo
 
 ### [](#attach-to-a-session)Attach to a session
 
-Press `Enter` or `→` on a selected row to attach. Agent view is replaced by the full interactive session. When you attach, Claude posts a short recap of what happened while you were away. While you’re attached, [commands](../02-Claude-Code-CLI/commands.md), keyboard shortcuts, and features all work, with the exceptions below. A [`/ship` or `/steward` watch](../02-Claude-Code-CLI/ship-command-troubleshooting.md#a-session-setting-blocks-a-watch) doesn’t start in a background session. While you’re attached, `/install-github-app` and the [`/mcp`](../06-MCP-Tools/General/mcp.md) settings list work normally, since a human at the terminal can complete their dialogs. When nobody is attached, these commands can’t open their dialogs, so the session appears under `Needs input` in agent view with a row such as `open this session to manage MCP servers`, and the transcript reply says the same. Attach and run the command again to continue; the needs-input row clears when you attach. `/mcp reconnect <server>`, `/mcp enable`, and `/mcp disable` work without attaching either way. Attached sessions always render in [fullscreen mode](../02-Claude-Code-CLI/fullscreen.md), regardless of your `tui` setting, because a background session has no terminal scrollback to append to. Scroll with `PgUp`, `PgDn`, or the mouse wheel, and press `Ctrl+O` for transcript mode. Your terminal’s native scroll and tmux copy mode show only the current viewport, the same as when you run any fullscreen application. Press `←` on an empty prompt, or run `/exit`, to detach and return to agent view, whether you opened the session from agent view or with `claude attach <id>` from your shell. `←` also detaches while the [`/btw` overlay](../02-Claude-Code-CLI/interactive-mode.md#side-questions-with-%2Fbtw) is open. Requires Claude Code v2.1.257 or later. A side question that’s still answering keeps running while you’re away. The next time you attach, the overlay reopens with it, or with its answer. On Windows, if you press `←` within about half a second of attaching, Claude Code shows `Ambiguous ←, press again to detach`, because in that window the terminal can redeliver a press from before you attached. Press `←` again to detach. `Ctrl+Z` also detaches but goes back to where you started instead: agent view if you attached from there, or your shell if you ran `claude attach`. Use `Ctrl+Z` when a dialog has focus and isn’t responding to `←`. `Ctrl+C` keeps its standard interrupt behavior while attached: it cancels a running response or `!` shell command rather than detaching. Pressing `Ctrl+C` twice on an empty prompt detaches. Detaching never stops a background session: `←`, `Ctrl+Z`, `/exit`, and double `Ctrl+C` or double `Ctrl+D` all leave it running. If you detach while a `/loop` is waiting for its next iteration, the loop keeps running and that iteration starts on schedule without you. To stop the loop before you detach, see [Stop a loop](../02-Claude-Code-CLI/scheduled-tasks.md#stop-a-loop). To end a session from inside it, run `/stop`.
+Press `Enter` or `→` on a selected row to attach. Agent view is replaced by the full interactive session. When you attach, Claude posts a short recap of what happened while you were away. While you’re attached, [commands](../02-Claude-Code-CLI/commands.md), keyboard shortcuts, and features all work, with the exceptions below. A [`/ship` or `/steward` watch](../02-Claude-Code-CLI/ship-command-troubleshooting.md#a-session-setting-blocks-a-watch) doesn’t start in a background session. On Linux, the [`/desktop` command](../16-Mobile-Desktop/desktop.md#coming-from-the-cli) isn’t available in a background session.
+
+If you send [`/mcp`](../06-MCP-Tools/General/mcp.md) or `/install-github-app` to a background session and its row shows text like `open this session to manage MCP servers`, press `Enter` on the row to attach. Then type the command again at the session’s prompt. To manage a server without attaching, send `/mcp reconnect <server>`, `/mcp enable <server>`, or `/mcp disable <server>` from the [peek panel](#peek-and-reply).
+
+Attached sessions always render in [fullscreen mode](../02-Claude-Code-CLI/fullscreen.md), regardless of your `tui` setting, because a background session has no terminal scrollback to append to. Scroll with `PgUp`, `PgDn`, or the mouse wheel, and press `Ctrl+O` for transcript mode. Your terminal’s native scroll and tmux copy mode show only the current viewport, the same as when you run any fullscreen application. Press `←` on an empty prompt, or run `/exit`, to detach and return to agent view, whether you opened the session from agent view or with `claude attach <id>` from your shell. `←` also detaches while the [`/btw` overlay](../02-Claude-Code-CLI/interactive-mode.md#side-questions-with-%2Fbtw) is open. Requires Claude Code v2.1.257 or later. A side question that’s still answering keeps running while you’re away. The next time you attach, the overlay reopens with it, or with its answer. On Windows, if you press `←` within about half a second of attaching, Claude Code shows `Ambiguous ←, press again to detach`, because in that window the terminal can redeliver a press from before you attached. Press `←` again to detach. `Ctrl+Z` also detaches but goes back to where you started instead: agent view if you attached from there, or your shell if you ran `claude attach`. Use `Ctrl+Z` when a dialog has focus and isn’t responding to `←`. `Ctrl+C` keeps its standard interrupt behavior while attached: it cancels a running response or `!` shell command rather than detaching. Pressing `Ctrl+C` twice on an empty prompt detaches. Detaching never stops a background session: `←`, `Ctrl+Z`, `/exit`, and double `Ctrl+C` or double `Ctrl+D` all leave it running. If you detach while a `/loop` is waiting for its next iteration, the loop keeps running and that iteration starts on schedule without you. To stop the loop before you detach, see [Stop a loop](../02-Claude-Code-CLI/scheduled-tasks.md#stop-a-loop). To end a session from inside it, run `/stop`.
 
 #### [](#switch-sessions-without-leaving-the-terminal)Switch sessions without leaving the terminal
 
-In a session running in the foreground, one you started in the terminal rather than attached to from agent view, pressing `←` on an empty prompt backgrounds it and opens agent view with that row selected, so you can switch sessions without leaving the terminal. The same single press detaches an attached session. If you press `←` right after you delete the last of the prompt’s text or move through prompt history, Claude Code asks you to confirm. Press `←` again to switch. After you background a session with `←`:
+To switch sessions without leaving the terminal, press `←` on an empty prompt in a session you started in that terminal. The session moves to the background, and agent view opens with its row selected. You can then open another session, go back, or exit:
 
-- Press `Enter` to reopen the conversation.
-- Press `Esc` to undo the switch and return to the conversation. If `Esc` shows `Still starting — try again in a moment`, the background session isn’t ready yet, so press `Esc` again in a moment.
+- Select a row and press `Enter` to open that session.
+- Press `Esc` to undo the switch and return to the conversation. If you see `Still starting`, press `Esc` again in a moment.
 - Press `Ctrl+C` twice to exit to your shell.
 
-When Claude Code can’t reopen the conversation, it exits and prints a `claude --resume` command that resumes it. [Claude’s task list](../02-Claude-Code-CLI/interactive-mode.md#task-list) moves to the background session with the conversation, so the checklist is intact when you return to that row. The row you pressed `←` from also keeps a bold, undimmed name after you move the selection with the arrow keys or the mouse, so you can tell which session you came from. If a tool is running when you press `←`, Claude Code waits for it to finish before backgrounding, and Claude continues the response in the background session. Press `←` again to background immediately instead of waiting. When in-flight background work can’t carry over to the background session, Claude Code shows the `Background this session?` dialog first, the same as with [`/background`](#from-inside-a-session). After about ten seconds, Claude Code backgrounds the session without waiting any longer, except in cases such as these:
+If a tool is running when you press `←`, Claude Code waits up to about ten seconds for it to finish, then moves the session, and Claude continues the response there. Press `←` again to move the session right away. Claude Code waits longer while a [foreground subagent](sub-agents.md#run-subagents-in-foreground-or-background) is running or a permission prompt needs your answer. If you press `←` right after you empty the prompt or move through prompt history, press it again to confirm. If you see `Backgrounding cancelled`, do what the message says, then press `←` again. Some work stops when the session moves:
 
-- **Foreground subagents are still running**: Claude Code keeps waiting so the work of the [foreground subagents](sub-agents.md#run-subagents-in-foreground-or-background) that Claude started carries over, and shows `Still backgrounding after the current tool`. Press `←` again to background without waiting, which restarts those subagents from the beginning.
-- **A permission prompt or question is waiting for your answer**: while a permission prompt or a question Claude asked waits, Claude Code keeps waiting and shows `Still backgrounding after the current tool — a question is waiting for your answer.` If your answer lets the turn continue, such as **Yes** on a permission prompt, Claude Code backgrounds the session when the current tool finishes.
-- **You type into the prompt input**: Claude Code cancels the switch, because unsent text stays in your terminal’s input box and wouldn’t move to the background session. It shows `Backgrounding cancelled — you have unsent text in the input. Send it or clear it, then press ← again.` Claude keeps working in the foreground.
-- **You stop the turn**: Claude Code cancels the switch and shows `Backgrounding cancelled — the turn was stopped.` For example, the turn stops when you [interrupt Claude with `Esc`](../02-Claude-Code-CLI/interactive-mode.md#general-controls) or select **No** [without a comment](../02-Claude-Code-CLI/permissions.md#add-a-comment-when-you-answer-a-permission-prompt) on a permission prompt from the main conversation, or press `Esc` on a question Claude asks there. Press `←` again to background the session.
-- **A queued message can’t move**: messages you [queued while Claude was working](../02-Claude-Code-CLI/interactive-mode.md#queue-messages-while-claude-works) move to the background session with the conversation. When one of them can’t, the session stays in the foreground and Claude Code shows a notice such as `Cannot open agents — 1 queued message can't move to the background. Press ← again once Claude has read it.`
+- **A shell command Claude is running in the foreground**: it stops, and Claude may run it again in the background session. To keep it running, press `Ctrl+B` to [turn it into a background command](../02-Claude-Code-CLI/interactive-mode.md#background-bash-commands) while Claude Code is still waiting.
+- **Foreground subagents**: they restart from the beginning if you press `←` again while they’re running.
+- **A prompt or `!` shell command you enter as the session moves, or a prompt still waiting on [hooks](../07-Hooks/hooks.md)**: it stops or isn’t sent. To send it again, open the session and press `↑` at its prompt to bring the text back.
 
-When Claude Code backgrounds the session, either after about ten seconds or after you press `←` again, it stops a shell command that Claude is still running in the foreground. Claude Code doesn’t show the `Background this session?` dialog for that command. In the background session, Claude has no record that the command started, so Claude may run the command again. To keep the command running when the session moves, press `Ctrl+B` to [turn it into a background command](../02-Claude-Code-CLI/interactive-mode.md#background-bash-commands) while Claude Code is still waiting. Pressing `←` creates the session’s row even when the conversation has no messages yet, so `→` still returns to it. You can turn this shortcut off for foreground sessions with the [`leftArrowOpensAgents`](../02-Claude-Code-CLI/settings-reference.md#leftarrowopensagents) setting in `/config`.
-
-##### Prompts sent as the session moves to the background
-
-If you enter a prompt or `!` shell command at the moment the session moves to the background, it is stopped or left unsent:
-
-- **Sent as the conversation closes**: the response or command stops when the conversation closes and agent view opens
-- **Still waiting on [hooks](../07-Hooks/hooks.md) at that moment**: the prompt isn’t sent, and nothing on screen says so. This includes a prompt you typed while [`SessionStart` hooks](../07-Hooks/hooks.md#sessionstart) were still running
-
-In both cases the text you typed is kept in [prompt history](../02-Claude-Code-CLI/interactive-mode.md#command-history). To send it again, open the backgrounded session and press `↑` at its prompt to bring the text back.
+You can turn this shortcut off with the [`leftArrowOpensAgents`](../02-Claude-Code-CLI/settings-reference.md#leftarrowopensagents) setting in `/config`.
 
 ### [](#organize-the-list)Organize the list
 
@@ -1100,7 +1127,7 @@ A `Worktree not removed` message means Claude Code or your [`WorktreeRemove` hoo
 
 ##### Resolve a `files that weren't checked against a repository` message
 
-This message from `claude rm` means files remain in a worktree directory that isn’t inside any git repository or that a [`WorktreeCreate` hook](../07-Hooks/hooks.md#worktreecreate) manages. Copy out any files you want to keep, then take the step for your case:
+This message from `claude rm` means files remain in a worktree directory that isn’t inside any git repository or that a [`WorktreeCreate` hook](../07-Hooks/hooks.md#worktreecreate) manages. Copy out any files you want to keep. The following table shows how to clear the directory with and without worktree hooks:
 
 | Your case | What to do |
 |:---|:---|
@@ -1322,7 +1349,7 @@ The dispatch input expects a task description, not a conversational opener. A pr
 Shutting down or restarting your machine stops running background sessions. A session that was waiting on your input stays under `Needs input` when you come back. For any other running session, what agent view shows depends on how long ago it last made progress:
 
 - Within 48 hours, the session shows as failed. Attach or reply to it and it restarts from its saved conversation. To pick the interrupted work back up, send it a reply asking it to continue.
-- Past 48 hours, such as after the machine was off for days, the session shows as stopped with `ended while the background service was off`. Press `Enter` on the row and the footer shows `Press enter again to resume this session (it ended while the background service was off), or ctrl+x to remove it.` Press `Enter` on the same row again to resume its saved conversation. A reply, or `claude attach <id>`, resumes it without that footer prompt.
+- Past 48 hours, such as after the machine was off for days, the session shows as stopped with `ended while the background service was off`. Press `Enter` on the row and the footer shows `Press Enter again to resume this session (it ended while the background service was off), or ctrl+x to remove it.` Press `Enter` on the same row again to resume its saved conversation. A reply, or `claude attach <id>`, resumes it without that footer prompt.
 
 When [transcript cleanup](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays) has removed a stopped session’s saved conversation, Claude Code refuses to open the row: the message says there is nothing to resume. `claude rm <id>` deletes the row, unless [Claude Code refuses](#what-deleting-a-session-removes), and `claude respawn <id>` runs its original prompt again. See [This session’s saved conversation is no longer on disk](../02-Claude-Code-CLI/errors.md#this-sessions-saved-conversation-is-no-longer-on-disk). Sessions are preserved across sleep and the supervisor reconnects to them on wake.
 
@@ -1340,7 +1367,7 @@ Claude Code saves a reply you typed with the refused attempt, except one prefixe
 When you open a session that you [backgrounded from another conversation](#from-inside-a-session) and that stopped before it ran a turn of its own, Claude Code resumes that conversation. If Claude Code can’t find the conversation, it refuses to open the session:
 
 - `claude attach` prints `This session has no saved transcript`.
-- Agent view shows `Press enter again to restart this session fresh` below the list.
+- Agent view shows `Press Enter again to restart this session fresh` below the list.
 
 Press `Enter` on the same row again to restart the session with an empty conversation, or run `claude respawn <id>` from the shell. See the [error reference](../02-Claude-Code-CLI/errors.md#this-session-has-no-saved-transcript) for details.
 
@@ -1726,7 +1753,7 @@ Learn how organizations like NBIM, Brex, and Verisk build and deply AI agents a
 
 Learn more about how organizations like Visa, Citi, and NBIM are transforming their industries with Claude for Financial Services.
 
-[See here](../18-Industry-UseCases/finance.md)
+[See here](../18-Industry-UseCases/financial-services.md)
 
 ## Related articles
 
@@ -18341,10 +18368,10 @@ Claude Code includes additional helper agents for specific tasks.
 | claude-code-guide | Haiku | When you ask questions about Claude Code features |
 | web-fetch | Haiku, or the model of the conversation that starts it [when it can’t use Haiku](../02-Claude-Code-CLI/tools-reference.md#which-model-the-web-fetch-subagent-runs-on) | When Claude reads a web page in a [session that uses this subagent](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent) |
 
-Built-in subagents are registered by default in interactive sessions. To restrict them:
+Built-in subagents are registered by default in interactive sessions. You can restrict them with a deny rule or an environment variable:
 
-- To block a specific built-in type, add it to `permissions.deny` as shown in [Disable specific subagents](#disable-specific-subagents).
-- To prevent Claude from delegating to any subagent, deny the `Agent` tool itself with [`permissions.deny`](../02-Claude-Code-CLI/permissions.md#tool-specific-permission-rules).
+- To stop Claude from starting a specific built-in subagent with the [Agent tool](../02-Claude-Code-CLI/tools-reference.md#agent-tool-behavior), add a deny rule as shown in [Disable specific subagents](#disable-specific-subagents).
+- To stop Claude from starting any subagent with the Agent tool, add the tool name `Agent` to the [`permissions.deny`](../02-Claude-Code-CLI/permissions.md#tool-specific-permission-rules) array.
 - To remove only the built-in `Explore` and `Plan` subagents, set [`CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS=1`](../02-Claude-Code-CLI/env-vars.md). Claude reads and explores files directly instead of delegating to them. Requires Claude Code v2.1.198 or later.
 - In [non-interactive mode](../02-Claude-Code-CLI/headless.md) and the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md), set [`CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS=1`](../02-Claude-Code-CLI/env-vars.md) to remove all built-in types and supply only your own.
 
@@ -18498,7 +18525,7 @@ You are a code reviewer. When invoked, analyze the code and provide
 specific, actionable feedback on quality, security, and best practices.
 ```
 
-The frontmatter defines the subagent’s metadata and configuration. The body becomes the system prompt that guides the subagent’s behavior. Subagents receive this system prompt plus basic environment details like the working directory, not the Claude Code system prompt. In [non-interactive mode](../02-Claude-Code-CLI/headless.md), pass [`--append-subagent-system-prompt`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) to append your text to the end of every subagent’s system prompt, nested subagents included, apart from a [forked subagent](#fork-the-current-conversation), which reuses the conversation’s own prompt. Requires Claude Code v2.1.205 or later. If your text is too long to pass on the command line, save it to a file and pass the path with `--append-subagent-system-prompt-file` instead. The file flag requires Claude Code v2.1.261 or later. A subagent starts in the main conversation’s current working directory. Within a subagent, `cd` commands don’t persist between Bash or PowerShell tool calls and don’t affect the main conversation’s working directory. To give the subagent an isolated copy of the repository instead, set [`isolation: worktree`](#supported-frontmatter-fields). A subagent with `isolation: worktree` runs its Bash and PowerShell commands inside its worktree. A command whose working directory resolves to your main checkout instead, for example because the worktree directory was removed while the subagent was running, fails with an error. This working-directory check covers the whole repository containing the directory you launched Claude Code from. When your session runs in a linked [worktree](../02-Claude-Code-CLI/worktrees.md) of its own, the check also covers the main checkout that worktree is linked from. For Bash commands, Claude Code also checks the command itself in two ways:
+The frontmatter defines the subagent’s metadata and configuration. The body becomes the system prompt that guides the subagent’s behavior. Subagents receive this system prompt plus basic environment details like the working directory, not the Claude Code system prompt. In [non-interactive mode](../02-Claude-Code-CLI/headless.md), pass [`--append-subagent-system-prompt`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) to append your text to the end of every subagent’s system prompt, nested subagents included, apart from a [forked subagent](#fork-the-current-conversation), which reuses the conversation’s own prompt. Requires Claude Code v2.1.205 or later. If your text is too long to pass on the command line, save it to a file and pass the path with `--append-subagent-system-prompt-file` instead. The file flag requires Claude Code v2.1.261 or later. A subagent starts in the main conversation’s current working directory. Within a subagent, `cd` commands don’t persist between Bash or PowerShell tool calls and don’t affect the main conversation’s working directory. To give the subagent an isolated copy of the repository instead, set [`isolation: worktree`](#supported-frontmatter-fields). A subagent with `isolation: worktree` runs its Bash and PowerShell commands inside its worktree. A command whose working directory resolves to your main checkout instead, for example because the worktree directory was removed while the subagent was running, fails with an error. This working-directory check covers the whole repository containing the directory you launched Claude Code from. When your session runs in a linked [worktree](../02-Claude-Code-CLI/worktrees.md) of its own, the check also covers the main checkout that worktree is linked from. For Bash commands, Claude Code also checks the command itself:
 
 - It blocks a command that redirects git into the main checkout.
 - It refuses a command when it can’t verify from the command text that any git the command runs stays inside the worktree, for example when the command name is computed at runtime.
@@ -18669,7 +18696,7 @@ In a session where Claude reads web pages through the built-in [`web-fetch` suba
 
 #### [](#restrict-which-tools-a-subagent-can-use)Restrict which tools a subagent can use
 
-To restrict tools, use the `tools` field as an allowlist or the `disallowedTools` field as a denylist. If both are set, `disallowedTools` is applied first, then `tools` is resolved against the remaining pool. A tool listed in both is removed. This example uses `tools` to allow only Read, Grep, Glob, and Bash. The subagent can still change files through Bash:
+To restrict a subagent’s tools, use the `tools` or `disallowedTools` field. If both are set, `disallowedTools` is applied first, then `tools` is resolved against the remaining pool. A tool listed in both is removed. This example sets `tools` to Read, Grep, Glob, and Bash. The subagent can still change files through Bash:
 
 ```python
 ---
@@ -18722,6 +18749,8 @@ When an agent runs as the main thread with `claude --agent`, it can spawn subage
 
 In version 2.1.63, the Task tool was renamed to Agent. Existing `Task(...)` references in settings and agent definitions still work as aliases.
 
+This example names `worker` and `researcher` as the subagent types for the `coordinator` agent:
+
 ```python
 ---
 name: coordinator
@@ -18730,7 +18759,7 @@ tools: Agent(worker, researcher), Read, Bash
 ---
 ```
 
-This is an allowlist: only the `worker` and `researcher` subagents can be spawned. If the agent tries to spawn any other type, the request fails and the agent sees only the allowed types in its prompt. To block specific agents while allowing all others, use [`permissions.deny`](#disable-specific-subagents) instead. To allow spawning any subagent without restrictions, use `Agent` without parentheses:
+To block specific agents while allowing all others, use [`permissions.deny`](#disable-specific-subagents) instead. To allow spawning any subagent without restrictions, use `Agent` without parentheses:
 
 ```python
 tools: Agent, Read, Bash
@@ -18919,7 +18948,7 @@ To test the rule, ask the subagent to run an `UPDATE` statement: the script exit
 
 #### [](#disable-specific-subagents)Disable specific subagents
 
-You can prevent Claude from using specific subagents by adding them to the `deny` array in your [settings](../02-Claude-Code-CLI/settings-reference.md#permission-settings). Use the format `Agent(subagent-name)` where `subagent-name` matches the subagent’s name field.
+To stop Claude from starting specific subagents with the [Agent tool](../02-Claude-Code-CLI/tools-reference.md#agent-tool-behavior), add a rule for each to the `deny` array in your [settings](../02-Claude-Code-CLI/settings-reference.md#permission-settings). Use the format `Agent(subagent-name)` where `subagent-name` matches the subagent’s name field.
 
 ```python
 {
@@ -19042,7 +19071,11 @@ Have the code-reviewer subagent look at my recent changes
 @"code-reviewer (agent)" look at the auth changes
 ```
 
-Your full message still goes to Claude, which writes the subagent’s task prompt based on what you asked. Subagents from an enabled [plugin](../08-Plugins-Skills/plugins.md) appear in the typeahead under their scoped name, such as `my-plugin:code-reviewer` or `my-plugin:review:security` when the plugin [organizes agents into subfolders](#choose-the-subagent-scope). You can also type the mention manually without using the picker: `@agent-<name>` for local subagents, or `@agent-` followed by the scoped name for plugin subagents, for example `@agent-my-plugin:code-reviewer`. While you type this form the typeahead shows file matches rather than agents. The agent mention still resolves when you submit. **Run the whole session as a subagent.** Pass [`--agent <name>`](../02-Claude-Code-CLI/cli-reference.md) to start a session where the main thread itself takes on that subagent’s tool restrictions and model:
+Your full message still goes to Claude, which writes the subagent’s task prompt based on what you asked. Subagents from an enabled [plugin](../08-Plugins-Skills/plugins.md) appear in the typeahead under their scoped name, such as `my-plugin:code-reviewer` or `my-plugin:review:security` when the plugin [organizes agents into subfolders](#choose-the-subagent-scope). You can also type the mention manually without using the picker: `@agent-<name>` for local subagents, or `@agent-` followed by the scoped name for plugin subagents, for example `@agent-my-plugin:code-reviewer`. While you type this form the typeahead shows file matches rather than agents. The agent mention still resolves when you submit.
+
+In a local Desktop session, if you type `@` and select a user-level subagent before your first message, the [whole session runs](../16-Mobile-Desktop/desktop.md#cli-flag-equivalents) with that subagent’s system prompt and tool restrictions.
+
+**Run the whole session as a subagent.** Pass [`--agent <name>`](../02-Claude-Code-CLI/cli-reference.md) to start a session where the main thread itself takes on that subagent’s tool restrictions and model:
 
 ```python
 claude --agent code-reviewer
@@ -19357,7 +19390,7 @@ Because a fork’s system prompt and tool definitions are identical to the paren
 
 ### [](#turn-fork-mode-on-or-off)Turn fork mode off
 
-Fork mode lets Claude start a fork on its own. To stop Claude from starting forks:
+Fork mode lets Claude start a fork on its own. You can stop Claude from starting forks with a deny rule or by turning fork mode off:
 
 - **Stop forks only**: add `"Agent(fork)"` to `permissions.deny` in your [settings](#disable-specific-subagents).
 - **Turn fork mode off**: set `CLAUDE_CODE_FORK_SUBAGENT` to `0`, following the steps in [Let Claude wait for a subagent](#let-claude-wait-for-a-subagent).

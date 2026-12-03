@@ -2,7 +2,7 @@
 title: "Link and bill a customer - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-25T06:25:31Z"
+fetched_at: "2026-12-03T06:30:31Z"
 tags: ["api"]
 ---
 

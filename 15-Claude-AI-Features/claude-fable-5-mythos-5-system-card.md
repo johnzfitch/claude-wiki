@@ -2,7 +2,7 @@
 title: "Claude Fable 5 Mythos 5 System Card 62E81Ca8E8"
 source_url: "https://www.anthropic.com/claude-fable-5-mythos-5-system-card"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:54Z"
+fetched_at: "2026-12-03T06:31:20Z"
 tags: ["claude-ai"]
 ---
 

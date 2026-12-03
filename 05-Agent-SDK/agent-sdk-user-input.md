@@ -2,8 +2,8 @@
 title: "Handle approvals and user input - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/user-input"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-24T06:25:32Z"
-last_modified: "Mon, 23 Nov 2026 23:40:24 GMT"
+fetched_at: "2026-12-03T06:29:45Z"
+last_modified: "Thu, 03 Dec 2026 06:22:59 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -670,12 +670,7 @@ For multi-select questions, pass an array of labels or join them with `", "`. Fo
 
 #### [](#support-free-text-input)Support free-text input
 
-Claude’s predefined options won’t always cover what users want. To let users type their own answer:
-
-- Display an additional “Other” choice after Claude’s options that accepts text input
-- Use the user’s custom text as the answer value (not the word “Other”)
-
-See the [complete example](#complete-example) below for a full implementation.
+Claude’s predefined options won’t always cover what users want. To let users type their own answer, display an additional “Other” choice after Claude’s options that accepts text input. Use the user’s custom text as the answer value (not the word “Other”). See the [complete example](#complete-example) below for a full implementation.
 
 ### [](#complete-example)Complete example
 

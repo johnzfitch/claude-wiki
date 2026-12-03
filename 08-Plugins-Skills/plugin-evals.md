@@ -2,8 +2,8 @@
 title: "Test plugins with evals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugin-evals"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:23:15Z"
-last_modified: "Sun, 29 Nov 2026 01:28:08 GMT"
+fetched_at: "2026-12-03T06:30:08Z"
+last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
 tags: ["claude-code", "plugins", "security"]
 ---
 
@@ -368,7 +368,7 @@ Add `--case <glob>` to filter by case name and `--tag <tag>` to keep cases with 
 
 ### [](#grant-tools)Grant tools
 
-Runs never stop to ask for permission. Built-in tools that need a grant you didn’t give, such as `Bash`, `Write`, `Edit`, `WebFetch`, and `WebSearch`, are removed from the session, so Claude can’t call them at all. A run pre-approves the read-only tools the case lists in `allowed_tools`, from `Read`, `Glob`, `Grep`, `NotebookRead`, `Skill`, `AskUserQuestion`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`, plus whatever you grant with `--allow-tools`. That grant applies to every case in the run. To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them with `--allow-tools`:
+Runs never stop to ask for permission. Built-in tools that need a grant you didn’t give, such as `Bash`, `Write`, `Edit`, `WebFetch`, and `WebSearch`, are removed from the session, so Claude can’t call them at all. A run pre-approves the read-only tools the case lists in `allowed_tools`, from `Read`, `Glob`, `Grep`, `Skill`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`. To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them with `--allow-tools`, which applies to every case in the run:
 
 ```python
 claude plugin eval . --allow-tools Write Edit "Bash(npm test *)"
@@ -514,7 +514,10 @@ A case’s `allowed_tools` and a skill’s own `allowed-tools` frontmatter can�
 
 Each run gets a temporary home directory, working directory, and Claude Code configuration, and the agent under test runs there as a `claude -p` child process with only your plugin loaded. Keep these consequences in mind when you write cases:
 
-- **Nothing personal or project-level loads.** Your user settings, hooks, `CLAUDE.md` files, MCP servers, other installed plugins, memory, and skills are absent. Project-scoped configuration isn’t read anywhere either: no `.claude/` directory, `CLAUDE.md`, or `.mcp.json` loads from above the workspace or inside it, even one a `scaffold_script` wrote, and `add_dirs` directories grant read access only. Most of your shell environment is withheld too; only an [allowlist](#prompt-md-fields) and `EVAL_*` variables reach the run. Ship any skills, agents, hooks, or MCP servers a case depends on in the plugin under test, since a [`scaffold_script`](#add-setup-or-history-with-case-yaml) can supply only files and git state.
+- **Personal and project Claude Code configuration files don’t load.** Ship any skills, agents, hooks, or MCP servers a case depends on in the plugin under test, since a [`scaffold_script`](#add-setup-or-history-with-case-yaml) can supply only files and git state.
+  - **Personal**: your user settings file, hooks, `CLAUDE.md` files, MCP servers, other installed plugins, memory, and skills are absent.
+  - **Project**: no `.claude/` directory, `CLAUDE.md`, or `.mcp.json` loads from above the workspace or inside it, even one a `scaffold_script` wrote. Directories in `add_dirs` grant read access only.
+- **Most of your shell environment is withheld.** Only an [allowlist](#prompt-md-fields) and `EVAL_*` variables reach the run.
 - **Managed policy can still restrict a run.** Restrictions in [managed settings](../13-Enterprise-Admin/managed-settings.md) an administrator deployed to the machine apply inside a run, so results on a managed machine can differ from an unmanaged one by that policy.
 - **The Artifact tool is off.** A skill that publishes an [artifact](../02-Claude-Code-CLI/artifacts.md) can be graded only on what it produces before that step.
 - **The case definitions are hidden from the agent.** A run can’t read the eval directory, so Claude can’t see the case’s prompt, its graders, or sibling cases.

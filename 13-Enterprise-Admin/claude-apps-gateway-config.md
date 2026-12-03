@@ -2,8 +2,8 @@
 title: "Claude apps gateway configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:24:31Z"
-last_modified: "Wed, 02 Dec 2026 05:07:11 GMT"
+fetched_at: "2026-12-03T06:28:26Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["claude-code", "cli", "enterprise"]
 ---
 
@@ -154,7 +154,7 @@ The `oidc` block connects the gateway to your identity provider and decides who 
 | `discovery_url` | No | Fetch the discovery document from this URL instead of deriving it from `issuer`, for IdPs behind a proxy that rewrites the issuer host. The path must contain `/.well-known/`. |
 | `use_proxy` | No | Send the gateway’s own IdP requests through the forward proxy in `HTTPS_PROXY` or `HTTP_PROXY`, honoring `NO_PROXY`. `false` keeps those requests direct. Requires v2.1.227 or later; see [IdP requests through a forward proxy](#idp-requests-through-a-forward-proxy) below. |
 | `form_action_origins` | No | Additional origins for the `/device` page’s `Content-Security-Policy: form-action` directive. The gateway already allows `'self'` and the discovered `authorization_endpoint` origin, but Chrome enforces `form-action` against the entire redirect chain. If your IdP redirects through a second host, such as Azure AD federated to ADFS, hub-spoke Okta, or a corporate SSO interceptor, list every origin the authorization request may redirect through. |
-| `ca_cert_pem` | No | The PEM-encoded CA certificate itself, not a path to a file. It replaces the system trust store for IdP requests only. To load a mounted file, write `${file:/etc/gateway/idp-ca.pem}`. Use for Keycloak or Dex behind corporate PKI. |
+| `ca_cert_pem` | No | The PEM-encoded CA certificate itself, not a path to a file. For IdP requests only, this certificate replaces all other trusted CAs. To load a mounted file, write `${file:/etc/gateway/idp-ca.pem}`. Use for Keycloak or Dex behind corporate PKI. |
 
 #### [](#certificate-client-authentication)Certificate client authentication
 
@@ -1004,12 +1004,12 @@ A `match: {}` catch-all, conventionally listed last, is treated as a base layer.
 | `match: { email_domain: example.com }` | Matches the part after the last `@` in the JWT’s `email` claim, case-insensitive. Accepts one domain per policy. |
 | `match: { groups: [a], email_domain: example.com }` | Both conditions must match |
 
-An authenticated user who matches no policy gets the gateway’s defaults, which means every model in the catalog and no managed settings. Add a `match: {}` catch-all last if you want a guaranteed default policy. Put organization-wide deny rules in the `match: {}` policy, because a group policy’s rules apply only while the user’s token carries that group.
+An authenticated user who matches no policy gets the gateway’s defaults, which means every model in the catalog and no managed settings. Add a `match: {}` catch-all last if you want a guaranteed default policy. Put organization-wide deny rules in the `match: {}` policy, because a group policy matches only users whose token carries that group.
 
 The gateway keeps no user directory of its own. It authorizes each request from the user’s IdP token, reading group membership from the token’s `groups` claim and evaluating policies against it. There is no roster to enumerate and no accounts to pre-create, and therefore no SCIM endpoint, because there is nothing for SCIM to sync into.Run user and group lifecycle management at the source of truth, which is your IdP’s native SCIM provisioning or a dedicated identity-governance platform. Membership and deprovisioning governed there flow into the gateway automatically through the token. If you want SCIM provisioning of Claude accounts themselves, that is a [Claude for Enterprise](admin-setup.md) capability.Two propagation clocks apply:
 
 - **Policy contents**: editing a policy and redeploying reaches connected Claude Code clients on their next managed-settings poll, within an hour, apart from the [changes that apply only at the next launch](server-managed-settings.md#fetch-and-caching-behavior)
-- **Group membership**: changing a user’s group membership changes which policy matches them. This takes effect on the next session re-mint, meaning the next silent refresh, bounded by `session.ttl_hours`.
+- **Group membership**: changing a user’s group changes which policy matches them at the next [silent refresh](#session), within `session.ttl_hours`. A running Claude Code session gets the new policy’s permission rules on its next managed-settings poll, up to an hour after that refresh.
 
 Claude Desktop follows [its own schedule](#when-a-policy-change-reaches-claude-desktop).
 
@@ -1476,7 +1476,7 @@ When the developer signs out, or signs in to a different gateway, exports to the
 
 #### [](#when-a-destination-fails)When a destination fails
 
-The gateway doesn’t buffer, retry, or store telemetry, so it drops an export that doesn’t reach a destination rather than delivering it late. Each destination succeeds or fails on its own, and the exporting client receives a success response either way, so a failed delivery appears only in the gateway’s log. After five consecutive failed deliveries to a destination, the gateway pauses forwarding to it in 30-second stretches, logging each pause, until a delivery succeeds. Any error response, timeout, or connection error counts as a failed delivery, except `400`, `413`, `415`, `422`, and `431`, which mean the collector refused that export’s payload as malformed or too large. A refused payload neither advances nor resets the failure count: the gateway keeps forwarding to the destination and logs a warning naming it and the status, on the destination’s first refusal and every hundredth after.
+The gateway doesn’t buffer, retry, or store telemetry, so it drops an export that doesn’t reach a destination. The gateway logs a warning when a destination fails, and the exporting client receives a success response either way.
 
 ### [](#http-tuning)HTTP tuning
 

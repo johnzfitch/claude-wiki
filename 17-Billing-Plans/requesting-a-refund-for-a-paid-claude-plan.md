@@ -2,7 +2,7 @@
 title: "Request a refund for a paid Claude plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12386328-requesting-a-refund-for-a-paid-claude-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:25:52Z"
+fetched_at: "2026-12-03T06:30:50Z"
 tags: ["billing"]
 ---
 
@@ -84,7 +84,7 @@ If you claimed monthly API credits on your Max or Ultra plan, your Max/Ultra lin
 
 If you signed up for Pro, Max, or Ultra through the Apple App Store, you can't upgrade to Team in place. **[Cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_54384c9962)** through your Apple ID settings first, then start the Team upgrade. App Store subscription refunds need to be requested through Apple directly, as described above.
 
-For full upgrade details, see **[Get started with the Team plan](https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan#h_830eec632d)**.
+For full upgrade details, see **[Get started with the Team plan](get-started-with-the-team-plan.md#h_830eec632d)**.
 
 ## How do I request a refund when I'm disputing the payment?
 

@@ -53,7 +53,7 @@ A Claude Enterprise organization has its own IP allowlist, which only allows acc
 Users outside the list lose access to your organization in:
 
 - Claude in a browser, the desktop apps, and the mobile apps
-- [Claude Code](../../02-Claude-Code-CLI/code-home.md), when users sign in with their Claude account
+- [Claude Code](../../01-Getting-Started/overview.md), when users sign in with their Claude account
 - Claude in Chrome, the [Office add-ins](https://claude.com/docs/office-agents/overview), [Cowork](https://claude.com/docs/cowork/overview), and Remote Tools
 
 This includes connectors and artifacts in these apps, except artifacts that a user shared outside the organization. For Claude Science, see [Identity and access in the Claude Science admin controls](https://claude.com/docs/claude-science/admin-controls#identity-and-access).

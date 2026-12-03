@@ -2,7 +2,7 @@
 title: "CMEK, data retention, and ZDR - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-data-retention"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-25T06:24:37Z"
+fetched_at: "2026-12-03T06:28:51Z"
 tags: ["api"]
 ---
 
@@ -18,7 +18,7 @@ Why a workspace with a key retains data, what that means for ZDR, and what Anthr
 
 
 
-On Claude Platform, customer-managed encryption keys (CMEK) and [legacy zero data retention (Legacy ZDR)](manage-claude-api-and-data-retention.md) can’t share a workspace. On Claude Enterprise, an organization can use CMEK and Claude Code ZDR together, but it then [can’t turn on Claude Docs or Claude Sheets](manage-claude-cmek-coverage-claude-enterprise.md#turned-off-or-changed).
+On Claude Platform, customer-managed encryption keys (CMEK) and [legacy zero data retention (Legacy ZDR)](manage-claude-api-and-data-retention.md) can’t share a workspace. On Claude Enterprise, an organization can use CMEK and Claude Code ZDR together.
 
 However, on Claude Platform you can attach a key to a workspace that uses [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS). EFS is ZDR, and the workspace’s Sealed Safety Data is written to storage that you own. EFS is in beta. For the steps, see [Attach a customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md#attach-a-customer-managed-key) in the EFS guide.
 

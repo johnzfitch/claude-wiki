@@ -2,7 +2,7 @@
 title: "Create Federation Rule - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/federation/rules/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:47Z"
+fetched_at: "2026-12-03T06:30:27Z"
 tags: ["api"]
 ---
 
@@ -234,7 +234,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules \
             "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
             "type": "service_account"
           },
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }'
 ```
 

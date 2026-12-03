@@ -2,7 +2,7 @@
 title: "Microsoft Entra ID SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917889-microsoft-entra-id-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:26:05Z"
+fetched_at: "2026-12-03T06:30:59Z"
 tags: ["enterprise"]
 ---
 

@@ -3713,7 +3713,7 @@ Below are a set of strategies and recommendations for adapting to model transiti
 
 - **[Enabling memory and allowing Claude to search past chats](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context)** can help new models to learn and immediately adapt to your preferences and communication style.
 
-- **[Projects](../22-Safety-Policy/how-can-i-create-and-manage-projects.md)** offer another means of personalization, and can include custom instructions for Claude as well as custom context, which again can help new models understand and adapt to your needs and preferences.
+- **[Projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)** offer another means of personalization, and can include custom instructions for Claude as well as custom context, which again can help new models understand and adapt to your needs and preferences.
 
 - Using these personalization strategies can be thought of as giving feedback to new models. If you find that a new model is more or less talkative than you’d prefer, or has a different tone, you can shape the model’s behavior within a conversation, within a project, or across your entire account using the strategies above. If you’re not sure how to describe the qualities you’re looking for, you can ask Claude to review some of the conversations you’ve most appreciated and to craft instructions for itself based on those.
 
@@ -5225,7 +5225,7 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ---
 
@@ -5271,7 +5271,7 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ---
 
@@ -7956,14 +7956,16 @@ model = "claude-fable-5-2"  # After
 
 ## Migrating to Claude Fable 5.2 from Claude Opus 4.8 or earlier
 
-First work through [Migrating to Claude Fable 5.2 from Claude Opus 5](#migrating-from-claude-opus-5-to-claude-fable-5-2), with `claude-opus-4-8` as the model ID you replace. That section applies to code on Claude Opus 4.8 as written, because Claude Opus 4.8, like Claude Opus 5:
+Read this section to the end. Then, work through [Migrating to Claude Fable 5.2 from Claude Opus 5](#migrating-from-claude-opus-5-to-claude-fable-5-2) with `claude-opus-4-8` as the model ID you replace. Where the two sections differ, follow this one.
 
-- Accepts `thinking: {type: "disabled"}`, forced tool choice, the `computer_20251124` tool, and fast mode, which is [deprecated on Claude Opus 4.8](../04-API-Reference/Guides/build-with-claude-fast-mode.md).
-- Returns the text between tool calls as `text` blocks.
-- Is available under legacy zero data retention (Legacy ZDR) arrangements.
-- Costs \$5 USD per million input tokens and \$25 USD per million output tokens, with prompt cache reads at \$0.50 USD.
+The Claude Opus 5 section applies to code on Claude Opus 4.8 because the two models share these traits:
 
-This section adds the differences that the Claude Opus 5 section doesn’t cover.
+- **Request parameters:** Both accept `thinking: {type: "disabled"}`, forced tool choice, and the `computer_20251124` tool.
+- **Text between tool calls:** Both return the text between tool calls as `text` blocks.
+- **Data retention:** Both are available under legacy zero data retention (Legacy ZDR) arrangements.
+- **Pricing:** Both cost \$5 USD per million input tokens and \$25 USD per million output tokens. Prompt cache reads cost \$0.50 USD per million tokens.
+
+The rest of this section covers what else changes when you move from Claude Opus 4.8. It also gives the extra steps for earlier models.
 
 ### What changes
 
@@ -7975,16 +7977,24 @@ This section adds the differences that the Claude Opus 5 section doesn’t cover
 
 4.  **Advice from the advisor tool comes back encrypted:** With the [advisor tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-advisor-tool.md), which is in beta, a Claude Opus 4.8 executor can pair with an advisor that returns its advice as plaintext, such as Claude Opus 4.8. The only advisors a Claude Fable 5.2 executor accepts, Claude Fable 5.2 and Claude Mythos 5.2, return the advice encrypted, as an `advisor_redacted_result` block, so your client can’t read its text. If your code reads the advice text, remove that dependency. See [Result variants](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-advisor-tool.md#result-variants).
 
+5.  **Fast mode is available:** Claude Fable 5.2 supports [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) in Messages API requests. Fast mode is not available on Claude Opus 4.8, where requests with `speed: "fast"` return an error. What you do depends on whether your requests set `speed: "fast"`:
+
+    - **Without `speed: "fast"`:** Change nothing. Fast mode is opt-in.
+    - **With `speed: "fast"`:** On Claude Fable 5.2, these requests can run in fast mode at [fast mode prices](../17-Billing-Plans/about-claude-pricing.md#fast-mode-pricing). If you don’t want fast mode, remove `speed`. If you do, follow the fast mode item under [What changes from Claude Opus 5](#what-changes-from-claude-opus-5), which says what to send on each platform.
+
+    Leave `speed` out of any request that you still send to Claude Opus 4.8, such as a retry.
+
 If your code is on Claude Opus 4.7 or earlier, also apply part of the Claude Opus 5.5 guide’s migration checklist. Start at the group [Claude Opus 4.7 or earlier](models-opus-5-5-migration-guide.md#migration-checklist-from-claude-opus-47) and apply each group after it in turn, up to and including the one that names your model. These groups cover request changes made before Claude Opus 4.8, such as removed sampling parameters and beta headers. Apply that checklist’s fast mode item only if [Availability of fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md#feature-availability) lists the model you move to. In an organization with [customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek.md), structured outputs aren’t available for Claude Fable 5.2, so don’t apply the `output_config.format` item there. Remove `output_format` from your requests instead, and validate the JSON in your code.
 
 ### Migration checklist
 
-- Work through the [Claude Opus 5 checklist](#migration-checklist-fable-5-2-from-opus-5), with `claude-opus-4-8` as the model ID you replace.
+- Work through the [Claude Opus 5 checklist](#migration-checklist-fable-5-2-from-opus-5) with `claude-opus-4-8` as the model ID you replace.
 - Review workloads that ran without a `thinking` field. On Claude Fable 5.2 they run with thinking, so revisit `max_tokens`, lower `effort` where you want less thinking, and select content blocks by `type`.
 - Check that any code that parses the `thinking` field treats it as display text only. Set `thinking.display` to `"summarized"` to receive readable summaries.
 - Review prompts near the caching minimum: prompts of 512 tokens or more can create cache entries.
 - If your organization has a Priority Tier commitment, plan capacity separately.
 - If you use the advisor tool and your code reads the advice text, remove that dependency: the advice arrives as an encrypted `advisor_redacted_result` block.
+- If your requests set `speed: "fast"`, remove `speed`. To use fast mode on Claude Fable 5.2 instead, follow the fast mode item under [What changes from Claude Opus 5](#what-changes-from-claude-opus-5).
 - Run a fresh effort sweep on your own evals rather than carrying over a setting tuned for Claude Opus 4.8.
 - On Claude Opus 4.7 or earlier, also apply the Claude Opus 5.5 guide’s checklist groups for your model. Leave out the fast mode item unless [Availability of fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md#feature-availability) lists the model you move to. In an organization with [customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek.md), also leave out the `output_config.format` item and remove `output_format` from your requests.
 
@@ -10559,7 +10569,7 @@ The system prompt Claude Opus 4.5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md)
+[System card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Opus 4.5.
 
@@ -13887,7 +13897,7 @@ The system prompt Claude Sonnet 4.6 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md)
+[System card](../15-Claude-AI-Features/claude-sonnet-4-6-system-card.md)
 
 Safety evaluations and deployment decisions for Claude Sonnet 4.6.
 
@@ -15842,7 +15852,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### June 26, 2026
 
-- We've raised [rate limits](../04-API-Reference/Endpoints/rate-limits.md) across the Claude API. Claude Sonnet and Claude Haiku rate limits now match Claude Opus at every usage tier, and usage tiers have been consolidated into three: Start, Build, and Scale. Most organizations move to a higher tier, no organization receives lower limits than before, and no action is required. You can view your tier and current limits in the [Claude Console](../04-API-Reference/Other/playground.md).
+- We've raised [rate limits](../04-API-Reference/Endpoints/rate-limits.md) across the Claude API. Claude Sonnet and Claude Haiku rate limits now match Claude Opus at every usage tier, and usage tiers have been consolidated into three: Start, Build, and Scale. Most organizations move to a higher tier, no organization receives lower limits than before, and no action is required. You can view your tier and current limits in the [Claude Console](../04-API-Reference/Other/settings-profile.md).
 
 ### June 25, 2026
 
@@ -16749,7 +16759,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 17, 2026
 
-- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/platform-claude-com-playground.md) in the Console. You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](../15-Claude-AI-Features/how-do-i-use-the-workbench.md) in the Claude Help Center.
+- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/platform-claude-com-playground.md) in the Console. You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://support.claude.com/en/articles/8606378-how-do-i-use-the-workbench) in the Claude Help Center.
 - The experimental prompt tools APIs for generating, improving, and templatizing prompts (`/v1/experimental/generate_prompt`, `/v1/experimental/improve_prompt`, and `/v1/experimental/templatize_prompt`) are being retired along with the Workbench on August 17, 2026. After removal, requests to these endpoints will return an error.
 
 ### July 15, 2026
@@ -16793,7 +16803,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### June 26, 2026
 
-- We’ve raised [rate limits](../04-API-Reference/Endpoints/rate-limits.md) across the Claude API. Claude Sonnet and Claude Haiku rate limits now match Claude Opus at every usage tier, and usage tiers have been consolidated into three: Start, Build, and Scale. Most organizations move to a higher tier, no organization receives lower limits than before, and no action is required. You can [view your tier and current limits](../04-API-Reference/Other/playground.md) in the Claude Console.
+- We’ve raised [rate limits](../04-API-Reference/Endpoints/rate-limits.md) across the Claude API. Claude Sonnet and Claude Haiku rate limits now match Claude Opus at every usage tier, and usage tiers have been consolidated into three: Start, Build, and Scale. Most organizations move to a higher tier, no organization receives lower limits than before, and no action is required. You can [view your tier and current limits](../04-API-Reference/Other/settings-profile.md) in the Claude Console.
 
 ### June 25, 2026
 
@@ -16865,9 +16875,9 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 - [Computer use](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) now supports Claude Opus 4.8.
 - [Fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) for Claude Opus 4.8 is available as a research preview on the Claude API only.
 - Setting the sampling parameters `temperature`, `top_p`, or `top_k` to a non-default value returns a 400 error on Claude Opus 4.8, same as on Claude Opus 4.7. See the [migration guide](about-claude-models-migration-guide.md) for details.
-- In Claude Code, we’ve expanded Auto mode to more users for long-running tasks. See the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md).
-- In Claude Code, Max plan users now default to [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) on Claude Opus 4.8. See the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md).
-- In Claude Code, Workflows are available as a research preview, letting you define and run multistep agentic plans. See the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md).
+- In Claude Code, we’ve expanded Auto mode to more users for long-running tasks. See the [Claude Code documentation](../01-Getting-Started/overview.md).
+- In Claude Code, Max plan users now default to [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) on Claude Opus 4.8. See the [Claude Code documentation](../01-Getting-Started/overview.md).
+- In Claude Code, Workflows are available as a research preview, letting you define and run multistep agentic plans. See the [Claude Code documentation](../01-Getting-Started/overview.md).
 - We’ve deprecated [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) for Claude Opus 4.6, with removal approximately 30 days after launch. Migrate to fast mode for Claude Opus 4.8 or Claude Opus 4.7. Read more in [Fast mode model availability](../04-API-Reference/Guides/build-with-claude-fast-mode.md#supported-models).
 - For updates to claude.ai, Cowork, Claude for Microsoft 365, and other Claude apps in this release, see the [release notes for Claude Apps](../19-Reference/release-notes.md).
 
@@ -27047,11 +27057,13 @@ Path: 20-Models/what-aws-regions-are-claude-models-available-in-amazon-bedrock.m
 
 # What AWS Regions are Claude models available in Amazon Bedrock?
 
-March 16, 2026
+Updated today
 
 
 Visit the Amazon Bedrock [user guide](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) to see the Claude models that are available by AWS Region in Amazon Bedrock.  
 ​
+
+For Claude via AWS AI Factories, access to Claude Fable models varies by geography. Contact your Anthropic account team for details.
 
 ---
 

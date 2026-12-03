@@ -14,7 +14,7 @@
 - [Choose a permission mode - Claude Code Docs](permission-modes.md) — Permissions and sandboxing
 - [Choose a sandbox environment - Claude Code Docs](sandbox-environments.md) — Permissions and sandboxing
 - [Claude Approvals - Claude Code Docs](approvals.md) — Set how many people a path in your GitHub repository needs, and where Claude may approve, with a policy file and a pull request check
-- [Claude Approvals and your GitHub rules - Claude Code Docs](approvals-github-rules.md) — See how the Claude Approvals check works with required reviews, CODEOWNERS, and merge queues, what can merge with no person, and who can change a policy
+- [Claude Approvals and your GitHub rules - Claude Code Docs](approvals-github-rules.md) — See how the Claude Approvals check works with required reviews, CODEOWNERS, and merge queues, what can merge without human review, and who can change a policy
 - [Claude Approvals classifiers - Claude Code Docs](approvals-classifiers.md) — Let a Claude Approvals rule depend on Code Review’s answer or on a question you define. Add a classifier, read its answer, and limit what a run costs.
 - [Claude Approvals policy file reference - Claude Code Docs](approvals-policy.md) — Reference for the Claude Approvals policy file, .claude/approvals.yml: its keys, how rules combine, how approvals count, and an example policy.
 - [Claude Code champion kit | Claude Help Center](claude-code-champion-kit.md) — A guide for internal champions driving adoption
@@ -69,6 +69,7 @@
 - [Get a pull request ready with /ship and /steward - Claude Code Docs](ship-command.md) — Run /ship to open a GitHub pull request, get a review, and have Claude work on feedback and failing checks, or /steward to skip the review on an open one.
 - [Get started with Claude Code in the cloud - Claude Code Docs](web-quickstart.md) — Run Claude Code in the cloud from your browser or phone. Connect a GitHub repository, submit a task, and review the PR without local setup.
 - [Glossary - Claude Code Docs](glossary.md) — Definitions for Claude Code terminology. Learn what agentic loop, compaction, CLAUDE.md, hooks, subagents, MCP, and other core concepts mean.
+- [How Anthropic teams use Claude Code | Claude by Anthropic](how-anthropic-teams-use-claude-code.md) — Teams across Anthropic use Claude Code for everything from debugging production issues and navigating unfamiliar codebases to building custom automation tools…
 - [How Claude Code uses prompt caching - Claude Code Docs](prompt-caching.md) — See why a model switch triggers a slow uncached turn in Claude Code, what /compact costs, and how to check your prompt cache hit rate.
 - [How Claude Code works - Claude Code Docs](how-claude-code-works.md) — Understand the agentic loop, built-in tools, and how Claude Code interacts with your project.
 - [How Claude remembers your project - Claude Code Docs](memory.md) — Give Claude persistent instructions with CLAUDE.md or AGENTS.md files, and let Claude accumulate learnings automatically with auto memory.
@@ -82,10 +83,9 @@
 - [Manage sessions - Claude Code Docs](sessions.md) — Name, resume, branch, and switch between Claude Code conversations. Covers --continue, --resume, --from-pr, the /resume picker, session naming, exporting…
 - [Message your other Claude Code sessions - Claude Code Docs](cross-session-messaging.md) — Let Claude list and message your other Claude Code sessions on this machine, and reach your sessions on other machines or in the cloud.
 - [Model configuration - Claude Code Docs](model-config.md) — Configure which model Claude Code uses, effort levels, extended context, and the auto-compact window
-- [Move Claude Code CLI users | Claude Help Center](move-claude-code-cli-users.md) — If your developers use the Claude Code CLI, set it up separately from the desktop app. The desktop app takes its provider settings from its Claude Desktop on…
+- [Move Claude Code CLI users | Claude Help Center](move-claude-code-cli-users-claude-help-center.md) — If your developers use the Claude Code CLI, set it up separately from the desktop app. The desktop app takes its provider settings from its Claude Desktop on…
 - [Orchestrate subagents at scale with dynamic workflows - Claude Code Docs](workflows.md) — Dynamic workflows orchestrate many subagents from a script Claude writes and you can rerun. Use them for codebase audits, large migrations, and cross-checked…
 - [Output styles - Claude Code Docs](output-styles.md) — Change Claude Code’s role, tone, and response format with a built-in output style such as Concise or Explanatory, or write a custom style.
-- [Overview - Claude Code Docs](code-home.md) — Claude Code is an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools. Available in your…
 - [Plan in the cloud with ultraplan - Claude Code Docs](ultraplan.md) — Start a plan from your CLI, draft it on Claude Code on the web, then execute it remotely or back in your terminal
 - [Platforms and integrations - Claude Code Docs](platforms.md) — Platforms and integrations
 - [PR Steward - Claude Code Docs](pr-steward.md) — Let PR Steward push fixes to your GitHub pull requests for failing checks, merge conflicts, and review feedback

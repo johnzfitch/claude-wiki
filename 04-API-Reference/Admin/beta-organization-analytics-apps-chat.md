@@ -2,7 +2,7 @@
 title: "Chat - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/apps/chat"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-26T06:24:57Z"
+fetched_at: "2026-12-03T06:30:14Z"
 tags: ["api"]
 ---
 

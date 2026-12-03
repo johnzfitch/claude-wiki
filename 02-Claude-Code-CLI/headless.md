@@ -2,8 +2,8 @@
 title: "Run Claude Code programmatically - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/headless"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:05Z"
-last_modified: "Wed, 02 Dec 2026 05:07:12 GMT"
+fetched_at: "2026-12-03T06:29:50Z"
+last_modified: "Thu, 03 Dec 2026 06:23:05 GMT"
 tags: ["claude-code"]
 ---
 
@@ -33,6 +33,7 @@ Back to top
   - [Create a commit](#create-a-commit)
   - [Customize the system prompt](#customize-the-system-prompt)
   - [Continue conversations](#continue-conversations)
+  - [Change when a session compacts](#change-when-a-session-compacts)
 - [Next steps](#next-steps)
 
 Automation
@@ -71,7 +72,7 @@ Claude Code exits with code 0 on success and a non-zero code when the run fails,
 
 ### [](#start-faster-with-bare-mode)Start faster with bare mode
 
-Add `--bare` to reduce startup time by skipping auto-discovery of your hooks, skills, custom commands, [subagents](../09-Agents-Patterns/sub-agents.md), installed plugins, MCP servers, auto memory, and CLAUDE.md. Without it, `claude -p` discovers and loads them as an interactive session would, including anything configured in the working directory or `~/.claude`. In bare mode, Claude Code still reads settings files and their [permission rules](permissions.md#what-runs-before-you-trust-a-folder), but a hook in `~/.claude/settings.json` or an MCP server in the project’s `.mcp.json` won’t run. A directory you name with `--add-dir` is a special case: bare mode loads skills from its `.claude/skills/` folder, but still skips its `.claude/commands/` and `.claude/agents/` folders. [Skills from additional directories](../08-Plugins-Skills/skills.md#skills-from-additional-directories) covers what does and doesn’t load. Without `--bare`, a `-p` session runs the hooks in a project’s `.claude/settings.json` and connects the servers in its `.mcp.json`, even in a folder you’ve never trusted. A `-p` session shows no workspace trust dialog and no per-server approval prompt. [What runs before you trust a folder](permissions.md#what-runs-before-you-trust-a-folder) covers each kind of repository content under `-p` and how to keep it out. This example runs a one-off summarize task in bare mode and pre-approves the Read tool so the call completes without a permission prompt. Set `ANTHROPIC_API_KEY` before running it, because bare mode doesn’t use your subscription login:
+Add `--bare` to reduce startup time by skipping auto-discovery of your hooks, skills, custom commands, [subagents](../09-Agents-Patterns/sub-agents.md), MCP servers, auto memory, and CLAUDE.md. Without it, `claude -p` discovers and loads them as an interactive session would, including anything configured in the working directory or `~/.claude`. In bare mode, Claude Code still reads settings files and their [permission rules](permissions.md#what-runs-before-you-trust-a-folder), but a hook in `~/.claude/settings.json` or an MCP server in the project’s `.mcp.json` won’t run. A directory you name with `--add-dir` is a special case: bare mode loads skills from its `.claude/skills/` folder, but still skips its `.claude/commands/` and `.claude/agents/` folders. [Skills from additional directories](../08-Plugins-Skills/skills.md#skills-from-additional-directories) covers what does and doesn’t load. Without `--bare`, a `-p` session runs the hooks in a project’s `.claude/settings.json` and connects the servers in its `.mcp.json`, even in a folder you’ve never trusted. A `-p` session shows no workspace trust dialog and no per-server approval prompt. [What runs before you trust a folder](permissions.md#what-runs-before-you-trust-a-folder) covers each kind of repository content under `-p` and how to keep it out. This example runs a one-off summarize task in bare mode and pre-approves the Read tool so the call completes without a permission prompt. Set `ANTHROPIC_API_KEY` before running it, because bare mode doesn’t use your subscription login:
 
 ```python
 claude --bare -p "Summarize README.md" --allowedTools "Read"
@@ -134,7 +135,7 @@ If the working directory of a `claude -p` or Agent SDK session is deleted mid-se
 
 ## [](#examples)Examples
 
-These examples highlight common CLI patterns. Where a command names a file such as `auth.py` or `build-error.txt`, substitute a file from your own project. In CI or other scripted environments, add [`--bare`](#start-faster-with-bare-mode) so Claude Code starts without loading the host’s hooks, plugins, auto memory, or `CLAUDE.md`.
+These examples highlight common CLI patterns. Where a command names a file such as `auth.py` or `build-error.txt`, substitute a file from your own project. In CI or other scripted environments, add [`--bare`](#start-faster-with-bare-mode) so Claude Code starts without loading your hooks, auto memory, or `CLAUDE.md`.
 
 ### [](#pipe-data-through-claude)Pipe data through Claude
 
@@ -225,7 +226,7 @@ Messages from [subagents](../09-Agents-Patterns/sub-agents.md) and from skills t
 - **By default**: the run’s `tool_use` and `tool_result` blocks.
 - **With [`--forward-subagent-text`](cli-reference.md#cli-flags) or [`CLAUDE_CODE_FORWARD_SUBAGENT_TEXT`](env-vars.md)**: the run’s text and thinking blocks too, so you can reconstruct each run’s transcript.
 
-When you enable either option, Claude Code forwards messages from [subagents at every nesting depth](../09-Agents-Patterns/sub-agents.md#let-subagents-spawn-their-own-subagents), whether each one was spawned with the Agent tool or started as a forked skill. In `parent_tool_use_id`, the nested subagent’s messages carry the ID of the Agent or Skill tool call that started it, so you can rebuild the full nesting tree by following those IDs. A run that Claude starts with a tool call carries that tool call’s ID. A forked skill that you start by passing `/<skill-name>` as the prompt has no tool call, so its messages carry a `forked-command-` value instead and arrive after it finishes. Find how the run started in the first column:
+When you enable either option, Claude Code forwards messages from [subagents at every nesting depth](../09-Agents-Patterns/sub-agents.md#let-subagents-spawn-their-own-subagents), whether each one was spawned with the Agent tool or started as a forked skill. In `parent_tool_use_id`, the nested subagent’s messages carry the ID of the Agent or Skill tool call that started it, so you can rebuild the full nesting tree by following those IDs. A run that Claude starts with a tool call carries that tool call’s ID. A forked skill that you start by passing `/<skill-name>` as the prompt has no tool call, so its messages carry a `forked-command-` value instead and arrive after it finishes. The following table lists ways a run starts, with the `parent_tool_use_id` value and when messages arrive:
 
 | How the run starts | `parent_tool_use_id` | When its messages arrive |
 |:---|:---|:---|
@@ -387,6 +388,10 @@ claude -p "Continue that review" --resume "$session_id"
 ```
 
 You can run the two commands from different directories: Claude Code [finds the session by its ID](sessions.md#where-the-session-picker-looks) in any project on this machine. In place of the session ID, you can pass `--resume` the absolute path to a session’s `.jsonl` [transcript file](sessions.md#where-transcripts-are-stored), and Claude Code continues the conversation stored in that file.
+
+### [](#change-when-a-session-compacts)Change when a session compacts
+
+If you haven’t set an auto-compact window, `claude -p` and Agent SDK sessions use `auto`, a size that Anthropic tunes per model. For the size on current models, see [Compaction near 400K on a 1M model](model-config.md#compaction-near-400k-on-a-1m-model). To opt out of `auto`, [set the auto-compact window](model-config.md#set-the-auto-compact-window) in your settings.
 
 ## [](#next-steps)Next steps
 

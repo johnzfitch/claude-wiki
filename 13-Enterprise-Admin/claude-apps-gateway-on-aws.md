@@ -2,8 +2,8 @@
 title: "Deploy Claude apps gateway on AWS - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-on-aws"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-13T06:32:32Z"
-last_modified: "Fri, 13 Nov 2026 06:21:44 GMT"
+fetched_at: "2026-12-03T06:29:49Z"
+last_modified: "Thu, 03 Dec 2026 06:22:59 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -44,10 +44,7 @@ This example provisions Claude apps gateway on AWS with Amazon Bedrock as the mo
 
 Bedrock isn’t the only Claude upstream on AWS. The gateway also supports Claude Platform on AWS, the Anthropic-operated Claude API with AWS authentication and AWS Marketplace billing, in place of Bedrock or alongside it. Its upstream entry, credentials, and IAM permissions differ from this page’s Bedrock-scoped ones; the [Claude Platform on AWS upstream reference](claude-apps-gateway-config.md#claude-platform-on-aws) covers what changes, and the rest of this page applies unchanged.
 
-
-[​](#architecture)
-
-Architecture
+## [](#architecture)Architecture
 
 The gateway runs as a private HTTPS endpoint on your network that developers sign in to through your IdP. Their Claude Code sessions reach Claude models on Amazon Bedrock through the gateway’s IAM role, so no model credentials land on developer machines. The reference configuration provisions:
 
@@ -58,10 +55,7 @@ The gateway runs as a private HTTPS endpoint on your network that developers sig
 - **IAM role** with `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`, and `bedrock:CountTokens`, attached as the ECS task role or bound via IAM Roles for Service Accounts (IRSA) on EKS
 - **Internal Application Load Balancer** for HTTPS
 
-
-[​](#prerequisites)
-
-Prerequisites
+## [](#prerequisites)Prerequisites
 
 The walkthrough creates the gateway’s own resources, but it builds on network and identity infrastructure you already have. Before you start, you need:
 
@@ -71,10 +65,7 @@ The walkthrough creates the gateway’s own resources, but it builds on network 
 - An Okta OIDC web application with redirect URI `https://<gateway-host>/oauth/callback`; see [Identity provider setup](claude-apps-gateway-deploy.md#identity-provider-setup)
 - A TLS hostname for the gateway, typically an internal DNS name in a [Route 53 private hosted zone](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html) pointing at the load balancer, with an [ACM certificate](https://docs.aws.amazon.com/acm/latest/userguide/gs.html) for that name, imported or issued by [AWS Private CA](https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html)
 
-
-[​](#set-your-environment-variables)
-
-Set your environment variables
+### [](#set-your-environment-variables)Set your environment variables
 
 Every command on this page reads four values from your shell: `AWS_REGION`, `ACCOUNT_ID`, `VPC_ID`, and `PRIVATE_SUBNETS`. Pick a US region where Bedrock serves the Claude models you need. The walkthrough relies on the gateway’s built-in model catalog, which resolves to `us.anthropic.*` inference profiles, and the IAM policy grants those ARNs. In a non-US region, add a [`models:` block](claude-apps-gateway-config.md#models) with that geo’s inference-profile IDs and change the IAM policy’s ARN prefix to match. If you don’t have the VPC ID at hand, list your VPCs with `aws ec2 describe-vpcs`, then list that VPC’s subnets to find two private ones in different Availability Zones:
 
@@ -92,10 +83,7 @@ export VPC_ID=<your-vpc-id>
 export PRIVATE_SUBNETS="<subnet-id-a> <subnet-id-b>"
 ```
 
-
-[​](#deploy-the-gateway)
-
-Deploy the gateway
+## [](#deploy-the-gateway)Deploy the gateway
 
 The steps below provision the full deployment with `aws` commands.
 
@@ -234,7 +222,7 @@ DB_HOST="$(aws rds describe-db-instances --db-instance-identifier claude-gateway
 GATEWAY_POSTGRES_URL="postgres://gateway:${PGPASS}@${DB_HOST}:5432/claude_gateway?sslmode=verify-full"
 ```
 
-`sslmode=verify-full` makes the gateway verify the RDS server certificate’s chain and hostname, not only encrypt. The trust anchor is the [AWS RDS certificate bundle](https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem), which the image build step below copies to `/etc/claude/rds-global-bundle.pem` and trusts via `NODE_EXTRA_CA_CERTS`. Don’t append a libpq-style `sslrootcert=` parameter to the URL: the gateway’s driver reads only `sslmode` from the query string and would forward `sslrootcert` to Postgres as a startup parameter, which the server rejects.The ECS service or EKS pods must run in this VPC so they can reach the instance’s private endpoint, and the `claude-gateway-db` security group only admits the gateway’s security group.
+With `sslmode=verify-full`, the gateway encrypts the connection and verifies the RDS server certificate’s chain and hostname. The trust anchor is the [AWS RDS certificate bundle](https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem), which the image build step below copies to `/etc/claude/rds-global-bundle.pem` and trusts via `NODE_EXTRA_CA_CERTS`.The ECS service or EKS pods must run in this VPC so they can reach the instance’s private endpoint, and the `claude-gateway-db` security group only admits the gateway’s security group.
 
 4
 
@@ -488,10 +476,7 @@ Push the gateway URL to developer machines
 
 The gateway is now running, but developers can’t reach it from `/login` until the gateway URL is on their machines. Deploy the full [managed settings snippet](claude-apps-gateway.md#set-the-gateway-url), with `forceLoginMethod`, `forceLoginGatewayUrl`, and the `parentSettingsBehavior: "merge"` opt-in, to each device via MDM. There is no gateway option in the login picker for a developer to select manually.
 
-
-[​](#terraform-reference)
-
-Terraform reference
+## [](#terraform-reference)Terraform reference
 
 The companion bundle at [`examples/gateway/aws`](https://github.com/anthropics/claude-code/tree/main/examples/gateway/aws) packages this page as code:
 
@@ -502,10 +487,7 @@ The companion bundle at [`examples/gateway/aws`](https://github.com/anthropics/c
 
 Like this page, the bundle is a working example for customer-managed infrastructure rather than a supported production deployment; review and adapt it to your own environment before relying on it.
 
-
-[​](#troubleshooting)
-
-Troubleshooting
+## [](#troubleshooting)Troubleshooting
 
 For gateway boot and login errors, see the platform-agnostic [troubleshooting table](claude-apps-gateway-deploy.md#troubleshooting). The entries below are specific to AWS.
 
@@ -520,52 +502,31 @@ For gateway boot and login errors, see the platform-agnostic [troubleshooting ta
 | Gateway boot exits with a Postgres TLS certificate verification error | The connection string sets `sslmode=verify-full` but the image doesn’t trust the RDS CA bundle: the bundle wasn’t copied into the image, or `NODE_EXTRA_CA_CERTS` doesn’t point at it | Add the build step’s two Dockerfile lines that copy the bundle and set `NODE_EXTRA_CA_CERTS`, then rebuild, push under a new tag, and redeploy |
 | Streaming responses drop mid-stream after a quiet period | A gateway older than v2.1.229 on a Bedrock or Claude Platform on AWS upstream sends nothing while the upstream is quiet, for example during extended thinking with no streamed output. The ALB closes a connection after 60 seconds with no data by default, so it cuts the stream at that gap. Gateways v2.1.229 and later keep a quiet stream under that timeout: on those upstreams the gateway emits an SSE `ping` event once about 15 seconds pass with no stream data, and on an Anthropic API upstream it relays the API’s own pings | Update the gateway to v2.1.229 or later, or set the `idle_timeout.timeout_seconds` attribute to `3600`, via `modify-load-balancer-attributes` or the `load-balancer-attributes` Ingress annotation on EKS |
 
-
-[​](#telemetry)
-
-Telemetry
+## [](#telemetry)Telemetry
 
 The gateway gives you per-developer usage metrics without any per-machine OTEL configuration. Claude Code emits OpenTelemetry (OTLP) metrics, logs, and opt-in traces; [Monitoring usage](monitoring-usage.md) covers everything the CLI reports. In sessions signed in through `/login`, the CLI [stamps each export](monitoring-usage.md#standard-attributes) with the authenticated IdP identity attributes `user.id`, `user.email`, and `user.groups`, so usage rolls up per developer. The gateway itself is an authenticated OTLP relay. Set [`telemetry.forward_to`](claude-apps-gateway-config.md#telemetry) together with `listen.public_url`, and it pushes the OTEL exporter settings to every connected client and forwards their OTLP traffic verbatim to each destination you list. Each destination opts into metrics, logs, and traces independently, and the default is metrics only; see the [`telemetry` reference](claude-apps-gateway-config.md#telemetry) for the per-signal fields and their sensitivity tradeoffs. The gateway doesn’t buffer, aggregate, or store telemetry, so where the data lands is entirely the collector’s exporter configuration. Client telemetry is off by default; configuring `telemetry.forward_to` is what turns it on for connected developers, and each interactive client shows a security approval dialog for the pushed settings, as described in the [configuration reference](claude-apps-gateway-config.md#telemetry). On AWS, each signal maps to a destination as follows.
 
-
-[​](#client-metrics-logs-and-traces)
-
-Client metrics, logs, and traces
+### [](#client-metrics-logs-and-traces)Client metrics, logs, and traces
 
 Point `telemetry.forward_to` at an OpenTelemetry collector, such as the [AWS Distro for OpenTelemetry (ADOT) collector](https://aws-otel.github.io/), and export from there to Amazon CloudWatch, Amazon Managed Service for Prometheus, or any OTLP backend. Run the collector as its own internal service reachable over `https://`; the [`telemetry` reference](claude-apps-gateway-config.md#telemetry) covers the loopback exception and `CLAUDE_GATEWAY_ALLOW_LOOPBACK`.
 
-
-[​](#gateway-logs)
-
-Gateway logs
+### [](#gateway-logs)Gateway logs
 
 On ECS Fargate, no extra setup: the `awslogs` driver delivers the gateway’s stderr, which carries its audit events and operational logs, to the `/ecs/claude-gateway` log group created above. On EKS, pod logs don’t reach CloudWatch by default, so the audit trail is lost until you install log collection: the Amazon CloudWatch Observability add-on with container log capture enabled, or a Fluent Bit DaemonSet. On either track, query the logs with CloudWatch Logs Insights and drive alarms from metric filters.
 
-
-[​](#container-metrics)
-
-Container metrics
+### [](#container-metrics)Container metrics
 
 Enable Container Insights on the cluster with `aws ecs update-cluster-settings --cluster claude-gateway --settings name=containerInsights,value=enabled` for per-task CPU, memory, and network. On EKS, install the Amazon CloudWatch Observability add-on.
 
-
-[​](#spend)
-
-Spend
+### [](#spend)Spend
 
 Telemetry shows usage after the fact; [spend limits](claude-apps-gateway-spend-limits.md) are the gateway’s live per-developer view and enforcement.
 
-
-[​](#cost-attribution)
-
-Cost attribution
+## [](#cost-attribution)Cost attribution
 
 The gateway signs every Bedrock request with its own principal, the ECS task role or EKS IRSA role, so by default AWS sees all of that spend under one IAM principal. There are two ways to split it in AWS’s own billing data, and they combine.
 
-
-[​](#per-developer-with-assume_role)
-
-Per developer with `assume_role`
+### [](#per-developer-with-assume_role)Per developer with `assume_role`
 
 Create a second IAM role that holds the Bedrock permissions and trusts the gateway’s principal, grant that principal `sts:AssumeRole` on it, and set [`assume_role`](claude-apps-gateway-config.md#per-developer-aws-cost-attribution) with `session_name: email` on the Bedrock upstream. The gateway then assumes that role once per developer per hour with the session name set to their email and signs their requests with the result. Requires a gateway running Claude Code v2.1.281 or later. The role can also be in another AWS account: see [Bedrock in another AWS account](claude-apps-gateway-config.md#bedrock-in-another-aws-account). In Terraform, next to the task role in the [Terraform bundle](#terraform-reference):
 
@@ -592,10 +553,7 @@ resource "aws_iam_role_policy" "task_assume_bedrock_user" {
 
 With `assume_role` set the gateway signs every Bedrock call, the free `CountTokens` call for spend metering included, with the assumed role’s credentials, so the gateway’s principal needs a Bedrock policy of its own only for an upstream without `assume_role`. Because the gateway calls STS at request time, the private subnets need a path to `sts.<region>.amazonaws.com`. The NAT gateway from the prerequisites provides one, and so does an STS interface VPC endpoint that answers for that hostname. Each active developer costs one STS call per hour per gateway replica. Each developer’s requests reach AWS as the principal `arn:aws:sts::<account>:assumed-role/<role>/<email>`. To see spend per principal, use a billing export that includes IAM principal data; AWS’s [IAM principal cost allocation](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/iam-principal-cost-allocation.html) page covers how to enable it and which billing tools show it.
 
-
-[​](#per-team-with-application-inference-profiles)
-
-Per team with application inference profiles
+### [](#per-team-with-application-inference-profiles)Per team with application inference profiles
 
 This route uses only the [`models`](claude-apps-gateway-config.md#models) and [`managed`](claude-apps-gateway-config.md#managed) sections. Create one Bedrock [application inference profile](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-create.html) per team and model, tag each profile with the team, and activate that tag as a cost allocation tag. Then give each team its own model id in `gateway.yaml` and pin each IdP group to its team’s ids:
 
@@ -625,10 +583,7 @@ Tell developers in a pinned team to start Claude Code with `--model platform-cla
 
 See [How requests are priced](claude-apps-gateway-spend-limits.md#how-requests-are-priced) for how the gateway’s own spend meter prices these ids.
 
-
-[​](#let-a-developer-choose-which-team-to-bill)
-
-Let a developer choose which team to bill
+#### [](#let-a-developer-choose-which-team-to-bill)Let a developer choose which team to bill
 
 To let a developer who works for two teams choose which team each session bills, give that pair of teams an IdP group and a policy of its own.
 
@@ -665,13 +620,16 @@ Have the developer pass the id of the team the work is for, such as `claude --mo
 
 By default, the gateway applies the [first policy that matches](claude-apps-gateway-config.md#managed), so a developer in only the two team groups gets the `team-platform` policy. Their sessions on the data team’s id fail with `is not in your role's availableModels allowlist`, naming Claude Code’s default model and not the id they typed. If you list both team groups in one policy’s `groups` instead, everyone in either team can bill either team’s profile. In the gateway’s own [spend limits](claude-apps-gateway-spend-limits.md#set-a-cap), the developer has one total and one cap per period, by default the lowest of their groups’ caps, whichever id a session uses. To keep one team’s lower cap from stopping work for the other, set a per-user cap for the developer.
 
-
-[​](#next-steps)
-
-Next steps
+## [](#next-steps)Next steps
 
 - [Configuration reference](claude-apps-gateway-config.md): every `gateway.yaml` option, including `managed.policies` and `telemetry`
 - [Deployment and operations](claude-apps-gateway-deploy.md): IdP setup, health checks, JWT secret rotation, upgrades, and the security model
 - [Load-test mode](claude-apps-gateway-config.md#load_test_mode): load testing a gateway without calling a model provider
 - [Claude apps gateway overview](claude-apps-gateway.md): quickstart and connecting developers
 - [AWS samples for Claude apps gateway](https://github.com/aws-samples/anthropic-on-aws/tree/main/claude-apps-gateway): AWS-maintained deployment samples covering a range of customer environments
+
+
+Deployment
+
+
+Deployment example: Google Cloud

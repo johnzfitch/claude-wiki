@@ -2,7 +2,7 @@
 title: "Get Federation Rule - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/federation/rules/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:45Z"
+fetched_at: "2026-12-03T06:30:16Z"
 tags: ["api"]
 ---
 

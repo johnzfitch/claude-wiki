@@ -2,11 +2,13 @@
 title: "Use Claude’s chat search and memory to build on previous context | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11817273-how-does-claude-s-memory-work"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:50Z"
+fetched_at: "2026-12-03T06:30:47Z"
 tags: ["claude-ai", "enterprise", "search"]
 ---
 
 # Use Claude’s chat search and memory to build on previous context
+
+Updated today
 
 
 You can prompt Claude to search through your previous conversations to find and reference relevant information in new chats. Claude can also remember context from your chats and carry it into new conversations and Cowork tasks. This article explains how chat search and memory work, what Claude does and doesn't remember, how to review and edit what's saved, and how to turn these features on or off.
@@ -43,7 +45,7 @@ When Claude searches your previous chats, you will see this reflected in your cu
 
 Yes, navigate to **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout) and switch the toggle next to **Search and reference chats** off.
 
-**Note:** This setting also controls whether Claude Duet, a research preview for Pro, Max, and Ultra plans, can search your past chats. Learn more about **[getting started with Claude](https://support.claude.com/en/articles/17631495)** [**Duet**](https://support.claude.com/en/articles/17631495).
+**Note:** This setting also controls whether Claude Duet, a research preview for Pro, Max, and Ultra plans, can search your past chats. Learn more about **[getting started with Claude](get-started-with-claude-duet-claude-help-center.md)** [**Duet**](get-started-with-claude-duet-claude-help-center.md).
 
 ## Can I exclude a specific past chat from searches?
 
@@ -133,7 +135,7 @@ After you send your first message, a crossed-out memory icon appears next to the
 
 2.  Tap "+" next to the message box.
 
-3.  Turn off the "Memory" switch and close the sheet.
+3.  Turn off the "Memory" switch and close the sheet. If you don't see the switch, tap “More” first.
 
 4.  Send your first message.
 
@@ -191,7 +193,7 @@ If you turn off memory in the “+” menu when you start a new chat, Claude doe
 
 ### Chats that used your linked accounts
 
-Once Claude has used your linked accounts in Personal Finance in a chat, it's designed not to save anything from that chat to memory or search that chat later. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+Once Claude has used your linked accounts in Personal Finance in a chat, it's designed not to save anything from that chat to memory or search that chat later. Learn more in **[Use Personal Finance in Claude](use-personal-finance-with-claude.md)**.
 
 ------------------------------------------------------------------------
 
@@ -255,7 +257,7 @@ The new memory experience isn’t available to organizations with HIPAA or publi
 
 - **Memory entries** are stored with encryption at rest. When a conversation is deleted, including under a retention period, memory entries generated from it aren’t removed, but members can delete individual memories while memory is on.
 
-- If your organization has a custom data retention period that covers chats, it also applies to current members’ memory, except project memory, while the new unified Claude experience is on for your organization. Project memory is deleted when the project is deleted, including under a data retention period that covers projects. For what custom data retention doesn’t cover, see “Data retention and deletion” in **[Set up and manage the new unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization#h_aeff3368a6)**.
+- If your organization has a custom data retention period that covers chats, it also applies to current members’ memory, except project memory, while the new unified Claude experience is on for your organization. Project memory is deleted when the project is deleted, including under a data retention period that covers projects. For what custom data retention doesn’t cover, see “Data retention and deletion” in **[Set up and manage the new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md#h_aeff3368a6)**.
 
 - **Incognito chats** don't contribute to memory and aren't visible in members' chat histories, but they remain available to owners through data export and are subject to your data retention policies (retained for at least 30 days for safety purposes).
 

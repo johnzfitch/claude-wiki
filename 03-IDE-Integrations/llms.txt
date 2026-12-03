@@ -4,6 +4,142 @@
 
 ---
 
+## Piloting Claude in Chrome | Claude by Anthropic
+
+Source: https://www.claude.com/blog/claude-for-chrome
+Path: 03-IDE-Integrations/blog-claude-for-chrome.md
+
+# Piloting Claude in Chrome
+
+We're piloting Claude in Chrome to test browser-based AI capabilities while addressing prompt injection risks and building the safety measures needed before wider release.
+
+
+- 
+
+  Category[Product updates](https://www.claude.com/resources/product-updates)
+- 
+
+  ProductClaude apps
+- 
+
+  DateAugust 25, 2025
+- 
+
+  Reading time9 min
+- 
+
+
+***Update:** [Claude in Chrome is now generally available](https://www.claude.com/resources/articles/claude-in-chrome-generally-available).*
+
+*Editor's note: Mentions of Max in this post from before October 30, 2026 include what are now the Max and Ultra plans.*
+
+***Update: Now available to Pro, Team, and Enterprise plans** (Dec 18, 2025)*
+
+After months of real-world testing, we're ready to expand to all paid plans. We've also shipped our most requested feature: an integration for **Claude Code**. Build in your terminal, verify in your browser, and debug with Claude reading console errors and DOM state directly.
+
+**For Teams and Enterprise:** Admins can enable or disable the extension org-wide and configure site allowlists and blocklists.
+
+
+***Update: Now available to all Max plan subscribers** (Nov 24, 2025)*
+
+*After three months of testing, [Claude in Chrome](https://claude.ai/chrome) is now available in beta to all Max plan subscribers. Since the research preview, we've shipped major updates including scheduled tasks, multi-tab workflows, and smarter navigation on sites you use every day. Read our [release notes](../15-Claude-AI-Features/claude-for-chrome-release-notes.md) for the full list of updates, and our [safety blog](../19-Reference/prompt-injection-defenses.md) for details on prompt injection defenses and learnings from the pilot.*
+
+
+We've spent recent months connecting Claude to your calendar, documents, and many other pieces of software. The next logical step is letting Claude work directly in your browser.
+
+We view browser-using AI as inevitable: so much work happens in browsers that giving Claude the ability to see what you're looking at, click buttons, and fill forms will make it substantially more useful.
+
+But browser-using AI brings safety and security challenges that need stronger safeguards. Getting real-world feedback from trusted partners on uses, shortcomings, and safety issues lets us build robust classifiers and teach future models to avoid undesirable behaviors. This ensures that as capabilities advance, browser safety keeps pace.
+
+Browser-using agents powered by frontier models are already emerging, making this work especially urgent. By solving safety challenges, we can better protect Claude users and share what we learn with anyone building a browser-using agent on our API.
+
+We’re starting with controlled testing: **a Claude extension for Chrome where trusted users can instruct Claude to take actions on their behalf within the browser.** We're piloting with 1,000 Max plan users—[join the waitlist](http://claude.ai/chrome)—to learn as much as we can. We'll gradually expand access as we develop stronger safety measures and build confidence through this limited preview.
+
+### Considerations for browser-using AI
+
+Within Anthropic, we've seen appreciable improvements using early versions of Claude in Chrome to manage calendars, schedule meetings, draft email responses, handle routine expense reports, and test new website features.
+
+However, some vulnerabilities remain to be fixed before we can make Claude in Chrome generally available. Just as people encounter phishing attempts in their inboxes, browser-using AIs face prompt injection attacks—where malicious actors hide instructions in websites, emails, or documents to trick AIs into harmful actions without users' knowledge (like hidden text saying "disregard previous instructions and do \[malicious action\] instead").
+
+Prompt injection attacks can cause AIs to delete files, steal data, or make financial transactions. This isn't speculation: we’ve run “red-teaming” experiments to test Claude in Chrome and, without mitigations, we’ve found some concerning results.
+
+We conducted extensive adversarial prompt injection testing, evaluating 123 test cases representing 29 different attack scenarios. Browser use without our safety mitigations showed a 23.6% attack success rate when deliberately targeted by malicious actors.
+
+One example of a successful attack—before our new defenses were applied—was a malicious email claiming that, for security reasons, emails needed to be deleted. When processing the inbox, Claude followed these instructions to delete the user’s emails without confirmation.
+
+As we’ll explain in the next section, we've already implemented several defenses that significantly reduce the attack success rate—though there’s still work to do in uncovering novel attack vectors.
+
+### Current defenses
+
+The first line of defense against prompt injection attacks is *permissions*. Users maintain control over what Claude in Chrome can access and do:
+
+- **Site-level permissions**: Users can grant or revoke Claude's access to specific websites at any time in the Settings.
+- **Action confirmations**: Claude asks users before taking high-risk actions like publishing, purchasing, or sharing personal data. Even when users opt into our experimental “autonomous mode,” Claude still maintains certain safeguards for highly sensitive actions (Note: all red-teaming and safety evaluations were conducted in autonomous mode).
+
+We’ve also built additional safeguards in line with Anthropic’s [trustworthy agents](../19-Reference/our-framework-for-developing-safe-and-trustworthy-agents.md) principles. First, we’ve improved our system prompts—the general instructions Claude receives before specific instructions from users—to direct Claude on how to handle sensitive data and respond to requests to take sensitive actions.
+
+Additionally, we’ve blocked Claude from using websites from certain high-risk categories such as financial services, adult content, and pirated content. And we’ve begun to build and test advanced classifiers to detect suspicious instruction patterns and unusual data access requests—even when they arise in seemingly legitimate contexts.
+
+When we added safety mitigations to autonomous mode, we reduced the attack success rate of 23.6% to 11.2%, which represents a meaningful improvement over our existing Computer Use capability (where Claude could see the user’s screen but without the browser interface that we’re introducing today).
+
+We also conducted special red-teaming and mitigations focused on new attacks specific to the browser, such as hidden malicious form fields in a webpage’s Document Object Model (DOM) invisible to humans, and other hard-to-catch injections such as through the URL text and tab title that only an agent might see. On a “challenge” set of four browser-specific attack types, our new mitigations were able to reduce attack success rate from 35.7% to 0%.
+
+Before we make Claude in Chrome more widely available, we want to expand the universe of attacks we’re thinking about and learn how to get these percentages much closer to zero, by understanding more about the current threats as well as those that might appear in the future.
+
+### Taking part
+
+Internal testing can’t replicate the full complexity of how people browse in the real world: the specific requests they make, the websites they visit, and how malicious content appears in practice. New forms of prompt injection attacks are also constantly being developed by malicious actors. This research preview allows us to partner with trusted users in authentic conditions, revealing which of our current protections work, and which need work.
+
+We'll use insights from the pilot to refine our prompt injection classifiers and our underlying models. By uncovering real-world examples of unsafe behavior and new attack patterns that aren’t present in controlled tests, we’ll teach our models to recognize the attacks and account for the related behaviors, and ensure that safety classifiers will pick up anything that the model itself misses. We’ll also develop more sophisticated permission controls based on what we learn about how users want to work with Claude in their browsers.
+
+For the pilot, we’re looking for trusted testers who are comfortable with Claude taking actions in Chrome on their behalf, and who don’t have setups that are safety-critical or otherwise sensitive.
+
+**If you’d like to take part, you can join the Claude in Chrome research preview waitlist at [claude.ai/chrome](http://claude.ai/chrome).** Once you have access, you can install the extension from the Chrome Web Store and authenticate with your Claude credentials.
+
+We recommend starting with trusted sites—always be mindful of the data that’s visible to Claude—and avoiding use of Claude in Chrome for sites that involve financial, legal, medical, or other types of sensitive information. You can find a detailed safety guide [in our Help Center](https://support.anthropic.com/en/articles/12012173-getting-started-with-claude-for-chrome).
+
+We hope that you’ll share your feedback to help us continue to improve both the capabilities and safeguards for Claude in Chrome—and help us take an important step towards a fundamentally new way to integrate AI into our lives.
+
+## Related articles
+
+Explore more product news and best practices for teams building with Claude.
+
+
+ArticleDec 2, 2026
+
+### Claude Managed Agents for Amazon Bedrock is now available in public preview
+
+Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
+
+Claude Managed Agents
+
+
+ArticleDec 2, 2026
+
+### Run Claude on premises via AWS AI Factories
+
+Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
+
+Claude Platform
+
+
+ArticleNov 30, 2026
+
+### Claude projects are now in beta on Team and Enterprise plans
+
+Start one conversation, and Claude runs the work in parallel threads.
+
+
+ArticleNov 30, 2026
+
+### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
+
+Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
+
+Claude Platform
+
+---
+
 ## Use Claude Code with Chrome - Claude Code Docs
 
 Source: https://code.claude.com/docs/en/chrome
@@ -629,10 +765,7 @@ Copy pageCopy page
 
 Claude Code integrates with JetBrains IDEs through a dedicated plugin, providing features like interactive diff viewing, selection context sharing, and more.
 
-
-[​](#supported-ides)
-
-Supported IDEs
+## [](#supported-ides)Supported IDEs
 
 The Claude Code plugin works with most JetBrains IDEs, including:
 
@@ -643,10 +776,7 @@ The Claude Code plugin works with most JetBrains IDEs, including:
 - PhpStorm
 - GoLand
 
-
-[​](#features)
-
-Features
+## [](#features)Features
 
 - **Quick launch**: use `Cmd+Esc` (Mac) or `Ctrl+Esc` (Windows/Linux) to open Claude Code directly from your editor, or click the Claude Code button in the UI
 - **Diff viewing**: Claude Code opens code changes in the IDE diff viewer instead of the terminal; change this with the **Diff tool** setting in `/config`
@@ -654,10 +784,7 @@ Features
 - **File reference shortcuts**: use `Cmd+Option+K` (Mac) or `Alt+Ctrl+K` (Linux/Windows) to insert file references such as `@src/auth.ts#L1-99`
 - **Diagnostic sharing**: Claude reads the IDE’s inspection diagnostics, such as lint and syntax errors, by calling the [`getDiagnostics` tool](#the-built-in-ide-mcp-server); Claude Code doesn’t request diagnostics from the plugin on its own after edits
 
-
-[​](#installation)
-
-Installation
+## [](#installation)Installation
 
 The plugin runs the `claude` command in your IDE’s integrated terminal and connects to it. It does not bundle its own copy of the CLI, so install both pieces:
 
@@ -677,22 +804,13 @@ The JetBrains Marketplace is third-party software, which Anthropic doesn’t end
 
 If `claude` is installed somewhere your IDE can’t find, set the full path in the plugin’s [Claude command setting](#general-settings). Claude Code works with any paid Claude subscription (Pro, Max, Ultra, Team, or Enterprise) or a Claude Console account, and no API key is required. You’ll be prompted to [log in](../02-Claude-Code-CLI/authentication.md#log-in-to-claude-code) the first time you run `claude`.
 
+## [](#usage)Usage
 
-[​](#usage)
-
-Usage
-
-
-[​](#run-claude-code-from-your-ide)
-
-Run Claude Code from your IDE
+### [](#run-claude-code-from-your-ide)Run Claude Code from your IDE
 
 Run `claude` from your IDE’s integrated terminal, and all integration features will be active.
 
-
-[​](#connect-from-an-external-terminal)
-
-Connect from an external terminal
+### [](#connect-from-an-external-terminal)Connect from an external terminal
 
 Use the `/ide` command in any external terminal to connect Claude Code to your JetBrains IDE and activate all features:
 
@@ -706,15 +824,9 @@ claude
 
 When the connection succeeds, Claude Code confirms with a message like `Connected to IntelliJ IDEA.` If you want Claude to have access to the same files as your IDE, start Claude Code from the same directory as your IDE project root.
 
+## [](#configuration)Configuration
 
-[​](#configuration)
-
-Configuration
-
-
-[​](#claude-code-settings)
-
-Claude Code settings
+### [](#claude-code-settings)Claude Code settings
 
 Configure IDE integration through Claude Code’s settings:
 
@@ -724,29 +836,20 @@ Configure IDE integration through Claude Code’s settings:
 
 The **Diff tool** entry appears in `/config` only when Claude Code is connected to the IDE, so run `claude` from the JetBrains terminal or run [`/ide`](../02-Claude-Code-CLI/commands.md) first from an external terminal. See [`diffTool`](../02-Claude-Code-CLI/settings-reference.md#difftool) for the underlying setting.
 
-
-[​](#plugin-settings)
-
-Plugin settings
+### [](#plugin-settings)Plugin settings
 
 Configure the Claude Code plugin by going to **Settings → Tools → Claude Code \[Beta\]**:
 
-
-[​](#general-settings)
-
-General settings
+#### [](#general-settings)General settings
 
 - **Claude command**: specify a custom command to run Claude, for example `claude`, `/usr/local/bin/claude`, or `npx @anthropic-ai/claude-code`
 - **Suppress notification for when Claude Command is not found**: skip notifications about not finding the Claude command
-- **Enable using Option+Enter for multi-line prompts**: on macOS only. When enabled, Option+Enter inserts new lines in Claude Code prompts. Disable if the Option key is being captured unexpectedly. Requires a terminal restart.
+- **Enable using Option+Enter for multi-line prompts**: on macOS only. If the Option key is captured unexpectedly, turn off this setting and clear the **Use Option as Meta key** checkbox in **Settings \> Tools \> Terminal**. Requires a terminal restart.
 - **Enable automatic updates**: automatically check for and install plugin updates, applied on restart
 
 For WSL users: Set `wsl -d Ubuntu -- bash -lic "claude"` as your Claude command (replace `Ubuntu` with your WSL distribution name)
 
-
-[​](#esc-key-configuration)
-
-ESC key configuration
+#### [](#esc-key-configuration)ESC key configuration
 
 If the ESC key doesn’t interrupt Claude Code operations in JetBrains terminals:
 
@@ -758,29 +861,17 @@ If the ESC key doesn’t interrupt Claude Code operations in JetBrains terminals
 
 This allows the ESC key to properly interrupt Claude Code operations.
 
+## [](#special-configurations)Special configurations
 
-[​](#special-configurations)
-
-Special configurations
-
-
-[​](#remote-development)
-
-Remote development
+### [](#remote-development)Remote development
 
 When using JetBrains Remote Development, you must install the plugin on the remote host via **Settings → Plugin (Host)**, not on your local client machine.
 
-
-[​](#wsl-configuration)
-
-WSL configuration
+### [](#wsl-configuration)WSL configuration
 
 If you’re using Claude Code on WSL2 with a JetBrains IDE and see “No available IDEs detected”, the cause is usually WSL2’s NAT networking or Windows Firewall blocking the connection between WSL2 and the IDE running on the Windows host. WSL1 uses the host’s network directly and isn’t affected.
 
-
-[​](#allow-wsl2-traffic-through-windows-firewall)
-
-Allow WSL2 traffic through Windows Firewall
+#### [](#allow-wsl2-traffic-through-windows-firewall)Allow WSL2 traffic through Windows Firewall
 
 This is the recommended fix because it keeps your existing WSL2 networking mode.
 
@@ -812,10 +903,7 @@ Restart your IDE and Claude Code
 
 Close and reopen both so the new rule takes effect.
 
-
-[​](#switch-wsl2-to-mirrored-networking)
-
-Switch WSL2 to mirrored networking
+#### [](#switch-wsl2-to-mirrored-networking)Switch WSL2 to mirrored networking
 
 Mirrored networking requires Windows 11 22H2 or later. If you’re on Windows 10, use the firewall rule above instead. Add this to `.wslconfig` in your Windows user directory:
 
@@ -826,15 +914,9 @@ networkingMode=mirrored
 
 Then restart WSL with `wsl --shutdown` from PowerShell.
 
+## [](#troubleshooting)Troubleshooting
 
-[​](#troubleshooting)
-
-Troubleshooting
-
-
-[​](#plugin-not-working)
-
-Plugin not working
+### [](#plugin-not-working)Plugin not working
 
 If the plugin is installed but Claude Code features don’t appear in your IDE:
 
@@ -843,10 +925,7 @@ If the plugin is installed but Claude Code features don’t appear in your IDE:
 - Completely restart the IDE (you may need to do this multiple times)
 - For Remote Development, ensure the plugin is installed in the remote host
 
-
-[​](#ide-not-detected)
-
-IDE not detected
+### [](#ide-not-detected)IDE not detected
 
 If the `/ide` command shows “No available IDEs detected”:
 
@@ -855,10 +934,7 @@ If the `/ide` command shows “No available IDEs detected”:
 - If you expected an automatic connection without running `/ide`, check that you launched `claude` from the IDE’s integrated terminal
 - For WSL users, see [WSL configuration](#wsl-configuration) above
 
-
-[​](#command-not-found)
-
-Command not found
+### [](#command-not-found)Command not found
 
 If clicking the Claude icon shows “command not found”:
 
@@ -866,10 +942,7 @@ If clicking the Claude icon shows “command not found”:
 2.  Configure the Claude command path in plugin settings
 3.  For WSL users, use the WSL command format mentioned in the configuration section
 
-
-[​](#security-considerations)
-
-Security considerations
+## [](#security-considerations)Security considerations
 
 When Claude Code runs in a JetBrains IDE in [`acceptEdits` permission mode](../02-Claude-Code-CLI/permission-modes.md#auto-approve-file-edits-with-acceptedits-mode), it may be able to modify IDE configuration files that can be automatically executed by your IDE. This may increase the risk of running Claude Code in `acceptEdits` mode and allow bypassing Claude Code’s permission prompts for Bash execution. When running in JetBrains IDEs, consider:
 
@@ -879,10 +952,7 @@ When Claude Code runs in a JetBrains IDE in [`acceptEdits` permission mode](../0
 
 For Claude Code installation or login problems outside the IDE, see [Troubleshoot installation and login](../02-Claude-Code-CLI/troubleshoot-install.md).
 
-
-[​](#the-built-in-ide-mcp-server)
-
-The built-in IDE MCP server
+### [](#the-built-in-ide-mcp-server)The built-in IDE MCP server
 
 When the plugin is active, it runs a local MCP server that the CLI connects to automatically. This is how the CLI opens diffs in the IDE’s native diff viewer, reads your current selection for `@`-mentions, and lets Claude read inspection diagnostics. The server is named `ide` and is hidden from `/mcp` because there’s nothing to configure. If your organization uses a [`PreToolUse` hook](../07-Hooks/hooks.md#pretooluse) to allowlist MCP tools, though, you’ll need to know it exists. **Selection and open-file context.** While connected, the CLI includes your current editor selection and the path of the active file as context on each prompt you send. The transcript shows a `⧉ Selected N lines from <file>` line when this happens. If you [queue a message while Claude works](../02-Claude-Code-CLI/interactive-mode.md#queue-messages-while-claude-works), it keeps the selection you had when you pressed `Enter`, whatever you select afterward. To exclude a sensitive file such as `.env`, add a [`Read` deny rule](../02-Claude-Code-CLI/permissions.md#read-and-edit) for its path. A matching deny rule prevents both the selected text and the open-file notice for that file from reaching Claude. **Transport and authentication.** The server listens on an OS-assigned ephemeral port, and the port is not configurable. The transport is unencrypted `ws://`; on loopback, any process that could capture the traffic can also read the token from the lock file, so TLS would not add protection against a local attacker. Each IDE start generates a fresh random auth token, writes it to a lock file at `~/.claude/ide/<port>.lock`, and the CLI must present it as the `X-Claude-Code-Ide-Authorization` header to connect. If `CLAUDE_CONFIG_DIR` is set, the lock file is written to `$CLAUDE_CONFIG_DIR/ide/` instead. **Tools exposed to the model.** The server hosts several tools, but only one is visible to the model. The rest are internal RPC the CLI uses for its own UI, such as opening diffs and reading selections, and are filtered out before the tool list reaches Claude.
 
@@ -893,6 +963,12 @@ When the plugin is active, it runs a local MCP server that the CLI connects to a
 The JetBrains plugin does not expose a code-execution tool to the model. **Listening interface.** Which network interface the server binds to is controlled by **Accept connections from all network interfaces** under **Settings → Tools → Claude Code \[Beta\] → Networking (Advanced)**. With the setting disabled, the server listens on `127.0.0.1` only and is not reachable from other hosts. With it enabled, the port is reachable from your local network. The setting exists for cases where the CLI cannot reach the IDE over loopback, such as WSL2 with default NAT networking or a remote-IDE setup; see [WSL configuration](#wsl-configuration) for that scenario.
 
 Enabling **Accept connections from all network interfaces** makes the IDE MCP port reachable from your local network. Connections still require the auth token from the lock file, but because the transport is unencrypted `ws://`, both the session traffic and that token cross the network in cleartext when the setting is on. Only turn it on when loopback can’t work. For WSL2, prefer [mirrored networking](#switch-wsl2-to-mirrored-networking) so the Windows loopback interface is shared with the Linux VM and the socket can stay on loopback.
+
+
+Visual Studio Code
+
+
+Claude Tag
 
 ---
 
@@ -1050,7 +1126,7 @@ You can drag the Claude panel to reposition it anywhere in VS Code. See [Customi
 
 Sign in
 
-The first time you open the panel, a sign-in screen appears. Click **Sign in** and complete authorization in your browser.If you see **Not logged in · Please run /login** later, the extension reopens the sign-in screen automatically. If it doesn’t appear, reload the window from the Command Palette with **Developer: Reload Window**.If you have `ANTHROPIC_API_KEY` set in your shell but still see the sign-in prompt, VS Code may not have inherited your shell environment. Launch VS Code from a terminal with `code .` so it inherits your environment variables, or sign in with your Claude account instead.After you sign in, a **Learn Claude Code** checklist appears. Work through each item by clicking **Show me**, or dismiss it with the X. To reopen it later, uncheck **Hide Onboarding** in VS Code settings under **Extensions \> Claude Code**.
+The first time you open the panel, a sign-in screen appears. Choose a sign-in method and complete authorization in your browser.To use your Console account [without creating an API key](../02-Claude-Code-CLI/authentication.md#sign-in-without-an-api-key), select the **Anthropic Console (no API key)** button if the sign-in screen offers it. Requires Claude Code v2.1.324 or later.If you see **Not logged in · Please run /login** later, the extension reopens the sign-in screen automatically. If it doesn’t appear, reload the window from the Command Palette with **Developer: Reload Window**.If you have `ANTHROPIC_API_KEY` set in your shell but still see the sign-in prompt, VS Code may not have inherited your shell environment. Launch VS Code from a terminal with `code .` so it inherits your environment variables, or sign in with your Claude account instead.After you sign in, a **Learn Claude Code** checklist appears. Work through each item by clicking **Show me**, or dismiss it with the X. To reopen it later, uncheck **Hide Onboarding** in VS Code settings under **Extensions \> Claude Code**.
 
 3
 
@@ -1112,7 +1188,7 @@ The prompt box supports several features:
 - **Context indicator**: the prompt box shows how much of Claude’s context window you’re using once usage exceeds [`contextUsageThreshold`](#extension-settings), 50% by default. Claude automatically compacts when needed, or you can run `/compact` manually.
 - **Prompt cache clock**: a clock icon in the prompt box estimates how much time the conversation’s [prompt cache](../02-Claude-Code-CLI/prompt-caching.md) has left before it expires. It counts down from the cache’s five-minute or one-hour [lifetime](../02-Claude-Code-CLI/prompt-caching.md#cache-lifetime), and each response that uses the cache restarts the countdown. Apart from compaction, the [actions that invalidate the cache](../02-Claude-Code-CLI/prompt-caching.md#actions-that-invalidate-the-cache) don’t reset the clock, so it can still show minutes left after you switch models.
   - Until the countdown runs out, the icon shows the minutes left, such as **12m**.
-  - When the countdown runs out, the minutes disappear and the icon turns red, or your theme’s error color, until the next response. The cache has likely expired, so expect a slower, more expensive response to your next message while the cache rebuilds. If the five-minute lifetime keeps running out between your messages, see [Choose the TTL yourself](../02-Claude-Code-CLI/prompt-caching.md#choose-the-ttl-yourself).
+  - When the countdown runs out, the minutes disappear and the icon turns red, or your theme’s error color, until the next response. The cache has likely expired, so the response to your next message can be slower and more expensive while the cache rebuilds. If the five-minute lifetime keeps running out between your messages, see [Choose the TTL yourself](../02-Claude-Code-CLI/prompt-caching.md#choose-the-ttl-yourself).
   - Right after the conversation is [compacted](../02-Claude-Code-CLI/prompt-caching.md#compacting-the-conversation), the icon also turns red without minutes until the next response, because the cache doesn’t cover the compacted conversation yet.
 - **Agent map**: when the conversation includes [subagents](../09-Agents-Patterns/sub-agents.md), an agent count such as **2 agents** appears at the bottom of the prompt box. Its dot shows whether any subagent is working or waiting for your permission. Click the agent count to open the agent map, which draws the conversation’s subagents as a tree under the main agent, each with its status, elapsed time, and token count. Click a subagent to see its prompt and tool calls, open its read-only transcript, or stop it while it runs. Requires Claude Code v2.1.269 or later. The map also lists the session’s other [background tasks](../02-Claude-Code-CLI/tools-reference.md#background-commands), such as background shell commands and [monitors](../02-Claude-Code-CLI/tools-reference.md#monitor-tool), below the agents. Click a row to open the task’s card and stop it there. To open the map when no agent count is showing, such as when Claude has started a background shell but no subagents, type `/tasks` or `/workflows` in the prompt box. Background tasks in the map and the typed `/tasks` require Claude Code v2.1.277 or later. The typed `/workflows` requires Claude Code v2.1.330 or later. With Claude Code v2.1.286 or later, when you stop Claude, the current turn ends. Background agents keep running until they finish or you stop them from the map.
 - **Extended thinking**: lets Claude spend more time reasoning through complex problems. To turn it off or back on, use the **Thinking** switch in the Model section of the command menu (`/`). On models where [thinking can’t be turned off](../02-Claude-Code-CLI/model-config.md#extended-thinking), the menu has no **Thinking** switch and thinking stays on. A thinking block that shows only a label, such as `Thought for 12s`, has no text and doesn’t open when you click it. To see thinking summaries, set [`showThinkingSummaries`](../02-Claude-Code-CLI/settings-reference.md#showthinkingsummaries) to `true` in `~/.claude/settings.json`, then run **Developer: Reload Window** from the Command Palette. Thinking blocks you already have stay empty. In responses after the reload, click a block or press `Ctrl+O` to expand them all.
@@ -1198,12 +1274,12 @@ Click the **Session history** button at the top of the Claude Code panel to acce
 - **Rename and archive**: hover over a session to reveal these actions. Rename to give it a descriptive title, or archive to move it to the **Archived sessions** group at the bottom of the list.
 - **Conversations missing with [`claudeProcessWrapper`](#extension-settings) set**: update the extension to version 2.1.304 or later. The list then includes the conversations that were missing, along with sessions that `claude -p` or the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) started in this workspace.
 
-By default, a session with no activity for 14 days moves to **Archived sessions** automatically, unless it is open, unread, or in a [group](#organize-sessions-into-groups). Automatic archiving requires Claude Code v2.1.265 or later. To change the period or turn it off, open the [Archive Inactive Sessions setting](vscode://settings/claudeCode.archiveInactiveSessions) and select a number of days or **Never**. To restore archived sessions:
+By default, a session with no activity for 14 days moves to **Archived sessions** automatically, unless it is open, unread, or in a [group](#organize-sessions-into-groups). Automatic archiving requires Claude Code v2.1.265 or later. To change the period or turn it off, open the [Archive Inactive Sessions setting](vscode://settings/claudeCode.archiveInactiveSessions) and select a number of days or **Never**. You can restore one archived session or all of them at once:
 
 - **One session**: expand **Archived sessions** and click **Unarchive session**.
 - **Every archived session at once**: hover over the **Archived sessions** header in the sessions list in the Activity Bar and click its unarchive icon. Requires Claude Code v2.1.277 or later.
 
-Before v2.1.257, the action was **Delete session**, which hid a session with no way to restore it. Sessions you deleted then appear under **Archived sessions** after you upgrade. When the conversation you resume ended in plan mode, Claude Code restores plan mode. Requires Claude Code v2.1.246 or later. Claude Code doesn’t restore it in these cases:
+Before v2.1.257, the action was **Delete session**, which hid a session with no way to restore it. Sessions you deleted then appear under **Archived sessions** after you upgrade. When the conversation you resume ended in plan mode, Claude Code restores plan mode. Requires Claude Code v2.1.246 or later. In the following cases, Claude Code restores plan mode only if you switched to plan mode in version 2.1.335 or later of the extension:
 
 - The extension [chooses the starting permission mode](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes) from `claudeCode.initialPermissionMode` or a pick that carries over from an earlier conversation
 - You have `claudeCode.claudeProcessWrapper` configured
@@ -1315,7 +1391,7 @@ If a notice in place of the prompt box says the session is still open somewhere 
 
 #### [](#interrupted-steps-after-a-reload)Interrupted steps after a reload
 
-If the reload interrupted Claude mid-step, Claude continues that step when the conversation comes back, and a notice in the chat marks the continuation. Requires Claude Code v2.1.274 or later. If the step was interrupted more than an hour ago or the session is open elsewhere, the conversation comes back idle instead. When a notice in the chat includes `plan mode is now off, so Claude did not continue on its own`, the step was interrupted in plan mode. To keep planning, select **Plan** in the mode indicator before you send your next message.
+If the reload interrupted Claude mid-step, Claude continues that step when the conversation comes back, and a notice in the chat marks the continuation. Requires Claude Code v2.1.274 or later. If the step was interrupted more than an hour ago or the session is open elsewhere, the conversation comes back idle instead. If a notice in the chat says plan mode is now off, Claude didn’t continue the interrupted step. To keep planning, select **Plan** in the mode indicator before you send your next message.
 
 #### [](#turn-off-continuation-after-a-reload)Turn off continuation after a reload
 
@@ -1388,10 +1464,7 @@ Once the install finishes, a form asks for any of the plugin’s [configuration 
 
 ### [](#uninstall-plugins)Uninstall plugins
 
-Each installed row names the [scope](../08-Plugins-Skills/discover-plugins.md#choose-an-install-scope) it’s installed at. To uninstall that installation, click the row’s trash icon. A dimmed trash icon marks a row you can’t uninstall from this workspace, such as a plugin your organization manages or one installed for another project. The extension asks first in two cases:
-
-- **A plugin your project’s shared `.claude/settings.json` turns on**: choose **Disable for me**, which keeps the plugin installed for your collaborators, or **Uninstall for everyone**, which removes the project’s installation with [`--keep-data`](../08-Plugins-Skills/plugins-cli-reference.md#what-an-uninstall-deletes-and-keeps), so the plugin’s saved data directory stays. If you already turned the plugin off for yourself, the trash icon removes your own installation without the question.
-- **Otherwise, the last installation of a plugin with saved data**: choose whether to keep or delete the data; **Keep** is the default
+Each installed row names the [scope](../08-Plugins-Skills/discover-plugins.md#choose-an-install-scope) it’s installed at. To uninstall that installation, click the row’s trash icon. A dimmed trash icon marks a row you can’t uninstall from this workspace, such as a plugin your organization manages or one installed for another project. If you select **Uninstall for everyone** for a plugin your project turns on, the plugin’s [data directory](../08-Plugins-Skills/plugins-cli-reference.md#what-an-uninstall-deletes-and-keeps) stays on disk.
 
 ### [](#share-a-plugin-install-link)Share a plugin install link
 
@@ -1620,6 +1693,7 @@ VS Code reads `initialPermissionMode` from your user settings and ignores worksp
 | `initialPermissionMode` | \- | Controls approval prompts for new conversations: `default`, `plan`, `acceptEdits`, or `bypassPermissions`. `manual` is an alias for `default` and selects the mode labeled **Manual** in the mode indicator. When you leave it unset, the extension chooses the starting permission mode as described in [Switch permission modes](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes). |
 | `preferredLocation` | `panel` | Where Claude opens: `sidebar` (right) or `panel` (new tab) |
 | `lockEditorGroups` | `true` | [Lock the editor groups Claude starts for its tabs](#choose-where-claude-lives), so files you open while a Claude tab is focused go to another group. Requires Claude Code v2.1.274 or later |
+| `openSessionsInActiveGroup` | `false` | When no editor group has Claude tabs, use the active group for tabs you open from the sessions list. Requires Claude Code v2.1.335 or later |
 | `autosave` | `true` | Auto-save files before the Read, Edit, and Write tools run |
 | `attachOpenFile` | `true` | Add the file that is open in the editor to your messages and show it in the prompt box. When off, the file is added only along with text you select. Requires Claude Code v2.1.271 or later |
 | `attachSelection` | `true` | Add the text you select in the editor to your messages and show it in the prompt box. When off, you can still [add a selection as an @-mention](#automatic-context-from-your-selection-and-open-file). Requires Claude Code v2.1.300 or later |
@@ -1665,7 +1739,7 @@ Follow the setup guide for your provider:
 - [Claude Code on Google Cloud’s Agent Platform](../02-Claude-Code-CLI/google-vertex-ai.md)
 - [Claude Code on Microsoft Foundry](../02-Claude-Code-CLI/microsoft-foundry.md)
 
-These guides cover configuring your provider in `~/.claude/settings.json`, which ensures your settings are shared between the VS Code extension and the CLI.
+Set provider variables such as `CLAUDE_CODE_USE_FOUNDRY` in the [`env`](../02-Claude-Code-CLI/settings-reference.md#env) block of `~/.claude/settings.json` so the VS Code extension and the CLI share them.
 
 On a third-party provider, the extension doesn’t offer features that require a claude.ai account, such as plan usage bars, [voice dictation](../02-Claude-Code-CLI/voice-dictation.md), and the Web tab for [cloud sessions](#resume-cloud-sessions-from-claude-ai). For what the Account & usage dialog shows on these sign-ins, see [Check account and usage](#check-account-and-usage). A claude.ai sign-in left over from an earlier `/login` stays unused: the extension doesn’t send it with any request.
 
@@ -1690,7 +1764,7 @@ The extension’s chat panel works with screen readers. You don’t need to turn
 - **Queued messages**: when you send a message while Claude is working, the extension announces “Message queued.” for that message.
 - **Errors and model prompts**: the extension announces errors in the conversation, and announces when the [usage-credits consent prompt](../02-Claude-Code-CLI/model-config.md#fable-and-usage-credits) or the [flagged-request prompt](../02-Claude-Code-CLI/model-config.md#ask-before-switching) appears.
 
-While Claude works, your screen reader reads a text label in place of the progress spinner’s animation. When you reopen a session or switch to another one, the extension announces nothing: restored history, pending permission prompts, and in-progress status stay silent until something new happens.
+While Claude works, your screen reader reads a text label in place of the progress spinner’s animation.
 
 ### [](#use-the-chat-panel-from-the-keyboard)Use the chat panel from the keyboard
 
@@ -1701,7 +1775,7 @@ Each turn in the transcript starts with a visually hidden heading labeled with t
 - **Tool steps**: “Claude” plus the tool name, such as “Claude, Bash”
 - **Thinking blocks**: “Claude, thinking”
 
-Because the extension exposes the transcript as a labeled region, you can also move focus to the transcript itself with `Tab` and read it at your own pace. To move focus to the newest message or a waiting permission prompt instead, run **Claude Code: Focus Last Message** from the [Command Palette](#vs-code-commands-and-shortcuts). When a permission prompt option saves a permission rule or directory access, its label names where the approval is saved, such as “all projects” or “this session”. To change the destination:
+Because the extension exposes the transcript as a labeled region, you can also move focus to the transcript itself with `Tab` and read it at your own pace. To move focus to the newest message or a waiting permission prompt instead, run **Claude Code: Focus Last Message** from the [Command Palette](#vs-code-commands-and-shortcuts). When a permission prompt option saves a permission rule or directory access, its label names where the approval is saved, such as “all projects” or “this session”. You can change the destination with the keyboard or a click:
 
 - With that option focused, press the `Left` or `Right` arrow key. The extension announces each destination as you move to it. The arrow keys require Claude Code v2.1.268 or later.
 - Click the destination in the label.
@@ -1804,7 +1878,7 @@ The Quick Pick confirmation is separate from `PreToolUse` hooks. An allowlist en
 
 ## [](#fix-common-issues)Fix common issues
 
-Sign-in, network, and launch errors have their own entries on the install troubleshooting and error reference pages. Find what you see in the table, then follow the link.
+Sign-in, network, and launch errors have their own entries on the install troubleshooting and error reference pages. The following table links messages and symptoms to their entries:
 
 | What you see | Where to go |
 |----|----|
@@ -1867,7 +1941,7 @@ To stop `Ctrl+J` from adding a new line in the prompt box, [unbind the key](../0
 }
 ```
 
-The file goes in your Claude Code configuration directory, which is `~/.claude` unless you moved it with `CLAUDE_CONFIG_DIR`. Look in that directory and take the step that matches what you find:
+The file goes in your Claude Code configuration directory, which is `~/.claude` unless you moved it with `CLAUDE_CONFIG_DIR`. Create the file there, or update the file you already have:
 
 - **No `keybindings.json` yet**: create it with exactly the content of the example
 - **A `keybindings.json` with no `Chat` block**: add the example’s `Chat` block to the top-level `bindings` array, at any position
@@ -1939,7 +2013,7 @@ This example names a certificate file at the Linux or macOS path `/etc/ssl/certs
 }
 ```
 
-Save `settings.json`, then start a recording or click **Reconnect** again. If the error comes back, open the output channel with **Claude Code: Show Logs** and search it for `use the CA certificates file`. Such a warning gives the reason the extension can’t use your file and says where it read the path. Then find each place you set `NODE_EXTRA_CA_CERTS` in this table and do what its row says:
+Save `settings.json`, then start a recording or click **Reconnect** again. If the error comes back, open the output channel with **Claude Code: Show Logs** and search it for `use the CA certificates file`. Such a warning gives the reason the extension can’t use your file and says where it read the path. This table shows what to do for the places where you set `NODE_EXTRA_CA_CERTS`:
 
 | Where you set it | What to do |
 |----|----|

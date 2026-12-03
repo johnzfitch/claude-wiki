@@ -2,8 +2,8 @@
 title: "Let Claude use your computer from the CLI - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/computer-use"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:09Z"
-last_modified: "Wed, 02 Dec 2026 05:11:00 GMT"
+fetched_at: "2026-12-03T06:29:59Z"
+last_modified: "Thu, 03 Dec 2026 06:22:55 GMT"
 tags: ["claude-code", "cli", "desktop"]
 ---
 
@@ -114,7 +114,7 @@ Enabling the `computer-use` server doesn’t grant Claude access to every app on
 - Any extra permissions requested, such as clipboard access
 - How many other apps will be hidden while Claude works
 
-Choose **Allow for this session** or **Deny**. Approvals last for the current session. You can approve multiple apps at once when Claude requests them together. Apps with broad reach show an extra warning in the prompt so you know what approving them grants:
+Choose **Allow for this session** or **Deny**. Apps with broad reach show an extra warning in the prompt so you know what approving them grants:
 
 | Warning | Applies to |
 |:---|:---|

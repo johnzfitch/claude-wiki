@@ -2,7 +2,7 @@
 title: "CircleCI Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/circleci"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:47Z"
+fetched_at: "2026-12-03T06:31:30Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -82,6 +82,21 @@ CircleCI’s roadmap builds on Claude’s advancing reasoning capabilities: auto
 
 “Claude allowed us to bring Chunk to market faster than we would have otherwise,” said Webster. “We’ve put autonomous maintenance, test optimization, and continuous improvement within reach of every developer by giving them an agent that picks up these tasks automatically. Issues that would sit in backlogs for months are now resolved automatically, and customers can stay in flow and focus on innovation rather than dealing with toil.”
 
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

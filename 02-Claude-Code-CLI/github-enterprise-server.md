@@ -2,8 +2,8 @@
 title: "Claude Code with GitHub Enterprise Server - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/github-enterprise-server"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-24T06:25:24Z"
-last_modified: "Mon, 23 Nov 2026 23:03:37 GMT"
+fetched_at: "2026-12-03T06:29:57Z"
+last_modified: "Thu, 03 Dec 2026 06:26:13 GMT"
 tags: ["claude-code", "enterprise", "git", "github"]
 ---
 
@@ -104,7 +104,7 @@ The manifest configures the GitHub App with the permissions and webhook events b
 | Checks | Read and write | Posting Code Review check runs |
 | Actions | Read | Reading CI status for auto-fix |
 | Commit statuses | Read | Reading CI status from providers that report commit statuses instead of check runs |
-| Repository hooks | Read and write | Creating a webhook on a plugin marketplace repository when **Sync automatically** is turned on for a marketplace in [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces) |
+| Repository hooks | Read and write | Creating a webhook on a plugin marketplace repository when the **Sync automatically** setting is turned on for a marketplace in [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces), or the **Marketplaces** page in the newer layout |
 | Metadata | Read | Required by GitHub for all apps |
 | Organization members | Read | Matching the Claude GitHub App on github.com, which uses it to check a connecting user’s organization role when linking an installation |
 
@@ -241,7 +241,7 @@ If reviews or Anthropic-hosted cloud sessions time out, your GHES instance may n
 
 ### [](#connection-test-passes-but-a-second-test-fails)Connection test passes but a second test fails
 
-The second test connects to your GHES instance the way Anthropic-hosted cloud sessions do. Find your message to see whether to check your firewall or try again:
+The second test connects to your GHES instance the way Anthropic-hosted cloud sessions do. Whether to check your firewall or try again depends on the message:
 
 - **`Connection test passed, but a second test failed.`**: if your instance is behind a firewall, allow all of Anthropic’s [outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses), because a connection test can pass even when your firewall blocks some of them. You can also try again in a few minutes.
 - **`Connection test passed, but a second test could not run.`**: try again in a few minutes.

@@ -2,8 +2,7 @@
 title: "Ramp Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ramp"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:39Z"
-last_modified: "Wed, 02 Dec 2026 06:16:49 GMT"
+fetched_at: "2026-12-03T06:31:45Z"
 tags: ["case-studies", "claude-code"]
 ---
 

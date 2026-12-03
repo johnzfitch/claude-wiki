@@ -2,7 +2,7 @@
 title: "Purchase and manage seats on Team plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12004354"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:25:50Z"
+fetched_at: "2026-12-03T06:30:48Z"
 tags: ["billing"]
 ---
 

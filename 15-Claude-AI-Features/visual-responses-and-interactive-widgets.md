@@ -2,7 +2,7 @@
 title: "Visual and interactive content | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13641943-visual-and-interactive-content"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:12Z"
+fetched_at: "2026-12-03T06:30:59Z"
 tags: ["claude-ai"]
 ---
 

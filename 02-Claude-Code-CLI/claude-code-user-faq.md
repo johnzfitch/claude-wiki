@@ -2,7 +2,7 @@
 title: "Claude Code user FAQ | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14554922-claude-code-user-faq"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:26:08Z"
+fetched_at: "2026-12-03T06:31:01Z"
 tags: ["claude-code"]
 ---
 
@@ -55,4 +55,4 @@ Five sections follow the arc of a developer’s first weeks: getting started, da
 
 [TABLE]
 
-Claude Code ships frequently. Verify version-specific details against **[code.claude.com/docs](code-home.md)** before distributing internally.
+Claude Code ships frequently. Verify version-specific details against **[code.claude.com/docs](../01-Getting-Started/overview.md)** before distributing internally.

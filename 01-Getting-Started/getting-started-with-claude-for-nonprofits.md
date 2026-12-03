@@ -2,7 +2,7 @@
 title: "Getting started with Claude for nonprofits · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12893767-getting-started-with-claude-for-nonprofits"
 category: "01-Getting-Started"
-fetched_at: "2026-12-02T06:25:58Z"
+fetched_at: "2026-12-03T06:30:53Z"
 tags: ["connectors", "getting-started"]
 ---
 
@@ -45,7 +45,7 @@ Explore the [use case library(opens in new tab)](https://support.claude.com/all?
 - Program design and evaluation
 - AI policy templates for your organization
 - Data visualization and reporting
-- Grant writing and donor communications
+- Grant planning and donor communications
 - Research and landscape analysis
 
 ## Frequently asked questions[](#frequently-asked-questions)

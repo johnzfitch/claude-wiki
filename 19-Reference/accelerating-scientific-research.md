@@ -2,7 +2,7 @@
 title: "How scientists use Claude to accelerate research \\ Anthropic"
 source_url: "https://www.anthropic.com/news/accelerating-scientific-research"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:26:38Z"
+fetched_at: "2026-12-03T06:31:22Z"
 tags: ["agents", "news-research", "search", "testing"]
 ---
 
@@ -16,6 +16,9 @@ tags: ["agents", "news-research", "search", "testing"]
 
 Published  
 Jan 15, 2026
+
+Team  
+[Science](https://www.anthropic.com/science)
 
 Topics  
 - [Life sciences](https://www.anthropic.com/search?topic=life-sciences)

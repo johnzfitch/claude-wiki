@@ -2,7 +2,7 @@
 title: "FutureHouse Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/futurehouse"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:51Z"
+fetched_at: "2026-12-03T06:31:34Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -85,6 +85,21 @@ FutureHouse is now expanding beyond literature analysis to create integrated sci
 This expansion requires advanced multimodal AI capabilities, especially for understanding scientific graphs and processing experimental data. FutureHouse plans to make their platform publicly accessible with usage limits for individual researchers, democratizing these powerful tools for scientists worldwide.
 
 “Just as AI has transformed software engineering productivity, these agents will fundamentally change how science is conducted,” concluded Skarlinski. “By automating routine information processing, we free scientists to focus on the creative aspects of research—designing novel experiments and advancing human knowledge.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

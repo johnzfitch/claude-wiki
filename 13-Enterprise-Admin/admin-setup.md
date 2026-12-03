@@ -2,8 +2,8 @@
 title: "Set up Claude Code for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/admin-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-01T06:25:37Z"
-last_modified: "Tue, 01 Dec 2026 04:42:53 GMT"
+fetched_at: "2026-12-03T06:29:39Z"
+last_modified: "Thu, 03 Dec 2026 06:22:59 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -82,7 +82,7 @@ If a WSL session starts on a device with Claude Desktop’s [`allowedWorkspaceFo
 
 ## [](#decide-what-to-enforce)Decide what to enforce
 
-Managed settings can lock down tools, sandbox execution, restrict MCP servers and plugin sources, and control which hooks run. Each row is a control surface with the setting keys that drive it.
+Managed settings can lock down tools, turn on sandboxing, restrict MCP servers and plugin sources, and control which hooks run. Each row is a control surface with the setting keys that drive it.
 
 | Control | What it does | Key settings |
 |:---|:---|:---|
@@ -174,7 +174,7 @@ To take an account off the allowed list and keep its link, select it under **All
 
 ## [](#set-up-usage-visibility)Set up usage visibility
 
-Choose monitoring based on what you need to report on. The dashboards, APIs, and spend controls differ between Claude for Teams or Enterprise plans and Claude Console organizations, so check the Availability column before you plan your reporting around a capability.
+Choose monitoring based on what you need to report on. The dashboards, APIs, and spend controls differ between Claude for Teams or Enterprise plans and Claude Console organizations. The following table shows what each monitoring capability gives you and where it’s available:
 
 | Capability | What you get | Availability | Where to start |
 |:---|:---|:---|:---|

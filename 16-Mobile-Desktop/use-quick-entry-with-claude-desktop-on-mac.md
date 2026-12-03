@@ -2,11 +2,13 @@
 title: "Use quick entry with Claude Desktop on Mac | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-02T06:25:06Z"
+fetched_at: "2026-12-03T06:29:04Z"
 tags: ["desktop"]
 ---
 
 # Use quick entry with Claude Desktop on Mac
+
+November 2, 2026
 
 
 Quick entry is a redesigned experience for Claude Desktop on Mac that lets you access Claude instantly from anywhere on your computer. With quick entry, you can start chats, capture screenshots, share application windows, and use voice dictation to interact with Claude without navigating away from your current task.

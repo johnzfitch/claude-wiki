@@ -1,14 +1,12 @@
 ---
 title: "What are artifacts and how do I use them? | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/17153992"
+source_url: "https://support.claude.com/en/articles/9487310"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:09Z"
+fetched_at: "2026-12-03T06:31:16Z"
 tags: ["claude-ai", "claude-code"]
 ---
 
 # What are artifacts and how do I use them?
-
-Updated today
 
 
 An **[artifact](https://claude.com/features/artifacts)** is anything Claude makes for you that you'd put in front of someone: a design, a deck, a document, a dashboard, or a small interactive tool. It opens beside your conversation, and you can edit it, come back to it, and share it with others. Ask for one in any conversation with Claude, including in Claude Code, or start from a template in the “Artifacts” tab.
@@ -45,7 +43,7 @@ Claude can make an artifact out of almost anything, including documents, code sn
 
 - **Claude on the web and Claude Desktop:** Create, edit, and share artifacts, and start from a template.
 
-- **Claude Code:** Publish session output as an artifact, or make designs and docs. See **[Artifacts in Claude Code](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_dca5623bec)** below.
+- **Claude Code:** Publish session output as an artifact, or make designs and docs. See **[Artifacts in Claude Code](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them#h_dca5623bec)** below.
 
 - **Claude for iOS and Claude for Android:** Ask for a design, deck, or doc in any chat, view the result in the **Artifacts** tab, and edit the artifact. To change sharing settings, use Claude on the web or Claude Desktop.
 
@@ -63,7 +61,7 @@ Templates are starting points for work you'll share with others. Ask for one in 
 
 - **Sheets (beta):** Spreadsheets Claude builds with you, with formulas across tabs, that you and Claude edit in the same cells. Learn more in **[Get started with Claude Sheets](https://support.claude.com/en/articles/18324300)**.
 
-- **Whiteboards (beta):** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](https://support.claude.com/en/articles/18324319)**.
+- **Whiteboards (beta):** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](get-started-with-claude-whiteboards-claude-help-center.md)**.
 
 - **Motion (beta):** Animated explainers, charts, and walkthroughs built from your content. Ask Claude to change any detail, like a word, a number, or the timing, and the rest stays as it was. Export the result as an MP4 video. Available on Team and Enterprise plans. Learn more in **Get started with Claude Motion**.
 
@@ -217,7 +215,7 @@ Artifacts can connect to the apps you've connected to Claude, so they can read f
 
 The first time an artifact needs a connected app, Claude shows which apps and tools it will use and asks you to approve them. You can turn individual tools off, and your choice carries over to later uses of that artifact. If your organization sets a tool to "Needs approval," you're asked each time an artifact uses it, unless "Always allow" is offered and you choose it.
 
-**Important:** Everyone connects their own apps, even when using a shared or published artifact. The exception is live sharing, which shows results from the connection of the editor who shared it. On Team and Enterprise plans, an owner can turn this off for your whole organization. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+**Important:** Everyone connects their own apps, even when using a shared or published artifact. The exception is live sharing, which shows results from the connection of the editor who shared it. On Team and Enterprise plans, an owner can turn this off for your whole organization. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ------------------------------------------------------------------------
 

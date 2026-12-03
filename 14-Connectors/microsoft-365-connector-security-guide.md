@@ -2,11 +2,13 @@
 title: "Microsoft 365 connector security guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide"
 category: "14-Connectors"
-fetched_at: "2026-12-02T06:25:58Z"
+fetched_at: "2026-12-03T06:30:52Z"
 tags: ["connectors", "security"]
 ---
 
 # Microsoft 365 connector security guide
+
+Updated today
 
 
 The Microsoft 365 connector is an **Anthropic-hosted integration** that enables Claude to securely access Microsoft 365 services (Outlook, SharePoint, OneDrive, Teams) through user-delegated permissions. Anthropic has completed Microsoft's publisher verification process, associating our verified Microsoft Partner Network account with these applications to confirm our organizational identity.
@@ -87,7 +89,7 @@ To stop members from connecting a work Microsoft 365 account to a Claude account
 
 - The Microsoft 365 Connector doesn’t see or store passwords.
 
-**7. Sensitivity labels (beta, Enterprise plans)**
+**7. Sensitivity labels (Enterprise plans)**
 
 Owners and Primary Owners can connect a Microsoft Entra tenant and choose Microsoft Purview sensitivity labels to block. The connector then checks SharePoint and OneDrive files, email, and email attachments before it gives Claude the content:
 

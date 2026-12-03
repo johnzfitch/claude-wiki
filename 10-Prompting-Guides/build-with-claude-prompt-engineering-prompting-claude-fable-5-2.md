@@ -2,7 +2,7 @@
 title: "Prompting Claude Fable 5.2 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2"
 category: "10-Prompting-Guides"
-fetched_at: "2026-11-26T06:25:56Z"
+fetched_at: "2026-12-03T06:30:26Z"
 tags: ["agents", "prompting", "subagents"]
 ---
 

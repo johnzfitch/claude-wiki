@@ -2,13 +2,11 @@
 title: "Use dictation on Claude Mobile | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-02T06:24:51Z"
+fetched_at: "2026-12-03T06:28:54Z"
 tags: ["desktop", "mobile"]
 ---
 
 # Use dictation on Claude Mobile
-
-Updated today
 
 
 Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.

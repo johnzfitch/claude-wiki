@@ -82,7 +82,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     ### Create a self-hosted environment
 
-    In the Claude Console, go to the [Environments](playground.md) page (`platform.claude.com/environments`), click **Create environment**, and under **Hosting** select **Self-hosted**.
+    In the Claude Console, go to the [Environments](settings-profile.md) page (`platform.claude.com/environments`), click **Create environment**, and under **Hosting** select **Self-hosted**.
 
     Or through the API:
 

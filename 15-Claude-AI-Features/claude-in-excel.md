@@ -2,8 +2,8 @@
 title: "Use Claude for Excel - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/12650343-claude-in-excel"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:54Z"
-last_modified: "Wed, 02 Dec 2026 04:47:09 GMT"
+fetched_at: "2026-12-03T06:30:52Z"
+last_modified: "Thu, 03 Dec 2026 03:41:32 GMT"
 tags: ["claude-ai", "connectors", "prompting", "skills"]
 ---
 
@@ -192,7 +192,7 @@ Inputs and outputs are deleted on the backend within 30 days of receipt or gener
 
 ## [](#sensitivity-labels)Sensitivity labels
 
-Your organization can block Microsoft Purview sensitivity labels in Claude. This feature is in beta on Enterprise plans. With blocking on, Claude does not work with a workbook that has a blocked label, and does not upload an attached file that has one. If Claude cannot read a workbook’s label, it does not work with the workbook either. See [Block documents and email by sensitivity label](https://support.claude.com/docs/office-agents/sensitivity-labels).
+Your organization can block Microsoft Purview sensitivity labels in Claude. This feature is available on Enterprise plans. With blocking on, Claude does not work with a workbook that has a blocked label, and does not upload an attached file that has one. If Claude cannot read a workbook’s label, it does not work with the workbook either. See [Block documents and email by sensitivity label](https://support.claude.com/docs/office-agents/sensitivity-labels).
 
 ## [](#current-limitations)Current limitations
 

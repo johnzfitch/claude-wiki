@@ -2,13 +2,13 @@
 title: "Security \\ Anthropic"
 source_url: "https://www.anthropic.com/news/security"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:26:41Z"
+fetched_at: "2026-12-03T06:31:23Z"
 tags: ["news-research", "security"]
 ---
 
 # Security
 
-15
+16
 
 ARTICLES
 
@@ -25,6 +25,14 @@ Title
 
 Description
 
+
+  ### Joint statement on transition to post-quantum cryptography
+
+  Dec 2, 2026
+
+  Dec 2, 2026
+
+  ### Joint statement on transition to post-quantum cryptography
 
   ### Introducing the Anthropic Cyber Mission
 

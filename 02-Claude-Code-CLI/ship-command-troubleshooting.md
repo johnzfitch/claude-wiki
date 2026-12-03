@@ -2,8 +2,8 @@
 title: "Troubleshoot /ship and /steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/ship-command-troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:28Z"
-last_modified: "Wed, 02 Dec 2026 06:23:17 GMT"
+fetched_at: "2026-12-03T06:30:10Z"
+last_modified: "Thu, 03 Dec 2026 06:23:24 GMT"
 tags: ["claude-code"]
 ---
 
@@ -45,7 +45,7 @@ Look up a message or a symptom from `/ship` or `/steward`: a missing command, no
 
 Copy pageCopy page
 
-[`/ship`](ship-command.md) is a Claude Code command that opens a GitHub pull request for your change and has Claude review it. Claude then keeps working on the pull request from your session. This ongoing work is called a watch. `/steward` starts a watch on a pull request that’s already open. Find what happened in the first column, or search for words from the message that Claude Code printed:
+[`/ship`](ship-command.md) is a Claude Code command that opens a GitHub pull request for your change and has Claude review it. Claude then keeps working on the pull request from your session. This ongoing work is called a watch. `/steward` starts a watch on a pull request that’s already open. To find a message that Claude Code printed, search this page for its words. The following table lists problems with `/ship` and `/steward` and the section that covers each:
 
 | What happened | Go to |
 |:---|:---|
@@ -78,7 +78,7 @@ If you see `Skill "ship-local" is disabled via skillOverrides`, or the same mess
 
 ### [](#/ship-or-/steward-printed-a-message-and-didn’t-start)/ship or /steward printed a message and didn’t start
 
-Find the opening words of the message:
+This table lists messages that `/ship` or `/steward` prints without starting, by their opening words, and what to do:
 
 | Message | What to do |
 |:---|:---|
@@ -159,7 +159,7 @@ Check the pull request and your checkout first:
 |:---|:---|
 | On GitHub, the branch has no pull request, and `/steward` doesn’t open one | See [/ship committed or pushed nothing](#%2Fship-committed-or-pushed-nothing) |
 | The pull request’s branch isn’t checked out in this session | Check it out |
-| The pull request carries one of [PR Steward](pr-steward.md)’s labels, such as `claude-pr-steward-watching` | To take over, remove the label and pull the branch, as Claude’s message says |
+| The pull request has a [PR Steward](pr-steward.md) label, such as `claude-pr-steward-watching` | To take over the pull request, [stop PR Steward](pr-steward-pull-requests.md#start-or-stop-pr-steward-on-one-pull-request) and pull the branch |
 
 ### [](#a-session-setting-blocks-a-watch)A session setting blocks a watch
 
@@ -195,7 +195,7 @@ In these cases, `/ship` can still review your change:
 
 ## [](#a-watch-stopped)A watch stopped
 
-A watch is Claude’s ongoing work on your pull request, which starts after `/ship`’s review or when you type `/steward`. After one ends, look for a line that starts `Stopped watching`, which gives the reason. To start the watch again, type the command that the line gives, if it gives one. To check whether a watch is still running, type [`/tasks`](ship-command.md#check-whether-a-watch-is-running) at the Claude Code prompt while Claude is idle. Find the words that follow “because” in that line:
+A watch is Claude’s ongoing work on your pull request, which starts after `/ship`’s review or when you type `/steward`. After one ends, look for a line that starts `Stopped watching`, which gives the reason. To start the watch again, type the command that the line gives, if it gives one. To check whether a watch is still running, type [`/tasks`](ship-command.md#check-whether-a-watch-is-running) at the Claude Code prompt while Claude is idle. Each reason in this table can follow “because” in the `Stopped watching` line:
 
 | Reason | What happened |
 |:---|:---|
@@ -218,7 +218,7 @@ Where a row gives two wordings, the second is the one from before v2.1.331. `Not
 
 ### [](#a-file-that-the-watch-relies-on-changed)A file that the watch relies on changed
 
-A watch ends when something changes a file that `gh`, `git`, or `/steward` relies on. Files such as these count:
+When something changes a file that `gh`, `git`, or `/steward` relies on, your watch ends. Check files such as these for changes:
 
 - **Git’s settings**: `git push -u`, `git branch -u`, and `git remote add` change them. An editor such as VS Code can also add a setting to `.git/config` when it opens the repository or you switch back to it
 - **`.claude/settings.local.json`**: Claude Code writes it when you answer a permission prompt with “Yes, and don’t ask again”

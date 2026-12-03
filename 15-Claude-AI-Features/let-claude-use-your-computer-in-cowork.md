@@ -2,7 +2,7 @@
 title: "Let Claude use your computer in Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:02Z"
+fetched_at: "2026-12-03T06:31:00Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -19,7 +19,7 @@ On some Pro, Max, and Ultra accounts, the **Enable computer use** toggle is alre
 
 This capability comes with risks—review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-cowork-safely)** before using it.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

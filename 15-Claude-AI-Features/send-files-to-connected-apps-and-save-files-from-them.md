@@ -2,7 +2,7 @@
 title: "Send files to connected apps and save files from them | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:19Z"
+fetched_at: "2026-12-03T06:29:21Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Plugins API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/plugins-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-26T06:25:57Z"
+fetched_at: "2026-12-03T06:30:33Z"
 tags: ["api", "plugins"]
 ---
 
@@ -31,13 +31,11 @@ For plugin *usage* reporting (which plugins and skills members use, and how ofte
 
 
 
-**Scoped Admin API key required**
+**Enterprise Admin API key required**
 
-These endpoints require an Admin API key with the `read:plugins` scope (for `GET` endpoints, including archive downloads) or the `write:plugins` scope (for `POST` and `DELETE` endpoints, except marketplace validation, which either scope allows); [Scopes](#scopes) has the details, including two other read scopes that also work. See [Create an Admin API key](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization) for where your primary owner creates one. Pass the key in the `x-api-key` header on every request, together with the [`anthropic-version`](../Endpoints/versioning.md) header and the beta header shown in the following note.
+These endpoints require an Enterprise Admin API key. `GET` endpoints accept the `read:plugins` scope, and `POST` and `DELETE` endpoints accept the `write:plugins` scope. Some endpoints also accept other scopes: see [Scopes](#scopes).
 
-
-
-The Plugins API is in **beta** and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The Plugins API is in **beta** and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations or to organizations with HIPAA readiness enabled.
 
 Every request must include the [beta header](../Endpoints/beta-headers.md) `anthropic-beta: ce-plugins-2026-09-01` (the SDK and the `ant` CLI send it for you). A request without it returns `404`, exactly as if the endpoint did not exist.
 
@@ -54,8 +52,8 @@ Members and administrators can add plugins in claude.ai, so the inventory might 
 ## Prerequisites
 
 - Your organization must be on a Claude Enterprise plan.
-- Your primary owner creates an Admin API key with the `read:plugins` scope, the `write:plugins` scope, or both in [claude.ai \> Organization settings \> API](https://claude.ai/admin-settings/api-access). See [Create a key for a Claude Enterprise organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization).
-- Every request carries three headers: `x-api-key`, `anthropic-version: 2026-10-21`, and `anthropic-beta: ce-plugins-2026-09-01`.
+- Your primary owner creates an Enterprise Admin API key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** \> **API**). See [Create a key for a Claude Enterprise organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization). The key needs the `read:plugins` scope, the `write:plugins` scope, or both. Two other scopes also allow reads: see [Scopes](#scopes).
+- Every cURL request carries the `x-api-key`, `anthropic-version: 2026-10-21`, and `anthropic-beta: ce-plugins-2026-09-01` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](../Endpoints/versioning.md).
 
 In Python, TypeScript, C#, Go, Java, PHP, and Ruby, the SDK exposes these endpoints under `client.beta.organization`, and the [`ant` CLI](cli-sdks-libraries-cli-quickstart.md) under `ant beta:organization`; they send the `anthropic-version` and `anthropic-beta` headers for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where an SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](#pagination)).
 
@@ -154,7 +152,11 @@ Each of these read scopes can download the files of plugins in members’ person
 
 ### Reading another organization under the same parent
 
-`read:plugins` and `write:plugins` keys read and write only the organization they were created in. Some companies have several Claude organizations linked under one parent organization. A `read:org_audit` or `read:compliance_org_data` [key created for all linked organizations](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization) can also read any linked organization that has access to this API. To read one, pass its ID in the `organization_id` query parameter on any `GET` endpoint on this page. The ID is the organization UUID shown in claude.ai’s settings (its `org_`-prefixed form is accepted too). Without the parameter, the key reads the organization it was created in. A key with no organization of its own must always pass `organization_id`. A `404` means the named organization is not under the key’s parent or the API is not available to it; a value that is not a UUID or `org_` ID returns `400`. Any other key that names an organization other than its own gets `404`. Writes do not accept `organization_id`.
+`read:plugins` and `write:plugins` keys read and write only the organization they were created in. Some companies have several Claude organizations linked under one parent organization. A `read:org_audit` or `read:compliance_org_data` key created for all linked organizations can also read any linked organization that has access to this API. To create such a key, see [Key access](manage-claude-admin-api-keys.md#key-access) on the Admin API keys and tokens page.
+
+To read a linked organization, pass its ID in the `organization_id` query parameter on any `GET` endpoint on this page. The ID is the organization UUID shown in claude.ai’s settings (its `org_`-prefixed form is accepted too). Without the parameter, the key reads the organization it was created in. A key with no organization of its own must always pass `organization_id`. Writes do not accept `organization_id`.
+
+A `404` means the named organization is not under the key’s parent or the API is not available to it. A key that can’t read linked organizations also gets `404` if it names an organization other than its own. A value that is not a UUID or `org_` ID returns `400`.
 
 ## Key concepts
 
@@ -1681,7 +1683,7 @@ Restoring the key clears all of these.
 
 ## See also
 
-[Create an Admin API key](manage-claude-admin-api-keys.md)
+[Admin API keys and tokens](manage-claude-admin-api-keys.md)
 
 Where your primary owner creates a scoped key.
 

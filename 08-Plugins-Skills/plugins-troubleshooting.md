@@ -2,8 +2,8 @@
 title: "Troubleshoot plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/troubleshooting"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-25T06:25:08Z"
-last_modified: "Wed, 25 Nov 2026 06:20:30 GMT"
+fetched_at: "2026-12-03T06:30:05Z"
+last_modified: "Thu, 03 Dec 2026 06:23:08 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -70,7 +70,7 @@ Back to top
   - [A plugin installed from a git repository shows version unknown](#a-plugin-installed-from-a-git-repository-shows-version-unknown)
   - [Couldn't load hooks from \<path\> and hooks that don’t fire](#failed-to-load-hooks-from-and-hooks-that-dont-fire)
   - [Hooks fail to load](#hooks-fail-to-load)
-  - [hook error notices in the transcript](#hook-error-notices-in-the-transcript)
+  - [hook failed notices in the transcript](#hook-error-notices-in-the-transcript)
   - [A plugin hook blocks a tool call or prompt](#a-plugin-hook-blocks-a-tool-call-or-prompt)
   - [Hook loads but never fires](#hook-loads-but-never-fires)
   - [Plugin directory does not exist: \<path\>](#plugin-directory-does-not-exist)
@@ -592,7 +592,7 @@ On Windows, when another program holds the installed copy itself, the message in
 A plugin that declares dependencies can fail to install, or install and stay disabled, when a dependency can’t be satisfied. Most messages reach you at install time or at load time:
 
 - **During install**: the refusal comes back as the install’s error message
-- **When the plugin loads**: the `/plugin` **Errors** tab shows the problem, and Claude Code keeps the affected plugin disabled until you resolve it
+- **When the plugin loads**: the `/plugin` **Errors** tab shows the problem
 
 The table lists common messages and their fixes. It quotes load-time messages as `claude plugin list` prints them. To declare dependencies as an author, see [Plugin dependencies](plugins-dependencies.md).
 
@@ -795,7 +795,7 @@ If the block still shows `unknown` after the rerun, see [Get more help](../02-Cl
 
 ### [](#failed-to-load-hooks-from-and-hooks-that-dont-fire)`Couldn't load hooks from <path>` and hooks that don’t fire
 
-A plugin’s hooks don’t run, or one blocks an action. Either the **Errors** tab shows a load failure for them, the hooks load and you see `<Event> hook error` notices or a blocking error in the transcript, or a hook loads without error and never fires.
+A plugin’s hooks don’t run, or one blocks an action. Either the **Errors** tab shows a load failure for them, or the hooks load and you see `<hook name> hook failed` notices or a blocking error in the transcript. A hook can also load without error and not fire.
 
 #### [](#hooks-fail-to-load)Hooks fail to load
 
@@ -805,12 +805,15 @@ The **Errors** tab or `claude plugin list` shows messages such as these:
 - **`hooks path not found: <path>`** or **`Path not found: <path> (hooks)`**: no file exists at `<path>`. Fix the path or add the file
 - **`hooks path escapes plugin directory: <path>`**: see [Path escapes plugin directory](../02-Claude-Code-CLI/errors.md#path-escapes-plugin-directory)
 
-#### [](#hook-error-notices-in-the-transcript)`hook error` notices in the transcript
+#### [](#hook-error-notices-in-the-transcript)`hook failed` notices in the transcript
 
-A notice of the form `... hook error: Failed with non-blocking status code: <stderr>` means the hook’s command failed. For example, `Stop hook error: Failed with non-blocking status code: /bin/sh: node: command not found` means the shell Claude Code spawned couldn’t find `node`. Install it, or make sure it’s on the `PATH` of the terminal you start `claude` from. If the stderr shows the plugin’s path cut off at a space, the hook’s shell-form command uses `${CLAUDE_PLUGIN_ROOT}` outside quotes and the install path contains a space. Wrap the variable in double quotes or use [exec form](../07-Hooks/hooks.md#exec-form-and-shell-form). To find the unquoted variable, run `claude plugin validate` on the plugin’s directory and look for its [quoting warning](plugins-reference.md#quoting-and-path-separators).
+To see what went wrong, read the stderr under a `<hook name> hook failed` notice or after `hook error: Failed with non-blocking status code:`. The following errors each have their own fix:
 
-- If the notice reads `Failed to run: Plugin directory does not exist: <path>`, see [`Plugin directory does not exist`](#plugin-directory-does-not-exist).
-- For any other error, capture the full stderr with [debug logging](../07-Hooks/hooks.md#debug-hooks).
+- **`/bin/sh: node: command not found`**: install Node.js or add it to the `PATH` of the terminal you start `claude` from
+- **The plugin’s path cut off at a space**: wrap the `${CLAUDE_PLUGIN_ROOT}` variable in double quotes in the hook’s shell-form command, or use [exec form](../07-Hooks/hooks.md#exec-form-and-shell-form). To find the unquoted variable, run `claude plugin validate` on the plugin’s directory and look for its [quoting warning](plugins-reference.md#quoting-and-path-separators)
+- **`Failed to run: Plugin directory does not exist: <path>`**: see [`Plugin directory does not exist`](#plugin-directory-does-not-exist)
+
+For any other error, capture the full stderr with [debug logging](../07-Hooks/hooks.md#debug-hooks).
 
 #### [](#a-plugin-hook-blocks-a-tool-call-or-prompt)A plugin hook blocks a tool call or prompt
 
@@ -858,7 +861,7 @@ A plugin bundles an MCP server, and the **Errors** tab shows `Invalid MCP server
 
 #### [](#invalid-mcp-server-config-for-%3Cserver%3E-%3Cerror%3E)`Invalid MCP server config for "<server>": <error>`
 
-The server’s configuration passes the schema check, but Claude Code can’t resolve it for this session. The text after the colon names the cause and decides the fix:
+What you fix depends on the error after the server name, for example:
 
 - **`Missing environment variables: <names>`**: set those variables in the shell you start Claude Code from, then start a new session
 - **`URL is unset or invalid`**: a `${user_config.*}` option that the URL uses isn’t set. Run `/plugin configure <plugin>` to set it
@@ -874,7 +877,7 @@ Run `/mcp` to see the server’s status. When the server is healthy, `/mcp` list
 
 When a connection to a [plugin’s stdio server](../06-MCP-Tools/General/mcp.md#plugin-provided-mcp-servers) failed less than 15 minutes before you ran `claude --debug`, Claude Code [doesn’t start the server](../02-Claude-Code-CLI/errors.md#skipping-connection-recent-failure-cached). In the new session, select **Reconnect** from the server’s menu in `/mcp` to start it, then open the log.
 
-A server entry in `.mcp.json` that fails the schema doesn’t appear in the **Errors** tab. Claude Code drops that server and records `Invalid MCP server config for <server> in <path>` only in that debug log. To find the entry without loading the plugin, run `claude plugin validate` in your shell on the plugin directory, which reports it as an error. Before v2.1.281, `claude plugin validate` didn’t check `.mcp.json`.
+If a server entry in the plugin’s `.mcp.json` fails the schema, Claude Code drops that server and records `Invalid MCP server config for <server> in <path>` in the debug log. To find the entry without loading the plugin, run `claude plugin validate` in your shell on the plugin directory, which reports it as an error. Before v2.1.281, `claude plugin validate` didn’t check `.mcp.json`.
 
 #### [](#server-works-with-plugin-dir-but-fails-after-install)Server works with `--plugin-dir` but fails after install
 

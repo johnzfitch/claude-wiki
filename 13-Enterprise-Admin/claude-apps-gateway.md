@@ -2,8 +2,8 @@
 title: "Claude apps gateway for Amazon Bedrock, Claude Platform on AWS, Google Cloud, and Microsoft Foundry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-29T06:23:08Z"
-last_modified: "Sun, 29 Nov 2026 02:16:55 GMT"
+fetched_at: "2026-12-03T06:29:48Z"
+last_modified: "Thu, 03 Dec 2026 06:22:56 GMT"
 tags: ["bedrock", "claude-code", "enterprise"]
 ---
 
@@ -406,7 +406,7 @@ An OS policy, such as an HKLM registry policy or a managed-preferences plist, ou
 Setting one lock doesn’t restrict the others; each key is documented in the [settings reference](../02-Claude-Code-CLI/settings-reference.md#all-settings). From an admin source below the winner, the two sandbox locks still apply, and `allowManagedPermissionRulesOnly` still blocks parent-supplied allow rules and `additionalDirectories`. On Claude Code v2.1.273 or later, the MCP server lock also applies from a source below the winner, and while it is on, the managed `allowedMcpServers` list comes from the highest-priority admin source that sets one. The hooks lock and `allowManagedPermissionRulesOnly`’s effect on the developer’s own rules need the winning source by default; under the `managedSourcesBehavior` merge opt-in in [how Claude Code combines managed sources](managed-settings.md#how-claude-code-combines-managed-sources), Claude Code applies the strictest value any source sets for every lock. On [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper) fleets, Claude Code reads the locks from the helper’s output alone. Each lock makes Claude Code ignore the developer’s own entries for that setting, so include your organization’s allowlists next to the locks:
 
 - **Network domains**: locking with an empty managed domain list blocks all sandboxed outbound traffic.
-- **MCP servers**: locking with no `allowedMcpServers` in any admin source or in the parent-supplied settings loads every server that `deniedMcpServers` doesn’t block.
+- **MCP servers**: the lock blocks servers only when a managed source or the parent-supplied settings include an `allowedMcpServers` list.
 - **Read paths**: `allowRead` entries only re-allow paths inside `denyRead` regions, so pair them with a managed `denyRead`.
 
 #### [](#settings-the-locks-don’t-cover)Settings the locks don’t cover

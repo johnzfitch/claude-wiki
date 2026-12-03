@@ -2,8 +2,8 @@
 title: "Connect to external tools with MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/mcp"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-02T06:25:00Z"
-last_modified: "Wed, 02 Dec 2026 05:54:48 GMT"
+fetched_at: "2026-12-03T06:29:49Z"
+last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
 tags: ["agents", "authentication", "claude-code", "mcp", "sdk", "search"]
 ---
 
@@ -60,7 +60,7 @@ This page covers MCP configuration for the Agent SDK. To add MCP servers to the 
 
 ## [](#quickstart)Quickstart
 
-This example connects to the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
+This example connects to the [Claude Code documentation](../01-Getting-Started/overview.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
 
 TypeScript
 
@@ -122,7 +122,7 @@ You can configure MCP servers in code when calling `query()`, or in a `.mcp.json
 
 ### [](#add-a-server-in-code)Add a server in code
 
-Pass MCP servers directly in the `mcpServers` option. This example starts a local filesystem MCP server for `/Users/me/projects`. Replace that path with a directory on your machine:
+Pass MCP servers directly in the `mcpServers` option. The example below starts a local filesystem MCP server. The path in `args` has to exist for the server to start. Replace `/Users/me/projects` with your session’s [working directory](agent-sdk-configuration.md#set-the-working-directory):
 
 TypeScript
 
@@ -194,20 +194,19 @@ Create a `.mcp.json` file at your project root. The file is picked up when the `
 
 ## [](#connection-timing)Connection timing
 
-Claude Code starts connecting your MCP servers when the session starts, and sends the [init message](#error-handling) once the first-turn wait, if any, ends. How long the first turn waits for a server depends on where you configured it. If you set `permissionPromptToolName`, the first turn always waits for that tool’s server, up to `MCP_TIMEOUT`, wherever you configured it. For a server in `options.mcpServers`, find its type in the first column to see how long the first turn waits for it.
+Your MCP servers start connecting when the session starts, and the first turn waits for some of them so Claude can use their tools right away. The following table shows how long the first turn waits for servers from `options.mcpServers`, plugins, and settings files:
 
-| Server type | Delays the first turn? | First-turn wait timeout |
-|:---|:---|:---|
-| stdio server, or HTTP/SSE server without a cached tool list | Yes, until it connects | [`MCP_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md), 30 seconds by default; the connection fails at that deadline |
-| Remote server with a cached tool list, saved by Claude Code from a previous connection | No; the cached tools are available from the first turn | None; connects on its first tool call, and that deferred connect has its own timeout |
-| In-process [SDK server](#sdk-mcp-servers) | Yes, until it connects and lists its tools | [`MCP_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md), 30 seconds by default, per connect attempt; the connection fails at that deadline |
+| Server | How long the first turn waits |
+|:---|:---|
+| HTTP or SSE server with a [cached tool list](../06-MCP-Tools/General/mcp.md#server-status-detail) | No wait. The first turn starts with the cached tools, and the server connects on its first tool call |
+| Any other server that provides your [`permissionPromptToolName`](agent-sdk-typescript.md#options) tool | Up to the [`MCP_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md) value, 30 seconds by default |
+| Any other stdio, HTTP, or SSE server in `options.mcpServers` | Until the server connects or fails. The connection [times out](#connection-timeouts) after `MCP_TIMEOUT` |
+| In-process [SDK server](#sdk-mcp-servers) in `options.mcpServers` | Until the server connects and lists its tools. Each connect attempt times out after `MCP_TIMEOUT` |
+| Any other server from a plugin or a [settings file](#from-a-config-file) such as `.mcp.json`, when `options.mcpServers` has a stdio, HTTP, or SSE server | Up to `MCP_TIMEOUT` |
+| Any other server from a plugin or a settings file, when you turn [tool search](agent-sdk-tool-search.md#configure-tool-search) off, your model lacks it, or you set `ANTHROPIC_BASE_URL` to a [gateway](../06-MCP-Tools/General/mcp.md#tool-search-through-a-gateway) and leave `ENABLE_TOOL_SEARCH` unset | Up to 2 seconds |
+| Any other server from a plugin or a settings file | Up to 2 seconds for a [named server](#named-servers) or one that sets [`alwaysLoad: true`](#make-startup-wait-for-servers), and no wait for other servers |
 
-A server has a cached tool list only when the [MCP discovery cache](../06-MCP-Tools/General/mcp.md#server-status-detail) is on. Servers from [settings files](#from-a-config-file) such as `.mcp.json`, or from plugins, often still show `pending` in the init message. How long the first turn waits for them depends on `options.mcpServers` and tool search:
-
-- **`options.mcpServers` includes a stdio, HTTP, or SSE server**: the first turn waits for the pending settings-file and plugin servers too, up to `MCP_TIMEOUT`.
-- **Otherwise, when `ANTHROPIC_BASE_URL` points to a [gateway](../06-MCP-Tools/General/mcp.md#tool-search-through-a-gateway) and [`ENABLE_TOOL_SEARCH`](../06-MCP-Tools/General/mcp.md#configure-tool-search) is unset**: the first turn waits up to 2 seconds for every pending settings-file and plugin server.
-- **Otherwise, with [tool search](agent-sdk-tool-search.md) on, which is the default**: the first turn waits up to 2 seconds, and only for pending servers that set [`alwaysLoad: true`](../06-MCP-Tools/General/mcp.md#exempt-a-server-from-deferral) or that you [named](#named-servers). The rest keep connecting in the background, and Claude [reaches their tools](../06-MCP-Tools/General/mcp.md#tool-availability) once they connect.
-- **Otherwise, with tool search off**: the first turn waits up to 2 seconds for every pending settings-file and plugin server. Tool search is off when your [`ENABLE_TOOL_SEARCH` value or model](agent-sdk-tool-search.md#configure-tool-search) turns it off, or when you exclude the `ToolSearch` tool, for example through `disallowedTools`.
+A server that’s still connecting when the first turn starts shows a `pending` status in the [init message](#error-handling). It keeps connecting in the background, and Claude can [use the server’s tools](../06-MCP-Tools/General/mcp.md#tool-availability) once it connects.
 
 ### [](#named-servers)Named servers
 
@@ -215,13 +214,11 @@ You name a server by listing any of its tools, such as `mcp__github__list_issues
 
 ### [](#set-the-first-turn-wait-yourself)Set the first-turn wait yourself
 
-To choose the first-turn wait yourself, set `CLAUDE_CODE_MCP_STARTUP_WAIT_MS` in the [`env` option](agent-sdk-configuration.md#set-environment-variables), for example `CLAUDE_CODE_MCP_STARTUP_WAIT_MS: "5000"`. The first turn then waits up to that many milliseconds for pending settings-file and plugin servers, whether or not tool search is on. The same limit replaces the `MCP_TIMEOUT` wait for the stdio, HTTP, and SSE servers in `options.mcpServers`. Three waits apply whatever value you set, including `0`:
+To lengthen or shorten the first-turn wait, set the `CLAUDE_CODE_MCP_STARTUP_WAIT_MS` environment variable in the [`env` option](agent-sdk-configuration.md#set-environment-variables), for example `CLAUDE_CODE_MCP_STARTUP_WAIT_MS: "5000"`. Requires Claude Code v2.1.274 or later. The first turn then waits up to that many milliseconds for stdio, HTTP, and SSE servers that are still connecting, wherever you configured them. Set the variable to `0` to skip that wait. Three waits apply whatever value you set, including `0`:
 
 - **A `permissionPromptToolName` server**: up to `MCP_TIMEOUT`.
 - **An in-process [SDK server](#sdk-mcp-servers)**: up to `MCP_TIMEOUT` per connect attempt.
 - **A still-connecting [named server](#named-servers)**: at least up to 2 seconds, so a value below `2000` doesn’t shorten its wait.
-
-Set the variable to `0` to skip the wait for every other server. Servers still pending when the wait ends keep connecting in the background. `CLAUDE_CODE_MCP_STARTUP_WAIT_MS` requires Claude Code v2.1.274 or later.
 
 ### [](#make-startup-wait-for-servers)Make startup wait for servers
 

@@ -2,8 +2,8 @@
 title: "Troubleshoot a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/troubleshoot"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-02T06:24:40Z"
-last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
+fetched_at: "2026-12-03T06:28:33Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["claude-code", "cli", "plugins"]
 ---
 
@@ -40,7 +40,6 @@ Back to top
   - [mods that run in the hooks worker are off for this session](#mods-that-run-in-the-hooks-worker-are-off-for-this-session)
 - [A tool call is denied](#a-tool-call-is-denied)
   - [a hook changed this call's input after the model wrote it](#a-hook-changed-this-calls-input-after-the-model-wrote-it)
-  - [A message about the deny rules in your settings](#a-message-about-the-deny-rules-in-your-settings)
 - [A toast appears after a turn is stopped](#a-toast-appears-after-a-turn-is-stopped)
   - [stopped · type a message to continue](#stopped-type-a-message-to-continue)
 - [A drawing doesn’t appear or respond](#a-drawing-doesn%E2%80%99t-appear-or-respond)
@@ -109,11 +108,11 @@ See [which version to use and how to check yours](plugins-mods-overview.md#turn-
 
 ### [](#the-mods-active-line-doesn’t-name-the-mod)The `mods active` line doesn’t name the mod
 
-Nothing the mod adds appears, and the [`mods active` line](plugins-mods-overview.md#see-which-mods-a-session-loaded) in `/plugin` doesn’t name it. The hooks module didn’t load. When Claude Code refused it, the debug log has a line that starts with `hooks module`, the mod’s name, and `not loaded:`, as in `hooks module first-mod@inline not loaded: disableAllHooks in managed settings` for a mod loaded with `--plugin-dir`. Read the reason after the colon. The [refusal messages](#refusal-messages) section lists each one. If the log has no such line, work through the other entries in this group. Some settings stop a mod and leave the rest of its plugin working. [Turn mods on or off](plugins-mods-overview.md#turn-mods-on-or-off) names them.
+Nothing the mod adds appears, and the [`mods active` line](plugins-mods-overview.md#see-which-mods-a-session-loaded) in `/plugin` doesn’t name it. The hooks module didn’t load. When Claude Code refused it, the debug log has a line that starts with `hooks module`, the mod’s name, and `not loaded:`, as in `hooks module first-mod@inline not loaded: disableAllHooks in managed settings` for a mod loaded with `--plugin-dir`. In the debug log, find the text that follows `not loaded:` and look it up in [Refusal messages](#refusal-messages). If the debug log has no `not loaded:` line for your mod, work through the other entries under [The mod doesn’t load](#the-mod-doesn%E2%80%99t-load). Some settings stop a mod and leave the rest of its plugin working. [Turn mods on or off](plugins-mods-overview.md#turn-mods-on-or-off) names them.
 
 ### [](#a-claude-p-run-prints-hooks-module-not-loaded)A `claude -p` run prints `hooks module not loaded`
 
-The line starts with the mod’s name and goes to stderr. The hooks module was refused. A non-interactive run has no transcript, so the message goes to stderr. Read the reason after the colon. The [refusal messages](#refusal-messages) section lists each one.
+The line starts with the mod’s name and goes to stderr. The hooks module was refused. A non-interactive run has no transcript, so the message goes to stderr. Find the text that follows `not loaded:` in the message and look it up in [Refusal messages](#refusal-messages).
 
 ### [](#refusal-messages)Refusal messages
 
@@ -136,7 +135,7 @@ Where the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) l
 | Message contains | What it means | Where it appears |
 |:---|:---|:---|
 | `mods are limited to your organization's by policy (allowManagedModsOnly)` | Your organization allows only [its own mods](plugins-mods-admin.md#install-your-organizations-mods), so yours was refused | The debug log, and the transcript in a [session that hot-reloads a plugin directory](#find-out-why-a-mod-does-nothing) |
-| `tried to lift` or `tried to reword`, such as `tried to lift a deny rule in your settings` | A hook in your mod, such as [`tool.check`](plugins-mods-events.md#approve-or-refuse-a-tool-call-before-the-user-is-asked), tried to loosen or reword the decision the message names. That decision stands. Return what `await next(e)` gives you, or a stricter decision. | The transcript and the debug log. In a `claude -p` run, the debug log. |
+| `(allowModsToOverrideDenyRules)` | A hook in your mod, such as [`tool.check`](plugins-mods-events.md#approve-or-refuse-a-tool-call-before-the-user-is-asked), tried to loosen or reword the decision the message names. That decision stands. Return what `await next(e)` gives you, or a stricter decision. | The transcript and the debug log. In a `claude -p` run, the debug log. |
 | `the rules and hooks in your settings could not be checked for this call, so it is refused` | The guard failed while checking a call that a mod approved, so it refused the call | The reason Claude reads for the denied call |
 | `is not for plugins outside policy to change` | Your mod tried to change an environment variable the guard refuses. Remove that `$.env.set` call. | The error `$.env.set` throws |
 | `would be named as a tool of one of the organization's servers` | One cause is a plugin name that matches one of your organization’s MCP server or plugin names. Rename the plugin and update hooks that match the tool’s old [full name](plugins-mods-api.md#add-a-tool). If the error stays, ask an administrator whether [`managed-mcp.json`](../06-MCP-Tools/General/managed-mcp.md#deploy-managed-mcp-json) is readable and valid. | The error `$.tool.register` throws |
@@ -250,10 +249,6 @@ In auto mode, a denied tool call gives this reason. A hook changed the tool call
 
 In [some interactive terminal sessions and VS Code sessions](../07-Hooks/hooks.md#pretooluse-updatedinput-in-auto-mode), the same denial gives the reason `a hook changed this call's input after auto mode reviewed it`. The repeated call there carries the mod’s first change, and a `tool.call` hook still runs on it, but a further change is dropped. You don’t need to change your mod unless Claude tells you in its reply that [auto mode couldn’t check the call](../02-Claude-Code-CLI/errors.md#hook-changed-input-after-review).
 
-### [](#a-message-about-the-deny-rules-in-your-settings)A message about the deny rules in your settings
-
-`tried to lift a deny rule in your settings` and `the rules and hooks in your settings could not be checked for this call, so it is refused` both come from the built-in guard. Look them up in [Messages from the built-in guard](#messages-from-the-built-in-guard).
-
 ## [](#a-toast-appears-after-a-turn-is-stopped)A toast appears after a turn is stopped
 
 ### [](#stopped-type-a-message-to-continue)`stopped · type a message to continue`
@@ -299,7 +294,7 @@ Despite that ending, the rows that fit still draw. Before v2.1.307, a `refused:`
 
 ### [](#needs-a-key)`needs a key`, `is drawn twice`, or `key each once`
 
-An element in the tree your `ui.render` hook returns has no valid [`key`](plugins-mods-interface.md#which-controls-need-a-key), or two elements share one. Find the message you got:
+An element in the tree your `ui.render` hook returns has no valid [`key`](plugins-mods-interface.md#which-controls-need-a-key), or two elements share one. The following messages each have a fix:
 
 - **`<Input> needs a key` or `<Select> needs a key`**: the element has no `key` prop, or its `key` is empty or isn’t a string, as in `key: 3`. Give it a non-empty string as its `key`.
 - **`<Button> needs a key`**: give the button a non-empty string as its `key`

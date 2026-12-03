@@ -2,7 +2,7 @@
 title: "Getting started with Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12997377-getting-started-with-claude-ai"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:56Z"
+fetched_at: "2026-12-03T06:30:54Z"
 tags: ["claude-ai", "prompting"]
 ---
 
@@ -51,7 +51,7 @@ The work product itself, made in the conversation and opened beside the chat. Se
 - **Claude Motion:** an animated explainer, chart or product walkthrough you can download as an MP4 file. In beta on Team and Enterprise plans.
 - **Interactive artifacts:** ask for a planner, a calculator or a small tool and Claude builds it to use right there.
 
-Ask Claude to change any of them, or edit a design, deck, doc, sheet, board or dashboard directly. You can share them with your team, and you'll find them again in the Artifacts tab in the sidebar. On an Enterprise plan, an organization Owner chooses which of these are on. [More on artifacts(opens in new tab)](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md).
+Ask Claude to change any of them, or edit a design, deck, doc, sheet, board or dashboard directly. You can share them with your team, and you'll find them again in the Artifacts tab in the sidebar. On an Enterprise plan, an organization Owner chooses which of these are on. [More on artifacts(opens in new tab)](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them).
 
 ### Files[](#files)
 
@@ -81,7 +81,7 @@ The + menu has a few more options for when a task needs them:
 
 Once you've explained your project, your team, or how you like to work, you shouldn't have to explain it again. A few features carry the important things forward so each conversation starts where the last one left off:
 
-- **[Projects(opens in new tab)](https://support.claude.com/en/articles/9517075-what-are-projects):** a place for one ongoing piece of work. Add the files Claude should always have on hand, write a few lines of instruction (the brand voice, the format, the things to never forget), and every conversation inside starts already knowing them. Make one when you keep re-uploading the same files or re-explaining the same rules.
+- **[Projects(opens in new tab)](what-are-projects.md):** a place for one ongoing piece of work. Add the files Claude should always have on hand, write a few lines of instruction (the brand voice, the format, the things to never forget), and every conversation inside starts already knowing them. Make one when you keep re-uploading the same files or re-explaining the same rules.
 - **[Instructions for Claude(opens in new tab)](understanding-claude-s-personalization-features.md):** a short note in Settings that Claude keeps in mind in every conversation, such as who you are, what to assume and how to talk to you. Set it once and it applies everywhere.
 - **[Memory(opens in new tab)](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context):** what Claude remembers about you across conversations, such as your team, your projects and how you like to work. It fills in as you go, and you can read or edit it any time. If it isn't on yet, turn it on in Settings.
 

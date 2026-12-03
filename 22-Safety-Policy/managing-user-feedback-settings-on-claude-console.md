@@ -2,7 +2,7 @@
 title: "Manage user feedback settings on Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10504853-managing-user-feedback-settings-on-claude-console"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-02T06:25:46Z"
+fetched_at: "2026-12-03T06:30:44Z"
 tags: ["safety"]
 ---
 

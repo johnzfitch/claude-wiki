@@ -2,8 +2,8 @@
 title: "Modifying system prompts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-17T06:24:21Z"
-last_modified: "Tue, 17 Nov 2026 03:31:00 GMT"
+fetched_at: "2026-12-03T06:29:44Z"
+last_modified: "Thu, 03 Dec 2026 06:22:56 GMT"
 tags: ["agents", "claude-code", "prompting", "sdk"]
 ---
 
@@ -363,9 +363,9 @@ In Python, load a large custom prompt from a file with `system_prompt={"type": "
 
 In the TypeScript SDK, you can pass a custom prompt as an array of strings instead of one string, with the `SYSTEM_PROMPT_DYNAMIC_BOUNDARY` marker between the static part and the rest. Use this when your prompt combines instructions that are the same on every request with context that changes per request, such as the customer or ticket the agent is handling. When you pass both parts as one string, a change to the per-request part changes the whole system prompt, so the static instructions miss the cache too. The array form isn’t available in the Python SDK; [`ClaudeAgentOptions`](agent-sdk-python.md#claudeagentoptions) lists the forms `system_prompt` accepts.
 
-Claude Code splits the prompt only when it calls the Claude API directly or runs on [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md). In every other configuration, such as Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or an [LLM gateway](../13-Enterprise-Admin/llm-gateway-connect.md), it sends the whole prompt as one block, the same as passing one string. The same happens whenever you set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](../13-Enterprise-Admin/llm-gateway-protocol.md#disable-pre-release-capabilities).
+Outside the Claude API and [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md), such as on Amazon Bedrock or an [LLM gateway](../13-Enterprise-Admin/llm-gateway-connect.md), splitting the prompt requires Claude Code v2.1.334 or later. You also need v2.1.334 or later when pre-release capabilities are off, such as after you set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](../13-Enterprise-Admin/llm-gateway-protocol.md#disable-pre-release-capabilities). The TypeScript Agent SDK bundles Claude Code v2.1.334 or later from v0.3.334.
 
-To split the prompt, import `SYSTEM_PROMPT_DYNAMIC_BOUNDARY` from `@anthropic-ai/claude-agent-sdk` and pass it as its own array element between the two parts. The SDK sends the strings before the marker as one text block and the strings after it as a second block, each with its own cache breakpoint. In the example below, a support agent loads its triage instructions from a file and receives details about one ticket on each request, so the instructions stay cached while the ticket details change:
+To split the prompt, import `SYSTEM_PROMPT_DYNAMIC_BOUNDARY` from `@anthropic-ai/claude-agent-sdk` and pass it as its own array element between the static part and the per-request part. The SDK sends the strings before the marker as one text block and the strings after it as a second block, each with its own cache breakpoint. In the example below, a support agent loads its triage instructions from a file and receives details about one ticket on each request:
 
 TypeScript
 
@@ -608,3 +608,9 @@ asyncio.run(main())
 - [TypeScript SDK reference](agent-sdk-typescript.md): the full `Options` type, including `systemPrompt`, `settingSources`, and `settings`
 - [Python SDK reference](agent-sdk-python.md): the full `ClaudeAgentOptions` type, including `system_prompt` and `setting_sources`
 - [Settings](../02-Claude-Code-CLI/settings.md): the `settings.json` reference, including where output styles and other configuration are stored
+
+
+Subagents in the SDK
+
+
+Extend agents with skills

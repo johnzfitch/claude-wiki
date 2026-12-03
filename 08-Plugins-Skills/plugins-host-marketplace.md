@@ -2,8 +2,8 @@
 title: "Host and maintain a marketplace - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/host-marketplace"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-02T06:25:15Z"
-last_modified: "Wed, 02 Dec 2026 05:23:57 GMT"
+fetched_at: "2026-12-03T06:30:08Z"
+last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -123,7 +123,7 @@ ln -s ../../shared-plugin/skills/foo ./skills/foo
 
 ## [](#distribute-through-organization-settings)Distribute through organization settings
 
-On a Team or Enterprise plan, you can also distribute the marketplace through [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) on claude.ai instead of hosting it somewhere users add it themselves. Organization sync reads the repository through your organization’s GitHub or GitLab connection on claude.ai, so your users’ git credentials aren’t involved. Organization sync is stricter about the repository than `/plugin marketplace add` is:
+On a Team or Enterprise plan, you can also distribute the marketplace through [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces), or the **Marketplaces** page in the newer layout. Organization sync reads the repository through your organization’s GitHub or GitLab connection on claude.ai, so your users’ git credentials aren’t involved. Organization sync is stricter about the repository than `/plugin marketplace add` is:
 
 - **Marketplace repository**: on github.com and gitlab.com, it must be private or internal
 - **Plugin sources**: organization sync accepts only some [source types](plugins-marketplace-reference.md#plugin-sources)
@@ -144,7 +144,7 @@ Tell users what each protocol needs on their machine:
 - **SSH**: the key must work without a passphrase prompt, for example because it’s loaded in `ssh-agent`. The host must already be in `known_hosts`.
 - **HTTPS**: Claude Code leaves the user’s git credential helper enabled but forbids it from prompting, and doesn’t run askpass programs such as one set in `GIT_ASKPASS`. A credential the helper already stores works; one it would have to ask for fails. On GitHub, `gh auth login` followed by `gh auth setup-git` stores one.
 
-For a GitHub Enterprise Server host, users need git access to that host from their machine. See [Plugin marketplaces on GHES](../02-Claude-Code-CLI/github-enterprise-server.md#plugin-marketplaces-on-ghes) for what each Claude Code surface needs to reach a GHES-hosted marketplace. If you distribute through [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) on claude.ai instead, your users’ git credentials aren’t involved. See [Distribute through organization settings](#distribute-through-organization-settings).
+For a GitHub Enterprise Server host, users need git access to that host from their machine. See [Plugin marketplaces on GHES](../02-Claude-Code-CLI/github-enterprise-server.md#plugin-marketplaces-on-ghes) for what each Claude Code surface needs to reach a GHES-hosted marketplace. If you [distribute through organization settings](#distribute-through-organization-settings) on claude.ai instead, your users’ git credentials aren’t involved.
 
 ### [](#serve-users-who-have-no-git-host-account)Serve users who have no git-host account
 
@@ -389,12 +389,7 @@ For an [inline plugin entry](../02-Claude-Code-CLI/settings-reference.md#extrakn
 
 ## [](#depend-on-and-recommend-other-plugins)Depend on and recommend other plugins
 
-An entry can declare dependencies on other plugins.
-
-- **Version ranges**: a dependency can carry a semver range.
-- **Cross-marketplace dependencies**: a dependency from another marketplace installs only when your marketplace lists that marketplace in `allowCrossMarketplaceDependenciesOn`.
-
-For version ranges, the `<plugin>--v<version>` git-tag convention they resolve against, and cross-marketplace trust, see [Plugin dependencies](plugins-dependencies.md). To have Claude Code suggest a plugin when a project matches it, add a `relevance` block to the entry with the signals that identify the project. Users see these suggestions only when an admin lists your marketplace in `pluginSuggestionMarketplaces`. For the signals and the enablement step, see [Plugin relevance](plugins-relevance.md).
+An entry can declare dependencies on other plugins. For version ranges, the `<plugin>--v<version>` git-tag convention they resolve against, and dependencies on another marketplace’s plugins, see [Plugin dependencies](plugins-dependencies.md). To have Claude Code suggest a plugin when a project matches it, add a `relevance` block to the entry with the signals that identify the project. Users see these suggestions only when an admin lists your marketplace in `pluginSuggestionMarketplaces`. For the signals and the enablement step, see [Plugin relevance](plugins-relevance.md).
 
 ## [](#work-around-what-a-marketplace-can’t-do)Work around what a marketplace can’t do
 

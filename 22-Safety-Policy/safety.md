@@ -2,7 +2,7 @@
 title: "Anthropic’s Responsible Scaling Policy \\ Anthropic"
 source_url: "https://www.anthropic.com/safety"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-02T06:26:15Z"
+fetched_at: "2026-12-03T06:29:34Z"
 tags: ["safety"]
 ---
 
@@ -10,7 +10,7 @@ tags: ["safety"]
 
 A voluntary framework for addressing catastrophic risks from advanced AI systems.
 
-Last updated Aug 14, 2026
+Last updated Dec 2, 2026
 
 [Read Anthropic's Responsible Scaling Policy](https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf)
 
@@ -40,8 +40,13 @@ In September 2023, we released the first version of our Responsible Scaling Poli
 
 ### Risk Reports
 
+- [Excerpts from an internal adversarial review of the August 2026 Risk Report](https://www.anthropic.com/document/aug-2026-risk-report-review)
 - [Redacted Risk Report August 2026](https://anthropic.com/aug-2026-risk-report)
 - [Redacted Risk Report February 2026](https://anthropic.com/feb-2026-risk-report)
+
+### December 2, 2026
+
+We’ve published excerpts from our Alignment Stress-Testing Team’s (AST) adversarial review of the [August 2026 Risk Report](https://www.anthropic.com/aug-2026-risk-report), along with notes on the review process. The comments reflect the authors’ views. The reviews conducted by AST have usually only been shared internally, but we’ve published these excerpts to provide an example of how an internal adversarial review process works at Anthropic and hope they’re helpful for other safety teams and external reviewers when conducting similar reviews of safety assessments. Internal reviews like this supplement other reviews being conducted by external evaluators. Regular feedback, both internal and external, to our safety, security, and research teams informs and strengthens our safety work over time.
 
 ### August 14, 2026
 
@@ -87,7 +92,7 @@ This new version of the RSP involves the publication of [Frontier Safety Roadmap
 
 Our RSP requires that once models cross the AI R&D-4 capability threshold, we develop an affirmative case identifying the most immediate and relevant misalignment risks from models pursuing misaligned goals and explaining how we have mitigated them. Our determination is that Claude Opus 4.6 does not cross this threshold.  
   
-However, as we noted in the [Claude Opus 4.5 System Card](../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md) and the [Claude Opus 4.6 System Card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md), confidently ruling out this threshold is becoming increasingly difficult, and doing so requires assessments that are more subjective than we would like. Rather than rely solely on those assessments, we committed during the launch of Claude Opus 4.5 to writing sabotage risk reports for all future frontier models clearly exceeding Opus 4.5's capabilities. Today, consistent with that commitment, we are publishing the external-facing version of the Sabotage Risk Report we prepared for Claude Opus 4.6.
+However, as we noted in the [Claude Opus 4.5 System Card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md) and the [Claude Opus 4.6 System Card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md), confidently ruling out this threshold is becoming increasingly difficult, and doing so requires assessments that are more subjective than we would like. Rather than rely solely on those assessments, we committed during the launch of Claude Opus 4.5 to writing sabotage risk reports for all future frontier models clearly exceeding Opus 4.5's capabilities. Today, consistent with that commitment, we are publishing the external-facing version of the Sabotage Risk Report we prepared for Claude Opus 4.6.
 
 [Read the Sabotage Risk Report](https://anthropic.com/claude-opus-4-6-risk-report)
 

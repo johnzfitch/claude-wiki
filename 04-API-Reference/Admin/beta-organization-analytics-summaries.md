@@ -2,7 +2,7 @@
 title: "Summaries - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/summaries"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-26T06:25:36Z"
+fetched_at: "2026-12-03T06:28:37Z"
 tags: ["api"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Connect Claude Code to an LLM gateway - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-connect"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-25T06:25:00Z"
-last_modified: "Wed, 25 Nov 2026 06:23:45 GMT"
+fetched_at: "2026-12-03T06:29:59Z"
+last_modified: "Thu, 03 Dec 2026 06:23:04 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -51,7 +51,7 @@ Point Claude Code at your organization’s LLM gateway. Check whether your admin
 
 Copy pageCopy page
 
-An [LLM gateway](llm-gateway.md) is a proxy your organization runs between Claude Code and the model provider. When your organization uses one, Claude Code authenticates to the gateway with a credential your organization issues instead of your personal claude.ai login. This page is for developers running Claude Code through a gateway their organization operates. It covers two paths: [checking whether your administrator already configured it for you](#check-for-an-existing-configuration), and [configuring it yourself](#configure-claude-code-yourself) when they haven’t.
+An [LLM gateway](llm-gateway.md) is a proxy your organization runs between Claude Code and the model provider. While a [gateway credential](llm-gateway.md#subscriptions-and-gateways) from your organization is active, Claude Code uses it instead of your personal claude.ai login. This page is for developers running Claude Code through a gateway their organization operates. It covers two paths: [checking whether your administrator already configured it for you](#check-for-an-existing-configuration), and [configuring it yourself](#configure-claude-code-yourself) when they haven’t.
 
 - To deploy a gateway for your organization, see [Roll out an LLM gateway](llm-gateway-rollout.md)
 - For what Claude Code sends to a gateway, see the [gateway compatibility guide](llm-gateway-protocol.md)
@@ -195,11 +195,11 @@ Your requests use a gateway credential variable rather than a saved claude.ai lo
 
 ## [](#configure-each-surface)Configure each surface
 
-The CLI reads the environment variables and settings files above. The other surfaces are the VS Code extension, the desktop app, GitHub Actions, the Agent SDK, and the cloud surfaces such as Claude Tag and the web. The sections below cover whether those settings reach each one.
+The CLI reads the variables you set [in your shell](#set-as-shell-environment-variables) or [in a settings file](#set-in-a-settings-file). The other surfaces are the VS Code extension, the desktop app, GitHub Actions, the Agent SDK, and the cloud surfaces such as Claude Tag and the web.
 
 ### [](#vs-code-extension)VS Code extension
 
-Set the gateway variables for the [VS Code extension](../03-IDE-Integrations/vs-code.md) in `claudeCode.environmentVariables`, in VS Code’s own user settings opened with the **Preferences: Open User Settings (JSON)** command. The extension checks credentials from this setting before launching, so it’s the reliable place for the gateway credential; values in `~/.claude/settings.json` reach the spawned process but not the extension’s own login check.
+To set the gateway variables for the [VS Code extension](../03-IDE-Integrations/vs-code.md), run the **Preferences: Open User Settings (JSON)** command and add them to the `claudeCode.environmentVariables` setting:
 
 ```python
 {

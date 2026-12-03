@@ -2,11 +2,13 @@
 title: "Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:28Z"
+fetched_at: "2026-12-03T06:31:09Z"
 tags: ["claude-ai", "desktop"]
 ---
 
 # Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop
+
+November 2, 2026
 
 
 When Claude Cowork runs on a user's computer, either on its own or as part of the new unified Claude experience that brings chat and Cowork together, it runs shell commands and code in an isolated virtual machine (VM). The endpoint detection and response (EDR) sensor already on that computer can't see inside the VM. This article shows IT and security admins how to run the sensor inside the VM, so activity in the VM reports to the console your security team already uses.

@@ -2,8 +2,8 @@
 title: "Draw in the interface with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/interface"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-02T06:24:39Z"
-last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
+fetched_at: "2026-12-03T06:28:32Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -1194,7 +1194,7 @@ on('ui.render', { component: 'Pane' }, async ($, e, next) => {
 })
 ```
 
-To try the pane:
+In the pane, you can add and delete notes:
 
 - **Add a note**: type a line and press Enter. The line appears as a new row, and the field empties.
 - **Delete a note**: press Tab until the note’s `x` button has the focus, then press Enter. The `x` is the button’s label and not a hotkey, so typing the letter doesn’t press it.
@@ -1386,7 +1386,7 @@ With both hooks in place, the pane shows the saved count after `/clear` and not 
 
 ### [](#save-from-more-than-one-session)Save from more than one session
 
-Local sessions on your machine that run your mod share one `$.store`. A `get` followed by a `set` isn’t atomic. When two sessions each read a value, change it, and write it back, they race, and the second write replaces the first. To make that less likely:
+Local sessions on your machine that run your mod share one `$.store`. A `get` followed by a `set` isn’t atomic. When two sessions each read a value, change it, and write it back, they race, and the second write replaces the first. To make a lost write less likely, do the following:
 
 - **Give each item its own key**: a `set` changes only its own key, so sessions that write different keys don’t overwrite each other
 - **Read again right before you write**: for a value that several sessions change, `get` the key in the callback and build the new value from that, not from a copy you loaded at `session.start`. Another session’s write is still lost if it lands between your `get` and your `set`.

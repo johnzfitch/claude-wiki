@@ -2,7 +2,7 @@
 title: "Set up Claude for Intune | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17203415-set-up-claude-for-intune"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:15Z"
+fetched_at: "2026-12-03T06:29:18Z"
 tags: ["claude-ai"]
 ---
 

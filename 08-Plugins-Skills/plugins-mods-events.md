@@ -2,8 +2,8 @@
 title: "React to events with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/events"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:26:02Z"
-last_modified: "Tue, 01 Dec 2026 05:57:07 GMT"
+fetched_at: "2026-12-03T06:30:04Z"
+last_modified: "Thu, 03 Dec 2026 06:23:00 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -159,7 +159,7 @@ When Claude tries `git push --force`, the command doesn’t run and no permissio
 on('tool.call', { tool: ['Edit', 'Write'] }, async ($, e, next) => {
   // Wait for the permission check and the tool, and keep what they produced
   const result = await next(e)
-  // A refused call comes back as { deny }, and a failed one has isError set
+  // A refused or failed call has deny or isError set
   const changed = !result.deny && !result.isError
   if (changed && e.file_path.endsWith('.mdx')) $.ui.log('Claude changed ' + e.file_path)
   // Return the result as it came, so Claude reads what the tool returned

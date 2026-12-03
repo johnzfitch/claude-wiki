@@ -2,7 +2,7 @@
 title: "Ping Identity SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917902-ping-identity-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:26:14Z"
+fetched_at: "2026-12-03T06:31:00Z"
 tags: ["enterprise"]
 ---
 

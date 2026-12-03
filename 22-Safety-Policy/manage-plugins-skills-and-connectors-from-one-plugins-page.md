@@ -2,13 +2,11 @@
 title: "Manage plugins, skills, and connectors from one Plugins page | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-02T06:26:24Z"
+fetched_at: "2026-12-03T06:31:09Z"
 tags: ["connectors", "plugins", "safety", "skills"]
 ---
 
 # Manage plugins, skills, and connectors from one Plugins page
-
-Updated today
 
 
 Plugins, skills, and connectors are coming together in one Plugins experience. This article explains what's changing, which accounts are affected, and what you need to do. Most organizations don't need to do anything.

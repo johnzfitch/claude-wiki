@@ -2,9 +2,9 @@
 title: "JetBrains IDEs - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/jetbrains"
 category: "03-IDE-Integrations"
-fetched_at: "2026-11-13T06:32:42Z"
-last_modified: "Fri, 13 Nov 2026 06:21:44 GMT"
-tags: ["claude-code", "ide"]
+fetched_at: "2026-12-03T06:30:05Z"
+last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
+tags: ["claude-code", "ide", "security"]
 ---
 
 ## On this page
@@ -46,10 +46,7 @@ Copy pageCopy page
 
 Claude Code integrates with JetBrains IDEs through a dedicated plugin, providing features like interactive diff viewing, selection context sharing, and more.
 
-
-[​](#supported-ides)
-
-Supported IDEs
+## [](#supported-ides)Supported IDEs
 
 The Claude Code plugin works with most JetBrains IDEs, including:
 
@@ -60,10 +57,7 @@ The Claude Code plugin works with most JetBrains IDEs, including:
 - PhpStorm
 - GoLand
 
-
-[​](#features)
-
-Features
+## [](#features)Features
 
 - **Quick launch**: use `Cmd+Esc` (Mac) or `Ctrl+Esc` (Windows/Linux) to open Claude Code directly from your editor, or click the Claude Code button in the UI
 - **Diff viewing**: Claude Code opens code changes in the IDE diff viewer instead of the terminal; change this with the **Diff tool** setting in `/config`
@@ -71,10 +65,7 @@ Features
 - **File reference shortcuts**: use `Cmd+Option+K` (Mac) or `Alt+Ctrl+K` (Linux/Windows) to insert file references such as `@src/auth.ts#L1-99`
 - **Diagnostic sharing**: Claude reads the IDE’s inspection diagnostics, such as lint and syntax errors, by calling the [`getDiagnostics` tool](#the-built-in-ide-mcp-server); Claude Code doesn’t request diagnostics from the plugin on its own after edits
 
-
-[​](#installation)
-
-Installation
+## [](#installation)Installation
 
 The plugin runs the `claude` command in your IDE’s integrated terminal and connects to it. It does not bundle its own copy of the CLI, so install both pieces:
 
@@ -94,22 +85,13 @@ The JetBrains Marketplace is third-party software, which Anthropic doesn’t end
 
 If `claude` is installed somewhere your IDE can’t find, set the full path in the plugin’s [Claude command setting](#general-settings). Claude Code works with any paid Claude subscription (Pro, Max, Ultra, Team, or Enterprise) or a Claude Console account, and no API key is required. You’ll be prompted to [log in](../02-Claude-Code-CLI/authentication.md#log-in-to-claude-code) the first time you run `claude`.
 
+## [](#usage)Usage
 
-[​](#usage)
-
-Usage
-
-
-[​](#run-claude-code-from-your-ide)
-
-Run Claude Code from your IDE
+### [](#run-claude-code-from-your-ide)Run Claude Code from your IDE
 
 Run `claude` from your IDE’s integrated terminal, and all integration features will be active.
 
-
-[​](#connect-from-an-external-terminal)
-
-Connect from an external terminal
+### [](#connect-from-an-external-terminal)Connect from an external terminal
 
 Use the `/ide` command in any external terminal to connect Claude Code to your JetBrains IDE and activate all features:
 
@@ -123,15 +105,9 @@ claude
 
 When the connection succeeds, Claude Code confirms with a message like `Connected to IntelliJ IDEA.` If you want Claude to have access to the same files as your IDE, start Claude Code from the same directory as your IDE project root.
 
+## [](#configuration)Configuration
 
-[​](#configuration)
-
-Configuration
-
-
-[​](#claude-code-settings)
-
-Claude Code settings
+### [](#claude-code-settings)Claude Code settings
 
 Configure IDE integration through Claude Code’s settings:
 
@@ -141,29 +117,20 @@ Configure IDE integration through Claude Code’s settings:
 
 The **Diff tool** entry appears in `/config` only when Claude Code is connected to the IDE, so run `claude` from the JetBrains terminal or run [`/ide`](../02-Claude-Code-CLI/commands.md) first from an external terminal. See [`diffTool`](../02-Claude-Code-CLI/settings-reference.md#difftool) for the underlying setting.
 
-
-[​](#plugin-settings)
-
-Plugin settings
+### [](#plugin-settings)Plugin settings
 
 Configure the Claude Code plugin by going to **Settings → Tools → Claude Code \[Beta\]**:
 
-
-[​](#general-settings)
-
-General settings
+#### [](#general-settings)General settings
 
 - **Claude command**: specify a custom command to run Claude, for example `claude`, `/usr/local/bin/claude`, or `npx @anthropic-ai/claude-code`
 - **Suppress notification for when Claude Command is not found**: skip notifications about not finding the Claude command
-- **Enable using Option+Enter for multi-line prompts**: on macOS only. When enabled, Option+Enter inserts new lines in Claude Code prompts. Disable if the Option key is being captured unexpectedly. Requires a terminal restart.
+- **Enable using Option+Enter for multi-line prompts**: on macOS only. If the Option key is captured unexpectedly, turn off this setting and clear the **Use Option as Meta key** checkbox in **Settings \> Tools \> Terminal**. Requires a terminal restart.
 - **Enable automatic updates**: automatically check for and install plugin updates, applied on restart
 
 For WSL users: Set `wsl -d Ubuntu -- bash -lic "claude"` as your Claude command (replace `Ubuntu` with your WSL distribution name)
 
-
-[​](#esc-key-configuration)
-
-ESC key configuration
+#### [](#esc-key-configuration)ESC key configuration
 
 If the ESC key doesn’t interrupt Claude Code operations in JetBrains terminals:
 
@@ -175,29 +142,17 @@ If the ESC key doesn’t interrupt Claude Code operations in JetBrains terminals
 
 This allows the ESC key to properly interrupt Claude Code operations.
 
+## [](#special-configurations)Special configurations
 
-[​](#special-configurations)
-
-Special configurations
-
-
-[​](#remote-development)
-
-Remote development
+### [](#remote-development)Remote development
 
 When using JetBrains Remote Development, you must install the plugin on the remote host via **Settings → Plugin (Host)**, not on your local client machine.
 
-
-[​](#wsl-configuration)
-
-WSL configuration
+### [](#wsl-configuration)WSL configuration
 
 If you’re using Claude Code on WSL2 with a JetBrains IDE and see “No available IDEs detected”, the cause is usually WSL2’s NAT networking or Windows Firewall blocking the connection between WSL2 and the IDE running on the Windows host. WSL1 uses the host’s network directly and isn’t affected.
 
-
-[​](#allow-wsl2-traffic-through-windows-firewall)
-
-Allow WSL2 traffic through Windows Firewall
+#### [](#allow-wsl2-traffic-through-windows-firewall)Allow WSL2 traffic through Windows Firewall
 
 This is the recommended fix because it keeps your existing WSL2 networking mode.
 
@@ -229,10 +184,7 @@ Restart your IDE and Claude Code
 
 Close and reopen both so the new rule takes effect.
 
-
-[​](#switch-wsl2-to-mirrored-networking)
-
-Switch WSL2 to mirrored networking
+#### [](#switch-wsl2-to-mirrored-networking)Switch WSL2 to mirrored networking
 
 Mirrored networking requires Windows 11 22H2 or later. If you’re on Windows 10, use the firewall rule above instead. Add this to `.wslconfig` in your Windows user directory:
 
@@ -243,15 +195,9 @@ networkingMode=mirrored
 
 Then restart WSL with `wsl --shutdown` from PowerShell.
 
+## [](#troubleshooting)Troubleshooting
 
-[​](#troubleshooting)
-
-Troubleshooting
-
-
-[​](#plugin-not-working)
-
-Plugin not working
+### [](#plugin-not-working)Plugin not working
 
 If the plugin is installed but Claude Code features don’t appear in your IDE:
 
@@ -260,10 +206,7 @@ If the plugin is installed but Claude Code features don’t appear in your IDE:
 - Completely restart the IDE (you may need to do this multiple times)
 - For Remote Development, ensure the plugin is installed in the remote host
 
-
-[​](#ide-not-detected)
-
-IDE not detected
+### [](#ide-not-detected)IDE not detected
 
 If the `/ide` command shows “No available IDEs detected”:
 
@@ -272,10 +215,7 @@ If the `/ide` command shows “No available IDEs detected”:
 - If you expected an automatic connection without running `/ide`, check that you launched `claude` from the IDE’s integrated terminal
 - For WSL users, see [WSL configuration](#wsl-configuration) above
 
-
-[​](#command-not-found)
-
-Command not found
+### [](#command-not-found)Command not found
 
 If clicking the Claude icon shows “command not found”:
 
@@ -283,10 +223,7 @@ If clicking the Claude icon shows “command not found”:
 2.  Configure the Claude command path in plugin settings
 3.  For WSL users, use the WSL command format mentioned in the configuration section
 
-
-[​](#security-considerations)
-
-Security considerations
+## [](#security-considerations)Security considerations
 
 When Claude Code runs in a JetBrains IDE in [`acceptEdits` permission mode](../02-Claude-Code-CLI/permission-modes.md#auto-approve-file-edits-with-acceptedits-mode), it may be able to modify IDE configuration files that can be automatically executed by your IDE. This may increase the risk of running Claude Code in `acceptEdits` mode and allow bypassing Claude Code’s permission prompts for Bash execution. When running in JetBrains IDEs, consider:
 
@@ -296,10 +233,7 @@ When Claude Code runs in a JetBrains IDE in [`acceptEdits` permission mode](../0
 
 For Claude Code installation or login problems outside the IDE, see [Troubleshoot installation and login](../02-Claude-Code-CLI/troubleshoot-install.md).
 
-
-[​](#the-built-in-ide-mcp-server)
-
-The built-in IDE MCP server
+### [](#the-built-in-ide-mcp-server)The built-in IDE MCP server
 
 When the plugin is active, it runs a local MCP server that the CLI connects to automatically. This is how the CLI opens diffs in the IDE’s native diff viewer, reads your current selection for `@`-mentions, and lets Claude read inspection diagnostics. The server is named `ide` and is hidden from `/mcp` because there’s nothing to configure. If your organization uses a [`PreToolUse` hook](../07-Hooks/hooks.md#pretooluse) to allowlist MCP tools, though, you’ll need to know it exists. **Selection and open-file context.** While connected, the CLI includes your current editor selection and the path of the active file as context on each prompt you send. The transcript shows a `⧉ Selected N lines from <file>` line when this happens. If you [queue a message while Claude works](../02-Claude-Code-CLI/interactive-mode.md#queue-messages-while-claude-works), it keeps the selection you had when you pressed `Enter`, whatever you select afterward. To exclude a sensitive file such as `.env`, add a [`Read` deny rule](../02-Claude-Code-CLI/permissions.md#read-and-edit) for its path. A matching deny rule prevents both the selected text and the open-file notice for that file from reaching Claude. **Transport and authentication.** The server listens on an OS-assigned ephemeral port, and the port is not configurable. The transport is unencrypted `ws://`; on loopback, any process that could capture the traffic can also read the token from the lock file, so TLS would not add protection against a local attacker. Each IDE start generates a fresh random auth token, writes it to a lock file at `~/.claude/ide/<port>.lock`, and the CLI must present it as the `X-Claude-Code-Ide-Authorization` header to connect. If `CLAUDE_CONFIG_DIR` is set, the lock file is written to `$CLAUDE_CONFIG_DIR/ide/` instead. **Tools exposed to the model.** The server hosts several tools, but only one is visible to the model. The rest are internal RPC the CLI uses for its own UI, such as opening diffs and reading selections, and are filtered out before the tool list reaches Claude.
 
@@ -310,3 +244,9 @@ When the plugin is active, it runs a local MCP server that the CLI connects to a
 The JetBrains plugin does not expose a code-execution tool to the model. **Listening interface.** Which network interface the server binds to is controlled by **Accept connections from all network interfaces** under **Settings → Tools → Claude Code \[Beta\] → Networking (Advanced)**. With the setting disabled, the server listens on `127.0.0.1` only and is not reachable from other hosts. With it enabled, the port is reachable from your local network. The setting exists for cases where the CLI cannot reach the IDE over loopback, such as WSL2 with default NAT networking or a remote-IDE setup; see [WSL configuration](#wsl-configuration) for that scenario.
 
 Enabling **Accept connections from all network interfaces** makes the IDE MCP port reachable from your local network. Connections still require the auth token from the lock file, but because the transport is unencrypted `ws://`, both the session traffic and that token cross the network in cleartext when the setting is on. Only turn it on when loopback can’t work. For WSL2, prefer [mirrored networking](#switch-wsl2-to-mirrored-networking) so the Windows loopback interface is shared with the Linux VM and the socket can stay on loopback.
+
+
+Visual Studio Code
+
+
+Claude Tag

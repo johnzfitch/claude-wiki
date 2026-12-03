@@ -2,13 +2,11 @@
 title: "Use Claude in Google Docs, Sheets, and Slides | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides"
 category: "14-Connectors"
-fetched_at: "2026-12-02T06:26:22Z"
+fetched_at: "2026-12-03T06:31:07Z"
 tags: ["connectors", "security"]
 ---
 
 # Use Claude in Google Docs, Sheets, and Slides
-
-Updated today
 
 
 **[Claude for Google Workspace](https://workspace.google.com/marketplace/app/claude/12459801340)** adds a Claude sidebar to Google Docs, Google Sheets, and Google Slides. Claude reads the file you have open and edits it directly, so you can draft, analyze, restructure, and restyle without copying content back and forth.

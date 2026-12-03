@@ -2,7 +2,7 @@
 title: "The IRC turns fragmented health data into faster decisions with Claude | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/irc"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:27:05Z"
+fetched_at: "2026-12-03T06:31:37Z"
 tags: ["case-studies", "rag"]
 ---
 

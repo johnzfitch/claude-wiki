@@ -2,7 +2,7 @@
 title: "Using MT Newswires for real-Time financial news · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12663693-using-mt-newswires-for-real-time-financial-news"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:55Z"
+fetched_at: "2026-12-03T06:30:53Z"
 tags: ["claude-ai"]
 ---
 

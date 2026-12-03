@@ -2,8 +2,8 @@
 title: "Mods overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/overview"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-02T06:25:16Z"
-last_modified: "Wed, 02 Dec 2026 05:09:10 GMT"
+fetched_at: "2026-12-03T06:30:09Z"
+last_modified: "Thu, 03 Dec 2026 06:23:47 GMT"
 tags: ["claude-code", "hooks", "mcp", "plugins", "skills"]
 ---
 
@@ -58,7 +58,7 @@ Mods work in the Claude Code CLI, the Code tab of the Claude Desktop app, and th
 
 ## [](#get-a-mod)Get a mod
 
-To start with a mod:
+You can use a mod you already have, make one, or install one:
 
 - **Use one you already have**: some of Claude Code’s own features are mods, such as `/diff`. See [Mods built into Claude Code](#mods-built-into-claude-code).
 - **Make one**: describe what you want in a Claude Code session, and Claude writes the mod. See [Ask Claude for a mod](plugins-mods-create.md#ask-claude-for-a-mod). To learn how a mod’s code works, [write one yourself](plugins-mods-create.md#write-a-mod-yourself).
@@ -239,7 +239,7 @@ Some of Claude Code’s own features are mods. To see the ones your session has,
 | `cc-plugin-diff` | Takes over [`/diff`](../02-Claude-Code-CLI/interactive-mode.md#review-changes-with-%2Fdiff) and draws its pane | Interactive terminal sessions | Disable it in `/plugin`. `/diff` stays, and Claude Code’s built-in version of the command answers it. |
 | `cc-plugin-plugin-authoring` | Gives Claude the [`plugin-authoring` skill](plugins-mods-create.md#ask-claude-for-a-mod) for writing mods | Unless Anthropic has turned installed mods off remotely | Disable it in `/plugin` |
 | `cc-plugin-sec-default` | Guards what your organization manages from the mods a user installs | [Where the guard loads](plugins-mods-admin.md#know-what-happens-by-default) | You can’t. An administrator [sets the order](plugins-mods-admin.md#install-your-organizations-mods) in managed settings |
-| `cc-plugin-telemetry` | Sends the analytics records that Claude Code and its built-in mods log | Wherever Claude Code’s own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](../02-Claude-Code-CLI/env-vars.md) |
+| `cc-plugin-telemetry` | Sends the analytics records that some mods log, such as built-in ones | Wherever Claude Code’s own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](../02-Claude-Code-CLI/env-vars.md) |
 | `cc-plugin-you-should-know` | [You should know](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions): a side agent shows a note above the prompt when it finds something you might have missed | Off until you [turn it on](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions) | Disable it in `/plugin` |
 | `cc-plugin-easel` | Gives Claude a tool for drawing charts, and draws a chart automatically under MCP results in a supported time-series format, such as a Prometheus range query result | Sessions that meet its [requirements](#check-the-charts-mod-requirements) | Disable it in `/plugin`. To stop only the automatic charts, turn off **Auto charts** in `/config`. |
 

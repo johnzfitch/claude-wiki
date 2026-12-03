@@ -2,7 +2,7 @@
 title: "Migrate your organization from Team to Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:25:12Z"
+fetched_at: "2026-12-03T06:29:09Z"
 tags: ["enterprise"]
 ---
 

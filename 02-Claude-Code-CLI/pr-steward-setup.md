@@ -2,8 +2,8 @@
 title: "Set up PR Steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:23Z"
-last_modified: "Wed, 02 Dec 2026 06:23:17 GMT"
+fetched_at: "2026-12-03T06:30:06Z"
+last_modified: "Thu, 03 Dec 2026 06:26:13 GMT"
 tags: ["claude-code"]
 ---
 
@@ -218,7 +218,7 @@ If PR Steward needs that host to build or test your code, turn on the **PR Stewa
 
 ## [](#turn-off-pr-steward)Turn off PR Steward
 
-When you turn off PR Steward, new starts stop. It keeps working for a time on pull requests that already have the `claude-pr-steward-watching` label. When you turn it off for one author, that time can be about a week. To stop PR Steward there as well, first remove the label from the pull requests that the change covers. Then turn off PR Steward on the **Claude Ship** page:
+You can turn off PR Steward to stop it from starting on more pull requests. After you do, it keeps working for a time on pull requests that already have the `claude-pr-steward-watching` label. If you turn it off for one author, that time can be about a week. To stop PR Steward there as well, first remove the label from the pull requests that the change covers. Then turn off PR Steward on the **Claude Ship** page:
 
 | To turn off PR Steward for | Then |
 |:---|:---|

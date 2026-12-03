@@ -2,7 +2,7 @@
 title: "Cox Automotive Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cox-automotive"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:48Z"
+fetched_at: "2026-12-03T06:31:31Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -72,6 +72,21 @@ In all these cases, Cox Automotive’s systems present the AI-generated content 
 ## Building an AI-powered future for the automotive industry
 
 Cox Automotive sees AI as key to transforming the automotive industry through differentiated customer experiences and more streamlined operations. They invest heavily in maintaining a high-quality data foundation, generating actionable intelligence across automotive domains, and fostering a data-driven culture of testing and learning. Their methodical approach to AI innovation guides their strategy. Flusberg said, “Driving value for our customers and for consumers is our North Star. We seek ways to improve processes using data and AI, and then we prove it out through rapid prototyping.” This focused experimentation allows Cox Automotive to move from successful pilots to broader implementations that benefit their entire ecosystem. By combining their automotive expertise, vast connected data resources, and Claude’s cutting-edge capabilities deployed in Amazon Bedrock, Cox Automotive is well positioned to continue leading an AI-driven transformation across the automotive industry.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

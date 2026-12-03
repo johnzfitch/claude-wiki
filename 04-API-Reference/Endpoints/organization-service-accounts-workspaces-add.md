@@ -2,7 +2,7 @@
 title: "Add Workspace To Service Account - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/service_accounts/workspaces/add"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:49Z"
+fetched_at: "2026-12-03T06:30:20Z"
 tags: ["api"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Code: Common developer use cases | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14553517-claude-code-common-developer-use-cases"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:26:03Z"
+fetched_at: "2026-12-03T06:31:01Z"
 tags: ["claude-code"]
 ---
 
@@ -160,4 +160,4 @@ Use cases are ordered roughly by how early most developers encounter them. Selec
 
 [TABLE]
 
-For details on `/init`, @-references, permission modes, skills, MCP, and hooks, see **[code.claude.com/docs](code-home.md)**. Claude Code ships frequently—verify version-specific details against **[code.claude.com/docs](code-home.md)** before distributing internally.
+For details on `/init`, @-references, permission modes, skills, MCP, and hooks, see **[code.claude.com/docs](../01-Getting-Started/overview.md)**. Claude Code ships frequently—verify version-specific details against **[code.claude.com/docs](../01-Getting-Started/overview.md)** before distributing internally.

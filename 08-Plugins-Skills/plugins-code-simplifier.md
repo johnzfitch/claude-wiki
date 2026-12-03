@@ -2,8 +2,7 @@
 title: "Code Simplifier | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/code-simplifier"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-02T06:24:20Z"
-last_modified: "Wed, 02 Dec 2026 06:16:35 GMT"
+fetched_at: "2026-12-03T06:28:17Z"
 tags: ["plugins"]
 ---
 
@@ -19,7 +18,7 @@ Agent that simplifies and refines code for clarity, consistency, and maintainabi
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/code-simplifier)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/code-simplifier)
 - 
 
   Installs346,763

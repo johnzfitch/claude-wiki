@@ -2,8 +2,8 @@
 title: "Troubleshooting - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-24T06:31:49Z"
-last_modified: "Tue, 24 Nov 2026 00:16:55 GMT"
+fetched_at: "2026-12-03T06:28:35Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -35,7 +35,7 @@ Fix high CPU or memory usage, hangs, auto-compact thrashing, and search problems
 
 Copy pageCopy page
 
-This page covers performance, stability, and search problems once Claude Code is running. For other issues, start with the page that matches where you’re stuck:
+This page covers performance, stability, and search problems once Claude Code is running. The following table shows which page covers other issues:
 
 | Symptom | Go to |
 |:---|:---|
@@ -92,7 +92,8 @@ If you see `Autocompact is thrashing: the context refilled to the limit...`, aut
 1.  Ask Claude to read the oversized file in smaller chunks, such as a specific line range or function, instead of the whole file
 2.  Run `/compact` with a focus that drops the large output, for example `/compact keep only the plan and the diff`
 3.  Move the large-file work to a [subagent](../09-Agents-Patterns/sub-agents.md) so it runs in a separate context window
-4.  Run `/clear` if the earlier conversation is no longer needed
+4.  Run `/autocompact` at the Claude Code prompt. If you see `auto (400k tokens)`, run `/autocompact 1M` to [raise the auto-compact window to 1M](model-config.md#compaction-near-400k-on-a-1m-model), then resend your prompt
+5.  Run `/clear` if the earlier conversation is no longer needed
 
 If the error comes back after a `/clear`, run [`/context`](debug-your-config.md) and compare the `Messages` row with the rows above it:
 

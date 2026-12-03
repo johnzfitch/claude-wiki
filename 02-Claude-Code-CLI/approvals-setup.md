@@ -2,8 +2,8 @@
 title: "Set up Claude Approvals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:38Z"
-last_modified: "Wed, 25 Nov 2026 06:23:44 GMT"
+fetched_at: "2026-12-03T06:29:41Z"
+last_modified: "Thu, 03 Dec 2026 06:26:13 GMT"
 tags: ["claude-code"]
 ---
 
@@ -41,7 +41,7 @@ Copy pageCopy page
 
 ## [](#prerequisites)Prerequisites
 
-Setting up and enforcing Approvals takes each of these:
+To set up and enforce Approvals, you need:
 
 - A Claude organization that [qualifies](approvals.md#availability), with [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) to pay for the model runs that a policy starts
 - The [Claude GitHub App](https://github.com/apps/claude), installed on the repository and [linked to your Claude organization](../13-Enterprise-Admin/admin-setup.md#connected-github-accounts)
@@ -121,7 +121,7 @@ Merge when Claude comments that it “found the policy file in this change valid
 
 Open another pull request
 
-Open one into the default branch that isn’t a draft. A **Claude Approvals** check appears with a title that starts **(observe mode)**.
+Open a non-draft pull request into the default branch. A **Claude Approvals** check appears with a title that starts **(observe mode)**.
 
 If nothing appears, see [No Claude Approvals check appeared](approvals-troubleshooting.md#no-claude-approvals-check-appeared).
 
@@ -216,7 +216,7 @@ To keep Approvals on and stop the check from blocking, first stop requiring it o
 
 ### [](#ways-to-turn-off-approvals)Ways to turn off Approvals
 
-To turn off Approvals, find the scope that you want in this table:
+The following table shows how to turn off Approvals for a repository or an organization:
 
 | Scope | How to turn off Approvals |
 |:---|:---|

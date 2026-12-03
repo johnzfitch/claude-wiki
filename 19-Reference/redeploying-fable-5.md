@@ -2,30 +2,26 @@
 title: "Redeploying Claude Fable 5 \\ Anthropic"
 source_url: "https://www.anthropic.com/news/redeploying-fable-5"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:35Z"
+fetched_at: "2026-12-03T06:31:24Z"
 tags: ["news-research"]
 ---
 
 # Redeploying Fable 5
 
-- Published
+Published  
+Jun 30, 2026
 
-  Jun 30, 2026
+[Models](models.md)
 
-- Category
+Topics  
+- [Jailbreaks](https://www.anthropic.com/search?topic=jailbreaks)
+- [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
+- [Safeguards](https://www.anthropic.com/search?topic=safeguards)
+- [National security](https://www.anthropic.com/search?topic=national-security)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [Access](https://www.anthropic.com/search?topic=access)
 
-  [Models](models.md)
-
-- Topics
-
-  - [Jailbreaks](https://www.anthropic.com/search?topic=jailbreaks)
-  - [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
-  - [Safeguards](https://www.anthropic.com/search?topic=safeguards)
-  - [National security](https://www.anthropic.com/search?topic=national-security)
-  - [Partnerships](https://www.anthropic.com/search?topic=partnerships)
-  - [Access](https://www.anthropic.com/search?topic=access)
-
-  See more...
+See more...
 
 Related articles
 
@@ -47,7 +43,7 @@ On Friday, June 12, the US government applied export controls to our newest mode
 
 **As of today, June 30, the export controls on Fable 5 and Mythos 5 [have been lifted](https://x.com/howardlutnick/status/2072100729603452965).**
 
-Fable 5 will be available starting tomorrow, Wednesday, July 1, to users globally on the Claude Platform, Claude.ai, Claude Code, and Claude Cowork. For Pro, Max, Team, and select Enterprise plans,^([1](#footnote-1)) Fable 5 will be included for up to 50% of weekly usage limits through July 7, after which it will be available via [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). We will re-enable access on AWS, Google Cloud, and Microsoft Foundry as quickly as possible.
+Fable 5 will be available starting tomorrow, Wednesday, July 1, to users globally on the Claude Platform, Claude.ai, Claude Code, and Claude Cowork. For Pro, Max, Team, and select Enterprise plans,^([^1]) Fable 5 will be included for up to 50% of weekly usage limits through July 7, after which it will be available via [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). We will re-enable access on AWS, Google Cloud, and Microsoft Foundry as quickly as possible.
 
 We have also restored access to Mythos 5 for a set of US organizations, following the US government’s approval on [June 26](https://x.com/AnthropicAI/status/2070665903440871779). We continue to coordinate with the government to [expand](expanding-project-glasswing.md) access to the broader set of domestic and international partners in the Glasswing program.
 
@@ -55,7 +51,7 @@ In the remainder of this post, we provide further details and updates in four ar
 
 1.  *A timeline of events, including updates we made to our safeguards*. We discuss the events that led to the export control directive and how we addressed it with new safeguards.
 2.  *Our general approach to safeguards*. We provide more context on how we use safety classifiers to detect potentially dangerous cybersecurity uses of our models.
-3.  *A shared industry framework*. Although we have reached a constructive resolution, these events have made clear that the industry needs a consistent way to assess and fix potential “jailbreaks” of AI models (techniques that bypass a model’s safeguards).^([2](#footnote-2)) A shared standard for judging the severity of a given jailbreak would help AI developers triage new findings as they arise, launch highly capable models with greater safety, and communicate the level of risk consistently to government and industry partners. Together with Amazon, Microsoft, Google, and other Glasswing partners, we’ve started to develop such a framework, and we outline it below.
+3.  *A shared industry framework*. Although we have reached a constructive resolution, these events have made clear that the industry needs a consistent way to assess and fix potential “jailbreaks” of AI models (techniques that bypass a model’s safeguards).^([^2]) A shared standard for judging the severity of a given jailbreak would help AI developers triage new findings as they arise, launch highly capable models with greater safety, and communicate the level of risk consistently to government and industry partners. Together with Amazon, Microsoft, Google, and other Glasswing partners, we’ve started to develop such a framework, and we outline it below.
 4.  *Deeper government collaboration*. We’re also strengthening our level of collaboration with the US government on new pre-release testing, information sharing, and research collaboration. We describe this deeper collaboration in the final section.
 
 ### Timeline and safeguard updates
@@ -94,13 +90,13 @@ The safety margin also helps mitigate jailbreaks. Many jailbreaks are narrow: th
 
 More serious jailbreaks unblock more harmful behaviors. Narrow harmful jailbreaks (row D) can elicit some specific harmful behaviors. These jailbreaks are typically of low to moderate severity, because the narrowness limits the attacker. The most concerning category is a *universal* jailbreak (row E), which unblocks a wide range of harmful behaviors.
 
-As we noted [when we launched Fable 5](claude-fable-5-mythos-5.md), it is probably impossible to make any AI model fully robust (that is, impervious) to jailbreaks.^([3](#footnote-3)) We expect that some jailbreaks will be found for our models, and that they will vary in severity: there will be many minor jailbreaks, some narrow harmful ones, and although no universal jailbreaks for Fable 5 have been discovered at the time of writing, expert safety researchers continue to red-team it. We seek to ensure that we and our safety partners will be the first to find major jailbreaks and fix them before malicious actors can use them for harm.
+As we noted [when we launched Fable 5](claude-fable-5-mythos-5.md), it is probably impossible to make any AI model fully robust (that is, impervious) to jailbreaks.^([^3]) We expect that some jailbreaks will be found for our models, and that they will vary in severity: there will be many minor jailbreaks, some narrow harmful ones, and although no universal jailbreaks for Fable 5 have been discovered at the time of writing, expert safety researchers continue to red-team it. We seek to ensure that we and our safety partners will be the first to find major jailbreaks and fix them before malicious actors can use them for harm.
 
 The cautious approach outlined above means that the vast majority of jailbreaks will not successfully unblock dangerous behaviors. Our classifiers make successful jailbreaks very costly and high-effort to produce, and even *if* a jailbreak is successful, our extra layers of defense provide additional mitigation. We’ll continue to update our classifiers as we learn more about novel jailbreak techniques.
 
 ### A consensus industry framework for jailbreaks
 
-There’s currently no consensus in the AI industry on how to describe, in objective terms, the severity of an AI jailbreak. This adds a great deal of uncertainty whenever a new jailbreak technique is discovered: developers have no agreed-upon standard for which findings to focus on most urgently, and governments have no agreed-upon standard for when to act.^([4](#footnote-4))
+There’s currently no consensus in the AI industry on how to describe, in objective terms, the severity of an AI jailbreak. This adds a great deal of uncertainty whenever a new jailbreak technique is discovered: developers have no agreed-upon standard for which findings to focus on most urgently, and governments have no agreed-upon standard for when to act.^([^4])
 
 This problem will become more acute in the coming months, as more models with powerful cybersecurity (and other) capabilities are trained, assessed, and released. A common standard for assessing AI jailbreaks would help us and other companies launch new models safely, as well as allow our users to make the most of their advanced capabilities.
 
@@ -117,7 +113,7 @@ We propose to use this severity framework to calibrate our response to newly dis
 
 Any method of scoring jailbreaks will be imperfect. Still, there is value in being able to communicate the approximate severity of a given finding through a common framework. This is a work in progress; as we receive feedback from more partners, we expect the framework to evolve over time.
 
-We expect to share more details on the proposed framework soon. In the meantime, we’re also launching a new [HackerOne program](https://hackerone.com/anthropic-cyber-jailbreak/) where security researchers can submit potential cyber jailbreaks they’ve discovered in Fable 5 (once available) for our review.
+We expect to share more details on the proposed framework soon. In the meantime, we’re also launching a new [HackerOne program](https://hackerone.com/anthropic-model-safety) where security researchers can submit potential cyber jailbreaks they’ve discovered in Fable 5 (once available) for our review.
 
 ### Partnering with the US government on frontier AI security
 
@@ -145,3 +141,11 @@ We look forward to deepening our government collaboration in the ways we’ve de
 03Analogously, no piece of software is immune to vulnerabilities (though in general, software vulnerabilities are more straightforwardly discovered and patched than LLM jailbreaks).[](#footnote-ref-3)
 
 04In other areas of security research, there *are* agreed-upon standards: for example, the [Common Vulnerability Scoring System](https://www.first.org/cvss/) (CVSS) is a common way of assessing the severity of a given software vulnerability.[](#footnote-ref-4)
+
+[^1]:
+
+[^2]:
+
+[^3]:
+
+[^4]:

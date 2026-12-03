@@ -2,7 +2,7 @@
 title: "Delete Workspace Member - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/members/remove"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:21Z"
+fetched_at: "2026-12-03T06:30:32Z"
 tags: ["api"]
 ---
 
@@ -116,7 +116,7 @@ Response 200
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```
 
@@ -132,4 +132,4 @@ Response 200
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"

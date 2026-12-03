@@ -2,7 +2,7 @@
 title: "Get Cost Over Time - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/cost_report/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-26T06:25:56Z"
+fetched_at: "2026-12-03T06:30:03Z"
 tags: ["api"]
 ---
 

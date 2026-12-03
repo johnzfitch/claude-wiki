@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:23Z"
-last_modified: "Wed, 02 Dec 2026 05:07:14 GMT"
+fetched_at: "2026-12-03T06:30:02Z"
+last_modified: "Thu, 03 Dec 2026 06:23:41 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -76,7 +76,7 @@ A permission mode sets which actions Claude can take in a session without asking
 
 ## [](#available-modes)Available modes
 
-Each mode makes a different tradeoff between convenience and oversight. The table below shows what Claude can do without a permission prompt in each mode. Manual mode appears under its config value, `default`.
+Each mode makes a different tradeoff between convenience and oversight. The table below shows what Claude can do without a permission prompt in each mode on your computer. Manual mode appears under its config value, `default`. For a cloud session, see [Switch permission modes](#switch-permission-modes).
 
 | Mode | What runs without asking | Best for |
 |:---|:---|:---|
@@ -263,9 +263,9 @@ The JetBrains plugin runs Claude Code in the IDE terminal, so switching permissi
 
 Cowork doesn’t use these modes. It has its own permission modes, enabled separately, and shows no mode selector at all until a mode beyond its default is enabled for your account. See the [Cowork docs](https://claude.com/docs/cowork/overview).For desktop-specific details, see [Choose a permission mode](../16-Mobile-Desktop/desktop.md#choose-a-permission-mode) in the Desktop guide.**As a default**: set `defaultMode` in [settings](settings.md#where-settings-live). The desktop app reads the same settings files as the CLI and applies the permission mode to new local sessions.A mode you pick in the mode selector in a local session is remembered per folder and outranks a `defaultMode` in the project’s `.claude/` settings. A new local session can still start in a `defaultMode` from `~/.claude/settings.json` or managed settings, so check the selector before your first message. If you pick Plan, it applies to this session only.For where `defaultMode` goes in a settings file, see the example under [Start in a different permission mode](#start-in-a-different-mode).
 
-On [claude.ai/code](https://claude.ai/code), use the mode dropdown in the row under the prompt box. In the mobile app, tap the **+** button in the prompt box, then **Permission**. Cloud sessions and Remote Control sessions offer different permission modes:
+On [claude.ai/code](https://claude.ai/code), use the mode dropdown in the row under the prompt box. In the mobile app, tap the **+** button in the prompt box, then the **Permission** row. If you don’t see that row, tap the **More** row first. Cloud sessions and Remote Control sessions offer different permission modes:
 
-- **[Cloud sessions](claude-code-on-the-web.md)**: Accept edits, Plan, and Auto. Accept edits corresponds to `default` mode: cloud sessions pre-approve file edits regardless of mode, so the dropdown shows Accept edits instead of Manual. Cloud sessions still honor `defaultMode: "acceptEdits"` from settings. Auto mode appears unless your organization turns it off, and on claude.ai/code it’s grayed out if the selected model doesn’t [support it](#eliminate-prompts-with-auto-mode). Bypass permissions isn’t available.
+- **[Cloud sessions](claude-code-on-the-web.md)**: Accept edits, Plan, and Auto. In Accept edits mode, Claude can run most shell commands and make most file edits in most cloud sessions without asking. Cloud sessions honor `defaultMode: "acceptEdits"` from settings. Auto mode appears unless your organization turns it off, and on claude.ai/code it’s grayed out if the selected model doesn’t [support it](#eliminate-prompts-with-auto-mode). Bypass permissions isn’t available.
 - **[Remote Control](remote-control.md) sessions** on your local machine: Manual, Accept edits, Plan, and Auto for a session you started yourself, and you can’t select Bypass permissions from the app. To use Auto, the session has to meet the auto mode [availability requirements](#eliminate-prompts-with-auto-mode). For a project thread running on your computer, see [Run a thread on your own computer](claude-projects.md#run-a-thread-on-your-own-computer).
   - Except for Bypass permissions, the dropdown shows the permission mode the local session is in, including one set from the terminal. It updates when the permission mode changes in the app or in the terminal.
   - Sessions hosted by the [desktop app](../16-Mobile-Desktop/desktop.md) or the [VS Code extension](../03-IDE-Integrations/vs-code.md) report permission mode changes to claude.ai as they happen, the same as sessions hosted in a terminal.
@@ -278,7 +278,7 @@ claude remote-control --permission-mode acceptEdits
 
 ## [](#auto-approve-file-edits-with-acceptedits-mode)Auto-approve file edits with acceptEdits mode
 
-`acceptEdits` mode lets Claude create and edit files in your working directory without prompting. The status bar shows `⏵⏵ accept edits on` while this mode is active. In addition to file edits, `acceptEdits` mode auto-approves common filesystem Bash commands: `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, and `sed`. Except for `touch`, these commands are also auto-approved when prefixed with safe environment variables such as `LANG=C` or `NO_COLOR=1`, or process wrappers such as `timeout`, `nice`, or `nohup`. Like file edits, auto-approval applies only to paths inside your working directory or `additionalDirectories`. These still prompt:
+`acceptEdits` mode lets Claude create and edit files in your working directory without prompting. The status bar shows `⏵⏵ accept edits on` while this mode is active. This section covers sessions on your computer. For a cloud session, see [Switch permission modes](#switch-permission-modes). In addition to file edits, `acceptEdits` mode auto-approves common filesystem Bash commands: `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, and `sed`. Except for `touch`, these commands are also auto-approved when prefixed with safe environment variables such as `LANG=C` or `NO_COLOR=1`, or process wrappers such as `timeout`, `nice`, or `nohup`. Like file edits, auto-approval applies only to paths inside your working directory or `additionalDirectories`. These still prompt:
 
 - Paths outside that scope
 - Writes to [protected paths](#protected-paths)
@@ -371,7 +371,7 @@ To skip asking the server and always use Claude Code’s own classifier requests
 
 ### [](#default-classifier-model)Default classifier model
 
-By default, classifier requests go to Claude Sonnet 5. If `/status` shows `Auto mode server` as `Enabled`, they’re sent only for calls outside [the server’s review](#server-side-classifier-review). Find the first row in this table that matches your session. You get that row’s model in place of Sonnet 5.
+By default, classifier requests go to Claude Sonnet 5. If `/status` shows `Auto mode server` as `Enabled`, they’re sent only for calls outside [the server’s review](#server-side-classifier-review). The following table lists some sessions whose classifier model can differ from Sonnet 5. If more than one row matches, the first applies.
 
 | Your session | Classifier model |
 |----|----|
@@ -810,7 +810,7 @@ The mounted drive prompt appears on macOS, Linux, and WSL when a recursive `rm` 
 
 #### [](#paths-that-get-the-mounted-drive-prompt)Paths that get the mounted drive prompt
 
-Match the target of your recursive `rm` or `/*` removal against these path shapes, where each placeholder such as `<drive>` or `<name>` stands for exactly one path segment:
+This table lists the path shapes that trigger the mounted drive prompt as the target of a recursive `rm` or `/*` removal. Each placeholder, such as `<drive>` or `<name>`, stands for exactly one path segment:
 
 | Under | Path shapes that get the prompt | Examples |
 |:---|:---|:---|
@@ -923,7 +923,7 @@ Removals run with no prompt only in `bypassPermissions` mode itself, not in plan
 To check whether `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS` is working, read the line Claude Code prints at startup. In a `-p` run, it’s on stderr. In an Agent SDK app, pass the [`stderr` option](../05-Agent-SDK/agent-sdk-typescript.md#options) to read it. The line says one of these:
 
 - **`is set, so dangerous rm commands can run without a prompt`**: removals can run with no prompt once managed settings and plugin hooks have loaded. If removals keep getting a prompt or denial, see [Why the critical-path removal prompt stays on](#why-the-critical-path-removal-prompt-stays-on)
-- **`has no effect in this session`**: removals keep their usual prompt or denial for the whole session. To change that, find your case under [Why the critical-path removal prompt stays on](#why-the-critical-path-removal-prompt-stays-on)
+- **`has no effect in this session`** or **`has no effect on dangerous rm commands in this session`**: removals keep their usual prompt or denial for the whole session. To change that, find your case under [Why the critical-path removal prompt stays on](#why-the-critical-path-removal-prompt-stays-on)
 - **`has no effect while the Windows registry cannot be read for managed settings`**: removals keep their usual prompt or denial, and the variable takes effect with no restart if a later read of the registry succeeds. If removals keep getting a prompt or denial, see [Why the critical-path removal prompt stays on](#why-the-critical-path-removal-prompt-stays-on)
 
 A missing line doesn’t mean the prompt is on: an Agent SDK app with no `stderr` option sees no line, and removals can still run with no prompt. Otherwise, check that you set the variable in the launch environment, that the session [can enter `bypassPermissions` mode](#skip-all-checks-with-bypasspermissions-mode), and that `claude` isn’t inside another session. Some sessions [start without the variable](#why-the-critical-path-removal-prompt-stays-on). If you see one of these lines and didn’t set the variable, find where it’s set, such as your shell profile, and remove it.

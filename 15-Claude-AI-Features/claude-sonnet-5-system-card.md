@@ -2,7 +2,7 @@
 title: "Claude Sonnet 5 System Card 9E7091939D"
 source_url: "https://www.anthropic.com/claude-sonnet-5-system-card"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:45Z"
+fetched_at: "2026-12-03T06:29:30Z"
 tags: ["claude-ai"]
 ---
 

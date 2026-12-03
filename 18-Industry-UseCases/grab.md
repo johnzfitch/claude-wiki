@@ -2,7 +2,7 @@
 title: "Grab Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/grab"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:52Z"
+fetched_at: "2026-12-03T06:31:34Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -81,6 +81,21 @@ The Assistant’s deployment across diverse regional markets showcases Claude’
 Grab sees Claude as the long-term foundation for their merchant support ecosystem. The company plans to expand the Assistant’s capabilities and streamline development through standardized infrastructure for multiple engineering teams to contribute innovations more efficiently. The company is exploring MCPs for their backend infrastructure to accelerate new feature implementation across teams.
 
 The company’s mission extends beyond technology to economic empowerment, ensuring that small and medium-sized businesses across the region as well as everyday entrepreneurs have access to the same quality recommendations and insights that drive success in the digital economy.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

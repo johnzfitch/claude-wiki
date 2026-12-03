@@ -2,8 +2,8 @@
 title: "Set up Code Review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:24:32Z"
-last_modified: "Wed, 02 Dec 2026 05:07:11 GMT"
+fetched_at: "2026-12-03T06:28:27Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -83,7 +83,7 @@ Select the repositories you want reviewed, then click the button that adds them,
 
 Click Turn on
 
-In the **Choose what Claude does on these repositories** dialog, leave **Code review** selected. If **Steward** is selected and you can change it, clear it unless you also want [PR Steward](pr-steward.md) on these repositories. Then click **Turn on**, which is the click that turns Code Review on.If you close the dialog any other way, your repositories stay added. To turn Code Review on then, use the switch under **Review** again.Each repository starts set to review after every push, which runs the most reviews. To run fewer, [set when reviews run](#set-when-reviews-run).
+In the **Choose what Claude does on these repositories** dialog, leave the **Code review** checkbox selected. If the **Steward** checkbox is selected and you can change it, clear it unless you also want [PR Steward](pr-steward.md) on these repositories. Then click **Turn on**.If you close the dialog any other way, your repositories stay added. To turn Code Review on then, use the switch under **Review** again.Each repository starts set to review after every push, which runs the most reviews. To run fewer, [set when reviews run](#set-when-reviews-run).
 
 6
 
@@ -176,7 +176,7 @@ To cover the organization, click **Edit** on its row, select a **Review runs** o
 
 ### [](#turn-off-code-review-or-remove-a-repository)Turn off Code Review or remove a repository
 
-In [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review), pick the control that matches what you want to stop:
+In [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review), you can turn off Code Review for one repository, a GitHub organization, or everything, or remove a repository:
 
 - **One repository, keeping it in the list**: click **Edit** on its row and turn off **Code review**. The table shows the repository as Off.
 - **One repository, removing it**: click **Edit** on its row, then **Remove repository** at the bottom of the dialog. Another Claude organization can then set that repository up. While the repository’s GitHub organization is covered as a whole, you can’t remove it; turn off its **Code review** switch instead.

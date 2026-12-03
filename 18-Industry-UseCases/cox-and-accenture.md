@@ -2,7 +2,7 @@
 title: "Cox Communications & Accenture Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cox-and-accenture"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:23Z"
+fetched_at: "2026-12-03T06:29:39Z"
 tags: ["case-studies"]
 ---
 

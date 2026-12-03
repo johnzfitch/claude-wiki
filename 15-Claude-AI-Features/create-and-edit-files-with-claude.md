@@ -2,13 +2,11 @@
 title: "Create and edit files with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:53Z"
+fetched_at: "2026-12-03T06:30:48Z"
 tags: ["claude-ai", "enterprise", "security"]
 ---
 
 # Create and edit files with Claude
-
-Updated today
 
 
 Claude can execute code to create and work with files directly in your conversations. Prompt Claude using natural language to generate Excel spreadsheets, PowerPoint presentations, Word documents, and PDF files that you can download and use immediately.
@@ -305,7 +303,7 @@ File creation is supported on Claude for iOS and Android. Note that when you tap
 
 ### Can Claude create files in a chat that uses my linked accounts?
 
-Claude can make plain text files (such as .csv, .md, and .html) and show text and tables in the chat. After Claude uses your linked accounts in Personal Finance in a chat, it may not be able to run code, make other files (Word, Excel, PowerPoint, or PDF), or publish an artifact. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+Claude can make plain text files (such as .csv, .md, and .html) and show text and tables in the chat. After Claude uses your linked accounts in Personal Finance in a chat, it may not be able to run code, make other files (Word, Excel, PowerPoint, or PDF), or publish an artifact. Learn more in **[Use Personal Finance in Claude](use-personal-finance-with-claude.md)**.
 
 ### Do artifacts work with file creation?
 

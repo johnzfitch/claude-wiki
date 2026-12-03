@@ -2,13 +2,11 @@
 title: "Get started with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114491-getting-started-with-claude"
 category: "01-Getting-Started"
-fetched_at: "2026-12-02T06:26:21Z"
+fetched_at: "2026-12-03T06:31:12Z"
 tags: ["getting-started"]
 ---
 
 # Get started with Claude
-
-Updated today
 
 
 ## What is Claude?
@@ -56,7 +54,7 @@ Type your prompt into the chat interface and click the submit button to start a 
 
 The model you're currently chatting with is displayed either below your text input (on web and desktop) or in the message box (on mobile). If you don't see it, tap the message box. You can click on the model you're using to open the model selector and switch to another available model.
 
-You can also choose how much effort Claude puts into each response and whether it uses extended thinking. Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+You can also choose how much effort Claude puts into each response and whether it uses extended thinking. Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ### Can I chat with Claude in different languages?
 

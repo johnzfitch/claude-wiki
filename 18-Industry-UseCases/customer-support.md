@@ -2,8 +2,7 @@
 title: "Customer support | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/customer-support"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:27:26Z"
-last_modified: "Wed, 02 Dec 2026 06:16:47 GMT"
+fetched_at: "2026-12-03T06:31:53Z"
 tags: ["case-studies"]
 ---
 
@@ -128,7 +127,7 @@ Nhung Ho, Vice President of AI
 
 Fergal Reid, VP of AI
 
-[Read story](intercom.md)
+[Read story](customers-intercom.md)
 
 > “Claude performed so well that we’re reevaluating our entire model infrastructure. The reasoning capabilities are significantly better, and the conversational tone feels much more natural even out of the box.”
 

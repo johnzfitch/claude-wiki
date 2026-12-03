@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-575 plugins
+584 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -12533,7 +12533,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -13252,7 +13252,7 @@ Add `--case <glob>` to filter by case name and `--tag <tag>` to keep cases with 
 
 ### [](#grant-tools)Grant tools
 
-Runs never stop to ask for permission. Built-in tools that need a grant you didn’t give, such as `Bash`, `Write`, `Edit`, `WebFetch`, and `WebSearch`, are removed from the session, so Claude can’t call them at all. A run pre-approves the read-only tools the case lists in `allowed_tools`, from `Read`, `Glob`, `Grep`, `NotebookRead`, `Skill`, `AskUserQuestion`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`, plus whatever you grant with `--allow-tools`. That grant applies to every case in the run. To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them with `--allow-tools`:
+Runs never stop to ask for permission. Built-in tools that need a grant you didn’t give, such as `Bash`, `Write`, `Edit`, `WebFetch`, and `WebSearch`, are removed from the session, so Claude can’t call them at all. A run pre-approves the read-only tools the case lists in `allowed_tools`, from `Read`, `Glob`, `Grep`, `Skill`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`. To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them with `--allow-tools`, which applies to every case in the run:
 
 ```python
 claude plugin eval . --allow-tools Write Edit "Bash(npm test *)"
@@ -13398,7 +13398,10 @@ A case’s `allowed_tools` and a skill’s own `allowed-tools` frontmatter can�
 
 Each run gets a temporary home directory, working directory, and Claude Code configuration, and the agent under test runs there as a `claude -p` child process with only your plugin loaded. Keep these consequences in mind when you write cases:
 
-- **Nothing personal or project-level loads.** Your user settings, hooks, `CLAUDE.md` files, MCP servers, other installed plugins, memory, and skills are absent. Project-scoped configuration isn’t read anywhere either: no `.claude/` directory, `CLAUDE.md`, or `.mcp.json` loads from above the workspace or inside it, even one a `scaffold_script` wrote, and `add_dirs` directories grant read access only. Most of your shell environment is withheld too; only an [allowlist](#prompt-md-fields) and `EVAL_*` variables reach the run. Ship any skills, agents, hooks, or MCP servers a case depends on in the plugin under test, since a [`scaffold_script`](#add-setup-or-history-with-case-yaml) can supply only files and git state.
+- **Personal and project Claude Code configuration files don’t load.** Ship any skills, agents, hooks, or MCP servers a case depends on in the plugin under test, since a [`scaffold_script`](#add-setup-or-history-with-case-yaml) can supply only files and git state.
+  - **Personal**: your user settings file, hooks, `CLAUDE.md` files, MCP servers, other installed plugins, memory, and skills are absent.
+  - **Project**: no `.claude/` directory, `CLAUDE.md`, or `.mcp.json` loads from above the workspace or inside it, even one a `scaffold_script` wrote. Directories in `add_dirs` grant read access only.
+- **Most of your shell environment is withheld.** Only an [allowlist](#prompt-md-fields) and `EVAL_*` variables reach the run.
 - **Managed policy can still restrict a run.** Restrictions in [managed settings](../13-Enterprise-Admin/managed-settings.md) an administrator deployed to the machine apply inside a run, so results on a managed machine can differ from an unmanaged one by that policy.
 - **The Artifact tool is off.** A skill that publishes an [artifact](../02-Claude-Code-CLI/artifacts.md) can be graded only on what it produces before that step.
 - **The case definitions are hidden from the agent.** A run can’t read the eval directory, so Claude can’t see the case’s prompt, its graders, or sibling cases.
@@ -14427,10 +14430,7 @@ If you maintain a CLI or SDK, your tool can prompt Claude Code users to install 
 
 To publish a plugin, see [Publish and distribute a plugin](plugins-publish.md).
 
-
-[​](#emit-the-hint)
-
-Emit the hint
+## [](#emit-the-hint)Emit the hint
 
 Emit the tag only when `CLAUDECODE` or `CLAUDE_CODE_CHILD_SESSION` is set, so it doesn’t appear when a person runs your CLI directly. Claude Code sets `CLAUDECODE=1` in the commands it runs through the Bash and PowerShell tools and in hook commands. On v2.1.172 and later it also sets `CLAUDE_CODE_CHILD_SESSION=1` there. The variables differ in which processes carry them:
 
@@ -14480,10 +14480,7 @@ fi
 
 Replace `example-cli` with your plugin’s name in the official marketplace. You can emit the hint on every invocation, because Claude Code prompts for each plugin once. To check the emitter, run `CLAUDECODE=1 example-cli` in a terminal and confirm the tag line appears on stderr, then run `example-cli` without the variable and confirm nothing extra prints.
 
-
-[​](#hint-format)
-
-Hint format
+## [](#hint-format)Hint format
 
 The tag must occupy its own line; Claude Code ignores a tag embedded mid-line. The tag takes three attributes, all required:
 
@@ -14495,10 +14492,7 @@ The tag must occupy its own line; Claude Code ignores a tag embedded mid-line. T
 
 Values may be double-quoted or unquoted; an unquoted value can’t contain whitespace. Claude Code removes the line from the output even when `v` or `type` is unrecognized.
 
-
-[​](#check-when-the-prompt-appears)
-
-Check when the prompt appears
+## [](#check-when-the-prompt-appears)Check when the prompt appears
 
 The prompt appears only in interactive terminal sessions. In `claude -p` runs, in subagent runs, and in hook command output, the tag is stripped and no prompt is shown. All of these checks must also pass:
 
@@ -14508,10 +14502,7 @@ The prompt appears only in interactive terminal sessions. In `claude -p` runs, i
 - **Not turned off**: the user hasn’t chosen **No, and don’t show plugin installation hints again**
 - **Local, attended session**: the session’s workspace is local rather than on a cloud or remote machine, and the session isn’t running unattended. For example, a session started with `--cloud`, one serving Remote Control, or an agent-team teammate never prompts
 
-
-[​](#preview-what-the-user-sees)
-
-Preview what the user sees
+## [](#preview-what-the-user-sees)Preview what the user sees
 
 When the checks in [Check when the prompt appears](#check-when-the-prompt-appears) pass, Claude Code shows a **Plugin recommendation** dialog like the following:
 
@@ -14539,13 +14530,16 @@ The dialog names the first word of the shell command Claude ran, so users can sp
 - **No, and don’t show plugin installation hints again**: turns off future hint prompts for that user
 - **No answer for 30 seconds**: counts as **No**
 
+## [](#next-steps)Next steps
 
-[​](#next-steps)
-
-Next steps
-
-- [Publish and distribute a plugin](plugins-publish.md): the routes for distributing a plugin, including the official marketplace, which the hint requires
+- [Publish and distribute a plugin](plugins-publish.md): share a plugin through your own marketplace or Anthropic’s directory
 - [Plugin commands reference](plugins-cli-reference.md#plugin-install): the shell command that installs the same plugin outside a session
+
+
+Measure cost and usage
+
+
+Overview
 
 ---
 
@@ -14897,11 +14891,13 @@ With `--json`, Claude Code prints an array with one object per installation. Eac
 | `lastUpdated` | string | ISO timestamp of the last update. Marketplace installs only |
 | `projectPath` | string | Project the install belongs to. `project` and `local` scope only |
 | `mcpServers` | object | The plugin’s MCP server definitions, when a marketplace-installed plugin has any |
+| `mcpServerNamespace` | string | The `<plugin-name>` part of each [`plugin:<plugin-name>:<server-name>` server name](../06-MCP-Tools/General/mcp.md#plugin-provided-mcp-servers). Present with the `mcpServers` field. Requires Claude Code v2.1.335 or later |
 | `errors` | array of strings | Load errors, when the plugin failed to load |
 | `notes` | array of strings | Warnings that aren’t load errors, such as authoring issues or [packages that aren’t installed](plugins-loading.md#when-the-dependency-install-fails-or-is-skipped) |
 | `errorDetails` | array of objects | One object per `errors` entry, giving its diagnostic `type` and the names it refers to, such as the plugin, marketplace, server, or file. Requires Claude Code v2.1.268 or later |
 | `noteDetails` | array of objects | The same detail objects for each `notes` entry. Requires Claude Code v2.1.268 or later |
 | `hasUserConfig` | boolean | Present and `true` when the plugin loaded and its manifest declares [`userConfig` options](plugins-reference.md#user-configuration). Absent for a plugin that failed to load, whatever its manifest declares. Requires Claude Code v2.1.285 or later |
+| `requiredByOrganization` | boolean | Present and `true` for a synced plugin that [your organization requires](plugins-loading.md#control-which-synced-plugins-load). Requires Claude Code v2.1.335 or later |
 | `projectEnabled` | boolean | Whether the project’s shared `.claude/settings.json` turns the plugin on. Marketplace installs only. Requires Claude Code v2.1.285 or later |
 | `dataDirSize` | object | With `--data-size`, the size of the plugin’s [saved data directory](#what-an-uninstall-deletes-and-keeps) as `bytes` and `human`; absent when the directory is missing or empty. Marketplace installs only. Requires Claude Code v2.1.285 or later |
 | `dataDirUnreadable` | boolean | With `--data-size`, `true` when the saved data directory exists but couldn’t be measured. Marketplace installs only. Requires Claude Code v2.1.285 or later |
@@ -15619,7 +15615,7 @@ Automated code review for pull requests using multiple specialized agents with c
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/code-review)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/code-review)
 - 
 
   Installs438,525
@@ -15687,7 +15683,7 @@ Agent that simplifies and refines code for clarity, consistency, and maintainabi
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/code-simplifier)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/code-simplifier)
 - 
 
   Installs346,763
@@ -16224,7 +16220,7 @@ Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Con
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/ced2fd37d768999db82a2f95fe90ea8c0e8cc34b/external_plugins/context7)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/context7)
 - 
 
   Installs417,801
@@ -16793,7 +16789,7 @@ Your users follow the steps in [Keep plugins updated](discover-plugins.md#keep-p
 
 ### [](#depend-on-a-plugin-from-another-marketplace)Depend on a plugin from another marketplace
 
-By default, Claude Code doesn’t install a dependency from a different marketplace than the declaring plugin’s own, unless the user already has that dependency installed and enabled at the same scope. This default prevents one marketplace from silently installing plugins from a source the user hasn’t reviewed. To allow the install, add the target marketplace’s name to `allowCrossMarketplaceDependenciesOn` in the root marketplace’s `marketplace.json`. The root marketplace is the one that hosts the plugin the user is installing. Only the root marketplace’s allowlist applies. The following `marketplace.json` allows `deploy-kit` to depend on a plugin from `your-shared-marketplace`:
+By default, Claude Code doesn’t install a dependency from a different marketplace than the declaring plugin’s own, unless the user already has that dependency installed and enabled at the same scope. This default prevents one marketplace from silently installing plugins from a source the user hasn’t reviewed. To allow the install, add the target marketplace’s name to the `allowCrossMarketplaceDependenciesOn` allowlist in the root marketplace’s `marketplace.json`. The root marketplace is the one that hosts the plugin the user is installing. The following `marketplace.json` allows `deploy-kit` to depend on a plugin from `your-shared-marketplace`:
 
 .claude-plugin/marketplace.json
 
@@ -16814,7 +16810,12 @@ By default, Claude Code doesn’t install a dependency from a different marketpl
 }
 ```
 
-If `allowCrossMarketplaceDependenciesOn` is missing or doesn’t include the target marketplace, Claude Code doesn’t install the dependency. When the dependency is declared in the marketplace entry, the install itself is refused with a message that starts `Dependency "audit-logger@your-shared-marketplace" (required by deploy-kit@your-marketplace) is in marketplace "your-shared-marketplace", which is not in the allowlist` and names the field to set. When it’s declared in `plugin.json`, the install completes without the dependency and your plugin then fails to load. The allowlist check doesn’t apply to a dependency that is already enabled. If a user installs `audit-logger` from `your-shared-marketplace` themselves first, at the same scope, `deploy-kit` then installs without any change to the allowlist.
+If you leave `your-shared-marketplace` off this allowlist and a user installs `deploy-kit`, Claude Code doesn’t install `audit-logger` for it:
+
+- **Dependency declared in the marketplace entry**: `claude plugin install` refuses the install with a message that contains `Dependency "audit-logger@your-shared-marketplace" (required by deploy-kit@your-marketplace) is in marketplace "your-shared-marketplace", which is not in the allowlist` and names the field to set
+- **Dependency declared in `plugin.json`**: the install completes without `audit-logger`, and `deploy-kit` then fails to load
+
+The allowlist check doesn’t apply to a dependency that is already enabled. If a user installs `audit-logger` from `your-shared-marketplace` themselves first, at the same scope, `deploy-kit` then installs without any change to the allowlist.
 
 ### [](#test-a-plugin-and-its-dependency-locally)Test a plugin and its dependency locally
 
@@ -16942,7 +16943,7 @@ Comprehensive feature development workflow with specialized agents for codebase 
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/feature-dev)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/feature-dev)
 - 
 
   Installs256,017
@@ -17010,7 +17011,7 @@ Frontend design skill for UI/UX implementation
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/frontend-design)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/frontend-design)
 - 
 
   Installs1,134,112
@@ -17080,7 +17081,7 @@ Official GitHub MCP server for repository management. Create issues, manage pull
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/external_plugins/github)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/github)
 - 
 
   Installs319,381
@@ -17252,7 +17253,7 @@ ln -s ../../shared-plugin/skills/foo ./skills/foo
 
 ## [](#distribute-through-organization-settings)Distribute through organization settings
 
-On a Team or Enterprise plan, you can also distribute the marketplace through [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) on claude.ai instead of hosting it somewhere users add it themselves. Organization sync reads the repository through your organization’s GitHub or GitLab connection on claude.ai, so your users’ git credentials aren’t involved. Organization sync is stricter about the repository than `/plugin marketplace add` is:
+On a Team or Enterprise plan, you can also distribute the marketplace through [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces), or the **Marketplaces** page in the newer layout. Organization sync reads the repository through your organization’s GitHub or GitLab connection on claude.ai, so your users’ git credentials aren’t involved. Organization sync is stricter about the repository than `/plugin marketplace add` is:
 
 - **Marketplace repository**: on github.com and gitlab.com, it must be private or internal
 - **Plugin sources**: organization sync accepts only some [source types](plugins-marketplace-reference.md#plugin-sources)
@@ -17273,7 +17274,7 @@ Tell users what each protocol needs on their machine:
 - **SSH**: the key must work without a passphrase prompt, for example because it’s loaded in `ssh-agent`. The host must already be in `known_hosts`.
 - **HTTPS**: Claude Code leaves the user’s git credential helper enabled but forbids it from prompting, and doesn’t run askpass programs such as one set in `GIT_ASKPASS`. A credential the helper already stores works; one it would have to ask for fails. On GitHub, `gh auth login` followed by `gh auth setup-git` stores one.
 
-For a GitHub Enterprise Server host, users need git access to that host from their machine. See [Plugin marketplaces on GHES](../02-Claude-Code-CLI/github-enterprise-server.md#plugin-marketplaces-on-ghes) for what each Claude Code surface needs to reach a GHES-hosted marketplace. If you distribute through [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) on claude.ai instead, your users’ git credentials aren’t involved. See [Distribute through organization settings](#distribute-through-organization-settings).
+For a GitHub Enterprise Server host, users need git access to that host from their machine. See [Plugin marketplaces on GHES](../02-Claude-Code-CLI/github-enterprise-server.md#plugin-marketplaces-on-ghes) for what each Claude Code surface needs to reach a GHES-hosted marketplace. If you [distribute through organization settings](#distribute-through-organization-settings) on claude.ai instead, your users’ git credentials aren’t involved.
 
 ### [](#serve-users-who-have-no-git-host-account)Serve users who have no git-host account
 
@@ -17518,12 +17519,7 @@ For an [inline plugin entry](../02-Claude-Code-CLI/settings-reference.md#extrakn
 
 ## [](#depend-on-and-recommend-other-plugins)Depend on and recommend other plugins
 
-An entry can declare dependencies on other plugins.
-
-- **Version ranges**: a dependency can carry a semver range.
-- **Cross-marketplace dependencies**: a dependency from another marketplace installs only when your marketplace lists that marketplace in `allowCrossMarketplaceDependenciesOn`.
-
-For version ranges, the `<plugin>--v<version>` git-tag convention they resolve against, and cross-marketplace trust, see [Plugin dependencies](plugins-dependencies.md). To have Claude Code suggest a plugin when a project matches it, add a `relevance` block to the entry with the signals that identify the project. Users see these suggestions only when an admin lists your marketplace in `pluginSuggestionMarketplaces`. For the signals and the enablement step, see [Plugin relevance](plugins-relevance.md).
+An entry can declare dependencies on other plugins. For version ranges, the `<plugin>--v<version>` git-tag convention they resolve against, and dependencies on another marketplace’s plugins, see [Plugin dependencies](plugins-dependencies.md). To have Claude Code suggest a plugin when a project matches it, add a `relevance` block to the entry with the signals that identify the project. Users see these suggestions only when an admin lists your marketplace in `pluginSuggestionMarketplaces`. For the signals and the enablement step, see [Plugin relevance](plugins-relevance.md).
 
 ## [](#work-around-what-a-marketplace-can’t-do)Work around what a marketplace can’t do
 
@@ -17815,7 +17811,7 @@ Because `${CLAUDE_PLUGIN_ROOT}` points at a version directory, a plugin’s root
 
 Claude Code loads some plugins in place from where you keep them and copies the rest into the cache, according to their origin:
 
-- **`--plugin-dir` and skills-directory plugins**: the directory loads in place and is never copied. A `--plugin-url` archive or a `--plugin-dir` `.zip` is extracted into a session temp directory first
+- **`--plugin-dir` and skills-directory plugins**: on your machine, the directory loads in place. A `--plugin-url` archive or a `--plugin-dir` `.zip` is extracted into a session temp directory first
 - **Relative-path plugins in a marketplace you added from a local path**: the plugin loads in place from its path inside the marketplace folder. Your edits to the source directory take effect at the next session start or `/reload-plugins`, and you don’t need to increase the version. The plugin’s hook processes and MCP and LSP servers receive a `CLAUDE_PLUGIN_ROOT` that points at the source directory. For its Node.js package dependencies, see [When the dependency install runs](#when-the-dependency-install-runs)
 - **`command`-source plugins in [link mode](plugins-marketplace-reference.md#command-plugin-source)**: the directory the command printed loads in place, through links in the cache entry
 - **Every other marketplace plugin**: Claude Code copies the plugin into `cache/<marketplace>/<plugin>/<version>/` at install and loads that copy. Files outside the plugin directory aren’t copied, so when a script inside a copied plugin reads a path above the plugin root, such as `../shared`, it doesn’t find them
@@ -17952,7 +17948,7 @@ When enabled plugins from different origins share a manifest name, this order de
     - **An installed marketplace plugin**: replaced silently. `claude plugin list` still shows the marketplace row as enabled, because that row reflects your settings. Only the log Claude Code writes under `~/.claude/debug/` when you start with `--debug` records `Plugin "<name>" from --plugin-dir overrides installed version`
     - **A skills-directory plugin**: replaced with a `/plugin` **Errors** tab row that reads `Not loaded — the name "<name>" is already taken by a session-only plugin (--plugin-dir / --plugin-url), which takes precedence`
 3.  An installed marketplace plugin. A skills-directory plugin of the same name gets the same `Not loaded` row, naming the installed plugin
-4.  A skills-directory plugin. Between two of these, the copy under `~/.claude/skills/` loads and the project’s `.claude/skills/` copy is dropped, with a row that says which path shadowed it
+4.  A skills-directory plugin. Between two of these, the copy under `~/.claude/skills/` loads and the project’s `.claude/skills/` copy isn’t loaded, with a row that says which path shadowed it
 5.  A plugin [synced from claude.ai](#synced-plugins). When an enabled plugin from any other origin matches its name, Claude Code loads that plugin and reports the synced copy as not loaded. To use the claude.ai copy instead, disable your own copy
 
 Because the order compares manifest names, a `--plugin-dir` plugin named `hello-plugin` replaces `hello@example-marketplace` when that plugin’s manifest also says `"name": "hello-plugin"`.
@@ -18036,7 +18032,7 @@ These cases are covered on other pages:
 - **Building or hosting a marketplace**: see [Create a marketplace](plugin-marketplaces.md) and [Host and maintain a marketplace](plugins-host-marketplace.md)
 - **Allowlist and blocklist recipes**: see [Manage plugins for your organization](plugins-org.md)
 
-Find the section for what you’re writing or reading:
+You can look up the marketplace file, sources, and validation output in these sections:
 
 - **The marketplace file**: [Top-level fields](#top-level-fields) and [Plugin entries](#plugin-entries)
 - **An entry’s `source`**: [Plugin sources](#plugin-sources)
@@ -18078,7 +18074,7 @@ The table lists every key Claude Code reads from `marketplace.json`. `name`, `ow
 | `metadata.description`, `metadata.version` | string | Alternate location for `description` and `version` |
 | `metadata.pluginRoot` | string | Directory that bare plugin source names resolve under. See [Relative path plugin source](#relative-path-plugin-source) |
 | `forceRemoveDeletedPlugins` | boolean | When `true`, a plugin you remove from `plugins` is uninstalled on users’ machines. See [Host and maintain a marketplace](plugins-host-marketplace.md) |
-| `allowCrossMarketplaceDependenciesOn` | array of strings | Marketplace names whose plugins may be installed as dependencies of this marketplace’s plugins. When you install a plugin, only the list in that plugin’s own marketplace applies, for its whole dependency chain. See [Plugin dependencies](plugins-dependencies.md) |
+| `allowCrossMarketplaceDependenciesOn` | array of strings | Marketplace names whose plugins may be installed as dependencies. See [Depend on a plugin from another marketplace](plugins-dependencies.md#depend-on-a-plugin-from-another-marketplace) |
 | `renames` | object | Map from a former plugin `name` to its current name, or to `null` for a plugin you removed. See [Host and maintain a marketplace](plugins-host-marketplace.md) |
 
 ## [](#plugin-entries)Plugin entries
@@ -18112,7 +18108,7 @@ The entry’s fields apply differently to a fetched plugin that has its own `.cl
 
 #### [](#hooks-in-an-entry)Hooks in an entry
 
-Write entry `hooks` as an inline object that maps hook event names to matcher arrays. If you write a file path or an array instead, `claude plugin validate` passes it. Those hooks never run, and Claude Code reports a `not yet supported in a marketplace entry` error for the plugin. Put file-based hooks in the plugin’s own [`hooks/hooks.json`](plugins-components.md) or `plugin.json`.
+Write the entry’s `hooks` field as an inline object that maps hook event names to matcher arrays. If you write a file path or an array instead, Claude Code reports an error for the plugin, such as `not yet supported in a marketplace entry`. The `claude plugin validate` command still passes the entry. Put file-based hooks in the plugin’s own [`hooks/hooks.json`](plugins-components.md) or `plugin.json`.
 
 #### [](#display-fields)Display fields
 
@@ -18597,7 +18593,7 @@ Each part of the output answers a different question:
 
 ### [](#lower-the-always-on-figure)Lower the always-on figure
 
-If you maintain the plugin, these changes reduce what it adds to every session. If you only use it, your options are to disable or uninstall it; see [Manage installed plugins](discover-plugins.md#manage-installed-plugins). The always-on figure counts each component’s name plus its `description` and `when_to_use` frontmatter. To lower it:
+If you maintain the plugin, these changes reduce what it adds to every session. If you only use it, your options are to disable or uninstall it; see [Manage installed plugins](discover-plugins.md#manage-installed-plugins). The always-on figure counts each component’s name plus its `description` and `when_to_use` frontmatter. You can lower it in the following ways:
 
 - Shorten skill and agent descriptions.
 - Split a large plugin so users install only the components they need.
@@ -18681,6 +18677,12 @@ On the Enterprise plan, the Analytics API answers “which plugins does my organ
 - [Lower the always-on figure](#lower-the-always-on-figure): what to change in the plugin to reduce its per-turn cost
 - [Plugin security and trust](plugins-security.md#find-plugins-in-telemetry): which telemetry fields carry plugin names and when they’re redacted
 - [Monitoring usage](../13-Enterprise-Admin/monitoring-usage.md): the full OpenTelemetry event reference
+
+
+Publish a plugin
+
+
+Recommend from your CLI
 
 ---
 
@@ -19362,7 +19364,7 @@ Put the static content that your calls share at the start of `prompt` unless you
 
 #### [](#check-for-cache-hits)Check for cache hits
 
-The result of `$.model.complete` has a `usage` object with the API’s [cache fields](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#tracking-cache-performance). `usage.cache_creation_input_tokens` counts the tokens the call wrote to the cache, and `usage.cache_read_input_tokens` counts the tokens it read from the cache. Expect a write on the first call and reads on later calls within the TTL. If every call writes and none reads, the prefix differs between calls or the calls are further apart than the TTL. For a prefix that differs, see [Choose between `prompt` and `system`](#choose-between-prompt-and-system). If both fields stay at zero on calls the model answered, nothing was cached. Check for each of these causes:
+The result of `$.model.complete` has a `usage` object with the API’s [cache fields](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#tracking-cache-performance). `usage.cache_creation_input_tokens` counts the tokens the call wrote to the cache, and `usage.cache_read_input_tokens` counts the tokens it read from the cache. When caching works, the first call writes tokens and later calls within the TTL read them. If every call writes and none reads, the prefix differs between calls or the calls are further apart than the TTL. For a prefix that differs, see [Choose between `prompt` and `system`](#choose-between-prompt-and-system). If both fields stay at zero on calls the model answered, nothing was cached. Check for each of these causes:
 
 - **The prefix is too short**: the API doesn’t cache a prefix under the model’s [minimum length](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#cache-limitations), and it returns no error
 - **Prompt caching is disabled**: when a [`DISABLE_PROMPT_CACHING` variable](../02-Claude-Code-CLI/prompt-caching.md#disable-prompt-caching) applies to the model, Claude Code removes the breakpoints and sends the text uncached
@@ -20199,7 +20201,7 @@ When Claude tries `git push --force`, the command doesn’t run and no permissio
 on('tool.call', { tool: ['Edit', 'Write'] }, async ($, e, next) => {
   // Wait for the permission check and the tool, and keep what they produced
   const result = await next(e)
-  // A refused call comes back as { deny }, and a failed one has isError set
+  // A refused or failed call has deny or isError set
   const changed = !result.deny && !result.isError
   if (changed && e.file_path.endsWith('.mdx')) $.ui.log('Claude changed ' + e.file_path)
   // Return the result as it came, so Claude reads what the tool returned
@@ -22156,7 +22158,7 @@ on('ui.render', { component: 'Pane' }, async ($, e, next) => {
 })
 ```
 
-To try the pane:
+In the pane, you can add and delete notes:
 
 - **Add a note**: type a line and press Enter. The line appears as a new row, and the field empties.
 - **Delete a note**: press Tab until the note’s `x` button has the focus, then press Enter. The `x` is the button’s label and not a hotkey, so typing the letter doesn’t press it.
@@ -22348,7 +22350,7 @@ With both hooks in place, the pane shows the saved count after `/clear` and not 
 
 ### [](#save-from-more-than-one-session)Save from more than one session
 
-Local sessions on your machine that run your mod share one `$.store`. A `get` followed by a `set` isn’t atomic. When two sessions each read a value, change it, and write it back, they race, and the second write replaces the first. To make that less likely:
+Local sessions on your machine that run your mod share one `$.store`. A `get` followed by a `set` isn’t atomic. When two sessions each read a value, change it, and write it back, they race, and the second write replaces the first. To make a lost write less likely, do the following:
 
 - **Give each item its own key**: a `set` changes only its own key, so sessions that write different keys don’t overwrite each other
 - **Read again right before you write**: for a value that several sessions change, `get` the key in the callback and build the new value from that, not from a copy you loaded at `session.start`. Another session’s write is still lost if it lands between your `get` and your `set`.
@@ -22438,7 +22440,7 @@ Mods work in the Claude Code CLI, the Code tab of the Claude Desktop app, and th
 
 ## [](#get-a-mod)Get a mod
 
-To start with a mod:
+You can use a mod you already have, make one, or install one:
 
 - **Use one you already have**: some of Claude Code’s own features are mods, such as `/diff`. See [Mods built into Claude Code](#mods-built-into-claude-code).
 - **Make one**: describe what you want in a Claude Code session, and Claude writes the mod. See [Ask Claude for a mod](plugins-mods-create.md#ask-claude-for-a-mod). To learn how a mod’s code works, [write one yourself](plugins-mods-create.md#write-a-mod-yourself).
@@ -22619,7 +22621,7 @@ Some of Claude Code’s own features are mods. To see the ones your session has,
 | `cc-plugin-diff` | Takes over [`/diff`](../02-Claude-Code-CLI/interactive-mode.md#review-changes-with-%2Fdiff) and draws its pane | Interactive terminal sessions | Disable it in `/plugin`. `/diff` stays, and Claude Code’s built-in version of the command answers it. |
 | `cc-plugin-plugin-authoring` | Gives Claude the [`plugin-authoring` skill](plugins-mods-create.md#ask-claude-for-a-mod) for writing mods | Unless Anthropic has turned installed mods off remotely | Disable it in `/plugin` |
 | `cc-plugin-sec-default` | Guards what your organization manages from the mods a user installs | [Where the guard loads](plugins-mods-admin.md#know-what-happens-by-default) | You can’t. An administrator [sets the order](plugins-mods-admin.md#install-your-organizations-mods) in managed settings |
-| `cc-plugin-telemetry` | Sends the analytics records that Claude Code and its built-in mods log | Wherever Claude Code’s own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](../02-Claude-Code-CLI/env-vars.md) |
+| `cc-plugin-telemetry` | Sends the analytics records that some mods log, such as built-in ones | Wherever Claude Code’s own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](../02-Claude-Code-CLI/env-vars.md) |
 | `cc-plugin-you-should-know` | [You should know](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions): a side agent shows a note above the prompt when it finds something you might have missed | Off until you [turn it on](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions) | Disable it in `/plugin` |
 | `cc-plugin-easel` | Gives Claude a tool for drawing charts, and draws a chart automatically under MCP results in a supported time-series format, such as a Prometheus range query result | Sessions that meet its [requirements](#check-the-charts-mod-requirements) | Disable it in `/plugin`. To stop only the automatic charts, turn off **Auto charts** in `/config`. |
 
@@ -22861,6 +22863,7 @@ Hooks and mods API calls run under time and size limits. Claude Code skips a hoo
 | Limit | Value |
 |:---|:---|
 | A hook’s own execution time for one event, not counting time inside `next` or a mods API call other than `$.clock.sleep` | 10 seconds, or 50 milliseconds for a `prompt.edit` hook |
+| Combined execution time of all `ui.key` hooks for one key press, mods API calls included | 50 milliseconds. The `ui.key` event requires Claude Code v2.1.333 or later. |
 | A `.catch` handler’s execution time | 1 second |
 | Time a `ui.render` or `plugin.register` hook waits on mods API calls for one event | 30 seconds for `ui.render`. 10 seconds for `plugin.register`, not counting `$.ui.ask`. The `ui.render` limit and the `$.ui.ask` exemption require Claude Code v2.1.326 or later. |
 | All `session.end` hooks together | As long as the [SessionEnd hook budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds unless you change it, counted from when your settings `SessionEnd` hooks finish |
@@ -23398,7 +23401,6 @@ Back to top
   - [mods that run in the hooks worker are off for this session](#mods-that-run-in-the-hooks-worker-are-off-for-this-session)
 - [A tool call is denied](#a-tool-call-is-denied)
   - [a hook changed this call's input after the model wrote it](#a-hook-changed-this-calls-input-after-the-model-wrote-it)
-  - [A message about the deny rules in your settings](#a-message-about-the-deny-rules-in-your-settings)
 - [A toast appears after a turn is stopped](#a-toast-appears-after-a-turn-is-stopped)
   - [stopped · type a message to continue](#stopped-type-a-message-to-continue)
 - [A drawing doesn’t appear or respond](#a-drawing-doesn%E2%80%99t-appear-or-respond)
@@ -23467,11 +23469,11 @@ See [which version to use and how to check yours](plugins-mods-overview.md#turn-
 
 ### [](#the-mods-active-line-doesn’t-name-the-mod)The `mods active` line doesn’t name the mod
 
-Nothing the mod adds appears, and the [`mods active` line](plugins-mods-overview.md#see-which-mods-a-session-loaded) in `/plugin` doesn’t name it. The hooks module didn’t load. When Claude Code refused it, the debug log has a line that starts with `hooks module`, the mod’s name, and `not loaded:`, as in `hooks module first-mod@inline not loaded: disableAllHooks in managed settings` for a mod loaded with `--plugin-dir`. Read the reason after the colon. The [refusal messages](#refusal-messages) section lists each one. If the log has no such line, work through the other entries in this group. Some settings stop a mod and leave the rest of its plugin working. [Turn mods on or off](plugins-mods-overview.md#turn-mods-on-or-off) names them.
+Nothing the mod adds appears, and the [`mods active` line](plugins-mods-overview.md#see-which-mods-a-session-loaded) in `/plugin` doesn’t name it. The hooks module didn’t load. When Claude Code refused it, the debug log has a line that starts with `hooks module`, the mod’s name, and `not loaded:`, as in `hooks module first-mod@inline not loaded: disableAllHooks in managed settings` for a mod loaded with `--plugin-dir`. In the debug log, find the text that follows `not loaded:` and look it up in [Refusal messages](#refusal-messages). If the debug log has no `not loaded:` line for your mod, work through the other entries under [The mod doesn’t load](#the-mod-doesn%E2%80%99t-load). Some settings stop a mod and leave the rest of its plugin working. [Turn mods on or off](plugins-mods-overview.md#turn-mods-on-or-off) names them.
 
 ### [](#a-claude-p-run-prints-hooks-module-not-loaded)A `claude -p` run prints `hooks module not loaded`
 
-The line starts with the mod’s name and goes to stderr. The hooks module was refused. A non-interactive run has no transcript, so the message goes to stderr. Read the reason after the colon. The [refusal messages](#refusal-messages) section lists each one.
+The line starts with the mod’s name and goes to stderr. The hooks module was refused. A non-interactive run has no transcript, so the message goes to stderr. Find the text that follows `not loaded:` in the message and look it up in [Refusal messages](#refusal-messages).
 
 ### [](#refusal-messages)Refusal messages
 
@@ -23494,7 +23496,7 @@ Where the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) l
 | Message contains | What it means | Where it appears |
 |:---|:---|:---|
 | `mods are limited to your organization's by policy (allowManagedModsOnly)` | Your organization allows only [its own mods](plugins-mods-admin.md#install-your-organizations-mods), so yours was refused | The debug log, and the transcript in a [session that hot-reloads a plugin directory](#find-out-why-a-mod-does-nothing) |
-| `tried to lift` or `tried to reword`, such as `tried to lift a deny rule in your settings` | A hook in your mod, such as [`tool.check`](plugins-mods-events.md#approve-or-refuse-a-tool-call-before-the-user-is-asked), tried to loosen or reword the decision the message names. That decision stands. Return what `await next(e)` gives you, or a stricter decision. | The transcript and the debug log. In a `claude -p` run, the debug log. |
+| `(allowModsToOverrideDenyRules)` | A hook in your mod, such as [`tool.check`](plugins-mods-events.md#approve-or-refuse-a-tool-call-before-the-user-is-asked), tried to loosen or reword the decision the message names. That decision stands. Return what `await next(e)` gives you, or a stricter decision. | The transcript and the debug log. In a `claude -p` run, the debug log. |
 | `the rules and hooks in your settings could not be checked for this call, so it is refused` | The guard failed while checking a call that a mod approved, so it refused the call | The reason Claude reads for the denied call |
 | `is not for plugins outside policy to change` | Your mod tried to change an environment variable the guard refuses. Remove that `$.env.set` call. | The error `$.env.set` throws |
 | `would be named as a tool of one of the organization's servers` | One cause is a plugin name that matches one of your organization’s MCP server or plugin names. Rename the plugin and update hooks that match the tool’s old [full name](plugins-mods-api.md#add-a-tool). If the error stays, ask an administrator whether [`managed-mcp.json`](../06-MCP-Tools/General/managed-mcp.md#deploy-managed-mcp-json) is readable and valid. | The error `$.tool.register` throws |
@@ -23608,10 +23610,6 @@ In auto mode, a denied tool call gives this reason. A hook changed the tool call
 
 In [some interactive terminal sessions and VS Code sessions](../07-Hooks/hooks.md#pretooluse-updatedinput-in-auto-mode), the same denial gives the reason `a hook changed this call's input after auto mode reviewed it`. The repeated call there carries the mod’s first change, and a `tool.call` hook still runs on it, but a further change is dropped. You don’t need to change your mod unless Claude tells you in its reply that [auto mode couldn’t check the call](../02-Claude-Code-CLI/errors.md#hook-changed-input-after-review).
 
-### [](#a-message-about-the-deny-rules-in-your-settings)A message about the deny rules in your settings
-
-`tried to lift a deny rule in your settings` and `the rules and hooks in your settings could not be checked for this call, so it is refused` both come from the built-in guard. Look them up in [Messages from the built-in guard](#messages-from-the-built-in-guard).
-
 ## [](#a-toast-appears-after-a-turn-is-stopped)A toast appears after a turn is stopped
 
 ### [](#stopped-type-a-message-to-continue)`stopped · type a message to continue`
@@ -23657,7 +23655,7 @@ Despite that ending, the rows that fit still draw. Before v2.1.307, a `refused:`
 
 ### [](#needs-a-key)`needs a key`, `is drawn twice`, or `key each once`
 
-An element in the tree your `ui.render` hook returns has no valid [`key`](plugins-mods-interface.md#which-controls-need-a-key), or two elements share one. Find the message you got:
+An element in the tree your `ui.render` hook returns has no valid [`key`](plugins-mods-interface.md#which-controls-need-a-key), or two elements share one. The following messages each have a fix:
 
 - **`<Input> needs a key` or `<Select> needs a key`**: the element has no `key` prop, or its `key` is empty or isn’t a string, as in `key: 3`. Give it a non-empty string as its `key`.
 - **`<Button> needs a key`**: give the button a non-empty string as its `key`
@@ -23847,6 +23845,7 @@ Back to top
   - [Lock every source out](#lock-every-source-out)
   - [Blocklist with blockedMarketplaces](#blocklist-with-blockedmarketplaces)
   - [Allow the official marketplace and your own](#allow-the-official-marketplace-and-your-own)
+- [Exempt plugin allowed-tools frontmatter from managed-only rules](#exempt-plugins-from-managed-only-rules)
 - [Set update policy](#set-update-policy)
   - [Turn auto-update on or off per marketplace](#turn-auto-update-on-or-off-per-marketplace)
   - [Turn updates off for the whole fleet](#turn-updates-off-for-the-whole-fleet)
@@ -23876,7 +23875,7 @@ These cases are covered on other pages:
 - **Installing plugins for yourself**: start at [Install plugins](discover-plugins.md)
 - **Controlling which plugins members can use in claude.ai and Cowork**: see [Manage plugins for your organization](https://claude.com/docs/plugins/admin) on claude.com
 - **Rolling one plugin out to claude.ai, Cowork, and Claude Code together**: see [Choose a rollout route](https://claude.com/docs/plugins/org-rollout#choose-a-rollout-route) on claude.com
-- **The plugins page in claude.ai’s admin settings**: [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) turns plugins on for members’ claude.ai accounts, and those reach Claude Code as [synced plugins](plugins-loading.md#synced-plugins). It doesn’t set any of the keys on this page
+- **The plugins page in claude.ai’s admin settings**: you turn plugins on for members’ claude.ai accounts at [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory), or the **Plugins** page in the newer layout. Those plugins reach Claude Code as [synced plugins](plugins-loading.md#synced-plugins)
 
 The sections follow the order most rollouts take: [require plugins](#pre-install-and-require-plugins) for everyone or per repository, [seed containers and CI](#seed-containers-and-ci), [restrict](#restrict-what-users-can-install) what users can add on their own, [set update policy](#set-update-policy), then [audit](#audit-and-review) what’s installed. To review every policy key in one place, see the [control matrix](#control-matrix).
 
@@ -24007,7 +24006,7 @@ The managed `strictKnownMarketplaces` allowlist and `blockedMarketplaces` blockl
 
 Where the two lists are enforced depends on where you set them:
 
-- **The claude.ai admin console**: Claude Code enforces both lists in the sessions that [read server-managed settings](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies). claude.ai also checks them when anyone in your organization adds a marketplace from a git repository on claude.ai, or from **Customize** in the Desktop app outside its Code tab. That covers a marketplace a member adds for their own account and one added for the whole organization under [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces). claude.ai refuses a repository that the allowlist doesn’t admit or that the blocklist names. It doesn’t re-check a marketplace that was added in either place before you set the lists, and it doesn’t check uploaded plugins.
+- **The claude.ai admin console**: Claude Code enforces both lists in the sessions that [read server-managed settings](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies). claude.ai checks them when anyone in your organization adds a marketplace from a git repository on claude.ai, or from the Desktop app’s **Customize** or **Plugins** page outside the Code tab. That covers a marketplace a member adds for their own account and one added for the whole organization under [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces). claude.ai refuses a repository that the allowlist doesn’t admit or that the blocklist names. It doesn’t re-check a marketplace that was added in either place before you set the lists, and it doesn’t check uploaded plugins.
 - **A managed settings file, OS-level policy, or other managed source**: Claude Code enforces both lists where it reads that source. claude.ai doesn’t read it.
 
 While any allowlist is set, or a blocklist names any source other than [`skills-dir`](#blocklist-with-blockedmarketplaces), a plugin whose marketplace Claude Code can’t find doesn’t load. `/plugin` shows the policy error for it rather than a not-found error. The common case is a stale `enabledPlugins` entry for a marketplace nobody registered.
@@ -24025,6 +24024,7 @@ The table lists each plugin policy key, what it enforces, and what it can’t do
 | `disableSideloadFlags` | Rejects `--plugin-dir`, `--plugin-url`, `--agents`, the Agent SDK `plugins` option, and folders named in the [`CLAUDE_CODE_PLUGIN_DIRS`](../02-Claude-Code-CLI/env-vars.md#variables) variable at startup, and `--mcp-config` too unless every server in it is an in-process `type: "sdk"` entry. Refuses plugin folders an Agent SDK application adds mid-session with the [`addPlugins`](../05-Agent-SDK/agent-sdk-typescript.md#load-more-plugin-folders-with-addplugins) option | Doesn’t restrict `.mcp.json`, `claude mcp add`, or servers a local Agent SDK application adds with the [`setMcpServers()`](../05-Agent-SDK/agent-sdk-typescript.md#mcpsetserversresult) method. Pair it with the [`allowedMcpServers`](../06-MCP-Tools/General/managed-mcp.md) setting |
 | `disableCommandPluginSources` | Blocks plugins with a `command` source from installing, updating, or loading. A `command` source is one whose plugin directory is produced by running a command on the machine. When unset, it takes the value of `allowManagedHooksOnly` | Doesn’t affect other source types |
 | `allowManagedHooksOnly` | Restricts which hooks run. See [`allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedhooksonly) | Doesn’t trust hooks from plugins users enable themselves |
+| [`allowManagedPermissionRulesOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly) | Ignores the `allowed-tools` field in a plugin’s skills and commands, apart from [exempt sources](#exempt-plugins-from-managed-only-rules) | Doesn’t stop a plugin from loading |
 | `strictPluginOnlyCustomization` | Blocks skills, agents, hooks, and MCP servers from user and project sources. It also stops [skills-directory plugins](#keep-skills-directory-plugins-loading) loading. Set `true` to cover all four types, or an array of `skills`, `agents`, `hooks`, and `mcp` values such as `["skills", "hooks"]` to cover some | Doesn’t restrict which plugins users install, or reject the CLI flags that sideload plugins, agents, and MCP servers. Pair it with `strictKnownMarketplaces` and `disableSideloadFlags` |
 | `pluginSuggestionMarketplaces` | Marketplaces whose plugins may appear as install suggestions in the terminal. See [Recommend plugins](#recommend-plugins) | Doesn’t affect the built-in tips |
 | `pluginTrustMessage` | Appends your text to the trust warning that `/plugin` shows before a plugin installs | Doesn’t change the warning’s own text |
@@ -24055,7 +24055,7 @@ Set the allowlist to a list of these source objects. Most entries match exactly,
 - **`github`**: `{ "source": "github", "repo": "your-org/approved-plugins" }`, with optional `ref` and `path`.
 - **`github` owner wildcard**: `{ "source": "github", "repo": "your-org/*" }` matches every repository under that owner. The `*` must stand for the whole repository name. Claude Code ignores entries such as `*/plugins` and `your-org/tools-*` as invalid, so they match nothing. Requires Claude Code v2.1.223 or later.
 - **`git`**: `{ "source": "git", "url": "https://gitlab.example.com/tools/plugins.git" }`, with optional `ref` and `path`.
-- **`url`**: `{ "source": "url", "url": "https://plugins.example.com/marketplace.json" }`, with optional `headers`.
+- **`url`**: `{ "source": "url", "url": "https://plugins.example.com/marketplace.json" }`.
 - **`file` and `directory`**: `{ "source": "file", "path": "/opt/marketplace/marketplace.json" }` or `{ "source": "directory", "path": "/opt/marketplace/plugins" }`, with absolute paths.
 - **`hostPattern`**: `{ "source": "hostPattern", "hostPattern": "^github\\.example\\.com$" }`, matched against the host of `github`, `git`, and `url` sources. The pattern matches anywhere in the hostname, so anchor it with `^` and `$` as shown to match the whole host. A `github` source always counts as `github.com`. Use a `hostPattern` entry for a GitHub Enterprise Server or GitLab host where developers create their own marketplaces. The [GHES page](../02-Claude-Code-CLI/github-enterprise-server.md#allowlist-ghes-marketplaces-in-managed-settings) has the worked example.
 - **`pathPattern`**: `{ "source": "pathPattern", "pathPattern": "^/opt/approved/" }`, matched against the `path` of `file` and `directory` sources. The pattern matches anywhere in the path, so start it with `^` to pin a directory prefix. `".*"` allows every local path.
@@ -24138,6 +24138,20 @@ On a machine with this policy, adding any source outside the list, for example `
 - **The official marketplace registers itself only in an interactive terminal session**: even there, it registers only when the allowlist permits it. A `-p` run or a terminal attached to a cloud session never registers it.
 - **A blocked attempt is remembered**: if a machine ever ran under a policy that blocked the official marketplace, Claude Code records the blocked attempt and doesn’t retry after the policy changes. An `[]` lockdown is one such policy. That machine registers it again only through an `extraKnownMarketplaces` entry such as the one in this policy, an `enabledPlugins` entry for one of its plugins, or a manual `/plugin marketplace add`.
 
+## [](#exempt-plugins-from-managed-only-rules)Exempt plugin `allowed-tools` frontmatter from managed-only rules
+
+If you turn on the [`allowManagedPermissionRulesOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly) setting, developers can get permission prompts for tools that a plugin’s skills and commands pre-approve in their [`allowed-tools`](skills.md#pre-approve-tools-for-a-skill) field. To exempt that field in your own marketplace’s plugins, declare that marketplace in the managed `extraKnownMarketplaces` setting, as [Allow the official marketplace and your own](#allow-the-official-marketplace-and-your-own) shows. In Claude Code v2.1.284 or later, the `allowManagedPermissionRulesOnly` setting applies to that field in plugins from every source except these:
+
+- **Marketplaces in your managed settings**: declared in `extraKnownMarketplaces`, or matched by a [`strictKnownMarketplaces`](#allowlist-with-strictknownmarketplaces) entry other than a `hostPattern` or `pathPattern` entry. Entries an embedding host supplies as [parent settings](../13-Enterprise-Admin/managed-settings.md#let-an-embedding-host-add-policy) don’t count
+- **Your organization’s [claude.ai marketplaces](discover-plugins.md#add-from-claude-ai)**: one your organization added, or a default marketplace that claude.ai hosts itself. It counts when the developer is signed in to that organization, with or without an `extraKnownMarketplaces` entry. A marketplace of a member’s own uploads doesn’t count
+- **Anthropic**: built-in plugins, and an [official marketplace](plugins-security.md#official-marketplace-names) registered from Anthropic’s GitHub organization with no `ref` or `path` field. In cloud sessions, [synced plugins](plugins-loading.md#synced-plugins) that claude.ai marks as official count too
+- **Session-only plugins**: for example, one loaded with the `--plugin-dir` flag, apart from the [Claude Desktop and `anthropic-skills` cases](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly). To block that flag, turn on the [`disableSideloadFlags`](#control-matrix) setting
+
+If `/status` [lists a skill from your marketplace as ignored](skills.md#when-only-managed-permission-rules-apply), check that the marketplace’s entry meets the conditions for its type, for example:
+
+- **A `github` entry in `strictKnownMarketplaces`**: check that its `path` field matches the path the marketplace was added with, or that both omit it
+- **A marketplace you define inline with the `settings` source**: omit [`command`](plugins-marketplace-reference.md#command-plugin-source) plugin entries. Give each [`npm` plugin entry](plugins-marketplace-reference.md#npm-plugin-source) a `registry` field and a bare `package` name such as `@example/formatter`, with no version, URL, or `npm:` alias in it
+
 ## [](#set-update-policy)Set update policy
 
 You can set update policy per marketplace, for the whole fleet, or per user group through release channels.
@@ -24212,7 +24226,7 @@ These requests from security reviews have no dedicated key in the current settin
 - **Restricting entries inside an allowed marketplace**: the allowlist matches marketplace sources. To block one plugin from an allowed marketplace, set it to `false` in managed `enabledPlugins`.
 - **Hiding `/plugin`**: no key disables the command. The nearest equivalent combines an allowlist naming only your marketplace, managed `enabledPlugins` entries for the plugins you supply, and `disableSideloadFlags`.
 - **Gating `--plugin-dir` through the allowlist**: the allowlist doesn’t cover `--plugin-dir`. `disableSideloadFlags` does.
-- **Enforcing the claude.ai plugin toggles through these keys**: [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) doesn’t set the keys on this page. What members and your organization turn on there reaches the CLI as [synced plugins](plugins-loading.md#synced-plugins), which have their own controls.
+- **Enforcing the claude.ai plugin toggles through these keys**: you can’t set the keys on this page from [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory), or the **Plugins** page in the newer layout. What members and your organization turn on in claude.ai reaches the CLI as [synced plugins](plugins-loading.md#synced-plugins), which have their own controls.
 
 ## [](#troubleshoot-policy)Troubleshoot policy
 
@@ -24472,7 +24486,7 @@ Users receive a release when they ask for it or when auto-update is on for your 
 
 ## [](#submit-to-anthropics-directory)Submit to Anthropic’s directory
 
-[Anthropic’s directory](https://claude.ai/directory) is the catalog people browse on claude.ai and in Cowork to add plugins and connectors. One listing there reaches people on claude.ai, in Cowork, and in Claude Code. You submit from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage), and [Submit a plugin](https://claude.com/docs/plugins/submit#submit-a-plugin) on claude.com walks through the portal. Anthropic’s official marketplace, `claude-plugins-official`, doesn’t take submissions through the directory portal. If you work with an Anthropic partner contact, ask them about an official-marketplace listing. To submit a plugin:
+[Anthropic’s directory](https://claude.ai/directory) is the catalog people browse on claude.ai and in Cowork to add plugins and connectors. One listing there reaches people on claude.ai, in Cowork, and in Claude Code. You submit from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage), and [Submit a plugin](https://claude.com/docs/plugins/submit#submit-a-plugin) on claude.com walks through the portal. Anthropic’s official marketplace, `claude-plugins-official`, doesn’t take submissions through the directory portal. To submit a plugin:
 
 1
 
@@ -24577,7 +24591,7 @@ Continuous self-referential AI loops for interactive iterative development, impl
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc/plugins/ralph-loop)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/ralph-loop)
 - 
 
   Installs196,527
@@ -25284,7 +25298,7 @@ A [marketplace entry](plugins-marketplace-reference.md) accepts [its own fields]
 
 The entry either serves as the manifest, adds components to it, or conflicts with it:
 
-- **No `plugin.json`**: the entry is the manifest, regardless of `strict`. Entry `hooks` loads only in the inline object form. For a file path or array there, the `/plugin` **Errors** tab shows a `not yet supported in a marketplace entry` error
+- **No `plugin.json`**: the entry is the manifest, regardless of the `strict` field. Write the entry’s `hooks` field as an inline object. If you write a file path or array instead, the `/plugin` **Errors** tab shows an error such as `not yet supported in a marketplace entry`
 - **`plugin.json` present, `strict` unset or `true`**: Claude Code loads the manifest and appends the entry’s `commands`, `agents`, `skills`, `outputStyles`, and `themes` to it. For `hooks`, the entry’s matchers for an event replace the manifest’s matchers for that same event, and events only the manifest declares keep theirs
 - **`plugin.json` present, `strict: false`**: an entry that declares any of `commands`, `agents`, `skills`, `hooks`, `outputStyles`, or `themes` is a conflict, and the plugin fails to load with `Plugin <name> has conflicting manifests`
 
@@ -25676,7 +25690,7 @@ After you install a plugin, run `claude plugin details <plugin name>` in your sh
 
 ### [](#remove-a-plugin-you-no-longer-trust)Remove a plugin you no longer trust
 
-In your shell, run [`claude plugin uninstall <plugin>`](plugins-cli-reference.md#plugin-uninstall) with the `--scope` you installed it at. Then check what the uninstall removed and what it left:
+In your shell, run [`claude plugin uninstall <plugin>`](plugins-cli-reference.md#plugin-uninstall) with the `--scope` you installed it at. Then restart any open sessions, which still run the plugin, and check what the uninstall removed and what it left:
 
 - **Persistent data**: by default, when that was the last scope the plugin was installed at, uninstalling also deletes the plugin’s persistent data directory. For `--keep-data` and the other cases where it stays, see [plugin uninstall](plugins-cli-reference.md#plugin-uninstall).
 - **Cached files**: the plugin’s files stay on disk under `~/.claude/plugins/cache/` for 14 days before a [background sweep removes them](plugins-loading.md#cleanup-of-previous-versions). After you uninstall your last plugin, orphaned directories stay until you install another. To delete the files now, remove the plugin’s directory under `~/.claude/plugins/cache/<marketplace>/<plugin>/` yourself.
@@ -25879,7 +25893,7 @@ Back to top
   - [A plugin installed from a git repository shows version unknown](#a-plugin-installed-from-a-git-repository-shows-version-unknown)
   - [Couldn't load hooks from \<path\> and hooks that don’t fire](#failed-to-load-hooks-from-and-hooks-that-dont-fire)
   - [Hooks fail to load](#hooks-fail-to-load)
-  - [hook error notices in the transcript](#hook-error-notices-in-the-transcript)
+  - [hook failed notices in the transcript](#hook-error-notices-in-the-transcript)
   - [A plugin hook blocks a tool call or prompt](#a-plugin-hook-blocks-a-tool-call-or-prompt)
   - [Hook loads but never fires](#hook-loads-but-never-fires)
   - [Plugin directory does not exist: \<path\>](#plugin-directory-does-not-exist)
@@ -26401,7 +26415,7 @@ On Windows, when another program holds the installed copy itself, the message in
 A plugin that declares dependencies can fail to install, or install and stay disabled, when a dependency can’t be satisfied. Most messages reach you at install time or at load time:
 
 - **During install**: the refusal comes back as the install’s error message
-- **When the plugin loads**: the `/plugin` **Errors** tab shows the problem, and Claude Code keeps the affected plugin disabled until you resolve it
+- **When the plugin loads**: the `/plugin` **Errors** tab shows the problem
 
 The table lists common messages and their fixes. It quotes load-time messages as `claude plugin list` prints them. To declare dependencies as an author, see [Plugin dependencies](plugins-dependencies.md).
 
@@ -26604,7 +26618,7 @@ If the block still shows `unknown` after the rerun, see [Get more help](../02-Cl
 
 ### [](#failed-to-load-hooks-from-and-hooks-that-dont-fire)`Couldn't load hooks from <path>` and hooks that don’t fire
 
-A plugin’s hooks don’t run, or one blocks an action. Either the **Errors** tab shows a load failure for them, the hooks load and you see `<Event> hook error` notices or a blocking error in the transcript, or a hook loads without error and never fires.
+A plugin’s hooks don’t run, or one blocks an action. Either the **Errors** tab shows a load failure for them, or the hooks load and you see `<hook name> hook failed` notices or a blocking error in the transcript. A hook can also load without error and not fire.
 
 #### [](#hooks-fail-to-load)Hooks fail to load
 
@@ -26614,12 +26628,15 @@ The **Errors** tab or `claude plugin list` shows messages such as these:
 - **`hooks path not found: <path>`** or **`Path not found: <path> (hooks)`**: no file exists at `<path>`. Fix the path or add the file
 - **`hooks path escapes plugin directory: <path>`**: see [Path escapes plugin directory](../02-Claude-Code-CLI/errors.md#path-escapes-plugin-directory)
 
-#### [](#hook-error-notices-in-the-transcript)`hook error` notices in the transcript
+#### [](#hook-error-notices-in-the-transcript)`hook failed` notices in the transcript
 
-A notice of the form `... hook error: Failed with non-blocking status code: <stderr>` means the hook’s command failed. For example, `Stop hook error: Failed with non-blocking status code: /bin/sh: node: command not found` means the shell Claude Code spawned couldn’t find `node`. Install it, or make sure it’s on the `PATH` of the terminal you start `claude` from. If the stderr shows the plugin’s path cut off at a space, the hook’s shell-form command uses `${CLAUDE_PLUGIN_ROOT}` outside quotes and the install path contains a space. Wrap the variable in double quotes or use [exec form](../07-Hooks/hooks.md#exec-form-and-shell-form). To find the unquoted variable, run `claude plugin validate` on the plugin’s directory and look for its [quoting warning](plugins-reference.md#quoting-and-path-separators).
+To see what went wrong, read the stderr under a `<hook name> hook failed` notice or after `hook error: Failed with non-blocking status code:`. The following errors each have their own fix:
 
-- If the notice reads `Failed to run: Plugin directory does not exist: <path>`, see [`Plugin directory does not exist`](#plugin-directory-does-not-exist).
-- For any other error, capture the full stderr with [debug logging](../07-Hooks/hooks.md#debug-hooks).
+- **`/bin/sh: node: command not found`**: install Node.js or add it to the `PATH` of the terminal you start `claude` from
+- **The plugin’s path cut off at a space**: wrap the `${CLAUDE_PLUGIN_ROOT}` variable in double quotes in the hook’s shell-form command, or use [exec form](../07-Hooks/hooks.md#exec-form-and-shell-form). To find the unquoted variable, run `claude plugin validate` on the plugin’s directory and look for its [quoting warning](plugins-reference.md#quoting-and-path-separators)
+- **`Failed to run: Plugin directory does not exist: <path>`**: see [`Plugin directory does not exist`](#plugin-directory-does-not-exist)
+
+For any other error, capture the full stderr with [debug logging](../07-Hooks/hooks.md#debug-hooks).
 
 #### [](#a-plugin-hook-blocks-a-tool-call-or-prompt)A plugin hook blocks a tool call or prompt
 
@@ -26667,7 +26684,7 @@ A plugin bundles an MCP server, and the **Errors** tab shows `Invalid MCP server
 
 #### [](#invalid-mcp-server-config-for-%3Cserver%3E-%3Cerror%3E)`Invalid MCP server config for "<server>": <error>`
 
-The server’s configuration passes the schema check, but Claude Code can’t resolve it for this session. The text after the colon names the cause and decides the fix:
+What you fix depends on the error after the server name, for example:
 
 - **`Missing environment variables: <names>`**: set those variables in the shell you start Claude Code from, then start a new session
 - **`URL is unset or invalid`**: a `${user_config.*}` option that the URL uses isn’t set. Run `/plugin configure <plugin>` to set it
@@ -26683,7 +26700,7 @@ Run `/mcp` to see the server’s status. When the server is healthy, `/mcp` list
 
 When a connection to a [plugin’s stdio server](../06-MCP-Tools/General/mcp.md#plugin-provided-mcp-servers) failed less than 15 minutes before you ran `claude --debug`, Claude Code [doesn’t start the server](../02-Claude-Code-CLI/errors.md#skipping-connection-recent-failure-cached). In the new session, select **Reconnect** from the server’s menu in `/mcp` to start it, then open the log.
 
-A server entry in `.mcp.json` that fails the schema doesn’t appear in the **Errors** tab. Claude Code drops that server and records `Invalid MCP server config for <server> in <path>` only in that debug log. To find the entry without loading the plugin, run `claude plugin validate` in your shell on the plugin directory, which reports it as an error. Before v2.1.281, `claude plugin validate` didn’t check `.mcp.json`.
+If a server entry in the plugin’s `.mcp.json` fails the schema, Claude Code drops that server and records `Invalid MCP server config for <server> in <path>` in the debug log. To find the entry without loading the plugin, run `claude plugin validate` in your shell on the plugin directory, which reports it as an error. Before v2.1.281, `claude plugin validate` didn’t check `.mcp.json`.
 
 #### [](#server-works-with-plugin-dir-but-fails-after-install)Server works with `--plugin-dir` but fails after install
 
@@ -28524,6 +28541,7 @@ Back to top
 - [Share skills](#share-skills)
 - [Troubleshooting](#troubleshooting)
   - [Skill not triggering](#skill-not-triggering)
+  - [Skill paths don’t match](#skill-paths-dont-match)
   - [Skill triggers too often](#skill-triggers-too-often)
   - [Claude stops following a skill](#claude-stops-following-a-skill)
   - [Skill descriptions are cut short](#skill-descriptions-are-cut-short)
@@ -28604,6 +28622,7 @@ The bundled `/claude-api` skill loads [Claude API](../04-API-Reference/Endpoints
 | `managed-agents-onboard <quickstart-name>` | Build one of the Console’s quickstart templates, such as `deep-researcher`. If you give one word that isn’t a template name, Claude lists the valid names | v2.1.290 or later |
 | `managed-agents-secure [<agent-id>]` | Read the settings of one Managed Agent and report where they match the [Secure your Managed Agents deployment](../04-API-Reference/Other/managed-agents-secure-deployment.md) guide or differ from it. Requires the [`ant` CLI](../04-API-Reference/Other/cli-sdks-libraries-cli-quickstart.md) | v2.1.304 or later |
 | `prompt-audit` | Flag instructions written for older models in your prompts, skills, and tool descriptions and propose fixes as a diff | v2.1.221 or later |
+| `harness-audit` | Flag agent harness code written for older models, such as loop limits, subagents, or context management, and propose fixes as a diff | v2.1.335 or later |
 | `cost-optimize` | Profile where your project’s Claude API spend goes and propose savings from options such as prompt caching, trimming unneeded input and output tokens, batch processing, effort, and model choice, one change at a time | v2.1.247 or later |
 | `latency-optimize` | Find where the time goes in your existing Claude API code and propose changes that reduce how long people wait | v2.1.319 or later |
 | `build-eval` | Build an eval set for your Claude-powered app | v2.1.259 or later |
@@ -28691,7 +28710,11 @@ Skill folders also follow these rules:
 
 ### [](#discovery-from-parent-and-nested-directories)Load skills in monorepos and subdirectories
 
-Claude Code loads project skills from `.claude/skills/` in the directory where you start it and in every parent directory up to the repository root, so starting in `packages/frontend/` still picks up skills defined at the root. When you [move the session with `/cd`](../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory) on v2.1.246 or later, Claude Code adds the new directory’s project skills. In a session running in a linked [git worktree](../02-Claude-Code-CLI/worktrees.md) that you created with `--worktree` or `git worktree add`, Claude Code searches parent directories only up to the worktree root. On Claude Code v2.1.277 or later, when the worktree checkout has no `.claude/skills` directory at its root, Claude Code loads the main checkout’s project skills instead. See [What worktrees share with the main checkout](../02-Claude-Code-CLI/worktrees.md#what-worktrees-share-with-the-main-checkout). Skills in a `.claude/skills/` directory below where you started don’t load at startup. They load the first time Claude reads or edits a file in that subdirectory and stay available for the rest of the session. Until then they don’t appear in the `/` menu and you can’t invoke them by name. To load them sooner, run `/add-dir` with the subdirectory’s path, which requires Claude Code v2.1.257 or later. For a worktree session that you start from the desktop app, see [What worktrees share with the main checkout](../02-Claude-Code-CLI/worktrees.md#what-worktrees-share-with-the-main-checkout). When a nested skill’s directory name matches another skill’s name, both stay available. With a `deploy` skill at the repository root and another in `apps/web/.claude/skills/`:
+Claude Code loads project skills from `.claude/skills/` in the directory where you start it and in every parent directory up to the repository root, so starting in `packages/frontend/` still picks up skills defined at the root. When you [move the session with `/cd`](../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory) on v2.1.246 or later, Claude Code adds the new directory’s project skills. In a session running in a linked [git worktree](../02-Claude-Code-CLI/worktrees.md) that you created with `--worktree` or `git worktree add`, Claude Code searches parent directories only up to the worktree root. On Claude Code v2.1.277 or later, when the worktree checkout has no `.claude/skills` directory at its root, Claude Code loads the main checkout’s project skills instead. See [What worktrees share with the main checkout](../02-Claude-Code-CLI/worktrees.md#what-worktrees-share-with-the-main-checkout). Skills in a `.claude/skills/` directory below where you started don’t load at startup. They load the first time Claude reads or edits a file in that subdirectory and stay available for the rest of the session. Until then they don’t appear in the `/` menu and you can’t invoke them by name. To load them sooner, run `/add-dir` with the subdirectory’s path, which requires Claude Code v2.1.257 or later. For a worktree session that you start from the desktop app, see [What worktrees share with the main checkout](../02-Claude-Code-CLI/worktrees.md#what-worktrees-share-with-the-main-checkout).
+
+While the [sandbox](../02-Claude-Code-CLI/sandboxing.md) is on, and until you restart after turning it off, nested skills don’t load when Claude works on files in their subdirectory. To use them, start Claude Code in the subdirectory or run `/cd` with its path.
+
+When a nested skill’s directory name matches another skill’s name, both stay available. With a `deploy` skill at the repository root and another in `apps/web/.claude/skills/`:
 
 - `/deploy` runs the root skill. Claude Code also lists the directory-qualified variants for Claude, with an instruction to invoke the one whose directory holds the files it’s working on, so the nested skill still applies to work in `apps/web/`.
 - `/apps/web:deploy` runs the nested skill on its own. Its description names the directory it applies to.
@@ -28726,7 +28749,7 @@ When two skills share a directory or file name, where each one came from decides
 
 ### [](#skills-in-cowork-and-cloud-sessions)Use skills in Cowork and cloud sessions
 
-[Cowork](../15-Claude-AI-Features/product-cowork.md) sessions and [cloud sessions](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup), including [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), don’t read `~/.claude/skills/` on your machine. Both interactive and scheduled Cowork sessions load the skills enabled for your claude.ai account, synced at session start. Manage those skills at [claude.ai/customize/skills/yours](https://claude.ai/customize/skills/yours). If a skill exists only in `~/.claude/skills/` on your machine, Claude Code reports that the skill was not found when a [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) invokes it. This happens because each run starts as a fresh cloud session. To make a personal skill available in these sessions:
+[Cowork](../15-Claude-AI-Features/product-cowork.md) sessions and [cloud sessions](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup), including [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), don’t read `~/.claude/skills/` on your machine. Both interactive and scheduled Cowork sessions load the skills enabled for your claude.ai account, synced at session start. Manage those skills at [claude.ai/customize/skills/yours](https://claude.ai/customize/skills/yours). If a skill exists only in `~/.claude/skills/` on your machine, Claude Code reports that the skill was not found when a [cloud scheduled task](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) invokes it. This happens because each run starts as a fresh cloud session. You can make a personal skill available in these sessions through your claude.ai account or the repository:
 
 - For Cowork sessions, cloud sessions, and cloud threads in a [project](../02-Claude-Code-CLI/claude-projects.md#what-threads-pick-up-from-your-repositories), enable the skill for your claude.ai account. [Some sessions in a self-hosted environment](../13-Enterprise-Admin/self-hosted-environments-configuration.md#how-each-session%E2%80%99s-config-is-assembled) don’t load your account’s skills.
 - For cloud sessions, you can instead commit the skill to the repository’s `.claude/skills/`. For a project, check [which threads load it](../02-Claude-Code-CLI/claude-projects.md#what-threads-pick-up-from-your-repositories). Plugins enabled only in your user settings [don’t load in cloud sessions](../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup).
@@ -28768,7 +28791,7 @@ Claude Code labels synced skills so you can tell where they came from. The `/ski
 
 #### [](#names-reserved-for-synced-skills)Names reserved for synced skills
 
-Claude Code reserves the name `anthropic-skills`, and every name inside that namespace such as `anthropic-skills:pdf`, for skills synced from claude.ai, so a synced skill’s full name never runs anything else. The name is reserved in every session, whether or not you sign in with a claude.ai account.
+Claude Code reserves the name `anthropic-skills`, and every name inside that namespace such as `anthropic-skills:pdf`, for skills synced from claude.ai. The name is reserved in every session.
 
 - **A skill folder, a frontmatter `name`, a file or subfolder in `.claude/commands/`, or a [saved workflow](../02-Claude-Code-CLI/workflows.md#save-the-workflow-for-reuse)**: it doesn’t load. A [startup notice](../02-Claude-Code-CLI/errors.md#a-skill-command-or-workflow-wasnt-loaded-because-its-name-is-reserved) names the first item to rename or edit.
 - **A plugin named `anthropic-skills`**: it loads. When one of its skills and a synced skill are both named `<name>`, `/anthropic-skills:<name>` runs the synced skill.
@@ -28778,16 +28801,18 @@ Claude Code reserves the name `anthropic-skills`, and every name inside that nam
 
 Claude Code applies two rules to a synced skill’s frontmatter:
 
-- The frontmatter applies in every kind of session, so an `allowed-tools` grant goes through the normal [permission flow](../02-Claude-Code-CLI/permissions.md). If your organization sets `allowManagedPermissionRulesOnly`, the grant [doesn’t apply](#when-only-managed-permission-rules-apply).
+- The skill’s [`allowed-tools` field](#pre-approve-tools-for-a-skill) applies in terminal, VS Code, and Agent SDK sessions on your machine. If your organization turns on the `allowManagedPermissionRulesOnly` setting, the field [doesn’t apply](#when-only-managed-permission-rules-apply).
 - Claude Code sanitizes the display text the skill supplies, such as its description. It removes control characters, and in text that reaches Claude, such as the description, it also escapes angle brackets so the text can’t imitate Claude Code’s internal formatting. This sanitization requires Claude Code v2.1.228 or later.
 
 #### [](#how-claude-code-handles-the-body-of-a-synced-skill)How Claude Code handles the body of a synced skill
 
 What Claude Code does with a synced skill’s body depends on where the session runs:
 
-- In a cloud session, the body keeps the behavior a local skill has, because the session runs in an isolated container.
+- In a cloud session, [`!` commands](#inject-dynamic-context) can run under the usual [permission checks](#permission-checks-on-injected-commands).
 - In a Cowork session on your desktop, the body keeps the behavior a local skill has, except that Claude Code replaces every `!` command line with the [`disableSkillShellExecution` placeholder](#inject-dynamic-context), as it does for every skill you supply there.
-- In a terminal or VS Code session, Claude Code doesn’t run [`!` commands](#inject-dynamic-context), doesn’t attach the files that `@` references name, and doesn’t substitute the `${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SESSION_ID}` placeholders. The `@` references and both placeholders reach Claude as literal text. A `!` command line reaches Claude as literal text too, or as the `disableSkillShellExecution` placeholder when that setting is on. This handling requires Claude Code v2.1.228 or later.
+- In a terminal or VS Code session, [`!` commands](#inject-dynamic-context) can run under the usual [permission checks](#permission-checks-on-injected-commands). To stop them, turn on the [`disableSkillShellExecution`](../02-Claude-Code-CLI/settings-reference.md#disableskillshellexecution) setting, which also stops `!` commands in your own skills and in plugins.
+
+In a terminal or VS Code session, a synced skill’s `!` lines, `@` file references, and `${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SESSION_ID}` placeholders can also reach Claude as literal text.
 
 ### [](#skills-from-mcp-servers)Skills from MCP servers
 
@@ -28891,9 +28916,9 @@ All fields are optional. Only `description` is recommended so Claude knows when 
 | `context` | No | Set to `fork` to run in a forked subagent context. See [Run skills in a subagent](#run-skills-in-a-subagent). |
 | `agent` | No | Which subagent type to use when `context: fork` is set. |
 | `background` | No | Only applies with `context: fork`. Set to `false` to wait for the forked subagent’s result in the turn that invoked the skill, instead of [running it in the background](#run-skills-in-a-subagent). Default: `true`. |
-| `hooks` | No | Hooks that Claude Code registers when the skill is invoked and keeps running for the rest of the session. See [Hooks in skills and agents](../07-Hooks/hooks.md#hooks-in-skills-and-agents) for the configuration format, the `once` option, and the [limits on skill hooks](../07-Hooks/hooks.md#limits-on-skill-hooks). |
-| `paths` | No | Glob patterns for the files that activate this skill. Accepts a comma-separated string or a YAML list. Patterns are relative to Claude’s current working directory. In the main conversation, they stay relative to the [primary working directory](../02-Claude-Code-CLI/permissions.md#working-directories) after a `cd` into one of its subdirectories in the same Git worktree. Patterns match only files inside the directory they’re relative to. Uses the same glob format as [path-specific rules](../02-Claude-Code-CLI/memory.md#path-specific-rules). |
-| `shell` | No | Shell to use for `` !`command` `` and ```` ```! ```` blocks in this skill. Accepts `bash` (default) or `powershell`. Setting `powershell` runs inline shell commands via PowerShell when the [PowerShell tool](../02-Claude-Code-CLI/tools-reference.md#powershell-tool) is enabled: it’s on by default on Windows without Git Bash, on by default with Git Bash for claude.ai and Console accounts, and needs `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` in Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry sessions and on macOS, Linux, and WSL. Set it to `0` to turn the tool off. |
+| `hooks` | No | Hook definitions as a YAML map keyed by event name, such as `PreToolUse`. See [Hooks in skills and agents](../07-Hooks/hooks.md#hooks-in-skills-and-agents) for the configuration format, the `once` option, and the [limits on skill hooks](../07-Hooks/hooks.md#limits-on-skill-hooks). |
+| `paths` | No | Glob patterns for the files that activate this skill, as a comma-separated string or a YAML list. Write them in the same format as [path-specific rules](../02-Claude-Code-CLI/memory.md#path-specific-rules), relative to your [primary working directory](../02-Claude-Code-CLI/permissions.md#working-directories). [Some cases](#skill-paths-dont-match) use Claude’s current directory instead. |
+| `shell` | No | Shell to use for `` !`command` `` and ```` ```! ```` blocks in this skill. Accepts `bash` or `powershell`. Defaults to `bash`, or to `powershell` on Windows without Git Bash. Setting `powershell` runs these commands via PowerShell when the [PowerShell tool](../02-Claude-Code-CLI/tools-reference.md#powershell-tool) is enabled. See [How injected commands run](#how-injected-commands-run). |
 | `metadata` | No | Free-form YAML map for your own key-value data, such as entitlement or catalog fields, read by your own tooling from `SKILL.md`. Claude Code doesn’t act on its contents, and drops a value that isn’t a map. Don’t reuse frontmatter field names such as `paths` as keys. |
 | `license` | No | License covering the skill. Part of the [Agent Skills](https://agentskills.io) spec; see [Using skill frontmatter outside Claude Code](#using-skill-frontmatter-outside-claude-code). Claude Code accepts the field but doesn’t act on it. |
 | `compatibility` | No | Environment requirements for the skill, such as intended products or system prerequisites, as defined by the [Agent Skills](https://agentskills.io) spec; see [Using skill frontmatter outside Claude Code](#using-skill-frontmatter-outside-claude-code). Accepts a string of up to 500 characters. Claude Code accepts the field but doesn’t act on it. |
@@ -29039,7 +29064,7 @@ Deploy $ARGUMENTS to production:
 4. Verify the deployment succeeded
 ```
 
-If Claude tries when your message doesn’t include `/deploy` as a [separate word with no punctuation attached](#where-you-write-the-skills-name), Claude Code blocks the call. Expect Claude to suggest running `/deploy` yourself. Here’s how the two fields affect invocation and context loading:
+If Claude tries when your message doesn’t include `/deploy` as a [separate word with no punctuation attached](#where-you-write-the-skills-name), Claude Code blocks the call. To deploy, run `/deploy` yourself. Here’s how the two fields affect invocation and context loading:
 
 | Frontmatter | You can invoke | Claude can invoke | When loaded into context |
 |:---|:---|:---|:---|
@@ -29088,7 +29113,7 @@ When your organization’s managed settings list `hooks` in `strictPluginOnlyCus
 
 #### [](#when-only-managed-permission-rules-apply)When only managed permission rules apply
 
-When your organization sets `allowManagedPermissionRulesOnly` in managed settings, Claude Code ignores `allowed-tools` in project and personal skills and in the [other sources the setting’s entry lists](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly). This requires Claude Code v2.1.282 or later. The tools an affected skill lists go through your organization’s managed rules and the normal permission prompt instead. Run `/status` to list each skill whose `allowed-tools` Claude Code has ignored so far in the session. An injected command in the skill that no managed rule allows follows [Permission checks on injected commands](#permission-checks-on-injected-commands).
+When your organization sets `allowManagedPermissionRulesOnly` in managed settings, Claude Code ignores `allowed-tools` in project and personal skills and in the [other sources the setting’s entry lists](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly). For project and personal skills, this requires Claude Code v2.1.282 or later. The tools an affected skill lists go through your organization’s managed rules and the normal permission prompt instead. Run `/status` to list each skill whose `allowed-tools` Claude Code has ignored so far in the session. An injected command in the skill that no managed rule allows follows [Permission checks on injected commands](#permission-checks-on-injected-commands).
 
 ### [](#pass-arguments-to-skills)Pass arguments to skills
 
@@ -29177,7 +29202,7 @@ git status --short
 ```
 ````
 
-To disable this behavior for skills and custom commands from user, project, plugin, or [additional-directory](#skills-from-additional-directories) sources, set `"disableSkillShellExecution": true` in [settings](../02-Claude-Code-CLI/settings.md). Each command is replaced with `[shell command execution disabled by policy]` instead of being run. Bundled and managed skills are not affected. This setting is most useful in [managed settings](../13-Enterprise-Admin/managed-settings.md), where users cannot override it. In a terminal or VS Code session, Claude Code doesn’t run these commands in skills [synced from your claude.ai account](#how-synced-skills-behave), regardless of this setting. This restriction requires Claude Code v2.1.228 or later.
+To disable this behavior for skills and custom commands from user, project, plugin, synced, or [additional-directory](#skills-from-additional-directories) sources, set `"disableSkillShellExecution": true` in [settings](../02-Claude-Code-CLI/settings.md). Each command is replaced with `[shell command execution disabled by policy]` instead of being run. Bundled and managed skills are not affected. This setting is most useful in [managed settings](../13-Enterprise-Admin/managed-settings.md), where users cannot override it.
 
 To request deeper reasoning when a skill runs, include `ultrathink` anywhere in the skill content. See [Use ultrathink for one-off deep reasoning](../02-Claude-Code-CLI/model-config.md#use-ultrathink-for-one-off-deep-reasoning).
 
@@ -29308,7 +29333,7 @@ Permission syntax: `Skill(name)` for exact match, `Skill(name *)` for prefix mat
 Before v2.1.260, Claude Code didn’t block a nested skill listed under its qualified name when the deny rule named only the unqualified name. Claude Code matches an `allow` rule only against the skill’s own name and the name in Claude’s invocation. To approve a [synced skill](#how-synced-skills-behave) without a prompt, name it inside its [reserved namespace](#names-reserved-for-synced-skills):
 
 - `Skill(anthropic-skills:pdf)` approves the synced `pdf` skill
-- `Skill(anthropic-skills *)` approves every synced skill
+- `Skill(anthropic-skills *)` approves every synced skill in that namespace
 - `Skill(anthropic *)` doesn’t cover `anthropic-skills:pdf`, because a prefix outside the namespace doesn’t match the names inside it
 
 For a [skill from an MCP server](#skills-from-mcp-servers), [set a rule for its server](../06-MCP-Tools/General/mcp.md#block-a-servers-skills-or-ask-first) instead. You can’t skip its prompt with an `allow` rule for the skill’s name. **Hide individual skills** by adding `disable-model-invocation: true` to their frontmatter. This removes the skill from Claude’s context entirely.
@@ -29396,9 +29421,19 @@ If Claude doesn’t use your skill when expected:
 3.  Try rephrasing your request to match the description more closely
 4.  Invoke it directly with `/skill-name` if the skill is user-invocable
 5.  If `/skill-name` isn’t recognized either, check whether Claude Code [refused the skill’s name](#characters-a-skill-name-cant-hold)
-6.  If the skill sets `paths`, check that the files Claude reads, edits, or writes are inside the [directory the patterns are relative to](#frontmatter-reference). The skill doesn’t activate for files outside it, such as those in a sibling git worktree, even one you added with `/add-dir`. To have the skill activate for those files, start Claude Code in that worktree or [move the session there with `/cd`](../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory).
+6.  If the skill sets the `paths` field, see [Skill paths don’t match](#skill-paths-dont-match)
 
 If the frontmatter YAML is malformed, Claude Code loads the skill body with empty metadata, so `/skill-name` still works but Claude can’t match against your `description`. Run with `--debug` to see the parse error. If the skill ships in a plugin, you can measure how often it triggers across realistic prompts rather than checking one at a time: write an eval case with a [`tool_used: Skill` grader](plugin-evals.md#create-your-first-eval-suite) and run it with `claude plugin eval` after each description change. To find `SKILL.md` files whose frontmatter doesn’t parse, run [`claude plugin validate`](plugins-cli-reference.md#validate-a-directory) on the skills directory, for example `claude plugin validate .claude/skills` for project skills or `claude plugin validate ~/.claude/skills` for personal skills. Requires Claude Code v2.1.233 or later.
+
+### [](#skill-paths-dont-match)Skill paths don’t match
+
+If a skill that sets the `paths` field doesn’t activate, check that its patterns are relative to your [primary working directory](../02-Claude-Code-CLI/permissions.md#working-directories). Also check that the files Claude reads, edits, or writes are inside that directory. Check against Claude’s current directory instead when:
+
+- A subagent from the Agent tool or from a workflow works on the files
+- You’re outside a Git repository
+- Claude ran `cd` into a directory you added outside your primary one, or into a nested repository or worktree
+
+To have the skill activate for files in a sibling git worktree, start Claude Code in that worktree or [move the session there with `/cd`](../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory). If you add the worktree with `/add-dir`, also ask Claude to `cd` there.
 
 ### [](#skill-triggers-too-often)Skill triggers too often
 
@@ -29409,7 +29444,7 @@ If Claude uses your skill when you don’t want it:
 
 ### [](#claude-stops-following-a-skill)Claude stops following a skill
 
-If Claude follows a skill in its first response and stops following it later, start with whichever of these cases matches:
+When Claude follows a skill in its first response and stops following it later, the fix depends on what it skipped or whether the conversation was compacted:
 
 - **Claude skipped a rule that must hold every time**: move the rule into a [hook](../07-Hooks/hooks-guide.md) in a [settings file](../07-Hooks/hooks.md#hook-locations) or a plugin’s `hooks/hooks.json`. Claude Code runs that hook when its event occurs, such as before a file edit, whether or not Claude is following the skill.
 - **Claude skipped guidance it should apply with judgment**: word the guidance so it applies to the whole task, for example “Run the tests after every edit” rather than “Run the tests”. Claude Code adds the skill’s content to the conversation when the skill is invoked and [doesn’t re-read the file](#skill-content-lifecycle) on later turns.

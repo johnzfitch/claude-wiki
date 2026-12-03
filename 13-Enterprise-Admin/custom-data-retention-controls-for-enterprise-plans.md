@@ -2,13 +2,11 @@
 title: "Configure custom data retention controls for Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10440198-custom-data-retention-controls-for-enterprise-plans"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:24:53Z"
+fetched_at: "2026-12-03T06:28:55Z"
 tags: ["enterprise"]
 ---
 
 # Configure custom data retention controls for Enterprise plans
-
-Updated today
 
 
 *This article is about our commercial products, specifically Claude Enterprise. For our consumer products such as Claude Free, Pro, Max, Ultra, and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*

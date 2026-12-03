@@ -2,7 +2,7 @@
 title: "Update API Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/api_keys/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:43Z"
+fetched_at: "2026-12-03T06:30:24Z"
 tags: ["api"]
 ---
 
@@ -10,7 +10,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for a key to call Claude? You might not need one: see [Choose your path](../Other/manage-claude-authentication.md#choose-your-path) on the Authentication page. To create a key, see [Get your Claude API key](../Other/get-api-key.md).
 
 
 
@@ -112,6 +112,10 @@ error code [workspace_api_key_limit_exceeded](https://platform.claude.com/docs/e
 
 The workspace has reached its limit of active API keys.
 
+error code [api_key_requester_unconfirmed](https://platform.claude.com/docs/en/api/http/organization#api_key_requester_unconfirmed)HTTP status 403
+
+The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -140,7 +144,7 @@ Response 200
 
 ```python
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -155,7 +159,7 @@ Response 200
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -174,7 +178,7 @@ Response 200
 
 ```python
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -189,4 +193,4 @@ Response 200
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"

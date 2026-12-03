@@ -2,7 +2,7 @@
 title: "Create Invite - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/invites/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:15Z"
+fetched_at: "2026-12-03T06:30:27Z"
 tags: ["api"]
 ---
 

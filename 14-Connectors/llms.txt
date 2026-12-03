@@ -572,8 +572,6 @@ Path: 14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md
 
 # Browse skills, connectors, and plugins in one directory
 
-Updated today
-
 
 Our unified directory brings skills, connectors, and plugins together in one place so you can find and install everything that customizes Claude without switching between separate menus. On Team and Enterprise plans, the directory is also where skills and plugins published to your organization appear.
 
@@ -844,6 +842,24 @@ Get started with Claude and Slack.
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleDec 2, 2026
+
+### Claude Managed Agents for Amazon Bedrock is now available in public preview
+
+Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
+
+Claude Managed Agents
+
+
+ArticleDec 2, 2026
+
+### Run Claude on premises via AWS AI Factories
+
+Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
+
+Claude Platform
+
+
 ArticleNov 30, 2026
 
 ### Claude projects are now in beta on Team and Enterprise plans
@@ -859,27 +875,11 @@ Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5
 
 Claude Platform
 
-
-ArticleNov 24, 2026
-
-### Turn artifacts into Mac and Windows apps
-
-Open the artifacts you use every day like any other app, and let them do more on your computer
-
-Claude apps
-
-
-ArticleNov 24, 2026
-
-### MCP servers can now ship skills, run tasks, and more with Claude
-
-Claude appsClaude Platform
-
 ---
 
 ## Claude for Microsoft 365 | Claude by Anthropic
 
-Source: https://www.claude.com/claude-for-powerpoint
+Source: https://www.claude.com/claude-for-excel
 Path: 14-Connectors/claude-for-excel.md
 
 # Claude for Microsoft 365
@@ -1073,6 +1073,8 @@ Path: 14-Connectors/connect-to-microsoft-365.md
 
 # Connect to Microsoft 365
 
+Updated today
+
 
 Connecting Microsoft 365 lets Claude search, analyze, and act on your Outlook email, calendar, and your OneDrive files, plus SharePoint and Teams with a work or school account. Ask Claude for what you need, and it pulls the right information or takes the action.
 
@@ -1228,7 +1230,7 @@ Only ones you're a member of. Claude mirrors your Microsoft 365 permissions, so 
 
 **Why can't Claude open a file or email I can open?**
 
-Your organization may block some Microsoft Purview sensitivity labels in Claude (beta, Enterprise plans). The connector then refuses a file or email with a blocked label, or one whose label can't be determined, even when you can open it in Microsoft 365. Mail folder lists leave these emails out. Learn more in **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
+Your organization may block some Microsoft Purview sensitivity labels in Claude (Enterprise plans). The connector then refuses a file or email with a blocked label, or one whose label can't be determined, even when you can open it in Microsoft 365. Mail folder lists leave these emails out. Learn more in **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
 
 **What if I try to connect before my admin has set things up?**
 
@@ -1420,7 +1422,7 @@ Microsoft 365 stays under your control once connected. A few things to keep in m
 
 4.  With a work or school account:
 
-    1.  Your organization may block the document's sensitivity label (beta, Enterprise plans), which can leave it out of search results. See **Why can't Claude open a file or email I can open?** in **[Frequently asked questions](#h_7d17060986)**.
+    1.  Your organization may block the document's sensitivity label (Enterprise plans), which can leave it out of search results. See **Why can't Claude open a file or email I can open?** in **[Frequently asked questions](#h_7d17060986)**.
 
     2.  Try specifying the SharePoint site or library name in your prompt.
 
@@ -2213,6 +2215,24 @@ Integrations and Research are now available on the Pro, Max, Ultra, Team, and En
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleDec 2, 2026
+
+### Claude Managed Agents for Amazon Bedrock is now available in public preview
+
+Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
+
+Claude Managed Agents
+
+
+ArticleDec 2, 2026
+
+### Run Claude on premises via AWS AI Factories
+
+Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
+
+Claude Platform
+
+
 ArticleNov 30, 2026
 
 ### Claude projects are now in beta on Team and Enterprise plans
@@ -2227,22 +2247,6 @@ ArticleNov 30, 2026
 Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
 
 Claude Platform
-
-
-ArticleNov 24, 2026
-
-### Turn artifacts into Mac and Windows apps
-
-Open the artifacts you use every day like any other app, and let them do more on your computer
-
-Claude apps
-
-
-ArticleNov 24, 2026
-
-### MCP servers can now ship skills, run tasks, and more with Claude
-
-Claude appsClaude Platform
 
 ---
 
@@ -2271,6 +2275,8 @@ Source: https://support.claude.com/en/articles/12684923-microsoft-365-connector-
 Path: 14-Connectors/microsoft-365-connector-security-guide.md
 
 # Microsoft 365 connector security guide
+
+Updated today
 
 
 The Microsoft 365 connector is an **Anthropic-hosted integration** that enables Claude to securely access Microsoft 365 services (Outlook, SharePoint, OneDrive, Teams) through user-delegated permissions. Anthropic has completed Microsoft's publisher verification process, associating our verified Microsoft Partner Network account with these applications to confirm our organizational identity.
@@ -2351,7 +2357,7 @@ To stop members from connecting a work Microsoft 365 account to a Claude account
 
 - The Microsoft 365 Connector doesn’t see or store passwords.
 
-**7. Sensitivity labels (beta, Enterprise plans)**
+**7. Sensitivity labels (Enterprise plans)**
 
 Owners and Primary Owners can connect a Microsoft Entra tenant and choose Microsoft Purview sensitivity labels to block. The connector then checks SharePoint and OneDrive files, email, and email attachments before it gives Claude the content:
 
@@ -2690,6 +2696,8 @@ Path: 14-Connectors/set-up-the-microsoft-365-connector.md
 
 # Set up the Microsoft 365 connector
 
+Updated today
+
 
 This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. You can also enable write tools, which let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
 
@@ -3015,7 +3023,7 @@ The Microsoft 365 connector searches SharePoint across the entire tenant using t
 
 - **Permission inheritance:** Claude mirrors each user's existing Microsoft 365 permissions. Members can't access anything through Claude that they couldn't already see directly in Microsoft 365.
 
-- **Sensitivity labels (beta, Enterprise plans):** Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block. Learn more in **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
+- **Sensitivity labels (Enterprise plans):** Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block. Learn more in **[Block files and email from Claude by sensitivity label](../15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)**.
 
 - **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it.
 
@@ -3085,7 +3093,7 @@ To check whether this is the cause:
 
 ### Claude can't open a file or email, or leaves email out of a list
 
-If your organization blocks sensitivity labels (beta, Enterprise plans), the connector refuses content with a blocked label, and content whose label it can't determine, such as a password-protected file. Mail folder lists leave these emails out. Members can still open the content in Microsoft 365. An Owner or Primary Owner can check which labels are blocked in **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** under **Blocked sensitivity labels**.
+If your organization blocks sensitivity labels (Enterprise plans), the connector refuses content with a blocked label, and content whose label it can't determine, such as a password-protected file. Mail folder lists leave these emails out. Members can still open the content in Microsoft 365. An Owner or Primary Owner can check which labels are blocked in **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** under **Blocked sensitivity labels**.
 
 ### Conditional Access is blocking the connection
 
@@ -3605,8 +3613,6 @@ Path: 14-Connectors/use-claude-in-google-docs-sheets-and-slides.md
 
 # Use Claude in Google Docs, Sheets, and Slides
 
-Updated today
-
 
 **[Claude for Google Workspace](https://workspace.google.com/marketplace/app/claude/12459801340)** adds a Claude sidebar to Google Docs, Google Sheets, and Google Slides. Claude reads the file you have open and edits it directly, so you can draft, analyze, restructure, and restyle without copying content back and forth.
 
@@ -3949,14 +3955,12 @@ Path: 14-Connectors/use-connectors-to-extend-claude-s-capabilities.md
 
 # Use connectors to extend Claude's capabilities
 
-Updated today
-
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
 
 Web connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude Mobile (iOS and Android). Desktop extensions are available to all users on Claude Desktop.
 
-**Note:** Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to **[use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+**Note:** Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to **[use Personal Finance in Claude](../15-Claude-AI-Features/use-personal-finance-with-claude.md)**.
 
 ## What are connectors?
 

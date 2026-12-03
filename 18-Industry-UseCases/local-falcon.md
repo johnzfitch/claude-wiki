@@ -426,7 +426,7 @@ Solutions
 
 - Financial services
 
-  [Financial services](finance.md)
+  [Financial services](financial-services.md)
   Financial services
 
 - Government
@@ -550,7 +550,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](claude-com-customers.md)
+  [Customer stories](customers.md)
   Customer stories
 
 - Engineering at Anthropic

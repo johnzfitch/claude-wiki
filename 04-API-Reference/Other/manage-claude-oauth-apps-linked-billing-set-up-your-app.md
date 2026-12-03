@@ -2,7 +2,7 @@
 title: "Set up your app for Linked billing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-25T06:24:58Z"
+fetched_at: "2026-12-03T06:30:37Z"
 tags: ["api", "authentication", "billing", "cli"]
 ---
 

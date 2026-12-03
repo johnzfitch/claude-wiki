@@ -2,7 +2,7 @@
 title: "Monthly API credits for Max, Ultra, and Team plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:25:26Z"
+fetched_at: "2026-12-03T06:31:07Z"
 tags: ["api", "billing"]
 ---
 
@@ -79,7 +79,7 @@ The credits don’t apply to:
 
 - Claude on Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry
 
-- Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**
+- Claude usage in third-party apps that’s billed through **[linked billing](offer-linked-billing-in-your-platform-claude-help-center.md)**
 
 ## How the credits work
 

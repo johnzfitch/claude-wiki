@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/permissions"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-20T06:23:56Z"
-last_modified: "Fri, 20 Nov 2026 02:56:19 GMT"
+fetched_at: "2026-12-03T06:29:40Z"
+last_modified: "Thu, 03 Dec 2026 06:22:57 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -112,7 +112,7 @@ Allow rules accept tool-name globs only after a literal `mcp__<server>__` prefix
 
 - `AskUserQuestion`, MCP tools marked [`_meta["anthropic/requiresUserInteraction"]`](../06-MCP-Tools/General/mcp.md#require-approval-for-a-specific-tool), and connector tools [your organization set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools): answer them in the callback. [Handle clarifying questions](agent-sdk-user-input.md#handle-clarifying-questions) shows how to answer `AskUserQuestion`, and a connector call arrives with the reason `Your organization requires approval for this tool`
 - Custom tools your application marks [`always_ask`](agent-sdk-custom-tools.md#require-approval-for-specific-tools): decide the call in the callback. To stop these calls arriving, [change the policy mid-session](agent-sdk-typescript.md#mcpsdkserverconfigwithinstance). In `auto`, `plan`, and `bypassPermissions` mode the call can instead be approved before the callback, in the cases listed under [Permission modes that can approve an `always_ask` call](agent-sdk-typescript.md#permission-modes-that-can-approve-an-always_ask-call)
-- Recognized `rm` and `rmdir` [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths): in `default`, `acceptEdits`, and `bypassPermissions` mode, allow or deny the removal in the callback, where [`decisionReason`](agent-sdk-typescript.md#canusetool) starts with `Dangerous rm`. For `auto` and `plan` mode, see [Critical-path removals in each permission mode](../02-Claude-Code-CLI/permission-modes.md#critical-path-removals-in-each-permission-mode)
+- Recognized `rm` and `rmdir` [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths): allow or deny each removal that reaches the callback. For which permission modes ask and which deny, see [Critical-path removals in each permission mode](../02-Claude-Code-CLI/permission-modes.md#critical-path-removals-in-each-permission-mode)
 - **Bare name**: an entry like `Read` or `mcp__github__get_issue` auto-approves every call to that tool apart from the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves) and [reads from network paths](../02-Claude-Code-CLI/permissions.md#network-paths).
 - **Scoped rule**: an entry like `Bash(npm test *)` auto-approves calls that match it, and other `Bash` calls that need approval fall through to the permission mode.
 
@@ -349,3 +349,9 @@ For the other steps in the permission evaluation flow:
 - [Handle approvals and user input](agent-sdk-user-input.md): interactive approval prompts and clarifying questions
 - [Hooks guide](agent-sdk-hooks.md): run custom code at key points in the agent lifecycle
 - [Permission rules](../02-Claude-Code-CLI/settings-reference.md#permission-settings): declarative allow/deny rules in `settings.json`
+
+
+Plugins in the SDK
+
+
+Intercept and control agent behavior with hooks

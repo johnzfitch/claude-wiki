@@ -2,7 +2,7 @@
 title: "JAKALA Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jakala"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:54Z"
+fetched_at: "2026-12-03T06:31:36Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -96,6 +96,21 @@ The agent deployment process matured fast. JAKALA’s first production agent too
 Beyond marketing activation, JAKALA has begun extending the AI Factory model into Ardian’s private equity operations, applying Claude to due diligence and portfolio company management workflows, with adoption now underway at additional European PE firms.
 
 “AI at JAKALA is not a pilot anymore,” said Di Dio Roccazzella. “It is the default operating mode of the company. The roadmap is not about adding more AI to JAKALA. It is about making the AI Factory the reference operating model for enterprise AI transformation in Europe.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

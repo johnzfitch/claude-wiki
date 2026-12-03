@@ -2,7 +2,7 @@
 title: "Monitor and troubleshoot self-hosted workers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-26T06:25:58Z"
+fetched_at: "2026-12-03T06:30:34Z"
 tags: ["api"]
 ---
 
@@ -109,7 +109,7 @@ print(f"depth={stats.depth} pending={stats.pending}")
 
 Use `client.beta.environments.work.stop()` to ask the worker handling a specific session to shut it down.
 
-By default the work item moves to `stopping`. The worker detects this on its next lease heartbeat, cancels the session’s in-flight tool call, and confirms the shutdown. The work item then becomes `stopped`. A Python SDK worker instead lets the in-flight tool call complete first, which can take up to 2.5 minutes.
+By default, the work item moves to `stopping`. The worker detects this on its next lease heartbeat, cancels the session’s in-flight tool calls, and confirms the shutdown. The work item then becomes `stopped`. A Python SDK worker can’t cancel a synchronous custom tool (one defined with `@beta_tool`). It first waits up to 150 seconds in total for such calls to finish. Then, it leaves any unfinished tool running and posts an error result for its call.
 
 Pass `force=True` to mark the work item `stopped` immediately instead of waiting for the worker’s confirmation. A forced stop doesn’t end an in-flight tool call any sooner, because the worker still detects the stop on its next heartbeat.
 
@@ -205,8 +205,8 @@ If the session sits paused with a `requires_action` stop reason, no worker or cl
 
 Without a timeout on the MCP client, a hung call to a [wrapped MCP server](managed-agents-self-hosted-sandboxes-custom-tools.md#wrap-an-mcp-server-as-custom-tools) becomes an error tool result only when a backstop fires:
 
-| SDK | Backstop | Fires after |
-|----|----|----|
-| Python | The worker’s own tool call limit | About 2.5 minutes |
+| SDK        | Backstop                              | Fires after    |
+|------------|---------------------------------------|----------------|
+| Python     | The worker’s tool call limit          | 325 seconds    |
 | TypeScript | The MCP SDK’s default request timeout | About a minute |
-| Go | The worker cancels a tool call that outlives its default limit | 120 seconds |
+| Go         | The worker’s tool call limit          | 325 seconds    |

@@ -2,8 +2,8 @@
 title: "Use the mods API - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/api"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:34Z"
-last_modified: "Tue, 01 Dec 2026 04:42:30 GMT"
+fetched_at: "2026-12-03T06:28:31Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["api", "claude-code", "plugins"]
 ---
 
@@ -182,7 +182,7 @@ Put the static content that your calls share at the start of `prompt` unless you
 
 #### [](#check-for-cache-hits)Check for cache hits
 
-The result of `$.model.complete` has a `usage` object with the API’s [cache fields](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#tracking-cache-performance). `usage.cache_creation_input_tokens` counts the tokens the call wrote to the cache, and `usage.cache_read_input_tokens` counts the tokens it read from the cache. Expect a write on the first call and reads on later calls within the TTL. If every call writes and none reads, the prefix differs between calls or the calls are further apart than the TTL. For a prefix that differs, see [Choose between `prompt` and `system`](#choose-between-prompt-and-system). If both fields stay at zero on calls the model answered, nothing was cached. Check for each of these causes:
+The result of `$.model.complete` has a `usage` object with the API’s [cache fields](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#tracking-cache-performance). `usage.cache_creation_input_tokens` counts the tokens the call wrote to the cache, and `usage.cache_read_input_tokens` counts the tokens it read from the cache. When caching works, the first call writes tokens and later calls within the TTL read them. If every call writes and none reads, the prefix differs between calls or the calls are further apart than the TTL. For a prefix that differs, see [Choose between `prompt` and `system`](#choose-between-prompt-and-system). If both fields stay at zero on calls the model answered, nothing was cached. Check for each of these causes:
 
 - **The prefix is too short**: the API doesn’t cache a prefix under the model’s [minimum length](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#cache-limitations), and it returns no error
 - **Prompt caching is disabled**: when a [`DISABLE_PROMPT_CACHING` variable](../02-Claude-Code-CLI/prompt-caching.md#disable-prompt-caching) applies to the model, Claude Code removes the breakpoints and sends the text uncached

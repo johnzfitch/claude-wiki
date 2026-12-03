@@ -2,13 +2,11 @@
 title: "Use plugins in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837440-use-plugins-in-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:13Z"
+fetched_at: "2026-12-03T06:29:09Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 
 # Use plugins in Claude
-
-Updated today
 
 
 Plugins are available to all paid plans (Pro, Max, Ultra, Team, Enterprise).
@@ -70,7 +68,7 @@ In Cowork, open the "Cowork" tab first, then open **Customize**.
 You can also upload a custom plugin file if you built one yourself. On Team and Enterprise plans, a colleague can share a plugin with you directly instead of sending you the file. See **[Use a plugin shared with you](#h_ef985546b4)** below. Plugins you add in Claude on the web or in Claude Desktop are saved to your account, not to your computer, so they follow you to chat, Cowork, and Claude Code.
 
 
-If you're on the Enterprise plan and your organization has skill scanning turned on, plugins are checked for malicious content when they're installed or updated. A plugin with malicious content is blocked, and one that may carry risk shows a caution banner. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
+If you're on the Enterprise plan and your organization has skill scanning turned on, plugins are checked for malicious content when they're installed or updated. A plugin with malicious content is blocked, and one that may carry risk shows a caution banner. Learn more about **[skill and plugin scanning](get-started-with-skill-and-plugin-scanning-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -175,7 +173,7 @@ When a colleague shares a plugin with you, it appears in the **Shared with you**
 
 You can't edit a plugin that's been shared with you. If you want to change how it works, ask the person who built it, or build your own version. If they stop sharing the plugin or delete it, it's removed from your list automatically.
 
-**Note:** Review a plugin shared with you before turning it on, the same as you would for any plugin from outside Anthropic. Learn more about **[skill and plugin scanning](get-started-with-skill-and-plugin-scanning.md)**.
+**Note:** Review a plugin shared with you before turning it on, the same as you would for any plugin from outside Anthropic. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning)**.
 
 ------------------------------------------------------------------------
 

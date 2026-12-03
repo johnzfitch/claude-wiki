@@ -2,7 +2,7 @@
 title: "Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11145838"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:25:48Z"
+fetched_at: "2026-12-03T06:30:45Z"
 tags: ["billing", "claude-code"]
 ---
 
@@ -115,7 +115,7 @@ When you reach your usage limits, you can select from a few options based on you
 
 - Wait until your usage limits reset.
 
-For more details on efficient usage, refer to our **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+For more details on efficient usage, refer to our **[Usage limit best practices](usage-limit-best-practices.md)**.
 
 ------------------------------------------------------------------------
 

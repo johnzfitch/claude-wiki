@@ -2,7 +2,7 @@
 title: "List Workspace Members - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/members/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:53Z"
+fetched_at: "2026-12-03T06:30:33Z"
 tags: ["api"]
 ---
 
@@ -187,7 +187,7 @@ Response 200
     {
       "type": "workspace_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "workspace_role": "workspace_admin"
     }
   ],
@@ -213,5 +213,5 @@ Response 200
     {
       "type": "workspace_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "workspace_role": "workspace_admin"

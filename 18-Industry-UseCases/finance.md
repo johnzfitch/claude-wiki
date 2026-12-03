@@ -1,8 +1,8 @@
 ---
 title: "Financial services | Claude by Anthropic"
-source_url: "https://www.claude.com/solutions/financial-services"
+source_url: "https://www.claude.com/solutions/finance"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:53Z"
+fetched_at: "2026-12-03T06:29:49Z"
 tags: ["case-studies"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["case-studies"]
 
 Claude helps leading financial institutions across banking, insurance, asset and wealth management, and fintech improve how they serve clients and markets and manage risk.
 
-[Contact sales](https://www.claude.com/contact-sales/financial-services)[Try Claude](https://claude.ai)
+[Explore plans](#enterprise-plan)[Contact sales](https://www.claude.com/contact-sales/financial-services)
 
 > “Anthropic’s multi-cloud solution stands out for its scale, performance and security, aligning with our operational needs and customer expectations. It exceeded our performance benchmarks and met all our security requirements, making it the ideal solution. We think Claude will help Coinbase build solutions for different customer segments and bring a billion customers to the crypto economy.”
 
@@ -359,4 +359,17 @@ Claude Cowork is now just Claude, so you don’t have to choose where to get wor
 
 ## Discover the frontier for financial services
 
-[Contact sales](https://www.claude.com/contact-sales)[Try Claude](https://claude.ai)
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.

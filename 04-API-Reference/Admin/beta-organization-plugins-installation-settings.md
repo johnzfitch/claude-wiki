@@ -2,7 +2,7 @@
 title: "Installation Settings - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/plugins/installation_settings"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-26T06:25:34Z"
+fetched_at: "2026-12-03T06:28:40Z"
 tags: ["api"]
 ---
 

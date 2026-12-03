@@ -2,8 +2,8 @@
 title: "Set up Claude Code (local mode) for a HIPAA-ready organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hipaa-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:34:57Z"
-last_modified: "Fri, 13 Nov 2026 06:15:19 GMT"
+fetched_at: "2026-12-03T06:28:29Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -61,17 +61,11 @@ This page is for the IT or security administrator who prepares developers’ com
 | After it’s applied | The Code tab is off until an Owner turns it back on. [Confirm the configuration on a computer](#confirm-the-configuration-on-a-computer) |
 | Ongoing | [Manage local session data](#manage-local-session-data) |
 
-
-[​](#prepare-computers-before-the-hipaa-configuration-is-applied)
-
-Prepare computers before the HIPAA configuration is applied
+## [](#prepare-computers-before-the-hipaa-configuration-is-applied)Prepare computers before the HIPAA configuration is applied
 
 We recommend you start with the tasks in this section and complete them before the configuration is applied.
 
-
-[​](#check-how-developers-sign-in-and-connect)
-
-Check how developers sign in and connect
+### [](#check-how-developers-sign-in-and-connect)Check how developers sign in and connect
 
 The HIPAA configuration takes effect only in sessions where a developer signs in with a Claude Enterprise account and Claude Code connects directly to the Claude API. On any other connection, developers can keep using Claude Code, but it doesn’t apply the [HIPAA configuration](#what-developers-see-in-claude-code). The table shows which connections are eligible. To find out whether your BAA covers a session in a “No” row, see [Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731).
 
@@ -83,10 +77,7 @@ The HIPAA configuration takes effect only in sessions where a developer signs in
 | `ANTHROPIC_AUTH_TOKEN` or `apiKeyHelper`, on a computer with no Claude Enterprise sign-in | No |
 | A Claude Console API key or [federation credentials](authentication.md#anthropic-profiles-and-federation-credentials) | No. These sessions belong to a Claude Console organization, which has its own agreement and settings |
 
-
-[​](#check-how-a-computer-connects)
-
-Check how a computer connects
+#### [](#check-how-a-computer-connects)Check how a computer connects
 
 Open a terminal on the computer, run `claude`, and enter `/status` at the prompt. The **Status** tab shows these lines:
 
@@ -98,10 +89,7 @@ Open a terminal on the computer, run `claude`, and enter `/status` at the prompt
 
 If a computer uses a connection that isn’t eligible for the HIPAA configuration, you can use [managed settings](#deploy-managed-settings) to block cloud providers, gateways, and credentials set with `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or `apiKeyHelper`.
 
-
-[​](#update-claude-code-and-claude-desktop)
-
-Update Claude Code and Claude Desktop
+### [](#update-claude-code-and-claude-desktop)Update Claude Code and Claude Desktop
 
 The HIPAA configuration requires Claude Code v2.1.285 or later and Claude Desktop v2.19675.0 or later. If your organization uses both the terminal and the [Claude Desktop app](../16-Mobile-Desktop/desktop.md), update both. To read the installed Claude Code version, run this command in a terminal. It’s the same in Bash, Zsh, and PowerShell:
 
@@ -111,10 +99,7 @@ claude --version
 
 A supported installation prints `2.1.285 (Claude Code)` or a higher number. To read the installed Claude Desktop version, see [Check your version](../16-Mobile-Desktop/desktop.md#check-your-version).
 
-
-[​](#what-developers-see-on-an-older-version)
-
-What developers see on an older version
+#### [](#what-developers-see-on-an-older-version)What developers see on an older version
 
 For organizations with the HIPAA configuration, Anthropic’s servers reject requests from versions older than the minimum version. Anthropic raises the minimum version over time, and there’s nothing for you to configure.
 
@@ -125,10 +110,7 @@ For organizations with the HIPAA configuration, Anthropic’s servers reject req
 
 To keep developers on a supported version, [keep Claude Code updated](../01-Getting-Started/setup.md#update-claude-code). For Claude Desktop, see [Update Claude Desktop](https://claude.com/docs/cowork/hipaa-setup#update-claude-desktop).
 
-
-[​](#allow-network-access)
-
-Allow network access
+### [](#allow-network-access)Allow network access
 
 Allow the hosts in this table through your proxy and firewall, over HTTPS on port 443. Allow each whole host, not individual paths.
 
@@ -148,10 +130,7 @@ This table lists the hosts a native install of Claude Code needs in the terminal
 
 Sessions that go through a corporate HTTPS proxy are still eligible for the HIPAA configuration, as long as the proxy can reach the hosts in the table. Claude Code learns that your organization has the HIPAA configuration by fetching your organization’s policy from `api.anthropic.com`, when it starts and again about every hour while the session is in use. The policy is a record of your organization’s HIPAA status and the feature restrictions that follow from it. To check whether one computer has fetched the policy, see [Confirm the configuration on a computer](#confirm-the-configuration-on-a-computer).
 
-
-[​](#deploy-managed-settings)
-
-Deploy managed settings
+### [](#deploy-managed-settings)Deploy managed settings
 
 You can use [managed settings](../13-Enterprise-Admin/managed-settings.md) to direct developers to sign in with a Claude Enterprise account, to block cloud providers and gateways, and to set how many days every computer keeps local session data. The settings apply whether or not the HIPAA configuration is in effect. The settings in this section are a sample that we recommend as a starting point. Your organization is responsible for deciding what its own environment needs and for confirming that its configuration meets those needs. The following sample sets four keys that you could add to the [managed settings](../13-Enterprise-Admin/managed-settings.md#choose-a-delivery-mechanism) your organization deploys:
 
@@ -166,10 +145,7 @@ You can use [managed settings](../13-Enterprise-Admin/managed-settings.md) to di
 
 For a fuller `managed-settings.json` with sandboxing, a network allowlist, credential protections, and local data retention, see `settings-hipaa.json` and `README-hipaa.md` in the [settings examples repository](https://github.com/anthropics/claude-code/tree/main/examples/settings).
 
-
-[​](#what-each-key-does)
-
-What each key does
+#### [](#what-each-key-does)What each key does
 
 The table shows what to set each key to and what Claude Code enforces for it.
 
@@ -184,17 +160,11 @@ Check the `forceLoginOrgUUID` value before you deploy it. If it doesn’t match 
 
 The HIPAA configuration doesn’t limit `cleanupPeriodDays`, so a developer can raise it in their own settings. When you set it in managed settings, Claude Code ignores the developer’s value. With `forceLoginMethod` or `forceLoginOrgUUID` set, Claude Code also refuses sessions that authenticate with `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or `apiKeyHelper`.
 
-
-[​](#confirm-the-settings-loaded)
-
-Confirm the settings loaded
+#### [](#confirm-the-settings-loaded)Confirm the settings loaded
 
 On a computer that has the settings, run `claude`, sign in with a Claude Enterprise account, and enter `/status`. The `Setting sources` line lists `Enterprise managed settings` followed by the source in parentheses, such as `(file)`, and the `Allowed providers` line reads `Anthropic API (managed allowedProviders)`. If `Setting sources` doesn’t list it, or the `Allowed providers` line is missing, see [Check that a policy is in force](../13-Enterprise-Admin/managed-settings.md#check-that-a-policy-is-in-force).
 
-
-[​](#sessions-the-managed-settings-keys-don’t-block)
-
-Sessions the managed settings keys don’t block
+#### [](#sessions-the-managed-settings-keys-don’t-block)Sessions the managed settings keys don’t block
 
 Even with these keys deployed, some sessions can still run without the HIPAA configuration:
 
@@ -204,17 +174,11 @@ Even with these keys deployed, some sessions can still run without the HIPAA con
 
 To find out whether your BAA covers a session that runs without the HIPAA configuration, see [Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731).
 
+### [](#restrict-claude-desktop-sign-in)Restrict Claude Desktop sign-in
 
-[​](#restrict-claude-desktop-sign-in)
+If developers use the Code tab of Claude Desktop, also set `forceLoginOrgUUID` in the Claude Desktop policy, as [Restrict sign-in to your organization](../16-Mobile-Desktop/desktop.md#restrict-sign-in-to-your-organization) describes. If you set it only in Claude Code’s managed settings, a developer who already uses a Claude API key or Claude Console account in Claude Desktop can keep running Code tab sessions with it.
 
-Restrict Claude Desktop sign-in
-
-If developers use the Code tab of Claude Desktop, also set `forceLoginOrgUUID` in the Claude Desktop policy, as [Restrict sign-in to your organization](../16-Mobile-Desktop/desktop.md#restrict-sign-in-to-your-organization) describes. Deploying `forceLoginMethod` and `forceLoginOrgUUID` in managed settings doesn’t change the Claude Desktop sign-in screen.
-
-
-[​](#confirm-the-configuration-on-a-computer)
-
-Confirm the configuration on a computer
+## [](#confirm-the-configuration-on-a-computer)Confirm the configuration on a computer
 
 Run this check on one managed computer after the configuration is applied to your organization.
 
@@ -254,10 +218,7 @@ If `HIPAA` is missing from `/status`, check these causes in order:
 2.  **A blocked policy fetch**: look for an `Organization policy` line in `/status`, which gives the cause. Outside a session, run `claude doctor` and read the same line, which says where Claude Code loaded the policy from or why the policy didn’t load. Allow `api.anthropic.com` through your proxy, then restart Claude Code.
 3.  **The configuration isn’t applied yet**: ask the Primary Owner whether they have applied the configuration.
 
-
-[​](#what-developers-see-in-claude-code)
-
-What developers see in Claude Code
+## [](#what-developers-see-in-claude-code)What developers see in Claude Code
 
 With the HIPAA configuration applied, some Claude Code features are off or behave differently in the terminal. The table lists the changes developers are most likely to ask you about. The [HIPAA feature availability table](../13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md) lists every Claude Code and Cowork feature, including the ones an Owner can turn back on.
 
@@ -271,31 +232,19 @@ With the HIPAA configuration applied, some Claude Code features are off or behav
 | An MCP server or hook that reads `ANTHROPIC_API_KEY` stops authenticating | Claude Code [removes Anthropic credentials](#anthropic-credentials-in-commands-hooks-and-mcp-servers) from the processes it starts |
 | Restrictions remain after `/login` to a different organization | The HIPAA status lasts until Claude Code restarts |
 
-
-[​](#anthropic-credentials-in-commands-hooks-and-mcp-servers)
-
-Anthropic credentials in commands, hooks, and MCP servers
+### [](#anthropic-credentials-in-commands-hooks-and-mcp-servers)Anthropic credentials in commands, hooks, and MCP servers
 
 With the HIPAA configuration applied, Claude Code removes the credentials it uses to reach Anthropic, such as `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`, from the environment of the shell commands, hooks, and MCP servers it starts. The HIPAA configuration doesn’t remove cloud provider or GitHub credentials, so a command that pushes to GitHub or calls another service still works with that developer’s access. Your BAA with Anthropic doesn’t cover the data it sends there. See the [Implementation Guide](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide) for the full list of Eligible Services. To limit which commands and hosts Claude can use, see [permission rules](permissions.md) and the [sandbox](sandboxing.md).
 
-
-[​](#manage-local-session-data)
-
-Manage local session data
+## [](#manage-local-session-data)Manage local session data
 
 Claude Code (local mode) and Cowork (local mode) store session data on each developer’s computer. Securing and deleting that data is your organization’s responsibility.
 
-
-[​](#claude-code-data)
-
-Claude Code data
+### [](#claude-code-data)Claude Code data
 
 [Application data](claude-directory.md#application-data) lists what Claude Code (local mode) stores on a computer, what its retention sweep deletes after `cleanupPeriodDays`, and what stays until someone deletes it. The same page states what differs in an organization with the HIPAA configuration applied. The retention sweep runs only when someone starts Claude Code, so a computer where nobody starts it keeps its data.
 
-
-[​](#code-tab-data)
-
-Code tab data
+### [](#code-tab-data)Code tab data
 
 The Code tab stores data in these places:
 
@@ -306,17 +255,11 @@ The Code tab stores data in these places:
 
 On Windows, `~` means `%USERPROFILE%`.
 
-
-[​](#cowork-data)
-
-Cowork data
+### [](#cowork-data)Cowork data
 
 [Manage Cowork data on each computer](https://claude.com/docs/cowork/hipaa-setup#manage-cowork-data-on-each-computer) lists where Cowork (local mode) stores data and what Claude Desktop deletes.
 
-
-[​](#delete-session-data-right-away)
-
-Delete session data right away
+### [](#delete-session-data-right-away)Delete session data right away
 
 If your organization needs a developer’s session data removed before the retention sweep deletes it, you can remove most of it with one command. Sign in to the computer as that developer, open any shell, and run the command for the installed Claude Code version. On Claude Code v2.1.288 or later, run `claude purge`:
 
@@ -332,17 +275,11 @@ claude project purge --all --yes
 
 Either command deletes every project’s transcripts and auto memory, the entries in `tasks/`, `debug/`, and `file-history/`, `history.jsonl`, and the project entries in `~/.claude.json`. Without `--yes`, it prints the plan and asks first. The purge leaves other paths that can hold session content, such as pasted text in `paste-cache/`. [Clear local data](claude-directory.md#clear-local-data) lists the paths you can delete by hand. To clear a computer completely, for example before you reassign it, [wipe it](#offboard-a-developer).
 
-
-[​](#offboard-a-developer)
-
-Offboard a developer
+### [](#offboard-a-developer)Offboard a developer
 
 Removing a developer’s seat or account deletes nothing on their computer, and `/logout` doesn’t delete session data either. To remove all of it, you can wipe the computer with your device management tool.
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Set up Cowork (local mode) for a HIPAA-ready organization](https://claude.com/docs/cowork/hipaa-setup)
 - [Deploy managed settings](../13-Enterprise-Admin/managed-settings.md)
@@ -351,3 +288,9 @@ Related resources
 - [Zero data retention](zero-data-retention.md)
 - [Legal and compliance](../13-Enterprise-Admin/legal-and-compliance.md)
 - [Data usage](../13-Enterprise-Admin/data-usage.md)
+
+
+Zero data retention
+
+
+Communications kit

@@ -2,8 +2,8 @@
 title: "Securely deploying AI agents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-01T06:25:37Z"
-last_modified: "Tue, 01 Dec 2026 05:53:42 GMT"
+fetched_at: "2026-12-03T06:29:40Z"
+last_modified: "Thu, 03 Dec 2026 06:22:55 GMT"
 tags: ["agents", "claude-code", "sdk", "security"]
 ---
 
@@ -107,7 +107,7 @@ In all of these configurations, Claude Code (or your Agent SDK application) runs
 
 For lightweight isolation without containers, [sandbox-runtime](https://github.com/anthropics/sandbox-runtime) enforces filesystem and network restrictions at the OS level. The main advantage is simplicity: no Docker configuration, container images, or networking setup required. The proxy and filesystem restrictions are built in. **How it works:**
 
-- **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to restrict read/write access to configured paths
+- **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to block writes outside allowed paths and reads of denied paths
 - **Network**: Runs commands in their own network namespace (Linux) or under a Seatbelt profile (macOS) and routes their traffic through a built-in proxy that allows the configured domains. A connection to an outside host that skips the proxy fails.
 - **Configuration**: JSON-based allowlists for domains and filesystem paths
 

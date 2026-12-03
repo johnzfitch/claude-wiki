@@ -2,7 +2,7 @@
 title: "Using Chronograph for portfolio monitoring · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12662597-using-chronograph-for-portfolio-monitoring"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:25:57Z"
+fetched_at: "2026-12-03T06:30:52Z"
 tags: ["claude-ai"]
 ---
 

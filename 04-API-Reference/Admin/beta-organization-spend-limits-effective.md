@@ -2,7 +2,7 @@
 title: "Effective - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/spend_limits/effective"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-26T06:25:38Z"
+fetched_at: "2026-12-03T06:30:19Z"
 tags: ["api"]
 ---
 

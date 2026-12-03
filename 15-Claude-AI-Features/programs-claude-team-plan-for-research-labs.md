@@ -159,7 +159,7 @@ Apply for credits
 
 When a project outgrows existing capacity, apply for extra usage credits through the AI for Science program.
 
-\*Extra [usage limits](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax and may change at Anthropic’s discretion.
+\*Extra [usage limits](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax and may change at Anthropic’s discretion.
 
 Promotional pricing is not guaranteed, given limited availability. Final pricing confirmed after verification at sign up.
 
@@ -360,7 +360,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 ## Industries
 
 - [Financial advisors](../18-Industry-UseCases/financial-advisors.md)
-- [Financial services](../18-Industry-UseCases/finance.md)
+- [Financial services](../18-Industry-UseCases/financial-services.md)
 - [Government](../18-Industry-UseCases/government.md)
 - [Healthcare](../18-Industry-UseCases/healthcare.md)
 - [Higher education](../18-Industry-UseCases/education.md)
@@ -378,7 +378,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -399,7 +399,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 - [Webinars](https://www.claude.com/resources/webinars)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Claude Academy](https://academy.claude.com/)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Events](https://www.anthropic.com/events)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](https://www.claude.com/marketplace/service-partners)
@@ -485,7 +485,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 ## Industries
 
 - [Financial advisors](../18-Industry-UseCases/financial-advisors.md)
-- [Financial services](../18-Industry-UseCases/finance.md)
+- [Financial services](../18-Industry-UseCases/financial-services.md)
 - [Government](../18-Industry-UseCases/government.md)
 - [Healthcare](../18-Industry-UseCases/healthcare.md)
 - [Higher education](../18-Industry-UseCases/education.md)
@@ -503,7 +503,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -524,7 +524,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 - [Webinars](https://www.claude.com/resources/webinars)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Claude Academy](https://academy.claude.com/)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Events](https://www.anthropic.com/events)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](https://www.claude.com/marketplace/service-partners)

@@ -1736,7 +1736,6 @@ async def main():
         prompt="What's the temperature in San Francisco?",
         options=options,
     ):
-        # ResultMessage is the final message after all tool calls complete
         if isinstance(message, ResultMessage) and message.subtype == "success":
             print(message.result)
 
@@ -1754,7 +1753,6 @@ for await (const message of query({
     allowedTools: ["mcp__weather__get_temperature"]
   }
 })) {
-  // "result" is the final message after all tool calls complete
   if (message.type === "result" && message.subtype === "success") {
     console.log(message.result);
   }
@@ -2496,6 +2494,12 @@ You can mix the patterns on this page in the same server: a single server can ho
 - If your server grows to dozens of tools, see [tool search](agent-sdk-tool-search.md) to defer loading them until Claude needs them.
 - To connect to external MCP servers (filesystem, GitHub, Slack) instead of building your own, see [Connect MCP servers](agent-sdk-mcp.md).
 - To control which tools run automatically versus requiring approval, see [Configure permissions](agent-sdk-permissions.md).
+
+
+Get structured output from agents
+
+
+Connect to external tools with MCP
 
 ---
 
@@ -3310,11 +3314,11 @@ Intercept and customize agent behavior at key execution points with hooks
 
 Copy pageCopy page
 
-Hooks are callback functions that run your code in response to agent events, like a tool being called, a session starting, or execution stopping. With hooks, you can:
+Hooks are callback functions that run your code in response to agent events, like a tool being called or execution stopping. With hooks, you can:
 
 - **Block dangerous operations** before they execute, like destructive shell commands or unauthorized file access
 - **Log and audit** tool calls for compliance, debugging, or analytics
-- **Transform inputs and outputs** to sanitize data, inject credentials, or redirect file paths
+- **Transform inputs and outputs** to inject credentials or redirect file paths
 - **Require human approval** for sensitive actions like database writes or API calls
 - **Track session lifecycle** to manage state, clean up resources, or send notifications
 
@@ -3638,9 +3642,9 @@ These events don’t always block with `"block"` set:
 
 - **`Stop`, `SubagentStop`, `TaskCompleted`, and `TeammateIdle`**: these events ignore the option, so the action goes ahead.
 - **`PermissionRequest`**: the block counts only if it arrives before your `canUseTool` callback answers.
-- **`PostToolUse`**: the tool has already run, so Claude receives the failure as feedback.
+- **`PostToolUse`**: the tool has already run, so Claude receives the failure as feedback and still reads the tool’s original output.
 
-A callback that exceeds its timeout follows [Hook timeout](#hook-timeout). With `"block"` set, a timeout also blocks `PreCompact` and `Elicitation`.
+A callback that exceeds its timeout follows [Hook timeout](#hook-timeout). With `"block"` set, a timeout also blocks `PreCompact` and `Elicitation`. After a `PostToolUse` timeout, Claude reads the original output with no failure feedback.
 
 #### [](#startup-errors-for-onfailure)Startup errors for `onFailure`
 
@@ -4136,7 +4140,7 @@ When a `Notification` event fires, the hook posts the notification’s `message`
 - Check that your matcher pattern matches the tool name exactly
 - Ensure the hook is under the correct event type in `options.hooks`
 - For non-tool hooks that support matchers, like `Notification` and `SubagentStop`, matchers match against different fields, and `Stop` ignores matchers entirely (see [matcher patterns](../07-Hooks/hooks.md#matcher-patterns))
-- Hooks may not fire when the agent hits the [`max_turns`](agent-sdk-python.md#claudeagentoptions) limit because the session ends before hooks can execute
+- Hooks may not fire when the agent hits the [`max_turns`](agent-sdk-python.md#claudeagentoptions) limit
 
 ### [](#matcher-not-filtering-as-expected)Matcher not filtering as expected
 
@@ -4155,7 +4159,7 @@ const myHook: HookCallback = async (input, toolUseID, { signal }) => {
 
 ### [](#hook-timeout)Hook timeout
 
-Claude Code runs each callback with a timeout, which you set in seconds with the `timeout` field on its `HookMatcher`. When you don’t set one, Claude Code uses the event’s default: 600 seconds for most events, 30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`, and 10 seconds for `MessageDisplay`. Claude Code runs `SessionEnd` callbacks during shutdown under the shorter [SessionEnd timeout budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds by default. When a callback exceeds its timeout, Claude Code cancels it and discards its output. On the events below, Claude Code then blocks the action or continues without the callback:
+Claude Code runs each callback with a timeout, which you set in seconds with the `timeout` field on its `HookMatcher`. When you don’t set one, Claude Code uses the event’s default: 600 seconds for most events, 30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`, and 10 seconds for `MessageDisplay`. Claude Code runs `SessionEnd` callbacks under the shorter [SessionEnd timeout budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds by default. When a callback exceeds its timeout, Claude Code cancels it and discards its output. On the events below, Claude Code then blocks the action or continues without the callback:
 
 - `PreToolUse`: Claude Code blocks the tool call. If every other hook returned nothing or only an `allow` decision, the tool result tells Claude the hook didn’t respond before its timeout, and the turn continues. If another of your hooks already denied the call, its deny still reaches Claude: the tool result includes that hook’s reason, and the timeout text can follow it. Before v2.1.210, Claude Code reported the timeout to Claude as a user rejection, which made unattended sessions stop and wait for input.
 - `PostToolUse` and `PostToolUseFailure`: Claude Code keeps the tool result and the turn continues.
@@ -4219,7 +4223,7 @@ When spawning multiple subagents, each one may request permissions separately fo
 
 ### [](#recursive-hook-loops-with-subagents)Recursive hook loops with subagents
 
-A `UserPromptSubmit` hook that spawns subagents can create infinite loops if those subagents trigger the same hook. To prevent this:
+A `UserPromptSubmit` hook that spawns subagents can create infinite loops if those subagents trigger the same hook. You can prevent the loop in the following ways:
 
 - Use a shared variable or session state to track whether you’re already inside a subagent
 - Scope hooks to only run for the top-level agent session
@@ -4526,7 +4530,7 @@ Anthropic token cost typically dominates container infrastructure cost by an ord
 
 ### [](#multi-tenant-isolation)Multi-tenant isolation
 
-Default SDK behavior reads settings and `CLAUDE.md` memory files from the filesystem. In a shared container that serves multiple tenants, those files can leak one tenant’s context into another tenant’s session. To isolate tenants inside a shared container:
+Default SDK behavior reads settings and `CLAUDE.md` memory files from the filesystem. In a shared container that serves multiple tenants, those files can leak one tenant’s context into another tenant’s session. To isolate tenants inside a shared container, do the following:
 
 - Pass `settingSources: []` in TypeScript or `setting_sources=[]` in Python to skip user, project, and local settings.
 - Set `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in `env`. [Auto memory](../02-Claude-Code-CLI/memory.md#auto-memory) at `~/.claude/projects/<project>/memory/` loads into the system prompt regardless of `settingSources`. See [What settingSources does not control](agent-sdk-claude-code-features.md#what-settingsources-does-not-control) for the other inputs that load unconditionally.
@@ -4684,7 +4688,7 @@ This page covers MCP configuration for the Agent SDK. To add MCP servers to the 
 
 ## [](#quickstart)Quickstart
 
-This example connects to the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
+This example connects to the [Claude Code documentation](../01-Getting-Started/overview.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
 
 TypeScript
 
@@ -4746,7 +4750,7 @@ You can configure MCP servers in code when calling `query()`, or in a `.mcp.json
 
 ### [](#add-a-server-in-code)Add a server in code
 
-Pass MCP servers directly in the `mcpServers` option. This example starts a local filesystem MCP server for `/Users/me/projects`. Replace that path with a directory on your machine:
+Pass MCP servers directly in the `mcpServers` option. The example below starts a local filesystem MCP server. The path in `args` has to exist for the server to start. Replace `/Users/me/projects` with your session’s [working directory](agent-sdk-configuration.md#set-the-working-directory):
 
 TypeScript
 
@@ -4818,20 +4822,19 @@ Create a `.mcp.json` file at your project root. The file is picked up when the `
 
 ## [](#connection-timing)Connection timing
 
-Claude Code starts connecting your MCP servers when the session starts, and sends the [init message](#error-handling) once the first-turn wait, if any, ends. How long the first turn waits for a server depends on where you configured it. If you set `permissionPromptToolName`, the first turn always waits for that tool’s server, up to `MCP_TIMEOUT`, wherever you configured it. For a server in `options.mcpServers`, find its type in the first column to see how long the first turn waits for it.
+Your MCP servers start connecting when the session starts, and the first turn waits for some of them so Claude can use their tools right away. The following table shows how long the first turn waits for servers from `options.mcpServers`, plugins, and settings files:
 
-| Server type | Delays the first turn? | First-turn wait timeout |
-|:---|:---|:---|
-| stdio server, or HTTP/SSE server without a cached tool list | Yes, until it connects | [`MCP_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md), 30 seconds by default; the connection fails at that deadline |
-| Remote server with a cached tool list, saved by Claude Code from a previous connection | No; the cached tools are available from the first turn | None; connects on its first tool call, and that deferred connect has its own timeout |
-| In-process [SDK server](#sdk-mcp-servers) | Yes, until it connects and lists its tools | [`MCP_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md), 30 seconds by default, per connect attempt; the connection fails at that deadline |
+| Server | How long the first turn waits |
+|:---|:---|
+| HTTP or SSE server with a [cached tool list](../06-MCP-Tools/General/mcp.md#server-status-detail) | No wait. The first turn starts with the cached tools, and the server connects on its first tool call |
+| Any other server that provides your [`permissionPromptToolName`](agent-sdk-typescript.md#options) tool | Up to the [`MCP_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md) value, 30 seconds by default |
+| Any other stdio, HTTP, or SSE server in `options.mcpServers` | Until the server connects or fails. The connection [times out](#connection-timeouts) after `MCP_TIMEOUT` |
+| In-process [SDK server](#sdk-mcp-servers) in `options.mcpServers` | Until the server connects and lists its tools. Each connect attempt times out after `MCP_TIMEOUT` |
+| Any other server from a plugin or a [settings file](#from-a-config-file) such as `.mcp.json`, when `options.mcpServers` has a stdio, HTTP, or SSE server | Up to `MCP_TIMEOUT` |
+| Any other server from a plugin or a settings file, when you turn [tool search](agent-sdk-tool-search.md#configure-tool-search) off, your model lacks it, or you set `ANTHROPIC_BASE_URL` to a [gateway](../06-MCP-Tools/General/mcp.md#tool-search-through-a-gateway) and leave `ENABLE_TOOL_SEARCH` unset | Up to 2 seconds |
+| Any other server from a plugin or a settings file | Up to 2 seconds for a [named server](#named-servers) or one that sets [`alwaysLoad: true`](#make-startup-wait-for-servers), and no wait for other servers |
 
-A server has a cached tool list only when the [MCP discovery cache](../06-MCP-Tools/General/mcp.md#server-status-detail) is on. Servers from [settings files](#from-a-config-file) such as `.mcp.json`, or from plugins, often still show `pending` in the init message. How long the first turn waits for them depends on `options.mcpServers` and tool search:
-
-- **`options.mcpServers` includes a stdio, HTTP, or SSE server**: the first turn waits for the pending settings-file and plugin servers too, up to `MCP_TIMEOUT`.
-- **Otherwise, when `ANTHROPIC_BASE_URL` points to a [gateway](../06-MCP-Tools/General/mcp.md#tool-search-through-a-gateway) and [`ENABLE_TOOL_SEARCH`](../06-MCP-Tools/General/mcp.md#configure-tool-search) is unset**: the first turn waits up to 2 seconds for every pending settings-file and plugin server.
-- **Otherwise, with [tool search](agent-sdk-tool-search.md) on, which is the default**: the first turn waits up to 2 seconds, and only for pending servers that set [`alwaysLoad: true`](../06-MCP-Tools/General/mcp.md#exempt-a-server-from-deferral) or that you [named](#named-servers). The rest keep connecting in the background, and Claude [reaches their tools](../06-MCP-Tools/General/mcp.md#tool-availability) once they connect.
-- **Otherwise, with tool search off**: the first turn waits up to 2 seconds for every pending settings-file and plugin server. Tool search is off when your [`ENABLE_TOOL_SEARCH` value or model](agent-sdk-tool-search.md#configure-tool-search) turns it off, or when you exclude the `ToolSearch` tool, for example through `disallowedTools`.
+A server that’s still connecting when the first turn starts shows a `pending` status in the [init message](#error-handling). It keeps connecting in the background, and Claude can [use the server’s tools](../06-MCP-Tools/General/mcp.md#tool-availability) once it connects.
 
 ### [](#named-servers)Named servers
 
@@ -4839,13 +4842,11 @@ You name a server by listing any of its tools, such as `mcp__github__list_issues
 
 ### [](#set-the-first-turn-wait-yourself)Set the first-turn wait yourself
 
-To choose the first-turn wait yourself, set `CLAUDE_CODE_MCP_STARTUP_WAIT_MS` in the [`env` option](agent-sdk-configuration.md#set-environment-variables), for example `CLAUDE_CODE_MCP_STARTUP_WAIT_MS: "5000"`. The first turn then waits up to that many milliseconds for pending settings-file and plugin servers, whether or not tool search is on. The same limit replaces the `MCP_TIMEOUT` wait for the stdio, HTTP, and SSE servers in `options.mcpServers`. Three waits apply whatever value you set, including `0`:
+To lengthen or shorten the first-turn wait, set the `CLAUDE_CODE_MCP_STARTUP_WAIT_MS` environment variable in the [`env` option](agent-sdk-configuration.md#set-environment-variables), for example `CLAUDE_CODE_MCP_STARTUP_WAIT_MS: "5000"`. Requires Claude Code v2.1.274 or later. The first turn then waits up to that many milliseconds for stdio, HTTP, and SSE servers that are still connecting, wherever you configured them. Set the variable to `0` to skip that wait. Three waits apply whatever value you set, including `0`:
 
 - **A `permissionPromptToolName` server**: up to `MCP_TIMEOUT`.
 - **An in-process [SDK server](#sdk-mcp-servers)**: up to `MCP_TIMEOUT` per connect attempt.
 - **A still-connecting [named server](#named-servers)**: at least up to 2 seconds, so a value below `2000` doesn’t shorten its wait.
-
-Set the variable to `0` to skip the wait for every other server. Servers still pending when the wait ends keep connecting in the background. `CLAUDE_CODE_MCP_STARTUP_WAIT_MS` requires Claude Code v2.1.274 or later.
 
 ### [](#make-startup-wait-for-servers)Make startup wait for servers
 
@@ -6188,9 +6189,9 @@ In Python, load a large custom prompt from a file with `system_prompt={"type": "
 
 In the TypeScript SDK, you can pass a custom prompt as an array of strings instead of one string, with the `SYSTEM_PROMPT_DYNAMIC_BOUNDARY` marker between the static part and the rest. Use this when your prompt combines instructions that are the same on every request with context that changes per request, such as the customer or ticket the agent is handling. When you pass both parts as one string, a change to the per-request part changes the whole system prompt, so the static instructions miss the cache too. The array form isn’t available in the Python SDK; [`ClaudeAgentOptions`](agent-sdk-python.md#claudeagentoptions) lists the forms `system_prompt` accepts.
 
-Claude Code splits the prompt only when it calls the Claude API directly or runs on [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md). In every other configuration, such as Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or an [LLM gateway](../13-Enterprise-Admin/llm-gateway-connect.md), it sends the whole prompt as one block, the same as passing one string. The same happens whenever you set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](../13-Enterprise-Admin/llm-gateway-protocol.md#disable-pre-release-capabilities).
+Outside the Claude API and [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md), such as on Amazon Bedrock or an [LLM gateway](../13-Enterprise-Admin/llm-gateway-connect.md), splitting the prompt requires Claude Code v2.1.334 or later. You also need v2.1.334 or later when pre-release capabilities are off, such as after you set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](../13-Enterprise-Admin/llm-gateway-protocol.md#disable-pre-release-capabilities). The TypeScript Agent SDK bundles Claude Code v2.1.334 or later from v0.3.334.
 
-To split the prompt, import `SYSTEM_PROMPT_DYNAMIC_BOUNDARY` from `@anthropic-ai/claude-agent-sdk` and pass it as its own array element between the two parts. The SDK sends the strings before the marker as one text block and the strings after it as a second block, each with its own cache breakpoint. In the example below, a support agent loads its triage instructions from a file and receives details about one ticket on each request, so the instructions stay cached while the ticket details change:
+To split the prompt, import `SYSTEM_PROMPT_DYNAMIC_BOUNDARY` from `@anthropic-ai/claude-agent-sdk` and pass it as its own array element between the static part and the per-request part. The SDK sends the strings before the marker as one text block and the strings after it as a second block, each with its own cache breakpoint. In the example below, a support agent loads its triage instructions from a file and receives details about one ticket on each request:
 
 TypeScript
 
@@ -6433,6 +6434,12 @@ asyncio.run(main())
 - [TypeScript SDK reference](agent-sdk-typescript.md): the full `Options` type, including `systemPrompt`, `settingSources`, and `settings`
 - [Python SDK reference](agent-sdk-python.md): the full `ClaudeAgentOptions` type, including `system_prompt` and `setting_sources`
 - [Settings](../02-Claude-Code-CLI/settings.md): the `settings.json` reference, including where output styles and other configuration are stored
+
+
+Subagents in the SDK
+
+
+Extend agents with skills
 
 ---
 
@@ -6718,26 +6725,20 @@ Copy pageCopy page
 
 An agent is an application that completes a task by planning its own steps and calling tools that read files, run commands, or edit code. The Agent SDK gives you the same tools, [agent loop](agent-sdk-agent-loop.md), and context management that power Claude Code, programmable in Python and TypeScript.
 
+## [](#compare-the-agent-sdk-to-other-claude-tools)Compare the Agent SDK to other Claude tools
 
-[​](#compare-the-agent-sdk-to-other-claude-tools)
-
-Compare the Agent SDK to other Claude tools
-
-The Agent SDK, the CLI, the Client SDK, and Managed Agents differ in who runs the agent, what comes built in, and how you reach it. Find the row that matches how you want to build and run yours.
+The Agent SDK, the CLI, the Client SDK, and Managed Agents differ in who runs the agent, what comes built in, and how you reach it.
 
 | You want to | Use | What you get |
 |----|----|----|
 | Embed Claude Code’s agent in your own Python or TypeScript application, in a process you operate | **Agent SDK** | A library that runs the Claude Code binary, with Claude Code’s [capabilities](#capabilities), such as built-in tools, permissions, sessions, and hooks. |
-| Do interactive development or run one-off tasks from a terminal | [**Claude Code CLI**](../02-Claude-Code-CLI/code-home.md) | The terminal interface, built for daily interactive use. |
+| Do interactive development or run one-off tasks from a terminal | [**Claude Code CLI**](../01-Getting-Started/overview.md) | The terminal interface, built for daily interactive use. |
 | Call the Claude API directly from your own code | [**Client SDK**](../04-API-Reference/Other/cli-sdks-libraries-overview.md) | Direct access to the Claude API from any of the client SDK languages. You write the tool loop yourself, or let the client SDK’s beta [tool runner](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-runner.md) drive it. |
 | Have Anthropic host the agent, configured through the Claude API | [**Managed Agents**](../04-API-Reference/Other/managed-agents-overview.md) | A hosted agent harness that runs the agent loop, with sessions in an Anthropic-managed cloud sandbox or a [self-hosted sandbox](../04-API-Reference/Other/managed-agents-self-hosted-sandboxes.md) on your own infrastructure. Use it from the [SDK for your language](../04-API-Reference/Other/managed-agents-quickstart.md#install-the-sdk), the `ant` CLI, or the REST API. |
 
 To drive the same agent loop from a language other than Python or TypeScript, [run the CLI as a subprocess](../02-Claude-Code-CLI/headless.md) with the `-p` flag and `--output-format json`.
 
-
-[​](#capabilities)
-
-Capabilities
+## [](#capabilities)Capabilities
 
 These Claude Code capabilities are available in the SDK:
 
@@ -6752,39 +6753,27 @@ These Claude Code capabilities are available in the SDK:
 | Skills, commands, and memory | Load automatically from your project’s `.claude/` and from `~/.claude/`, same as Claude Code | [Skills](agent-sdk-skills.md), [Commands](agent-sdk-skills.md#commands-in-agent-sdk-sessions), [Memory](agent-sdk-modifying-system-prompts.md), [Configuration loading](agent-sdk-claude-code-features.md) |
 | Plugins | Package skills, agents, hooks, and MCP servers, and load them by local path | [Plugins](agent-sdk-plugins.md) |
 
-
-[​](#get-started)
-
-Get started
+## [](#get-started)Get started
 
 Follow the [Quickstart](agent-sdk-quickstart.md) to install the SDK, set your API key, and build your first agent, one that finds and fixes bugs in existing code.
 
 Unless previously approved, Anthropic does not allow third party developers to offer claude.ai login or rate limits for their products, including agents built on the Claude Agent SDK. Use the API key authentication methods described in the [Quickstart](agent-sdk-quickstart.md) instead.
 
-
-[​](#changelog)
-
-Changelog
+## [](#changelog)Changelog
 
 View the full changelog for SDK updates, bug fixes, and new features:
 
 - **TypeScript SDK**: [view CHANGELOG.md](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md)
 - **Python SDK**: [view CHANGELOG.md](https://github.com/anthropics/claude-agent-sdk-python/blob/main/CHANGELOG.md)
 
-
-[​](#report-bugs)
-
-Report bugs
+## [](#report-bugs)Report bugs
 
 If you encounter bugs or issues with the Agent SDK:
 
 - **TypeScript SDK**: [report issues on GitHub](https://github.com/anthropics/claude-agent-sdk-typescript/issues)
 - **Python SDK**: [report issues on GitHub](https://github.com/anthropics/claude-agent-sdk-python/issues)
 
-
-[​](#branding-guidelines)
-
-Branding guidelines
+## [](#branding-guidelines)Branding guidelines
 
 For partners integrating the Claude Agent SDK, use of Claude branding is optional. When referencing Claude in your product: **Allowed:**
 
@@ -6799,17 +6788,11 @@ For partners integrating the Claude Agent SDK, use of Claude branding is optiona
 
 Your product should maintain its own branding and not appear to be Claude Code or any Anthropic product. For questions about branding compliance, contact the Anthropic [sales team](https://www.anthropic.com/contact-sales).
 
-
-[​](#license-and-terms)
-
-License and terms
+## [](#license-and-terms)License and terms
 
 Use of the Claude Agent SDK is governed by [Anthropic’s Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), including when you use it to power products and services that you make available to your own customers and end users, except to the extent a specific component or dependency is covered by a different license as indicated in that component’s LICENSE file.
 
-
-[​](#next-steps)
-
-Next steps
+## [](#next-steps)Next steps
 
 These resources cover deeper technical detail and example projects for building with the Agent SDK.
 
@@ -6820,6 +6803,9 @@ These resources cover deeper technical detail and example projects for building 
 - [TypeScript SDK](agent-sdk-typescript.md): full TypeScript API reference and examples
 - [Python SDK](agent-sdk-python.md): full Python API reference and examples
 - [Agent harness design](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code): how the Claude Code team uses dynamic workflows to orchestrate many subagents at once
+
+
+Quickstart
 
 ---
 
@@ -6933,7 +6919,7 @@ Allow rules accept tool-name globs only after a literal `mcp__<server>__` prefix
 
 - `AskUserQuestion`, MCP tools marked [`_meta["anthropic/requiresUserInteraction"]`](../06-MCP-Tools/General/mcp.md#require-approval-for-a-specific-tool), and connector tools [your organization set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools): answer them in the callback. [Handle clarifying questions](agent-sdk-user-input.md#handle-clarifying-questions) shows how to answer `AskUserQuestion`, and a connector call arrives with the reason `Your organization requires approval for this tool`
 - Custom tools your application marks [`always_ask`](agent-sdk-custom-tools.md#require-approval-for-specific-tools): decide the call in the callback. To stop these calls arriving, [change the policy mid-session](agent-sdk-typescript.md#mcpsdkserverconfigwithinstance). In `auto`, `plan`, and `bypassPermissions` mode the call can instead be approved before the callback, in the cases listed under [Permission modes that can approve an `always_ask` call](agent-sdk-typescript.md#permission-modes-that-can-approve-an-always_ask-call)
-- Recognized `rm` and `rmdir` [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths): in `default`, `acceptEdits`, and `bypassPermissions` mode, allow or deny the removal in the callback, where [`decisionReason`](agent-sdk-typescript.md#canusetool) starts with `Dangerous rm`. For `auto` and `plan` mode, see [Critical-path removals in each permission mode](../02-Claude-Code-CLI/permission-modes.md#critical-path-removals-in-each-permission-mode)
+- Recognized `rm` and `rmdir` [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths): allow or deny each removal that reaches the callback. For which permission modes ask and which deny, see [Critical-path removals in each permission mode](../02-Claude-Code-CLI/permission-modes.md#critical-path-removals-in-each-permission-mode)
 - **Bare name**: an entry like `Read` or `mcp__github__get_issue` auto-approves every call to that tool apart from the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves) and [reads from network paths](../02-Claude-Code-CLI/permissions.md#network-paths).
 - **Scoped rule**: an entry like `Bash(npm test *)` auto-approves calls that match it, and other `Bash` calls that need approval fall through to the permission mode.
 
@@ -7170,6 +7156,12 @@ For the other steps in the permission evaluation flow:
 - [Handle approvals and user input](agent-sdk-user-input.md): interactive approval prompts and clarifying questions
 - [Hooks guide](agent-sdk-hooks.md): run custom code at key points in the agent lifecycle
 - [Permission rules](../02-Claude-Code-CLI/settings-reference.md#permission-settings): declarative allow/deny rules in `settings.json`
+
+
+Plugins in the SDK
+
+
+Intercept and control agent behavior with hooks
 
 ---
 
@@ -9293,7 +9285,7 @@ class ContextUsageResponse(TypedDict):
     apiUsage: NotRequired[dict[str, Any] | None]
 ```
 
-Each `ContextUsageCategory` entry carries `name`, `tokens`, `color`, and an optional `isDeferred` flag. `totalTokens` is the session’s current context usage, and `maxTokens` is the window that usage is measured against. That window is the model’s context window, or the lower auto-compaction window when one applies, and `rawMaxTokens` carries the same value as `maxTokens`. `apiUsage` holds the usage from the latest API response, not a running total for the session. Claude Code leaves the optional `deferredBuiltinTools`, `systemTools`, and `systemPromptSections` keys unset, so expect them to be absent even though the type declares them.
+Each `ContextUsageCategory` entry carries `name`, `tokens`, `color`, and an optional `isDeferred` flag. `totalTokens` is the session’s current context usage, and `maxTokens` is the window that usage is measured against. That window is the model’s context window, or the lower auto-compaction window when one applies, and `rawMaxTokens` carries the same value as `maxTokens`. `apiUsage` holds the usage from the latest API response, not a running total for the session. The optional `deferredBuiltinTools`, `systemTools`, and `systemPromptSections` keys are absent from the response.
 
 ### [](#sdkpluginconfig)`SdkPluginConfig`
 
@@ -9579,9 +9571,9 @@ class ConversationResetMessage:
 
 | Field | Type | Description |
 |:---|:---|:---|
-| `new_conversation_id` | `str` | Opaque identifier for the fresh conversation. Not the `session_id` of subsequent messages; read that from the next message |
+| `new_conversation_id` | `str` | Opaque identifier for the fresh conversation, separate from the new `session_id` |
 | `uuid` | `str` | Unique message identifier |
-| `session_id` | `str` | ID of the session that was reset. Messages after the reset carry a new `session_id` |
+| `session_id` | `str` | ID of the session that was reset. Read the new `session_id` from the `ResultMessage` of the `/clear` turn |
 
 ### [](#taskstartedmessage)`TaskStartedMessage`
 
@@ -10627,7 +10619,7 @@ The output takes one of the following shapes depending on what Claude read. Chec
         "filePath": str,  # The PDF that was read
         "originalSize": int,  # File size in bytes
         "count": int,  # Number of pages extracted as images
-        "outputDir": str,  # Directory containing the extracted page images
+        "outputDir": str,  # Extraction directory; read the page images from the ToolResultBlock content
     },
     "firstPage": int | None,  # Optional document page number of the first extracted page
 }
@@ -11291,7 +11283,7 @@ class SandboxNetworkConfig(TypedDict, total=False):
 
 | Property | Type | Default | Description |
 |:---|:---|:---|:---|
-| `allowedDomains` | `list[str]` | `[]` | Domain names that sandboxed processes can access |
+| `allowedDomains` | `list[str]` | `[]` | Domain names that sandboxed processes can access [without approval](../02-Claude-Code-CLI/sandboxing.md#hosts-outside-your-allowed-domains) |
 | `deniedDomains` | `list[str]` | `[]` | Domain names that sandboxed processes cannot access. Takes precedence over `allowedDomains` |
 | `allowManagedDomainsOnly` | `bool` | `False` | Managed-settings only: when set in managed settings, ignore `allowedDomains` and `WebFetch(domain:...)` allow rules from non-managed settings sources. Has no effect when set via SDK options |
 | `allowUnixSockets` | `list[str]` | `[]` | macOS only: Unix socket paths that processes can access, such as the Docker socket. Ignored on Linux |
@@ -11313,7 +11305,7 @@ SandboxIgnoreViolations = dict[str, list[str]]
 
 ### [](#permissions-fallback-for-unsandboxed-commands)Permissions Fallback for Unsandboxed Commands
 
-When `allowUnsandboxedCommands` is enabled, the model can request to run commands outside the sandbox by setting `dangerouslyDisableSandbox: True` in the tool input. These requests fall back to the existing permissions system, meaning your `can_use_tool` handler is invoked, allowing you to implement custom authorization logic. Your `excludedCommands` entries instead take a call out of the sandbox with no model involvement; [`sandbox.excludedCommands`](../02-Claude-Code-CLI/settings-reference.md#sandbox-excludedcommands) covers when an entry applies. The following example logs each unsandboxed request and denies it unless your own authorization logic allows it:
+When the `allowUnsandboxedCommands` option is enabled, the model can request to run commands outside the sandbox by setting `dangerouslyDisableSandbox: True` in the tool input. Claude Code [evaluates permissions](agent-sdk-permissions.md#how-permissions-are-evaluated) for these requests, and some skip your `can_use_tool` handler. For example, Claude Code skips the handler when an [allow rule like `Bash(curl *)`](../02-Claude-Code-CLI/sandboxing.md#the-unsandboxed-retry-escape-hatch) approves the command. Your `excludedCommands` entries instead take a call out of the sandbox with no model involvement; [`sandbox.excludedCommands`](../02-Claude-Code-CLI/settings-reference.md#sandbox-excludedcommands) covers when an entry applies. This example’s handler denies the unsandboxed Bash requests it receives unless your `is_command_authorized` function approves them:
 
 ```python
 import asyncio
@@ -11877,7 +11869,7 @@ In all of these configurations, Claude Code (or your Agent SDK application) runs
 
 For lightweight isolation without containers, [sandbox-runtime](https://github.com/anthropics/sandbox-runtime) enforces filesystem and network restrictions at the OS level. The main advantage is simplicity: no Docker configuration, container images, or networking setup required. The proxy and filesystem restrictions are built in. **How it works:**
 
-- **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to restrict read/write access to configured paths
+- **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to block writes outside allowed paths and reads of denied paths
 - **Network**: Runs commands in their own network namespace (Linux) or under a Seatbelt profile (macOS) and routes their traffic through a built-in proxy that allows the configured domains. A connection to an outside host that skips the proxy fails.
 - **Configuration**: JSON-based allowlists for domains and filesystem paths
 
@@ -12527,10 +12519,7 @@ Sessions persist the **conversation**, not the filesystem. To snapshot and rever
 
 This guide covers how to pick the right approach for your app, the SDK interfaces that track sessions automatically, how to capture session IDs and use `resume` and `fork` manually, and what to know about resuming sessions across hosts.
 
-
-[​](#choose-an-approach)
-
-Choose an approach
+## [](#choose-an-approach)Choose an approach
 
 How much session handling you need depends on your application’s shape. Session management comes into play when you send multiple prompts that should share context. Within a single `query()` call, the agent already takes as many turns as it needs, and permission prompts and `AskUserQuestion` are [handled in-loop](agent-sdk-user-input.md) (they don’t end the call).
 
@@ -12543,10 +12532,7 @@ How much session handling you need depends on your application’s shape. Sessio
 | Try an alternative approach without losing the original | Fork the session. |
 | Stateless task, don’t want anything written to disk | Set [`persistSession: false`](agent-sdk-typescript.md#options) (TypeScript only). The session exists only in memory for the duration of the call. In Python, set [`CLAUDE_CODE_SKIP_PROMPT_HISTORY`](../02-Claude-Code-CLI/env-vars.md) in the `env` option to suppress transcript writes instead. |
 
-
-[​](#continue-resume-and-fork)
-
-Continue, resume, and fork
+### [](#continue-resume-and-fork)Continue, resume, and fork
 
 Continue, resume, and fork are option fields you set on `query()` ([`ClaudeAgentOptions`](agent-sdk-python.md#claudeagentoptions) in Python, [`Options`](agent-sdk-typescript.md#options) in TypeScript). **Continue** and **resume** both pick up an existing session and add to it. The difference is how they find that session:
 
@@ -12555,17 +12541,11 @@ Continue, resume, and fork are option fields you set on `query()` ([`ClaudeAgent
 
 **Fork** is different: it creates a new session that starts with a copy of the original’s history. The original stays unchanged. Use fork to try a different direction while keeping the option to go back.
 
-
-[​](#automatic-session-management)
-
-Automatic session management
+## [](#automatic-session-management)Automatic session management
 
 Both SDKs offer an interface that tracks session state for you across calls, so you don’t pass IDs around manually. Use these for multi-turn conversations within a single process.
 
-
-[​](#python-claudesdkclient)
-
-Python: `ClaudeSDKClient`
+### [](#python-claudesdkclient)Python: `ClaudeSDKClient`
 
 [`ClaudeSDKClient`](agent-sdk-python.md#claudesdkclient) handles session IDs internally. Each call to `client.query()` automatically continues the same session. Call [`client.receive_response()`](agent-sdk-python.md#claudesdkclient) to iterate over the messages for the current query. Use the client as an async context manager so connection setup and teardown are handled for you, or call `connect()` and `disconnect()` manually. This example runs two queries against the same `client`. The first asks the agent to analyze a module; the second asks it to refactor that module. Because both calls go through the same client instance, the second query has full context from the first without any explicit `resume` or session ID:
 
@@ -12619,10 +12599,7 @@ asyncio.run(main())
 
 Each query prints the agent’s text response followed by a status line from the result message, such as `[done: success, cost: $0.0042]`. See the [Python SDK reference](agent-sdk-python.md#choosing-between-query-and-claudesdkclient) for details on when to use `ClaudeSDKClient` vs the standalone `query()` function.
 
-
-[​](#typescript-continue-true)
-
-TypeScript: `continue: true`
+### [](#typescript-continue-true)TypeScript: `continue: true`
 
 The TypeScript SDK doesn’t have a session-holding client object like Python’s `ClaudeSDKClient`. Instead, pass `continue: true` on each subsequent `query()` call and the SDK picks up the most recent session in the current directory. No ID tracking required. This example makes two separate `query()` calls. The first creates a fresh session; the second sets `continue: true`, which tells the SDK to find and resume the most recent session on disk. The agent has full context from the first call:
 
@@ -12663,15 +12640,9 @@ for await (const message of query({
 
 The experimental [V2 session API](agent-sdk-typescript-v2-preview.md), which provided `createSession()` with a `send` / `stream` pattern, was removed in TypeScript Agent SDK 0.3.142. Use the `query()` function and the session options described on this page instead.
 
+## [](#use-session-options-with-query)Use session options with `query()`
 
-[​](#use-session-options-with-query)
-
-Use session options with `query()`
-
-
-[​](#capture-the-session-id)
-
-Capture the session ID
+### [](#capture-the-session-id)Capture the session ID
 
 Resume and fork require a session ID. Read it from the `session_id` field on the result message ([`ResultMessage`](agent-sdk-python.md#resultmessage) in Python, [`SDKResultMessage`](agent-sdk-typescript.md#sdkresultmessage) in TypeScript), which is present on every result regardless of success or error. In TypeScript the ID is also available earlier as a direct field on the init `SystemMessage`; in Python it’s nested inside `SystemMessage.data`.
 
@@ -12689,7 +12660,7 @@ async def main():
 
     try:
         async for message in query(
-            prompt="Analyze the auth module and suggest improvements",
+            prompt="Analyze the auth module and suggest how to refactor it to use JWT",
             options=ClaudeAgentOptions(
                 allowed_tools=["Read", "Glob", "Grep"],
             ),
@@ -12718,7 +12689,7 @@ let sessionId: string | undefined;
 
 try {
   for await (const message of query({
-    prompt: "Analyze the auth module and suggest improvements",
+    prompt: "Analyze the auth module and suggest how to refactor it to use JWT",
     options: { allowedTools: ["Read", "Glob", "Grep"] }
   })) {
     if (message.type === "result") {
@@ -12740,10 +12711,7 @@ console.log(`Session ID: ${sessionId}`);
 
 When the query completes, the script prints the agent’s response followed by a line such as `Session ID: 5b3f2c1a-8d4e-4f6b-9a7c-2e1d0f9b8a6c`. In the next sections, you pass this ID to `resume`.
 
-
-[​](#resume-by-id)
-
-Resume by ID
+### [](#resume-by-id)Resume by ID
 
 Pass a session ID to `resume` to return to that specific session. The agent picks up with full context from wherever the session left off. Common reasons to resume:
 
@@ -12810,10 +12778,7 @@ Before v2.1.223, the lookup was scoped to the current project directory and its 
 
 To resume sessions across machines or in serverless environments, mirror transcripts to shared storage with a [`SessionStore` adapter](agent-sdk-session-storage.md).
 
-
-[​](#fork-to-explore-alternatives)
-
-Fork to explore alternatives
+### [](#fork-to-explore-alternatives)Fork to explore alternatives
 
 Forking creates a new session that starts with a copy of the original’s history but diverges from that point. The fork gets its own session ID; the original’s ID and history stay unchanged. You end up with two independent sessions you can resume separately.
 
@@ -12923,12 +12888,9 @@ try {
 
 You should see that `forkedId` differs from the original session ID. Resuming the original session still continues the JWT thread, which confirms the fork did not modify the original history.
 
+## [](#resume-across-hosts)Resume across hosts
 
-[​](#resume-across-hosts)
-
-Resume across hosts
-
-Session files are local to the machine that created them. To resume a session on a different host (CI workers, ephemeral containers, serverless), pick the approach that fits:
+Session files are local to the machine that created them. To resume a session on a different host (CI workers, ephemeral containers, serverless), pass a session store or move the session file. You can also pass results into a fresh session:
 
 - **Pass a session store.** Attach a [`sessionStore` / `session_store` adapter](agent-sdk-session-storage.md) so the SDK mirrors transcripts to your own backend and another host can resume them. The store lookup key derives from the working directory, so resume from a `cwd` matching the original run’s.
 - **Move the session file.** Persist `~/.claude/projects/<encoded-cwd>/<session-id>.jsonl` from the first run and restore it inside any directory under `~/.claude/projects/` on the new host before calling `resume`. Claude Code searches beyond the current project directory to find the ID; see [Resume a session](../02-Claude-Code-CLI/sessions.md#where-the-session-picker-looks) for the exact lookup order and how duplicate copies are handled. Before v2.1.223, the lookup was scoped to the current project directory and its git worktrees; SDK versions that bundle an older CLI still behave this way.
@@ -12936,15 +12898,18 @@ Session files are local to the machine that created them. To resume a session on
 
 Both SDKs expose functions for enumerating sessions on disk and reading their messages: [`listSessions()`](agent-sdk-typescript.md#listsessions) and [`getSessionMessages()`](agent-sdk-typescript.md#getsessionmessages) in TypeScript, [`list_sessions()`](agent-sdk-python.md#list_sessions) and [`get_session_messages()`](agent-sdk-python.md#get_session_messages) in Python. Use them to build custom session pickers, cleanup logic, or transcript viewers. Both SDKs also expose functions for looking up and mutating individual sessions: [`get_session_info()`](agent-sdk-python.md#get_session_info), [`rename_session()`](agent-sdk-python.md#rename_session), and [`tag_session()`](agent-sdk-python.md#tag_session) in Python, and [`getSessionInfo()`](agent-sdk-typescript.md#getsessioninfo), [`renameSession()`](agent-sdk-typescript.md#renamesession), and [`tagSession()`](agent-sdk-typescript.md#tagsession) in TypeScript. Use them to organize sessions by tag or give them human-readable titles.
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [How the agent loop works](agent-sdk-agent-loop.md): Understand turns, messages, and context accumulation within a session
 - [File checkpointing](agent-sdk-file-checkpointing.md): Snapshot and revert file changes the agent made within a session
 - [Python `ClaudeAgentOptions`](agent-sdk-python.md#claudeagentoptions): Full session option reference for Python
 - [TypeScript `Options`](agent-sdk-typescript.md#options): Full session option reference for TypeScript
+
+
+Use Claude Code features
+
+
+Persist sessions to external storage
 
 ---
 
@@ -13232,7 +13197,7 @@ A `compact_boundary` message only arrives when compaction ran. When a continued 
 
 ### [](#reset-context-with-/clear)Reset context with `/clear`
 
-The `/clear` command resets the conversation to an empty context, so subsequent prompts start with no prior conversation history. The previous conversation remains on disk. You can return to that conversation by passing its session ID to the [`resume` option](agent-sdk-sessions.md#resume-by-id). `/clear` is useful in [streaming input mode](agent-sdk-streaming-vs-single-mode.md), where you send multiple prompts over a single connection. For one-shot `query()` calls, each call already starts with empty context, so sending `/clear` has no practical effect. Start a new `query()` instead.
+The `/clear` command resets the conversation to an empty context, so subsequent prompts start with no prior conversation history. The previous conversation remains on disk. You can return to that conversation by passing its session ID to the [`resume` option](agent-sdk-sessions.md#resume-by-id). `/clear` is useful in [streaming input mode](agent-sdk-streaming-vs-single-mode.md), where you send multiple prompts over a single connection. For one-shot calls, start a fresh `query()` instead, which begins with empty context.
 
 ## [](#create-skills)Create skills
 
@@ -13491,6 +13456,12 @@ The [Claude Code skills guide](../08-Plugins-Skills/skills.md) covers authoring 
 - [SDK overview](agent-sdk-overview.md): general SDK concepts
 - [TypeScript SDK reference](agent-sdk-typescript.md): complete API documentation
 - [Python SDK reference](agent-sdk-python.md): complete API documentation
+
+
+Modifying system prompts
+
+
+Plugins in the SDK
 
 ---
 
@@ -15548,7 +15519,7 @@ In the Python SDK, multi-word field names such as `disallowedTools` and `mcpServ
 
 #### [](#choose-whether-claude-waits-for-subagents)Choose whether Claude waits for subagents
 
-By default, a subagent your main agent spawns [runs in the background](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background). The Agent tool result has `status: "async_launched"`, and the report arrives in a later turn. Claude waits when its next action needs the report: the call blocks and returns `status: "completed"`. To make that choice yourself:
+By default, a subagent your main agent spawns [runs in the background](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background). The Agent tool result has `status: "async_launched"`, and the report arrives in a later turn. Claude waits when its next action needs the report: the call blocks and returns `status: "completed"`. You can ask Claude to wait in your prompt, or keep an agent in the background in its definition:
 
 - **In your prompt**: ask Claude to wait, such as “run the test-runner agent and wait for it”
 - **In the definition**: set `background` to `true` to keep that agent in the background
@@ -16755,7 +16726,7 @@ Fix Agent SDK errors: the Claude Code CLI fails to start or exits, your prompt g
 
 Copy pageCopy page
 
-This page covers Agent SDK errors in CLI startup, CLI process exit, large tool calls and results, streaming input, and structured outputs. Entries on this page are keyed to the error you see. Each entry names the cause and what to do. Symptoms tied to a feature, such as a hook not firing or a skill not being used, have a troubleshooting section on that feature’s page. Look up your symptom in this table to find the section or page that covers it:
+This page covers Agent SDK errors in CLI startup, CLI process exit, large tool calls and results, streaming input, and structured outputs. Entries on this page are keyed to the error you see. Each entry names the cause and what to do. Symptoms tied to a feature, such as a hook not firing or a skill not being used, have a troubleshooting section on that feature’s page. The following table lists symptoms and the section or page that covers each:
 
 | Symptom | Go to |
 |:---|:---|
@@ -16816,18 +16787,19 @@ Before `claude-agent-sdk` 0.2.124, the Python SDK spawned batch scripts through 
 
 ### [](#cliconnectionerror-failed-to-start-claude-code)CLIConnectionError: Failed to start Claude Code
 
-The SDK found a file at the resolved path but couldn’t launch it. Python raises these failures as a `CLIConnectionError`. TypeScript rejects the message iteration with an error carrying no SDK class. The table below maps each message to what it tells you. Match the message you see:
+The SDK found a file at the resolved path but couldn’t launch it. Python raises these failures as a `CLIConnectionError`. TypeScript rejects the message iteration with an error carrying no SDK class. This table shows what each message means:
 
 | Message | SDK | What it tells you |
 |----|----|----|
 | `Failed to start Claude Code: <detail>` | Python | The rest of the message is the operating system’s own error |
-| `Claude Code executable at <path> exists but failed to launch` | TypeScript | The script at the configured path can’t run |
-| `Claude Code native binary at <path> exists but failed to launch` | TypeScript | The binary can’t run, with a libc suggestion appended to the message |
+| `Claude Code executable at <path> exists but failed to launch` | TypeScript | The script at the configured path can’t run, or the [`cwd`](agent-sdk-typescript.md#options) directory doesn’t exist |
+| `Claude Code native binary at <path> exists but failed to launch` | TypeScript | The binary can’t run, with a libc suggestion appended to the message, or the `cwd` directory doesn’t exist |
 | `Failed to spawn Claude Code process: <detail>` | TypeScript | Any other launch failure |
 
 In both SDKs, the usual cause is a resolved path that points at something that can’t run, such as a text file, a directory, or a file without execute permission. Read the native-binary message’s libc suggestion as one possible cause. To fix it in either SDK:
 
 - Confirm the configured path points at the `claude` executable itself and that the file has execute permission.
+- In TypeScript, check that the directory you set in the `cwd` option exists.
 - If you don’t need a custom path, remove `cli_path` in Python or `pathToClaudeCodeExecutable` in TypeScript so the SDK finds a CLI on its own, preferring its bundled copy.
 - When the failing binary is the SDK’s bundled copy in a container image, reinstall the SDK during the image build so the bundled binary matches the container’s platform, or rebuild the image for the architecture it runs on. The usual cause is a binary that doesn’t match the container’s architecture or libc, or one that lost its execute permission in the image build.
 
@@ -18597,7 +18569,7 @@ Read token attribution from the collection fields:
 - `memoryFiles` lists each loaded memory file with its cost.
 - `skills.skillFrontmatter` attributes the skill listing’s tokens to each included skill. The per-skill counts measure each skill’s listing entry as Claude Code actually sends it, which can be shorter than the skill’s full frontmatter. Compare `skills.totalSkills` with `skills.includedSkills` to see whether every discovered skill made it into the listing.
 
-`totalTokens` is the session’s current context usage, and `maxTokens` is the window that usage is measured against. That window is the model’s context window, or the lower auto-compaction window when one applies. `rawMaxTokens` carries the same value as `maxTokens`, and `percentage` is `totalTokens` as a rounded percentage of that window. `apiUsage` holds the usage from the latest API response, not a running total for the session. Claude Code leaves the optional `deferredBuiltinTools`, `systemTools`, and `systemPromptSections` diagnostics unset, so expect them to be absent even though the type declares them.
+`totalTokens` is the session’s current context usage, and `maxTokens` is the window that usage is measured against. That window is the model’s context window, or the lower auto-compaction window when one applies. `rawMaxTokens` carries the same value as `maxTokens`, and `percentage` is `totalTokens` as a rounded percentage of that window. `apiUsage` holds the usage from the latest API response, not a running total for the session. The optional `deferredBuiltinTools`, `systemTools`, and `systemPromptSections` fields are absent from the response.
 
 #### [](#trace-context-tokens)Find a row by ID, a server’s instruction tokens, or an entry’s plugin and file
 
@@ -23502,7 +23474,7 @@ type SandboxNetworkConfig = {
 
 | Property | Type | Default | Description |
 |:---|:---|:---|:---|
-| `allowedDomains` | `string[]` | `[]` | Domain names that sandboxed processes can access |
+| `allowedDomains` | `string[]` | `[]` | Domain names that sandboxed processes can access [without approval](../02-Claude-Code-CLI/sandboxing.md#hosts-outside-your-allowed-domains) |
 | `deniedDomains` | `string[]` | `[]` | Domain names that sandboxed processes cannot access. Takes precedence over `allowedDomains` |
 | `strictAllowlist` | `boolean` | `false` | Deny sandboxed commands access to hosts outside the [network allowlist](../02-Claude-Code-CLI/sandboxing.md#network-isolation) instead of prompting. Enforced for sandboxed commands only; in-process tools such as WebFetch aren’t gated by it. Only honored from user, managed, or CLI `--settings` settings; project settings are ignored. Requires Claude Code v2.1.219 or later |
 | `allowManagedDomainsOnly` | `boolean` | `false` | Managed-settings only. When set in [managed settings](../13-Enterprise-Admin/managed-settings.md), only `allowedDomains` entries and `WebFetch(domain:...)` allow rules from managed settings are honored, and allow entries from user, project, or local settings are ignored. From the SDK, pass it through the [`managedSettings`](#options) option |
@@ -23534,7 +23506,7 @@ type SandboxFilesystemConfig = {
 
 ### [](#permissions-fallback-for-unsandboxed-commands)Permissions Fallback for Unsandboxed Commands
 
-When `allowUnsandboxedCommands` is enabled, the model can request to run commands outside the sandbox by setting `dangerouslyDisableSandbox: true` in the tool input. These requests fall back to the existing permissions system, meaning your `canUseTool` handler is invoked, allowing you to implement custom authorization logic. Your `excludedCommands` entries instead take a call out of the sandbox with no model involvement; [`sandbox.excludedCommands`](../02-Claude-Code-CLI/settings-reference.md#sandbox-excludedcommands) covers when an entry applies. In the example below, `isCommandAuthorized` stands in for an authorization check you define.
+When the `allowUnsandboxedCommands` option is enabled, the model can request to run commands outside the sandbox by setting `dangerouslyDisableSandbox: true` in the tool input. Claude Code [evaluates permissions](agent-sdk-permissions.md#how-permissions-are-evaluated) for these requests, and some skip your `canUseTool` handler. For example, Claude Code skips the handler when an [allow rule like `Bash(curl *)`](../02-Claude-Code-CLI/sandboxing.md#the-unsandboxed-retry-escape-hatch) approves the command. Your `excludedCommands` entries instead take a call out of the sandbox with no model involvement; [`sandbox.excludedCommands`](../02-Claude-Code-CLI/settings-reference.md#sandbox-excludedcommands) covers when an entry applies. This example’s handler denies the unsandboxed Bash requests it receives unless your `isCommandAuthorized` function approves them:
 
 ```python
 import { query } from "@anthropic-ai/claude-agent-sdk";
@@ -24254,12 +24226,7 @@ For multi-select questions, pass an array of labels or join them with `", "`. Fo
 
 #### [](#support-free-text-input)Support free-text input
 
-Claude’s predefined options won’t always cover what users want. To let users type their own answer:
-
-- Display an additional “Other” choice after Claude’s options that accepts text input
-- Use the user’s custom text as the answer value (not the word “Other”)
-
-See the [complete example](#complete-example) below for a full implementation.
+Claude’s predefined options won’t always cover what users want. To let users type their own answer, display an additional “Other” choice after Claude’s options that accepts text input. Use the user’s custom text as the answer value (not the word “Other”). See the [complete example](#complete-example) below for a full implementation.
 
 ### [](#complete-example)Complete example
 

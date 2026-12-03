@@ -2,7 +2,7 @@
 title: "API Keys - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/api_keys"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:09Z"
+fetched_at: "2026-12-03T06:30:22Z"
 tags: ["api"]
 ---
 
@@ -10,7 +10,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for a key to call Claude? You might not need one: see [Choose your path](../Other/manage-claude-authentication.md#choose-your-path) on the Authentication page. To create a key, see [Get your Claude API key](../Other/get-api-key.md).
 
 
 

@@ -2,7 +2,7 @@
 title: "Organization - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:26:07Z"
+fetched_at: "2026-12-03T06:28:43Z"
 tags: ["api"]
 ---
 
@@ -31,6 +31,16 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 Retrieve information about the organization associated with the authenticated API key.
 
 ##### Models
+
+
+
+APIKeyRequesterUnconfirmedErrorDetails object{ error_code }
+
+
+
+error_code: "api_key_requester_unconfirmed"
+
+
 
 
 
@@ -167,6 +177,24 @@ details: [OrgMemberLimitExceededErrorDetails](https://platform.claude.com/docs/e
 
 
 error_code: "org_member_limit_exceeded"
+
+
+
+
+
+"api_key_requester_unconfirmed"⁠HTTP status 403
+
+
+
+The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
+
+
+details: [APIKeyRequesterUnconfirmedErrorDetails](https://platform.claude.com/docs/en/api/http/organization#api_key_requester_unconfirmed_error_details) { error_code }
+
+
+
+error_code: "api_key_requester_unconfirmed"
 
 
 

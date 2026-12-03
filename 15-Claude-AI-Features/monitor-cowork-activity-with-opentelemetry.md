@@ -2,7 +2,7 @@
 title: "Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:02Z"
+fetched_at: "2026-12-03T06:31:00Z"
 tags: ["api", "claude-ai", "security"]
 ---
 
@@ -19,7 +19,7 @@ The new Claude experience, which combines chat and Cowork, is rolling out to Pro
 
 - **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
 
-- **[Set up and manage the new unified Claude experience for your Enterprise organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
 ------------------------------------------------------------------------
 

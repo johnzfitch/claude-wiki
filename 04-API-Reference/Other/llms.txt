@@ -6722,7 +6722,7 @@ Agent not found.
 
 ## Use the CLI from Claude Code
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md) can use the `ant` CLI out of the box. With the CLI installed and authenticated, you can ask Claude Code to operate on your API resources directly. For example:
+[Claude Code](../../01-Getting-Started/overview.md) can use the `ant` CLI out of the box. With the CLI installed and authenticated, you can ask Claude Code to operate on your API resources directly. For example:
 
 - “List my recent agent sessions and summarize which ones errored.”
 - “Upload every PDF in `./reports` to the Files API and print the resulting IDs.”
@@ -8081,7 +8081,7 @@ Use Claude through the OpenAI SDK surface
 
 The CLI, client SDKs, and libraries are for calling the Claude API yourself. You send each request and handle each response. Claude Code, the Claude Agent SDK, and Claude Managed Agents work at a higher level, providing the agent loop, tool execution, and runtime.
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md)
+[Claude Code](../../01-Getting-Started/overview.md)
 
 Agentic coding tool for delegating coding tasks to Claude
 
@@ -13621,7 +13621,7 @@ Latest features and updates.
 
 
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md)
+[Claude Code](../../01-Getting-Started/overview.md)
 
 An agentic coding assistant in your terminal.
 
@@ -13679,7 +13679,7 @@ Usage tiers are assigned automatically. There's no deposit or purchase that move
 
 Claude Console organizations linked to a Team plan for monthly API credits move to at least the Build tier, so the full \$500 monthly credit fits under the organization’s spend limit. Claiming monthly API credits doesn’t otherwise change your usage tier. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
-If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](playground.md)**.
+If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](settings-profile.md)**.
 
 For custom limits or committed capacity, **[contact our sales team](https://claude.com/contact-sales)**.
 
@@ -13694,10 +13694,12 @@ Path: 04-API-Reference/Other/how-do-i-get-access-to-claude-in-amazon-bedrock.md
 
 # How do I get access to Claude in Amazon Bedrock?
 
-March 16, 2026
+Updated today
 
 
 Get started with Claude in Amazon Bedrock by visiting the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/). For a step-by-step walkthrough on how to request Claude model access in the Amazon Bedrock console, [view this blog](https://aws.amazon.com/blogs/aws/anthropics-claude-3-5-sonnet-model-now-available-in-amazon-bedrock-the-most-intelligent-claude-model-yet/).
+
+To ask about running Claude in your own data center via AWS AI Factories, contact your Anthropic account team.
 
 ---
 
@@ -13867,10 +13869,12 @@ Path: 04-API-Reference/Other/i-use-claude-in-amazon-bedrock-who-do-i-contact-for
 
 # I use Claude in Amazon Bedrock. Who do I contact for customer support inquiries?
 
-March 16, 2026
+Updated today
 
 
 [Contact AWS Support](https://aws.amazon.com/contact-us/) for Claude in Amazon Bedrock support inquiries or reach out to your AWS account manager. For community-based support, visit [AWS re:Post](https://repost.aws/).
+
+If you use Claude via AWS AI Factories, contact AWS Support or your AWS account team for service issues, and your Anthropic account team about your Anthropic agreement.
 
 ## How can I get a refund for my usage through Amazon Bedrock?
 
@@ -15086,7 +15090,7 @@ Claude Console organizations have five organization-level roles. For details, se
 | Role | Permissions |
 |----|----|
 | user | Can use playground |
-| claude_code_user | Can use playground and [Claude Code](../../02-Claude-Code-CLI/code-home.md) |
+| claude_code_user | Can use playground and [Claude Code](../../01-Getting-Started/overview.md) |
 | developer | Can use playground and manage API keys |
 | billing | Can use playground and manage billing details |
 | admin | Can do all of the preceding, plus manage users |
@@ -15706,7 +15710,7 @@ On a cloud platform, your cloud account’s access controls, such as identity an
 - **Workspaces:** Every organization has a default workspace. You can add more, such as one for each team or environment. A workspace you add can have its own members and its own spend and rate limits. Each request to Claude runs in one workspace, and the files and batches the request creates stay there.
 - **Keys:** [Developer API keys](manage-claude-api-keys.md) call Claude in one workspace or several. Console Admin API keys manage the whole organization, and only admins create them. See [Admin API keys and tokens](manage-claude-admin-api-keys.md).
 - **Service accounts:** A service account is an identity for a program instead of a person. Code that uses Workload Identity Federation or a service account key acts as a service account. See the Workload Identity Federation page’s [Service accounts](manage-claude-workload-identity-federation.md#service-accounts) section.
-- **Usage and cost:** The Claude Console’s [Usage page](platform-claude-com-playground.md) and [Cost page](playground.md) show what the organization uses and spends.
+- **Usage and cost:** The Claude Console’s [Usage page](platform-claude-com-playground.md) and [Cost page](settings-profile.md) show what the organization uses and spends.
 - **Compliance:** A Console Admin API key created after the [Compliance API](manage-claude-compliance-api.md) is turned on can read activity records through it. See [Query the Activity Feed](manage-claude-compliance-activity-feed.md).
 - **Data:** [Data residency](manage-claude-data-residency.md) sets where inference runs and where data is stored. See [API and data retention](manage-claude-api-and-data-retention.md) for how long Anthropic keeps data, including zero data retention.
 
@@ -17182,17 +17186,15 @@ Manage Claude Tag in Slack for your Claude Enterprise organization from your own
 
 
 
-[Claude Tag](https://claude.com/docs/claude-tag/overview) is Claude working as a teammate in Slack: someone mentions Claude in a channel and Claude answers in the thread. The Claude Tag API lets you read and change, from your own systems, the Claude Tag settings that an organization owner otherwise sets by hand in [claude.ai \> Organization settings \> Claude Tag](https://claude.ai/admin-settings/claude-tag). Use it to turn Claude on channel by channel from an approval workflow, keep your configuration in version control, or audit what applies in every channel.
+[Claude Tag](https://claude.com/docs/claude-tag/overview) is Claude working as a teammate in Slack: someone mentions Claude in a channel and Claude answers in the thread. The Claude Tag API lets you read and change Claude Tag’s settings for Slack channels and workspaces from your own systems. Without it, people change them by hand. For example, an organization owner uses the [Claude Tag settings](https://claude.ai/admin-settings/claude-tag) page in claude.ai (**Organization settings** \> **Claude Tag**). Use the API to turn Claude on channel by channel from an approval workflow, keep your configuration in version control, or audit what applies in every channel.
 
 Claude Tag is a claude.ai product. This API manages it for a Claude Enterprise organization and has nothing to do with Claude Platform workspaces, API usage, or the Claude Console.
 
 
 
-**Scoped Admin API key required**
+**Enterprise Admin API key required**
 
-These endpoints require an Admin API key with the `read:claude_tag` scope (for `GET` endpoints) or the `write:claude_tag` scope (for `POST` and `DELETE` endpoints); see [Scopes](#scopes). See [Create an Admin API key](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization) for where your primary owner creates one.
-
-
+These endpoints require an Enterprise Admin API key. `GET` endpoints need the `read:claude_tag` scope, and `POST` and `DELETE` endpoints need the `write:claude_tag` scope. For details, see [Scopes](#scopes).
 
 The Claude Tag API is in **beta** and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations.
 
@@ -17204,13 +17206,18 @@ The API exposes 14 endpoints across four resources:
 
 [TABLE]
 
-This release covers Slack. Connecting and disconnecting a Slack workspace or Enterprise Grid, your organization’s Slack defaults, creating and editing Access bundles, spend limits, and every Claude Tag setting other than the five in [Settings](#settings) stay in claude.ai.
+The API covers Slack. These tasks stay in claude.ai:
+
+- Connecting or disconnecting a Slack workspace or Enterprise Grid
+- Changing your organization’s Slack defaults
+- Creating Access bundles, or changing anything about one other than its instructions
+- Setting Claude Tag spend limits
 
 ## Prerequisites
 
 - Your organization must be on a Claude Enterprise plan, with [Claude Tag set up](https://claude.com/docs/claude-tag/admins/setup-overview) and at least one Slack workspace or Enterprise Grid connected.
-- Your primary owner creates an Admin API key with the `read:claude_tag` scope, the `write:claude_tag` scope, or both in [claude.ai \> Organization settings \> API](https://claude.ai/admin-settings/api-access). See [Create a key for a Claude Enterprise organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization).
-- Every request carries three headers: `x-api-key`, `anthropic-version: 2026-10-21` (see [API versions](../Endpoints/versioning.md)), and `anthropic-beta: experimental-claude-tag-2026-10-21`.
+- Your primary owner creates an Enterprise Admin API key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** \> **API**). The key needs the `read:claude_tag` scope, the `write:claude_tag` scope, or both. See [Create a key for a Claude Enterprise organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization).
+- Every cURL request carries the `x-api-key`, `anthropic-version: 2026-10-21`, and `anthropic-beta: experimental-claude-tag-2026-10-21` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](../Endpoints/versioning.md).
 
 In Python, TypeScript, C#, Go, Java, PHP, and Ruby, the SDK exposes these endpoints under `client.beta.organization.claude_tag`, and the [`ant` CLI](cli-sdks-libraries-cli-quickstart.md) under `ant beta:organization:claude-tag`; they send the `anthropic-version` and `anthropic-beta` headers for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where an SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](#pagination)).
 
@@ -17484,7 +17491,7 @@ Any member can invite Claude to a public channel. To keep Claude on only where y
 
 1.  Ask an organization owner to turn Claude off everywhere in claude.ai, with the **Enable Claude Tag in Slack** toggle under **Default Slack access**, which stores `enabled` as `false` on your organization’s Slack defaults. [Read-only mode](#read-only-mode) must be off while they do.
 2.  When your approval system approves a channel, [set the channel up](#set-up-a-channel) with `"settings": {"enabled": true}`. The request takes Slack’s own IDs and returns the channel even if it was already set up, so it is safe to repeat.
-3.  In the same run, [attach](#attach-a-bundle) the Bundles the team was approved for, so the channel’s first session already has its tools.
+3.  In the same run, [attach the Bundles](#attach-a-bundle) the team was approved for, so the channel’s first session already has its tools.
 
 ### Keep configuration in version control
 
@@ -18394,10 +18401,10 @@ When one status has several causes that you would handle differently, the error 
 
 | `error_code` | Status | Meaning and what to do |
 |----|----|----|
-| `organization_level_scoped_api_key_required` | 403 | The credential is not a scoped Admin API key that belongs to the organization as a whole. Ask your primary owner for one. |
+| `organization_level_scoped_api_key_required` | 403 | The credential is not an Enterprise Admin API key that belongs to the organization as a whole. Ask your primary owner for one. |
 | `api_key_scope_missing` | 403 | The key lacks `read:claude_tag` or `write:claude_tag`, whichever the endpoint requires. |
 | `claude_tag_writes_not_enabled` | 403 | Your organization can read through this API but is not enabled for changes. |
-| `compliance_configuration_restricted` | 403 | Your organization has a compliance configuration under which Claude Tag stores nothing new, such as zero data retention. Setting a channel up, updating settings (even to clear them), and attaching a Bundle are refused. Detaching a Bundle and removing a channel are not, and such an organization can [remove](#remove-a-channel) a channel even while Claude is on in it. |
+| `compliance_configuration_restricted` | 403 | Your organization has a compliance configuration under which Claude Tag stores nothing new, such as zero data retention. Setting a channel up, updating settings (even to clear them), and attaching a Bundle are refused. Detaching a Bundle and removing a channel are not, and such an organization can [remove a channel](#remove-a-channel) even while Claude is on in it. |
 | `environment_not_found` | 404 | `environment_id` names no environment or runner pool your organization can use here. The `id` in the path is fine. |
 | `environment_archived` | 400 | `environment_id` names an archived environment. |
 | `runner_pool_restricted` | 400 | The request would put a settings level on a restricted runner pool, or changes or clears `environment_id` on a settings level that stores one. An organization owner makes that change in claude.ai. See [Settings](#settings). |
@@ -18420,7 +18427,7 @@ Every change through this API is recorded on your organization’s [Compliance A
 | `ccr_agent_proxy_profile_bound` | A Bundle is attached. |
 | `ccr_agent_proxy_profile_unbound` | A Bundle is detached. |
 
-The events name a channel or workspace by an identifier of the feed’s own, `agent_id` (prefixed `cagt_`), which no response of this API holds, so you cannot yet match an event to a channel’s or workspace’s `id`. The two Bundle events name the Bundle in `profile_id` and the channel or workspace, by the same `agent_id`, in `scope_id`.
+The events name a channel or workspace by an identifier of the feed’s own, `agent_id` (prefixed `cagt_`). No response of this API holds that identifier, so you cannot match an event to a channel’s or workspace’s `id`. The two Bundle events name the Bundle in `profile_id` and the channel or workspace, by the same `agent_id`, in `scope_id`.
 
 A `ccr_agent_updated` event lists what changed in `updated_fields`, under the feed’s own names:
 
@@ -18438,7 +18445,7 @@ Reads, requests that change nothing, and requests that are refused before anythi
 
 ## See also
 
-[Create an Admin API key](manage-claude-admin-api-keys.md)
+[Admin API keys and tokens](manage-claude-admin-api-keys.md)
 
 Where your primary owner creates a scoped key.
 
@@ -19643,7 +19650,7 @@ For Claude Platform, see [What CMEK covers on Claude Platform](manage-claude-cme
 - Scheduled tasks in the unified Claude experience: each task’s name and instructions, and the content of its runs.
 - Claude in Chrome.
 - Claude Science, which is in beta.
-- [Plugins API](manage-claude-plugins-api.md#customer-managed-encryption-keys) (beta) plugin versions: each version’s description, release notes, components, and files. That page lists which requests still work while your key can’t be used.
+- Plugin versions in the [Plugins API](manage-claude-plugins-api.md#customer-managed-encryption-keys): each version’s description, release notes, files, and list of components, such as its skills and commands. The Plugins API is in beta.
 - Compliance API [local session transcripts](manage-claude-compliance-sessions.md#retrieve-local-sessions) from sessions on users’ machines. If your key can’t be used, the messages endpoint returns [503 Service Unavailable](manage-claude-compliance-errors.md#local-sessions-temporarily-unavailable) instead of transcript content. Session metadata is still listed.
 - Backups and snapshots, which inherit the key.
 
@@ -19655,17 +19662,17 @@ This list is not exhaustive. Review it with your team before you set up CMEK.
 
 | Feature | What people see |
 |----|----|
-| Claude Code on the web | Off. New sessions can’t be started, even if an admin turns the product on. |
-| Claude Code Desktop | Off until an admin turns it on. Available for local sessions once turned on under [claude.ai \> Organization settings \> Claude Code](https://claude.ai/admin-settings/claude-code). |
+| Claude Code on the web | Off. Members can’t start new sessions, even if an owner turns the product on. |
+| Claude Code Desktop | Off by default. An owner can turn Claude Code Desktop on for local sessions under [claude.ai \> Organization settings \> Claude Code](https://claude.ai/admin-settings/claude-code). |
 | [Code Review](../../02-Claude-Code-CLI/code-review.md) | Off. Code Review doesn’t run on pull requests. |
-| Artifacts | Changed. Organizations that use Claude Code ZDR can’t turn on Claude Docs or Claude Sheets. |
 | Artifact publishing and sharing | Changed. Artifacts can be shared within your organization, but not publicly. |
-| Analytics: skills and connectors | Changed. Admin analytics for skills and connectors, in the claude.ai analytics dashboard and through the [Claude Enterprise Analytics API](manage-claude-analytics-api.md), don’t include usage in chat, and hide the names of custom skills, plugins, and connectors. |
+| Analytics: skills and connectors | Changed. Admin analytics for skills and connectors don’t include usage in chat, including chat in the unified Claude experience. They also hide the names of custom connectors and replace the names of custom skills and custom plugins with a placeholder. These changes apply in the claude.ai analytics dashboard and through the [Claude Enterprise Analytics API](manage-claude-analytics-api.md). |
 | Response ratings: thumbs up and thumbs down | Off. Members can’t rate Claude’s responses. |
-| [Skill and plugin security scanning](../Agents-Tools/agents-and-tools-agent-skills-enterprise.md#skill-content-scanning) | Off. The setting can’t be turned on, and skills and plugins are installed without a scan. |
+| [Skill and plugin security scanning](../Agents-Tools/agents-and-tools-agent-skills-enterprise.md#skill-content-scanning) | Off. You can’t turn the setting on, and skills and plugins are installed without a scan. |
+| [OpenTelemetry export](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
 | Claude in Slack (beta) | Off. Claude declines requests, even if an admin turns the product on. |
-| Analytics: smart reports and contribution metrics | Off. Certain analytics are disabled, regardless of admin settings: Claude smart reports (under claude.ai/analytics/insights) and Claude Code contribution metrics from GitHub (beta, under claude.ai/analytics/claude-code). |
-| Claude Security (beta) | Off. Beta feature, turned off regardless of admin settings. |
+| Analytics: smart reports and contribution metrics | Off, regardless of your organization’s settings: [Claude smart reports](https://claude.ai/analytics/insights) and [Claude Code contribution metrics](https://claude.ai/analytics/claude-code) from GitHub. Contribution metrics are in beta. |
+| Claude Security (beta) | Off, regardless of your organization’s settings. |
 | Standalone Claude Design app (being deprecated) | Not supported. See [Encrypted with Anthropic’s key](#encrypted-with-anthropics-key). |
 
 ## Encrypted with Anthropic’s key
@@ -19676,7 +19683,7 @@ The features that store this data stay available, but the data isn’t encrypted
 |----|----|
 | Existing data before key setup | Written before [your key takes effect](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect). |
 | Standalone Claude Design app (being deprecated) | The standalone Claude Design app at claude.ai/design is not supported with CMEK, and its data might not be encrypted under your key. The standalone app is closing. Claude Design content in conversations and the **Artifacts** tab is encrypted under your key, as listed under [Encrypted with your key](#encrypted-with-your-key). |
-| Personal preferences and Cowork Global instructions | [Personal preferences - Instructions for Claude section](https://claude.ai/new#settings/account) and Cowork Global instructions. These are set at the account level and shared across all of a user’s organizations. |
+| Personal preferences and Cowork Global instructions | Cowork **Global instructions** and the **Instructions for Claude** section of [Personal preferences](https://claude.ai/new#settings/account). These are set at the account level and shared across all of a user’s organizations. |
 | Account data for users in your organization | Includes names, email addresses, and profile pictures. |
 | Preserved records | Anthropic can preserve specific records [in three narrow cases](manage-claude-cmek-data-retention.md#limited-preservation-outside-your-key). |
 | Claude Code telemetry | When Claude Code connects through an LLM gateway or proxy (a custom `ANTHROPIC_BASE_URL`), CMEK does not apply to Claude Code’s operational telemetry. To turn this telemetry off, set the `DISABLE_TELEMETRY` environment variable to `1`, as described under [Telemetry services](../../13-Enterprise-Admin/data-usage.md#telemetry-services) in the Claude Code documentation. |
@@ -19763,7 +19770,7 @@ Why a workspace with a key retains data, what that means for ZDR, and what Anthr
 
 
 
-On Claude Platform, customer-managed encryption keys (CMEK) and [legacy zero data retention (Legacy ZDR)](manage-claude-api-and-data-retention.md) can’t share a workspace. On Claude Enterprise, an organization can use CMEK and Claude Code ZDR together, but it then [can’t turn on Claude Docs or Claude Sheets](manage-claude-cmek-coverage-claude-enterprise.md#turned-off-or-changed).
+On Claude Platform, customer-managed encryption keys (CMEK) and [legacy zero data retention (Legacy ZDR)](manage-claude-api-and-data-retention.md) can’t share a workspace. On Claude Enterprise, an organization can use CMEK and Claude Code ZDR together.
 
 However, on Claude Platform you can attach a key to a workspace that uses [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS). EFS is ZDR, and the workspace’s Sealed Safety Data is written to storage that you own. EFS is in beta. For the steps, see [Attach a customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md#attach-a-customer-managed-key) in the EFS guide.
 
@@ -24948,7 +24955,7 @@ For the endpoints these scopes cover, see [User management](manage-claude-user-m
 
 Both scopes act on every project in your organization, private projects included.
 
-Project tags are in beta. The Claude Help Center’s [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) article says which organizations can use them. It also says how to set tags through the Admin API.
+Project tags are in beta. The Claude Help Center’s [Track spend by cost code with project tags](../../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md) article says which organizations can use them. It also says how to set tags through the Admin API.
 
 ### Plugins API
 
@@ -29907,7 +29914,7 @@ A Claude Enterprise organization has its own IP allowlist, which only allows acc
 Users outside the list lose access to your organization in:
 
 - Claude in a browser, the desktop apps, and the mobile apps
-- [Claude Code](../../02-Claude-Code-CLI/code-home.md), when users sign in with their Claude account
+- [Claude Code](../../01-Getting-Started/overview.md), when users sign in with their Claude account
 - Claude in Chrome, the [Office add-ins](https://claude.com/docs/office-agents/overview), [Cowork](https://claude.com/docs/cowork/overview), and Remote Tools
 
 This includes connectors and artifacts in these apps, except artifacts that a user shared outside the organization. For Claude Science, see [Identity and access in the Claude Science admin controls](https://claude.com/docs/claude-science/admin-controls#identity-and-access).
@@ -35225,13 +35232,11 @@ For plugin *usage* reporting (which plugins and skills members use, and how ofte
 
 
 
-**Scoped Admin API key required**
+**Enterprise Admin API key required**
 
-These endpoints require an Admin API key with the `read:plugins` scope (for `GET` endpoints, including archive downloads) or the `write:plugins` scope (for `POST` and `DELETE` endpoints, except marketplace validation, which either scope allows); [Scopes](#scopes) has the details, including two other read scopes that also work. See [Create an Admin API key](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization) for where your primary owner creates one. Pass the key in the `x-api-key` header on every request, together with the [`anthropic-version`](../Endpoints/versioning.md) header and the beta header shown in the following note.
+These endpoints require an Enterprise Admin API key. `GET` endpoints accept the `read:plugins` scope, and `POST` and `DELETE` endpoints accept the `write:plugins` scope. Some endpoints also accept other scopes: see [Scopes](#scopes).
 
-
-
-The Plugins API is in **beta** and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The Plugins API is in **beta** and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations or to organizations with HIPAA readiness enabled.
 
 Every request must include the [beta header](../Endpoints/beta-headers.md) `anthropic-beta: ce-plugins-2026-09-01` (the SDK and the `ant` CLI send it for you). A request without it returns `404`, exactly as if the endpoint did not exist.
 
@@ -35248,8 +35253,8 @@ Members and administrators can add plugins in claude.ai, so the inventory might 
 ## Prerequisites
 
 - Your organization must be on a Claude Enterprise plan.
-- Your primary owner creates an Admin API key with the `read:plugins` scope, the `write:plugins` scope, or both in [claude.ai \> Organization settings \> API](https://claude.ai/admin-settings/api-access). See [Create a key for a Claude Enterprise organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization).
-- Every request carries three headers: `x-api-key`, `anthropic-version: 2026-10-21`, and `anthropic-beta: ce-plugins-2026-09-01`.
+- Your primary owner creates an Enterprise Admin API key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** \> **API**). See [Create a key for a Claude Enterprise organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization). The key needs the `read:plugins` scope, the `write:plugins` scope, or both. Two other scopes also allow reads: see [Scopes](#scopes).
+- Every cURL request carries the `x-api-key`, `anthropic-version: 2026-10-21`, and `anthropic-beta: ce-plugins-2026-09-01` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](../Endpoints/versioning.md).
 
 In Python, TypeScript, C#, Go, Java, PHP, and Ruby, the SDK exposes these endpoints under `client.beta.organization`, and the [`ant` CLI](cli-sdks-libraries-cli-quickstart.md) under `ant beta:organization`; they send the `anthropic-version` and `anthropic-beta` headers for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where an SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](#pagination)).
 
@@ -35348,7 +35353,11 @@ Each of these read scopes can download the files of plugins in members’ person
 
 ### Reading another organization under the same parent
 
-`read:plugins` and `write:plugins` keys read and write only the organization they were created in. Some companies have several Claude organizations linked under one parent organization. A `read:org_audit` or `read:compliance_org_data` [key created for all linked organizations](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization) can also read any linked organization that has access to this API. To read one, pass its ID in the `organization_id` query parameter on any `GET` endpoint on this page. The ID is the organization UUID shown in claude.ai’s settings (its `org_`-prefixed form is accepted too). Without the parameter, the key reads the organization it was created in. A key with no organization of its own must always pass `organization_id`. A `404` means the named organization is not under the key’s parent or the API is not available to it; a value that is not a UUID or `org_` ID returns `400`. Any other key that names an organization other than its own gets `404`. Writes do not accept `organization_id`.
+`read:plugins` and `write:plugins` keys read and write only the organization they were created in. Some companies have several Claude organizations linked under one parent organization. A `read:org_audit` or `read:compliance_org_data` key created for all linked organizations can also read any linked organization that has access to this API. To create such a key, see [Key access](manage-claude-admin-api-keys.md#key-access) on the Admin API keys and tokens page.
+
+To read a linked organization, pass its ID in the `organization_id` query parameter on any `GET` endpoint on this page. The ID is the organization UUID shown in claude.ai’s settings (its `org_`-prefixed form is accepted too). Without the parameter, the key reads the organization it was created in. A key with no organization of its own must always pass `organization_id`. Writes do not accept `organization_id`.
+
+A `404` means the named organization is not under the key’s parent or the API is not available to it. A key that can’t read linked organizations also gets `404` if it names an organization other than its own. A value that is not a UUID or `org_` ID returns `400`.
 
 ## Key concepts
 
@@ -36875,7 +36884,7 @@ Restoring the key clears all of these.
 
 ## See also
 
-[Create an Admin API key](manage-claude-admin-api-keys.md)
+[Admin API keys and tokens](manage-claude-admin-api-keys.md)
 
 Where your primary owner creates a scoped key.
 
@@ -38391,7 +38400,7 @@ Query token usage and cost for your Claude Console or Claude Enterprise organiza
 
 **The Admin API isn’t available to organizations on the claude.ai Team plan or to individual Claude Console accounts.** If your company also has a Claude Console organization, you can use the API with that organization; see [Create an Admin API key](manage-claude-admin-api-keys.md). An individual Console account must first set up an organization on the [Organization](platform-claude-com-playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
-The Usage and Cost Analytics API reports historical token usage and cost for your organization, broken down by the dimensions you choose, such as model, workspace, API key, or the user or service account behind each request. For Claude Console organizations, this data is similar to what the [Usage](platform-claude-com-playground.md) and [Cost](playground.md) pages of the Claude Console show.
+The Usage and Cost Analytics API reports historical token usage and cost for your organization, broken down by the dimensions you choose, such as model, workspace, API key, or the user or service account behind each request. For Claude Console organizations, this data is similar to what the [Usage](platform-claude-com-playground.md) and [Cost](settings-profile.md) pages of the Claude Console show.
 
 The API has two endpoints:
 
@@ -39004,7 +39013,7 @@ The legacy Admin API usage and cost report endpoints. For new integrations, use 
 
 The Usage and Cost API (`/v1/organizations/usage_report/messages` and `/v1/organizations/cost_report`) is a legacy API and remains supported. For new integrations, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which reports usage and cost with more grouping and filtering dimensions. To move an existing integration, see [Migrate from the Usage and Cost API](manage-claude-usage-cost-analytics-api.md#migrate-from-usage-cost-api).
 
-The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. For Claude Console organizations, this data is similar to what the Claude Console shows on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](playground.md) page (`platform.claude.com/cost`).
+The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. For Claude Console organizations, this data is similar to what the Claude Console shows on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](settings-profile.md) page (`platform.claude.com/cost`).
 
 This API allows you to better monitor, analyze, and optimize your Claude implementations:
 
@@ -45334,7 +45343,7 @@ Key characteristics:
 
 ### Claude Code workspace
 
-When a member of your organization first signs in to [Claude Code](../../02-Claude-Code-CLI/code-home.md) with their Claude Console account, Anthropic automatically creates a **Claude Code** workspace in the organization and adds that member to it. Every subsequent member who signs in to Claude Code is added the same way.
+When a member of your organization first signs in to [Claude Code](../../01-Getting-Started/overview.md) with their Claude Console account, Anthropic automatically creates a **Claude Code** workspace in the organization and adds that member to it. Every subsequent member who signs in to Claude Code is added the same way.
 
 The Claude Code workspace keeps Claude Code traffic separate from your other API workloads:
 
@@ -60229,7 +60238,7 @@ print(f"depth={stats.depth} pending={stats.pending}")
 
 Use `client.beta.environments.work.stop()` to ask the worker handling a specific session to shut it down.
 
-By default the work item moves to `stopping`. The worker detects this on its next lease heartbeat, cancels the session’s in-flight tool call, and confirms the shutdown. The work item then becomes `stopped`. A Python SDK worker instead lets the in-flight tool call complete first, which can take up to 2.5 minutes.
+By default, the work item moves to `stopping`. The worker detects this on its next lease heartbeat, cancels the session’s in-flight tool calls, and confirms the shutdown. The work item then becomes `stopped`. A Python SDK worker can’t cancel a synchronous custom tool (one defined with `@beta_tool`). It first waits up to 150 seconds in total for such calls to finish. Then, it leaves any unfinished tool running and posts an error result for its call.
 
 Pass `force=True` to mark the work item `stopped` immediately instead of waiting for the worker’s confirmation. A forced stop doesn’t end an in-flight tool call any sooner, because the worker still detects the stop on its next heartbeat.
 
@@ -60325,11 +60334,11 @@ If the session sits paused with a `requires_action` stop reason, no worker or cl
 
 Without a timeout on the MCP client, a hung call to a [wrapped MCP server](managed-agents-self-hosted-sandboxes-custom-tools.md#wrap-an-mcp-server-as-custom-tools) becomes an error tool result only when a backstop fires:
 
-| SDK | Backstop | Fires after |
-|----|----|----|
-| Python | The worker’s own tool call limit | About 2.5 minutes |
+| SDK        | Backstop                              | Fires after    |
+|------------|---------------------------------------|----------------|
+| Python     | The worker’s tool call limit          | 325 seconds    |
 | TypeScript | The MCP SDK’s default request timeout | About a minute |
-| Go | The worker cancels a tool call that outlives its default limit | 120 seconds |
+| Go         | The worker’s tool call limit          | 325 seconds    |
 
 ---
 
@@ -60852,6 +60861,7 @@ The Python, TypeScript, and Go SDKs provide three helpers at different levels of
 |----|----|
 | `tools` | A factory that receives the session’s `AgentToolContext` and returns the tool list. Defaults to the standard agent toolset. |
 | `max_idle` | How long the worker waits while a session is idle before it finishes with the session. Idle time with a [`requires_action` stop reason](managed-agents-events-and-streaming.md#respond-when-the-session-goes-idle) does not count. Defaults to 60 seconds. To wait 5 minutes, set it to `300`. To turn the limit off, set it to `None`. |
+| `max_concurrent_calls` | How many tool calls of a session can run at the same time. Defaults to 1, so calls run one at a time. With a higher value, the calls of different [session threads](managed-agents-session-threads.md) run concurrently, so your tools must be safe to call concurrently. The calls of one thread still run one at a time. To turn the limit off, set it to `None`. |
 | `memory_sync_interval` | The shortest time between two syncs of the attached memory stores while the session runs. The worker checks the interval after each call to a tool that runs in your sandbox, not on a timer. Defaults to 15 seconds. See [Sync interval](managed-agents-self-hosted-sandboxes-memory.md#sync-interval). |
 | `memory_sync_deletions` | Whether files the agent deletes locally are also deleted from the store. See [Deletions](managed-agents-self-hosted-sandboxes-memory.md#deletions). |
 
@@ -60935,7 +60945,7 @@ For a complete example, see [Launch sandboxes from the SDK poller](managed-agent
 
 ### Session tool runner
 
-`client.beta.sessions.events.tool_runner()` takes a tool list as `tools`. To build that list, set up `AgentToolContext` yourself and call `beta_agent_toolset_20260401(env)`:
+`client.beta.sessions.events.tool_runner()` takes the same [`max_concurrent_calls`](#environment-worker) option as `EnvironmentWorker`. It also takes a tool list as `tools`. To build that list, set up `AgentToolContext` yourself and call `beta_agent_toolset_20260401(env)`:
 
 cURL
 
@@ -61385,7 +61395,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 
@@ -61474,7 +61484,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     ### Create a self-hosted environment
 
-    In the Claude Console, go to the [Environments](playground.md) page (`platform.claude.com/environments`), click **Create environment**, and under **Hosting** select **Self-hosted**.
+    In the Claude Console, go to the [Environments](settings-profile.md) page (`platform.claude.com/environments`), click **Create environment**, and under **Hosting** select **Self-hosted**.
 
     Or through the API:
 
@@ -62612,7 +62622,7 @@ To enforce a spend limit, set a session budget rather than polling usage and sto
 
 ### Find session usage across your organization
 
-Session usage counts toward your organization’s totals on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](playground.md) page (`platform.claude.com/cost`) in the Claude Console. To see token usage by agent, set **Group by** to **Agent** on the **Usage** page.
+Session usage counts toward your organization’s totals on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](settings-profile.md) page (`platform.claude.com/cost`) in the Claude Console. To see token usage by agent, set **Group by** to **Agent** on the **Usage** page.
 
 To see session usage by agent or by session, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) and group by `agent_id` or `session_id`. Session usage also appears in the [usage report](../Admin/beta-organization-usage-report-retrieve-messages.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. from the legacy [Usage and Cost API](manage-claude-usage-cost-api.md). To see which account it’s reported under, group that report by one of these fields:
 
@@ -62982,6 +62992,7 @@ Feature of
 
 [Cloud platforms](#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -63344,6 +63355,22 @@ managed-agents-2026-04-01
 Models  
 - All models
 
+Amazon Bedrock
+
+Status  
+Beta
+
+API  
+- Managed Agents
+
+Beta header  
+Requires
+
+managed-agents-2026-04-01
+
+Models  
+- All models
+
 Claude Platform on AWS
 
 Status  
@@ -63388,7 +63415,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 
@@ -66201,7 +66228,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 
@@ -66364,7 +66391,7 @@ A feature-rich way to put Claude in every employee's hands, billed through AWS.
 
 ## Google Cloud | Claude by Anthropic
 
-Source: https://www.claude.com/partners/google-cloud-vertex-ai
+Source: https://www.claude.com/partners/google-cloud
 Path: 04-API-Reference/Other/partners-google-cloud.md
 
 # Claude on Google Cloud
@@ -66570,7 +66597,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1260
+Show all 1268
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -66653,15 +66680,6 @@ Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian ap
 
 Add Atlassian in Claude (opens in new tab)
 
-### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
-
-Anthropic verified
-
-CRM context for every answer, insight, and action
-
-
-Add HubSpot in Claude (opens in new tab)
-
 ### [Asana](https://www.claude.com/marketplace/connectors/asana)
 
 Anthropic verified
@@ -66670,6 +66688,15 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 
 Add Asana in Claude (opens in new tab)
+
+### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
+
+Anthropic verified
+
+CRM context for every answer, insight, and action
+
+
+Add HubSpot in Claude (opens in new tab)
 
 ### [Linear](https://www.claude.com/marketplace/connectors/linear)
 
@@ -66682,7 +66709,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 575](https://www.claude.com/marketplace/plugins)
+[Show all 584](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -66760,15 +66787,6 @@ Book Hertz rental cars
 
 Add Hertz Car Rental in Claude (opens in new tab)
 
-### [Arca FDA, Trials & PubMed](https://www.claude.com/marketplace/connectors/arca-life-sciences)
-
-Anthropic verifiedTrending
-
-Free biomedical research and regulatory intelligence: FDA guidance, warning letters, drug labels, device approvals & scientific literature, with original-source citations. No account needed.
-
-
-Add Arca FDA, Trials & PubMed in Claude (opens in new tab)
-
 ### [Zoho Invoice](https://www.claude.com/marketplace/connectors/zohoinvoice)
 
 Anthropic verifiedTrending
@@ -66787,6 +66805,15 @@ Build and edit presentations
 
 Add Beautiful.ai MCP in Claude (opens in new tab)
 
+### [Arca FDA, Trials & PubMed](https://www.claude.com/marketplace/connectors/arca-life-sciences)
+
+Anthropic verifiedTrending
+
+Free biomedical research and regulatory intelligence: FDA guidance, warning letters, drug labels, device approvals & scientific literature, with original-source citations. No account needed.
+
+
+Add Arca FDA, Trials & PubMed in Claude (opens in new tab)
+
 ### [Orla](https://www.claude.com/marketplace/connectors/orla)
 
 Anthropic verifiedTrending
@@ -66798,7 +66825,7 @@ Add Orla in Claude (opens in new tab)
 
 ## New connectors
 
-Show all 8
+Show all 7
 
 ### [Concentriq LS](https://www.claude.com/marketplace/connectors/concentriq-ls)
 
@@ -66863,18 +66890,9 @@ Point a domain you own at anything: your Notion page, Linktree, Shopify store, b
 
 Add Domain for Anything by WeInc in Claude (opens in new tab)
 
-### [Raindrop](https://www.claude.com/marketplace/connectors/raindrop-ai)
-
-Anthropic verifiedNew
-
-Monitor your Agent
-
-
-Add Raindrop in Claude (opens in new tab)
-
 ## All connectors
 
-1260 connectors
+1268 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -66966,6 +66984,15 @@ Zoho Books MCP Server lets AI assistants access and manage accounting data using
 
 Add Zoho Books in Claude (opens in new tab)
 
+### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
+
+Anthropic verifiedTrending
+
+Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
+
+
+Add Zoho CRM in Claude (opens in new tab)
+
 ### [Figma](https://www.claude.com/marketplace/connectors/figma)
 
 Anthropic verified
@@ -66975,14 +67002,14 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
-### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
+### [Hertz Car Rental](https://www.claude.com/marketplace/connectors/hertz-car-rental)
 
 Anthropic verifiedTrending
 
-Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
+Book Hertz rental cars
 
 
-Add Zoho CRM in Claude (opens in new tab)
+Add Hertz Car Rental in Claude (opens in new tab)
 
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
@@ -67011,6 +67038,24 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 Add Asana in Claude (opens in new tab)
 
+### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
+
+Anthropic verifiedTrending
+
+Build and edit presentations
+
+
+Add Beautiful.ai MCP in Claude (opens in new tab)
+
+### [Zoho Invoice](https://www.claude.com/marketplace/connectors/zohoinvoice)
+
+Anthropic verifiedTrending
+
+Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billing data using natural language.
+
+
+Add Zoho Invoice in Claude (opens in new tab)
+
 ### [monday.com](https://www.claude.com/marketplace/connectors/monday)
 
 Anthropic verified
@@ -67038,15 +67083,6 @@ Build, manage, and analyze your Shopify store
 
 Add Shopify in Claude (opens in new tab)
 
-### [Zoho Invoice](https://www.claude.com/marketplace/connectors/zohoinvoice)
-
-Anthropic verifiedTrending
-
-Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billing data using natural language.
-
-
-Add Zoho Invoice in Claude (opens in new tab)
-
 ### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
 
 Anthropic verified
@@ -67073,24 +67109,6 @@ The AI notepad for meetings, now in Claude. Ask about your notes, transcripts an
 
 
 Add Granola in Claude (opens in new tab)
-
-### [Orla](https://www.claude.com/marketplace/connectors/orla)
-
-Anthropic verifiedTrending
-
-Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
-
-
-Add Orla in Claude (opens in new tab)
-
-### [Vercel](https://www.claude.com/marketplace/connectors/vercel)
-
-Anthropic verified
-
-Analyze, debug, and manage projects and deployments
-
-
-Add Vercel in Claude (opens in new tab)
 
 View more
 
@@ -67149,7 +67167,7 @@ Claude can extract relevant information from business emails and documents, cate
 
 Claude can handle everything from entry-level financial analysis to advanced predictive modeling, connecting insights across regulatory filings, market reports, and internal data.
 
-[Learn more](../../18-Industry-UseCases/finance.md)
+[Learn more](../../18-Industry-UseCases/financial-services.md)
 
 Claude API
 
@@ -68129,111 +68147,6 @@ Companies building with the Claude API
 
 ---
 
-## Environments | Claude Platform
-
-Source: https://platform.claude.com/environments
-Path: 04-API-Reference/Other/playground.md
-
-# Build on the Claude Platform
-
-Create agents and applications with frontier Claude models and managed agent infrastructure.
-
-Your session ended. Log in again to continue.
-
-## Choose an account
-
-Use another account
-
-Remove from this device
-
-All accounts
-
-Continue with Google
-
-Last used
-
-or
-
-Last used
-
-Email address is required Invalid email address. Double-check the email entered and try again.
-
-You appear to be offline. Your sign-in will continue when your connection returns.
-
-Continue with emailContinue with SSO
-
-Continue with SSO
-
-Choose your identity provider
-
-(opens in new tab)
-
-To continue, click the link sent to
-
-Enter verification code Resend email Use a different email
-
-To continue, click the link sent to
-
-Not seeing the email in your inbox? Try sending again.
-
-Wrong email? Change email address
-
-If the link shows a verification code instead of signing you in, enter it here.
-
-You appear to be offline. Your code will be verified when your connection returns.
-
-Verify email address
-
-Confirm it’s you
-
-Finish setting up two-factor authentication
-
-You appear to be offline. Your code will be verified when your connection returns.
-
-Don’t ask again on this browser for 30 days
-
-Continue
-
-Use passkey or security key instead
-
-Send a new code Use a different email
-
-Confirm it’s you
-
-Use your passkey or security key to finish signing in.
-
-Use passkey or security key
-
-Text me a code
-
-Use a different email
-
-Start again
-
-Continue with
-
-Sign in another way
-
-Verify your identity to sign in
-
-Couldn’t complete sign-in
-
-This keeps the account safe. You’ll need a government-issued photo ID. When you’re done, sign in again.
-
-This account needs an identity check before it can sign in. You can try again later or contact support.
-
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
-
-Back to sign-in
-
-Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your emailEmail address is requiredInvalid email address. Double-check the email entered and try again.Continue with emailContinue with SSOChoose your identity providerYou appear to be offline. Your sign-in will continue when your connection returns.Choose an accountUse another accountAll accountsTo continue, click the link sent toEnter verification codeResend emailUse a different emailVerification code is requiredIf the link shows a verification code instead of signing you in, enter it here.Verify email addressYou appear to be offline. Your code will be verified when your connection returns.Verify your identity to sign inCouldn’t complete sign-inThis keeps the account safe. You’ll need a government-issued photo ID. When you’re done, sign in again.This account needs an identity check before it can sign in. You can try again later or contact support.Verify your identity to keep this account safe. You’ll need a government-issued photo ID. When you’re done, sign in again.Google sign-in may not work in this app. You can open claude.ai in or continue with email.Copy linkLink copiedVerify identityContact support (opens in a new tab)Back to sign-inSign-in optionsConfirm it’s youFinish setting up two-factor authenticationA code was texted to your phone number ending in .A code was texted to your phone.A code was emailed to .Sending a code to …Don’t ask again on this browser for 30 daysContinueSend a new codeStart againUse your passkey or security key to finish signing in.Finish in your browser to continue signing in.Look for a pop-up. It may be behind this window.Use passkey or security keyUse passkey or security key insteadWaiting for your passkey or security keyText me a codeYou appear to be offline. Your code will be sent when your connection returns.Continue with Sign in another wayToo many login attempts. Try again later.Invalid email address. Double-check the email entered and try again.Account does not existThere was an error sending you a login link. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Code already used. Refresh the page and try again.Too many login attempts. Try again later.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
-  
-It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.Incorrect code entered. Check that the code matches what you received in your other browser or device and try again.There was an error verifying your code. If the problem persists [contact support](https://support.anthropic.com/) for assistance.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
-  
-It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
-
----
-
 ## Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center
 
 Source: https://support.claude.com/en/articles/16761192-preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect-against-distillation
@@ -68395,7 +68308,7 @@ Detailed documentation of Claude Mythos Preview.
 
 
 
-[Claude Sonnet 4.6 System Card](../../19-Reference/sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md)
+[Claude Sonnet 4.6 System Card](../../15-Claude-AI-Features/claude-sonnet-4-6-system-card.md)
 
 Detailed documentation of Claude Sonnet 4.6.
 
@@ -68407,7 +68320,7 @@ Detailed documentation of Claude Opus 4.6.
 
 
 
-[Claude Opus 4.5 System Card](../../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md)
+[Claude Opus 4.5 System Card](../../15-Claude-AI-Features/claude-opus-4-5-system-card.md)
 
 Detailed documentation of Claude Opus 4.5.
 
@@ -68458,6 +68371,111 @@ Detailed documentation of Claude 3 models including the latest 3.5 addendum.
 [Claude 2 Model Card](https://www.anthropic.com/claude-2-model-card)
 
 Detailed documentation of Claude 2 models.
+
+---
+
+## Profile | Claude Platform
+
+Source: https://platform.claude.com/settings/profile
+Path: 04-API-Reference/Other/settings-profile.md
+
+# Build on the Claude Platform
+
+Create agents and applications with frontier Claude models and managed agent infrastructure.
+
+Your session ended. Log in again to continue.
+
+## Choose an account
+
+Use another account
+
+Remove from this device
+
+All accounts
+
+Continue with Google
+
+Last used
+
+or
+
+Last used
+
+Email address is required Invalid email address. Double-check the email entered and try again.
+
+You appear to be offline. Your sign-in will continue when your connection returns.
+
+Continue with emailContinue with SSO
+
+Continue with SSO
+
+Choose your identity provider
+
+(opens in new tab)
+
+To continue, click the link sent to
+
+Enter verification code Resend email Use a different email
+
+To continue, click the link sent to
+
+Not seeing the email in your inbox? Try sending again.
+
+Wrong email? Change email address
+
+If the link shows a verification code instead of signing you in, enter it here.
+
+You appear to be offline. Your code will be verified when your connection returns.
+
+Verify email address
+
+Confirm it’s you
+
+Finish setting up two-factor authentication
+
+You appear to be offline. Your code will be verified when your connection returns.
+
+Don’t ask again on this browser for 30 days
+
+Continue
+
+Use passkey or security key instead
+
+Send a new code Use a different email
+
+Confirm it’s you
+
+Use your passkey or security key to finish signing in.
+
+Use passkey or security key
+
+Text me a code
+
+Use a different email
+
+Start again
+
+Continue with
+
+Sign in another way
+
+Verify your identity to sign in
+
+Couldn’t complete sign-in
+
+This keeps the account safe. You’ll need a government-issued photo ID. When you’re done, sign in again.
+
+This account needs an identity check before it can sign in. You can try again later or contact support.
+
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
+
+Back to sign-in
+
+Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your emailEmail address is requiredInvalid email address. Double-check the email entered and try again.Continue with emailContinue with SSOChoose your identity providerYou appear to be offline. Your sign-in will continue when your connection returns.Choose an accountUse another accountAll accountsTo continue, click the link sent toEnter verification codeResend emailUse a different emailVerification code is requiredIf the link shows a verification code instead of signing you in, enter it here.Verify email addressYou appear to be offline. Your code will be verified when your connection returns.Verify your identity to sign inCouldn’t complete sign-inThis keeps the account safe. You’ll need a government-issued photo ID. When you’re done, sign in again.This account needs an identity check before it can sign in. You can try again later or contact support.Verify your identity to keep this account safe. You’ll need a government-issued photo ID. When you’re done, sign in again.Google sign-in may not work in this app. You can open claude.ai in or continue with email.Copy linkLink copiedVerify identityContact support (opens in a new tab)Back to sign-inSign-in optionsConfirm it’s youFinish setting up two-factor authenticationA code was texted to your phone number ending in .A code was texted to your phone.A code was emailed to .Sending a code to …Don’t ask again on this browser for 30 daysContinueSend a new codeStart againUse your passkey or security key to finish signing in.Finish in your browser to continue signing in.Look for a pop-up. It may be behind this window.Use passkey or security keyUse passkey or security key insteadWaiting for your passkey or security keyText me a codeYou appear to be offline. Your code will be sent when your connection returns.Continue with Sign in another wayToo many login attempts. Try again later.Invalid email address. Double-check the email entered and try again.Account does not existThere was an error sending you a login link. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Code already used. Refresh the page and try again.Too many login attempts. Try again later.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
+  
+It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.Incorrect code entered. Check that the code matches what you received in your other browser or device and try again.There was an error verifying your code. If the problem persists [contact support](https://support.anthropic.com/) for assistance.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
+  
+It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -68782,7 +68800,7 @@ Path: 04-API-Reference/Other/what-is-amazon-bedrock.md
 
 # What is Amazon Bedrock?
 
-March 16, 2026
+Updated today
 
 
 Amazon Bedrock is a fully managed service that offers a choice of high-performing
@@ -68802,6 +68820,8 @@ Generation (RAG), and build agents that execute tasks using your enterprise syst
 and data sources. Since Amazon Bedrock is serverless, you don't have to manage any infrastructure, and you can securely integrate and deploy generative AI capabilities into your applications using the AWS services you are already familiar with.
 
 You can learn more about Anthropic’s Claude models in Amazon Bedrock [here](https://aws.amazon.com/bedrock/claude/).
+
+With Claude via AWS AI Factories, Claude is served through Amazon Bedrock in your own data center, in approved geographies, on infrastructure built and operated by AWS. Deployment timing depends on your site.
 
 ---
 

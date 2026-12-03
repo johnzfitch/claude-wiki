@@ -2,7 +2,7 @@
 title: "Plan identity and sign-in | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466091-plan-identity-and-sign-in"
 category: "21-Account-Support"
-fetched_at: "2026-12-02T06:26:19Z"
+fetched_at: "2026-12-03T06:29:21Z"
 tags: ["account"]
 ---
 
@@ -13,7 +13,7 @@ A Claude Desktop on 3P deployment has several separate sign-ins, and most can us
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
 
 ## Sign-ins your users will see
 

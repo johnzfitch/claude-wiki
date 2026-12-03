@@ -2,7 +2,7 @@
 title: "Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:51Z"
+fetched_at: "2026-12-03T06:30:22Z"
 tags: ["api"]
 ---
 
@@ -299,6 +299,16 @@ The storage setting that doesn't match the Workspace's user profile.
 
 
 
+UserProfileClearedErrorDetails object{ error_code }
+
+
+
+error_code: "user_profile_cleared"
+
+
+
+
+
 Workspace object{ type: "workspace", id, archived_at, 8 more }
 
 
@@ -480,6 +490,24 @@ field: string
 
 
 The storage setting that doesn't match the Workspace's user profile.
+
+
+
+"user_profile_cleared"⁠HTTP status 400
+
+
+
+Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
+
+
+details: [UserProfileClearedErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#user_profile_cleared_error_details) { error_code }
+
+
+
+error_code: "user_profile_cleared"
+
+
 
 
 

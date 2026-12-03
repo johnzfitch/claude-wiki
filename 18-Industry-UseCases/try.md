@@ -2,7 +2,7 @@
 title: "TRY Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/try"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:27:27Z"
+fetched_at: "2026-12-03T06:31:48Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -81,6 +81,21 @@ TRY sees Claude as a strategic asset in their growth and development. The succes
 Looking ahead, TRY envisions deeper integration of Claude with other tools and platforms, development of custom AI agents for specialized workflows, and exploration of multimodal applications involving text, image, and potentially audio. They’re creating new AI-powered service offerings for clients and developing educational resources to help clients navigate AI implementation themselves.
 
 The organization continues expanding AI literacy programs across all teams, developing specialized AI expertise in creative, strategic, and technical areas, and refining AI workflows to improve efficiency and quality. TRY’s implementation shows that with the right approach, AI can enhance human creativity rather than replace it—a principle that drives their vision for the future of the creative industry.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

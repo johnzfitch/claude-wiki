@@ -2,7 +2,7 @@
 title: "Qonto Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/qonto"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:38Z"
+fetched_at: "2026-12-03T06:31:44Z"
 tags: ["api", "case-studies"]
 ---
 

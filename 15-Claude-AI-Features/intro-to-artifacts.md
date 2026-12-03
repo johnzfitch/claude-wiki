@@ -2,7 +2,7 @@
 title: "Collaborate with your team in Claude artifacts · Claude Academy"
 source_url: "https://support.claude.com/en/articles/9945615-intro-to-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-02T06:26:34Z"
+fetched_at: "2026-12-03T06:29:28Z"
 tags: ["claude-ai"]
 ---
 
@@ -32,7 +32,7 @@ You can specify which kind you want, or describe the work and Claude picks what 
 
 Loading
 
-Claude Whiteboards isn't one of the tabs above, but you can ask for a whiteboard the same way, for example *"Start a whiteboard to plan our product launch."* For more on each kind, see the [Help Center(opens in new tab)](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_11d5a9a5fa). To check which kinds your plan has, see [What your plan includes](#what-your-plan-includes).
+Claude Whiteboards isn't one of the tabs above, but you can ask for a whiteboard the same way, for example *"Start a whiteboard to plan our product launch."* For more on each kind, see the [Help Center(opens in new tab)](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_11d5a9a5fa). To check which kinds your plan has, see [What your plan includes](#what-your-plan-includes).
 
 ### Build from the conversation[](#build-from-the-conversation)
 
@@ -70,7 +70,7 @@ Once you have one artifact, build the next from it without explaining the work a
 
 You can share an artifact and edit it directly with your team, on a page that Claude hosts. Everyone opens the same page and sees the artifact and its comments, not your conversation with Claude. In a doc, deck, design, sheet, or whiteboard, people with edit access can work at the same time and see each other's changes as they happen. Claude keeps working on it too, whenever you or a teammate with edit access asks for a change.
 
-Other people can't open an artifact until you share it. To share, click **Share** at the top right of the artifact and choose what each person can do. People you invite need a Claude account. For every sharing setting and the options on each plan, see [Share artifacts(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts) in the Help Center.
+Other people can't open an artifact until you share it. To share, click **Share** at the top right of the artifact and choose what each person can do. People you invite need a Claude account. For every sharing setting and the options on each plan, see [Share artifacts(opens in new tab)](share-artifacts.md) in the Help Center.
 
 Loading
 
@@ -80,9 +80,9 @@ When the work has to leave Claude, export a file in the format the destination n
 
 - **Every plan, including Free:** you can ask for an artifact and make Claude Docs, Slides, and Design.
 - **Paid plans (Pro, Max, Ultra, Team, Enterprise):** Claude Sheets (in beta) for spreadsheets, Claude Whiteboards (in beta) for shared boards, Claude Data for dashboards, saving entries in an artifact, and connecting an artifact to your tools.
-- **Team and Enterprise:** Claude Motion (in beta). An owner of your organization decides [which kinds you can use(opens in new tab)](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_6e06d8f1a8) and whether you can share outside it.
+- **Team and Enterprise:** Claude Motion (in beta). An owner of your organization decides [which kinds you can use(opens in new tab)](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_6e06d8f1a8) and whether you can share outside it.
 
-For the details on each plan, see [What are artifacts and how do I use them(opens in new tab)](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) in the Help Center.
+For the details on each plan, see [What are artifacts and how do I use them(opens in new tab)](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md) in the Help Center.
 
 ## See everything you've made in one place[](#see-everything-youve-made-in-one-place)
 

@@ -2,7 +2,7 @@
 title: "CodeRabbit Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/coderabbit"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:26:48Z"
+fetched_at: "2026-12-03T06:31:30Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -74,6 +74,21 @@ Integrating Claude has improved efficiency and code quality for CodeRabbit’s c
 CodeRabbit envisions a future where AI seamlessly augments every aspect of the software development lifecycle. Their roadmap focuses on pioneering new frontiers in autonomous code improvements, predictive quality insights, and intelligent knowledge systems that evolve alongside codebases. “Engineering teams today manage a maze of tools for code quality – our vision is to unify this through AI that thinks like your best senior developer,” said Harjot Gill, CEO of CodeRabbit AI.
 
 Through their continued partnership with Anthropic, CodeRabbit is poised to transform how teams collaborate on code, making high-quality software development more accessible and efficient than ever before.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

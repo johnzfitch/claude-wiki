@@ -2,8 +2,8 @@
 title: "Extend agents with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/skills"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-20T06:23:56Z"
-last_modified: "Fri, 20 Nov 2026 03:08:38 GMT"
+fetched_at: "2026-12-03T06:29:50Z"
+last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
 tags: ["agents", "claude-code", "sdk", "skills"]
 ---
 
@@ -286,7 +286,7 @@ A `compact_boundary` message only arrives when compaction ran. When a continued 
 
 ### [](#reset-context-with-/clear)Reset context with `/clear`
 
-The `/clear` command resets the conversation to an empty context, so subsequent prompts start with no prior conversation history. The previous conversation remains on disk. You can return to that conversation by passing its session ID to the [`resume` option](agent-sdk-sessions.md#resume-by-id). `/clear` is useful in [streaming input mode](agent-sdk-streaming-vs-single-mode.md), where you send multiple prompts over a single connection. For one-shot `query()` calls, each call already starts with empty context, so sending `/clear` has no practical effect. Start a new `query()` instead.
+The `/clear` command resets the conversation to an empty context, so subsequent prompts start with no prior conversation history. The previous conversation remains on disk. You can return to that conversation by passing its session ID to the [`resume` option](agent-sdk-sessions.md#resume-by-id). `/clear` is useful in [streaming input mode](agent-sdk-streaming-vs-single-mode.md), where you send multiple prompts over a single connection. For one-shot calls, start a fresh `query()` instead, which begins with empty context.
 
 ## [](#create-skills)Create skills
 
@@ -545,3 +545,9 @@ The [Claude Code skills guide](../08-Plugins-Skills/skills.md) covers authoring 
 - [SDK overview](agent-sdk-overview.md): general SDK concepts
 - [TypeScript SDK reference](agent-sdk-typescript.md): complete API documentation
 - [Python SDK reference](agent-sdk-python.md): complete API documentation
+
+
+Modifying system prompts
+
+
+Plugins in the SDK

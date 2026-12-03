@@ -2,8 +2,8 @@
 title: "Keep Claude working toward a goal - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/goal"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:41Z"
-last_modified: "Tue, 01 Dec 2026 05:03:22 GMT"
+fetched_at: "2026-12-03T06:30:02Z"
+last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
 tags: ["claude-code", "evaluation"]
 ---
 
@@ -113,7 +113,7 @@ Claude prints `Goal cleared:` followed by the condition to confirm, or `No goal 
 
 ### [](#resume-with-an-active-goal)Resume with an active goal
 
-When you resume a session, Claude Code restores a goal that was still active when the session ended. Claude Code restores it on every resume route: `--continue`, `--resume` with a session ID, name, or [transcript file path](sessions.md#resume-a-session), and the [session picker](sessions.md#use-the-session-picker). Before v2.1.239, Claude Code restored the goal on every route except the `claude --resume` picker. The goal’s turn count and timer reset.
+A goal that was still active when the session ended comes back when you [resume the session](sessions.md#resume-a-session) with `--continue`, `--resume`, or the [session picker](sessions.md#use-the-session-picker). Restoring from the `claude --resume` picker requires Claude Code v2.1.239 or later. The goal’s turn count and timer reset.
 
 ### [](#run-non-interactively)Run non-interactively
 

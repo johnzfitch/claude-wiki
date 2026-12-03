@@ -7371,14 +7371,6 @@ Both extensions are specified in the [ext-auth repository](https://github.com/mo
 Source: https://modelcontextprotocol.io/extensions/client-matrix
 Path: 06-MCP-Tools/Extensions/extensions-client-matrix.md
 
-## On this page
-
-Back to top
-
-- [Extension overview](#extension-overview)
-- [Support matrix](#support-matrix)
-- [Adding extension support to your client](#adding-extension-support-to-your-client)
-
 # Extension Support Matrix
 
 Copy pageCopy page
@@ -7403,7 +7395,11 @@ This list is maintained by the community. If you notice any inaccuracies or woul
 
 ## [](#support-matrix)Support matrix
 
-| Client | [MCP Apps](extensions-apps-overview.md) | [OAuth Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
+### [](#host-applications)Host applications
+
+Apps where people use MCP servers directly, such as chat assistants, IDEs and coding agents.
+
+| Client | [MCP Apps](extensions-apps-overview.md) | [Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
 |----|:--:|:--:|:--:|:--:|:--:|:--:|
 | [Claude (web)](https://claude.ai) |  |  |  |  |  |  |
 | [Claude Desktop](https://claude.ai/download) |  |  |  |  |  |  |
@@ -7411,23 +7407,44 @@ This list is maintained by the community. If you notice any inaccuracies or woul
 | [VS Code GitHub Copilot](https://code.visualstudio.com/) |  |  |  |  |  |  |
 | [Microsoft 365 Copilot](https://www.microsoft.com/microsoft-365-copilot) |  |  |  |  |  |  |
 | [Goose](https://block.github.io/goose/) |  |  |  |  |  |  |
+| [ChatGPT](https://chatgpt.com/) |  |  |  | [Partial](https://developers.openai.com/plugins/build/mcp-server#import-skills-from-the-mcp-server) |  | [Webhook](https://developers.openai.com/plugins/build/mcp-events) |
+| [Cursor](https://cursor.com/) |  |  |  |  |  |  |
+| [Kiro Crew](https://kiro.dev/crew/) |  |  |  |  |  |  |
+| [Glean](https://www.glean.com/) |  |  |  |  |  |  |
+| [OpenCode](https://opencode.ai/) |  |  |  |  |  | [Push](https://github.com/anomalyco/opencode/pull/65271) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) |  |  |  |  |  | [Webhook](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp) |
+| [OpenClaw](https://github.com/openclaw/openclaw) |  |  |  |  |  | [Webhook](https://docs.openclaw.ai/automation/mcp-events) |
+
+### [](#developer-tools)Developer tools
+
+Tools for building, testing and debugging MCP servers.
+
+| Client | [MCP Apps](extensions-apps-overview.md) | [Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
+|----|:--:|:--:|:--:|:--:|:--:|:--:|
 | [Postman](https://postman.com) |  |  |  |  |  |  |
 | [MCPJam](https://www.mcpjam.com/) |  |  |  |  |  |  |
-| [ChatGPT](https://chatgpt.com/) |  |  |  | [Partial](https://developers.openai.com/plugins/build/mcp-server#import-skills-from-the-mcp-server) |  | [Partial (webhook)](https://developers.openai.com/plugins/build/mcp-events) |
-| [Cursor](https://cursor.com/) |  |  |  |  |  |  |
-| [Archestra.AI](https://www.archestra.ai/) |  |  |  |  |  |  |
-| [Kiro Crew](https://kiro.dev/crew/) |  |  |  |  |  |  |
-| [fast-agent](https://github.com/evalstate/fast-agent) |  |  |  | [Partial](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/skills-over-mcp.md) |  | [Partial (poll, push)](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/events.md) |
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/docs/mcp-app-review.md) |  |  | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md#skill-verification---verify) |  |  |
 | [mcpc MCP CLI](https://github.com/apify/mcpc) |  |  |  |  |  |  |
-| [Glean](https://www.glean.com/) |  |  |  |  |  |  |
-| [mcp-use](https://github.com/mcp-use/mcp-use) |  |  |  |  |  |  |
-| [OpenCode](https://opencode.ai/) |  |  |  |  |  | [Partial (push)](https://github.com/anomalyco/opencode/pull/65271) |
-| [Eve](https://github.com/vercel/eve) |  |  |  |  |  | [Partial (webhook)](https://github.com/vercel/eve/blob/main/docs/connections/mcp.mdx) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) |  |  |  |  |  | [Partial (webhook)](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp) |
-| [OpenClaw](https://github.com/openclaw/openclaw) |  |  |  |  |  | [Partial (webhook)](https://docs.openclaw.ai/automation/mcp-events) |
 
-Events support marked **Partial** names the delivery modes the client supports out of poll, push and webhook. Clients marked with a check support all three. Most of these implementations predate SEP-3415 reaching Final and track the draft specification.
+### [](#frameworks-and-sdks)Frameworks and SDKs
+
+Libraries for building your own MCP client or agent.
+
+| Client | [MCP Apps](extensions-apps-overview.md) | [Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
+|----|:--:|:--:|:--:|:--:|:--:|:--:|
+| [fast-agent](https://github.com/evalstate/fast-agent) |  |  |  | [Partial](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/skills-over-mcp.md) |  | [Poll, push](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/events.md) |
+| [mcp-use](https://github.com/mcp-use/mcp-use) |  |  |  |  |  |  |
+| [Eve](https://github.com/vercel/eve) |  |  |  |  |  | [Webhook](https://github.com/vercel/eve/blob/main/docs/connections/mcp.mdx) |
+
+### [](#platforms-and-gateways)Platforms and gateways
+
+Platforms that manage or route connections between MCP clients and servers.
+
+| Client | [MCP Apps](extensions-apps-overview.md) | [Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
+|----|:--:|:--:|:--:|:--:|:--:|:--:|
+| [Archestra.AI](https://www.archestra.ai/) |  |  |  |  |  |  |
+
+An Events entry that names delivery modes means the client supports only those modes out of poll, push and webhook. Clients marked with a check support all three. Most of these implementations predate SEP-3415 reaching Final and track the draft specification.
 
 Auth extension support (OAuth Client Credentials and Enterprise-Managed Authorization) is tracked separately from the core MCP authorization features. Check each extension’s specification and the [ext-auth repository](https://github.com/modelcontextprotocol/ext-auth) for the latest implementation status.
 
@@ -42042,22 +42059,23 @@ Claude Code supports a range of restriction levels. Each pattern uses one or mor
 | **Approved catalog** | Publish a list of approved servers; users add the ones they want, anything else is blocked | `allowedMcpServers` + `allowManagedMcpServersOnly: true` |
 | **Plugin servers only** | Users can’t add servers through `~/.claude.json` or `.mcp.json`; [skills-directory plugins](../../08-Plugins-Skills/plugins-loading.md#skills-directory-plugins-blocked-by-managed-settings) stop loading as plugins, and servers from other plugins still load | [`strictPluginOnlyCustomization`](../../02-Claude-Code-CLI/settings-reference.md#strictpluginonlycustomization) with `mcp` in the list |
 | **Soft allowlist** | Enforce an allowlist that users can broaden in their own settings | `allowedMcpServers` without `allowManagedMcpServersOnly` |
-| **Denylist only** | Block known-bad servers, allow everything else | `deniedMcpServers` |
-| **No restrictions** | Users add anything | Don’t deploy any managed MCP configuration |
+| **Denylist only** | Block known-bad servers | `deniedMcpServers` |
+| **No restrictions** | Users add anything | Don’t deploy any managed MCP configuration. If you use the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code), keep the **Allow local MCP servers** switch on |
 
 Claude Code doesn’t have a built-in MCP server registry that users can browse and install from. For the approved-catalog pattern, share the approved list and its `claude mcp add` commands somewhere your users will find them, such as an internal wiki, or distribute the servers as plugins through a [managed plugin marketplace](../../08-Plugins-Skills/plugins-org.md#restrict-what-users-can-install) so users can browse and install them from `/plugin`.
 
 ## [](#exclusive-control-with-managed-mcp-json)Exclusive control with managed-mcp.json
 
-When you deploy a `managed-mcp.json` file, Claude Code loads only these MCP servers:
+When you deploy a `managed-mcp.json` file, the MCP servers that can still load include:
 
 - The servers the file defines
 - Servers you [provide through `managedMcpServers`](#provide-servers-through-managed-settings)
 - In-process servers that the app that started the session registers, such as the VS Code extension’s own server or the [connectors the desktop app delivers](mcp.md#how-connectors-reach-claude-code)
 - The server that Claude Code creates when a [mod](../../08-Plugins-Skills/plugins-mods-overview.md) [adds tools](../../08-Plugins-Skills/plugins-mods-api.md#add-a-tool). To block the tools that your users’ mods add, [stop user-installed mods from loading](../../08-Plugins-Skills/plugins-mods-admin.md#stop-user-installed-mods-from-loading).
 - The built-in [Claude in Chrome](../../03-IDE-Integrations/chrome.md) server, if you [allow it alongside the managed set](#allow-claude-in-chrome-alongside-the-managed-set)
+- On a self-hosted runner with Claude Code v2.1.301 or later, the `claude-code-remote` server, with [only its repository tools](../../13-Enterprise-Admin/self-hosted-environments-configuration.md#turn-off-built-in-session-tools)
 
-Users can’t add, modify, or use any other MCP servers, including plugin-provided servers and servers passed with the [`--mcp-config` CLI flag](../../02-Claude-Code-CLI/cli-reference.md#cli-flags). The file also suppresses the claude.ai connectors Claude Code fetches itself unless you [allow them alongside the managed set](#allow-claude-ai-connectors-alongside-the-managed-set).
+From their next launch, users can’t use the servers in `.mcp.json` and `~/.claude.json` files or in [plugins](mcp.md#plugin-provided-mcp-servers). They also can’t add servers with the [`--mcp-config` CLI flag](../../02-Claude-Code-CLI/cli-reference.md#cli-flags). The file also suppresses the claude.ai connectors Claude Code fetches itself unless you [allow them alongside the managed set](#allow-claude-ai-connectors-alongside-the-managed-set).
 
 ### [](#deploy-managed-mcp-json)Deploy managed-mcp.json
 
@@ -42107,7 +42125,7 @@ Any user on the machine can read this file, so don’t store API keys or other c
 When a session receives servers through `--mcp-config` while a `managed-mcp.json` that Claude Code can read and parse is deployed, what the user sees differs between a workstation and a cloud session:
 
 - On a workstation, Claude Code exits at startup with `You cannot dynamically configure MCP servers when an enterprise MCP config is present`.
-- In [cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) on a host where the file is deployed, such as a [self-hosted runner](../../13-Enterprise-Admin/self-hosted-environments-configuration.md#mcp-servers), Claude Code starts with the managed servers only and skips the claude.ai connectors and other servers the cloud host delivers through `--mcp-config`. Nothing in the session tells the user which servers were left out. Claude Code names them in a warning on its stderr, which a self-hosted runner records at the `debug` log level.
+- In [cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) on a host with the file deployed, Claude Code skips the claude.ai connectors and other servers the cloud host delivers through `--mcp-config`, apart from [a few exceptions](#exclusive-control-with-managed-mcp-json). A [self-hosted runner](../../13-Enterprise-Admin/self-hosted-environments-configuration.md#mcp-servers) is one such host. Nothing in the session tells the user which servers Claude Code skipped. Claude Code names them in a warning on its stderr, which a self-hosted runner records at the `debug` log level.
 
 The `--strict-mcp-config` flag asks to replace the managed set. If a user passes it while such a file is deployed, Claude Code exits at startup on a workstation and in a cloud session alike.
 
@@ -42248,7 +42266,7 @@ Leaving `allowedMcpServers` unset is different from setting it to an empty array
 
 | Setting | Unset (default) | Empty array `[]` | Populated |
 |:---|:---|:---|:---|
-| `allowedMcpServers` | All servers allowed | No servers allowed, apart from [those that skip the allowlist check](#servers-that-skip-the-allowlist-check) | Only matching servers allowed, apart from [those that skip the allowlist check](#servers-that-skip-the-allowlist-check) |
+| `allowedMcpServers` | No servers blocked | No servers allowed, apart from [those that skip the allowlist check](#servers-that-skip-the-allowlist-check) | Only matching servers allowed, apart from [those that skip the allowlist check](#servers-that-skip-the-allowlist-check) |
 | `deniedMcpServers` | No servers blocked | No servers blocked | Matching servers blocked |
 
 See [Invalid entries in managed settings](../../13-Enterprise-Admin/managed-settings.md#invalid-entries-in-managed-settings) for what happens when an entry fails schema validation.
@@ -42322,7 +42340,7 @@ Before loading a server, including one from `managed-mcp.json`, Claude Code runs
 
 1.  **Merge the lists.** Allowlist and denylist entries from every settings scope combine into one allowlist and one denylist. When `allowManagedMcpServersOnly` is `true`, only the managed allowlist is kept; the denylist always merges from every scope. When more than one managed source is present, [Keys read from every admin source](../../13-Enterprise-Admin/managed-settings.md#keys-read-from-every-admin-source) says which of them supply the managed scope’s lists.
 2.  **Check the denylist.** A server that matches any denylist entry, by URL, command, or name, is blocked. Nothing overrides a denylist match.
-3.  **Check the allowlist.** [Some servers skip this check](#servers-that-skip-the-allowlist-check). If `allowedMcpServers` isn’t set anywhere, every server that passed the denylist loads. If it is set, what the server must match depends on its type, shown in the table below.
+3.  **Check the allowlist.** [Some servers skip this check](#servers-that-skip-the-allowlist-check). If an `allowedMcpServers` list is set, what the server must match depends on its type, shown in the table below.
 
 | Server type | Allowed when it matches |
 |:---|:---|
@@ -42331,11 +42349,12 @@ Before loading a server, including one from `managed-mcp.json`, Claude Code runs
 
 #### [](#servers-that-skip-the-allowlist-check)Servers that skip the allowlist check
 
-Three groups of servers skip the allowlist check, in addition to the in-process `type: "sdk"` servers that skip [all three checks](#how-a-server-is-evaluated):
+Servers that skip the allowlist check include these groups, in addition to the in-process `type: "sdk"` servers that skip [all three checks](#how-a-server-is-evaluated):
 
 - The organization’s own servers: every `managedMcpServers` entry, and any `managed-mcp.json` entry whose values use no `${VAR}` expansion outside `env`.
 - Some built-in servers, such as the `ide` server Claude Code connects to in a running VS Code or JetBrains IDE, and Claude in Chrome in terminal sessions.
 - A [Claude Tag](../../02-Claude-Code-CLI/claude-tag.md) session’s Slack tools: the servers it uses to read the thread and post its replies load without an allowlist entry.
+- On a self-hosted runner, the `claude-code-remote` server, which loads with [only its repository tools](../../13-Enterprise-Admin/self-hosted-environments-configuration.md#turn-off-built-in-session-tools) when no entry matches it.
 
 A `managed-mcp.json` server that uses `${VAR}` expansion in its command, arguments, URL, or headers is still checked. Claude Code also checks every server a user, a plugin, or claude.ai adds, and every server a user passes with `--mcp-config`. For the versions that changed which `managed-mcp.json` servers are checked, and how to keep one from loading, see [How allowlists and denylists apply to the managed set](#how-allowlists-and-denylists-apply-to-the-managed-set).
 
@@ -42476,7 +42495,7 @@ When `allowManagedMcpServersOnly` is `true`, allowlists from user, project, and 
 
 ## [](#how-restrictions-appear-to-users)How restrictions appear to users
 
-For what users see at startup when `managed-mcp.json` is deployed and the session also has `--mcp-config` servers, see [Exclusive control with managed-mcp.json](#exclusive-control-with-managed-mcp-json). Use this table to recognize the other reports and to tell users what to expect before you roll out a change:
+For what users see at startup when `managed-mcp.json` is deployed and the session also has `--mcp-config` servers, see [Exclusive control with managed-mcp.json](#exclusive-control-with-managed-mcp-json). The following table shows what users see in other cases:
 
 | Restriction | What the user sees |
 |:---|:---|
@@ -42485,6 +42504,7 @@ For what users see at startup when `managed-mcp.json` is deployed and the sessio
 | The server is on a denylist and the user runs `claude mcp add` | `Cannot add MCP server "<name>": server is explicitly blocked by enterprise policy` |
 | The server isn’t on the allowlist and the user runs `claude mcp add` | `Cannot add MCP server "<name>": not allowed by enterprise policy` |
 | [`strictPluginOnlyCustomization`](../../02-Claude-Code-CLI/settings-reference.md#strictpluginonlycustomization) is `true` or includes `mcp`, and the user runs `claude mcp add` | [`Cannot add MCP server: your organization's managed settings allow only MCP servers that plugins provide`](../../02-Claude-Code-CLI/errors.md#cannot-add-mcp-server-when-managed-settings-allow-only-plugin-servers) |
+| The **Allow local MCP servers** switch is off in the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code) and the user runs `claude mcp list` on Claude Code v2.1.335 or later | `Your organization blocks MCP servers that run on this computer unless your admin allows them.` |
 | The user runs `claude mcp remove` on a server from `managedMcpServers` | `MCP server "<name>" is provided by your organization (managed settings) and cannot be removed locally.` |
 | `managed-mcp.json` takes effect while a terminal session is open | A notice that begins `Your organization now manages MCP servers on this computer` |
 | A previously configured server is now blocked by policy | The server disappears from `/mcp` and `claude mcp list` |
@@ -43160,7 +43180,7 @@ claude mcp add --transport sse private-api https://api.company.com/sse \
 
 ### [](#option-3-add-a-local-stdio-server)Option 3: Add a local stdio server
 
-Stdio servers run as local processes on your machine. They’re ideal for tools that need direct system access or custom scripts. Claude Code sets `CLAUDE_PROJECT_DIR` in the spawned server’s environment to the project root, so your server can resolve project-relative paths without depending on the working directory. This is the same directory hooks receive in their `CLAUDE_PROJECT_DIR` variable. Read it from inside your server process, for example `process.env.CLAUDE_PROJECT_DIR` in Node or `os.environ["CLAUDE_PROJECT_DIR"]` in Python. `CLAUDE_PROJECT_DIR` is the stable project root and doesn’t change when you add or remove working directories mid-session. A server that limits its own filesystem access to a set of allowed directories should implement the MCP `roots/list` request instead. Claude Code answers `roots/list` with the session’s launch directory plus every [additional working directory](../../02-Claude-Code-CLI/permissions.md#working-directories) you’ve granted with `--add-dir`, `/add-dir`, or the `additionalDirectories` setting. Claude Code sends `notifications/roots/list_changed` when that set changes. This variable is set in the server’s environment, not in Claude Code’s own environment, so referencing it via `${VAR}` expansion in the `command` or `args` of a project-scoped `.mcp.json` entry or a local- or user-scoped server entry in `~/.claude.json` requires a default such as `${CLAUDE_PROJECT_DIR:-.}`. Plugin-provided MCP configurations substitute `${CLAUDE_PROJECT_DIR}` directly and don’t need the default.
+Stdio servers run as local processes on your machine. They’re ideal for tools that need direct system access or custom scripts. Claude Code sets `CLAUDE_PROJECT_DIR` in the spawned server’s environment to the project root, so your server can resolve project-relative paths without depending on the working directory. This is the same directory hooks receive in their `CLAUDE_PROJECT_DIR` variable. Read it from inside your server process, for example `process.env.CLAUDE_PROJECT_DIR` in Node or `os.environ["CLAUDE_PROJECT_DIR"]` in Python. This variable is set in the server’s environment, not in Claude Code’s own environment, so referencing it via `${VAR}` expansion in the `command` or `args` of a project-scoped `.mcp.json` entry or a local- or user-scoped server entry in `~/.claude.json` requires a default such as `${CLAUDE_PROJECT_DIR:-.}`. Plugin-provided MCP configurations substitute `${CLAUDE_PROJECT_DIR}` directly and don’t need the default.
 
 ```python
 # Basic syntax
@@ -43410,7 +43430,7 @@ When an HTTP or SSE server’s first connection fails with a transient error, su
 
 #### [](#stdio-servers-that-exit-or-fail-to-start)Stdio servers that exit or fail to start
 
-To start a stdio server again, read the column that matches what happened to it. Find your row by how you run Claude Code: an interactive session, a `claude -p` run, or an Agent SDK session.
+The following table shows what happens when a stdio server exits or fails to start in an interactive session, a `claude -p` run, or an Agent SDK session.
 
 | How you run Claude Code | The server’s process exits mid-session | The server’s first connection fails |
 |----|----|----|
@@ -43461,7 +43481,7 @@ The per-server `timeout` is a hard wall-clock limit per tool call, and progress 
 
 ### [](#automatic-backgrounding-of-long-tool-calls)Automatic backgrounding of long tool calls
 
-If a background call’s detail view in [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands) says the call keeps running after you exit, see [MCP tasks that run on the server](#mcp-tasks-that-run-on-the-server). An MCP tool call in the main conversation that is still running after two minutes moves to a background task instead of blocking the session. Claude receives the task ID immediately and keeps working, and the result arrives as a task notification when the call settles. The task appears in [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands), where you can also stop it, and it doesn’t survive exiting the session. The task’s entry shows the latest progress the server has reported. If you stop the task, Claude Code cancels the call and tells Claude that no result is coming. Stopping doesn’t guarantee the server stops: it may already have done some of the work, or may still finish it. The per-call limits still apply while the call runs in the background: the wall-clock limit set by the per-server `timeout` or [`MCP_TOOL_TIMEOUT`](../../02-Claude-Code-CLI/env-vars.md), and the idle timeout set by [`CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`](../../02-Claude-Code-CLI/env-vars.md). To change or turn off automatic backgrounding:
+If a background call’s detail view in [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands) says the call keeps running after you exit, see [MCP tasks that run on the server](#mcp-tasks-that-run-on-the-server). An MCP tool call in the main conversation that is still running after two minutes moves to a background task instead of blocking the session. Claude receives the task ID immediately and keeps working, and the result arrives as a task notification when the call settles. The task appears in [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands), where you can also stop it, and it doesn’t survive exiting the session. The task’s entry shows the latest progress the server has reported. If you stop the task, Claude Code cancels the call and tells Claude that no result is coming. Stopping doesn’t guarantee the server stops: it may already have done some of the work, or may still finish it. The per-call limits still apply while the call runs in the background: the wall-clock limit set by the per-server `timeout` or [`MCP_TOOL_TIMEOUT`](../../02-Claude-Code-CLI/env-vars.md), and the idle timeout set by [`CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`](../../02-Claude-Code-CLI/env-vars.md). You can change or turn off automatic backgrounding with these environment variables:
 
 - Set the [`CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`](../../02-Claude-Code-CLI/env-vars.md) environment variable in milliseconds to change the threshold, or set it to `0` to turn automatic backgrounding off. With `0`, Claude also [waits for MCP tasks](#make-claude-wait-for-the-result-of-an-mcp-task) in an interactive terminal session
 - Set [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](../../02-Claude-Code-CLI/env-vars.md) to `1` to turn off automatic backgrounding and [background commands](../../02-Claude-Code-CLI/tools-reference.md#background-commands)
@@ -43553,7 +43573,7 @@ If the call still doesn’t become a task after these checks, use a terminal ses
 MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-claude-ai) that support them on [protocol revision 2026-07-28](#mcp-client-runtimes). Tool calls can become tasks in these places:
 
 - [Cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start yourself in Anthropic-hosted environments
-- New chats in the [unified Claude experience](../../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md) on Pro, Max, Ultra, and Team plans
+- New chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) on Pro, Max, Ultra, and Team plans
 
 Not every existing chat has tasks. If a tool that works only as a task fails in an existing chat on one of those plans, try a new chat. Only some accounts get MCP tasks in these other places:
 
@@ -43567,7 +43587,7 @@ You can’t turn MCP tasks on for your account in a setting. If a tool that work
 - Incognito chats
 - Claude Code’s [cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md)
 
-In cloud sessions and chats that have tasks, a [subagent](../../09-Agents-Patterns/sub-agents.md)’s call can become a task too. This needs a subagent that the main conversation started and that isn’t a [fork](../../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation). The subagent gets the result if the task ends within two minutes. For a longer task, expect Claude to pick up the result in the main conversation.
+In cloud sessions and chats that have tasks, a [subagent](../../09-Agents-Patterns/sub-agents.md)’s call can become a task too. This needs a subagent that the main conversation started and that isn’t a [fork](../../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation). The subagent gets the result if the task ends within two minutes. For a longer task, [the result](#mcp-task-results-in-the-cloud) goes to the main conversation.
 
 #### [](#mcp-task-questions-in-the-cloud)Answer an MCP task’s question in the cloud
 
@@ -43579,7 +43599,7 @@ To check on or stop a running MCP task, ask Claude in the cloud session or claud
 
 #### [](#mcp-task-results-in-the-cloud)Get an MCP task’s result in the cloud
 
-If a task’s result hasn’t arrived in a cloud session or chat, send a message so Claude Code checks the task again. You can leave while a task runs. When it completes or fails, Claude usually picks up the result unprompted, even in a session that stopped for inactivity. If Claude reports one of these problems with the task, take the step that matches its report:
+If a task’s result hasn’t arrived in a cloud session or chat, send a message so Claude Code checks the task again. You can leave while a task runs. When it completes or fails, Claude usually picks up the result unprompted, even in a session that stopped for inactivity. These are the next steps when Claude reports a problem with the task:
 
 - **The task was cancelled because it asked you a question**: you [can’t answer](#mcp-task-questions-in-the-cloud) in that session or chat, so start the task again from an interactive terminal session
 - **Tracking stopped after failed status checks**: the job can still be running, so ask Claude to check it again. If no result follows, ask Claude to find the outcome with the server’s other tools
@@ -43973,7 +43993,7 @@ When an OAuth server you already signed in to rejects your stored token with `40
 - **Your stored login has a refresh token**: it refreshes the token, reconnects, and retries the request once. The server is flagged in `/mcp` only if that retry also fails.
 - **Your stored login has no refresh token**: it connects once without the token. If the server answers, its tools work while you’re signed out, and the rejected token is deleted. If the server rejects that connection too, `/mcp` shows that the server needs authentication.
 
-In a `claude -p` or Agent SDK run on macOS, a request that Claude Code sent while it couldn’t read your stored token fails with a [stored-credentials error](../../02-Claude-Code-CLI/errors.md#couldnt-read-the-stored-credentials-for-mcp-server). When the server rejects the stored refresh token, Claude Code immediately shows a notice pointing at `/mcp`. Open `/mcp` and select **Re-authenticate** on the server to sign in again before the next tool call fails. A custom server that returns a `WWW-Authenticate` header pointing to its authorization server gets the same automatic discovery as any other remote server. Claude Code also shows a startup notice when one or more configured servers need authentication, so you don’t have to open `/mcp` to discover which servers need sign-in. The notice counts only servers you can sign in to from Claude Code. Before v2.1.218, it also counted [claude.ai connectors](#use-mcp-servers-from-claude-ai) that weren’t connected in claude.ai, which you can connect only from claude.ai settings. The notice announces each server once and leaves it out of the count at later launches until that server has connected and needs sign-in again. `/mcp` still lists every server that needs sign-in. A `claude -p` or Agent SDK run has no `/mcp` panel, so Claude Code can’t run the OAuth flow there. To use a server that needs authentication, complete the sign-in from an interactive session first: run `/mcp` in the session, or `claude mcp login <name>` in your shell. When a configured server needs authentication during a `claude -p` or Agent SDK run with [tool search](#scale-with-mcp-tool-search) enabled, Claude Code tells Claude that the server’s tools are unavailable until you authorize it. If you configured `headers.Authorization` for the server and the server rejects that header, Claude Code reports the connection as failed instead of falling back to OAuth. Check that the token is valid for the MCP endpoint, or remove the header to use the OAuth flow.
+To sign in again, run `/mcp`, select the server, and sign in from its menu. In a `claude -p` or Agent SDK run on macOS, a request that Claude Code sent while it couldn’t read your stored token fails with a [stored-credentials error](../../02-Claude-Code-CLI/errors.md#couldnt-read-the-stored-credentials-for-mcp-server). A custom server that returns a `WWW-Authenticate` header pointing to its authorization server gets the same automatic discovery as any other remote server. Claude Code also shows a startup notice when one or more configured servers need authentication, so you don’t have to open `/mcp` to discover which servers need sign-in. The notice counts only servers you can sign in to from Claude Code. Before v2.1.218, it also counted [claude.ai connectors](#use-mcp-servers-from-claude-ai) that weren’t connected in claude.ai, which you can connect only from claude.ai settings. The notice announces each server once and leaves it out of the count at later launches until that server has connected and needs sign-in again. `/mcp` still lists every server that needs sign-in. A `claude -p` or Agent SDK run has no `/mcp` panel, so Claude Code can’t run the OAuth flow there. To use a server that needs authentication, complete the sign-in from an interactive session first: run `/mcp` in the session, or `claude mcp login <name>` in your shell. When a configured server needs authentication during a `claude -p` or Agent SDK run with [tool search](#scale-with-mcp-tool-search) enabled, Claude Code tells Claude that the server’s tools are unavailable until you authorize it. If you configured `headers.Authorization` for the server and the server rejects that header, Claude Code reports the connection as failed instead of falling back to OAuth. Check that the token is valid for the MCP endpoint, or remove the header to use the OAuth flow.
 
 1
 
@@ -44476,7 +44496,7 @@ Claude Code applies [`disableClaudeAiConnectors`](../../02-Claude-Code-CLI/setti
 }
 ```
 
-This setting uses any-source-true semantics: `true` in any settings source takes precedence. A checked-in project `.claude/settings.json` can opt a repository out of the connectors Claude Code fetches itself, but a project-level `false` can’t re-enable connectors that a user- or policy-level `true` has disabled. Servers passed explicitly via `--mcp-config` are unaffected. You can also set the `ENABLE_CLAUDEAI_MCP_SERVERS` environment variable to `false`, which has the same effect for the current shell session:
+This setting uses any-source-true semantics: `true` in any settings source takes precedence, so a project-level `false` can’t re-enable connectors that a user- or policy-level `true` has disabled. Servers passed explicitly via `--mcp-config` are unaffected. You can also set the `ENABLE_CLAUDEAI_MCP_SERVERS` environment variable to `false`, which has the same effect for the current shell session:
 
 ```python
 ENABLE_CLAUDEAI_MCP_SERVERS=false claude
@@ -44493,7 +44513,7 @@ You can use Claude Code itself as an MCP server that other applications can conn
 claude mcp serve
 ```
 
-The command prints nothing when it starts. A stdio MCP server communicates over stdin and stdout, so a silent, blocked terminal means the server is running and waiting for a client to connect. You can use this in Claude Desktop by adding this configuration to claude_desktop_config.json:
+The command keeps running in your terminal while it waits for a client to connect over stdin and stdout. You can use this in Claude Desktop by adding this configuration to claude_desktop_config.json:
 
 ```python
 {
@@ -44646,7 +44666,7 @@ If you’re building an MCP server, you can mark a tool as requiring explicit ap
 }
 ```
 
-Some surfaces, such as [Remote Control](../../02-Claude-Code-CLI/remote-control.md) and applications built on the [Agent SDK](../../05-Agent-SDK/agent-sdk-overview.md), normally let you approve tool calls with one tap. For a tool marked with this annotation, Claude Code withholds the one-tap action and shows the tool’s full permission prompt instead, so approval still comes from a person answering the prompt rather than a tap. Claude Code withholds one-tap approval the same way for any permission request that only the terminal dialog can render in full, such as one that carries a safety warning or an always-allow option the remote surface can’t show. You answer that request in the terminal dialog rather than from Remote Control.
+Some surfaces, such as [Remote Control](../../02-Claude-Code-CLI/remote-control.md) and applications built on the [Agent SDK](../../05-Agent-SDK/agent-sdk-overview.md), normally let you approve tool calls with one tap. For a tool marked with this annotation, Claude Code withholds the one-tap action and shows the tool’s full permission prompt instead, so approval still comes from a person answering the prompt rather than a tap.
 
 ## [](#tool-calls-pending-when-a-connection-closes)Mark tools that are safe to call twice
 
@@ -44777,7 +44797,7 @@ Add the `allow` rule to user or managed settings. It works for servers you added
 Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For these connectors, a version loads only after it passes the scan:
 
 - Third-party [Directory](https://claude.ai/directory) connectors you add on claude.ai
-- Custom connectors, while your Enterprise organization keeps **Skill and plugin security scanning** on in [**Organization settings \> Plugins & skills \> Policy**](https://claude.ai/admin-settings/skills?tab=policy)
+- Custom connectors, while your Enterprise organization keeps the **Skill and plugin security scanning** setting on in [**Organization settings \> Plugins & skills \> Policy**](https://claude.ai/admin-settings/skills?tab=policy). In the newer layout, the setting is **Plugin security scanning** in **Organization settings \> Policy**
 
 Anthropic doesn’t scan skills from other connectors or servers, including Directory servers added with `claude mcp add`.
 
@@ -44808,7 +44828,7 @@ Each server shows up to 100 skills. [Scanned skills](#safety-of-mcp-skills) have
 
 To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 
-- **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on **Skills over MCP** in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on.
+- **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on. In the newer layout, the **Skills** setting is the **Plugins** setting in **Organization settings \> Policy**.
 - **Other servers**: set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `false` in [managed settings](../../13-Enterprise-Admin/managed-settings.md), in the highest-ranked [admin source](../../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) you use
 
 Turn skills on only if you trust your members’ servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](../../13-Enterprise-Admin/security.md#protect-against-prompt-injection).

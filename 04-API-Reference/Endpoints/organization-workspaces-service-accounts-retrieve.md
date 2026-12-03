@@ -2,7 +2,7 @@
 title: "Get Service Account Workspace Member - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:55Z"
+fetched_at: "2026-12-03T06:30:35Z"
 tags: ["api"]
 ---
 

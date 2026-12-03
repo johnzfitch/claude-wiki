@@ -86,7 +86,7 @@ Detailed documentation of Claude Mythos Preview.
 
 
 
-[Claude Sonnet 4.6 System Card](../../19-Reference/sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md)
+[Claude Sonnet 4.6 System Card](../../15-Claude-AI-Features/claude-sonnet-4-6-system-card.md)
 
 Detailed documentation of Claude Sonnet 4.6.
 
@@ -98,7 +98,7 @@ Detailed documentation of Claude Opus 4.6.
 
 
 
-[Claude Opus 4.5 System Card](../../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md)
+[Claude Opus 4.5 System Card](../../15-Claude-AI-Features/claude-opus-4-5-system-card.md)
 
 Detailed documentation of Claude Opus 4.5.
 

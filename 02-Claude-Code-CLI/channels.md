@@ -2,8 +2,8 @@
 title: "Push events into a running session with channels - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/channels"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:50Z"
-last_modified: "Tue, 01 Dec 2026 04:47:08 GMT"
+fetched_at: "2026-12-03T06:29:47Z"
+last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
 tags: ["claude-code", "enterprise", "search", "security"]
 ---
 
@@ -106,7 +106,7 @@ Back in Claude Code, run:
 /telegram:access pair <code>
 ```
 
-Then lock down access so only your account can send messages:
+Then lock down access so only your account can send direct messages:
 
 ```python
 /telegram:access policy allowlist
@@ -195,7 +195,7 @@ Back in Claude Code, run:
 /discord:access pair <code>
 ```
 
-Then lock down access so only your account can send messages:
+Then lock down access so only your account can send direct messages:
 
 ```python
 /discord:access policy allowlist

@@ -2,8 +2,8 @@
 title: "PR Steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:43Z"
-last_modified: "Wed, 25 Nov 2026 06:19:01 GMT"
+fetched_at: "2026-12-03T06:29:56Z"
+last_modified: "Thu, 03 Dec 2026 06:22:55 GMT"
 tags: ["claude-code"]
 ---
 
@@ -33,7 +33,7 @@ Copy pageCopy page
 
 PR Steward is an agent that works on your team’s open GitHub pull requests. It pushes commits to address review feedback, and attempts to fix failing checks and resolve merge conflicts. With it on, you can open a pull request and start your next change while PR Steward works on the failing checks, conflicts, and review comments that follow. It’s in public beta on Team and Enterprise plans.
 
-To turn on PR Steward, follow [Set up PR Steward](pr-steward-setup.md), which takes an Owner role in your Claude organization.
+To turn on PR Steward, follow [Set up PR Steward](pr-steward-setup.md), which requires an Owner role in your Claude organization.
 
 PR Steward picks up a problem on GitHub, works on it in a cloud session, and reports back on the pull request:
 
@@ -45,7 +45,7 @@ While PR Steward watches a pull request, it pushes commits and replies to commen
 
 ### [](#when-pr-steward-starts)When PR Steward starts
 
-In a repository where an Owner set PR Steward to **On**, it starts when you open a pull request, reopen one, or mark a draft as ready for review. It also starts at the next push to an open pull request that it hasn’t started on before. PR Steward skips drafts, pull requests from forks, pull requests that a bot opened, and authors without write access to the repository. An Owner can [change the repository’s setting](pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) so that PR Steward includes drafts, or normally starts only when someone asks it to.
+In a repository where an Owner set PR Steward to **On**, it starts when you open a pull request, reopen one, or mark a draft as ready for review. It also starts at the next push to an open pull request that it hasn’t started on before. PR Steward skips drafts, pull requests from forks, and pull requests opened by a bot or by someone without write access to the repository. An Owner can [change the repository’s setting](pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) so that PR Steward includes drafts, or normally starts only when someone asks it to.
 
 ### [](#what-pr-steward-fixes)What PR Steward fixes
 
@@ -79,7 +79,7 @@ PR Steward’s usage is billed by tokens to your organization’s [usage credits
 
 ## [](#next-steps)Next steps
 
-- [Set up PR Steward](pr-steward-setup.md), which takes an Owner
+- [Set up PR Steward](pr-steward-setup.md), which requires an Owner role
 - [Work with PR Steward](pr-steward-pull-requests.md) on your pull requests
 - [What PR Steward can access](pr-steward-security.md)
 - [Troubleshoot PR Steward](pr-steward-troubleshooting.md)

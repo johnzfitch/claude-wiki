@@ -2,8 +2,8 @@
 title: "Voice dictation - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/voice-dictation"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:30Z"
-last_modified: "Wed, 02 Dec 2026 05:40:45 GMT"
+fetched_at: "2026-12-03T06:30:12Z"
+last_modified: "Thu, 03 Dec 2026 06:26:14 GMT"
 tags: ["claude-code"]
 ---
 
@@ -125,7 +125,7 @@ To see what stopped the recording, find the part of the footer message that star
 
 ## [](#cancel-a-recording)Cancel a recording
 
-With no panel, question, or permission prompt open, press `Esc` or `Ctrl+C` to cancel a dictation instead of finalizing it. Claude Code stops the microphone, discards the transcript, and restores the prompt to what it held before the recording started. At the prompt, both keys also cancel while a finished recording’s transcript is still processing. A prompt you edited or submitted during processing stays as you left it. Neither key does anything else in the press that cancels: `Esc` doesn’t interrupt Claude’s response, and `Ctrl+C` doesn’t clear the prompt or count as the first of the [two presses that exit Claude Code](interactive-mode.md#general-controls).
+With no panel, question, or permission prompt open, press `Esc` or `Ctrl+C` to cancel a dictation instead of finalizing it. Claude Code stops the microphone, discards the transcript, and restores the prompt to what it held before the recording started. At the prompt, both keys also cancel while a finished recording’s transcript is still processing. A prompt you edited or submitted during recording or processing stays as you left it. Neither key does anything else in the press that cancels: `Esc` doesn’t interrupt Claude’s response, and `Ctrl+C` doesn’t clear the prompt or count as the first of the [two presses that exit Claude Code](interactive-mode.md#general-controls).
 
 ## [](#change-the-dictation-language)Change the dictation language
 

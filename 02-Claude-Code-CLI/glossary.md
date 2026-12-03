@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:24:35Z"
-last_modified: "Wed, 02 Dec 2026 05:07:12 GMT"
+fetched_at: "2026-12-03T06:28:28Z"
+last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -136,7 +136,7 @@ Learn more: [Eliminate prompts with auto mode](permission-modes.md#eliminate-pro
 
 ### [](#bare-mode)Bare mode
 
-With `--bare`, Claude Code starts without your hooks, skills, custom commands, subagents, installed plugins, MCP servers, auto memory, or CLAUDE.md, apart from skills in a directory you pass with `--add-dir`. Recommended for CI and scripted calls. Learn more: [Start faster with bare mode](headless.md#start-faster-with-bare-mode)
+With `--bare`, Claude Code starts without your hooks, skills, custom commands, subagents, MCP servers, auto memory, or CLAUDE.md, apart from skills in a directory you pass with `--add-dir`. Recommended for CI and scripted calls. Learn more: [Start faster with bare mode](headless.md#start-faster-with-bare-mode)
 
 ### [](#bundled-skills)Bundled skills
 
@@ -264,7 +264,7 @@ A bundle of skills, hooks, subagents, and MCP servers packaged as a single insta
 
 ### [](#project-trust)Project trust
 
-A dialog accepting a directory before Claude Code loads its configuration. Acceptance is saved per project directory, except your home directory, where trust is held for the current session only and the prompt reappears on each launch. Until you trust a directory, Claude Code holds back some of the content its repository supplies, such as project allow rules and marketplaces from `.claude/settings.json`. [What runs before you trust a folder](permissions.md#what-runs-before-you-trust-a-folder) lists each kind of content, including what a `-p` session runs without a dialog. Learn more: [The `.claude` directory](claude-directory.md)
+The approval you give a directory in the [workspace trust dialog](../13-Enterprise-Admin/security.md#additional-safeguards). Until you trust a directory, Claude Code holds back some of the content its repository supplies, such as project allow rules and marketplaces from `.claude/settings.json`. To see what Claude Code holds back, and what a `-p` session runs without the dialog, read [What runs before you trust a folder](permissions.md#what-runs-before-you-trust-a-folder). Learn more: [The `.claude` directory](claude-directory.md)
 
 ### [](#prompt-injection)Prompt injection
 

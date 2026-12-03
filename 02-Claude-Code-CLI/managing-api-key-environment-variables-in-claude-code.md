@@ -2,7 +2,7 @@
 title: "Manage API key environment variables in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12304248-managing-api-key-environment-variables-in-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:54Z"
+fetched_at: "2026-12-03T06:30:49Z"
 tags: ["api", "authentication", "claude-code"]
 ---
 

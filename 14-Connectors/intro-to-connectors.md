@@ -2,7 +2,7 @@
 title: "Getting started with connectors · Claude Academy"
 source_url: "https://support.claude.com/en/articles/13123742-intro-to-connectors"
 category: "14-Connectors"
-fetched_at: "2026-12-02T06:25:56Z"
+fetched_at: "2026-12-03T06:30:54Z"
 tags: ["connectors"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Update User - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/users/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:25:19Z"
+fetched_at: "2026-12-03T06:30:31Z"
 tags: ["api"]
 ---
 

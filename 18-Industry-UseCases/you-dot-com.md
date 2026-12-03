@@ -2,7 +2,7 @@
 title: "You.com Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/you-dot-com"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-02T06:27:07Z"
+fetched_at: "2026-12-03T06:29:56Z"
 tags: ["api", "case-studies", "search"]
 ---
 
