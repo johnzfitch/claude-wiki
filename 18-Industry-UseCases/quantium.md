@@ -2,7 +2,7 @@
 title: "Quantium Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/quantium"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:43Z"
+fetched_at: "2026-12-04T06:22:58Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -85,21 +85,6 @@ The results have already started to transform how teams across Quantium work:
 Quantium’s approach pairs talented people with sophisticated AI tools and technologies – creating an environment where data scientists and analysts can tackle increasingly complex client challenges. By pairing Claude’s capabilities with decades of expertise in AI and analytics, Quantium is setting new standards for what businesses can achieve in the age of AI.
 
 “Claude has fundamentally changed how we approach complex problems,” says Driussi. “The combination of our deep analytical expertise with powerful AI capabilities lets us tackle more ambitious challenges. Our teams can explore solutions in ways that weren’t feasible before. We’re now taking these practical insights to our enterprise clients globally, helping them move beyond AI experimentation to create genuine competitive advantage that will determine which businesses thrive in the coming decade.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

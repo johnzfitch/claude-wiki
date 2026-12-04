@@ -21098,7 +21098,7 @@ Programmatically query your organization's API rate limits with the Rate Limits 
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 </Tip>
 
-The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Limits](../Other/settings-profile.md) page in the Claude Console.
+The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Limits](../Other/spending-rate-limits.md) page in the Claude Console.
 
 Use this API to:
 
@@ -25993,7 +25993,7 @@ The minimum accepted `task_budget.total` is **20,000 tokens** on every model tha
 | Claude Sonnet 4.6 | Not supported                               |
 | Claude Haiku 4.5  | Not supported                               |
 
-Task budgets are not supported on [Claude Code](../../01-Getting-Started/overview.md) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](#feature-support).
+Task budgets are not supported on [Claude Code](../../02-Claude-Code-CLI/code-home.md) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](#feature-support).
 
 ## Next steps
 
@@ -29281,7 +29281,7 @@ Programmatically access your organization's API usage and cost data with the Usa
 
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 
-The Usage & Cost Admin API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to the information available in the [Usage](../Other/platform-claude-com-playground.md) and [Cost](../Other/settings-profile.md) pages of the Claude Console.
+The Usage & Cost Admin API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to the information available in the [Usage](../Other/platform-claude-com-playground.md) and [Cost](../Other/spending-rate-limits.md) pages of the Claude Console.
 
 This API enables you to better monitor, analyze, and optimize your Claude implementations:
 

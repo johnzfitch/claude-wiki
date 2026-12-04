@@ -89,7 +89,7 @@ Look up spans and their attributes.
 
 [TABLE]
 
-For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry).
+For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md).
 
 ## Send traces to a partner platform
 

@@ -2,7 +2,7 @@
 title: "Claude for life science teams | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/life-sciences"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:57Z"
+fetched_at: "2026-12-04T06:21:11Z"
 tags: ["case-studies", "search"]
 ---
 

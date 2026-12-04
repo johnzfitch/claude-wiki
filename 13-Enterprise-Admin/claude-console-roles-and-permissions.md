@@ -2,7 +2,7 @@
 title: "Claude Console roles and permissions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10186004-claude-console-roles-and-permissions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:30:41Z"
+fetched_at: "2026-12-04T06:21:43Z"
 tags: ["enterprise"]
 ---
 
@@ -23,7 +23,7 @@ The Claude Console uses a role-based access system with five organization roles:
 
 ### Claude Code User
 
-- Can use the playground and **[Claude Code](../01-Getting-Started/overview.md)**
+- Can use the playground and **[Claude Code](../02-Claude-Code-CLI/code-home.md)**
 
 - Can access Claude Code workspace in your org
 

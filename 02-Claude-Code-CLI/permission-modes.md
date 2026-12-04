@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:30:02Z"
-last_modified: "Thu, 03 Dec 2026 06:23:41 GMT"
+fetched_at: "2026-12-04T06:21:24Z"
+last_modified: "Fri, 04 Dec 2026 04:44:55 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -240,7 +240,7 @@ claude --permission-mode plan
 | UI label           | Mode                |
 |:-------------------|:--------------------|
 | Manual             | `default`           |
-| Edit automatically | `acceptEdits`       |
+| Accept edits       | `acceptEdits`       |
 | Plan               | `plan`              |
 | Auto               | `auto`              |
 | Bypass permissions | `bypassPermissions` |
@@ -248,7 +248,7 @@ claude --permission-mode plan
 **As a default**: to pin the permission mode conversations start in, set `claudeCode.initialPermissionMode` in your VS Code user settings to `default`, `manual`, `acceptEdits`, `plan`, or `bypassPermissions`. The setting doesn’t accept `auto`; to start in Auto, leave it unset and pick **Auto** from the mode indicator once, as item 2 below describes. The extension starts each new conversation in the first of these that applies:
 
 1.  `claudeCode.initialPermissionMode`
-2.  The mode you last picked from the mode indicator, if it was Manual, Edit automatically, or Auto. Picking Plan or Bypass permissions applies to that conversation only
+2.  The mode you last picked from the mode indicator, if it was Manual, Accept edits, or Auto. Picking Plan or Bypass permissions applies to that conversation only
 3.  `permissions.defaultMode` from [managed settings](../13-Enterprise-Admin/managed-settings.md) or `~/.claude/settings.json`
 4.  The [built-in default](#which-mode-a-session-starts-in) for your plan, provider, and organization settings
 

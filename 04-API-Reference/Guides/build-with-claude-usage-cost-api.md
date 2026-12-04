@@ -76,7 +76,7 @@ Programmatically access your organization's API usage and cost data with the Usa
 
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 
-The Usage & Cost Admin API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to the information available in the [Usage](../Other/platform-claude-com-playground.md) and [Cost](../Other/settings-profile.md) pages of the Claude Console.
+The Usage & Cost Admin API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to the information available in the [Usage](../Other/platform-claude-com-playground.md) and [Cost](../Other/spending-rate-limits.md) pages of the Claude Console.
 
 This API enables you to better monitor, analyze, and optimize your Claude implementations:
 

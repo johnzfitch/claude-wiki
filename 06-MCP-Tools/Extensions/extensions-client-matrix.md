@@ -2,8 +2,8 @@
 title: "Extension Support Matrix - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/extensions/client-matrix"
 category: "06-MCP-Tools/Extensions"
-fetched_at: "2026-12-03T06:30:02Z"
-last_modified: "Thu, 03 Dec 2026 03:38:19 GMT"
+fetched_at: "2026-12-04T06:21:18Z"
+last_modified: "Fri, 04 Dec 2026 05:01:52 GMT"
 tags: ["cli", "mcp", "mcp-extensions"]
 ---
 
@@ -79,6 +79,7 @@ Platforms that manage or route connections between MCP clients and servers.
 | Client | [MCP Apps](extensions-apps-overview.md) | [Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
 |----|:--:|:--:|:--:|:--:|:--:|:--:|
 | [Archestra.AI](https://www.archestra.ai/) |  |  |  |  |  |  |
+| [agentgateway](https://agentgateway.dev/) |  |  |  |  |  |  |
 
 An Events entry that names delivery modes means the client supports only those modes out of poll, push and webhook. Clients marked with a check support all three. Most of these implementations predate SEP-3415 reaching Final and track the draft specification.
 

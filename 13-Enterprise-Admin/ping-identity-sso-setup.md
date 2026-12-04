@@ -2,7 +2,7 @@
 title: "Ping Identity SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917902-ping-identity-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:31:00Z"
+fetched_at: "2026-12-04T06:22:02Z"
 tags: ["enterprise"]
 ---
 
@@ -55,7 +55,7 @@ Start the SSO setup flow there and keep it open alongside your Ping admin consol
 
 ### Step 3 — Enable SCIM provisioning
 
-**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)**.
+**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**.
 
 1.  In the application settings, go to the **Provisioning** tab.
 

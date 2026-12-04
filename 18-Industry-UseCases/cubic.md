@@ -2,7 +2,7 @@
 title: "Cubic Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cubic"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:31Z"
+fetched_at: "2026-12-04T06:23:05Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -77,21 +77,6 @@ For developers, cubic eliminates the mental overhead that traditionally slowed c
 As AI transforms software development, cubic expects fundamental changes in how teams work together. The traditional boundaries between writing and reviewing code will blur as AI changes development workflows. AI is also enabling more people to write code, including non-developers, which increases the need for effective code review tools.
 
 cubic sees enormous opportunity ahead as AI capabilities grow. The company believes that even as AI becomes more sophisticated, code review will remain essential because software development requires collaboration and shared understanding across teams. As AI writes increasingly sophisticated code, cubic and Claude will continue building tools that help human teams understand, improve, and ship that code with confidence.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

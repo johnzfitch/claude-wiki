@@ -2,13 +2,11 @@
 title: "Log in to your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-03T06:30:55Z"
+fetched_at: "2026-12-04T06:22:11Z"
 tags: ["account"]
 ---
 
 # Log in to your Claude account
-
-Updated today
 
 
 When you open Claude on a web browser ([claude.ai](https://claude.ai)), the desktop app, or a mobile app, you will see two different options for logging in to your Claude account.

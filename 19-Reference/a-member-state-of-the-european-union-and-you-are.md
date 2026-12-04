@@ -2,7 +2,7 @@
 title: "a member state of the European Union, and you are:"
 source_url: "https://www-cdn.anthropic.com/74ee25a84fd2f6c97450872b9fe0b4f760d7e478.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:26:41Z"
+fetched_at: "2026-12-04T06:21:32Z"
 tags: ["news-research"]
 ---
 

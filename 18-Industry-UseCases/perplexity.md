@@ -2,7 +2,7 @@
 title: "Perplexity Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/perplexity"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:42Z"
+fetched_at: "2026-12-04T06:23:18Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -62,6 +62,21 @@ Looking ahead, Perplexity will continue to work with Anthropic to push the bound
 
 “We want to serve the best AI and make sure that we give such a good experience to our users that they feel like they can’t get it anywhere else,” says Heydari. “We’re excited to work with Anthropic to further customize the Claude 3 models to behave in ways that are tailored specifically to our service. There is immense potential in using Claude as a base model so that we can serve our users in the best possible way.”
 
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

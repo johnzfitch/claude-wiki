@@ -231,11 +231,11 @@ In other contexts, finding clever paths around intended constraints could count 
 
 ## A step forward on safety
 
-As we state in our [system card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md), Claude Opus 4.5 is the most robustly aligned model we have released to date and, we suspect, the best-aligned frontier model by any developer. It continues our trend towards safer and more secure models:
+As we state in our [system card](replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md), Claude Opus 4.5 is the most robustly aligned model we have released to date and, we suspect, the best-aligned frontier model by any developer. It continues our trend towards safer and more secure models:
 
 Our customers often use Claude for critical tasks. They want to be assured that, in the face of malicious attacks by hackers and cybercriminals, Claude has the training and the “street smarts” to avoid trouble. With Opus 4.5, we’ve made substantial progress in robustness against prompt injection attacks, which smuggle in deceptive instructions to fool the model into harmful behavior. Opus 4.5 is harder to trick with prompt injection than any other frontier model in the industry:
 
-You can find a detailed description of all our capability and safety evaluations in the [Claude Opus 4.5 system card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md).
+You can find a detailed description of all our capability and safety evaluations in the [Claude Opus 4.5 system card](replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md).
 
 ## New on the Claude Developer Platform
 
@@ -267,13 +267,13 @@ For Claude and Claude Code users with access to Opus 4.5, we’ve removed Opus-s
 
 02We improved the hosting environment to reduce infrastructure failures. This change improved Gemini 3 to 56.7% and GPT-5.1 to 48.6% from the values reported by their developers, using the Terminus-2 harness.[](#footnote-ref-2)
 
-03Note that these evaluations were run on an in-progress upgrade to [Petri](petri-open-source-auditing.md), our open-source, automated evaluation tool. They were run on an earlier snapshot of Claude Opus 4.5. Evaluations of the final production model show a very similar pattern of results when compared to other Claude models, and are described in detail in the [Claude Opus 4.5 system card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md).
+03Note that these evaluations were run on an in-progress upgrade to [Petri](petri-open-source-auditing.md), our open-source, automated evaluation tool. They were run on an earlier snapshot of Claude Opus 4.5. Evaluations of the final production model show a very similar pattern of results when compared to other Claude models, and are described in detail in the [Claude Opus 4.5 system card](replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md).
 
 04A fetch-enabled version of [BrowseComp-Plus](https://arxiv.org/abs/2508.06600). Specifically, the improvement was from 70.48% without using the combination of techniques to 85.30% using it.[](#footnote-ref-4)
 
 **Methodology**
 
-All evals were run with a 64K thinking budget, interleaved scratchpads, 200K context window, default effort (high), default sampling settings (temperature, top_p), and averaged over 5 independent trials. Exceptions: SWE-bench Verified (no thinking budget) and Terminal Bench (128K thinking budget). Please see the [Claude Opus 4.5 system card](../15-Claude-AI-Features/claude-opus-4-5-system-card.md) for full details.
+All evals were run with a 64K thinking budget, interleaved scratchpads, 200K context window, default effort (high), default sampling settings (temperature, top_p), and averaged over 5 independent trials. Exceptions: SWE-bench Verified (no thinking budget) and Terminal Bench (128K thinking budget). Please see the [Claude Opus 4.5 system card](replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md) for full details.
 
 [^1]:
 

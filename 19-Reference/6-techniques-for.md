@@ -2,7 +2,7 @@
 title: "6 Techniques for"
 source_url: "https://www-cdn.anthropic.com/62df988c101af71291b06843b63d39bbd600bed8.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:26:24Z"
+fetched_at: "2026-12-04T06:22:44Z"
 tags: ["news-research"]
 ---
 

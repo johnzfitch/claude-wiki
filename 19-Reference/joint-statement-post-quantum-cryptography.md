@@ -2,7 +2,7 @@
 title: "Joint statement on transition to post-quantum cryptography \\ Anthropic"
 source_url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
 category: "19-Reference"
-fetched_at: "2026-12-03T06:31:23Z"
+fetched_at: "2026-12-04T06:22:53Z"
 tags: ["news-research"]
 ---
 
@@ -30,6 +30,6 @@ Related articles
 
 [View more](https://www.anthropic.com/search?topic=cybersecurity)
 
-*A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle*:
+*A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle*:
 
 We strongly support the [guidance issued](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.

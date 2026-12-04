@@ -2,7 +2,7 @@
 title: "Microsoft Entra ID SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917829-microsoft-entra-id-sso-scim-email-mismatch"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:31:00Z"
+fetched_at: "2026-12-04T06:22:01Z"
 tags: ["enterprise"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["enterprise"]
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. In Microsoft Entra ID, SCIM provisioning and SSO authentication are configured in *separate places* and can pull email from different user attributes—causing a mismatch that blocks access. This guide walks through how to identify the problem, fix the attribute mapping, and clean up any side effects.
 
-**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply — see **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)** for what's available on each plan.
+**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply — see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)** for what's available on each plan.
 
 ------------------------------------------------------------------------
 

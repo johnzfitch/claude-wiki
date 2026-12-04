@@ -2,7 +2,7 @@
 title: "Jane Street Capital Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jane-street-capital"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:29:44Z"
+fetched_at: "2026-12-04T06:23:12Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -32,13 +32,13 @@ Jane Street has watched model capability climb quickly on its internal evaluatio
 ## Related stories
 
 
+### MVB Bank gives its teams 87,000 hours back with Claude
+
+
+### How Capitec uses Claude to safely serve 26 million bank clients
+
+
+### etoro rebuilds its apps, agents, and brand with Claude
+
+
 ### Transforming e-commerce in Latin America
-
-
-### Scaling AI for over 12K employees
-
-
-### How Qonto delegates financial admin for small businesses with Claude on Amazon Bedrock
-
-
-### Pictet turns weeks of work into hours with Claude Code

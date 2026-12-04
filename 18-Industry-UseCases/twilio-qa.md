@@ -2,7 +2,7 @@
 title: "Twilio Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/twilio-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:48Z"
+fetched_at: "2026-12-04T06:23:26Z"
 tags: ["case-studies", "claude-code", "mcp", "prompting"]
 ---
 
@@ -128,7 +128,7 @@ Skills
 
 Get consistent results on specialized tasks. Skills package your expertise so Claude delivers expert-level output every time.
 
-[Read more](https://www.claude.com/skills)
+[Read more](../08-Plugins-Skills/claude-com-skills.md)
 
 ## Related stories
 

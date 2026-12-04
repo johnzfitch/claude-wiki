@@ -2,7 +2,7 @@
 title: "EvenUp Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/evenup"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:34Z"
+fetched_at: "2026-12-04T06:23:07Z"
 tags: ["case-studies"]
 ---
 
@@ -95,7 +95,25 @@ The change reads differently from inside a firm. “I’ve been doing medical bi
 
 That relief is what EvenUp wants to build on. Yamangil’s advice to anyone building AI for a specialized industry hasn’t changed: “Spend your expensive model where you can’t verify cheaply,” he said. “The case doesn’t end when the demand goes out, and neither does the opportunity to save a firm time on it.”
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
 
 
 ### Spellbook runs 530,000 contract reviews a month with Claude
@@ -105,6 +123,3 @@ That relief is what EvenUp wants to build on. Yamangil’s advice to anyone buil
 
 
 ### GC AI powers legal workflows for 1,500 companies, saving lawyers 14 hours a week with Claude
-
-
-### Thomson Reuters CTO on piloting Cowork with Claude Enterprise

@@ -76,7 +76,7 @@ The Messages API and Agent SDK runtimes run against the Claude API, [Amazon Bedr
 
 ## Build your own with the Claude Code plugin
 
-The blueprint ships with a [Claude Code](../../01-Getting-Started/overview.md) plugin that reads the cloned repository as its reference and builds an agent against your own systems. Its four commands cover the path from nothing to a tested agent:
+The blueprint ships with a [Claude Code](../../02-Claude-Code-CLI/code-home.md) plugin that reads the cloned repository as its reference and builds an agent against your own systems. Its four commands cover the path from nothing to a tested agent:
 
 | Command | What it does |
 |----|----|

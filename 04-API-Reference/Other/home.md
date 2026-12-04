@@ -224,6 +224,6 @@ Latest features and updates.
 
 
 
-[Claude Code](../../01-Getting-Started/overview.md)
+[Claude Code](../../02-Claude-Code-CLI/code-home.md)
 
 An agentic coding assistant in your terminal.

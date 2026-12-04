@@ -2,7 +2,7 @@
 title: "JetBrains Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jetbrains"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:37Z"
+fetched_at: "2026-12-04T06:22:01Z"
 tags: ["agents", "api", "bedrock", "case-studies"]
 ---
 
@@ -96,21 +96,6 @@ Integrated into JetBrains IDEs, Junie makes coding agents the reality for millio
 JetBrains sees autonomous coding agents as a new AI tool that complements traditional IDE and can increase end-to-end developer productivity. “We believe coding agents will open two doors,” says Zakonov. “First, they multiply development speed and improve code quality. Second, they make coding more pleasant and fun by helping developers find better creative solutions.”
 
 Through their collaboration with Anthropic and AWS, JetBrains continues their mission of making development more productive and enjoyable. By deploying Claude within both their IDE features and their groundbreaking Junie agent, JetBrains is helping shape a future where AI and human creativity combine to transform how software is built.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

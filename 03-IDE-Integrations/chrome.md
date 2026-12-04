@@ -2,8 +2,8 @@
 title: "Use Claude Code with Chrome - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-11-29T06:23:03Z"
-last_modified: "Sun, 29 Nov 2026 01:40:43 GMT"
+fetched_at: "2026-12-04T06:21:19Z"
+last_modified: "Fri, 04 Dec 2026 04:41:01 GMT"
 tags: ["claude-code", "cli", "ide"]
 ---
 
@@ -153,7 +153,7 @@ To let Claude act on a site, approve it when Claude Code asks. In [auto mode](..
 
 ### [](#permission-prompts-in-vs-code-sessions)Permission prompts in VS Code sessions
 
-In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel. In a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before browser actions on a site you haven’t allowed, in Manual, Edit automatically, Auto, and Bypass permissions modes. In Auto and Bypass permissions modes, this applies until you type `@browser` in that session.
+In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel. In a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before browser actions on a site you haven’t allowed, in Manual, Accept edits, Auto, and Bypass permissions modes. In Auto and Bypass permissions modes, this applies until you type `@browser` in that session.
 
 ### [](#browser-tools-in-plan-mode)Browser tools in plan mode
 
@@ -356,7 +356,7 @@ These are the most frequently encountered errors and how to resolve them:
 - [CLI reference](../02-Claude-Code-CLI/cli-reference.md): command-line flags including `--chrome`
 - [Common workflows](../02-Claude-Code-CLI/common-workflows.md): more ways to use Claude Code
 - [Data and privacy](../13-Enterprise-Admin/data-usage.md): how Claude Code handles your data
-- [Getting started with Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome): full documentation for the Chrome extension, including shortcuts, scheduling, and permissions
+- [Getting started with Claude in Chrome](../15-Claude-AI-Features/getting-started-with-claude-in-chrome.md): full documentation for the Chrome extension, including shortcuts, scheduling, and permissions
 
 
 Mobile

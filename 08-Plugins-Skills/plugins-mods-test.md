@@ -2,8 +2,8 @@
 title: "Test a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/test"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:56Z"
-last_modified: "Tue, 01 Dec 2026 06:24:41 GMT"
+fetched_at: "2026-12-04T06:21:16Z"
+last_modified: "Fri, 04 Dec 2026 06:12:12 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -16,6 +16,7 @@ Back to top
   - [Follow the test kit’s rules](#follow-the-test-kit%E2%80%99s-rules)
   - [Look up what a stub returns](#look-up-what-a-stub-returns)
   - [Check a result with expect](#check-a-result-with-expect)
+  - [Pass options to a test](#pass-options-to-a-test)
 - [Test a timer](#test-a-timer)
 - [Test a drawing](#test-a-drawing)
   - [Test a drawing after /clear](#test-a-drawing-after-clear)
@@ -198,7 +199,7 @@ The kit also exports ready-made mocks for the clock, the store, environment vari
 | `session.start` | `() => ({ cwd: '/work' })` |
 | `turn.start` | `($, e) => ({ turnId: e.turnId })` |
 | `tool.call` | `() => ({ result: '...' })` |
-| `turn.complete` | `() => ({ text: '' })`. Fire it with `$.turn.complete({ turnId, answer, durationMs, isAborted: false, usage: null })`. |
+| `turn.complete` | `() => ({ text: '' })`. Fire it with `$.turn.complete({ turnId: '...', reason: 'answer', answer: '...', durationMs: 0, isAborted: false })`. |
 | `prompt.submit` | `($, e) => ({ text: e.text })` |
 | `prompt.fill` | `() => ({ isFilled: true })` |
 | `$.prompt.read` | `() => ({ value: { text: '...', cursor: 0 } })` |
@@ -213,6 +214,25 @@ The kit also exports ready-made mocks for the clock, the store, environment vari
 ### [](#check-a-result-with-expect)Check a result with `expect`
 
 `expect` has its own set of assertions, such as `toEqual` and `toHaveLength`, which go after the value you’re checking, as in `expect(answer.text).toBe('ok')`. For the full list, search `claude-code/index.d.ts` in [the types for your build](plugins-mods-create.md#get-the-types-for-your-build) for `type Matchers`. Put `.not` before the assertion to check the opposite. To check what a promise settles with, put `.resolves` or `.rejects` right after `expect(...)` and `await` the line, as in `await expect(promise).rejects.toThrow()`. When an `expect` fails inside a stub or hook that you passed to `on` as a plain function rather than an async generator, the test fails. The engine skips that hook, and the failure output names it, such as `in the test's store.set hook`.
+
+### [](#pass-options-to-a-test)Pass options to a test
+
+To give a test more time or set your mod’s configuration, pass an object between the name and the body, as in `test(name, { timeoutMs, options }, body)`. The object takes these fields, plus the `plugins` array shown in [Test a policy mod](#test-a-mod-that-judges-other-mods):
+
+- **`timeoutMs`**: the test’s timeout in milliseconds, 5000 by default. A test that runs longer fails with an error such as `timed out after 5000 ms`.
+- **`options`**: the [`userConfig`](plugins-components.md#user-configuration) values for the mod under test. Your mod’s `register(on, options)` function receives them, with the manifest’s defaults filled in for values you omit.
+
+This test is for a mod whose manifest declares a `greeting` value in `userConfig` and whose `/hello` command replies with it. The test sets `greeting` to `yo`, sets a 10-second timeout, and checks the reply:
+
+```python
+import { expect, test } from 'claude-code/testing'
+
+test('greets with the configured word', { options: { greeting: 'yo' }, timeoutMs: 10000 }, async ($, on) => {
+  // The first call on $ loads your mod, so its register receives { greeting: 'yo' } plus the manifest's other defaults
+  const answer = await $.command.run({ command: 'hello', args: '' })
+  expect(answer.text).toBe('yo')
+})
+```
 
 ## [](#test-a-timer)Test a timer
 

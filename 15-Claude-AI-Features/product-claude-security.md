@@ -2,7 +2,8 @@
 title: "Claude Security | Fix vulnerabilities with AI cybersecurity"
 source_url: "https://www.claude.com/product/claude-security"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:31:54Z"
+fetched_at: "2026-12-04T06:22:16Z"
+last_modified: "Fri, 04 Dec 2026 06:19:50 GMT"
 tags: ["claude-ai", "security"]
 ---
 

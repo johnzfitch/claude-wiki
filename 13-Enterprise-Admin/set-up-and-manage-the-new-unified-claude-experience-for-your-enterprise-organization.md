@@ -2,7 +2,7 @@
 title: "Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:31:08Z"
+fetched_at: "2026-12-04T06:21:19Z"
 tags: ["enterprise"]
 ---
 
@@ -69,7 +69,7 @@ The new unified Claude experience isn't available yet for organizations that use
 
 This turns on the new unified Claude experience for members with the User, Admin, Owner or Primary Owner role. Members on a custom role get it only if their role also includes Chat and Cowork unified.
 
-Scheduled tasks and session history will continue working after the change. You don’t need to update or recreate anything. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
+Scheduled tasks and session history will continue working after the change. You don’t need to update or recreate anything. Scheduled tasks in the cloud may wait for approval or finish without tools on Needs approval. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
 
 ### If you haven't changed this setting
 

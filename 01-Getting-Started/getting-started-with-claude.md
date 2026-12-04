@@ -2,7 +2,7 @@
 title: "Get started with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114491-getting-started-with-claude"
 category: "01-Getting-Started"
-fetched_at: "2026-12-03T06:31:12Z"
+fetched_at: "2026-12-04T06:21:23Z"
 tags: ["getting-started"]
 ---
 
@@ -74,7 +74,7 @@ We also have several paid subscriptions that offer additional usage. For more in
 
 ### Can I import my conversation history from another AI provider?
 
-No, it's not possible to import conversation history from another AI provider into Claude at this time. However, Free, Pro, Max, and Ultra users can use the memory import feature to transfer memory from other AI providers into Claude. For more information, see **[Import and export your memory from Claude](../15-Claude-AI-Features/import-and-export-your-memory-from-claude.md)**.
+No, it's not possible to import conversation history from another AI provider into Claude at this time. However, Free, Pro, Max, and Ultra users can use the memory import feature to transfer memory from other AI providers into Claude. For more information, see **[Import and export your memory from Claude](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude)**.
 
 ------------------------------------------------------------------------
 

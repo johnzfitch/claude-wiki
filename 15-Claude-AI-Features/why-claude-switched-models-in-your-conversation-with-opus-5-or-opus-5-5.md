@@ -2,7 +2,7 @@
 title: "Why Claude switched models in your conversation with Opus 5 or Opus 5.5 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:31:05Z"
+fetched_at: "2026-12-04T06:22:03Z"
 tags: ["billing", "claude-ai"]
 ---
 

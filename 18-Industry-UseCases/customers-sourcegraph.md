@@ -2,7 +2,8 @@
 title: "Sourcegraph Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/sourcegraph"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:29:53Z"
+fetched_at: "2026-12-04T06:23:00Z"
+last_modified: "Fri, 04 Dec 2026 06:20:28 GMT"
 tags: ["api", "case-studies"]
 ---
 

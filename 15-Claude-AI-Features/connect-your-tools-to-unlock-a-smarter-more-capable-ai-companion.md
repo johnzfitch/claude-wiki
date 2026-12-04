@@ -2,7 +2,7 @@
 title: "Connect your tools to unlock a smarter, more capable AI companion · Claude Academy"
 source_url: "https://support.claude.com/en/articles/11817150-connect-your-tools-to-unlock-a-smarter-more-capable-ai-companion"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:30:46Z"
+fetched_at: "2026-12-04T06:21:00Z"
 tags: ["claude-ai", "connectors", "mcp"]
 ---
 

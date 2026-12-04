@@ -2,7 +2,7 @@
 title: "Replit Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/replit"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:44Z"
+fetched_at: "2026-12-04T06:22:58Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -94,21 +94,6 @@ The reach is global. One developer in India built their first applications entir
 For many of these users, opening Replit is the first time they’ve built software. “They see the magic for the first time,” Catasta said. “They don’t even feel that they’re writing code anymore. They’re just creating an idea they have in their mind and turning it into an application, or a website.”
 
 For Catasta, the work is personal. “When I was 16, I was focusing on becoming a good open-source developer,” he said. “I love the fact that I’m still working on something I was passionate about as a teenager, and I think this is going to be my life’s mission.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

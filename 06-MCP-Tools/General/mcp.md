@@ -2,8 +2,8 @@
 title: "Connect Claude Code to tools via MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-03T06:29:53Z"
-last_modified: "Thu, 03 Dec 2026 06:23:00 GMT"
+fetched_at: "2026-12-04T06:21:15Z"
+last_modified: "Fri, 04 Dec 2026 04:44:04 GMT"
 tags: ["claude-code", "desktop", "mcp", "prompting", "search", "skills"]
 ---
 
@@ -631,13 +631,13 @@ If the call still doesn’t become a task after these checks, use a terminal ses
 MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-claude-ai) that support them on [protocol revision 2026-07-28](#mcp-client-runtimes). Tool calls can become tasks in these places:
 
 - [Cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start yourself in Anthropic-hosted environments
-- New chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) on Pro, Max, Ultra, and Team plans
+- New chats in the [unified Claude experience](../../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md) on Pro, Max, Ultra, and Team plans
 
 Not every existing chat has tasks. If a tool that works only as a task fails in an existing chat on one of those plans, try a new chat. Only some accounts get MCP tasks in these other places:
 
 - New chats in the unified Claude experience on Free and Enterprise plans
 - The **Cowork** option, on accounts without the unified experience, where the message box offers a choice of **Chat** or **Cowork**
-- [Recurring work that you schedule](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork) from a chat or from Cowork
+- [Recurring work that you schedule](../../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md) from a chat or from Cowork
 
 You can’t turn MCP tasks on for your account in a setting. If a tool that works only as a task fails in one of those places, run it from a terminal session on a paid plan. In cloud sessions, servers from `.mcp.json` or a plugin get no tasks, so a tool that works only as a task returns the server’s error. Add a remote server as a connector instead. Expect calls without tasks in cases such as these, and run a tool that needs tasks from a terminal session:
 
@@ -706,7 +706,7 @@ settings.json
 
 ### [](#mcp-tasks-for-server-authors)MCP tasks for server authors
 
-If you build an MCP server, you can answer a long-running `tools/call` with a task. The [MCP tasks extension](../Extensions/extensions-tasks-overview.md) defines the messages you send. On a [protocol revision 2026-07-28](#mcp-client-runtimes) connection, each request carries Claude Code’s client capabilities at `params._meta["io.modelcontextprotocol/clientCapabilities"]`, with `"io.modelcontextprotocol/tasks": {}` under `extensions`. A `tools/call` request that [can’t become a task](#requirements-for-mcp-tasks) omits that extension.
+If you build an MCP server, you can answer a long-running `tools/call` with a task. The [MCP tasks extension](../Extensions/extensions-tasks-overview.md) defines the messages you send. On a [protocol revision 2026-07-28](#mcp-client-runtimes) connection, each request carries Claude Code’s client capabilities at `params._meta["io.modelcontextprotocol/clientCapabilities"]`, with `"io.modelcontextprotocol/tasks": {}` under `extensions`. A `tools/call` request that [can’t become a task](#requirements-for-mcp-tasks) omits that extension. For a tool whose `tools/list` entry names an [MCP App](https://claude.com/docs/connectors/building/mcp-apps/getting-started) view to all clients, calls from a claude.ai chat’s main conversation omit the extension too. To answer those calls, finish the work and return the tool’s output in the `tools/call` response.
 
 #### [](#answer-the-call-with-a-task)Answer the call with a task
 
@@ -728,13 +728,13 @@ Answer with a task only when the request carries the extension, or the call fail
 | Field | How Claude Code handles it |
 |----|----|
 | `resultType` | Set it to `"task"` to mark the reply as a task. Without it, Claude Code reads the reply as a plain result |
-| `taskId` | Required. At most 128 printable ASCII characters with no spaces, or Claude gets a tool error beginning `MCP server "<name>" returned a malformed task handle for tool "<tool>"`. Keep the ID answerable across connections, because after a resume Claude Code asks about it on a new connection |
+| `taskId` | Required. At most 1,024 printable ASCII characters with no spaces, or the call fails with a tool error beginning `MCP server "<name>" returned a malformed task handle for tool "<tool>"`. Keep the ID answerable across connections, because after a resume Claude Code asks about it on a new connection |
 | `status` | Required. One of `working`, `input_required`, `completed`, `failed`, or `cancelled`. Another value gives the `Unsupported result type` error |
 | `createdAt`, `lastUpdatedAt`, `ttlMs` | Required by the tasks extension, and `ttlMs` may be `null`. Claude Code doesn’t drop a task because its `ttlMs` has passed |
 | `pollIntervalMs` | Optional. Milliseconds between `tasks/get` requests, read again from each `tasks/get` response. Outside the cloud, Claude Code clamps the value to between 250 and 30000, and uses 2000 when the field is absent or `null`. For the cloud, see [Choose a time to live and a poll interval](#choose-a-time-to-live-and-a-poll-interval) |
 | `statusMessage` | Optional. `/tasks` shows the value from your latest `tasks/get` response, not this first one, and a response that omits the field clears it. A [status message from Claude Code](#status-messages-on-an-mcp-task) can take its place |
 
-Claude Code accepts a task answer that omits `createdAt`, `lastUpdatedAt`, or `ttlMs`, or that sets `pollIntervalMs` to `null`. Before v2.1.317, the call failed with the `Unsupported result type` error instead. To work with those versions too, send the three fields that the tasks extension requires, and send `pollIntervalMs` as a number or not at all. On an HTTP or claude.ai connector server, the task answer has to start within the [per-request timer](#time-limits-on-mcp-tool-calls), so accept the job and answer first, then do the work.
+Claude Code accepts a task answer that omits `createdAt`, `lastUpdatedAt`, or `ttlMs`, or that sets `pollIntervalMs` to `null`. Before v2.1.317, the call failed with the `Unsupported result type` error instead. To work with those versions too, send the three fields that the tasks extension requires, and send `pollIntervalMs` as a number or not at all. Before v2.1.332, the `taskId` limit was 128 characters. To work with those versions too, keep your IDs within 128. On an HTTP or claude.ai connector server, the task answer has to start within the [per-request timer](#time-limits-on-mcp-tool-calls), so accept the job and answer first, then do the work.
 
 #### [](#report-status-results-and-questions)Report status, results, and questions
 

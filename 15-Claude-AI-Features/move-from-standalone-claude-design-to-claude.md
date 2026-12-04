@@ -2,7 +2,7 @@
 title: "Move from standalone Claude Design to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:29:19Z"
+fetched_at: "2026-12-04T06:22:06Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -73,7 +73,7 @@ Owners can set your organization's default design system here. Open a design sys
 
 A moved design system keeps its files as they were, and you can't edit it yourself on its page yet. Its editors see a note at the top saying that it was moved and that they can ask Claude to make changes.
 
-Learn more about **[getting started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)**.
+Learn more about **[getting started with Claude Design](get-started-with-claude-design.md)**.
 
 ### If a design system can't move
 

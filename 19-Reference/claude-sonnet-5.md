@@ -151,7 +151,7 @@ We did not deliberately train Sonnet 5 on cybersecurity tasks. It can perform so
 
 Since Sonnet 5 is somewhat stronger than its predecessor on these tasks, we’ve launched it with cyber safeguards enabled by default. These [safeguards](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude)—which detect and block dangerous cyber usage in real time—are the same as those present in Claude Opus 4.7 and 4.8 (because we judged that the overall level of cybersecurity risk from Sonnet 5 was low, the safeguards are less strict than those launched with Fable 5, which block a much wider range of cybersecurity tasks).^([^1])
 
-Our full assessment of Sonnet 5 across many safety and capability evaluations is reported in the [Claude Sonnet 5 System Card](../15-Claude-AI-Features/claude-sonnet-5-system-card.md).
+Our full assessment of Sonnet 5 across many safety and capability evaluations is reported in the [Claude Sonnet 5 System Card](added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md).
 
 ## Availability and pricing
 
@@ -171,7 +171,7 @@ We have now updated the chart so that it matches the methodology that we used an
 
 02 Sonnet 5 is an upgrade to Sonnet 4.6, but it uses an updated tokenizer that changes how the model processes text to improve performance (this is similar to the tokenizer change we introduced with Claude Opus 4.7). The tradeoff is that the same input can map to more tokens: roughly 1.0–1.35× depending on the content type.[](#footnote-ref-2)
 
-03 On April 26, 2026, we raised Sonnet and Haiku rate limits at every usage tier and simplified to three tiers (Start, Build, and Scale) on the native Claude Platform. You can view your tier and current limits in the [Claude Console](../04-API-Reference/Other/settings-profile.md) or read the [documentation](../04-API-Reference/Endpoints/rate-limits.md) to learn more.[](#footnote-ref-3)
+03 On April 26, 2026, we raised Sonnet and Haiku rate limits at every usage tier and simplified to three tiers (Start, Build, and Scale) on the native Claude Platform. You can view your tier and current limits in the [Claude Console](../04-API-Reference/Other/spending-rate-limits.md) or read the [documentation](../04-API-Reference/Endpoints/rate-limits.md) to learn more.[](#footnote-ref-3)
 
 - **Humanity’s Last Exam:** We updated the grader model for Humanity’s Last Exam and have updated the Sonnet 4.6 score to 34.6% (no tools) and 46.8% (with tools). This is the reason the score differs from that reported in the [Sonnet 4.6 launch blog](claude-sonnet-4-6.md).
 - **OSWorld-Verified:** We made changes to how we run the OSWorld-Verified evaluation to more accurately reflect the model’s performance in the real world, and have updated the Sonnet 4.6 score to 78.5%. This is the reason the score differs from that reported in the [Sonnet 4.6 launch blog](claude-sonnet-4-6.md).

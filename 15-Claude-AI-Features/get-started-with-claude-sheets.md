@@ -2,7 +2,7 @@
 title: "Get started with Claude Sheets | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:29:20Z"
+fetched_at: "2026-12-04T06:22:27Z"
 tags: ["claude-ai"]
 ---
 
@@ -19,7 +19,7 @@ A sheet is an artifact that you and Claude edit in the same cells. Claude can ad
 
 When Claude changes a sheet, each edit is outlined as it lands, so you can see what changed. When other people are in the sheet, you all work in the same cells at the same time.
 
-Every sheet you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
+Every sheet you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**.
 
 ## How Claude Sheets differs from Claude for Excel
 
@@ -133,13 +133,13 @@ Sheets start private to you. To share one, open it and click "Share." People you
 
 ## Usage
 
-Claude Sheets counts toward your plan’s usage limits, like the rest of your work with Claude. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work-claude-help-center.md)**.
+Claude Sheets counts toward your plan’s usage limits, like the rest of your work with Claude. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753)**.
 
 ## Turn on Claude Sheets for your organization
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Turn Claude Sheets on or off in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. It’s on by default on Team plans and off by default on Enterprise plans. Artifacts must also be on for your organization. On Enterprise plans, once Claude Sheets is on, custom roles can limit it to specific groups. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Turn Claude Sheets on or off in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. It’s on by default on Team plans and off by default on Enterprise plans. Artifacts must also be on for your organization. On Enterprise plans, once Claude Sheets is on, custom roles can limit it to specific groups. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ## Current limitations
 

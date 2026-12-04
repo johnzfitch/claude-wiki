@@ -2,7 +2,7 @@
 title: "n8n Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/n8n"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:40Z"
+fetched_at: "2026-12-04T06:23:16Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -91,6 +91,21 @@ n8n is continuing to expand the AI Workflow Builder’s capabilities and deepen 
 
 “The AI Workflow Builder allows us to lower the bar to entry for users to start building with n8n,” van Oosten said, “but also allows more technical users to iterate faster on their ideas.”
 
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

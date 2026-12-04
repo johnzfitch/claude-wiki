@@ -2,7 +2,7 @@
 title: "Claude for K-12 Teachers | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/teachers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:57Z"
+fetched_at: "2026-12-04T06:23:36Z"
 tags: ["case-studies"]
 ---
 
@@ -155,7 +155,7 @@ Research anything without copying and pasting: Claude reads pages on the web in 
 
 Lesson planning and differentiation Skills are already built in. But you can further customize your own Skills — a rubric, your report-card format — and Claude follows it every time.
 
-[Learn more (opens in new tab)](https://www.claude.com/skills)
+[Learn more (opens in new tab)](../08-Plugins-Skills/claude-com-skills.md)
 
 How can I help?
 

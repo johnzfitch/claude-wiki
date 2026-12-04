@@ -2,7 +2,7 @@
 title: "Orange Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/orange"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:41Z"
+fetched_at: "2026-12-04T06:23:17Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -78,6 +78,21 @@ Yajima continues, “As an artist, it’s always exciting to see my work shared 
 Orange aims to use AI to break down language barriers in entertainment. They plan to make manga accessible to global readers while ensuring proper compensation for creators. They also plan to expand their use of Claude beyond manga to anime and other entertainment forms.
 
 Kuroda concludes, “We hope to continue being partners who engage in open communication while exploring how this new technology can enrich us creatively. We aspire to collaborate beyond the boundaries of countries like Japan and the United States, creating global value together.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

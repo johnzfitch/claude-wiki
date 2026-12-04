@@ -2,7 +2,8 @@
 title: "Claude in Chrome | Claude by Anthropic"
 source_url: "https://www.claude.com/claude-for-chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-03T06:28:16Z"
+fetched_at: "2026-12-04T06:21:27Z"
+last_modified: "Fri, 04 Dec 2026 06:15:47 GMT"
 tags: ["claude-code", "ide"]
 ---
 
@@ -90,7 +91,7 @@ Access internal tools, legacy portals, admin consoles, and invoice systems. Clau
 
 Your whole setup, in the side panel
 
-The [skills](https://claude.com/skills), [plugins](../08-Plugins-Skills/claude-com-plugins.md), and [connectors](../04-API-Reference/Other/partners-mcp.md) you've already built are available in your side panel session, with nothing to set up in the browser.
+The [skills](../08-Plugins-Skills/claude-com-skills.md), [plugins](../08-Plugins-Skills/claude-com-plugins.md), and [connectors](../04-API-Reference/Other/partners-mcp.md) you've already built are available in your side panel session, with nothing to set up in the browser.
 
 ### Your session follows you
 
@@ -182,7 +183,7 @@ Guide
 
 Claude in Chrome Permissions Guide
 
-[Read more (opens in new tab)](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)
+[Read more (opens in new tab)](../15-Claude-AI-Features/claude-for-chrome-permissions-guide.md)
 
 1 of 3
 
@@ -208,7 +209,7 @@ Guide
 
 Claude in Chrome Permissions Guide
 
-[Read more (opens in new tab)](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)
+[Read more (opens in new tab)](../15-Claude-AI-Features/claude-for-chrome-permissions-guide.md)
 
 Start on the page you’re already on
 

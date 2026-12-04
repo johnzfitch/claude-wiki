@@ -2,8 +2,8 @@
 title: "Run prompts on a schedule - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:24:41Z"
-last_modified: "Wed, 02 Dec 2026 05:07:12 GMT"
+fetched_at: "2026-12-04T06:21:35Z"
+last_modified: "Fri, 04 Dec 2026 04:40:49 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -207,7 +207,7 @@ Unless it runs every five minutes, a recurring task starts each run late by up t
 - **Unevenly spaced runs**: a task with uneven gaps, such as one scheduled for `:00` and `:15` each hour, can run a different number of minutes late at each.
 - **Every five minutes**: a task written `*/5 * * * *` isn’t delayed. A run exactly five minutes after the last one would start after a five-minute [prompt cache](prompt-caching.md#which-ttl-each-request-gets) had expired, so each run starts 15 seconds sooner.
 
-Find your schedule in the first column of this table to see when each of its runs starts.
+The following table shows when each run starts for common schedules.
 
 | Schedule | When each run starts |
 |:---|:---|

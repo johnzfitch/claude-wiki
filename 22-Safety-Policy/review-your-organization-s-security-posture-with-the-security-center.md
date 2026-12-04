@@ -2,7 +2,7 @@
 title: "Review your organization's security posture with the security center | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18246629-review-your-organization-s-security-posture-with-the-security-center"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-03T06:31:10Z"
+fetched_at: "2026-12-04T06:22:27Z"
 tags: ["safety", "security"]
 ---
 

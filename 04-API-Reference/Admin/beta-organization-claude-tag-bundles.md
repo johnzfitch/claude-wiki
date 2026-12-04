@@ -2,7 +2,7 @@
 title: "Bundles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-24T06:31:52Z"
+fetched_at: "2026-12-04T06:21:24Z"
 tags: ["api"]
 ---
 

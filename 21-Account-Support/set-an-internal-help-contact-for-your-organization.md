@@ -2,7 +2,7 @@
 title: "Set an internal help contact for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18559929-set-an-internal-help-contact-for-your-organization"
 category: "21-Account-Support"
-fetched_at: "2026-12-03T06:31:12Z"
+fetched_at: "2026-12-04T06:22:16Z"
 tags: ["account"]
 ---
 
@@ -13,7 +13,7 @@ Available on Team and Enterprise plans, and configurable by Primary Owners and O
 
 An internal help contact is the person or team inside your organization that members contact about access, seats, and features your organization manages. When you set one, members see it in **[Settings \> Account](https://claude.ai/settings/account)** in place of your Primary Owner's name and email.
 
-**Note:** Setting a help contact doesn't change who your Primary Owner is, or anyone's role or permissions. It's also separate from support contacts, which control who can reach Anthropic's human support team on Enterprise plans. See **[Designate support contacts for human support](designate-support-contacts-for-human-support.md)**.
+**Note:** Setting a help contact doesn't change who your Primary Owner is, or anyone's role or permissions. It's also separate from support contacts, which control who can reach Anthropic's human support team on Enterprise plans. See **[Designate support contacts for human support](https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support)**.
 
 ## Set a help contact
 

@@ -153,7 +153,7 @@ The system prompt Claude Sonnet 4.5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md)
+[System card](../19-Reference/updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md)
 
 Safety evaluations and deployment decisions for Claude Sonnet 4.5.
 

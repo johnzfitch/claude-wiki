@@ -2,7 +2,7 @@
 title: "Claude for nonprofits partnership success guide for admins · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923668-claude-for-nonprofits-partnership-success-guide-for-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:30:53Z"
+fetched_at: "2026-12-04T06:21:53Z"
 tags: ["enterprise"]
 ---
 
@@ -73,7 +73,7 @@ The framework below is flexible and self-paced. Move through the phases at whate
 #### Key resources
 
 - [Use case library(opens in new tab)](https://support.claude.com/all?kind=use-case)
-- [View usage analytics for Team and Enterprise plans(opens in new tab)](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)
+- [View usage analytics for Team and Enterprise plans(opens in new tab)](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
 - [MCP connector directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md)
 
 #### Recommended actions

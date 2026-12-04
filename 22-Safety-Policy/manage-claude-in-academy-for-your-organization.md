@@ -2,7 +2,7 @@
 title: "Manage Claude in Academy for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18692342-manage-claude-in-academy-for-your-organization"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-03T06:29:22Z"
+fetched_at: "2026-12-04T06:22:29Z"
 tags: ["safety"]
 ---
 
@@ -79,7 +79,7 @@ On Free, Pro, and Max plans, you can use Claude in Claude Academy without an adm
 
 There's no separate charge for Claude in Academy, and it doesn't add or use up seats. A question asked in Claude Academy counts toward that user's normal Claude usage, the same as a chat message. On usage-based Enterprise plans, questions are billed as usage, the same as chat.
 
-On Team and seat-based Enterprise plans, your existing monthly spend limits apply if your organization has usage credits turned on. Learn more about **[managing usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans)**.
+On Team and seat-based Enterprise plans, your existing monthly spend limits apply if your organization has usage credits turned on. Learn more about **[managing usage credits for Team and seat-based Enterprise plans](../17-Billing-Plans/manage-usage-credits-for-team-and-seat-based-enterprise-plans.md)**.
 
 ## Data and privacy
 

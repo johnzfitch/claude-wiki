@@ -2,7 +2,7 @@
 title: "Models overview - Claude Platform Docs"
 source_url: "https://support.claude.com/en/articles/8606395-how-large-is-the-claude-api-s-context-window"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:29:24Z"
+fetched_at: "2026-12-04T06:22:32Z"
 tags: ["api", "prompting"]
 ---
 
@@ -64,9 +64,9 @@ Whether you’re a developer looking to integrate Claude into your applications 
 
 
 
-[Intro to Claude](https://support.claude.com/docs/en/intro)
+[Start building with Claude](https://support.claude.com/docs/en/home)
 
-Explore Claude’s capabilities and development flow.
+Choose a model, pick how you build, and install an SDK.
 
 
 

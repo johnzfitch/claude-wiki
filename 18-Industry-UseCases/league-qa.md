@@ -2,7 +2,7 @@
 title: "League Q&A | Claude Enterprise | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/league-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:38Z"
+fetched_at: "2026-12-04T06:23:13Z"
 tags: ["agents", "case-studies", "enterprise", "evaluation"]
 ---
 
@@ -77,6 +77,21 @@ Claude helps healthcare organizations move faster without sacrificing accuracy, 
 ## Anthropic: How do you square all of that speed with healthcare’s regulators, and where does it go from here?
 
 **Galperin:** Security is the first question on everything we do, and Anthropic clearly treats it the same way. The controls reflect that: we can tier model access, manage which connectors are available and to whom, and set the boundaries we need. Claude Security itself has been excellent. The spend and usage transparency is the best we have seen in this market. Most importantly, Anthropic already understands what it takes to operate in a regulated industry, and that shows up in how they build. What it adds up to is that our whole R&D process now runs on what we call bets: a small team takes two or three weeks to build out an ambitious idea we would previously have ruled out as taking too long, and comes back with a working prototype we can put in front of the market. The cycle is insanely fast, and our ability to experiment and execute on those bets is phenomenal.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

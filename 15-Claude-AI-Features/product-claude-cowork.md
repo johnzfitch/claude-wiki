@@ -889,7 +889,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+  [Customer stories](../18-Industry-UseCases/customers.md)
   Customer stories
 
 - Engineering at Anthropic

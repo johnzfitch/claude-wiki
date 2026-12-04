@@ -2,7 +2,7 @@
 title: "Harvey Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/harvey"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:35Z"
+fetched_at: "2026-12-04T06:21:59Z"
 tags: ["api", "case-studies", "enterprise", "security"]
 ---
 
@@ -75,22 +75,10 @@ With the addition of Claude to Harvey’s platform, legal teams can tackle their
 
 Looking ahead, Harvey plans to expand Claude’s role in areas where deep reasoning matters most. They’re particularly excited about the growing interplay between models and agents, especially as they’re manifested in products like Workflows. “This ecosystem of models and their instruction-following capabilities become really important as we innovate,” said Grupen. “We’re optimistic about how we can evolve and grow together.”
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
 ## Related stories
+
+
+### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
 
 
 ### Spellbook runs 530,000 contract reviews a month with Claude
@@ -100,6 +88,3 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### Eve Legal helps plaintiff law firms settle cases 60 days faster with Claude
-
-
-### GC AI powers legal workflows for 1,500 companies, saving lawyers 14 hours a week with Claude

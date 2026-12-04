@@ -2,8 +2,7 @@
 title: "Code Review | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/code-review"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:29:41Z"
-last_modified: "Thu, 03 Dec 2026 06:17:54 GMT"
+fetched_at: "2026-12-04T06:21:08Z"
 tags: ["plugins"]
 ---
 

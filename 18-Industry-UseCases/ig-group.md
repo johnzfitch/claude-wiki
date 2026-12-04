@@ -2,7 +2,7 @@
 title: "IG Group Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ig-group"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:36Z"
+fetched_at: "2026-12-04T06:22:50Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -95,13 +95,13 @@ As IG Group evolves their AI strategy, they’re focused on empowering teams to 
 ## Related stories
 
 
+### MVB Bank gives its teams 87,000 hours back with Claude
+
+
+### How Capitec uses Claude to safely serve 26 million bank clients
+
+
+### etoro rebuilds its apps, agents, and brand with Claude
+
+
 ### Transforming e-commerce in Latin America
-
-
-### Scaling AI for over 12K employees
-
-
-### How Qonto delegates financial admin for small businesses with Claude on Amazon Bedrock
-
-
-### Pictet turns weeks of work into hours with Claude Code

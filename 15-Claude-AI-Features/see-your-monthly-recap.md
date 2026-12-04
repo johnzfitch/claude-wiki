@@ -2,13 +2,11 @@
 title: "See your monthly recap | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15672559-see-your-monthly-recap"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:29:15Z"
+fetched_at: "2026-12-04T06:22:21Z"
 tags: ["claude-ai"]
 ---
 
 # See your monthly recap
-
-Updated today
 
 
 Your monthly recap shows you how you’ve been using Claude—the topics you spent time on, when you tend to reach for it, and where you might try something new. It’s designed to reflect your patterns back without judgment so you can decide what, if anything, you’d like to change.
@@ -41,7 +39,7 @@ A short headline and paragraph describing your month with Claude. It names the a
 
 Three headline stats: your **most active day**, your **peak hour**, and your **total conversations**. Below them, a daily activity chart shows how your conversations were spread across the period. Select "Time spent" at the top of the chart to see an estimate of your time with Claude across your devices, for days from November 22, 2026. See **How is Time spent counted?** below.
 
-To set quiet hours and breaks, go to **Settings \> Wellbeing** (in the older Settings layout, click "Set quiet hours and breaks" below the chart). See **[Set break reminders and quiet hours](set-break-reminders-and-quiet-hours-claude-help-center.md)** for details.
+To set quiet hours and breaks, go to **Settings \> Wellbeing** (in the older Settings layout, click "Set quiet hours and breaks" below the chart). See **[Set break reminders and quiet hours](https://support.claude.com/en/articles/15672868)** for details.
 
 ### What you used Claude for
 
@@ -115,7 +113,7 @@ Your recap is designed to leave out some conversations and sessions, including:
 
 Time spent includes your time in them on the web, in Claude Desktop, and in Claude for iOS and Android, and is designed to count only the time, not use what's in them. On iOS and Android, "Days with Claude" under Time spent can count a day on which you only had these.
 
-Learn more about **[memory](https://support.claude.com/en/articles/11817273)**, **[incognito chats](use-incognito-chats-claude-help-center.md)**, and health features on **[iOS](https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps#h_21f4b10d6d)** and **[Android](../16-Mobile-Desktop/use-claude-with-android-apps.md#h_62b72ef926)**.
+Learn more about **[memory](https://support.claude.com/en/articles/11817273)**, **[incognito chats](https://support.claude.com/en/articles/12260368)**, and health features on **[iOS](https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps#h_21f4b10d6d)** and **[Android](https://support.claude.com/en/articles/11869629-use-claude-with-android-apps#h_62b72ef926)**.
 
 ------------------------------------------------------------------------
 

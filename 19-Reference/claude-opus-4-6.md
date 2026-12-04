@@ -46,7 +46,7 @@ Opus 4.6 can also apply its improved abilities to a range of everyday work tasks
 
 The model’s performance is state-of-the-art on several evaluations. For example, it achieves the highest score on the agentic coding evaluation [Terminal-Bench 2.0](https://www.tbench.ai/news/announcement-2-0) and leads all other frontier models on [Humanity’s Last Exam](https://agi.safe.ai/), a complex multidisciplinary reasoning test. On [GDPval-AA](https://artificialanalysis.ai/evaluations/gdpval-aa)—an evaluation of performance on economically valuable knowledge work tasks in finance, legal, and other domains^([^2])—Opus 4.6 outperforms the industry’s next-best model (OpenAI’s GPT-5.2) by around 144 Elo points,^([^3]) and its own predecessor (Claude Opus 4.5) by 190 points. Opus 4.6 also performs better than any other model on [BrowseComp](https://openai.com/index/browsecomp/), which measures a model’s ability to locate hard-to-find information online.
 
-As we show in our extensive [system card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md), Opus 4.6 also shows an overall safety profile as good as, or better than, any other frontier model in the industry, with low rates of misaligned behavior across safety evaluations.
+As we show in our extensive [system card](updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md), Opus 4.6 also shows an overall safety profile as good as, or better than, any other frontier model in the industry, with low rates of misaligned behavior across safety evaluations.
 
 Knowledge work
 
@@ -230,7 +230,7 @@ These intelligence gains do not come at the cost of safety. On our automated beh
 
 For Claude Opus 4.6, we ran the most comprehensive set of safety evaluations of any model, applying many different tests for the first time and upgrading several that we’ve used before. We included new evaluations for user wellbeing, more complex tests of the model’s ability to refuse potentially dangerous requests, and updated evaluations of the model’s ability to surreptitiously perform harmful actions. We also experimented with new methods from [interpretability](team-interpretability.md), the science of the inner workings of AI models, to begin to understand why the model behaves in certain ways—and, ultimately, to catch problems that standard testing might miss.
 
-A detailed description of all capability and safety evaluations is available in the [Claude Opus 4.6 system card](../15-Claude-AI-Features/claude-opus-4-6-system-card.md).
+A detailed description of all capability and safety evaluations is available in the [Claude Opus 4.6 system card](updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md).
 
 We’ve also applied new safeguards in areas where Opus 4.6 shows particular strengths that might be put to dangerous as well as beneficial uses. In particular, since the model shows enhanced cybersecurity abilities, we’ve developed six new cybersecurity [probes](next-generation-constitutional-classifiers.md)—methods of detecting harmful responses—to help us track different forms of potential misuse.
 

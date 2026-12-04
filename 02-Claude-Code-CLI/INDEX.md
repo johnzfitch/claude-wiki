@@ -69,7 +69,6 @@
 - [Get a pull request ready with /ship and /steward - Claude Code Docs](ship-command.md) — Run /ship to open a GitHub pull request, get a review, and have Claude work on feedback and failing checks, or /steward to skip the review on an open one.
 - [Get started with Claude Code in the cloud - Claude Code Docs](web-quickstart.md) — Run Claude Code in the cloud from your browser or phone. Connect a GitHub repository, submit a task, and review the PR without local setup.
 - [Glossary - Claude Code Docs](glossary.md) — Definitions for Claude Code terminology. Learn what agentic loop, compaction, CLAUDE.md, hooks, subagents, MCP, and other core concepts mean.
-- [How Anthropic teams use Claude Code | Claude by Anthropic](how-anthropic-teams-use-claude-code.md) — Teams across Anthropic use Claude Code for everything from debugging production issues and navigating unfamiliar codebases to building custom automation tools…
 - [How Claude Code uses prompt caching - Claude Code Docs](prompt-caching.md) — See why a model switch triggers a slow uncached turn in Claude Code, what /compact costs, and how to check your prompt cache hit rate.
 - [How Claude Code works - Claude Code Docs](how-claude-code-works.md) — Understand the agentic loop, built-in tools, and how Claude Code interacts with your project.
 - [How Claude remembers your project - Claude Code Docs](memory.md) — Give Claude persistent instructions with CLAUDE.md or AGENTS.md files, and let Claude accumulate learnings automatically with auto memory.
@@ -86,6 +85,7 @@
 - [Move Claude Code CLI users | Claude Help Center](move-claude-code-cli-users-claude-help-center.md) — If your developers use the Claude Code CLI, set it up separately from the desktop app. The desktop app takes its provider settings from its Claude Desktop on…
 - [Orchestrate subagents at scale with dynamic workflows - Claude Code Docs](workflows.md) — Dynamic workflows orchestrate many subagents from a script Claude writes and you can rerun. Use them for codebase audits, large migrations, and cross-checked…
 - [Output styles - Claude Code Docs](output-styles.md) — Change Claude Code’s role, tone, and response format with a built-in output style such as Concise or Explanatory, or write a custom style.
+- [Overview - Claude Code Docs](code-home.md) — Claude Code is an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools. Available in your…
 - [Plan in the cloud with ultraplan - Claude Code Docs](ultraplan.md) — Start a plan from your CLI, draft it on Claude Code on the web, then execute it remotely or back in your terminal
 - [Platforms and integrations - Claude Code Docs](platforms.md) — Platforms and integrations
 - [PR Steward - Claude Code Docs](pr-steward.md) — Let PR Steward push fixes to your GitHub pull requests for failing checks, merge conflicts, and review feedback
@@ -123,7 +123,7 @@
 - [Use Claude Code in the cloud - Claude Code Docs](claude-code-on-the-web.md) — Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or terminal, move them with --cloud and --teleport, and auto-fix pull requests.
 - [Use Claude Code in the cloud | Claude Help Center](use-claude-code-in-the-cloud.md) — A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can…
 - [Use Claude Code with a screen reader - Claude Code Docs](accessibility.md) — Set up Claude Code for screen readers such as VoiceOver and NVDA, plus settings for screen magnifiers, reduced motion, and colorblind-friendly themes.
-- [Use skills in Claude | Claude Help Center](using-skills-in-claude.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
+- [Use skills in Claude | Claude Help Center](use-skills-in-claude-claude-help-center.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
 - [Using Claude Code Remote Control · Claude Academy](resources-tutorials-using-claude-code-remote-control.md) — Steer a Claude Code session from your phone, so you can leave your desk.
 - [Using MCP Tools in Commands and Agents](claude-code-plugins-plugin-dev-skills-mcp-integration-references-tool-usage.md) — Complete guide to using MCP tools effectively in Claude Code plugin commands and agents.
 - [Voice dictation - Claude Code Docs](voice-dictation.md) — Speak your prompts in the Claude Code CLI with hold-to-record or tap-to-record voice dictation.

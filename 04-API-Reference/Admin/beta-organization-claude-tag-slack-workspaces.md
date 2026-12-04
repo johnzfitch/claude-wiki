@@ -2,7 +2,7 @@
 title: "Slack Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-24T06:25:53Z"
+fetched_at: "2026-12-04T06:21:42Z"
 tags: ["api", "slack"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Okta SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917894-okta-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:29:10Z"
+fetched_at: "2026-12-04T06:21:11Z"
 tags: ["enterprise"]
 ---
 
@@ -55,7 +55,7 @@ Start the SSO setup flow there and keep it open alongside the Okta Admin console
 
 ## Step 3 — Enable SCIM provisioning
 
-**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)**.
+**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**.
 
 1.  In the app, go to the **Provisioning** tab and click “Configure API Integration.”
 

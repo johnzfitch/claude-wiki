@@ -134,7 +134,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 - [Design](../15-Claude-AI-Features/product-design.md)
 - [Connectors](https://www.claude.com/marketplace/connectors-plugins)
 - [Plugins](https://www.claude.com/marketplace/plugins)
-- [Skills](https://www.claude.com/skills)
+- [Skills](../08-Plugins-Skills/claude-com-skills.md)
 
 ## Extensions
 
@@ -164,7 +164,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 ## Industries
 
 - [Financial advisors](financial-advisors.md)
-- [Financial services](financial-services.md)
+- [Financial services](finance.md)
 - [Government](government.md)
 - [Healthcare](healthcare.md)
 - [Higher education](education.md)
@@ -182,7 +182,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -258,7 +258,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 - [Design](../15-Claude-AI-Features/product-design.md)
 - [Connectors](https://www.claude.com/marketplace/connectors-plugins)
 - [Plugins](https://www.claude.com/marketplace/plugins)
-- [Skills](https://www.claude.com/skills)
+- [Skills](../08-Plugins-Skills/claude-com-skills.md)
 
 ## Extensions
 
@@ -288,7 +288,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 ## Industries
 
 - [Financial advisors](financial-advisors.md)
-- [Financial services](financial-services.md)
+- [Financial services](finance.md)
 - [Government](government.md)
 - [Healthcare](healthcare.md)
 - [Higher education](education.md)
@@ -306,7 +306,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)

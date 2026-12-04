@@ -2,7 +2,7 @@
 title: "Manufacturing | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/manufacturing"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:56Z"
+fetched_at: "2026-12-04T06:22:18Z"
 tags: ["case-studies"]
 ---
 
@@ -301,7 +301,7 @@ Tutorial
 
 ### What is Claude for Manufacturing?
 
-Claude for Manufacturing is Claude tailored to your facility. It’s AI for manufacturing teams, delivered as a plugin with [ready-made skills](https://claude.com/skills) for quoting, quality, operations, supply chain, and design. It connects to Oracle NetSuite, Microsoft 365, Autodesk Fusion, and Infor.
+Claude for Manufacturing is Claude tailored to your facility. It’s AI for manufacturing teams, delivered as a plugin with [ready-made skills](../08-Plugins-Skills/claude-com-skills.md) for quoting, quality, operations, supply chain, and design. It connects to Oracle NetSuite, Microsoft 365, Autodesk Fusion, and Infor.
 
 ### What types of tasks can Claude for Manufacturing help me with?
 

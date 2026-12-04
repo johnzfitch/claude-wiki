@@ -2,7 +2,7 @@
 title: "Ralph Loop | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/ralph-loop"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:29:39Z"
+fetched_at: "2026-12-04T06:21:10Z"
 tags: ["plugins"]
 ---
 

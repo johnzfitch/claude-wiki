@@ -2,7 +2,7 @@
 title: "Microsoft Entra ID SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917889-microsoft-entra-id-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:30:59Z"
+fetched_at: "2026-12-04T06:22:15Z"
 tags: ["enterprise"]
 ---
 
@@ -59,7 +59,7 @@ Start the SSO setup flow there and keep it open alongside the Entra Admin Center
 
 ## Step 3 — Configure SCIM provisioning
 
-**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step — you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)**.
+**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step — you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**.
 
 1.  In the application, go to **Provisioning → Get Started**.
 

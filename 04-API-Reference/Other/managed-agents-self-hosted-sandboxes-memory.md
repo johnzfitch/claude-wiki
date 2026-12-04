@@ -2,7 +2,7 @@
 title: "Memory stores in self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-26T06:26:23Z"
+fetched_at: "2026-12-04T06:21:26Z"
 tags: ["api"]
 ---
 
@@ -154,7 +154,7 @@ When the worker claims a work item whose session has memory stores attached, it:
 
 The idle limit is 60 seconds by default. [When the worker finishes with a session](managed-agents-self-hosted-sandboxes-reference.md#when-the-worker-finishes-with-a-session) says what the limit covers and how to change it.
 
-The agent’s `write` and `edit` tools change only the local copy, and the worker uploads those changes at its next sync. Paths under `/mnt/memory/` outside the store directories are not scratch space. The worker’s file tools refuse to write to them, and anything that a shell command writes there is never synced to a store.
+The agent’s `write` and `edit` tools change only the local copy. The worker uploads those changes at its next sync. An SDK worker also uploads them when the session goes idle. Paths under `/mnt/memory/` outside the store directories are not scratch space. The worker’s file tools refuse to write to them. Anything that a shell command writes there is never synced to a store.
 
 [Memory versions](managed-agents-memory.md#audit-memory-changes), redaction, and viewing or editing memories in the Claude Console work as they do for cloud sessions. The agent’s memory reads and writes appear in the [event stream](managed-agents-events-and-streaming.md) as ordinary tool events.
 
@@ -179,7 +179,7 @@ Two `EnvironmentWorker` options control memory behavior. Set them wherever you c
 | Example (10 seconds)   | `10`       |
 | Disable memory support | `None`     |
 
-The worker doesn’t sync on a timer. It checks the interval after each call to a tool that runs in your sandbox, such as `bash`, `read`, or a custom tool. The call doesn’t have to touch memory. Without tool calls, nothing syncs until the [final sync](#how-the-worker-handles-memory). A change in one session reaches another running session only after both have synced, so the wait has no fixed length.
+The worker doesn’t sync on a timer. It checks the interval after each call to a tool that runs in your sandbox, such as `bash`, `read`, or a custom tool. The call doesn’t have to touch memory. When the session goes idle, an SDK worker also uploads changed files immediately but downloads and deletes nothing. Without tool calls, nothing else syncs until the [final sync](#how-the-worker-handles-memory). A change in one session reaches another running session only after both have synced, so the wait has no fixed length.
 
 A shorter interval narrows the window in which another session sees stale memories, at the cost of more memory store requests.
 
@@ -318,7 +318,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

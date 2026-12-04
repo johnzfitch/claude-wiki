@@ -2,7 +2,7 @@
 title: "Using Databricks for Data Analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12430928-using-databricks-for-data-analysis"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-03T06:29:02Z"
+fetched_at: "2026-12-04T06:21:49Z"
 tags: ["safety"]
 ---
 

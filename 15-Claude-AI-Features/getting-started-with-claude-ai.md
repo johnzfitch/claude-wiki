@@ -2,7 +2,7 @@
 title: "Getting started with Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12997377-getting-started-with-claude-ai"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:30:54Z"
+fetched_at: "2026-12-04T06:22:10Z"
 tags: ["claude-ai", "prompting"]
 ---
 
@@ -91,9 +91,9 @@ Chat is where most people start. The same Claude shows up in a few other places,
 
 - The [desktop app(opens in new tab)](https://support.claude.com/tutorials/navigating-the-claude-desktop-app) brings the same chat onto your computer and adds quick entry from anywhere. On Mac, quick entry also lets you send screenshots and dictate.
 - [Claude Code(opens in new tab)](../02-Claude-Code-CLI/your-first-day-in-claude-code.md) is Claude in the terminal and editor, for engineers and developers.
-- [Claude Design(opens in new tab)](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) now starts from any conversation or from the Design tab in the sidebar. It lays out screens, flows and prototypes as artboards you can edit by hand, in your design system.
+- [Claude Design(opens in new tab)](get-started-with-claude-design.md) now starts from any conversation or from the Design tab in the sidebar. It lays out screens, flows and prototypes as artboards you can edit by hand, in your design system.
 - [Claude Tag(opens in new tab)](https://support.claude.com/en/articles/15594475-what-is-claude-tag) brings Claude into your team's Slack workspace. Tag Claude in a channel or thread and it carries out the task there, working from the conversation and the tools your admin has connected.
-- Claude also runs inside the apps where you already work: [Excel(opens in new tab)](https://claude.com/docs/office-agents/excel), [Word(opens in new tab)](https://claude.com/docs/office-agents/word), [PowerPoint(opens in new tab)](https://claude.com/docs/office-agents/powerpoint), [Outlook(opens in new tab)](https://claude.com/docs/office-agents/outlook), [Chrome(opens in new tab)](get-started-with-claude-in-chrome.md), and on [mobile(opens in new tab)](https://support.claude.com/en/collections/9387080-claude-mobile-apps).
+- Claude also runs inside the apps where you already work: [Excel(opens in new tab)](https://claude.com/docs/office-agents/excel), [Word(opens in new tab)](https://claude.com/docs/office-agents/word), [PowerPoint(opens in new tab)](https://claude.com/docs/office-agents/powerpoint), [Outlook(opens in new tab)](https://claude.com/docs/office-agents/outlook), [Chrome(opens in new tab)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome), and on [mobile(opens in new tab)](https://support.claude.com/en/collections/9387080-claude-mobile-apps).
 
 ## Asking Claude about Claude[](#asking-claude-about-claude)
 

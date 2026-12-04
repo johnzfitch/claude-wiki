@@ -2,7 +2,7 @@
 title: "Create and edit files with Claude to eliminate hours of busy work · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12143746-create-and-edit-files-with-claude-to-eliminate-hours-of-busy-work"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:29:01Z"
+fetched_at: "2026-12-04T06:21:48Z"
 tags: ["claude-ai"]
 ---
 
@@ -31,14 +31,14 @@ If you're using a Team or Enterprise plan, see [Configuring network access(opens
 Claude can create and work directly with the documents that drive your business and return them back to you for further edits. This means you can:
 
 - **Build Excel models** — Develop financial forecasts with working formulas, create budget trackers with automatic calculations, or analyze sales data.
-- **Generate documents** — Directly generate reports, memos, technical papers, and more. Then download or export to GDrive in one click.
+- **Generate documents** — Directly generate reports, memos, technical papers, and more. Then download or export to Google Drive once it’s connected.
 - **Perform detailed analyses —** Use Claude to analyze your data, build models and forecasts, and generate data visualizations
 - **Craft PowerPoint presentations** — Convert documents into slide format, organize research into presentations, or transform notes into decks. From there, you can edit directly to polish and finalize.
 - **Fill PDF forms** — ask Claude to fill PDF forms with your information; just give it context on how to answer, and watch it do the work.
 
 If you don't name a file format, Claude may make the deck or document as an artifact instead. You edit an artifact in Claude and export it when you're done.
 
-After you’re done iterating with Claude, just open the file in Drive or hit Download to finalize and share.
+After you’re done iterating with Claude, just hit Download, or open the file in Drive once it’s connected, to finalize and share.
 
 
 

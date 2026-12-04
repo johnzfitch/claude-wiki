@@ -2,7 +2,7 @@
 title: "Auto-connect your organization’s apps to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:31:05Z"
+fetched_at: "2026-12-04T06:22:07Z"
 tags: ["claude-ai"]
 ---
 
@@ -33,7 +33,7 @@ You decide which connectors are enabled, which groups or roles get them, and at 
 
 - Auth connectors once for your organization, and access is given to your team automatically.
 
-- Use **[role-based permissions](https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans)** to choose exactly which roles get each connector, so different teams get the access that fits their work. See **Choose which roles get auto-connect** below.
+- Use **[role-based permissions](../17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)** to choose exactly which roles get each connector, so different teams get the access that fits their work. See **Choose which roles get auto-connect** below.
 
 - Choose which permissions Claude can request when members connect through your identity provider, and narrow that further for individual roles.
 
@@ -161,7 +161,7 @@ Auto-connect works with the connectors your teams use day to day. With IdP-manag
 
 ### Identity providers
 
-IdP-managed auto-connect requires SSO with a supported identity provider. See documentation for **[Okta](https://developer.okta.com/docs/guides/xaa-agent-to-app/main/)**, **[WorkOS](https://workos.com/blog/enterprise-managed-auth-ga-mcp-server-builders)** (and **[Claude auto-connect](https://workos.com/changelog/workos-mcp-auth-supports-claude-auto-connect)**), and **[Descope](https://docs.descope.com/agentic-identity-hub/enterprise-managed-authorization)** for more details.
+IdP-managed auto-connect requires SSO with a supported identity provider. See documentation for **[Okta](https://developer.okta.com/docs/guides/xaa-agent-to-app/main/)**, **[WorkOS](https://workos.com/blog/enterprise-managed-auth-ga-mcp-server-builders)** (and **[Claude auto-connect](https://workos.com/blog/workos-mcp-auth-supports-claude-issued-ema)**), and **[Descope](https://docs.descope.com/agentic-identity-hub/enterprise-managed-authorization)** for more details.
 
 Claude-issued auto-connect doesn’t use an identity provider, so no identity provider setup is needed.
 

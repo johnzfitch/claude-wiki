@@ -2,11 +2,13 @@
 title: "How do I log out of all active sessions? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10310342-how-do-i-log-out-of-all-active-sessions"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:30:43Z"
+fetched_at: "2026-12-04T06:20:57Z"
 tags: ["claude-ai", "claude-code"]
 ---
 
 # How do I log out of all active sessions?
+
+Updated today
 
 
 If you need to sign out of your Claude account across all devices, you can do this through **[Settings \> Account](https://claude.ai/settings/account)** on the web version of Claude. This is particularly useful if you've forgotten to log out on a shared device or suspect unauthorized access to your account.
@@ -29,11 +31,11 @@ When you log in via **[claude.ai](https://claude.ai)**, this creates a session w
 
 5.  Navigate to the "Account" section.
 
-6.  Click the "Log Out" button.
+6.  Click "Log out of all devices."
 
 7.  Confirm your choice when prompted.
 
-This action will immediately sign you out of your account across all devices where you were previously logged in, including:
+This action will sign you out of your account across all devices where you were previously logged in, including:
 
 - Web browsers
 
@@ -53,7 +55,7 @@ To regain access to your account on any device, you'll need to authenticate agai
 
 Logging out of all active sessions also logs you out of Claude Code. To log out of Claude Code and stay signed in everywhere else, remove its authorization token instead.
 
-If you used your Claude account to authenticate into Claude Code, you can see and log out of those sign-ins in **Settings \> Account**, where they're listed with your other sessions. If they aren't listed there, manage your authorization tokens in **Settings \> Claude Code**. To remove a token and log out of Claude Code, click the trash can icon.
+If you used your Claude account to authenticate into Claude Code, your sign-ins and tokens are listed in **Settings \> Account**, under **Where you're logged in**, after your other sessions. To log out of one, click the three-dot menu next to it and select "Log out." If they aren't listed there, go to **Settings \> Claude Code** and click the trash can icon.
 
 ## Unable to access your account?
 

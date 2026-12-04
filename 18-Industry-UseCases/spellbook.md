@@ -2,7 +2,7 @@
 title: "Spellbook Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/spellbook"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:46Z"
+fetched_at: "2026-12-04T06:23:23Z"
 tags: ["api", "case-studies", "claude-code"]
 ---
 
@@ -91,6 +91,9 @@ Looking ahead, the team wants Claude to move from reviewing agreements to actual
 ## Related stories
 
 
+### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
+
+
 ### EvenUp cuts document drafting from 15 hours to 15 minutes with Claude
 
 
@@ -98,6 +101,3 @@ Looking ahead, the team wants Claude to move from reviewing agreements to actual
 
 
 ### GC AI powers legal workflows for 1,500 companies, saving lawyers 14 hours a week with Claude
-
-
-### Thomson Reuters CTO on piloting Cowork with Claude Enterprise

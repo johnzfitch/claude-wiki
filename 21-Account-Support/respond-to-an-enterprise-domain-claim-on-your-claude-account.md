@@ -2,13 +2,11 @@
 title: "Respond to an Enterprise domain claim on your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-03T06:31:02Z"
+fetched_at: "2026-12-04T06:22:05Z"
 tags: ["account", "enterprise"]
 ---
 
 # Respond to an Enterprise domain claim on your Claude account
-
-Updated today
 
 
 If your organization has set up Claude Enterprise, they may claim your existing personal Claude account (Free, Pro, Max, or Ultra). This article explains what to expect and what your options are.

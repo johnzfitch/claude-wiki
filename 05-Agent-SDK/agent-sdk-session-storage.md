@@ -2,8 +2,8 @@
 title: "Persist sessions to external storage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/session-storage"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-29T06:23:05Z"
-last_modified: "Sun, 29 Nov 2026 04:42:59 GMT"
+fetched_at: "2026-12-04T06:21:13Z"
+last_modified: "Fri, 04 Dec 2026 06:19:50 GMT"
 tags: ["agents", "claude-code", "rag", "sdk"]
 ---
 
@@ -301,7 +301,7 @@ The Claude Code subprocess always writes each batch of transcript entries to loc
 
 If you don’t want a fresh session to leave a transcript on local disk, set `CLAUDE_CONFIG_DIR` to a new, private temp directory in `options.env`. A run resumed from the store already deletes its local copy, so it needs no such setting. In TypeScript, spread `process.env` into `env` as well, since the [`env` option](agent-sdk-typescript.md#options) replaces the subprocess environment. If you set `CLAUDE_CONFIG_DIR` to a temp directory and sign in with a [claude.ai login](../02-Claude-Code-CLI/authentication.md#credential-management) or an [`apiKeyHelper`](../02-Claude-Code-CLI/settings-reference.md#apikeyhelper) in your user `settings.json`, the run fails with `Not logged in`. To authenticate the run, set a long-lived token, set an API key, or copy your config files:
 
-- **Long-lived token**: if you run the agent yourself under your own Claude subscription, set `CLAUDE_CODE_OAUTH_TOKEN` in `env` to a token from [`claude setup-token`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token). You can only make model requests with that token, so your [claude.ai connectors](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) aren’t available in that run.
+- **Long-lived token**: if you run the agent yourself under your own Claude subscription, set `CLAUDE_CODE_OAUTH_TOKEN` in `env` to a token from [`claude setup-token`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token).
 - **API key**: set `ANTHROPIC_API_KEY` in `env`.
 - **Config files**: if you sign in through files in your usual config directory, such as OAuth credentials or an `apiKeyHelper` in your user `settings.json`, copy them into the temp directory.
 

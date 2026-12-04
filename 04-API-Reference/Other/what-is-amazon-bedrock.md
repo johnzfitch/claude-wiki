@@ -2,13 +2,11 @@
 title: "What is Amazon Bedrock? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/7996918-what-is-amazon-bedrock"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:31:13Z"
+fetched_at: "2026-12-04T06:22:10Z"
 tags: ["api", "bedrock"]
 ---
 
 # What is Amazon Bedrock?
-
-Updated today
 
 
 Amazon Bedrock is a fully managed service that offers a choice of high-performing

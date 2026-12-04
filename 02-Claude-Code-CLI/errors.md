@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:56Z"
-last_modified: "Thu, 03 Dec 2026 06:23:52 GMT"
+fetched_at: "2026-12-04T06:21:23Z"
+last_modified: "Fri, 04 Dec 2026 04:40:51 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -298,7 +298,7 @@ Back to top
   - [Claude Code process exited with code N](#claude-code-process-exited-with-code-n)
   - [Could not locate the Claude CLI on PATH](#could-not-locate-the-claude-cli-on-path)
   - [The Claude Code program for this computer could not be found](#the-claude-code-program-for-this-computer-could-not-be-found)
-  - [The connection to Claude Code ended before this message completed](#the-connection-to-claude-code-ended-before-this-message-completed)
+  - [The connection to Claude Code ended](#the-connection-to-claude-code-ended-before-this-message-completed)
   - [Claude Code needs a recent sign-in](#claude-code-needs-a-recent-sign-in)
 - [Rewind warnings and errors](#rewind-warnings-and-errors)
   - [Restored the code, but skipped files](#restored-the-code-but-skipped-files)
@@ -863,8 +863,8 @@ The following table lists error messages and the section or step for each.
 | `Claude Code is being updated by npm on this machine (still not runnable after 2 min, ...)` | [Background session errors](#eacces-when-starting-a-background-session) |
 | `Claude Code process exited with code N` | [Wrapper and IDE errors](#claude-code-process-exited-with-code-n) |
 | `Subprocess initialization did not complete within 60000ms` | [Wrapper and IDE errors](#subprocess-initialization-did-not-complete-within-60000ms) |
-| `Claude Code did not finish starting` | [Wrapper and IDE errors](#subprocess-initialization-did-not-complete-within-60000ms) |
-| `The connection to Claude Code ended before this message completed` | [Wrapper and IDE errors](#the-connection-to-claude-code-ended-before-this-message-completed) |
+| `Claude Code didn’t finish starting in time` / `Claude Code did not finish starting` | [Wrapper and IDE errors](#subprocess-initialization-did-not-complete-within-60000ms) |
+| `The connection to Claude Code ended. Your message may not have been processed` / `The connection to Claude Code ended before this message completed` | [Wrapper and IDE errors](#the-connection-to-claude-code-ended-before-this-message-completed) |
 | `Dictation error: The speech service refused the connection` / `Dictation error: The connection to the speech service was lost` / `Dictation error: Couldn’t connect to the speech service`, in VS Code | Run **Claude Code: Show Logs** from the Command Palette and search for `Speech-to-text`. |
 | `The last request was refused`, on the VS Code sign-in screen | Select **Cancel**, then look up the conversation’s error in this table. |
 | `Plan not copied: The new session starts without a plan file.`, in VS Code | If you need the plan, ask Claude to write it again in the new session. |
@@ -880,7 +880,7 @@ The following table lists error messages and the section or step for each.
 | `Couldn’t start Claude Code on the remote host` / `Claude Code is missing on the remote host`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
 | `Could not locate the Claude CLI on PATH` | [Wrapper and IDE errors](#could-not-locate-the-claude-cli-on-path) |
 | `Claude Code could not be started from <command>: it is the <system> build, and this computer needs the <build> build` | If you set [`claudeCode.claudeProcessWrapper`](../03-IDE-Integrations/vs-code.md#extension-settings), point it at a program built for `<build>`. Otherwise, install the VS Code extension package for `<build>`. |
-| `The Claude Code program for this computer, the <build> build, could not be found` | [Wrapper and IDE errors](#the-claude-code-program-for-this-computer-could-not-be-found) |
+| `The Claude Code program for this computer, the <build> build, could not be found` / `Claude Code couldn’t start. The program for this computer, the <build> build, couldn’t be found` | [Wrapper and IDE errors](#the-claude-code-program-for-this-computer-could-not-be-found) |
 | `Restored the code, but skipped N files` | [Rewind warnings and errors](#restored-the-code-but-skipped-files) |
 | `No files were restored: N files failed (backup missing, or the file could not be updated)` | [Rewind warnings and errors](#no-files-were-restored) |
 | `Couldn't restore N files: the backup is missing or the file can't be written` | Make the files that failed writable, then restore them from version control. |
@@ -1307,7 +1307,7 @@ Claude Code blocks further requests until the reset time shown in the message. T
 - In the Code tab of the [Desktop app](../16-Mobile-Desktop/desktop.md), the session-limit card offers an **Auto-continue when limits reset** checkbox. The weekly-limit card doesn’t. When it’s checked, the Desktop app retries the interrupted turn after the reset and shows the retry time on the card. The Desktop checkbox and the CLI’s **Continue automatically at usage limit** setting in `/config` are separate, so turn each off on its own.
 - For the Opus or Sonnet limit, run `/model` and switch to a model outside that family to keep working. Each model has its own prompt cache, so the next request re-reads the whole conversation with no cache hits; see [Switching models](prompt-caching.md#switching-models)
 - Run `/usage` to see your plan limits and when they reset
-- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) for how this is billed.
+- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) for how this is billed.
 - To upgrade your plan for higher base limits, see [claude.com/pricing](../17-Billing-Plans/pricing.md)
 
 Before a window runs out, Claude Code can warn you that you’ve used most of it, with a message such as `You've used 85% of your session limit · resets 3:45pm`. To watch your remaining allowance, add the `rate_limits` fields to a [custom status line](statusline.md#rate-limit-usage), or in the Desktop app click the [usage ring](../16-Mobile-Desktop/desktop.md#check-usage).
@@ -1376,7 +1376,7 @@ The trailing sentence names where to check service health and varies by provider
 
 ### [](#youve-hit-your-monthly-spend-limit)You’ve hit your monthly spend limit
 
-Your plan’s included usage can’t cover this request, and the [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
+Your plan’s included usage can’t cover this request, and the [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
 
 ```python
 You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage?from=cc_cli_limit_message
@@ -1447,7 +1447,7 @@ When the server explains the rejection, the message ends with that reason, and r
 
 - If the message includes a reason, choose a limit that satisfies it, such as a lower amount
 - If the message shows only the generic form, retry; the failure may be transient
-- If the change keeps failing, make it from your [claude.ai billing settings](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) in the browser instead
+- If the change keeps failing, make it from your [claude.ai billing settings](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) in the browser instead
 
 ## [](#authentication-errors)Authentication errors
 
@@ -5626,10 +5626,10 @@ These errors come from the program that launched Claude Code for you, such as an
 
 ### [](#subprocess-initialization-did-not-complete-within-60000ms)Subprocess initialization did not complete within 60000ms
 
-This error means a Claude Code process that the [VS Code extension](../03-IDE-Integrations/vs-code.md) or an Agent SDK application launched didn’t report in time that it was ready. The extension or application then stopped it. In a VS Code conversation the error starts with `Claude Code did not finish starting`, for example:
+This error means a Claude Code process that the [VS Code extension](../03-IDE-Integrations/vs-code.md) or an Agent SDK application launched didn’t report in time that it was ready. The extension or application then stopped it. In a VS Code conversation the error starts with `Claude Code didn’t finish starting in time`, for example:
 
 ```python
-Claude Code did not finish starting: it did not answer in time. The output logs ("Show logs") show how far it got. Slow plugins, MCP servers, hooks, disks or network can each cause this.
+Claude Code didn’t finish starting in time. The logs show how far it got. Slow plugins, MCP servers, hooks, disks, or network can cause this.
 ```
 
 In the extension’s output logs, on its sign-in screen, and in an Agent SDK application, the error reads differently. It starts with `Subprocess initialization did not complete within` and the time limit, then gives what Claude Code reported, for example:
@@ -5646,7 +5646,7 @@ Subprocess initialization did not complete within 60000ms. Claude Code did not a
 - If the message says that [SessionStart](../07-Hooks/hooks.md#sessionstart) or [Setup](../07-Hooks/hooks.md#setup) hooks hadn’t finished, [check how long yours run](../07-Hooks/hooks.md#debug-hooks). Make a slow hook finish sooner, lower a non-async hook’s [`timeout`](../07-Hooks/hooks.md#common-fields) field, or [remove the hook](../07-Hooks/hooks.md#disable-or-remove-hooks).
 - If your Agent SDK application calls [`startup()`](../05-Agent-SDK/agent-sdk-typescript.md#startup), set `initializeTimeoutMs` long enough for the whole start, or leave it unset so up to 10 minutes of reported hook time doesn’t count.
 
-Before VS Code extension v2.1.334, click **View output logs** under a conversation’s error to open the logs. Before VS Code extension v2.1.304 and TypeScript Agent SDK v0.3.304, all hook time counted toward the limit. With the default limit, the message contained `Subprocess initialization did not complete within 60000ms — check authentication and network connectivity`. If you see that wording, update the extension or the SDK.
+In VS Code extension v2.1.304 through v2.1.335, a conversation’s error started with `Claude Code did not finish starting`. Before VS Code extension v2.1.334, click **View output logs** under a conversation’s error to open the logs. Before VS Code extension v2.1.304 and TypeScript Agent SDK v0.3.304, all hook time counted toward the limit. With the default limit, the message contained `Subprocess initialization did not complete within 60000ms — check authentication and network connectivity`. If you see that wording, update the extension or the SDK.
 
 ### [](#claude-code-process-exited-with-code-n)Claude Code process exited with code N
 
@@ -5685,6 +5685,12 @@ The [VS Code extension](../03-IDE-Integrations/vs-code.md) looked for the copy o
 The Claude Code program for this computer, the Linux (linux-x64) build, could not be found.
 ```
 
+In a conversation, the same error can read:
+
+```python
+Claude Code couldn’t start. The program for this computer, the Linux (linux-x64) build, couldn’t be found. Try reinstalling the extension.
+```
+
 **What to do:**
 
 - If the message says which build the extension holds, you have the extension package for another platform: install the package made for the build the message names
@@ -5693,18 +5699,20 @@ The Claude Code program for this computer, the Linux (linux-x64) build, could no
 
 Before v2.1.290, this appeared as `Unsupported platform: <platform>-<arch>. No compatible Claude Code binary found.`
 
-### [](#the-connection-to-claude-code-ended-before-this-message-completed)The connection to Claude Code ended before this message completed
+### [](#the-connection-to-claude-code-ended-before-this-message-completed)The connection to Claude Code ended
 
 The [VS Code extension](../03-IDE-Integrations/vs-code.md) sent your message to the `claude` process, and the connection ended without an error before the process acknowledged or finished it. The extension can’t tell whether the message was processed, so it asks you to send it again:
 
 ```python
-The connection to Claude Code ended before this message completed — it may not have been processed, so please send it again.
+The connection to Claude Code ended. Your message may not have been processed. Send it again.
 ```
 
 **What to do:**
 
 - Send the message again. The next message starts a fresh `claude` process that resumes the conversation.
 - If it repeats, run `claude` in a terminal in the same project. A failure that keeps ending the process usually reproduces there with its real error message.
+
+Before v2.1.336, the message read `The connection to Claude Code ended before this message completed — it may not have been processed, so please send it again.`
 
 ### [](#claude-code-needs-a-recent-sign-in)Claude Code needs a recent sign-in
 

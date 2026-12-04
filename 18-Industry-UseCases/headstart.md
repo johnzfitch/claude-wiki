@@ -2,7 +2,7 @@
 title: "Headstart Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/headstart"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:36Z"
+fetched_at: "2026-12-04T06:22:49Z"
 tags: ["api", "case-studies", "cli"]
 ---
 

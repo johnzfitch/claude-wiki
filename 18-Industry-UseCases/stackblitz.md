@@ -335,7 +335,7 @@ Products
 
 - Enterprise plan
 
-  [Enterprise plan](enterprise.md)
+  [Enterprise plan](../17-Billing-Plans/pricing-enterprise.md)
   Enterprise plan
 
 - Download app
@@ -376,7 +376,7 @@ Features
 
 - Skills
 
-  [Skills](https://www.claude.com/skills)
+  [Skills](../08-Plugins-Skills/claude-com-skills.md)
   Skills
 
 Models
@@ -430,7 +430,7 @@ Solutions
 
 - Financial services
 
-  [Financial services](financial-services.md)
+  [Financial services](finance.md)
   Financial services
 
 - Government

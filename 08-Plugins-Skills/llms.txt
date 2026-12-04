@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-584 plugins
+593 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -8981,7 +8981,186 @@ Anthropic verified
 
 Semantic code analysis MCP server providing intelligent code understanding, refactoring suggestions, and codebase navigation through language server protocol integration.
 
-View more
+[View more](https://www.claude.com/marketplace/plugins?page=2)
+
+---
+
+## Skills | Claude by Anthropic
+
+Source: https://www.claude.com/skills
+Path: 08-Plugins-Skills/claude-com-skills.md
+
+# Teach Claude your way of working
+
+Turn your expertise, procedures, and best practices into reusable capabilities so Claude can apply them automatically, every time.
+
+[Start using skills](https://claude.ai/settings/capabilities)
+
+## Consistent expert output
+
+### Get consistent results on specialized tasks
+
+Skills give Claude details on how you want to create documents, analyze data, and automate workflows, so you get consistent outputs.
+
+### Capture what your organization knows
+
+Package your company’s procedures, best practices, and institutional knowledge so teams work consistently and new members get expert-level results.
+
+### Build once, use everywhere
+
+The same skill runs across Claude.ai, Claude Code, and the API without needing to modify for each platform.
+
+### Stack skills for complex work
+
+Combine skills for multi-step workflows. Claude uses what’s needed, when it’s needed—no manual selection required.
+
+## How teams use skills
+
+Claude comes with built-in skills for common workflows. You can add your organization’s procedures, or build your own from scratch.
+
+### Built-in workflows
+
+Claude can handle the essentials every team needs.
+
+- Create Excel sheets with working formulas, Powerpoints with your branding, and more
+- Analyze and visualize your own data
+- Convert and transform files between formats
+
+### Company-specific skills
+
+Package your organization’s knowledge so everyone gets consistent results.
+
+- Apply brand guidelines or follow preferred formats in docs, meetings notes, and more
+- Use [pre-built skills for financial services (opens in new tab)](../18-Industry-UseCases/finance.md), like DCF modeling and comps analysis
+- Create industry-specific workflows, like healthcare documentation or compliance procedures
+
+### Individual workflows
+
+Create skills for how you personally work.
+
+- Build custom note-taking systems
+- Make your own development workflows
+- Create research and analysis methods for Claude to follow
+
+Equipping agents for the real world with Agent Skills
+
+Introducing Agent Skills, a new way to build specialized agents using files and folders.
+
+[Read more (opens in new tab)](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+
+Improving frontend design through Skills
+
+Best practices for building richer, more customized frontend design with Claude and Skills.
+
+[Read more](https://www.claude.com/resources/articles/improving-frontend-design-through-skills)
+
+## Create your own
+
+### Try the skill-creator skill
+
+Describe what you want, and Claude generates the folder structure, formats the SKILL.md file, and bundles your resources.
+
+[Create a skill](https://claude.ai/settings/capabilities)
+
+``` CodePanel-module-scss-module__SPquYW__terminalBody
+---
+name: internal-comms
+description: A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).
+license: Complete terms in LICENSE.txt
+---
+## When to use this skill
+To write internal communications, use this skill for:
+- 3P updates (Progress, Plans, Problems)
+- Company newsletters
+- FAQ responses
+- Status reports
+- Leadership updates
+- Project updates
+- Incident reports
+## How to use this skill
+To write any internal communication:
+1. **Identify the communication type** from the request
+2. **Load the appropriate guideline file** from the `examples/` directory:
+    - `examples/3p-updates.md` - For Progress/Plans/Problems team updates
+    - `examples/company-newsletter.md` - For company-wide newsletters
+    - `examples/faq-answers.md` - For answering frequently asked questions
+    - `examples/general-comms.md` - For anything else that doesn't explicitly match one of the above
+3. **Follow the specific instructions** in that file for formatting, tone, and content gathering
+If the communication type doesn't match any existing guideline, ask for clarification or more context about the desired format.
+## Keywords
+3P updates, company newsletter, company comms, weekly update, faqs, common questions, updates, internal comms
+```
+
+### Develop your own SKILL.md file
+
+For developers who want full control, skills are just folders with a SKILL.md file containing instructions in Markdown. Add reference files, executable scripts, or code—whatever Claude needs to do the job.
+
+[Read developer docs](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-overview.md)
+
+(opens in new tab)
+
+> “With Skills, Claude works seamlessly with Notion - taking users from questions to action faster. Less prompt wrangling on complex tasks, more predictable results.”
+
+MJ Felix, Product Manager
+
+> “Skills streamline our management accounting and finance workflows. Claude processes multiple spreadsheets, catches critical anomalies, and generates reports using our procedures. What once took a day, we can now accomplish in an hour.”
+
+Yusuke Kaji, General Manager AI
+
+> “Canva plans to leverage Skills to customize agents and expand what they can do. This unlocks new ways to bring Canva deeper into agentic workflows—helping teams capture their unique context and create stunning, high-quality designs effortlessly.”
+
+Anwar Haneef, GM & Head of Ecosystem
+
+> “Skills guide how Claude works in the design canvas, bringing consistency and reliability to agent workflows in Figma. Teams can use Claude to build Figma assets that stay true to their craft and vision, and move fluidly between code and the canvas—without losing context.”
+
+Matt Colyer, Director of Product
+
+> “Skills teaches Claude how to work with Box content. Users can transform stored files into PowerPoint presentations, Excel spreadsheets, and Word documents that follow their organization's standards—saving hours of effort.”
+
+Yashodha Bhavnani, Head of AI
+
+> “With Skills, Claude works seamlessly with Notion - taking users from questions to action faster. Less prompt wrangling on complex tasks, more predictable results.”
+
+MJ Felix, Product Manager
+
+> “Skills streamline our management accounting and finance workflows. Claude processes multiple spreadsheets, catches critical anomalies, and generates reports using our procedures. What once took a day, we can now accomplish in an hour.”
+
+Yusuke Kaji, General Manager AI
+
+> “Canva plans to leverage Skills to customize agents and expand what they can do. This unlocks new ways to bring Canva deeper into agentic workflows—helping teams capture their unique context and create stunning, high-quality designs effortlessly.”
+
+Anwar Haneef, GM & Head of Ecosystem
+
+> “Skills guide how Claude works in the design canvas, bringing consistency and reliability to agent workflows in Figma. Teams can use Claude to build Figma assets that stay true to their craft and vision, and move fluidly between code and the canvas—without losing context.”
+
+Matt Colyer, Director of Product
+
+> “Skills teaches Claude how to work with Box content. Users can transform stored files into PowerPoint presentations, Excel spreadsheets, and Word documents that follow their organization's standards—saving hours of effort.”
+
+Yashodha Bhavnani, Head of AI
+
+> “With Skills, Claude works seamlessly with Notion - taking users from questions to action faster. Less prompt wrangling on complex tasks, more predictable results.”
+
+MJ Felix, Product Manager
+
+1/5
+
+## More resources
+
+
+A complete guide to building skills for Claude
+
+Blog
+
+
+Skills explained: How Skills compares to prompts, Projects, MCP, and subagents
+
+Blog
+
+
+How to create Skills: Key steps, limitations, and examples
+
+Blog
 
 ---
 
@@ -15482,7 +15661,7 @@ A code intelligence plugin tells Claude Code which command starts the language s
 
 Install the language server binary
 
-Find your language in the table below and install the binary in its row. If your language isn’t listed, see [Add a language without an official plugin](#add-a-language-without-an-official-plugin).
+Install the binary for your language. The following table lists languages with their plugin and binary. If your language isn’t listed, see [Add a language without an official plugin](#add-a-language-without-an-official-plugin).
 
 | Language | Plugin | Binary |
 |:---|:---|:---|
@@ -19196,6 +19375,7 @@ Back to top
 - [Add a command or a tool](#add-a-command-or-a-tool)
   - [Add a command](#add-a-command)
   - [Hide command text from Claude](#hide-command-text-from-claude)
+  - [Set the exit code of a non-interactive run](#set-the-exit-code-of-a-non-interactive-run)
   - [Add a tool](#add-a-tool)
 - [Call a model](#call-a-model)
   - [Send one prompt](#send-one-prompt)
@@ -19257,6 +19437,10 @@ After the session starts, `/standup` appears with its description in the list yo
 #### [](#hide-command-text-from-claude)Hide command text from Claude
 
 To print a command’s text without Claude reading it, return `{ text, isTextDisplayOnly: true }` from a hook that doesn’t call [`next`](plugins-mods-reference.md#the-hook-function), and leave `immediate` off the registration. Otherwise, or before v2.1.326, Claude can read the text.
+
+#### [](#set-the-exit-code-of-a-non-interactive-run)Set the exit code of a non-interactive run
+
+To set the exit code when you run `claude -p "/standup"` in your shell, return an `exitCode` field from the `command.run` hook, as an integer from 0 to 255. Make the command the whole prompt, and return from the hook without calling [`next`](plugins-mods-reference.md#the-hook-function). If you pass [`--output-format stream-json`](../02-Claude-Code-CLI/cli-reference.md#cli-flags), Claude Code ignores the field.
 
 ### [](#add-a-tool)Add a tool
 
@@ -19590,7 +19774,7 @@ A mod reaches the file system, processes, and the network through the mods API, 
 Files, processes, and requests have a few rules of their own:
 
 - **Paths**: in `$.fs` and `$.process`, a relative path resolves against the working directory of the session, or of the subagent whose event the hook is handling
-- **`$.fs.list`**: returns one directory’s entries as `{ name, kind, size, isLink }` and isn’t recursive
+- **`$.fs.list`**: returns one directory’s entries as `{ name, kind, size, isLink, mtimeMs }` and isn’t recursive. The `mtimeMs` field is a file’s modification time in milliseconds since the epoch, or `0` for any other kind of entry.
 - **`$.process.run`**: takes an argument list and uses no shell. It resolves to `{ exitCode, stdout, stderr }` whatever the exit code. It rejects if the program can’t start or is still running at the timeout, which is 30 seconds by default, so wrap it in `try` and `catch`.
 - **`$.http.fetch`**: follows up to five redirects. On a redirect to a different origin, it keeps only the `accept`, `accept-language`, `content-type`, and `user-agent` request headers you set and drops the rest, so a request that depends on another header, such as `Authorization`, can fail after that redirect. The [limits](plugins-mods-reference.md#limits) give its timeout and body sizes.
 
@@ -20362,7 +20546,7 @@ A turn is everything Claude does in answer to one prompt. Handle `turn.start`, `
 |:---|:---|:---|
 | `turn.start` | A turn begins. A subagent’s turn fires it with `e.agentId` set, which requires Claude Code v2.1.299 or later. | Observe. `e.turnId` identifies the turn in the other two events. |
 | `turn.step` | Claude Code is about to send one request to the model. A turn with tool calls has several. `e.agentId` is set for a subagent’s request. | Read each request’s token usage, send it to a different model with `next({ ...e, model })`, or answer without calling the model |
-| `turn.complete` | The turn ended, including a turn the user interrupted, where `e.isAborted` is `true`. `e.answer` is Claude’s final text, `e.durationMs` how long it took, and `e.usage` the turn’s token totals. A subagent’s turn fires it with `e.agentId` set. | Observe. In the main conversation, return an object with a `text` field, such as `{ text: 'Done in 12 seconds' }`, to show a line under the answer. |
+| `turn.complete` | The turn ended, including a turn the user interrupted, where `e.isAborted` is `true`. `e.reason` is `answer`, `aborted`, `refusal`, or `error`. `e.answer` is Claude’s final text, `e.durationMs` how long it took, and `e.usage` the turn’s token totals. A subagent’s turn fires it with `e.agentId` set. | Observe. In the main conversation, return an object with a `text` field, such as `{ text: 'Done in 12 seconds' }`, to show a line under the answer. |
 
 Write a `turn.step` hook as an async generator, because the event streams. `yield* next(e)` forwards the response as it streams and evaluates to the finished result. This hook logs how much of each request the Claude API served from the [prompt cache](../02-Claude-Code-CLI/prompt-caching.md):
 
@@ -22939,6 +23123,7 @@ Back to top
   - [Follow the test kit’s rules](#follow-the-test-kit%E2%80%99s-rules)
   - [Look up what a stub returns](#look-up-what-a-stub-returns)
   - [Check a result with expect](#check-a-result-with-expect)
+  - [Pass options to a test](#pass-options-to-a-test)
 - [Test a timer](#test-a-timer)
 - [Test a drawing](#test-a-drawing)
   - [Test a drawing after /clear](#test-a-drawing-after-clear)
@@ -23121,7 +23306,7 @@ The kit also exports ready-made mocks for the clock, the store, environment vari
 | `session.start` | `() => ({ cwd: '/work' })` |
 | `turn.start` | `($, e) => ({ turnId: e.turnId })` |
 | `tool.call` | `() => ({ result: '...' })` |
-| `turn.complete` | `() => ({ text: '' })`. Fire it with `$.turn.complete({ turnId, answer, durationMs, isAborted: false, usage: null })`. |
+| `turn.complete` | `() => ({ text: '' })`. Fire it with `$.turn.complete({ turnId: '...', reason: 'answer', answer: '...', durationMs: 0, isAborted: false })`. |
 | `prompt.submit` | `($, e) => ({ text: e.text })` |
 | `prompt.fill` | `() => ({ isFilled: true })` |
 | `$.prompt.read` | `() => ({ value: { text: '...', cursor: 0 } })` |
@@ -23136,6 +23321,25 @@ The kit also exports ready-made mocks for the clock, the store, environment vari
 ### [](#check-a-result-with-expect)Check a result with `expect`
 
 `expect` has its own set of assertions, such as `toEqual` and `toHaveLength`, which go after the value you’re checking, as in `expect(answer.text).toBe('ok')`. For the full list, search `claude-code/index.d.ts` in [the types for your build](plugins-mods-create.md#get-the-types-for-your-build) for `type Matchers`. Put `.not` before the assertion to check the opposite. To check what a promise settles with, put `.resolves` or `.rejects` right after `expect(...)` and `await` the line, as in `await expect(promise).rejects.toThrow()`. When an `expect` fails inside a stub or hook that you passed to `on` as a plain function rather than an async generator, the test fails. The engine skips that hook, and the failure output names it, such as `in the test's store.set hook`.
+
+### [](#pass-options-to-a-test)Pass options to a test
+
+To give a test more time or set your mod’s configuration, pass an object between the name and the body, as in `test(name, { timeoutMs, options }, body)`. The object takes these fields, plus the `plugins` array shown in [Test a policy mod](#test-a-mod-that-judges-other-mods):
+
+- **`timeoutMs`**: the test’s timeout in milliseconds, 5000 by default. A test that runs longer fails with an error such as `timed out after 5000 ms`.
+- **`options`**: the [`userConfig`](plugins-components.md#user-configuration) values for the mod under test. Your mod’s `register(on, options)` function receives them, with the manifest’s defaults filled in for values you omit.
+
+This test is for a mod whose manifest declares a `greeting` value in `userConfig` and whose `/hello` command replies with it. The test sets `greeting` to `yo`, sets a 10-second timeout, and checks the reply:
+
+```python
+import { expect, test } from 'claude-code/testing'
+
+test('greets with the configured word', { options: { greeting: 'yo' }, timeoutMs: 10000 }, async ($, on) => {
+  // The first call on $ loads your mod, so its register receives { greeting: 'yo' } plus the manifest's other defaults
+  const answer = await $.command.run({ command: 'hello', args: '' })
+  expect(answer.text).toBe('yo')
+})
+```
 
 ## [](#test-a-timer)Test a timer
 
@@ -24644,7 +24848,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Plugin manifest reference - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins/manifest-reference
+Source: https://code.claude.com/docs/en/plugins-reference
 Path: 08-Plugins-Skills/plugins-reference.md
 
 ## On this page

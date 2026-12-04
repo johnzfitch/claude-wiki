@@ -271,7 +271,7 @@ Unless you choose a TTL yourself, Claude Code requests the one-hour TTL only on 
 | Main conversation | One hour | Five minutes |
 | Everything else | Five minutes, except the server-controlled helper requests, which get one hour | Five minutes |
 
-Once you go over your plan’s usage limit and Claude Code draws on [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), you are billed for that usage, so Claude Code drops the main conversation to the five-minute TTL, which charges a lower rate for cache writes. To keep the one-hour TTL there, [choose the TTL yourself](#choose-the-ttl-yourself).
+Once you go over your plan’s usage limit and Claude Code draws on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), you are billed for that usage, so Claude Code drops the main conversation to the five-minute TTL, which charges a lower rate for cache writes. To keep the one-hour TTL there, [choose the TTL yourself](#choose-the-ttl-yourself).
 
 ### [](#choose-the-ttl-yourself)Choose the TTL yourself
 

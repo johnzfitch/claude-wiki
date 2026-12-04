@@ -2,7 +2,7 @@
 title: "How to use Claude in your preferred language | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:30:43Z"
+fetched_at: "2026-12-04T06:21:45Z"
 tags: ["claude-ai"]
 ---
 

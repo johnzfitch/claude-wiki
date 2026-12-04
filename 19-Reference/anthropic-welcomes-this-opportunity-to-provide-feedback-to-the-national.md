@@ -2,7 +2,7 @@
 title: "Anthropic welcomes this opportunity to provide feedback to the National"
 source_url: "https://www-cdn.anthropic.com/257e6352c677beeffcbce24233211887173a41dc/2023.06.06-Anthropic_NTIA_Comment_v2.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:26:38Z"
+fetched_at: "2026-12-04T06:22:42Z"
 tags: ["news-research"]
 ---
 

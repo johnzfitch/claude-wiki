@@ -2,8 +2,8 @@
 title: "Use the mods API - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/api"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:28:31Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-04T06:21:35Z"
+last_modified: "Fri, 04 Dec 2026 04:40:58 GMT"
 tags: ["api", "claude-code", "plugins"]
 ---
 
@@ -14,6 +14,7 @@ Back to top
 - [Add a command or a tool](#add-a-command-or-a-tool)
   - [Add a command](#add-a-command)
   - [Hide command text from Claude](#hide-command-text-from-claude)
+  - [Set the exit code of a non-interactive run](#set-the-exit-code-of-a-non-interactive-run)
   - [Add a tool](#add-a-tool)
 - [Call a model](#call-a-model)
   - [Send one prompt](#send-one-prompt)
@@ -75,6 +76,10 @@ After the session starts, `/standup` appears with its description in the list yo
 #### [](#hide-command-text-from-claude)Hide command text from Claude
 
 To print a command’s text without Claude reading it, return `{ text, isTextDisplayOnly: true }` from a hook that doesn’t call [`next`](plugins-mods-reference.md#the-hook-function), and leave `immediate` off the registration. Otherwise, or before v2.1.326, Claude can read the text.
+
+#### [](#set-the-exit-code-of-a-non-interactive-run)Set the exit code of a non-interactive run
+
+To set the exit code when you run `claude -p "/standup"` in your shell, return an `exitCode` field from the `command.run` hook, as an integer from 0 to 255. Make the command the whole prompt, and return from the hook without calling [`next`](plugins-mods-reference.md#the-hook-function). If you pass [`--output-format stream-json`](../02-Claude-Code-CLI/cli-reference.md#cli-flags), Claude Code ignores the field.
 
 ### [](#add-a-tool)Add a tool
 
@@ -408,7 +413,7 @@ A mod reaches the file system, processes, and the network through the mods API, 
 Files, processes, and requests have a few rules of their own:
 
 - **Paths**: in `$.fs` and `$.process`, a relative path resolves against the working directory of the session, or of the subagent whose event the hook is handling
-- **`$.fs.list`**: returns one directory’s entries as `{ name, kind, size, isLink }` and isn’t recursive
+- **`$.fs.list`**: returns one directory’s entries as `{ name, kind, size, isLink, mtimeMs }` and isn’t recursive. The `mtimeMs` field is a file’s modification time in milliseconds since the epoch, or `0` for any other kind of entry.
 - **`$.process.run`**: takes an argument list and uses no shell. It resolves to `{ exitCode, stdout, stderr }` whatever the exit code. It rejects if the program can’t start or is still running at the timeout, which is 30 seconds by default, so wrap it in `try` and `catch`.
 - **`$.http.fetch`**: follows up to five redirects. On a redirect to a different origin, it keeps only the `accept`, `accept-language`, `content-type`, and `user-agent` request headers you set and drops the rest, so a request that depends on another header, such as `Authorization`, can fail after that redirect. The [limits](plugins-mods-reference.md#limits) give its timeout and body sizes.
 

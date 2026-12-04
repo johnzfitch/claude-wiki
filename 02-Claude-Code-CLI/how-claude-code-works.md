@@ -109,7 +109,7 @@ Claude Code runs in three environments, each with different tradeoffs for where 
 
 ### [](#interfaces)Interfaces
 
-You can access Claude Code through the terminal, the [desktop app](../16-Mobile-Desktop/desktop.md), [IDE extensions](../03-IDE-Integrations/vs-code.md), [claude.ai/code](https://claude.ai/code), [Remote Control](remote-control.md), and [CI/CD pipelines](github-actions.md). The interface determines how you see and interact with Claude, but the underlying agentic loop is identical. See [Use Claude Code everywhere](../01-Getting-Started/overview.md#use-claude-code-everywhere) for the list.
+You can access Claude Code through the terminal, the [desktop app](../16-Mobile-Desktop/desktop.md), [IDE extensions](../03-IDE-Integrations/vs-code.md), [claude.ai/code](https://claude.ai/code), [Remote Control](remote-control.md), and [CI/CD pipelines](github-actions.md). The interface determines how you see and interact with Claude, but the underlying agentic loop is identical. See [Use Claude Code everywhere](code-home.md#use-claude-code-everywhere) for the list.
 
 ## [](#work-with-sessions)Work with sessions
 

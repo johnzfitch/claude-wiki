@@ -2,7 +2,7 @@
 title: "How enterprises are building AI agents in 2026 | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-enterprises-are-building-ai-agents-in-2026"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-03T06:28:16Z"
+fetched_at: "2026-12-04T06:21:27Z"
 tags: ["agents", "enterprise"]
 ---
 

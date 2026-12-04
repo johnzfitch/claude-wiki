@@ -52,6 +52,7 @@
 - [bunq Claude Code case study | Claude by Anthropic](bunq.md) — ~80% automated support resolution
 - [Campfire Claude Platform (API) case study | Claude by Anthropic](campfire.md) — in bank reconciliation time
 - [Canva Claude Enterprise case study | Claude by Anthropic](canva.md) — empowered with Claude for Work across all teams
+- [Capitec Case Study | Claude by Anthropic | Claude by Anthropic](capitec.md) — About 30% less call-center time
 - [CARE Claude Enterprise case study | Claude by Anthropic | Claude by Anthropic](care-international.md) — saved each week per person on the roughly 20-person Foundation Partnerships team
 - [Carta Healthcare Claude Platform (API) case study | Claude by Anthropic](carta-healthcare.md) — in time required for clinical data abstraction
 - [Carvana Claude Tag case study | Claude by Anthropic](carvana.md) — after Claude Tag began resolving the root causes behind them
@@ -92,7 +93,6 @@
 - [Crunched Claude Platform (API) case study | Claude by Anthropic](crunched.md) — on Excel modeling for finance and consulting workflows by leveraging Claude Opus 4.5 and Sonnet 4.5
 - [Cubic Claude Platform (API) case study | Claude by Anthropic](cubic.md) — feedback cycle - 2 min vs 2 hours
 - [Cursor Claude case study | Claude by Anthropic](cursor-qa.md) — builds software with Cursor
-- [Customer stories | Claude by Anthropic](claude-com-customers.md) — \$1.9 trillion a year counts on Stripe Stripe counts on Claude
 - [Customer stories | Claude by Anthropic](customers.md) — \$1.9 trillion a year counts on Stripe Stripe counts on Claude
 - [Customer story | Sendbird | Claude](sendbird.md) — competitive win rate increase
 - [Customer story | Spring.new | Claude | Claude by Anthropic](spring-new.md) — time savings on R&D projects
@@ -118,12 +118,12 @@
 - [Epilepsy Foundation Claude Platform (API) case study | Claude by Anthropic](epilepsy-foundation.md) — 60,000 interactions with Sage
 - [Epilepsy Foundation Q&A | Claude by Anthropic](epilepsy-foundation-qa.md) — AWS Imagine grant drafted in a day
 - [eSentire Claude Platform (API) case study | Claude by Anthropic](esentire.md) — 99.96% ransomware containment before encryption
+- [etoro Case Study | Claude by Anthropic | Claude by Anthropic](etoro.md) — for a full rebuild of the etoro mobile app
 - [Eve Legal Claude Platform (API) case study | Claude by Anthropic](eve-legal.md) — 60 days faster settlement times
 - [EvenUp Claude case study | Claude by Anthropic](evenup.md) — Documents drafted in minutes,
 - [Factory Claude Platform (API) case study | Claude by Anthropic](factory.md) — of development time saved
 - [Figma Claude Platform (API) case study | Claude by Anthropic](figma.md) — Working prototypes in minutes
 - [Financial services | Claude by Anthropic](finance.md) — Claude helps leading financial institutions across banking, insurance, asset and wealth management, and fintech improve how they serve clients and markets and…
-- [Financial services | Claude by Anthropic](financial-services.md) — Claude helps leading financial institutions across banking, insurance, asset and wealth management, and fintech improve how they serve clients and markets and…
 - [Firecrawl Case Study | Claude by Anthropic | Claude by Anthropic](firecrawl.md) — pull requests opened through Claude Tag since late June
 - [Fountain Claude Platform (API) case study | Claude by Anthropic](fountain.md) — in manual screening effort
 - [Freedom Forever Claude Platform (API) case study | Claude by Anthropic](freedom-forever.md) — on complex web automation tests (39 of 40 runs passed), compared to 20–60% for alternative frameworks
@@ -155,7 +155,6 @@
 - [IG Group Claude Enterprise case study | Claude by Anthropic](ig-group.md) — increase in certain cases
 - [Impel Claude case study | Claude by Anthropic](impel.md) — down from the 3 to 6 months reps once needed per new product
 - [Inscribe Claude Platform (API) case study | Claude by Anthropic](inscribe.md) — in output for one client example
-- [Intercom Claude Platform (API) case study | Claude by Anthropic](customers-intercom.md) — rate with human-quality support responses
 - [Intercom Claude Platform (API) case study | Claude by Anthropic](intercom.md) — rate with human-quality support responses
 - [Intuit Claude Platform (API) case study | Claude by Anthropic](intuit.md) — TurboTax customers during peak season
 - [JAKALA Claude case study | Claude by Anthropic](jakala.md) — ~70% reduction in time spent
@@ -201,6 +200,7 @@
 - [Money Forward Claude Code case study | Claude by Anthropic](money-forward.md) — have adopted Claude Code as part of their daily workflow
 - [Montgomery County Food Bank Claude case study | Claude by Anthropic | Claude by Anthropic](montgomery-county-food-bank.md) — of biweekly driver/warehouse associate overtime after Claude helped analyze work shifts
 - [Mutiny Claude Platform (API) case study | Claude by Anthropic](mutiny.md) — 3x improvement in design satisfaction
+- [MVB Bank Case Study | Claude by Anthropic | Claude by Anthropic](mvb-bank.md) — annualized hours saved across 37 digital workers
 - [N26 Claude Platform (API) case study | Claude by Anthropic](n26.md) — of tasks across targeted processes, with ongoing improvements
 - [n8n Claude Platform (API) case study | Claude by Anthropic](n8n.md) — From concept to first production of the AI Workflow Builder, powered by Claude
 - [National Domestic Workers Alliance Claude case study | Claude by Anthropic](national-domestic-workers-alliance.md) — 93% of beta testers took action
@@ -210,7 +210,6 @@
 - [Newfront Claude Platform (API) case study | Claude by Anthropic](newfront.md) — in document processing through automation
 - [Nonprofits | Claude by Anthropic](nonprofits.md) — Claude helps nonprofits turn limited resources into lasting impact. Fund your mission, change how your organization runs, and build new tools or services for…
 - [Notability Claude Platform (API) case study | Claude by Anthropic](notability.md) — 220 million quiz questions
-- [Notion Claude Managed Agents case study | Claude by Anthropic](customers-notion.md) — 30+ concurrent agent tasks from a single task board
 - [Notion Claude Managed Agents case study | Claude by Anthropic](notion.md) — 30+ concurrent agent tasks from a single task board
 - [Notion Q&A | Claude Managed Agents | Claude by Anthropic](notion-qa.md) — created in the first three weeks
 - [Novo Nordisk Claude Code case study | Claude by Anthropic](novo-nordisk.md) — time spent producing clinical study documentation reduced from 10+ weeks to 10 minutes
@@ -272,10 +271,10 @@
 - [Slack Claude Platform (API) case study | Claude by Anthropic](slack.md) — Saved by the average user through summarization and recap features
 - [Smartsheet Claude Platform (API) case study | Claude by Anthropic](smartsheet.md) — 1.76 million MCP tool calls
 - [Snowflake Claude Platform (API) case study | Claude by Anthropic](snowflake.md) — on complex text-to-SQL tasks
+- [Solve Intelligence Case Study | Claude by Anthropic | Claude by Anthropic](solve-intelligence.md) — ~60% average efficiency gains
 - [Solvely.ai Claude Platform (API) case study | Claude by Anthropic](solvely.md) — app on App Store with 4.8/5 star rating
 - [Sourcegraph Claude Enterprise case study | Claude by Anthropic](sourcegraph-claude-for-work.md) — accuracy in identifying board meeting issues
 - [Sourcegraph Claude Platform (API) case study | Claude by Anthropic](customers-sourcegraph.md) — improvement over previous model
-- [Sourcegraph Claude Platform (API) case study | Claude by Anthropic](sourcegraph.md) — improvement over previous model
 - [Spellbook Claude Platform (API) case study | Claude by Anthropic](spellbook.md) — 530,000 contract reviews per month
 - [Spotify Claude Agent SDK case study | Claude by Anthropic](spotify.md) — Claude Agent SDKClaude Platform
 - [Spotify | Office Hours with Boris Cherny | Claude by Anthropic](spotify-boris-office-hours.md) — Office Hours with Boris Cherny
@@ -332,3 +331,4 @@
 - [Zendesk Claude and AWS case study | Claude by Anthropic](zendesk.md) — 1 million custom agent executions
 - [Zingage Claude Platform (API) case study | Claude by Anthropic](zingage.md) — in after-hours labor costs at one Medicaid agency
 - [Zoom Claude Platform (API) case study | Claude by Anthropic](customers-zoom.md) — in meeting summary accuracy
+- [Zoom Claude Platform (API) case study | Claude by Anthropic](zoom.md) — in meeting summary accuracy

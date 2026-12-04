@@ -2,7 +2,8 @@
 title: "Salesforce Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/salesforce"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:44Z"
+fetched_at: "2026-12-04T06:22:59Z"
+last_modified: "Fri, 04 Dec 2026 06:18:38 GMT"
 tags: ["case-studies"]
 ---
 
@@ -28,21 +29,6 @@ Beyond engineering, Claude powers Slackbot, the AI assistant built into Slack. N
 In October 2025, Salesforce named Claude a preferred model for Agentforce 360 and the first model fully contained inside its trust boundary. Claude traffic stays within Salesforce-managed virtual private clouds under its existing security controls, which is what lets regulated customers in financial services, healthcare, and life sciences run agents on Claude. In August 2026, the companies deepened the partnership with Claudeforce, bringing Salesforce’s data, workflows, business logic, and governance directly into Claude. This positions Claude as the preferred model for third-party AI experiences built on Headless Toolkit, which exposes the full capabilities of the Salesforce platform so humans and agents can build, act, and deliver experiences on any surface. It launched with Salesforce in Claude, a plugin with 37 prebuilt sales skills that lets sellers and agents reason over the full revenue cycle, automate pipeline updates, and take governed action from within Claude.  
   
 *Story originally published Oct 26 2026*
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

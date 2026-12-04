@@ -2,7 +2,7 @@
 title: "OpusClip Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/opusclip"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:41Z"
+fetched_at: "2026-12-04T06:22:55Z"
 tags: ["case-studies", "claude-code", "cli"]
 ---
 
@@ -97,21 +97,6 @@ The shift extended across the team. Umlauf went from BDR to GTM Engineer and is 
 ## What’s next
 
 OpusClip’s next step is moving from on-demand workflows to proactive ones: agents that flag risks and surface insights continuously, rather than waiting for a slash command or a scheduled report. The team is actively building toward three use cases: an agent that triages inbound campaign replies by classifying intent and drafting responses in each AE’s voice; a pre-call research agent that listens for new calendar events and drops a brief into the meeting 12 hours before it happens; and a CSM account-health watcher that monitors usage, support, and CRM data continuously and surfaces churn risk or expansion opportunity before either side has asked. “We’ve already validated the workflows,” Schrepf said. “Now we want them running continuously.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

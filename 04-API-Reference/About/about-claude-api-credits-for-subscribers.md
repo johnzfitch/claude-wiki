@@ -160,7 +160,7 @@ Your monthly cost depends mainly on the model you choose and how often your appl
 - Choose a model that fits each task. To learn how, see [Choosing the right model](../../20-Models/about-claude-models-choosing-a-model.md).
 - Use [prompt caching](../Guides/build-with-claude-prompt-caching.md) for repeated context.
 - Use the [Message Batches API](../Guides/build-with-claude-batch-processing.md) for work that doesn’t need an immediate response. It costs 50 percent less.
-- Check [pricing](../../17-Billing-Plans/about-claude-pricing.md) and track spend on the [Cost](../Other/settings-profile.md) page in the Claude Console.
+- Check [pricing](../../17-Billing-Plans/about-claude-pricing.md) and track spend on the [Cost](../Other/spending-rate-limits.md) page in the Claude Console.
 
 ## Related
 

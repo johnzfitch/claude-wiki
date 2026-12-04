@@ -2,7 +2,7 @@
 title: "OffDeal Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/offdeal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:29:48Z"
+fetched_at: "2026-12-04T06:22:05Z"
 tags: ["agents", "case-studies", "sdk", "subagents"]
 ---
 
@@ -80,7 +80,7 @@ Financial services
 
 Accelerate financial due diligence, modeling, and analysis with enterprise-grade AI built for compliance and security.
 
-[Read more](financial-services.md)
+[Read more](finance.md)
 
 ## The outcome
 
@@ -97,13 +97,13 @@ A year in, the new process is working. Businesses that historically couldn’t a
 ## Related stories
 
 
+### MVB Bank gives its teams 87,000 hours back with Claude
+
+
+### How Capitec uses Claude to safely serve 26 million bank clients
+
+
+### etoro rebuilds its apps, agents, and brand with Claude
+
+
 ### Transforming e-commerce in Latin America
-
-
-### Scaling AI for over 12K employees
-
-
-### How Qonto delegates financial admin for small businesses with Claude on Amazon Bedrock
-
-
-### Pictet turns weeks of work into hours with Claude Code

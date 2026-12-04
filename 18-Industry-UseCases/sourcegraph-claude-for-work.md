@@ -2,7 +2,7 @@
 title: "Sourcegraph Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/sourcegraph-claude-for-work"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:46Z"
+fetched_at: "2026-12-04T06:23:24Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -30,7 +30,7 @@ Community insights
 
 accelerated feedback analysis for product development
 
-Sourcegraph is a code intelligence company that builds tools for developers to search and navigate code across an entire codebase. Sourcegraph uses Claude to power its AI Coding assistant, [Cody](sourcegraph.md). And now, Sourcegraph is using Claude for Work to transform community feedback into actionable insights for their product team.
+Sourcegraph is a code intelligence company that builds tools for developers to search and navigate code across an entire codebase. Sourcegraph uses Claude to power its AI Coding assistant, [Cody](customers-sourcegraph.md). And now, Sourcegraph is using Claude for Work to transform community feedback into actionable insights for their product team.
 
 With Claude, Sourcegraph efficiently:
 

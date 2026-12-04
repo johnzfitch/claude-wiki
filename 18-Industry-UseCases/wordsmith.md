@@ -2,7 +2,7 @@
 title: "Wordsmith Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/wordsmith"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:50Z"
+fetched_at: "2026-12-04T06:22:14Z"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -80,6 +80,9 @@ Looking ahead, Wordsmith plans to use Claude for precision across large bodies o
 ## Related stories
 
 
+### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
+
+
 ### Spellbook runs 530,000 contract reviews a month with Claude
 
 
@@ -87,6 +90,3 @@ Looking ahead, Wordsmith plans to use Claude for precision across large bodies o
 
 
 ### Eve Legal helps plaintiff law firms settle cases 60 days faster with Claude
-
-
-### GC AI powers legal workflows for 1,500 companies, saving lawyers 14 hours a week with Claude

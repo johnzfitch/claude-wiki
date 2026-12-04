@@ -4,6 +4,48 @@
 
 ---
 
+## Access audit logs | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9970975-access-audit-logs
+Path: 13-Enterprise-Admin/access-audit-logs.md
+
+# Access audit logs
+
+
+Audit logs are available for Enterprise organizations only.
+
+Organization Owners and Primary Owners can export data within **[Organization settings \> Data and Privacy](https://claude.ai/admin-settings/data-privacy-controls)** and clicking the "Export logs" button. Upon triggering this export, all audit logs for the organization within the past 180 days will be aggregated. The Owner who requested the export will receive an email containing a download link, which is active for 24 hours. Note that there may be a delay between triggering the export and receiving the email as logs are aggregated.
+
+If your organization runs Claude Desktop on a third-party provider (3P) and manages it from the Enterprise Admin Console, it doesn't have the Data and Privacy page. Instead, open Organization settings, go to the Telemetry & updates page under Desktop 3P, and click the "Export logs" button under Compliance. In that case, the file leaves out some administrator changes, such as new API keys and saves of the Claude Desktop configuration and permission policies. The Compliance API's Activity Feed records these changes, starting when the Primary Owner turns on the Compliance API switch.
+
+Please note that title and content of chats and projects are not available to be exported in audit logs (only their unique identifiers will be exported). However, chat inputs/outputs will be exportable by Primary Owners via **[data exports](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**.
+
+**Note:**
+
+- You can’t export data using the "Export logs" button if your organization uses customer-managed encryption keys on an Enterprise plan. Audit log events are available in the Compliance API. For more information, refer to **[Access the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
+
+- Audit log exports don't include the new version of projects (beta) or changes to its setting. The Compliance API activity feed records projects on the new version under the same events as classic projects.
+
+## Log Structure
+
+Audit logs consist of the following columns:
+
+[TABLE]
+
+## Entities
+
+The entities that can be affected by events. Entity info follows this structure:
+
+[TABLE]
+
+[TABLE]
+
+## Recorded Events
+
+[TABLE]
+
+---
+
 ## Set up Claude Code for your organization - Claude Code Docs
 
 Source: https://code.claude.com/docs/en/admin-setup
@@ -36,7 +78,7 @@ Copy pageCopy page
 
 Claude Code enforces organization policy through managed settings that take precedence over local developer configuration. You deliver those settings from the Claude admin console, your mobile device management (MDM) system, or a file on disk. The settings control which tools, commands, servers, and network destinations Claude can reach. This page walks through the deployment decisions in order. Each row links to the section below and to the reference page for that area.
 
-SSO, SCIM provisioning, and seat assignment are configured at the Claude account level. See the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide) and [seat assignment](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md) for those steps.
+SSO, SCIM provisioning, and seat assignment are configured at the Claude account level. See the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide) and [seat assignment](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan) for those steps.
 
 | Decision | What you’re choosing | Reference |
 |:---|:---|:---|
@@ -185,7 +227,7 @@ Choose monitoring based on what you need to report on. The dashboards, APIs, and
 | Programmatic reporting | Per-user usage and cost data over an API | [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) for Enterprise, [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) for Console | [Costs](../17-Billing-Plans/costs.md#manage-costs-for-your-organization) |
 | Spend controls | Spend limits and rate limits | [Organization settings](https://claude.ai/admin-settings/usage) for Teams / Enterprise, workspace limits for Console; on third-party clouds, cloud budget controls or a [Claude apps gateway](claude-apps-gateway.md) with per-user [spend limits](claude-apps-gateway-spend-limits.md) | [Costs](../17-Billing-Plans/costs.md#manage-costs-for-your-organization) |
 
-On Teams and Enterprise, per-user usage and spend numbers come from the [spend report](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) in your organization’s analytics settings, not the analytics dashboard. Cloud providers expose spend through AWS Cost Explorer, GCP Billing, or Azure Cost Management. For planning enterprise budgets across Claude chat, Claude Code, and Cowork, see the [Claude Enterprise consumption guide](claude-enterprise-consumption-guide.md).
+On Teams and Enterprise, per-user usage and spend numbers come from the [spend report](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md) in your organization’s analytics settings, not the analytics dashboard. Cloud providers expose spend through AWS Cost Explorer, GCP Billing, or Azure Cost Management. For planning enterprise budgets across Claude chat, Claude Code, and Cowork, see the [Claude Enterprise consumption guide](claude-enterprise-consumption-guide.md).
 
 ## [](#review-data-handling)Review data handling
 
@@ -291,7 +333,7 @@ Navigate to [claude.ai/analytics/claude-code](https://claude.ai/analytics/claude
 - **Leaderboard**: top contributors ranked by Claude Code usage
 - **Data export**: download contribution data as CSV for custom reporting
 
-For per-user token counts and cost estimates, configure [OpenTelemetry export](monitoring-usage.md), or export the [spend report](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) from your organization’s analytics settings, which lists token usage and estimated usage-credit spend per user and per model.
+For per-user token counts and cost estimates, configure [OpenTelemetry export](monitoring-usage.md), or export the [spend report](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md) from your organization’s analytics settings, which lists token usage and estimated usage-credit spend per user and per model.
 
 ### [](#enable-contribution-metrics)Enable contribution metrics
 
@@ -449,7 +491,7 @@ The team insights table shows these per-user columns for the date range you sele
 - **Spend**: per-user total API costs.
 - **Lines accepted**: per-user total of lines that the Edit and Write tools added or removed in accepted edits.
 
-Spend figures in the Console dashboard are estimates for analytics purposes. For actual costs, refer to the [Cost page](../04-API-Reference/Other/settings-profile.md).
+Spend figures in the Console dashboard are estimates for analytics purposes. For actual costs, refer to the [Cost page](../04-API-Reference/Other/spending-rate-limits.md).
 
 ## [](#related-resources)Related resources
 
@@ -471,8 +513,6 @@ Source: https://support.claude.com/en/articles/8114513-business-associate-agreem
 Path: 13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md
 
 # Business Associate Agreements (BAA) for Commercial Customers
-
-Updated today
 
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*
@@ -851,7 +891,7 @@ The techniques below are the ones that most reliably move someone from a first t
 | Recover from an incorrect result | Rather than rephrasing the request, paste the failing test or stack trace back to Claude and ask it to address that specific failure. |
 | Keep edits surgical | Ask for a diff, or specify “only change X.” Claude respects scope when scope is stated. |
 
-Claude Code is updated frequently. Verify version-specific details against the [documentation home page](../01-Getting-Started/overview.md) before distributing this material internally.
+Claude Code is updated frequently. Verify version-specific details against the [documentation home page](../02-Claude-Code-CLI/code-home.md) before distributing this material internally.
 
 
 Communications kit
@@ -4786,7 +4826,7 @@ Claude Enterprise adds rich analytics and audit logs (including contribution met
 
 [TABLE]
 
-**Docs: [Roles and permissions](roles-and-permissions.md)**, **[Purchasing and managing seats on Enterprise plans](../17-Billing-Plans/purchasing-and-managing-seats-on-enterprise-plans.md), [How am I billed for my Enterprise plan?](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**, **[Using Claude Code with your Enterprise plan](https://support.claude.com/en/articles/11845131-using-claude-code-with-your-team-or-enterprise-plan)**
+**Docs: [Roles and permissions](roles-and-permissions.md)**, **[Purchasing and managing seats on Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans), [How am I billed for my Enterprise plan?](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**, **[Using Claude Code with your Enterprise plan](../17-Billing-Plans/using-claude-code-with-your-team-or-enterprise-plan.md)**
 
 ------------------------------------------------------------------------
 
@@ -4826,13 +4866,13 @@ Claude Enterprise plans offer a hierarchical spend control system. Limits cascad
 
 3.  Set the Organization level limit — this is the global ceiling for all monthly spend.
 
-4.  Set Group level limits — under the "By group" tab. See **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**.
+4.  Set Group level limits — under the "By group" tab. See **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**.
 
 5.  Set Individual level limits — find specific users in the **Spending defaults** section under the “By member” tab.
 
 Owners can set limits to "unlimited," but all consumption is still billed. If a user on a consumption seat hits their limit, they cannot use Claude or Claude Code until the next billing period or until an admin increases their limit.
 
-**Docs: [Configuring spend limits](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**, **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**
+**Docs: [Configuring spend limits](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**, **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**
 
 ------------------------------------------------------------------------
 
@@ -4886,7 +4926,7 @@ Pipelines and scripts don't use `/login`. Either keep a Console org (and its API
 
 Remove migrated developers from the Console org (or rotate their keys). Removal revokes their Console login tokens and disables their Claude Code workspace key, stopping further Console billing from interactive use. API keys they created in other Console workspaces are not disabled by removal — review and disable those separately. Don't remove members until you've confirmed Enterprise access works; there is no automated rollback.
 
-**Docs: [Purchasing and managing seats on Enterprise plans](../17-Billing-Plans/purchasing-and-managing-seats-on-enterprise-plans.md)**
+**Docs: [Purchasing and managing seats on Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)**
 
 ------------------------------------------------------------------------
 
@@ -4970,7 +5010,7 @@ The Claude Console uses a role-based access system with five organization roles:
 
 ### Claude Code User
 
-- Can use the playground and **[Claude Code](../01-Getting-Started/overview.md)**
+- Can use the playground and **[Claude Code](../02-Claude-Code-CLI/code-home.md)**
 
 - Can access Claude Code workspace in your org
 
@@ -5856,7 +5896,7 @@ Think about groups in terms of job function and use case, not organizational hie
 
 - Limit group proliferation. More than 8–10 groups becomes hard to manage. Start with 4–6 and split only if usage patterns clearly diverge.
 
-- Use groups to gate access to high-intensity surfaces. For example: only members of the "Engineering" group can access Claude Code; other users see Chat and Cowork only. Access is granted by the custom roles you assign to each group, and it only takes effect for members whose organization role is set to Custom. Members left on the built-in User role keep everything enabled org-wide. Groups can be created manually or synced from your identity provider. See **[Set up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans)**.
+- Use groups to gate access to high-intensity surfaces. For example: only members of the "Engineering" group can access Claude Code; other users see Chat and Cowork only. Access is granted by the custom roles you assign to each group, and it only takes effect for members whose organization role is set to Custom. Members left on the built-in User role keep everything enabled org-wide. Groups can be created manually or synced from your identity provider. See **[Set up role-based permissions on Enterprise plans](../17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)**.
 
 - Assign group-level spend caps as a starting point, then override at the user level for outliers (e.g., a non-technical PM who needs Claude Code for a specific project).
 
@@ -5870,7 +5910,7 @@ Once groups are configured:
 
 - Consider assigning a "group owner" in each department who is responsible for reviewing usage and fielding questions from their team. This distributes the admin burden and puts someone with business context in the loop. You don't need to make these people Owners or Admins: create a custom role that grants the Analytics (Can view) admin permission—and optionally Billing (Can view) so they can see the Usage page—and assign it to a small 'usage reviewers' group. Admin permissions only apply to members whose role is set to Custom, and Analytics view access is organization-wide rather than limited to their group.
 
-- To give a group owner a view of just their team, you can let them run smart reports scoped to their groups. See **[Let team members run smart reports for specific groups](https://support.claude.com/en/articles/16948886-let-team-members-run-smart-reports-for-specific-groups)**.
+- To give a group owner a view of just their team, you can let them run smart reports scoped to their groups. See **[Let team members run smart reports for specific groups](let-team-members-run-smart-reports-for-specific-groups.md)**.
 
 **Governance tip: Surface access as a first gate**
 
@@ -6014,7 +6054,7 @@ A few ways you can use organization instructions to manage consumption and usage
 
 ### Analytics page
 
-The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. **[Learn more](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)**.
+The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. **[Learn more](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)**.
 
 ### Skills analytics and per-skill ROI
 
@@ -6068,7 +6108,7 @@ Spend-threshold alerts notify admins at 75% and 90% of an org-level spend limit,
 
 ### In-product surveys
 
-The analytics above tell you how much your team uses Claude; surveys tell you what they're doing with it and what's getting in their way. From **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**, admins can send users a short survey that appears in Cowork or chat at a natural break in their work. Pick the audience by group, set a window, and review aggregated results in the console, including response rate, a breakdown by surface and group, and a feed of written answers, with a CSV export per survey. Learn more about **[creating surveys for your organization](create-surveys-for-your-organization-claude-help-center.md)**.
+The analytics above tell you how much your team uses Claude; surveys tell you what they're doing with it and what's getting in their way. From **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**, admins can send users a short survey that appears in Cowork or chat at a natural break in their work. Pick the audience by group, set a window, and review aggregated results in the console, including response rate, a breakdown by surface and group, and a feed of written answers, with a CSV export per survey. Learn more about **[creating surveys for your organization](https://support.claude.com/en/articles/16764057)**.
 
 ### Time at limit (Usage page)
 
@@ -6106,7 +6146,7 @@ For consumption management, surveys are useful for:
 
 - **Finding friction.** Ask where Claude isn't helping. Answers often point to a connector, skill, or model setting to change.
 
-**How to configure:** **Analytics \> Surveys \> New survey**. Primary Owners, Owners, Admins, and custom roles with Analytics view access can create surveys and see results. Responses go to your org's admins, and Anthropic accesses them only as needed to run the service. Don't put regulated data such as PHI in responses. Responses aren't anonymous: the export includes each respondent's email. Surveys aren't available yet for organizations using customer-managed encryption keys (CMEK). See **[Create surveys for your organization](https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization)**.
+**How to configure:** **Analytics \> Surveys \> New survey**. Primary Owners, Owners, Admins, and custom roles with Analytics view access can create surveys and see results. Responses go to your org's admins, and Anthropic accesses them only as needed to run the service. Don't put regulated data such as PHI in responses. Responses aren't anonymous: the export includes each respondent's email. Surveys aren't available yet for organizations using customer-managed encryption keys (CMEK). See **[Create surveys for your organization](create-surveys-for-your-organization.md)**.
 
 ------------------------------------------------------------------------
 
@@ -6226,7 +6266,7 @@ The framework below is flexible and self-paced. Move through the phases at whate
 #### Key resources
 
 - [Use case library(opens in new tab)](https://support.claude.com/all?kind=use-case)
-- [View usage analytics for Team and Enterprise plans(opens in new tab)](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)
+- [View usage analytics for Team and Enterprise plans(opens in new tab)](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
 - [MCP connector directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md)
 
 #### Recommended actions
@@ -6266,8 +6306,8 @@ Sustainable adoption means building internal expertise. As AI becomes embedded i
 
 ## Claude in Chrome admin controls | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls
-Path: 13-Enterprise-Admin/claude-in-chrome-admin-controls.md
+Source: https://support.claude.com/en/articles/13065128
+Path: 13-Enterprise-Admin/claude-in-chrome-admin-controls-claude-help-center.md
 
 # Claude in Chrome admin controls
 
@@ -6288,7 +6328,7 @@ To manage Claude in Chrome settings for your organization:
 
 ## Enable or disable the extension
 
-**Important:** Before enabling Claude in Chrome for your organization, review **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)** to understand the risks of browser-based AI, including the prompt injection classifiers, the safeguards in place, and remaining risks.
+**Important:** Before enabling Claude in Chrome for your organization, review **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** to understand the risks of browser-based AI, including the prompt injection classifiers, the safeguards in place, and remaining risks.
 
 Use the **Enable for your team** toggle to enable or disable Claude in Chrome for your entire organization.
 
@@ -6320,7 +6360,7 @@ With the HIPAA configuration applied to Claude Code (local mode) and Cowork (loc
 
 **To turn on the Cowork side panel for your organization:**
 
-1.  Enable Cowork in the cloud for your organization in **[Organization settings \> Cowork](https://claude.ai/admin-settings/cowork)**. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
+1.  Enable Cowork in the cloud for your organization in **[Organization settings \> Cowork](https://claude.ai/admin-settings/cowork)**. See **[Use Claude Cowork on Team and Enterprise plans](../17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans-claude-help-center.md)**.
 
 2.  Navigate to **[Organization settings \> Claude in Chrome](https://claude.ai/admin-settings/browser-extension)** and toggle **Enable for your team** on.
 
@@ -6348,7 +6388,7 @@ If you want to disable this for members of your organization, you can toggle the
 
 3.  Toggle the extension off.
 
-Alternatively, disable `isLocalDevMcpEnabled` in **[your Enterprise configuration](enterprise-configuration.md)**.
+Alternatively, disable `isLocalDevMcpEnabled` in **[your Enterprise configuration](https://support.claude.com/en/articles/12622667-enterprise-configuration)**.
 
 ## Deployment options
 
@@ -6370,7 +6410,7 @@ To test Claude in Chrome with a subset of users before broader rollout:
 
 3.  Use your IT controls to limit which employees can install the extension.
 
-4.  Share **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)** with pilot users.
+4.  Share **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** with pilot users.
 
 5.  Gather feedback and expand access over time.
 
@@ -6389,9 +6429,9 @@ We recommend sharing these resources with users before they start using Claude i
 
 - **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome)**: Installation and core capabilities
 
-- **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)**: Risks and best practices
+- **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**: Risks and best practices
 
-- **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)**: How users control what Claude can access
+- **[Claude in Chrome permissions guide](../15-Claude-AI-Features/claude-for-chrome-permissions-guide.md)**: How users control what Claude can access
 
 ---
 
@@ -7017,7 +7057,7 @@ One-line replies for the questions you will be asked most.
 | “Do I have to configure anything first?” | No. Install, then run `claude` in any repo. Run `/init` once and you’re set. [Quickstart →](../01-Getting-Started/quickstart.md) |
 | “Where does my code go?” | The CLI runs in your terminal and sends context to Anthropic’s API for inference. On a Team or Enterprise plan, your code and prompts are not used to train models. [Data usage →](data-usage.md) |
 | “Can it see my whole repo?” | It reads what you give it access to. File reads inside your working directory don’t prompt. [Permissions →](../02-Claude-Code-CLI/permissions.md) |
-| “How is this different from Copilot?” | Copilot autocompletes lines. Claude Code is an agent that reads files, runs commands, and makes multi-file edits. [Overview →](../01-Getting-Started/overview.md) |
+| “How is this different from Copilot?” | Copilot autocompletes lines. Claude Code is an agent that reads files, runs commands, and makes multi-file edits. [Overview →](../02-Claude-Code-CLI/code-home.md) |
 | “What should I try first?” | A bug you’ve been putting off because it’s tedious. “The test in \[file\] is flaky, figure out why.” [Quickstart →](../01-Getting-Started/quickstart.md) |
 
 ### [](#prompt-templates)Prompt templates
@@ -7035,7 +7075,7 @@ Share these starter prompts with engineers who have installed but aren’t sure 
 | Make a skill | ”make me a /precommit skill that runs tests and lint before commit” |
 | Debug a stack trace | ”here’s the stack trace, find the root cause, don’t just paper over it” |
 
-Claude Code ships frequently. Verify version-specific details against the [documentation home page](../01-Getting-Started/overview.md) before distributing internally.
+Claude Code ships frequently. Verify version-specific details against the [documentation home page](../02-Claude-Code-CLI/code-home.md) before distributing internally.
 
 
 HIPAA setup
@@ -7244,8 +7284,8 @@ Related resources
 
 ## Create surveys for your organization | Claude Help Center
 
-Source: https://support.claude.com/en/articles/16764057
-Path: 13-Enterprise-Admin/create-surveys-for-your-organization-claude-help-center.md
+Source: https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization
+Path: 13-Enterprise-Admin/create-surveys-for-your-organization.md
 
 # Create surveys for your organization
 
@@ -7382,7 +7422,7 @@ Your new Workspace will now appear in the list of Workspaces.
 
 ## Add members to a Workspace
 
-**Note:** You must add members to your Console organization by following **[these instructions](../04-API-Reference/Other/inviting-members-to-the-claude-console.md)** before you can add them to a Workspace.
+**Note:** You must add members to your Console organization by following **[these instructions](https://support.claude.com/en/articles/13443764-inviting-members-to-the-claude-console)** before you can add them to a Workspace.
 
 1.  Go to the **Members** page (platform.claude.com/settings/members).
 
@@ -7601,7 +7641,7 @@ To set custom retention periods:
 
 4.  Save your changes.
 
-**Important:** Custom retention periods apply to content in chats, projects, and artifacts. They don't apply to standalone **[Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)** at claude.ai/design, [**Claude Tag**](https://support.claude.com/en/articles/15594475-what-is-claude-tag), **[Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md)**, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
+**Important:** Custom retention periods apply to content in chats, projects, and artifacts. They don't apply to standalone **[Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md)** at claude.ai/design, [**Claude Tag**](https://support.claude.com/en/articles/15594475-what-is-claude-tag), **[Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md)**, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
 
 ## Example retention calculation
 
@@ -7609,7 +7649,7 @@ If a conversation’s last message is at 3PM UTC on March 1, nobody opens it aft
 
 ## Monitor retention-related activities
 
-All retention-related actions and changes are automatically tracked in **[audit logs](how-to-access-audit-logs.md)**. You can access these logs to monitor changes to retention settings and data deletion events.
+All retention-related actions and changes are automatically tracked in **[audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs)**. You can access these logs to monitor changes to retention settings and data deletion events.
 
 ---
 
@@ -8051,8 +8091,8 @@ If your proxy sends the headers incorrectly, requests fail with a 400 status and
 
 ## Enterprise configuration for Claude Desktop | Claude Help Center
 
-Source: https://support.claude.com/en/articles/12622667-enterprise-configuration
-Path: 13-Enterprise-Admin/enterprise-configuration.md
+Source: https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop
+Path: 13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md
 
 # Enterprise configuration for Claude Desktop
 
@@ -8148,697 +8188,6 @@ Claude Desktop reads this setting when it launches. After you change it, quit an
 
 ---
 
-## Claude Enterprise plan | Claude by Anthropic
-
-Source: https://www.claude.com/enterprise
-Path: 13-Enterprise-Admin/enterprise.md
-
-# Claude enterprise solutions
-
-The frontier, on every desk
-
-Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
-
-## Trusted by the world’s leading organizations
-
-> “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
-
-30+concurrent agent tasks from a single task board
-
-97%reduction in prototyping time
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Managed Agents
-
-Location:  
-North America
-
-> “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
-
-1000xclinical study documentation down from 10 weeks to 10 minutes
-
-Industry:  
-Life sciences
-
-Company size:  
-Large
-
-Product:  
-Claude Code
-
-Location:  
-Europe
-
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200× fastercredit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90%week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
-> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
-
-87%reduction in customer support time
-
-30%more accurate teams making sharper calls
-
-Industry:  
-Transportation
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
-
-30+concurrent agent tasks from a single task board
-
-97%reduction in prototyping time
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Managed Agents
-
-Location:  
-North America
-
-> “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
-
-1000xclinical study documentation down from 10 weeks to 10 minutes
-
-Industry:  
-Life sciences
-
-Company size:  
-Large
-
-Product:  
-Claude Code
-
-Location:  
-Europe
-
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200× fastercredit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-1 of 6
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-## Built for enterprise
-
-### Built on leading models
-
-Claude is a leader on reasoning, coding, and analysis benchmarks. The same frontier models power every surface, from business apps to developer tools.
-
-### No model training by default
-
-Your prompts, data, and results are not used to train our models by default. Review our data practices at the Trust Center.
-
-### Flexible by design
-
-Pick the products and platform that are right for your teams, whether you’re collaborating with Claude at work or building your own products and offerings.
-
-### Made to pass security review
-
-The security, compliance, and admin controls your organization needs.
-
-[Learn more (opens in new tab)](https://trust.anthropic.com/)
-
-\*Data retention controls and OTEL monitoring are currently available on Claude Enterprise only.
-
-- 
-
-  Single sign-on (SSO/SAML) and domain capture
-- 
-
-  SOC 2, ISO 27001, GDPR, and CCPA compliance
-- 
-
-  Usage analytics and reporting
-- 
-
-  SCIM provisioning
-- 
-
-  Spend controls
-- 
-
-  Data retention controls\*
-- 
-
-  Compliance API
-- 
-
-  HIPAA-ready offering
-- 
-
-  Audit logs and OpenTelemetry monitoring\*
-- 
-
-  Role-based access control (RBAC)
-
-## Bring Claude to your enterprise two ways
-
-Deploy Claude to your workforce or build it into your products.
-
-### Claude Enterprise
-
-Give every employee secure access to Chat, Claude Cowork, Claude Code, and your company's connectors. Get the admin controls, management, and visibility your IT and security teams need.
-
-[See plans](#pricing)
-
-### Claude Platform
-
-Access the Claude API to power new experiences, ship production-grade agents, and integrate Claude into the workflows and applications you're building.
-
-[Explore the platform](https://www.claude.com/platform/api)
-
-Results with Claude Code
-
-90%
-
-less time spent on complex code migrations
-
-## Secure products for employees, everywhere your teams work
-
-Claude Code
-
-Claude Cowork
-
-Claude Chat
-
-Claude Security
-
-### Code faster across your enterprise stack
-
-Build, debug, and ship using natural language from your terminal, IDE, Slack, or the web. Claude Code works wherever your team does.
-
-[Learn more](../15-Claude-AI-Features/product-claude-code-enterprise.md)
-
-### Delegate tasks to Claude with Cowork
-
-Connect your files and tools, then hand off research, documents, and repetitive work. Get polished deliverables back while you focus on the work that needs your judgment.
-
-[Learn more](../15-Claude-AI-Features/product-cowork.md)
-
-### Chat: A thinking partner for everyday work
-
-Chat with Claude to develop ideas, draft content, tighten reports, work through hard problems, and more.
-
-[Learn more](../15-Claude-AI-Features/product-overview.md)
-
-### Find and fix vulnerabilities with Claude Security
-
-Claude helps security teams and developers by reviewing code for security issues, drafts patches, and explains the risk in language your whole team can act on.
-
-[Learn more](../15-Claude-AI-Features/product-claude-security.md)
-
-Tailor Claude to your business
-
-Connect to Gmail, Google Drive, Slack and more to give Claude context from across your stack. Use Claude directly inside Microsoft 365 or with Google Chrome.
-
-[Learn more](../04-API-Reference/Other/partners-mcp.md)
-
-## Real work, across every function
-
-Engineering
-
-Marketing
-
-Sales
-
-Product Management
-
-Human Resources
-
-Security
-
-Prompt
-
-Audit our use of the deprecated legacy-auth library across the monorepo. Generate a migration plan to move all 47 services to auth-v2, prioritized by risk and ordered by dependencies.
-
-``` CodePanel-module-scss-module__SPquYW__terminalBody
-✻ Migration plan: legacy-auth → auth-v2
-
-  Audited 47 services, 312 call sites, 8 distinct usage patterns.
-
-  Recommended order
-
-    Phase 1 — Low risk (weeks 1–2, 12 services)
-      Internal admin tools with no external dependencies. Safe to validate the auth-v2 codemod and surface unknown patterns.
-    Phase 2 — Leaf services (weeks 3–5, 18 services)
-      No downstream consumers in the dependency graph. Failures stay contained; single staged rollout per service.
-    Phase 3 — Core services (weeks 6–9, 17 services)
-      Auth-critical paths with downstream impact. Requires feature flags, shadow traffic comparison, and per-team rollback plans.
-
-  Risk callouts
-
-    payments-api — blocker
-      Uses undocumented legacy-auth.signWithRotation() not present in auth-v2. Needs design discussion before migration.
-    mobile-bff — needs review
-      Integration tests pinned to legacy-auth response format. Token envelope changed (token.claims → token.payload); 23 fixtures to update.
-    identity-gateway — coordinated cutover
-      Sits in front of 31 of 47 services. Recommend cutover at the Phase 2 → 3 boundary with a 48-hour dual-write window.
-
-  Suggested next steps
-
-    1. Open an RFC for the signWithRotation equivalent in auth-v2.
-    2. Run the codemod against Phase 1 services, one PR per service.
-    3. Add a CI check that fails on new legacy-auth imports in week 2.
-    4. Schedule identity-gateway cutover with platform for week 5.
-```
-
-### Engineering
-
-- Convert project requirements into technical specifications
-- Design system architecture and component interactions
-- Troubleshoot errors and runtime issues
-- Identify code optimizations and performance improvements
-
-[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
-
-### Marketing
-
-- Interpret market trends and consumer behavior patterns
-- Brainstorm multi-platform content items
-- Develop marketing campaign strategies
-- Create post campaign performance reports
-
-### Sales
-
-- Analyze sales calls to craft tailored account plans
-- Develop objection handling strategies
-- Build compelling and tailored pitches
-- Interpret sales metrics and KPIs
-
-### Product Management
-
-- Define product vision and objectives
-- Analyze user feedback and usage data
-- Create product specifications and requirements documents
-- Interpret product usage metrics and KPIs
-
-### Human Resources
-
-- Summarize candidate feedback into hiring recommendations
-- Create performance review templates and calibration summaries
-- Develop learning and development programs
-- Interpret headcount and workforce planning metrics
-
-### Security
-
-- Triage alerts and prioritize real threats
-- Investigate incidents and trace attack paths
-- Correlate signals across logs and tools
-- Draft incident reports and post-mortems
-- Build detection rules and tune existing ones
-
-## Get the Enterprise plan
-
-[Explore features](../17-Billing-Plans/pricing.md#team-enterprise-features)
-
-### Enterprise
-
-Get started today. Includes Enterprise security and compliance, chat, Claude Code, Cowork, connectors, SSO, SCIM, audit logs, and more.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-## Build on the Claude Platform
-
-Give developers access to the API to build AI-enabled products, services, and agents.
-
-[View documentation](../04-API-Reference/Other/home.md)
-
-### Primitives
-
-Building blocks to integrate Claude, including the Messages API and tools, with full control over every layer.
-
-[Learn more](../04-API-Reference/Other/home.md)
-
-### Harnesses and infrastructure
-
-Everything you need to ship production-grade agents, including Claude Managed Agents.
-
-[Learn more](https://www.claude.com/resources/articles/claude-managed-agents)
-
-### Operating system
-
-Controls to deploy and manage agents across your organization, including authorization, governance, and observability.
-
-[Learn more](../04-API-Reference/Other/platform-claude-com-playground.md)
-
-Customer story
-
-Canva empowers employees across teams with Claude
-
-[Read story](../18-Industry-UseCases/canva.md)
-
-Customer story
-
-GitLab enhances productivity with Claude
-
-[Read story](../18-Industry-UseCases/gitlab-enterprise.md)
-
-1 of 2
-
-Code modernization
-
-Modernize legacy code without starting over. Claude Code handles large-scale refactoring while keeping your existing business logic intact.
-
-[Learn more](../18-Industry-UseCases/code-modernization.md)
-
-### Build on your own
-
-Launch your own generative AI-enabled products with:
-
-------------------------------------------------------------------------
-
-- 
-
-  Access to all Claude models
-
-- 
-
-  Usage-based tiers
-
-- 
-
-  Automatically increasing rate limits
-
-- 
-
-  Pay-as-you-go pricing
-
-- 
-
-  Self-serve deployment on workbench
-
-- 
-
-  [Prompting guides and developer docs](https://docs.anthropic.com/claude/reference/getting-started-with-the-api)
-
-[Start building](https://www.claude.com/platform/api)
-
-### Get extra support
-
-Need custom rate limits or hands-on help? Contact our sales team for:
-
-------------------------------------------------------------------------
-
-- 
-
-  Anthropic-supported onboarding
-
-- 
-
-  Custom rate limits
-
-- 
-
-  Billing via monthly invoices
-
-- 
-
-  Prompting support
-
-- 
-
-  Deployment support
-
-[Contact sales](https://www.claude.com/contact-sales)
-
-## FAQ
-
-Security and compliance
-
-Products and capabilities
-
-Getting started
-
-### Security and compliance
-
-### Does Anthropic train on our data?
-
-No. Your inputs and outputs are not used to train our models by default. Review our data practices at the [Trust Center (opens in new tab)](https://trust.anthropic.com/).
-
-### What security and compliance controls does Claude Enterprise include?
-
-Enterprise is built for organizations with real compliance obligations:
-
-- **Identity and access** — SSO and domain capture, SCIM and JIT provisioning, and role-based access control. Admins define groups, roles, and capabilities to govern exactly which people can use which products and connectors.
-- **Visibility and logging** — audit logs, a Compliance API for programmatic access to activity logs, chats, files, and projects, OpenTelemetry, and an Analytics API for aggregated adoption and engagement data. Both feed the DLP, SIEM, and monitoring tools your security team already runs.
-- **Data controls** — custom data retention, customer-managed encryption keys, and US-only inference.
-- **Network controls** — IP allowlisting and network-level access control, which prevents access to personal or non-corporate Claude instances from enterprise networks.
-- **Connector governance** — admins approve which connectors are available org-wide and set per-tool permissions. Connectors respect the permissions users already have in the underlying systems.
-
-### Do you support HIPAA? Can we get a BAA?
-
-Yes, for both the Claude Platform and Claude Enterprise. Claude Platform: Healthcare customers can sign a BAA with no Zero Data Retention requirement. The HIPAA-ready feature set in the Messages API includes prompt caching, web search, and structured outputs, with coverage expanding over time. Claude Enterprise: HIPAA-ready configuration is available with a BAA from Anthropic. Once enabled, your organization can process Protected Health Information (PHI) through Claude in accordance with HIPAA.
-
-### Products and capabilities
-
-### What is the Claude Enterprise plan?
-
-Claude Enterprise is Anthropic's complete offering for organizations deploying Claude at scale. One seat gives every employee the full suite: Chat for everyday thinking work, Claude Code for engineering, Claude Cowork for delegating multi-step knowledge work, Claude Design for turning a prompt into polished visuals, and Claude in the tools your teams already use including Microsoft 365, Chrome, and Slack.
-
-Underneath all of it sits one identity, one policy, and one set of admin controls. Connectors bring in your organization's data, skills encode how your teams actually work, and enterprise-grade security, governance, and analytics give IT and security teams the visibility they need. Please reference [pricing](../17-Billing-Plans/pricing.md#team-&-enterprise) for a full feature breakdown.
-
-### What’s included in the Enterprise plan?
-
-The Claude Enterprise plan supports deep, cross-functional workflows and provides one seat for every surface:
-
-**One seat, every surface**
-
-- **Chat** — a thinking partner for everyday work, on web, desktop, and mobile
-- **Claude Code** — agentic coding in the terminal, IDE, Slack, and on the web
-- **Claude Cowork** — delegate your tasks such as research, analysis, and documents; get finished deliverables back
-- **Claude Design** — go from prompt to polished visuals, prototypes, and slides
-- **Claude for Microsoft 365** — Work with Claude in Excel, PowerPoint, Word, and Outlook
-- **Claude in Chrome** — Claude navigates, clicks, and fills out forms across your tabs
-
-**Context from your organization**
-
-- Pre-built connectors, plus custom connectors via MCP for internal systems
-- Skills that capture your templates, standards, and workflows so every team runs them the same way
-- Memory across conversations, so Claude carries context forward
-
-**Security, governance, and administration**
-
-- Single sign-on (SSO), domain capture, SCIM and JIT provisioning
-- Role-based access control for fine-grained user, feature, and spend management
-- Audit logs, Compliance API, and Analytics API
-- Custom data retention, customer-managed encryption keys, IP allowlisting, network-level access control
-
-### What's the difference between Chat, Claude Code, and Claude Cowork?
-
-Chat is meant for research, brainstorming, writing, and analysis. Claude Code is for software development from your terminal, desktop app, or the web. Claude Cowork is for delegating complex tasks that run in the background. All three are included in every Enterprise plan and entitlements are managed with role-based access controls from organization settings.
-
-### Can we connect Claude to the tools we already use?
-
-Yes. Connectors bring context from Google Drive, Gmail, Slack, Microsoft 365 and many more into Claude. You can also use Claude directly inside Excel, PowerPoint, Outlook, Slack, and Chrome. See the [Enterprise administrator guide (opens in new tab)](https://academy.claude.com/tutorials/claude-enterprise-administrator-guide) for setup.
-
-### What is Claude for Work?
-
-Claude for Work was the earlier name for our business plans — what are now the Team and Enterprise plans. The name has been retired, but the plans still exist: Team for collaboration across smaller organizations, and Enterprise for organizations operating at scale that need advanced security, compliance, and administrative controls.
-
-### Getting started
-
-### Can we buy Claude through AWS Marketplace, Google Cloud, or Azure?
-
-Claude Enterprise is available directly from Anthropic and through AWS Marketplace, where it can draw down from your existing AWS commit. Claude Platform (the API) is also available on Amazon Bedrock, Gemini Enterprise Agent Platform, and Microsoft Foundry.
-
-### Do you support invoice billing on Claude Enterprise?
-
-Yes. Sales-assisted Claude Enterprise plans include invoice billing. Self-serve Enterprise plans accept credit card or ACH bank transfer.
-
-### How can I integrate Claude into my own products or services?
-
-If you're a developer building user-facing experiences or new products with Claude, the Claude Platform is the right starting point. It gives you direct access to our models, the Claude Agent SDK, and the building blocks for production agents.
-
-[Explore the developer docs](https://docs.claude.com/en/home) to get started, or [contact our Sales team](https://claude.com/contact-sales) to talk through platform plans and volume commitments.
-
-### Where do I get an API key for Claude Platform and how does billing work?
-
-Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
-
-## Enterprise resources
-
-Everything you need to integrate AI thoughtfully into your organization.
-
-
-Claude Enterprise administrator guide
-
-Tutorial
-
-
-Claude Academy
-
-Resource
-
-
-Zero trust AI agents
-
-Guide
-
-
-Deploying Claude across your organization
-
-Guide
-
-
-The Enterprise AI transformation guide
-
-Guide
-
-
-The 2026 state of AI agents report
-
-Report
-
-## Ready to bring Claude to your organization?
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
--
-
----
-
 ## Find and join a Console organization | Claude Help Center
 
 Source: https://support.claude.com/en/articles/14793921-find-and-join-a-console-organization
@@ -8923,7 +8272,7 @@ Path: 13-Enterprise-Admin/find-and-join-a-team-or-enterprise-organization.md
 
 Organization discovery allows you to find and join your company's existing Team or Enterprise plan organization when you start the sign-up flow with a work email address. Instead of creating a separate personal account, you can request to join—or be added automatically—depending on your organization's configuration.
 
-Organization discovery must be enabled by an admin before the capability is available. It’s unavailable for organizations that have **[single sign-on (SSO) enabled](../21-Account-Support/setting-up-single-sign-on-sso.md)**. If your organization uses SSO, your existing provisioning settings remain in effect.
+Organization discovery must be enabled by an admin before the capability is available. It’s unavailable for organizations that have **[single sign-on (SSO) enabled](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)**. If your organization uses SSO, your existing provisioning settings remain in effect.
 
 ------------------------------------------------------------------------
 
@@ -8965,7 +8314,7 @@ Admins select how join requests are handled:
 
 **Require admin approval:** The admin reviews and approves each join request individually. Users aren't added to the organization until the admin approves. Billing begins when the request is approved—if no seats are available at that point, a new seat is purchased.
 
-This approval mode also applies to invitations sent by existing members of your organization. For additional details, see **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans)**.
+This approval mode also applies to invitations sent by existing members of your organization. For additional details, see **[Manage members on Team and Enterprise plans](../17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)**.
 
 ------------------------------------------------------------------------
 
@@ -9005,7 +8354,7 @@ In addition to organization discovery, there are a few other ways to join a Team
 
 - **Email invitation:** An admin or existing member of the organization may send you an email invitation to join.
 
-- **Admin invitation:** An admin can add you directly from admin settings. See **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans)**.
+- **Admin invitation:** An admin can add you directly from admin settings. See **[Manage members on Team and Enterprise plans](../17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)**.
 
 ------------------------------------------------------------------------
 
@@ -9140,9 +8489,9 @@ Before setting up your Claude for Education account, review these essential reso
 
 - **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](https://support.claude.com/en/articles/10276682)**
 
-- **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**
+- **[Set up single sign-on (SSO)](../21-Account-Support/set-up-single-sign-on-sso.md)**
 
-- **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)**
+- **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**
 
 Note the following information from **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](https://support.claude.com/en/articles/10276682)**:
 
@@ -9175,7 +8524,7 @@ After getting started with your plan, choose which Education features you’d li
 
 Familiarize yourself with audit logs, data retention controls, and other administrative features:
 
-- **[How to access audit logs](how-to-access-audit-logs.md)**
+- **[How to access audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs)**
 
 - **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991)**
 
@@ -9250,7 +8599,7 @@ Path: 13-Enterprise-Admin/google-workspace-sso-scim-email-mismatch.md
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. In Google Workspace, SCIM auto-provisioning and SAML SSO can send different email values—especially when people have email aliases—causing a mismatch that blocks access.
 
-**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply — see **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)** for what's available on each plan.
+**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply — see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)** for what's available on each plan.
 
 ------------------------------------------------------------------------
 
@@ -9442,7 +8791,7 @@ Start the SSO setup flow there and keep it open alongside the Google Admin conso
 
 ## Step 4 — Enable auto-provisioning (SCIM)
 
-**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)**.
+**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**.
 
 1.  In the app's settings, go to the **Autoprovisioning** section and click "Configure autoprovisioning" (may require enabling in Google Workspace admin settings).
 
@@ -9502,7 +8851,7 @@ Security and compliance platforms have built integrations on top of the Claude C
 
 ## Audit log events in the Compliance API
 
-The Compliance API now includes audit log events, giving you a full view across all your Claude deployments. To see which events are recorded via audit logs, see **[How to access audit logs](how-to-access-audit-logs.md#h_41cdad187a)**.
+The Compliance API now includes audit log events, giving you a full view across all your Claude deployments. To see which events are recorded via audit logs, see **[How to access audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs#h_41cdad187a)**.
 
 ---
 
@@ -9512,8 +8861,6 @@ Source: https://support.claude.com/en/articles/13346720-how-can-i-export-my-orga
 Path: 13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md
 
 # Export your organization's data
-
-Updated today
 
 
 Organization data exports are only available to Team and Enterprise plan Primary Owners. Data exports include conversation data and the user data for your organization. Exports list artifacts as links. Primary Owners and Owners can also let users export their own data. Learn more in the **[Let users export their own data](#h_68f7c2a1e0)** section below.
@@ -9550,7 +8897,7 @@ Please note:
 
 - If your link expires or won't open, you can request a new one by repeating the export process.
 
-If you're an Enterprise Primary Owner looking to export audit logs, see **[How to access audit logs](how-to-access-audit-logs.md)**.
+If you're an Enterprise Primary Owner looking to export audit logs, see **[How to access audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs)**.
 
 ------------------------------------------------------------------------
 
@@ -9562,7 +8909,7 @@ Your export includes a list of artifacts with a link to each one. The list can a
 
 The export doesn’t include artifacts’ text, files, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
 
-To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_1403132eb8)**.
+To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8)**.
 
 A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
 
@@ -9620,11 +8967,11 @@ You control your conversations and can [delete your chats](https://privacy.anthr
 
 - Deleted from our back-end storage systems within 30 days
 
-Incognito chats are automatically deleted within 30 days unless flagged as a Usage Policy violation. [Learn more](https://support.anthropic.com/en/articles/12260368-using-incognito-chats) about Incognito chats for your organization.
+Incognito chats are automatically deleted within 30 days unless flagged as a Usage Policy violation. [Learn more](../15-Claude-AI-Features/using-incognito-chats.md) about Incognito chats for your organization.
 
 ## **Covered Models**
 
-Additionally, for Covered Models, we require limited data retention and review as a part of our safety work. To learn more about Covered Models and these requirements, see [here](../20-Models/data-retention-practices-for-covered-models-claude-help-center.md).
+Additionally, for Covered Models, we require limited data retention and review as a part of our safety work. To learn more about Covered Models and these requirements, see [here](../20-Models/data-retention-practices-for-mythos-class-models.md).
 
 ## Usage Policy Violations
 
@@ -9644,8 +8991,8 @@ For more information about our privacy practices, please see our [Trust Center](
 
 ## How SCIM sync works for Enterprise organizations | Claude Help Center
 
-Source: https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations
-Path: 13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations.md
+Source: https://support.claude.com/en/articles/14499648
+Path: 13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations-claude-help-center.md
 
 # How SCIM sync works for Enterprise organizations
 
@@ -9755,48 +9102,6 @@ Before you trigger a manual resync, keep these in mind:
 - **Resyncing cascades to child organizations.** If you have multiple organizations with SCIM provisioning under the same **parent organization**, resyncing one triggers resyncing in the others. This includes sandbox organizations sharing the same parent.
 
 - **Incomplete role mappings remove members from the organization.** When enabling group mapping for SCIM, finish assigning all groups before saving. Any member not included in a role group mapping is removed from the organization. Seat tier mappings work differently: a member who isn’t in any seat tier group isn’t removed. Existing members keep their current seat type, and newly provisioned members receive the highest seat type that still has an unassigned purchased seat, then the next seat type down, and are added with no seat if none is available.
-
----
-
-## Access audit logs | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9970975-how-to-access-audit-logs
-Path: 13-Enterprise-Admin/how-to-access-audit-logs.md
-
-# Access audit logs
-
-
-Audit logs are available for Enterprise organizations only.
-
-Organization Owners and Primary Owners can export data within **[Organization settings \> Data and Privacy](https://claude.ai/admin-settings/data-privacy-controls)** and clicking the "Export logs" button. Upon triggering this export, all audit logs for the organization within the past 180 days will be aggregated. The Owner who requested the export will receive an email containing a download link, which is active for 24 hours. Note that there may be a delay between triggering the export and receiving the email as logs are aggregated.
-
-If your organization runs Claude Desktop on a third-party provider (3P) and manages it from the Enterprise Admin Console, it doesn't have the Data and Privacy page. Instead, open Organization settings, go to the Telemetry & updates page under Desktop 3P, and click the "Export logs" button under Compliance. In that case, the file leaves out some administrator changes, such as new API keys and saves of the Claude Desktop configuration and permission policies. The Compliance API's Activity Feed records these changes, starting when the Primary Owner turns on the Compliance API switch.
-
-Please note that title and content of chats and projects are not available to be exported in audit logs (only their unique identifiers will be exported). However, chat inputs/outputs will be exportable by Primary Owners via **[data exports](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**.
-
-**Note:**
-
-- You can’t export data using the "Export logs" button if your organization uses customer-managed encryption keys on an Enterprise plan. Audit log events are available in the Compliance API. For more information, refer to **[Access the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
-
-- Audit log exports don't include the new version of projects (beta) or changes to its setting. The Compliance API activity feed records projects on the new version under the same events as classic projects.
-
-## Log Structure
-
-Audit logs consist of the following columns:
-
-[TABLE]
-
-## Entities
-
-The entities that can be affected by events. Entity info follows this structure:
-
-[TABLE]
-
-[TABLE]
-
-## Recorded Events
-
-[TABLE]
 
 ---
 
@@ -9924,7 +9229,7 @@ Add users
 You can add users through either method:
 
 - Bulk invite users from within the Console: Settings -\> Members -\> Invite
-- [Set up SSO](../21-Account-Support/setting-up-single-sign-on-sso.md)
+- [Set up SSO](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)
 
 3
 
@@ -10345,8 +9650,8 @@ Anthropic manages our security program through HackerOne. [Use this form to repo
 
 ## Let team members run smart reports for specific groups | Claude Help Center
 
-Source: https://support.claude.com/en/articles/16948886
-Path: 13-Enterprise-Admin/let-team-members-run-smart-reports-for-specific-groups-claude-help-center.md
+Source: https://support.claude.com/en/articles/16948886-let-team-members-run-smart-reports-for-specific-groups
+Path: 13-Enterprise-Admin/let-team-members-run-smart-reports-for-specific-groups.md
 
 # Let team members run smart reports for specific groups
 
@@ -12374,7 +11679,7 @@ Path: 13-Enterprise-Admin/microsoft-entra-id-sso-scim-email-mismatch.md
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. In Microsoft Entra ID, SCIM provisioning and SSO authentication are configured in *separate places* and can pull email from different user attributes—causing a mismatch that blocks access. This guide walks through how to identify the problem, fix the attribute mapping, and clean up any side effects.
 
-**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply — see **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)** for what's available on each plan.
+**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply — see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)** for what's available on each plan.
 
 ------------------------------------------------------------------------
 
@@ -12572,7 +11877,7 @@ Start the SSO setup flow there and keep it open alongside the Entra Admin Center
 
 ## Step 3 — Configure SCIM provisioning
 
-**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step — you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)**.
+**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step — you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**.
 
 1.  In the application, go to **Provisioning → Get Started**.
 
@@ -12696,11 +12001,11 @@ For detailed guidance, refer to **[Purchase and manage seats on Enterprise plans
 
 ### Role-based access controls
 
-After migrating your organization from a Team plan to an Enterprise plan, an Owner or Primary Owner can follow the instructions to configure custom roles, groups, and group spend limits: **[Set up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans)**.
+After migrating your organization from a Team plan to an Enterprise plan, an Owner or Primary Owner can follow the instructions to configure custom roles, groups, and group spend limits: **[Set up role-based permissions on Enterprise plans](../17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)**.
 
 Read more about groups, group spend limits, and custom roles:
 
-- **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**
+- **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**
 
 - **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**
 
@@ -12714,7 +12019,7 @@ Read more about groups, group spend limits, and custom roles:
 
 - **SCIM provisioning sync:** Microsoft Entra ID pushes changes approximately every 40 minutes. Okta syncs more frequently.
 
-For detailed setup instructions, refer to **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885)** and **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md).**
+For detailed setup instructions, refer to **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885)** and **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195).**
 
 **Note:** Once you turn on SSO, existing users will be forced to log out and log back in.
 
@@ -12734,17 +12039,17 @@ On the start date, you'll be provisioned and able to use the new features by the
 
 ## Helpful resources
 
-- **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**
+- **[Set up single sign-on (SSO)](../21-Account-Support/set-up-single-sign-on-sso.md)**
 
 - **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**
 
-- **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans)**
+- **[Purchase and manage seats on Enterprise plans](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md)**
 
 - **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**
 
 - **[Enterprise billing information](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
 
-- **[Use Claude Code with your Team or Enterprise plan](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md)**
+- **[Use Claude Code with your Team or Enterprise plan](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)**
 
 ---
 
@@ -14565,7 +13870,7 @@ In Claude Desktop on 3P, **[projects live on each user's computer and aren't sha
 
 ### Move memory by hand
 
-In claude.ai, each user can **[ask Claude to write out their memories](../15-Claude-AI-Features/import-and-export-your-memory-from-claude.md)** and copy the text. They then paste what they want to keep into one of these places in Claude Desktop:
+In claude.ai, each user can **[ask Claude to write out their memories](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude)** and copy the text. They then paste what they want to keep into one of these places in Claude Desktop:
 
 - **Global instructions:** Go to **[Settings \> Cowork](https://claude.com/docs/third-party/claude-desktop/data-storage)** and click "Edit" next to Global instructions. They're included in every session.
 
@@ -14801,9 +14106,9 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - For CLI users, narrow `allowedProviders` to the new provider, except on computers where users stay signed in to claude.ai in Claude Desktop, and retire your server-managed settings.
 
-- Control personal accounts on your domain and network with **[Restrict organization creation](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)** and **[Tenant Restrictions](enforce-network-level-access-control-with-tenant-restrictions.md)**. If you use the console, include the new organization's ID in the allowed list.
+- Control personal accounts on your domain and network with **[Restrict organization creation](../21-Account-Support/set-up-single-sign-on-sso.md)** and **[Tenant Restrictions](enforce-network-level-access-control-with-tenant-restrictions.md)**. If you use the console, include the new organization's ID in the allowed list.
 
-- Run a final organization export and **[audit log export](https://support.claude.com/en/articles/9970975-access-audit-logs)**. A removed user's data **[is still included in the Primary Owner's exports](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
+- Run a final organization export and **[audit log export](access-audit-logs.md)**. A removed user's data **[is still included in the Primary Owner's exports](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
 
 - Some work may have to stay on Claude Enterprise, for example under an access program your cloud provider doesn't support yet, or for users who need the mobile apps. If so, keep those seats and reduce the size of the organization instead of closing it.
 
@@ -15127,7 +14432,7 @@ Path: 13-Enterprise-Admin/okta-sso-scim-email-mismatch.md
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. In Okta, SCIM provisioning and SSO are configured separately and can pull email from different user profile fields. This guide explains how to identify and resolve the mismatch.
 
-**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply—see **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)** for what's available on each plan.
+**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply—see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)** for what's available on each plan.
 
 ------------------------------------------------------------------------
 
@@ -15315,7 +14620,7 @@ Start the SSO setup flow there and keep it open alongside the Okta Admin console
 
 ## Step 3 — Enable SCIM provisioning
 
-**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)**.
+**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**.
 
 1.  In the app, go to the **Provisioning** tab and click “Configure API Integration.”
 
@@ -15359,7 +14664,7 @@ Path: 13-Enterprise-Admin/ping-identity-sso-scim-email-mismatch.md
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. Ping Identity products (PingOne and PingFederate) have flexible, layered attribute configuration. When SCIM provisioning and SAML/OIDC SSO pull from different user attributes, a mismatch blocks access.
 
-**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply—see **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)** for what's available on each plan.
+**Applies to:** Enterprise plans and Console organizations using SCIM provisioning. Team plans don't have SCIM provisioning, so this mismatch scenario doesn't apply—see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)** for what's available on each plan.
 
 ------------------------------------------------------------------------
 
@@ -15559,7 +14864,7 @@ Start the SSO setup flow there and keep it open alongside your Ping admin consol
 
 ### Step 3 — Enable SCIM provisioning
 
-**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)**.
+**Note:** SCIM provisioning is available on Enterprise plans and eligible Console organizations only. If you're on a Team plan, skip this step—you can use JIT provisioning instead. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**.
 
 1.  In the application settings, go to the **Provisioning** tab.
 
@@ -15643,8 +14948,6 @@ Source: https://support.claude.com/en/articles/18704443-restrict-access-to-claud
 Path: 13-Enterprise-Admin/restrict-access-to-claude-mobile-apps.md
 
 # Restrict access to Claude Mobile apps
-
-Updated today
 
 
 Owners, Primary Owners, and users in custom roles with Owner access can use the **Mobile app restriction** setting to choose whether members of their organization can use Claude Mobile apps with their work account. This article explains the restriction options, how to apply them to your organization or to specific roles, and what users see when they're blocked.
@@ -15751,7 +15054,7 @@ IP allowlisting is available in public beta for Enterprise plans and Claude Plat
 
 An IP allowlist limits access to Claude to the IP addresses your organization approves. Owners on Enterprise plans and Admins on Claude Platform can set up and manage their IP allowlist themselves, without going through Anthropic. For full documentation and setup guides, see **[IP allowlisting on Claude API Docs](../04-API-Reference/Other/manage-claude-ip-allowlist.md)**.
 
-**Important:** Artifacts shared outside your organization aren't limited by your allowlist. Learn more about **[managing sharing outside your organization](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_fd0c095985)**.
+**Important:** Artifacts shared outside your organization aren't limited by your allowlist. Learn more about **[managing sharing outside your organization](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_fd0c095985)**.
 
 ---
 
@@ -15905,7 +15208,7 @@ To learn more, refer to the following articles:
 
 - **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**
 
-- **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**
+- **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**
 
 ## Billing
 
@@ -20128,7 +19431,7 @@ To remove instructions entirely, clear the text area and click “Save changes.�
 
 **Domain context.** “Our team works in healthcare claims processing. When users mention ‘claims,’ they’re referring to insurance claims, not legal claims.”
 
-**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8de5ffcdeceee0e8a3eee2e0) rather than giving specific policy advice.”
+**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5c342e1c3d3f3139723f3331) rather than giving specific policy advice.”
 
 **Data handling reminders.** “Don’t include customer names, account numbers, or other personally identifiable information in responses or generated artifacts.”
 
@@ -20202,7 +19505,7 @@ The new unified Claude experience isn't available yet for organizations that use
 
 This turns on the new unified Claude experience for members with the User, Admin, Owner or Primary Owner role. Members on a custom role get it only if their role also includes Chat and Cowork unified.
 
-Scheduled tasks and session history will continue working after the change. You don’t need to update or recreate anything. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
+Scheduled tasks and session history will continue working after the change. You don’t need to update or recreate anything. Scheduled tasks in the cloud may wait for approval or finish without tools on Needs approval. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
 
 ### If you haven't changed this setting
 
@@ -20363,6 +19666,8 @@ Path: 13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-fo
 
 # Set up and manage the new unified Claude experience for your Team organization
 
+Updated today
+
 
 The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Users no longer choose between chat and Cowork before they start. Every chat starts the same way, and when a task needs to run code or work with files, Claude continues the same chat in an Anthropic-managed cloud environment and returns the finished work for review.
 
@@ -20406,7 +19711,7 @@ The new unified Claude experience isn't available yet for organizations that use
 
 4.  Ask users to refresh the Claude app if they don't see the new experience right away.
 
-Scheduled tasks and session history keep working after the change. You don't need to update or recreate anything.
+Scheduled tasks and session history keep working after the change. You don't need to update or recreate anything. Scheduled tasks in the cloud may wait for approval or finish without tools on Needs approval.
 
 ### If you take no action
 
@@ -20442,7 +19747,7 @@ Deletion finishes in the background. We may retain content flagged by our trust 
 
 ## Manage usage
 
-Tasks that run code or work with files can use more of a member’s seat allowance than a quick chat. If your organization has turned on **[usage credits](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans)**, work beyond that allowance is billed at standard rates, up to any organization-wide spend limit you set in **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**. Per-member limits are also available for some organizations.
+Tasks that run code or work with files can use more of a member’s seat allowance than a quick chat. If your organization has turned on **[usage credits](../17-Billing-Plans/manage-usage-credits-for-team-and-seat-based-enterprise-plans.md)**, work beyond that allowance is billed at standard rates, up to any organization-wide spend limit you set in **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**. Per-member limits are also available for some organizations.
 
 ------------------------------------------------------------------------
 
@@ -20480,225 +19785,6 @@ The new unified Claude experience gets its own line in your reports. When a memb
 - **ZDR.** The new unified Claude experience isn't available to organizations with zero data retention. These organizations keep using chat and Cowork as they do today, and owners can't turn on **Chat and Cowork unified**.
 
 - **Efficient mode.** Efficient mode isn't available on Team plans.
-
----
-
-## Set up JIT or SCIM provisioning | Claude Help Center
-
-Source: https://support.claude.com/en/articles/13133195
-Path: 13-Enterprise-Admin/set-up-jit-or-scim-provisioning-claude-help-center.md
-
-# Set up JIT or SCIM provisioning
-
-October 15, 2026
-
-
-This guide covers how to configure user provisioning and role assignment for your Claude or Claude Console organization.
-
-JIT provisioning is available for Team plans, Enterprise plans, and Console organizations. SCIM provisioning is available for Enterprise and Console organizations only.
-
-**Before you begin:** This guide assumes you have already completed the steps in **[Set up single sign-on (SSO)](../21-Account-Support/setting-up-single-sign-on-sso.md)**, including domain verification and SSO configuration with your Identity Provider (IdP), and you have an Admin (Console) or Owner (Claude) role.
-
-------------------------------------------------------------------------
-
-## Step 1: Choose your provisioning mode
-
-Once SSO is configured, you need to decide how users will be provisioned to your organization. This is controlled via the **User provisioning** section in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
-
-### Provisioning options
-
-**Invite only** is the default. Users are added and removed directly in Claude or Console settings.
-
-**Just-in-time (JIT):** Users assigned to your Anthropic IdP app are automatically provisioned when they first log in. This option is available to all plans.
-
-**SCIM directory sync:** Users are automatically provisioned and deprovisioned based on assignments in your IdP, without requiring them to log in first. SCIM is available for Enterprise plans and Console organizations with their own parent organization or joined to an Enterprise parent organization. SCIM is not available for Team plans or Console organizations joined to a Team plan's parent organization.
-
-When SCIM directory sync is on, Claude sends each newly provisioned member a welcome email. To turn this off, Owners and Primary Owners can navigate to **Organization settings \> Organization and access \> User provisioning**, find **SCIM directory sync**, and turn off "Send a welcome email to new members."
-
-**Note:** Claude doesn't send this welcome email to organizations with additional data-handling or compliance requirements such as customer-managed encryption keys (CMEK), HIPAA, or FERPA, so the setting isn't shown for those organizations. Changes apply to members provisioned after you save, and emails already sent stay delivered.
-
-### Provisioning behavior overview
-
-Use this table to help decide which provisioning mode is right for your organization:
-
-[TABLE]
-
-**Note:** To remove a JIT user permanently, remove them in Claude and unassign them in your IdP. A user you remove only in Claude will be re-added the next time they log in with SSO.
-
-Both JIT and SCIM can be combined with **Enable group mappings** to control role or seat tier assignment based on IdP group membership. If you select either of these options for your provisioning mode, **Enable group mappings** will appear within the **User provisioning** section:
-
-
-**Important:** Group mappings set a user’s role type and seat tier only. Users with the Custom role get their permissions from groups in Claude, and those groups sync from your IdP only when your provisioning mode is SCIM directory sync. With JIT, you need to create groups and add users to them manually in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. If you map an IdP group to the Custom role under JIT without doing this, those users have no permissions when they log in. Learn more about **[managing groups on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans-claude-help-center.md)**.
-
-### Available roles and seat tiers
-
-[TABLE]
-
-For information on purchasing seats or adjusting your plan's seat allocation, see our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](../17-Billing-Plans/purchasing-and-managing-seats-on-enterprise-plans.md)**.
-
-------------------------------------------------------------------------
-
-## Step 2: Set up SCIM directory sync (if using SCIM)
-
-**Note:** Skip this step if you're using Invite only or JIT provisioning.
-
-If you chose SCIM as your provisioning mode, you need to establish the connection between your Identity Provider and Anthropic before enabling it.
-
-1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**)
-
-2.  In the **User provisioning** section, click “Setup SCIM” (or “Manage SCIM”)next to **SCIM directory sync**.
-
-3.  Follow the WorkOS setup guide to configure SCIM in your Identity Provider. You'll need to copy values from WorkOS into your IdP's Anthropic application.
-
-**‼️ When you reach the IdP Group step, pause to review Steps 3 and 4 of this guide, alongside the other guides.**
-
-For IdP-specific JIT / SCIM setup instructions, see:
-
-- **[Okta SAML](https://workos.com/docs/integrations/okta-saml)** / **[OKTA SCIM](https://workos.com/docs/integrations/okta-scim)**
-
-- **[Entra ID SAML](https://workos.com/docs/integrations/entra-id-saml)** / **[Entra ID SCIM](https://workos.com/docs/integrations/entra-id-scim)**
-
-- **[Google SAML](https://workos.com/docs/integrations/google-saml)** / **[Directory Sync](https://workos.com/docs/integrations/google-directory-sync)**
-
-- **[OneLogin SAML](https://workos.com/docs/integrations/onelogin-saml)** / **[OneLogin SCIM](https://workos.com/docs/integrations/onelogin-scim)**
-
-- **[JumpCloud SAML](https://workos.com/docs/integrations/jumpcloud-saml)** / **[JumpCloud SCIM](https://workos.com/docs/integrations/jumpcloud-scim)**
-
-- See additional IdPs **[here](https://workos.com/docs/integrations)**
-
-Once your IdP is connected, continue to Step 3.
-
-------------------------------------------------------------------------
-
-## Step 3: Configure provisioning mode and enable group mappings
-
-1.  Find the **User provisioning** section of your settings.
-
-2.  Select your chosen option:
-
-    1.  **Invite only**: New members can only join if manually invited by an existing member. SSO access alone won't add them to your org.
-
-    2.  **Just-in-time (JIT)**: Allow people with SSO access to join when they first log in. Each new member uses one of your available seats.
-
-    3.  **SCIM directory sync**: Add or remove members automatically as your directory changes. Your org always stays current.
-
-3.  If you selected “Just-in-time (JIT)” or “SCIM directory sync,” don’t click “Save changes” yet. First, make sure all users are assigned to your Anthropic application in your IdP. Any users who aren’t assigned when you save will be deprovisioned from the organization.
-
-4.  Once you’ve confirmed all users are assigned in your IdP, choose one:
-
-    1.  Click “Save changes” to complete the setup and trigger the initial provisioning. Where it’s available, the admin console shows a preview of what the sync will change before it applies, including how many users will be removed. Review it before you confirm, and cancel if the removal count is higher than you expect. Learn more about **[how SCIM sync works](how-scim-sync-works-for-enterprise-organizations.md)**.
-
-    2.  Turn on **Enable group mappings** and move to Step 4. If you’re on an Enterprise plan and plan to map any IdP group to the “Custom” role with SCIM, follow the steps in the next section first.
-
-### Use custom roles with SCIM group mappings (Enterprise plans)
-
-Your IdP groups appear in Claude only after the first SCIM sync runs, so you can’t assign them to custom roles ahead of time. Until a synced group is assigned to a custom role, users in a group mapped to “Custom” have no permissions: features that require permissions are greyed out or hidden, and Claude Code sign-in fails. To avoid this, set up SCIM in two passes:
-
-1.  Click “Save changes” with **Enable group mappings** off, and let the initial sync finish.
-
-2.  Go to **[Organization settings \> Roles](https://claude.ai/admin-settings/roles)** and assign the synced groups to your custom roles. If the groups aren’t listed yet, click “Check for updates” in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)** and sync Groups only.
-
-3.  Return to **User provisioning**, turn on **Enable group mappings**, and move to Step 4.
-
-Learn more about **[setting up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans)**.
-
-------------------------------------------------------------------------
-
-## Step 4: Configure groups in your Identity Provider and map groups to roles and seat types
-
-1.  Create groups in your IdP for each role you want to assign. Unless you're on the single-seat Enterprise plan, create groups for each seat type as well.
-
-    1.  While there are no longer naming requirements for these groups, we recommend including something in the group name (e.g., `anthropic-claude-` or `anthropic-console-`) to make them easier to identify.
-
-2.  Add users to the groups you created, ensuring at least one user (including yourself) is in a group that will be mapped to an Admin (Console) or Owner (Claude) role.
-
-3.  Return to your **Organization and access** or **Identity and access** settings in Claude or Console, and find **User provisioning**.
-
-4.  Toggle **Enable group mappings** on (if it’s not already):
-
-
-5.  In the **Enable group mappings** section, click “Add” next to each role and select the corresponding group from your IdP in the dropdown.
-
-    1.  When using group mappings, you *must* assign all users to a role-based group in order to ensure they’re provisioned an account. Assigning users to seat-tier based groups is optional.
-
-    2.  You can map an IdP group to the “Custom” role. Users assigned this role have no default permissions; their access is determined entirely by the custom roles assigned to their groups in Claude. If you use JIT, add these users to groups manually in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)** before they log in, since JIT doesn't sync group memberships from your IdP.
-
-6.  **For all plans except single-seat Enterprise:** In the **Assign seat tiers to IdP groups** section (optional), click "Add" next to each seat type and select the corresponding group from your IdP. Users who aren’t in any seat tier group aren’t removed. Existing users keep their current seat type. New users receive the highest seat type that still has an unassigned purchased seat (for example, Premium while unassigned Premium seats remain, then Standard), and are added with no seat if none is available.
-
-    1.  **For single-seat Enterprise:** Seat type mapping does not apply. All provisioned users are automatically assigned an Enterprise seat, provided one is available in your organization.
-
-7.  Verify all necessary groups are mapped to the appropriate roles and seat types.
-
-8.  Click “Save changes.”
-
-    1.  **Note:** Microsoft Entra only pushes SCIM changes every 40 minutes, so there may be a delay before changes appear. You can check which users are synced from your IdP by clicking "Manage SCIM" and viewing the Directory. Those users in the Directory will be provisioned to Claude / Console.
-
-**Important:** All users who need access must be assigned to the appropriate groups before you save your group mappings configuration. These users should already be assigned to your Anthropic application in your IdP from when you enabled SSO.
-
-### How the Primary Owner role works with JIT and SCIM
-
-- Your organization's Primary Owner is exempt from SCIM reconciliation. If the Primary Owner account is not present in the IdP directory, or is not a member of any group mapped to a role, it will be skipped when SCIM syncs. With JIT and group mappings, the Primary Owner’s role isn’t changed when they log in, and they aren’t removed if they’re not in any mapped group. The Primary Owner’s membership and role are preserved.
-
-- This exemption applies only to the single Primary Owner role. Owner and Admin roles are **not** exempt and **must** be in a group mapped to a role, or they will be removed when SCIM group mappings are enabled. With JIT and group mappings, they’re removed the next time they log in.
-
-- The Primary Owner role cannot be assigned through group mappings. It can only be transferred manually from **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. Set your intended Primary Owner before enabling SCIM or group mappings.
-
-- The Primary Owner is not exempt from SSO sign-in enforcement. SSO enforcement is applied by email domain; if the Primary Owner's email is on an enforced domain, they must authenticate through SSO.
-
-------------------------------------------------------------------------
-
-## Troubleshooting
-
-### Users assigned correctly and showing in the directory but aren’t being added to the Claude as members?
-
-Verify you have enough seats purchased and available to add members to your org.
-
-1.  Check the number of available seats shown in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)** and purchase additional seats if needed (see our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](../17-Billing-Plans/purchasing-and-managing-seats-on-enterprise-plans.md)**).
-
-2.  Once you have available seats, go back to the Organization and access page and click “Sync now,” next to **Directory sync (SCIM)**. This will trigger a sync to provision accounts for those users not yet added as members.
-
-### Users aren't being provisioned with the correct role
-
-1.  Verify the user is assigned to the correct group in your IdP.
-
-2.  Verify the group is mapped to the correct role in your **Organization and access** settings.
-
-3.  **For JIT:** The user needs to log out and log back in for role changes to take effect.
-
-4.  **For SCIM:** Click "Sync" to prompt an immediate sync, or wait for the automatic sync cycle:
-
-
-### Users mapped to the Custom role can't access anything after logging in
-
-This happens when your provisioning mode is JIT and an IdP group is mapped to the Custom role. JIT assigns the role type but doesn't sync group memberships from your IdP, so these users aren't in any group with a custom role attached and have no permissions.
-
-To fix this, do one of the following:
-
-1.  Add the affected users to the appropriate groups manually in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. Learn more about **[managing groups on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans-claude-help-center.md)**.
-
-2.  Switch your provisioning mode to SCIM directory sync, which syncs groups and their memberships from your IdP. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648)**.
-
-### I lost Admin/Owner access after enabling group mappings
-
-This happens when the person configuring group mappings isn’t assigned to a group mapped to an Admin or Owner role, causing their permissions to be downgraded to User. Someone who isn’t in any mapped group is removed from the organization instead (with JIT, the next time they log in; with SCIM, at the next sync) and needs to be added again. This doesn’t affect the Primary Owner.
-
-To fix this, do one of the following:
-
-**Option 1: Have another Admin/Owner reinstate your role**
-
-1.  Contact another Admin or Owner of your organization.
-
-2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/platform-claude-com-playground.md)** (for Console).
-
-3.  Have them change your role back to Admin or Owner.
-
-**Option 2: Fix via your Identity Provider**
-
-1.  In your IdP, assign yourself to a group with the correct prefix that maps to an Admin or Owner role.
-
-2.  **For JIT:** Log out and log back in to regain access.
-
-3.  **For SCIM:** Ask another Admin or Owner to click "Sync" in the **Organization and access** settings, or wait for the automatic sync cycle.
 
 ---
 
@@ -20771,6 +19857,225 @@ If you’re a member of an organization and want to learn more about using the S
 ## What Claude can see and do in Salesforce
 
 Claude signs in as each user's own Salesforce account and sees only what that user's existing Salesforce permissions already allow. By default, Claude asks you to approve each proposed change before it's written.
+
+---
+
+## Set up JIT or SCIM provisioning | Claude Help Center
+
+Source: https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning
+Path: 13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md
+
+# Set up JIT or SCIM provisioning
+
+October 15, 2026
+
+
+This guide covers how to configure user provisioning and role assignment for your Claude or Claude Console organization.
+
+JIT provisioning is available for Team plans, Enterprise plans, and Console organizations. SCIM provisioning is available for Enterprise and Console organizations only.
+
+**Before you begin:** This guide assumes you have already completed the steps in **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)**, including domain verification and SSO configuration with your Identity Provider (IdP), and you have an Admin (Console) or Owner (Claude) role.
+
+------------------------------------------------------------------------
+
+## Step 1: Choose your provisioning mode
+
+Once SSO is configured, you need to decide how users will be provisioned to your organization. This is controlled via the **User provisioning** section in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
+
+### Provisioning options
+
+**Invite only** is the default. Users are added and removed directly in Claude or Console settings.
+
+**Just-in-time (JIT):** Users assigned to your Anthropic IdP app are automatically provisioned when they first log in. This option is available to all plans.
+
+**SCIM directory sync:** Users are automatically provisioned and deprovisioned based on assignments in your IdP, without requiring them to log in first. SCIM is available for Enterprise plans and Console organizations with their own parent organization or joined to an Enterprise parent organization. SCIM is not available for Team plans or Console organizations joined to a Team plan's parent organization.
+
+When SCIM directory sync is on, Claude sends each newly provisioned member a welcome email. To turn this off, Owners and Primary Owners can navigate to **Organization settings \> Organization and access \> User provisioning**, find **SCIM directory sync**, and turn off "Send a welcome email to new members."
+
+**Note:** Claude doesn't send this welcome email to organizations with additional data-handling or compliance requirements such as customer-managed encryption keys (CMEK), HIPAA, or FERPA, so the setting isn't shown for those organizations. Changes apply to members provisioned after you save, and emails already sent stay delivered.
+
+### Provisioning behavior overview
+
+Use this table to help decide which provisioning mode is right for your organization:
+
+[TABLE]
+
+**Note:** To remove a JIT user permanently, remove them in Claude and unassign them in your IdP. A user you remove only in Claude will be re-added the next time they log in with SSO.
+
+Both JIT and SCIM can be combined with **Enable group mappings** to control role or seat tier assignment based on IdP group membership. If you select either of these options for your provisioning mode, **Enable group mappings** will appear within the **User provisioning** section:
+
+
+**Important:** Group mappings set a user’s role type and seat tier only. Users with the Custom role get their permissions from groups in Claude, and those groups sync from your IdP only when your provisioning mode is SCIM directory sync. With JIT, you need to create groups and add users to them manually in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. If you map an IdP group to the Custom role under JIT without doing this, those users have no permissions when they log in. Learn more about **[managing groups on Enterprise plans](https://support.claude.com/en/articles/13799932)**.
+
+### Available roles and seat tiers
+
+[TABLE]
+
+For information on purchasing seats or adjusting your plan's seat allocation, see our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)**.
+
+------------------------------------------------------------------------
+
+## Step 2: Set up SCIM directory sync (if using SCIM)
+
+**Note:** Skip this step if you're using Invite only or JIT provisioning.
+
+If you chose SCIM as your provisioning mode, you need to establish the connection between your Identity Provider and Anthropic before enabling it.
+
+1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**)
+
+2.  In the **User provisioning** section, click “Setup SCIM” (or “Manage SCIM”)next to **SCIM directory sync**.
+
+3.  Follow the WorkOS setup guide to configure SCIM in your Identity Provider. You'll need to copy values from WorkOS into your IdP's Anthropic application.
+
+**‼️ When you reach the IdP Group step, pause to review Steps 3 and 4 of this guide, alongside the other guides.**
+
+For IdP-specific JIT / SCIM setup instructions, see:
+
+- **[Okta SAML](https://workos.com/docs/integrations/okta-saml)** / **[OKTA SCIM](https://workos.com/docs/integrations/okta-scim)**
+
+- **[Entra ID SAML](https://workos.com/docs/integrations/entra-id-saml)** / **[Entra ID SCIM](https://workos.com/docs/integrations/entra-id-scim)**
+
+- **[Google SAML](https://workos.com/docs/integrations/google-saml)** / **[Directory Sync](https://workos.com/docs/integrations/google-directory-sync)**
+
+- **[OneLogin SAML](https://workos.com/docs/integrations/onelogin-saml)** / **[OneLogin SCIM](https://workos.com/docs/integrations/onelogin-scim)**
+
+- **[JumpCloud SAML](https://workos.com/docs/integrations/jumpcloud-saml)** / **[JumpCloud SCIM](https://workos.com/docs/integrations/jumpcloud-scim)**
+
+- See additional IdPs **[here](https://workos.com/docs/integrations)**
+
+Once your IdP is connected, continue to Step 3.
+
+------------------------------------------------------------------------
+
+## Step 3: Configure provisioning mode and enable group mappings
+
+1.  Find the **User provisioning** section of your settings.
+
+2.  Select your chosen option:
+
+    1.  **Invite only**: New members can only join if manually invited by an existing member. SSO access alone won't add them to your org.
+
+    2.  **Just-in-time (JIT)**: Allow people with SSO access to join when they first log in. Each new member uses one of your available seats.
+
+    3.  **SCIM directory sync**: Add or remove members automatically as your directory changes. Your org always stays current.
+
+3.  If you selected “Just-in-time (JIT)” or “SCIM directory sync,” don’t click “Save changes” yet. First, make sure all users are assigned to your Anthropic application in your IdP. Any users who aren’t assigned when you save will be deprovisioned from the organization.
+
+4.  Once you’ve confirmed all users are assigned in your IdP, choose one:
+
+    1.  Click “Save changes” to complete the setup and trigger the initial provisioning. Where it’s available, the admin console shows a preview of what the sync will change before it applies, including how many users will be removed. Review it before you confirm, and cancel if the removal count is higher than you expect. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**.
+
+    2.  Turn on **Enable group mappings** and move to Step 4. If you’re on an Enterprise plan and plan to map any IdP group to the “Custom” role with SCIM, follow the steps in the next section first.
+
+### Use custom roles with SCIM group mappings (Enterprise plans)
+
+Your IdP groups appear in Claude only after the first SCIM sync runs, so you can’t assign them to custom roles ahead of time. Until a synced group is assigned to a custom role, users in a group mapped to “Custom” have no permissions: features that require permissions are greyed out or hidden, and Claude Code sign-in fails. To avoid this, set up SCIM in two passes:
+
+1.  Click “Save changes” with **Enable group mappings** off, and let the initial sync finish.
+
+2.  Go to **[Organization settings \> Roles](https://claude.ai/admin-settings/roles)** and assign the synced groups to your custom roles. If the groups aren’t listed yet, click “Check for updates” in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)** and sync Groups only.
+
+3.  Return to **User provisioning**, turn on **Enable group mappings**, and move to Step 4.
+
+Learn more about **[setting up role-based permissions on Enterprise plans](../17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)**.
+
+------------------------------------------------------------------------
+
+## Step 4: Configure groups in your Identity Provider and map groups to roles and seat types
+
+1.  Create groups in your IdP for each role you want to assign. Unless you're on the single-seat Enterprise plan, create groups for each seat type as well.
+
+    1.  While there are no longer naming requirements for these groups, we recommend including something in the group name (e.g., `anthropic-claude-` or `anthropic-console-`) to make them easier to identify.
+
+2.  Add users to the groups you created, ensuring at least one user (including yourself) is in a group that will be mapped to an Admin (Console) or Owner (Claude) role.
+
+3.  Return to your **Organization and access** or **Identity and access** settings in Claude or Console, and find **User provisioning**.
+
+4.  Toggle **Enable group mappings** on (if it’s not already):
+
+
+5.  In the **Enable group mappings** section, click “Add” next to each role and select the corresponding group from your IdP in the dropdown.
+
+    1.  When using group mappings, you *must* assign all users to a role-based group in order to ensure they’re provisioned an account. Assigning users to seat-tier based groups is optional.
+
+    2.  You can map an IdP group to the “Custom” role. Users assigned this role have no default permissions; their access is determined entirely by the custom roles assigned to their groups in Claude. If you use JIT, add these users to groups manually in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)** before they log in, since JIT doesn't sync group memberships from your IdP.
+
+6.  **For all plans except single-seat Enterprise:** In the **Assign seat tiers to IdP groups** section (optional), click "Add" next to each seat type and select the corresponding group from your IdP. Users who aren’t in any seat tier group aren’t removed. Existing users keep their current seat type. New users receive the highest seat type that still has an unassigned purchased seat (for example, Premium while unassigned Premium seats remain, then Standard), and are added with no seat if none is available.
+
+    1.  **For single-seat Enterprise:** Seat type mapping does not apply. All provisioned users are automatically assigned an Enterprise seat, provided one is available in your organization.
+
+7.  Verify all necessary groups are mapped to the appropriate roles and seat types.
+
+8.  Click “Save changes.”
+
+    1.  **Note:** Microsoft Entra only pushes SCIM changes every 40 minutes, so there may be a delay before changes appear. You can check which users are synced from your IdP by clicking "Manage SCIM" and viewing the Directory. Those users in the Directory will be provisioned to Claude / Console.
+
+**Important:** All users who need access must be assigned to the appropriate groups before you save your group mappings configuration. These users should already be assigned to your Anthropic application in your IdP from when you enabled SSO.
+
+### How the Primary Owner role works with JIT and SCIM
+
+- Your organization's Primary Owner is exempt from SCIM reconciliation. If the Primary Owner account is not present in the IdP directory, or is not a member of any group mapped to a role, it will be skipped when SCIM syncs. With JIT and group mappings, the Primary Owner’s role isn’t changed when they log in, and they aren’t removed if they’re not in any mapped group. The Primary Owner’s membership and role are preserved.
+
+- This exemption applies only to the single Primary Owner role. Owner and Admin roles are **not** exempt and **must** be in a group mapped to a role, or they will be removed when SCIM group mappings are enabled. With JIT and group mappings, they’re removed the next time they log in.
+
+- The Primary Owner role cannot be assigned through group mappings. It can only be transferred manually from **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. Set your intended Primary Owner before enabling SCIM or group mappings.
+
+- The Primary Owner is not exempt from SSO sign-in enforcement. SSO enforcement is applied by email domain; if the Primary Owner's email is on an enforced domain, they must authenticate through SSO.
+
+------------------------------------------------------------------------
+
+## Troubleshooting
+
+### Users assigned correctly and showing in the directory but aren’t being added to the Claude as members?
+
+Verify you have enough seats purchased and available to add members to your org.
+
+1.  Check the number of available seats shown in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)** and purchase additional seats if needed (see our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)**).
+
+2.  Once you have available seats, go back to the Organization and access page and click “Sync now,” next to **Directory sync (SCIM)**. This will trigger a sync to provision accounts for those users not yet added as members.
+
+### Users aren't being provisioned with the correct role
+
+1.  Verify the user is assigned to the correct group in your IdP.
+
+2.  Verify the group is mapped to the correct role in your **Organization and access** settings.
+
+3.  **For JIT:** The user needs to log out and log back in for role changes to take effect.
+
+4.  **For SCIM:** Click "Sync" to prompt an immediate sync, or wait for the automatic sync cycle:
+
+
+### Users mapped to the Custom role can't access anything after logging in
+
+This happens when your provisioning mode is JIT and an IdP group is mapped to the Custom role. JIT assigns the role type but doesn't sync group memberships from your IdP, so these users aren't in any group with a custom role attached and have no permissions.
+
+To fix this, do one of the following:
+
+1.  Add the affected users to the appropriate groups manually in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. Learn more about **[managing groups on Enterprise plans](https://support.claude.com/en/articles/13799932)**.
+
+2.  Switch your provisioning mode to SCIM directory sync, which syncs groups and their memberships from your IdP. Learn more about **[how SCIM sync works](how-scim-sync-works-for-enterprise-organizations-claude-help-center.md)**.
+
+### I lost Admin/Owner access after enabling group mappings
+
+This happens when the person configuring group mappings isn’t assigned to a group mapped to an Admin or Owner role, causing their permissions to be downgraded to User. Someone who isn’t in any mapped group is removed from the organization instead (with JIT, the next time they log in; with SCIM, at the next sync) and needs to be added again. This doesn’t affect the Primary Owner.
+
+To fix this, do one of the following:
+
+**Option 1: Have another Admin/Owner reinstate your role**
+
+1.  Contact another Admin or Owner of your organization.
+
+2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/platform-claude-com-playground.md)** (for Console).
+
+3.  Have them change your role back to Admin or Owner.
+
+**Option 2: Fix via your Identity Provider**
+
+1.  In your IdP, assign yourself to a group with the correct prefix that maps to an Admin or Owner role.
+
+2.  **For JIT:** Log out and log back in to regain access.
+
+3.  **For SCIM:** Ask another Admin or Owner to click "Sync" in the **Organization and access** settings, or wait for the automatic sync cycle.
 
 ---
 
@@ -20851,6 +20156,8 @@ Path: 13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-e
 
 # Turn on the new version of projects for your Team or Enterprise organization
 
+Updated today
+
 
 This article explains how owners turn the new version of projects on or off for their organization, and what happens to existing projects.
 
@@ -20862,7 +20169,7 @@ Threads share the project's instructions, cloud threads also start with its memo
 
 On Enterprise plans, Owners, Primary Owners, and users whose custom role has Owner access can turn on the new version of projects.
 
-On Team plans, Owners and Primary Owners can turn on the new version of projects. In eligible Team organizations, the new version starts turning on by default December 9, 2026, unless an Owner or Primary Owner keeps it off before then.
+On Team plans, Owners and Primary Owners can turn on the new version of projects. In eligible Team organizations, the new version starts turning on by default December 17, 2026, unless an Owner or Primary Owner keeps it off before then.
 
 ## Who can use it
 
@@ -20892,11 +20199,11 @@ To turn Projects on for your organization:
 
 Users then open Projects in the sidebar on the web, in Claude Desktop, or in Claude Mobile, and select “New project.”
 
-On Team plans, Projects starts turning on by default December 9, 2026. To keep Projects off:
+On Team plans, Projects starts turning on by default December 17, 2026. To keep Projects off:
 
 1.  Navigate to **[Organization settings \> Projects](http://claude.ai/admin-settings/projects)**.
 
-2.  Click "Keep disabled" before December 9, 2026.
+2.  Click "Keep disabled" before December 17, 2026.
 
 ## What happens to classic projects
 
@@ -20922,278 +20229,10 @@ Use is billed by where the project was created (as Cowork from the Chat tab or a
 
 ---
 
-## Use Google Workspace connectors | Claude Help Center
-
-Source: https://support.claude.com/en/articles/10166901
-Path: 13-Enterprise-Admin/use-google-workspace-connectors-claude-help-center.md
-
-# Use Google Workspace connectors
-
-
-Connect your Gmail, Google Calendar, and Google Drive to Claude so you can search and send emails, manage your calendar, work with documents, and save files, all without leaving the conversation.
-
-Google Workspace connectors (Gmail, Google Calendar, and Google Drive) are available for all users on Claude and Claude Desktop.
-
-Claude can edit Google Docs, Sheets, and Slides live in a pane beside the chat, on Claude on the web and Claude Desktop. You and Claude can edit the same file at the same time. See **[Current limitations](#h_cbd94d5da5)** for what isn't supported.
-
-For Team and Enterprise plans, an Owner or Primary Owner must enable these connectors at the organization level before individual users can authenticate. For setup instructions, read **[Use connectors to extend Claude's capabilities](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md#h_17dd443beb)**.
-
-## What you can do
-
-### Gmail
-
-- **Search and read emails** using natural language queries
-
-- **Draft emails** with proper formatting and context
-
-- **Send, reply to, and forward emails** from Gmail. By default, outside Auto mode, Claude asks for your approval before each of these actions. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
-
-- **Access email metadata**, including attachment metadata
-
-- **Open email attachments** so Claude can read or work with the file, up to about 12 MB each. In chat, this requires code execution and file creation to be on.
-
-- **Manage email organization** with labels and threads
-
-- **List saved drafts** in your Gmail account
-
-### Google Calendar
-
-- **View events and calendars**, including shared calendars you have access to
-
-- **Create, update, and delete events** with full customization
-
-- **Find mutual availability** across attendees
-
-- **Manage attendee lists** and respond to invitations (accept, decline, or tentative)
-
-- **Set up recurring meetings**
-
-### Google Drive
-
-- **Search and retrieve Google Docs** from your Drive.
-
-- **Share, move, and trash files** in Google Drive. By default, outside Auto mode, Claude asks for your approval before each of these actions. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
-
-- **Look up file metadata** and preview directly without searching first.
-
-- **Read** Sheets, Slides, PDFs, images, and MS Office files.
-
-- **Upload any file type**, with optional auto-convert to Google formats.
-
-- **Create folders**.
-
-- **Add Google Docs directly to chats and projects** by pasting URLs or selecting from recent documents.
-
-- **View file permissions** and **list recent changes** to your Drive.
-
-- **Save Claude-generated files** directly to your Drive (requires **[code execution and file creation](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_1c99382190)** to be enabled).
-
-**Note:** When Claude reads a Google Drive file, it extracts text content only. Images embedded in documents are not processed.
-
-### Google Docs, Sheets, and Slides
-
-- **Edit files live in a pane beside the chat.** You and Claude can work in the same file at the same time.
-
-- **Create new Google Docs, Sheets, and Slides files.**
-
-- **Read and work with comments and suggestions** in Google Docs.
-
-These are separate connectors from Google Drive. Google Drive still handles searching, uploading, and sharing files.
-
-------------------------------------------------------------------------
-
-## How to use the connectors
-
-Ask Claude a question that requires access to your Gmail, Calendar, or Drive. Claude automatically detects which tools it needs and uses them to respond. By default, outside Auto mode, each action Claude takes on your behalf requires your explicit approval. In **[Auto mode](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)** if that option is available. On Team and Enterprise plans, owners decide whether members can allow certain actions to run without asking each time.
-
-Claude's response includes citations indicating which emails, calendar events, or documents were used as sources, with links to the originals when available. You can ask follow-up questions to dig deeper into any source.
-
-### Add Google Drive files to chats
-
-1.  Click the plus sign in the chat interface.
-
-2.  Select "Add from Google Drive."
-
-3.  Search through your recently accessed documents or paste the document's URL.
-
-4.  When you send your message, Claude accesses and processes the document to inform its response.
-
-You can add multiple files to a single chat to give Claude comprehensive context. The files must fit within the conversation's context window.
-
-### Add Google Drive files to projects
-
-The Google Drive connector is only available when adding to **Files** in private projects. This option will be disabled for shared projects.
-
-1.  Open your project and find the **Files** section.
-
-2.  Click the "+" button to add files.
-
-3.  Select "Drive."
-
-4.  Search through your recently accessed documents or paste the document's URL.
-
-5.  Your document is added to your project knowledge for Claude to access when chatting in that project.
-
-Google Docs added to chats and projects sync directly from Google Drive, so you're always working with the latest version.
-
-### Edit Google Docs, Sheets, and Slides live
-
-1.  Turn on the Docs, Sheets, and Slides connectors. Click the plus sign in the chat, hover over "Connectors," and toggle them on. If the connector isn't turned on when you ask Claude to edit a Google file, Claude prompts you to connect it, then continues with your request.
-
-2.  Paste a Google Docs, Sheets, or Slides link into the chat, or ask Claude to create one by name (for example, "make a Google Slides deck from these notes"). Asking for a generic "doc" or "deck" without naming Google creates a local file instead.
-
-3.  The file opens in a pane next to the conversation, and you can keep working in it while Claude edits.
-
-    1.  The pane works on Claude on the web in Chrome, and on Claude Desktop when the **[built-in browser](https://support.claude.com/en/articles/16607400)** is turned on. If the pane isn't available, select “Open in Google” on the file card to open the file in your regular browser.
-
-4.  Use the pane header to copy the file's Google link or open it directly in Google.
-
-Claude can only open and change files your Google account has access to. Your existing Google sharing permissions apply.
-
-Each file Claude creates or edits shows as a card in the chat. Select the card to open the file in the pane, or select “Open in Google” to open it in Google. In the pane, you can copy the file's Google link or use the share dialog.
-
-Sign in to Google in the pane: The pane needs a Google session to show your file. On Claude on the web, it uses the Google account already signed in to your browser. On Claude Desktop, Claude asks you to sign in to Google in the pane. If the account in the pane is different from the one you connected to Claude, Claude tells you and offers to switch.
-
-### Manage individual connectors
-
-Live editing uses separate Google Docs, Google Sheets, and Google Slides connectors alongside Gmail, Google Calendar, and Google Drive. You can enable or disable specific connectors from below the chat interface:
-
-1.  Click the plus sign in the chat interface.
-
-2.  Hover over "Connectors."
-
-3.  Toggle individual connectors on or off.
-
-------------------------------------------------------------------------
-
-## Privacy and data handling
-
-- You must authenticate directly with your Google account before using these connectors.
-
-- On Team and Enterprise plans, an Owner or Primary Owner must enable connectors at the account level before individual users can authenticate.
-
-- Claude can only access the Gmail, Calendar, and Drive data for the Google account you've connected.
-
-- Claude only accesses your data when you explicitly ask a question or request an action requiring this information, and retrieves the minimum information needed.
-
-- Claude mirrors your existing permissions—you cannot access information you don't already have access to in Google Workspace.
-
-- Data retrieved while using connectors is stored on Anthropic servers, protected by Anthropic's security infrastructure (see our **[Trust Center](https://trust.anthropic.com/controls#organizational-security)** for details). This data is retained with its associated chat, so you can delete any retrieved data by deleting the chat.
-
-- We do not train our models on your Gmail, Drive, or Calendar connector data, ensuring your private information remains private.
-
-  - **Note**: If you are using our consumer products (e.g. Claude Free, Pro, Max, Ultra, and when using Claude Code with those accounts) and you have chosen to allow us to use your chats and coding sessions for model training, then any content you copy/paste from your Gmail, Drive, Calendar, or Claude's responses which include specific information from these connectors may be used to improve our models. For more information, refer to **[Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)**
-
-- Data is encrypted at rest and in transit.
-
-- Claude Meetings (beta) also uses your Google Calendar connection, and works differently from the above. See **[Use Claude Meetings](../15-Claude-AI-Features/use-claude-meetings.md)**.
-
-### A note on Gmail permissions
-
-During authentication, Google's OAuth screen mentions email sending permissions. Claude can send, reply to, and forward emails, but outside Auto mode only does so with your explicit approval by default. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
-
-------------------------------------------------------------------------
-
-## Current limitations
-
-- Claude can't add charts to Google Slides, and Slides edits may not appear live in the pane.
-
-- Live editing in the pane works on Claude on the web in Chrome and on Claude Desktop with the built-in browser turned on. In other cases, use “Open in Google” on the file card.
-
-- Claude can't open a Gmail attachment over about 12 MB. Opening attachments isn't available in every organization, or when an organization sets reading email to need approval or blocks it.
-
-- Some advanced Gmail filters may not be supported.
-
-- Complex queries may require multiple API calls.
-
-- Rate limits apply per Google's API quotas.
-
-- Performance may vary for large mailboxes.
-
-------------------------------------------------------------------------
-
-## Troubleshooting
-
-### Reconnecting your Google account
-
-If you see the error "*Please try again. You may need to reconnect with your Google Drive account,"* follow these steps:
-
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
-
-2.  Find your Google connector and click on it to view the details.
-
-3.  Click the "Disconnect" button.
-
-4.  Click "Disconnect" in the confirmation message.
-
-5.  The next time you use a Google Workspace feature in your chat, you'll be redirected to Google to re-authenticate.
-
-If you're still having trouble, disconnect from your Google account settings at [**myaccount.google.com/connections**](https://myaccount.google.com/connections). Search for the Claude connection, click into the settings, and choose "Delete all connections."
-
-### Google Workspace admin configuration
-
-If your organization uses Google Workspace and the connectors aren't working (you may see the message *"Access blocked: your institution's admin needs to review Claude for Google Drive"*), your Google Workspace admin may need to allow Claude as a trusted application:
-
-1.  Go to **[admin.google.com](https://admin.google.com)**
-
-2.  Navigate to **Security \> Access and data control \> API controls \> Manage third-party app access**.
-
-3.  Click "Add app," then select "OAuth App Name."
-
-4.  Search for "Claude" and set it as "Trusted."
-
-5.  Wait approximately 15 minutes for Google's policy to propagate, then try connecting again.
-
-Live editing for Docs, Sheets, and Slides uses the same Claude for Google Drive app. Admins approve it once, and no separate approval is needed for each file type.
-
-------------------------------------------------------------------------
-
-## Frequently asked questions
-
-### What happens if I update a Google Doc after adding it to a chat?
-
-The document continues to sync with the most up-to-date version in Google Drive.
-
-### Can I add multiple files to a single chat?
-
-Yes. You can add multiple Google Drive files to provide Claude with comprehensive context. The documents must fit within the conversation's context window.
-
-### What happens if I lose access to a document?
-
-You won't be able to view its contents in conversations where it was previously added. The document preview is removed, but the conversation history is maintained.
-
-### Does Claude have access to images, comments, or suggestions in Google Docs?
-
-Claude can see comments and suggestions in Google Docs, but it can't see images.
-
-### How do I get Claude to create a Google file instead of a local file?
-
-Ask for a Google doc, Google sheet, or Google Slides deck by name, or paste a link to an existing Google file. If you ask for a document without mentioning Google, Claude creates a file you can download instead.
-
-### Can I edit the file while Claude is editing it?
-
-Yes. You and Claude can work in the same file at the same time. Claude re-reads the current content before each change, but in a busy file, check the result.
-
-### Why does Claude ask me to sign in to Google in the pane?
-
-The connector lets Claude change your file, and the pane needs its own Google session to show it. Sign in with the same Google account you connected to Claude.
-
-### Can Claude send emails on my behalf?
-
-Yes. Claude can send, reply to, and forward emails from Gmail, and, outside Auto mode, asks for your approval by default before each of these actions. In **[Auto mode](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)** if that option is available. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
-
-### Can I opt out of using these connectors?
-
-On Team and Enterprise plans, Owners and Primary Owners can disable Google Workspace connectors for their organization in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**. Individual users can also disable specific tools from the chat interface.
-
-Browse all available connectors in the **[Connectors Directory](https://claude.ai/directory)**.
-
----
-
 ## Use enterprise search | Claude Help Center
 
-Source: https://support.claude.com/en/articles/12489464-using-enterprise-search
-Path: 13-Enterprise-Admin/using-enterprise-search.md
+Source: https://support.claude.com/en/articles/12489464
+Path: 13-Enterprise-Admin/use-enterprise-search-claude-help-center.md
 
 # Use enterprise search
 
@@ -21518,6 +20557,274 @@ No. Conversations within your search project are private to you unless you choos
 ### How long are search results retained?
 
 Search results are retained with their associated chats. You can delete search data by deleting the associated conversation. Enterprise organizations may have custom data retention policies that apply to all conversations, including those within the search project. Check with your organization owner for details.
+
+---
+
+## Use Google Workspace connectors | Claude Help Center
+
+Source: https://support.claude.com/en/articles/10166901
+Path: 13-Enterprise-Admin/use-google-workspace-connectors-claude-help-center.md
+
+# Use Google Workspace connectors
+
+
+Connect your Gmail, Google Calendar, and Google Drive to Claude so you can search and send emails, manage your calendar, work with documents, and save files, all without leaving the conversation.
+
+Google Workspace connectors (Gmail, Google Calendar, and Google Drive) are available for all users on Claude and Claude Desktop.
+
+Claude can edit Google Docs, Sheets, and Slides live in a pane beside the chat, on Claude on the web and Claude Desktop. You and Claude can edit the same file at the same time. See **[Current limitations](#h_cbd94d5da5)** for what isn't supported.
+
+For Team and Enterprise plans, an Owner or Primary Owner must enable these connectors at the organization level before individual users can authenticate. For setup instructions, read **[Use connectors to extend Claude's capabilities](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md#h_17dd443beb)**.
+
+## What you can do
+
+### Gmail
+
+- **Search and read emails** using natural language queries
+
+- **Draft emails** with proper formatting and context
+
+- **Send, reply to, and forward emails** from Gmail. By default, outside Auto mode, Claude asks for your approval before each of these actions. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
+
+- **Access email metadata**, including attachment metadata
+
+- **Open email attachments** so Claude can read or work with the file, up to about 12 MB each. In chat, this requires code execution and file creation to be on.
+
+- **Manage email organization** with labels and threads
+
+- **List saved drafts** in your Gmail account
+
+### Google Calendar
+
+- **View events and calendars**, including shared calendars you have access to
+
+- **Create, update, and delete events** with full customization
+
+- **Find mutual availability** across attendees
+
+- **Manage attendee lists** and respond to invitations (accept, decline, or tentative)
+
+- **Set up recurring meetings**
+
+### Google Drive
+
+- **Search and retrieve Google Docs** from your Drive.
+
+- **Share, move, and trash files** in Google Drive. By default, outside Auto mode, Claude asks for your approval before each of these actions. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
+
+- **Look up file metadata** and preview directly without searching first.
+
+- **Read** Sheets, Slides, PDFs, images, and MS Office files.
+
+- **Upload any file type**, with optional auto-convert to Google formats.
+
+- **Create folders**.
+
+- **Add Google Docs directly to chats and projects** by pasting URLs or selecting from recent documents.
+
+- **View file permissions** and **list recent changes** to your Drive.
+
+- **Save Claude-generated files** directly to your Drive (requires **[code execution and file creation](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_1c99382190)** to be enabled).
+
+**Note:** When Claude reads a Google Drive file, it extracts text content only. Images embedded in documents are not processed.
+
+### Google Docs, Sheets, and Slides
+
+- **Edit files live in a pane beside the chat.** You and Claude can work in the same file at the same time.
+
+- **Create new Google Docs, Sheets, and Slides files.**
+
+- **Read and work with comments and suggestions** in Google Docs.
+
+These are separate connectors from Google Drive. Google Drive still handles searching, uploading, and sharing files.
+
+------------------------------------------------------------------------
+
+## How to use the connectors
+
+Ask Claude a question that requires access to your Gmail, Calendar, or Drive. Claude automatically detects which tools it needs and uses them to respond. By default, outside Auto mode, each action Claude takes on your behalf requires your explicit approval. In **[Auto mode](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)** if that option is available. On Team and Enterprise plans, owners decide whether members can allow certain actions to run without asking each time.
+
+Claude's response includes citations indicating which emails, calendar events, or documents were used as sources, with links to the originals when available. You can ask follow-up questions to dig deeper into any source.
+
+### Add Google Drive files to chats
+
+1.  Click the plus sign in the chat interface.
+
+2.  Select "Add from Google Drive."
+
+3.  Search through your recently accessed documents or paste the document's URL.
+
+4.  When you send your message, Claude accesses and processes the document to inform its response.
+
+You can add multiple files to a single chat to give Claude comprehensive context. The files must fit within the conversation's context window.
+
+### Add Google Drive files to projects
+
+The Google Drive connector is only available when adding to **Files** in private projects. This option will be disabled for shared projects.
+
+1.  Open your project and find the **Files** section.
+
+2.  Click the "+" button to add files.
+
+3.  Select "Drive."
+
+4.  Search through your recently accessed documents or paste the document's URL.
+
+5.  Your document is added to your project knowledge for Claude to access when chatting in that project.
+
+Google Docs added to chats and projects sync directly from Google Drive, so you're always working with the latest version.
+
+### Edit Google Docs, Sheets, and Slides live
+
+1.  Turn on the Docs, Sheets, and Slides connectors. Click the plus sign in the chat, hover over "Connectors," and toggle them on. If the connector isn't turned on when you ask Claude to edit a Google file, Claude prompts you to connect it, then continues with your request.
+
+2.  Paste a Google Docs, Sheets, or Slides link into the chat, or ask Claude to create one by name (for example, "make a Google Slides deck from these notes"). Asking for a generic "doc" or "deck" without naming Google creates a local file instead.
+
+3.  The file opens in a pane next to the conversation, and you can keep working in it while Claude edits.
+
+    1.  The pane works on Claude on the web in Chrome, and on Claude Desktop when the **[built-in browser](https://support.claude.com/en/articles/16607400)** is turned on. If the pane isn't available, select “Open in Google” on the file card to open the file in your regular browser.
+
+4.  Use the pane header to copy the file's Google link or open it directly in Google.
+
+Claude can only open and change files your Google account has access to. Your existing Google sharing permissions apply.
+
+Each file Claude creates or edits shows as a card in the chat. Select the card to open the file in the pane, or select “Open in Google” to open it in Google. In the pane, you can copy the file's Google link or use the share dialog.
+
+Sign in to Google in the pane: The pane needs a Google session to show your file. On Claude on the web, it uses the Google account already signed in to your browser. On Claude Desktop, Claude asks you to sign in to Google in the pane. If the account in the pane is different from the one you connected to Claude, Claude tells you and offers to switch.
+
+### Manage individual connectors
+
+Live editing uses separate Google Docs, Google Sheets, and Google Slides connectors alongside Gmail, Google Calendar, and Google Drive. You can enable or disable specific connectors from below the chat interface:
+
+1.  Click the plus sign in the chat interface.
+
+2.  Hover over "Connectors."
+
+3.  Toggle individual connectors on or off.
+
+------------------------------------------------------------------------
+
+## Privacy and data handling
+
+- You must authenticate directly with your Google account before using these connectors.
+
+- On Team and Enterprise plans, an Owner or Primary Owner must enable connectors at the account level before individual users can authenticate.
+
+- Claude can only access the Gmail, Calendar, and Drive data for the Google account you've connected.
+
+- Claude only accesses your data when you explicitly ask a question or request an action requiring this information, and retrieves the minimum information needed.
+
+- Claude mirrors your existing permissions—you cannot access information you don't already have access to in Google Workspace.
+
+- Data retrieved while using connectors is stored on Anthropic servers, protected by Anthropic's security infrastructure (see our **[Trust Center](https://trust.anthropic.com/controls#organizational-security)** for details). This data is retained with its associated chat, so you can delete any retrieved data by deleting the chat.
+
+- We do not train our models on your Gmail, Drive, or Calendar connector data, ensuring your private information remains private.
+
+  - **Note**: If you are using our consumer products (e.g. Claude Free, Pro, Max, Ultra, and when using Claude Code with those accounts) and you have chosen to allow us to use your chats and coding sessions for model training, then any content you copy/paste from your Gmail, Drive, Calendar, or Claude's responses which include specific information from these connectors may be used to improve our models. For more information, refer to **[Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)**
+
+- Data is encrypted at rest and in transit.
+
+- Claude Meetings (beta) also uses your Google Calendar connection, and works differently from the above. See **[Use Claude Meetings](../15-Claude-AI-Features/use-claude-meetings.md)**.
+
+### A note on Gmail permissions
+
+During authentication, Google's OAuth screen mentions email sending permissions. Claude can send, reply to, and forward emails, but outside Auto mode only does so with your explicit approval by default. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
+
+------------------------------------------------------------------------
+
+## Current limitations
+
+- Claude can't add charts to Google Slides, and Slides edits may not appear live in the pane.
+
+- Live editing in the pane works on Claude on the web in Chrome and on Claude Desktop with the built-in browser turned on. In other cases, use “Open in Google” on the file card.
+
+- Claude can't open a Gmail attachment over about 12 MB. Opening attachments isn't available in every organization, or when an organization sets reading email to need approval or blocks it.
+
+- Some advanced Gmail filters may not be supported.
+
+- Complex queries may require multiple API calls.
+
+- Rate limits apply per Google's API quotas.
+
+- Performance may vary for large mailboxes.
+
+------------------------------------------------------------------------
+
+## Troubleshooting
+
+### Reconnecting your Google account
+
+If you see the error "*Please try again. You may need to reconnect with your Google Drive account,"* follow these steps:
+
+1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+
+2.  Find your Google connector and click on it to view the details.
+
+3.  Click the "Disconnect" button.
+
+4.  Click "Disconnect" in the confirmation message.
+
+5.  The next time you use a Google Workspace feature in your chat, you'll be redirected to Google to re-authenticate.
+
+If you're still having trouble, disconnect from your Google account settings at [**myaccount.google.com/connections**](https://myaccount.google.com/connections). Search for the Claude connection, click into the settings, and choose "Delete all connections."
+
+### Google Workspace admin configuration
+
+If your organization uses Google Workspace and the connectors aren't working (you may see the message *"Access blocked: your institution's admin needs to review Claude for Google Drive"*), your Google Workspace admin may need to allow Claude as a trusted application:
+
+1.  Go to **[admin.google.com](https://admin.google.com)**
+
+2.  Navigate to **Security \> Access and data control \> API controls \> Manage third-party app access**.
+
+3.  Click "Add app," then select "OAuth App Name."
+
+4.  Search for "Claude" and set it as "Trusted."
+
+5.  Wait approximately 15 minutes for Google's policy to propagate, then try connecting again.
+
+Live editing for Docs, Sheets, and Slides uses the same Claude for Google Drive app. Admins approve it once, and no separate approval is needed for each file type.
+
+------------------------------------------------------------------------
+
+## Frequently asked questions
+
+### What happens if I update a Google Doc after adding it to a chat?
+
+The document continues to sync with the most up-to-date version in Google Drive.
+
+### Can I add multiple files to a single chat?
+
+Yes. You can add multiple Google Drive files to provide Claude with comprehensive context. The documents must fit within the conversation's context window.
+
+### What happens if I lose access to a document?
+
+You won't be able to view its contents in conversations where it was previously added. The document preview is removed, but the conversation history is maintained.
+
+### Does Claude have access to images, comments, or suggestions in Google Docs?
+
+Claude can see comments and suggestions in Google Docs, but it can't see images.
+
+### How do I get Claude to create a Google file instead of a local file?
+
+Ask for a Google doc, Google sheet, or Google Slides deck by name, or paste a link to an existing Google file. If you ask for a document without mentioning Google, Claude creates a file you can download instead.
+
+### Can I edit the file while Claude is editing it?
+
+Yes. You and Claude can work in the same file at the same time. Claude re-reads the current content before each change, but in a busy file, check the result.
+
+### Why does Claude ask me to sign in to Google in the pane?
+
+The connector lets Claude change your file, and the pane needs its own Google session to show it. Sign in with the same Google account you connected to Claude.
+
+### Can Claude send emails on my behalf?
+
+Yes. Claude can send, reply to, and forward emails from Gmail, and, outside Auto mode, asks for your approval by default before each of these actions. In **[Auto mode](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)** if that option is available. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
+
+### Can I opt out of using these connectors?
+
+On Team and Enterprise plans, Owners and Primary Owners can disable Google Workspace connectors for their organization in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**. Individual users can also disable specific tools from the chat interface.
+
+Browse all available connectors in the **[Connectors Directory](https://claude.ai/directory)**.
 
 ---
 

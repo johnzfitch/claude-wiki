@@ -2,11 +2,13 @@
 title: "Use voice mode | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11101966-using-voice-mode-on-claude-mobile-apps"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:30:45Z"
+fetched_at: "2026-12-04T06:20:59Z"
 tags: ["claude-ai"]
 ---
 
 # Use voice mode
+
+Updated today
 
 
 Voice mode allows you to have complete spoken conversations with Claude. Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.
@@ -88,7 +90,7 @@ To change the voice later:
 
 Voice mode can use the same Claude models you use in text chat, so it can keep up with harder questions, not just quick ones. The models available to you in voice mode follow your plan. When you turn on voice mode, it starts with the model you last used in text chat (for example, Sonnet, Opus, Haiku) and will automatically switch to the latest generation of that model.
 
-Tap or click on the model selector when you're in voice mode to switch models during a conversation. You’ll choose a model without picking a specific generation.
+Tap or click on the model selector when you're in voice mode to switch models during a conversation. You’ll choose a model without picking a specific generation. Voice mode can use a different effort level from the one you picked in text chat. If effort appears in the model selector while you're in voice mode, you can change it there.
 
 **Note:** Claude Fable is not currently available in voice mode.
 

@@ -2,7 +2,7 @@
 title: "already suggests that entry-level workers in occupations"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/9ea607a5dd67c168093829b701f3a0a6d21156d5.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:26:50Z"
+fetched_at: "2026-12-04T06:22:48Z"
 tags: ["news-research"]
 ---
 

@@ -40,7 +40,7 @@ Related articles
 
 [View more](https://www.anthropic.com/search?topic=financial-services)
 
-We're expanding [Claude for Financial Services](../18-Industry-UseCases/financial-services.md) with an Excel add-in, additional connectors to real-time market data and portfolio analytics, and new pre-built Agent Skills, like building discounted cash flow models and initiating coverage reports.
+We're expanding [Claude for Financial Services](../18-Industry-UseCases/finance.md) with an Excel add-in, additional connectors to real-time market data and portfolio analytics, and new pre-built Agent Skills, like building discounted cash flow models and initiating coverage reports.
 
 These updates build on Sonnet 4.5’s state of the art performance on financial tasks, topping the [Finance Agent benchmark](https://www.vals.ai/benchmarks/finance_agent) from Vals AI at 55.3% accuracy. They augment Claude’s intelligence with solutions for time-consuming but critical financial work, built into preferred industry tools.
 
@@ -167,4 +167,4 @@ Below, Alexander Bricken, Applied AI Lead for Financial Services, and Nicholas L
 
 ## Getting started
 
-To learn more about using Claude for Financial Services, [see here](../18-Industry-UseCases/financial-services.md) or [contact](https://claude.com/contact-sales/financial-services) our sales team. And to see the new features in action and hear directly from financial services leaders, you can also [register here](http://website.anthropic.com/webinars/%20claude-for-financial-services) for our launch webinar.
+To learn more about using Claude for Financial Services, [see here](../18-Industry-UseCases/finance.md) or [contact](https://claude.com/contact-sales/financial-services) our sales team. And to see the new features in action and hear directly from financial services leaders, you can also [register here](http://website.anthropic.com/webinars/%20claude-for-financial-services) for our launch webinar.

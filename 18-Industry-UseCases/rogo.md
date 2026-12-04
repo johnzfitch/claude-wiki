@@ -2,7 +2,7 @@
 title: "Rogo Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rogo"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:29:52Z"
+fetched_at: "2026-12-04T06:22:09Z"
 tags: ["api", "case-studies", "search"]
 ---
 
@@ -34,7 +34,7 @@ Financial services
 
 Accelerate financial due diligence, modeling, and analysis with enterprise-grade AI built for compliance and security.
 
-[Read more](financial-services.md)
+[Read more](finance.md)
 
 [Rogo](https://rogo.ai/) is an AI platform built specifically for finance. More than 35,000 financial professionals at major banks, investment firms, and advisory practices run over 50,000 queries a day on the platform. We spoke with Strib Walker, Head of Product at Rogo, about what makes financial AI different, how Rogo evaluates models, and where the work is headed.
 

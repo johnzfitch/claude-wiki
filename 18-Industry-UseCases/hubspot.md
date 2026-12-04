@@ -2,7 +2,7 @@
 title: "HubSpot Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/hubspot"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:35Z"
+fetched_at: "2026-12-04T06:21:59Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -88,21 +88,6 @@ Looking ahead, HubSpot sees Claude models as fundamental to how businesses will 
 For engineers, the shift is about more than productivity. “Claude Code has helped me become a better engineer,” said Signoretti. “As AI continues to evolve, I expect my role to become more and more creative—unlocking a lot of time for system design, as well as understanding the ideal user workflow that we want to develop.”
 
 *\*Quoted statistics are based on HubSpot’s internal analysis of select customer implementations within specific departments through 2025. Metrics are illustrative only; results vary by configuration, usage, and context.*
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,8 @@
 title: "GitLab Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/gitlab"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:35Z"
+fetched_at: "2026-12-04T06:23:08Z"
+last_modified: "Fri, 04 Dec 2026 06:19:52 GMT"
 tags: ["api", "case-studies", "git"]
 ---
 
@@ -69,6 +70,21 @@ GitLab values Anthropic’s commitment to transparency and privacy in this rapid
 As GitLab continues to evolve their platform, the company is well-positioned to lead in AI-driven DevSecOps. With Claude powering key Duo features and providing a foundation for exploring future use cases, GitLab can focus on delivering cutting-edge capabilities that their customers can rely on.
 
 By choosing Claude, GitLab has found foundation models that provide powerful AI capabilities and align with their commitment to stability and security in software development.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Using PitchBook for investment research · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12621857-using-pitchbook-for-investment-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:30:51Z"
+fetched_at: "2026-12-04T06:21:05Z"
 tags: ["claude-ai", "search"]
 ---
 

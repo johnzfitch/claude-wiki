@@ -2,7 +2,7 @@
 title: "Get started with smart reports | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16893491-get-started-with-smart-reports"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:31:08Z"
+fetched_at: "2026-12-04T06:22:05Z"
 tags: ["claude-ai"]
 ---
 
@@ -122,7 +122,7 @@ An Owner or Primary Owner can take the following steps to enable smart reports f
 
 After you've successfully completed these steps, smart reports are enabled for your Enterprise organization.
 
-You can manage access to let team leads or department heads run smart reports without making them admins. Learn how to **[let team members run smart reports for specific groups](../13-Enterprise-Admin/let-team-members-run-smart-reports-for-specific-groups-claude-help-center.md)**.
+You can manage access to let team leads or department heads run smart reports without making them admins. Learn how to **[let team members run smart reports for specific groups](https://support.claude.com/en/articles/16948886)**.
 
 ## Scope smart reports to specific teams
 
@@ -136,7 +136,7 @@ You can scope by:
 
 ## Create a smart report
 
-Once smart reports have been turned on for your organization, Primary Owners, Owners, Admins, and custom roles with analytics view access can create and view reports. Delegates with scoped access can also create and view reports, limited to the groups, departments, or cost centers assigned to them. See **[Let team members run smart reports for specific groups](../13-Enterprise-Admin/let-team-members-run-smart-reports-for-specific-groups-claude-help-center.md)**.
+Once smart reports have been turned on for your organization, Primary Owners, Owners, Admins, and custom roles with analytics view access can create and view reports. Delegates with scoped access can also create and view reports, limited to the groups, departments, or cost centers assigned to them. See **[Let team members run smart reports for specific groups](https://support.claude.com/en/articles/16948886)**.
 
 To create a smart report:
 

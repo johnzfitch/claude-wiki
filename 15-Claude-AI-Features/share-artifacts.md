@@ -2,13 +2,11 @@
 title: "Share artifacts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9547008-share-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:29:27Z"
+fetched_at: "2026-12-04T06:22:36Z"
 tags: ["claude-ai"]
 ---
 
 # Share artifacts
-
-Updated today
 
 
 This article explains how to share an artifact, who can open it, and what people see when they do. It covers every plan and every place you make artifacts: in a chat, from a template, and in Claude Code.
@@ -17,7 +15,7 @@ Artifacts start private to you. Nothing is shared until you share it.
 
 [TABLE]
 
-On Team and Enterprise plans, artifacts stay inside your organization by default. An owner decides whether users can share outside it. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_fd0c095985)**.
+On Team and Enterprise plans, artifacts stay inside your organization by default. An owner decides whether users can share outside it. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_fd0c095985)**.
 
 **Note:** Live artifacts, which are Cowork artifacts made before August 19, 2026, have their own sharing rules. Learn more about **[using live artifacts in Claude Cowork](use-live-artifacts-in-claude-cowork-claude-help-center.md)**.
 
@@ -163,7 +161,7 @@ If someone didn't get an invitation email because they didn't have a Claude acco
 
 To stop sharing an artifact, open it, click "Share," and under **Who has access**, choose "Only you" (Pro, Max, and Ultra) or "Only people invited" (Team and Enterprise). To remove someone you added, open their access level and select "Remove."
 
-On Team and Enterprise plans, owners can also remove outside access to individual artifacts. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_929aa51571)**.
+On Team and Enterprise plans, owners can also remove outside access to individual artifacts. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_929aa51571)**.
 
 ### When an artifact's creator leaves your organization
 
@@ -177,7 +175,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1f7170326d7a6f7366327c737e6a7b7a5f727e7673317e716b776d706f767c317c7072)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1678793b6473667a6f3b757a77637273567b777f7a387778627e6479667f753875797b)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser with the address the invitation was sent to.
 
@@ -251,4 +249,4 @@ If the person who created a chat artifact leaves your organization, see **When a
 
 ## Learn more
 
-Learn more about **[creating and working with artifacts](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**. For organization settings that control sharing, see the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**. For Claude Code, see the **[artifacts documentation on Claude Code Docs](../02-Claude-Code-CLI/artifacts.md)**.
+Learn more about **[creating and working with artifacts](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**. For organization settings that control sharing, see the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**. For Claude Code, see the **[artifacts documentation on Claude Code Docs](../02-Claude-Code-CLI/artifacts.md)**.

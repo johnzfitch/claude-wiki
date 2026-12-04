@@ -2,8 +2,7 @@
 title: "Plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:29:38Z"
-last_modified: "Thu, 03 Dec 2026 06:24:32 GMT"
+fetched_at: "2026-12-04T06:21:09Z"
 tags: ["plugins"]
 ---
 
@@ -21,7 +20,7 @@ Claude
 
 Claude Code
 
-584 plugins
+593 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -163,4 +162,4 @@ Anthropic verified
 
 Semantic code analysis MCP server providing intelligent code understanding, refactoring suggestions, and codebase navigation through language server protocol integration.
 
-View more
+[View more](https://www.claude.com/marketplace/plugins?page=2)

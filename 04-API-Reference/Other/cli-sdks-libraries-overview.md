@@ -97,7 +97,7 @@ Use Claude through the OpenAI SDK surface
 
 The CLI, client SDKs, and libraries are for calling the Claude API yourself. You send each request and handle each response. Claude Code, the Claude Agent SDK, and Claude Managed Agents work at a higher level, providing the agent loop, tool execution, and runtime.
 
-[Claude Code](../../01-Getting-Started/overview.md)
+[Claude Code](../../02-Claude-Code-CLI/code-home.md)
 
 Agentic coding tool for delegating coding tasks to Claude
 

@@ -2,7 +2,7 @@
 title: "Claude Fable 5.2 launch offers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:29:19Z"
+fetched_at: "2026-12-04T06:21:20Z"
 tags: ["claude-ai"]
 ---
 
@@ -35,11 +35,11 @@ For example, say you’ve used 80% of your weekly limit: 50% on Fable models and
 
 A reset doesn’t raise your limits. It restores usage so you can keep working within your existing limits.
 
-Once you use a reset, you can't undo it. If you cancel or downgrade before using a reset, it's no longer available. For more information, see **[What is a limit reset?](what-is-a-limit-reset-claude-help-center.md)**
+Once you use a reset, you can't undo it. If you cancel or downgrade before using a reset, it's no longer available. For more information, see **[What is a limit reset?](https://support.claude.com/en/articles/17007452)**
 
 **Note:** You can use a reset at any time before it expires. You don’t have to wait until you hit a limit.
 
-Verified Ultra accounts don’t have a five-hour limit, so a reset only affects your weekly limit. Learn more in **[What is a verified Ultra account?](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**
+Verified Ultra accounts don’t have a five-hour limit, so a reset only affects your weekly limit. Learn more in **[What is a verified Ultra account?](../17-Billing-Plans/what-is-the-ultra-plan.md#h_ff4fcea367)**
 
 ## Fable limit resets based on subscription length
 

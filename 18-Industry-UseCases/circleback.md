@@ -2,7 +2,7 @@
 title: "Circleback Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/circleback"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:29:38Z"
+fetched_at: "2026-12-04T06:23:02Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -67,6 +67,21 @@ Circleback’s long-term vision goes beyond individual meeting notes to organiza
 Jacyna said, “We’re excited to continue building an insanely good experience for larger teams where content is categorized and surfaced to the right people, at the right time.”
 
 This is why Circleback values what they describe as Claude’s nuanced understanding and reliable performance. Rather than building another AI tool that impresses initially but fails to deliver lasting value, Circleback focuses on perfecting details that make their platform useful. With Claude as their foundation, Circleback pushes toward a future where human conversation becomes a structured, searchable, and actionable organizational asset.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,8 +2,8 @@
 title: "What PR Steward can access - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-security"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:16Z"
-last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
+fetched_at: "2026-12-04T06:20:40Z"
+last_modified: "Fri, 04 Dec 2026 06:19:49 GMT"
 tags: ["claude-code"]
 ---
 
@@ -47,7 +47,7 @@ As its GitHub App, a PR Steward session acts on GitHub with these repositories, 
 
 ### [](#pr-steward’s-session-environment)PR Steward’s session environment
 
-Check where a PR Steward session runs, how it handles permission prompts, and which comments and instruction files it reads:
+The following table shows where a PR Steward session runs, how it handles permission prompts, and which comments and instruction files it reads:
 
 | Topic | How a session works |
 |:---|:---|

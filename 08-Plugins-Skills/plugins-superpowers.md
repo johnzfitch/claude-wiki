@@ -2,8 +2,7 @@
 title: "Superpowers | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/superpowers"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:29:42Z"
-last_modified: "Thu, 03 Dec 2026 06:19:24 GMT"
+fetched_at: "2026-12-04T06:21:09Z"
 tags: ["plugins"]
 ---
 

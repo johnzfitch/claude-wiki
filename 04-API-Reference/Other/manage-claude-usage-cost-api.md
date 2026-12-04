@@ -26,7 +26,7 @@ The legacy Admin API usage and cost report endpoints. For new integrations, use 
 
 The Usage and Cost API (`/v1/organizations/usage_report/messages` and `/v1/organizations/cost_report`) is a legacy API and remains supported. For new integrations, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which reports usage and cost with more grouping and filtering dimensions. To move an existing integration, see [Migrate from the Usage and Cost API](manage-claude-usage-cost-analytics-api.md#migrate-from-usage-cost-api).
 
-The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. For Claude Console organizations, this data is similar to what the Claude Console shows on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](settings-profile.md) page (`platform.claude.com/cost`).
+The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. For Claude Console organizations, this data is similar to what the Claude Console shows on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](spending-rate-limits.md) page (`platform.claude.com/cost`).
 
 This API allows you to better monitor, analyze, and optimize your Claude implementations:
 

@@ -2,7 +2,7 @@
 title: "Archive Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/archive"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-26T06:26:17Z"
+fetched_at: "2026-12-04T06:21:44Z"
 tags: ["api"]
 ---
 
@@ -62,11 +62,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+error code sandbox_egress_restricted⁠HTTP status 403
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [storage_attached_during_archive](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_attached_during_archive)HTTP status 409
+
+
+error code storage_attached_during_archive⁠HTTP status 409
+
+
 
 The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
 
@@ -93,7 +101,7 @@ Response 200
 
 ```python
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -126,7 +134,7 @@ Response 200
 
 ```python
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",

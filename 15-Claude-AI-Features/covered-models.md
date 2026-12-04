@@ -2,7 +2,7 @@
 title: "Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15425695-covered-models"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:29:15Z"
+fetched_at: "2026-12-04T06:21:15Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -31,7 +31,7 @@ The following policies apply to every Covered Model listed above, on every platf
 
 ### Data retention
 
-- **30-day minimum retention by default.** Prompts and model completions are retained for at least 30 days and then automatically deleted, unless they are subject to a safety investigation or we are legally required to maintain them. Accordingly, zero data retention is not available in workspaces, Claude Enterprise organizations, or third-party platforms (e.g., Azure Subscriptions) where Covered Models can be accessed. Customers who are eligible for zero data retention can continue to use prior Claude models under their existing settings and agreements. Learn more about data retention practices for Covered Models here: **[Data retention practices for Covered Models](../20-Models/data-retention-practices-for-covered-models-claude-help-center.md)**.
+- **30-day minimum retention by default.** Prompts and model completions are retained for at least 30 days and then automatically deleted, unless they are subject to a safety investigation or we are legally required to maintain them. Accordingly, zero data retention is not available in workspaces, Claude Enterprise organizations, or third-party platforms (e.g., Azure Subscriptions) where Covered Models can be accessed. Customers who are eligible for zero data retention can continue to use prior Claude models under their existing settings and agreements. Learn more about data retention practices for Covered Models here: **[Data retention practices for Covered Models](https://support.claude.com/en/articles/15425996)**.
 
 ### Use and review of retained data
 
@@ -55,7 +55,7 @@ The following policies apply to every Covered Model listed above, on every platf
 
 - **Enablement.** Contact your Anthropic account team to inquire about limited-availability models or grants or our security and privacy controls.
 
-- **BAA customers.** If your organization uses Anthropic’s HIPAA-ready services under a Business Associate Agreement (BAA), see **[Covered Models under Anthropic’s BAA](https://support.claude.com/en/articles/15455031)** for which configurations can access Covered Models as Eligible Services.
+- **BAA customers.** If your organization uses Anthropic’s HIPAA-ready services under a Business Associate Agreement (BAA), see **[Covered Models under Anthropic’s BAA](covered-models-under-a-business-associate-agreement-baa-claude-help-center.md)** for which configurations can access Covered Models as Eligible Services.
 
 ## Zero data retention and Enterprise Frontier Safeguards
 

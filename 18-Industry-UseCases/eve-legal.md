@@ -2,7 +2,7 @@
 title: "Eve Legal Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/eve-legal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:34Z"
+fetched_at: "2026-12-04T06:22:47Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -93,6 +93,9 @@ None of it is left to chance: a dedicated AI outcomes team guides every new firm
 ## Related stories
 
 
+### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
+
+
 ### Spellbook runs 530,000 contract reviews a month with Claude
 
 
@@ -100,6 +103,3 @@ None of it is left to chance: a dedicated AI outcomes team guides every new firm
 
 
 ### GC AI powers legal workflows for 1,500 companies, saving lawyers 14 hours a week with Claude
-
-
-### Thomson Reuters CTO on piloting Cowork with Claude Enterprise

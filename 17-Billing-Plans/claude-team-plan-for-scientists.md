@@ -2,13 +2,13 @@
 title: "Claude Team plan for scientists | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16634237-claude-team-plan-for-scientists"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-03T06:29:17Z"
+fetched_at: "2026-12-04T06:21:17Z"
 tags: ["billing"]
 ---
 
 # Claude Team plan for scientists
 
-October 30, 2026
+Updated today
 
 
 ## What is the Claude Team plan for scientists?
@@ -27,7 +27,7 @@ Every seat includes everything in Claude Team:
 
 - Single sign-on (SSO)
 
-This plan has Claude Science on by default. An Owner or Primary Owner can turn it off at any time in **[Organization settings \> Claude Science](https://claude.ai/admin-settings/claude-science)**.
+This plan includes Claude Science. An Owner or Primary Owner needs to turn it on in **[Organization settings \> Claude Science](https://claude.ai/admin-settings/claude-science)**.
 
 Premium seats add five times more usage and higher limits for long-running analyses.
 

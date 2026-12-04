@@ -2,7 +2,7 @@
 title: "Get started with Claude for Education at your university (for Owners/Admins) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139094-getting-started-with-claude-for-education-at-your-university-for-owners-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:30:45Z"
+fetched_at: "2026-12-04T06:20:59Z"
 tags: ["enterprise"]
 ---
 
@@ -23,9 +23,9 @@ Before setting up your Claude for Education account, review these essential reso
 
 - **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](https://support.claude.com/en/articles/10276682)**
 
-- **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**
+- **[Set up single sign-on (SSO)](../21-Account-Support/set-up-single-sign-on-sso.md)**
 
-- **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning-claude-help-center.md)**
+- **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**
 
 Note the following information from **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](https://support.claude.com/en/articles/10276682)**:
 
@@ -58,7 +58,7 @@ After getting started with your plan, choose which Education features you’d li
 
 Familiarize yourself with audit logs, data retention controls, and other administrative features:
 
-- **[How to access audit logs](how-to-access-audit-logs.md)**
+- **[How to access audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs)**
 
 - **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991)**
 

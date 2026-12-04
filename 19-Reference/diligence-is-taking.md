@@ -2,7 +2,7 @@
 title: "Diligence is taking"
 source_url: "https://www-cdn.anthropic.com/34612aacbf37f6aa12140fc0a1aa216b63263aac.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:25:44Z"
+fetched_at: "2026-12-04T06:22:20Z"
 tags: ["news-research"]
 ---
 

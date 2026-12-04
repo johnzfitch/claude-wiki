@@ -2,7 +2,7 @@
 title: "Lovable Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lovable"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:39Z"
+fetched_at: "2026-12-04T06:23:14Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -83,6 +83,21 @@ What those numbers represent matters to Osika as much as their size. “Fundamen
 That belief shows in what people build. The people closest to a problem can now create the software to solve it. Alan, a non-technical founder, set out to fix healthcare staffing and built an AI-powered staffing platform on Lovable in five months that was generating a million dollars in revenue. A team in Portugal stood up a coordination platform to respond quickly to multiple weather emergencies. Doctors Without Borders staff working in the Amazon jungle run scheduling and inventory on software they built and adjust themselves as they use it. Large enterprises build on Lovable too, among them Uber, HubSpot, and Zendesk.
 
 Osika expects that to widen as the friction keeps falling. “There is fundamentally more human agency that’s unlocked when frictions for starting a company and building your product start disappearing,” he said. “We’re entering an era where there are more societal problems that are getting solved. We’re seeing that live with millions of people building on top of our platform.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

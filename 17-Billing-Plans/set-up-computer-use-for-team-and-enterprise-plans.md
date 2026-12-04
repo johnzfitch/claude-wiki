@@ -2,7 +2,7 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-03T06:29:21Z"
+fetched_at: "2026-12-04T06:22:28Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -47,7 +47,7 @@ Review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364
 
 - Computer use isn't limited to the folders a user has connected. Through the apps a user approves, Claude can open, change, or delete files outside those folders.
 
-- If you **[limit which folders users can connect](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
+- If you **[limit which folders users can connect](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
 
 - If you're on an Enterprise plan and want to keep computer use from some users, read **Limit computer use to certain users** below before you turn it on.
 
@@ -292,4 +292,4 @@ Preparing these permissions doesn't turn computer use on.
 
 Users who can use computer use see this under the **Computer use** heading in **Settings** in Claude Desktop: "For your organization, computer use works in the new Claude experience. It isn’t available in Cowork tasks or Claude Code."
 
-For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md)**.
+For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)**.

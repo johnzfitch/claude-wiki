@@ -1,6 +1,6 @@
 # Plugins & Skills
 
-97 pages. The full text of every page is in [llms.txt](llms.txt).
+98 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [Add components to a plugin - Claude Code Docs](plugins-components.md) — Add skills, hooks, MCP servers, and other component types to a Claude Code plugin, with an example that validates for each.
 - [Advanced Plugin Example](claude-code-plugins-plugin-dev-skills-plugin-structure-examples-advanced-plugin.md) — A complex, enterprise-grade plugin with MCP integration and advanced organization.
@@ -89,6 +89,7 @@
 - [Skill Creator](claude-code-plugins-plugin-dev-skills-skill-development-references-skill-creator-original.md) — This skill provides guidance for creating effective skills.
 - [Skill Reviewer](claude-code-plugins-plugin-dev-agents-skill-reviewer.md) — You are an expert skill architect specializing in reviewing and improving Claude Code skills for maximum effectiveness and reliability.
 - [Skills Cookbook - Claude Code Guide](claude-cookbooks-skills-claude.md) — This is a comprehensive Jupyter notebook cookbook demonstrating Claude's Skills feature for document generation (Excel, PowerPoint, PDF). It's designed for…
+- [Skills | Claude by Anthropic](claude-com-skills.md) — Turn your expertise, procedures, and best practices into reusable capabilities so Claude can apply them automatically, every time.
 - [Specification - Agent Skills](specification.md) — The complete format specification for Agent Skills.
 - [Standard Plugin Example](claude-code-plugins-plugin-dev-skills-plugin-structure-examples-standard-plugin.md) — A well-structured plugin with commands, agents, and skills.
 - [Superpowers | Claude by Anthropic](plugins-superpowers.md) — Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques

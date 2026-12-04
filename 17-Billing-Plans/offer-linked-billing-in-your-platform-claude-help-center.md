@@ -2,7 +2,7 @@
 title: "Offer linked billing in your platform | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18467110"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-03T06:31:11Z"
+fetched_at: "2026-12-04T06:21:22Z"
 tags: ["api", "billing"]
 ---
 

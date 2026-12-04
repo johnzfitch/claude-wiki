@@ -6722,7 +6722,7 @@ Agent not found.
 
 ## Use the CLI from Claude Code
 
-[Claude Code](../../01-Getting-Started/overview.md) can use the `ant` CLI out of the box. With the CLI installed and authenticated, you can ask Claude Code to operate on your API resources directly. For example:
+[Claude Code](../../02-Claude-Code-CLI/code-home.md) can use the `ant` CLI out of the box. With the CLI installed and authenticated, you can ask Claude Code to operate on your API resources directly. For example:
 
 - “List my recent agent sessions and summarize which ones errored.”
 - “Upload every PDF in `./reports` to the Files API and print the resulting IDs.”
@@ -8081,7 +8081,7 @@ Use Claude through the OpenAI SDK surface
 
 The CLI, client SDKs, and libraries are for calling the Claude API yourself. You send each request and handle each response. Claude Code, the Claude Agent SDK, and Claude Managed Agents work at a higher level, providing the agent loop, tool execution, and runtime.
 
-[Claude Code](../../01-Getting-Started/overview.md)
+[Claude Code](../../02-Claude-Code-CLI/code-home.md)
 
 Agentic coding tool for delegating coding tasks to Claude
 
@@ -13621,7 +13621,7 @@ Latest features and updates.
 
 
 
-[Claude Code](../../01-Getting-Started/overview.md)
+[Claude Code](../../02-Claude-Code-CLI/code-home.md)
 
 An agentic coding assistant in your terminal.
 
@@ -13679,7 +13679,7 @@ Usage tiers are assigned automatically. There's no deposit or purchase that move
 
 Claude Console organizations linked to a Team plan for monthly API credits move to at least the Build tier, so the full \$500 monthly credit fits under the organization’s spend limit. Claiming monthly API credits doesn’t otherwise change your usage tier. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
-If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](settings-profile.md)**.
+If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](spending-rate-limits.md)**.
 
 For custom limits or committed capacity, **[contact our sales team](https://claude.com/contact-sales)**.
 
@@ -13693,8 +13693,6 @@ Source: https://support.claude.com/en/articles/7996920-how-do-i-get-access-to-cl
 Path: 04-API-Reference/Other/how-do-i-get-access-to-claude-in-amazon-bedrock.md
 
 # How do I get access to Claude in Amazon Bedrock?
-
-Updated today
 
 
 Get started with Claude in Amazon Bedrock by visiting the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/). For a step-by-step walkthrough on how to request Claude model access in the Amazon Bedrock console, [view this blog](https://aws.amazon.com/blogs/aws/anthropics-claude-3-5-sonnet-model-now-available-in-amazon-bedrock-the-most-intelligent-claude-model-yet/).
@@ -13766,9 +13764,9 @@ Whether you’re a developer looking to integrate Claude into your applications 
 
 
 
-[Intro to Claude](https://support.claude.com/docs/en/intro)
+[Start building with Claude](https://support.claude.com/docs/en/home)
 
-Explore Claude’s capabilities and development flow.
+Choose a model, pick how you build, and install an SDK.
 
 
 
@@ -13869,8 +13867,6 @@ Path: 04-API-Reference/Other/i-use-claude-in-amazon-bedrock-who-do-i-contact-for
 
 # I use Claude in Amazon Bedrock. Who do I contact for customer support inquiries?
 
-Updated today
-
 
 [Contact AWS Support](https://aws.amazon.com/contact-us/) for Claude in Amazon Bedrock support inquiries or reach out to your AWS account manager. For community-based support, visit [AWS re:Post](https://repost.aws/).
 
@@ -13888,8 +13884,8 @@ If you're using Claude through AWS Bedrock, your usage is non-refundable. If you
 
 ## Invite members to the Claude Console | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13443764-inviting-members-to-the-claude-console
-Path: 04-API-Reference/Other/inviting-members-to-the-claude-console.md
+Source: https://support.claude.com/en/articles/13443764-invite-members-to-the-claude-console
+Path: 04-API-Reference/Other/invite-members-to-the-claude-console.md
 
 # Invite members to the Claude Console
 
@@ -15090,7 +15086,7 @@ Claude Console organizations have five organization-level roles. For details, se
 | Role | Permissions |
 |----|----|
 | user | Can use playground |
-| claude_code_user | Can use playground and [Claude Code](../../01-Getting-Started/overview.md) |
+| claude_code_user | Can use playground and [Claude Code](../../02-Claude-Code-CLI/code-home.md) |
 | developer | Can use playground and manage API keys |
 | billing | Can use playground and manage billing details |
 | admin | Can do all of the preceding, plus manage users |
@@ -15710,7 +15706,7 @@ On a cloud platform, your cloud account’s access controls, such as identity an
 - **Workspaces:** Every organization has a default workspace. You can add more, such as one for each team or environment. A workspace you add can have its own members and its own spend and rate limits. Each request to Claude runs in one workspace, and the files and batches the request creates stay there.
 - **Keys:** [Developer API keys](manage-claude-api-keys.md) call Claude in one workspace or several. Console Admin API keys manage the whole organization, and only admins create them. See [Admin API keys and tokens](manage-claude-admin-api-keys.md).
 - **Service accounts:** A service account is an identity for a program instead of a person. Code that uses Workload Identity Federation or a service account key acts as a service account. See the Workload Identity Federation page’s [Service accounts](manage-claude-workload-identity-federation.md#service-accounts) section.
-- **Usage and cost:** The Claude Console’s [Usage page](platform-claude-com-playground.md) and [Cost page](settings-profile.md) show what the organization uses and spends.
+- **Usage and cost:** The Claude Console’s [Usage page](platform-claude-com-playground.md) and [Cost page](spending-rate-limits.md) show what the organization uses and spends.
 - **Compliance:** A Console Admin API key created after the [Compliance API](manage-claude-compliance-api.md) is turned on can read activity records through it. See [Query the Activity Feed](manage-claude-compliance-activity-feed.md).
 - **Data:** [Data residency](manage-claude-data-residency.md) sets where inference runs and where data is stored. See [API and data retention](manage-claude-api-and-data-retention.md) for how long Anthropic keeps data, including zero data retention.
 
@@ -19669,7 +19665,7 @@ This list is not exhaustive. Review it with your team before you set up CMEK.
 | Analytics: skills and connectors | Changed. Admin analytics for skills and connectors don’t include usage in chat, including chat in the unified Claude experience. They also hide the names of custom connectors and replace the names of custom skills and custom plugins with a placeholder. These changes apply in the claude.ai analytics dashboard and through the [Claude Enterprise Analytics API](manage-claude-analytics-api.md). |
 | Response ratings: thumbs up and thumbs down | Off. Members can’t rate Claude’s responses. |
 | [Skill and plugin security scanning](../Agents-Tools/agents-and-tools-agent-skills-enterprise.md#skill-content-scanning) | Off. You can’t turn the setting on, and skills and plugins are installed without a scan. |
-| [OpenTelemetry export](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
+| [OpenTelemetry export](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
 | Claude in Slack (beta) | Off. Claude declines requests, even if an admin turns the product on. |
 | Analytics: smart reports and contribution metrics | Off, regardless of your organization’s settings: [Claude smart reports](https://claude.ai/analytics/insights) and [Claude Code contribution metrics](https://claude.ai/analytics/claude-code) from GitHub. Contribution metrics are in beta. |
 | Claude Security (beta) | Off, regardless of your organization’s settings. |
@@ -21093,7 +21089,7 @@ Anthropic provides two analytics APIs: the Claude Enterprise Analytics API and t
 
 ### OpenTelemetry logging
 
-[Cowork’s OpenTelemetry logging](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) stream per-event telemetry, including token, cost, and host metadata, to a collector you run as activity occurs, whereas the Compliance API returns retained per-session transcripts from Anthropic on request and works with your existing Compliance Access Key. OpenTelemetry logging can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OpenTelemetry logging, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
+[Cowork’s OpenTelemetry logging](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) stream per-event telemetry, including token, cost, and host metadata, to a collector you run as activity occurs, whereas the Compliance API returns retained per-session transcripts from Anthropic on request and works with your existing Compliance Access Key. OpenTelemetry logging can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OpenTelemetry logging, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
 
 ### Inference hooks
 
@@ -22337,7 +22333,7 @@ See [Sessions on users’ machines](manage-claude-compliance-sessions.md#retriev
 
 ### How does session coverage compare with OpenTelemetry logging (OTEL) for Cowork and Claude Code?
 
-[Cowork’s OpenTelemetry logging](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) overlap with the session endpoints but answer different needs: OTEL streams per-event telemetry to infrastructure you run as activity occurs, whereas the Compliance API lets you retrieve retained per-session transcripts from Anthropic after the fact. OTEL can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OTEL, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
+[Cowork’s OpenTelemetry logging](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) overlap with the session endpoints but answer different needs: OTEL streams per-event telemetry to infrastructure you run as activity occurs, whereas the Compliance API lets you retrieve retained per-session transcripts from Anthropic after the fact. OTEL can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OTEL, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
 
 OTEL events and Compliance API records share organization and user identifiers, so you can join them.
 
@@ -24120,7 +24116,7 @@ Capture of local sessions is tied to the Compliance API being enabled for your o
 - Local sessions from products other than Cowork and Claude Code in organizations with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) enabled. In those organizations, the local session endpoints return Cowork and Claude Code sessions only, and captured session content is stored for 30 days.
 - Local sessions for which [zero data retention (ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) is in effect. These sessions are excluded from list results, and the retrieve and messages endpoints return 404 for them.
 
-Anthropic recommends the Compliance API for retrieving session content. The following table compares [local sessions](#retrieve-local-sessions) and [remote sessions](#retrieve-remote-sessions) with the OpenTelemetry-based alternatives available for Cowork and Claude Code, [Cowork’s OpenTelemetry logging](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md).
+Anthropic recommends the Compliance API for retrieving session content. The following table compares [local sessions](#retrieve-local-sessions) and [remote sessions](#retrieve-remote-sessions) with the OpenTelemetry-based alternatives available for Cowork and Claude Code, [Cowork’s OpenTelemetry logging](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md).
 
 |  | Local sessions (on users’ machines) | Remote sessions (in the cloud) | OpenTelemetry logging |
 |----|----|----|----|
@@ -29914,7 +29910,7 @@ A Claude Enterprise organization has its own IP allowlist, which only allows acc
 Users outside the list lose access to your organization in:
 
 - Claude in a browser, the desktop apps, and the mobile apps
-- [Claude Code](../../01-Getting-Started/overview.md), when users sign in with their Claude account
+- [Claude Code](../../02-Claude-Code-CLI/code-home.md), when users sign in with their Claude account
 - Claude in Chrome, the [Office add-ins](https://claude.com/docs/office-agents/overview), [Cowork](https://claude.com/docs/cowork/overview), and Remote Tools
 
 This includes connectors and artifacts in these apps, except artifacts that a user shared outside the organization. For Claude Science, see [Identity and access in the Claude Science admin controls](https://claude.com/docs/claude-science/admin-controls#identity-and-access).
@@ -34464,7 +34460,7 @@ Look up spans and their attributes.
 
 [TABLE]
 
-For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry).
+For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md).
 
 ## Send traces to a partner platform
 
@@ -38400,7 +38396,7 @@ Query token usage and cost for your Claude Console or Claude Enterprise organiza
 
 **The Admin API isn’t available to organizations on the claude.ai Team plan or to individual Claude Console accounts.** If your company also has a Claude Console organization, you can use the API with that organization; see [Create an Admin API key](manage-claude-admin-api-keys.md). An individual Console account must first set up an organization on the [Organization](platform-claude-com-playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
-The Usage and Cost Analytics API reports historical token usage and cost for your organization, broken down by the dimensions you choose, such as model, workspace, API key, or the user or service account behind each request. For Claude Console organizations, this data is similar to what the [Usage](platform-claude-com-playground.md) and [Cost](settings-profile.md) pages of the Claude Console show.
+The Usage and Cost Analytics API reports historical token usage and cost for your organization, broken down by the dimensions you choose, such as model, workspace, API key, or the user or service account behind each request. For Claude Console organizations, this data is similar to what the [Usage](platform-claude-com-playground.md) and [Cost](spending-rate-limits.md) pages of the Claude Console show.
 
 The API has two endpoints:
 
@@ -39013,7 +39009,7 @@ The legacy Admin API usage and cost report endpoints. For new integrations, use 
 
 The Usage and Cost API (`/v1/organizations/usage_report/messages` and `/v1/organizations/cost_report`) is a legacy API and remains supported. For new integrations, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which reports usage and cost with more grouping and filtering dimensions. To move an existing integration, see [Migrate from the Usage and Cost API](manage-claude-usage-cost-analytics-api.md#migrate-from-usage-cost-api).
 
-The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. For Claude Console organizations, this data is similar to what the Claude Console shows on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](settings-profile.md) page (`platform.claude.com/cost`).
+The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. For Claude Console organizations, this data is similar to what the Claude Console shows on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](spending-rate-limits.md) page (`platform.claude.com/cost`).
 
 This API allows you to better monitor, analyze, and optimize your Claude implementations:
 
@@ -45343,7 +45339,7 @@ Key characteristics:
 
 ### Claude Code workspace
 
-When a member of your organization first signs in to [Claude Code](../../01-Getting-Started/overview.md) with their Claude Console account, Anthropic automatically creates a **Claude Code** workspace in the organization and adds that member to it. Every subsequent member who signs in to Claude Code is added the same way.
+When a member of your organization first signs in to [Claude Code](../../02-Claude-Code-CLI/code-home.md) with their Claude Console account, Anthropic automatically creates a **Claude Code** workspace in the organization and adds that member to it. Every subsequent member who signs in to Claude Code is added the same way.
 
 The Claude Code workspace keeps Claude Code traffic separate from your other API workloads:
 
@@ -59958,7 +59954,7 @@ When the worker claims a work item whose session has memory stores attached, it:
 
 The idle limit is 60 seconds by default. [When the worker finishes with a session](managed-agents-self-hosted-sandboxes-reference.md#when-the-worker-finishes-with-a-session) says what the limit covers and how to change it.
 
-The agent’s `write` and `edit` tools change only the local copy, and the worker uploads those changes at its next sync. Paths under `/mnt/memory/` outside the store directories are not scratch space. The worker’s file tools refuse to write to them, and anything that a shell command writes there is never synced to a store.
+The agent’s `write` and `edit` tools change only the local copy. The worker uploads those changes at its next sync. An SDK worker also uploads them when the session goes idle. Paths under `/mnt/memory/` outside the store directories are not scratch space. The worker’s file tools refuse to write to them. Anything that a shell command writes there is never synced to a store.
 
 [Memory versions](managed-agents-memory.md#audit-memory-changes), redaction, and viewing or editing memories in the Claude Console work as they do for cloud sessions. The agent’s memory reads and writes appear in the [event stream](managed-agents-events-and-streaming.md) as ordinary tool events.
 
@@ -59983,7 +59979,7 @@ Two `EnvironmentWorker` options control memory behavior. Set them wherever you c
 | Example (10 seconds)   | `10`       |
 | Disable memory support | `None`     |
 
-The worker doesn’t sync on a timer. It checks the interval after each call to a tool that runs in your sandbox, such as `bash`, `read`, or a custom tool. The call doesn’t have to touch memory. Without tool calls, nothing syncs until the [final sync](#how-the-worker-handles-memory). A change in one session reaches another running session only after both have synced, so the wait has no fixed length.
+The worker doesn’t sync on a timer. It checks the interval after each call to a tool that runs in your sandbox, such as `bash`, `read`, or a custom tool. The call doesn’t have to touch memory. When the session goes idle, an SDK worker also uploads changed files immediately but downloads and deletes nothing. Without tool calls, nothing else syncs until the [final sync](#how-the-worker-handles-memory). A change in one session reaches another running session only after both have synced, so the wait has no fixed length.
 
 A shorter interval narrows the window in which another session sees stale memories, at the cost of more memory store requests.
 
@@ -60122,7 +60118,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 
@@ -61484,7 +61480,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     ### Create a self-hosted environment
 
-    In the Claude Console, go to the [Environments](settings-profile.md) page (`platform.claude.com/environments`), click **Create environment**, and under **Hosting** select **Self-hosted**.
+    In the Claude Console, go to the [Environments](spending-rate-limits.md) page (`platform.claude.com/environments`), click **Create environment**, and under **Hosting** select **Self-hosted**.
 
     Or through the API:
 
@@ -62622,7 +62618,7 @@ To enforce a spend limit, set a session budget rather than polling usage and sto
 
 ### Find session usage across your organization
 
-Session usage counts toward your organization’s totals on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](settings-profile.md) page (`platform.claude.com/cost`) in the Claude Console. To see token usage by agent, set **Group by** to **Agent** on the **Usage** page.
+Session usage counts toward your organization’s totals on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](spending-rate-limits.md) page (`platform.claude.com/cost`) in the Claude Console. To see token usage by agent, set **Group by** to **Agent** on the **Usage** page.
 
 To see session usage by agent or by session, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) and group by `agent_id` or `session_id`. Session usage also appears in the [usage report](../Admin/beta-organization-usage-report-retrieve-messages.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. from the legacy [Usage and Cost API](manage-claude-usage-cost-api.md). To see which account it’s reported under, group that report by one of these fields:
 
@@ -66391,7 +66387,7 @@ A feature-rich way to put Claude in every employee's hands, billed through AWS.
 
 ## Google Cloud | Claude by Anthropic
 
-Source: https://www.claude.com/partners/google-cloud
+Source: https://www.claude.com/partners/google-cloud-vertex-ai
 Path: 04-API-Reference/Other/partners-google-cloud.md
 
 # Claude on Google Cloud
@@ -66597,7 +66593,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1268
+Show all 1285
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -66644,14 +66640,14 @@ Connect your Notion workspace to search, update, and power workflows across tool
 
 Add Notion in Claude (opens in new tab)
 
-### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
+### [Slack](https://www.claude.com/marketplace/connectors/slack)
 
 Anthropic verified
 
-Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+Send messages, create canvases, and fetch Slack data
 
 
-Add Microsoft 365 in Claude (opens in new tab)
+Add Slack in Claude (opens in new tab)
 
 ### [Figma](https://www.claude.com/marketplace/connectors/figma)
 
@@ -66662,14 +66658,14 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
-### [Slack](https://www.claude.com/marketplace/connectors/slack)
+### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
 
 Anthropic verified
 
-Send messages, create canvases, and fetch Slack data
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
 
 
-Add Slack in Claude (opens in new tab)
+Add Microsoft 365 in Claude (opens in new tab)
 
 ### [Atlassian](https://www.claude.com/marketplace/connectors/atlassian)
 
@@ -66709,7 +66705,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 584](https://www.claude.com/marketplace/plugins)
+[Show all 593](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -66805,15 +66801,6 @@ Build and edit presentations
 
 Add Beautiful.ai MCP in Claude (opens in new tab)
 
-### [Arca FDA, Trials & PubMed](https://www.claude.com/marketplace/connectors/arca-life-sciences)
-
-Anthropic verifiedTrending
-
-Free biomedical research and regulatory intelligence: FDA guidance, warning letters, drug labels, device approvals & scientific literature, with original-source citations. No account needed.
-
-
-Add Arca FDA, Trials & PubMed in Claude (opens in new tab)
-
 ### [Orla](https://www.claude.com/marketplace/connectors/orla)
 
 Anthropic verifiedTrending
@@ -66823,9 +66810,18 @@ Your books, open to Claude: accounts and balances, transactions, budgets, net wo
 
 Add Orla in Claude (opens in new tab)
 
+### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
+
+Anthropic verifiedTrending
+
+Control Zoho Projects data and task operations through MCP tools.
+
+
+Add Zoho Projects in Claude (opens in new tab)
+
 ## New connectors
 
-Show all 7
+Show all 4
 
 ### [Concentriq LS](https://www.claude.com/marketplace/connectors/concentriq-ls)
 
@@ -66835,6 +66831,15 @@ Search, annotate, and get insights on your pathology images.
 
 
 Add Concentriq LS in Claude (opens in new tab)
+
+### [Areta](https://www.claude.com/marketplace/connectors/areta)
+
+Anthropic verifiedNew
+
+Bring your real-life context to Claude
+
+
+Add Areta in Claude (opens in new tab)
 
 ### [RailCore](https://www.claude.com/marketplace/connectors/railcore)
 
@@ -66854,45 +66859,9 @@ Investment and portfolio insights, right in your workflow
 
 Add Capital Group in Claude (opens in new tab)
 
-### [Harvest](https://www.claude.com/marketplace/connectors/harvest-mcp)
-
-Anthropic verifiedNew
-
-Track time and review projects, budgets and invoices in Harvest without leaving Claude.
-
-
-Add Harvest in Claude (opens in new tab)
-
-### [Copy Any Design by WeInc](https://www.claude.com/marketplace/connectors/weinc-copy-any-design)
-
-Anthropic verifiedNew
-
-Share a link or a screenshot of a site you like and get your own live website in that design, with your name and words. A preview link in under a minute; going live is free.
-
-
-Add Copy Any Design by WeInc in Claude (opens in new tab)
-
-### [Instant Website by WeInc](https://www.claude.com/marketplace/connectors/weinc-instant-website)
-
-Anthropic verifiedNew
-
-Say "make me a website" and see a real one in about a second. Say yes and it is live on its own link within seconds, with a contact form that reaches you.
-
-
-Add Instant Website by WeInc in Claude (opens in new tab)
-
-### [Domain for Anything by WeInc](https://www.claude.com/marketplace/connectors/weinc-domain-for-anything)
-
-Anthropic verifiedNew
-
-Point a domain you own at anything: your Notion page, Linktree, Shopify store, booking page, Google Doc or a page made in Claude. Secure https, one DNS change, right from chat.
-
-
-Add Domain for Anything by WeInc in Claude (opens in new tab)
-
 ## All connectors
 
-1268 connectors
+1285 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -66921,15 +66890,6 @@ Manage your schedule and coordinate meetings effortlessly
 
 Add Google Calendar in Claude (opens in new tab)
 
-### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
-
-Anthropic verified
-
-Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
-
-
-Add Microsoft 365 in Claude (opens in new tab)
-
 ### [Canva](https://www.claude.com/marketplace/connectors/canva)
 
 Anthropic verified
@@ -66938,6 +66898,24 @@ Search, create, autofill, and export Canva designs
 
 
 Add Canva in Claude (opens in new tab)
+
+### [Slack](https://www.claude.com/marketplace/connectors/slack)
+
+Anthropic verified
+
+Send messages, create canvases, and fetch Slack data
+
+
+Add Slack in Claude (opens in new tab)
+
+### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
+
+Anthropic verified
+
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+
+
+Add Microsoft 365 in Claude (opens in new tab)
 
 ### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
@@ -66956,15 +66934,6 @@ Zoho Mail MCP Server lets AI assistants access and manage emails using natural l
 
 
 Add Zoho Mail in Claude (opens in new tab)
-
-### [Slack](https://www.claude.com/marketplace/connectors/slack)
-
-Anthropic verified
-
-Send messages, create canvases, and fetch Slack data
-
-
-Add Slack in Claude (opens in new tab)
 
 ### [Atlassian](https://www.claude.com/marketplace/connectors/atlassian)
 
@@ -67002,15 +66971,6 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
-### [Hertz Car Rental](https://www.claude.com/marketplace/connectors/hertz-car-rental)
-
-Anthropic verifiedTrending
-
-Book Hertz rental cars
-
-
-Add Hertz Car Rental in Claude (opens in new tab)
-
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
 Anthropic verified
@@ -67019,6 +66979,15 @@ CRM context for every answer, insight, and action
 
 
 Add HubSpot in Claude (opens in new tab)
+
+### [Hertz Car Rental](https://www.claude.com/marketplace/connectors/hertz-car-rental)
+
+Anthropic verifiedTrending
+
+Book Hertz rental cars
+
+
+Add Hertz Car Rental in Claude (opens in new tab)
 
 ### [Linear](https://www.claude.com/marketplace/connectors/linear)
 
@@ -67056,15 +67025,6 @@ Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billin
 
 Add Zoho Invoice in Claude (opens in new tab)
 
-### [monday.com](https://www.claude.com/marketplace/connectors/monday)
-
-Anthropic verified
-
-monday.com project management & CRM for projects, tasks, portfolios, boards, workflows, milestones, dependencies, forms, dashboards, cross-project portfolio status, and critical paths.
-
-
-Add monday.com in Claude (opens in new tab)
-
 ### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
 
 Anthropic verified
@@ -67074,6 +67034,15 @@ Manage databases, authentication, and storage
 
 Add Supabase in Claude (opens in new tab)
 
+### [monday.com](https://www.claude.com/marketplace/connectors/monday)
+
+Anthropic verified
+
+monday.com project management & CRM for projects, tasks, portfolios, boards, workflows, milestones, dependencies, forms, dashboards, cross-project portfolio status, and critical paths.
+
+
+Add monday.com in Claude (opens in new tab)
+
 ### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
 Anthropic verified
@@ -67082,6 +67051,15 @@ Build, manage, and analyze your Shopify store
 
 
 Add Shopify in Claude (opens in new tab)
+
+### [Granola](https://www.claude.com/marketplace/connectors/granola)
+
+Anthropic verified
+
+The AI notepad for meetings, now in Claude. Ask about your notes, transcripts and meeting context.
+
+
+Add Granola in Claude (opens in new tab)
 
 ### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
 
@@ -67101,16 +67079,7 @@ Search, edit and get insights on your Box content
 
 Add Box in Claude (opens in new tab)
 
-### [Granola](https://www.claude.com/marketplace/connectors/granola)
-
-Anthropic verified
-
-The AI notepad for meetings, now in Claude. Ask about your notes, transcripts and meeting context.
-
-
-Add Granola in Claude (opens in new tab)
-
-View more
+[View more](https://www.claude.com/marketplace/connectors-plugins?page=2)
 
 ---
 
@@ -67167,7 +67136,7 @@ Claude can extract relevant information from business emails and documents, cate
 
 Claude can handle everything from entry-level financial analysis to advanced predictive modeling, connecting insights across regulatory filings, market reports, and internal data.
 
-[Learn more](../../18-Industry-UseCases/financial-services.md)
+[Learn more](../../18-Industry-UseCases/finance.md)
 
 Claude API
 
@@ -68266,7 +68235,7 @@ Detailed documentation of Claude Opus 5.5.
 
 
 
-[Claude Fable 5.1 and Mythos 5.1 System Card](../../15-Claude-AI-Features/claude-fable-5-1-mythos-5-1-system-card.md)
+[Claude Fable 5.1 and Mythos 5.1 System Card](../../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md)
 
 Detailed documentation of Claude Fable 5.1 and Claude Mythos 5.1.
 
@@ -68278,7 +68247,7 @@ Detailed documentation of Claude Opus 5.
 
 
 
-[Claude Sonnet 5 System Card](../../15-Claude-AI-Features/claude-sonnet-5-system-card.md)
+[Claude Sonnet 5 System Card](../../19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md)
 
 Detailed documentation of Claude Sonnet 5.
 
@@ -68308,19 +68277,19 @@ Detailed documentation of Claude Mythos Preview.
 
 
 
-[Claude Sonnet 4.6 System Card](../../15-Claude-AI-Features/claude-sonnet-4-6-system-card.md)
+[Claude Sonnet 4.6 System Card](../../19-Reference/sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md)
 
 Detailed documentation of Claude Sonnet 4.6.
 
 
 
-[Claude Opus 4.6 System Card](../../15-Claude-AI-Features/claude-opus-4-6-system-card.md)
+[Claude Opus 4.6 System Card](../../19-Reference/updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md)
 
 Detailed documentation of Claude Opus 4.6.
 
 
 
-[Claude Opus 4.5 System Card](../../15-Claude-AI-Features/claude-opus-4-5-system-card.md)
+[Claude Opus 4.5 System Card](../../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md)
 
 Detailed documentation of Claude Opus 4.5.
 
@@ -68332,13 +68301,13 @@ Detailed documentation of Claude Haiku 4.5.
 
 
 
-[Claude Sonnet 4.5 System Card](../../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md)
+[Claude Sonnet 4.5 System Card](../../19-Reference/updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md)
 
 Detailed documentation of Claude Sonnet 4.5.
 
 
 
-[Claude Opus 4.1 System Card](../../15-Claude-AI-Features/claude-opus-4-1-system-card.md)
+[Claude Opus 4.1 System Card](../../19-Reference/updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md)
 
 Detailed documentation of Claude Opus 4.1.
 
@@ -68374,10 +68343,10 @@ Detailed documentation of Claude 2 models.
 
 ---
 
-## Profile | Claude Platform
+## Rate limits | Claude Platform
 
-Source: https://platform.claude.com/settings/profile
-Path: 04-API-Reference/Other/settings-profile.md
+Source: https://platform.claude.com/spending/rate-limits
+Path: 04-API-Reference/Other/spending-rate-limits.md
 
 # Build on the Claude Platform
 
@@ -68799,8 +68768,6 @@ Source: https://support.claude.com/en/articles/7996918-what-is-amazon-bedrock
 Path: 04-API-Reference/Other/what-is-amazon-bedrock.md
 
 # What is Amazon Bedrock?
-
-Updated today
 
 
 Amazon Bedrock is a fully managed service that offers a choice of high-performing

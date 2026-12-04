@@ -2,8 +2,8 @@
 title: "Code intelligence plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/code-intelligence"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:33Z"
-last_modified: "Tue, 01 Dec 2026 04:42:26 GMT"
+fetched_at: "2026-12-04T06:21:34Z"
+last_modified: "Fri, 04 Dec 2026 04:40:51 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -46,7 +46,7 @@ A code intelligence plugin tells Claude Code which command starts the language s
 
 Install the language server binary
 
-Find your language in the table below and install the binary in its row. If your language isn’t listed, see [Add a language without an official plugin](#add-a-language-without-an-official-plugin).
+Install the binary for your language. The following table lists languages with their plugin and binary. If your language isn’t listed, see [Add a language without an official plugin](#add-a-language-without-an-official-plugin).
 
 | Language | Plugin | Binary |
 |:---|:---|:---|

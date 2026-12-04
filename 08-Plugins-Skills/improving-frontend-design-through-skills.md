@@ -2,7 +2,7 @@
 title: "Improving frontend design through Skills | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/improving-frontend-design-through-skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:29:46Z"
+fetched_at: "2026-12-04T06:20:32Z"
 tags: ["plugins", "prompting", "skills"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:31:11Z"
+fetched_at: "2026-12-04T06:22:15Z"
 tags: ["desktop", "enterprise"]
 ---
 
@@ -70,7 +70,7 @@ In Claude Desktop on 3P, **[projects live on each user's computer and aren't sha
 
 ### Move memory by hand
 
-In claude.ai, each user can **[ask Claude to write out their memories](../15-Claude-AI-Features/import-and-export-your-memory-from-claude.md)** and copy the text. They then paste what they want to keep into one of these places in Claude Desktop:
+In claude.ai, each user can **[ask Claude to write out their memories](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude)** and copy the text. They then paste what they want to keep into one of these places in Claude Desktop:
 
 - **Global instructions:** Go to **[Settings \> Cowork](https://claude.com/docs/third-party/claude-desktop/data-storage)** and click "Edit" next to Global instructions. They're included in every session.
 
@@ -306,9 +306,9 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - For CLI users, narrow `allowedProviders` to the new provider, except on computers where users stay signed in to claude.ai in Claude Desktop, and retire your server-managed settings.
 
-- Control personal accounts on your domain and network with **[Restrict organization creation](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)** and **[Tenant Restrictions](enforce-network-level-access-control-with-tenant-restrictions.md)**. If you use the console, include the new organization's ID in the allowed list.
+- Control personal accounts on your domain and network with **[Restrict organization creation](../21-Account-Support/set-up-single-sign-on-sso.md)** and **[Tenant Restrictions](enforce-network-level-access-control-with-tenant-restrictions.md)**. If you use the console, include the new organization's ID in the allowed list.
 
-- Run a final organization export and **[audit log export](https://support.claude.com/en/articles/9970975-access-audit-logs)**. A removed user's data **[is still included in the Primary Owner's exports](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
+- Run a final organization export and **[audit log export](access-audit-logs.md)**. A removed user's data **[is still included in the Primary Owner's exports](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
 
 - Some work may have to stay on Claude Enterprise, for example under an access program your cloud provider doesn't support yet, or for users who need the mobile apps. If so, keep those seats and reduce the size of the organization instead of closing it.
 

@@ -2,7 +2,7 @@
 title: "Turn on data retention for a Workspace in a zero data retention organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16824617-turn-on-data-retention-for-a-workspace-in-a-zero-data-retention-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:31:06Z"
+fetched_at: "2026-12-04T06:21:17Z"
 tags: ["enterprise"]
 ---
 

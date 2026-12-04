@@ -2,7 +2,7 @@
 title: "How can I get higher rate limits on the Claude API? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10366389-how-can-i-get-higher-rate-limits-on-the-claude-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:28:55Z"
+fetched_at: "2026-12-04T06:21:58Z"
 tags: ["api"]
 ---
 
@@ -15,7 +15,7 @@ Usage tiers are assigned automatically. There's no deposit or purchase that move
 
 Claude Console organizations linked to a Team plan for monthly API credits move to at least the Build tier, so the full \$500 monthly credit fits under the organization’s spend limit. Claiming monthly API credits doesn’t otherwise change your usage tier. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
-If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](settings-profile.md)**.
+If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](spending-rate-limits.md)**.
 
 For custom limits or committed capacity, **[contact our sales team](https://claude.com/contact-sales)**.
 

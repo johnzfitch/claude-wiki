@@ -1,8 +1,8 @@
 ---
 title: "Zoom Claude Platform (API) case study | Claude by Anthropic"
-source_url: "https://www.claude.com/customers/zoom"
+source_url: "https://www.anthropic.com/customers/zoom"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:52Z"
+fetched_at: "2026-12-04T06:22:52Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -80,6 +80,21 @@ Zoom plans to expand AI Companion features, focusing on cross-cultural communica
 > In the era of AI, we’re empowering humans to work happier, collaborate better, and focus on what truly matters. The future of work isn’t about AI replacing us; it’s about AI helping us unlock our full potential.
 
 — Xuedong Huang, CTO
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

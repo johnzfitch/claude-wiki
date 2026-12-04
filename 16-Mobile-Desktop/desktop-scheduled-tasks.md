@@ -2,8 +2,8 @@
 title: "Schedule recurring tasks in Claude Code Desktop - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-scheduled-tasks"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-30T06:30:47Z"
-last_modified: "Mon, 30 Nov 2026 04:51:59 GMT"
+fetched_at: "2026-12-04T06:20:38Z"
+last_modified: "Fri, 04 Dec 2026 04:51:41 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -127,7 +127,7 @@ Create the task
 
 Click **Create**. If you haven’t trusted the folder yet, Desktop asks you to trust it at this point. The task’s detail page opens.If the model menu read **Default · Set by admin** and you want the model’s name, click **Run now** on the detail page to run the task at once. Then [open the run’s session](#find-a-runs-session), where the row under the prompt box shows the model’s name.
 
-On the detail page, click the pencil icon to open the [**Edit** form](#manage-scheduled-tasks). There you can change the **Description** that Desktop filled in from your instructions, select **Worktree**, or switch the schedule to **Manual** or **Custom**. You can also create a task by describing what you want in any session. For example, “set up a daily code review that runs every morning at 9am” creates a recurring task. A request like “remind me at 3pm tomorrow to check the deploy” creates a one-time task that disables itself after it fires.
+On the detail page, click the pencil icon to open the [**Edit** form](#manage-scheduled-tasks). There you can change the **Description** that Desktop filled in from your instructions, select **Worktree**, or switch the schedule to **Manual** or **Custom**. You can also create a task by describing what you want in any [local Desktop session](desktop.md#environment-configuration). For example, “set up a daily code review that runs every morning at 9am” creates a recurring task. A request like “remind me at 3pm tomorrow to check the deploy” creates a one-time task that disables itself after it fires.
 
 ### [](#dialog-with-only-on-this-computer-at-the-top)Dialog with Only on this computer at the top
 
@@ -163,7 +163,7 @@ When you turn on **Only on this computer** under **Advanced settings**, the **Tr
 - **Manual**: no schedule, only runs when you click **Run now**. Useful for saving a prompt you trigger on demand
 - **Custom**: runs on a cron expression that you enter and that is evaluated in your local time, such as `0 9 * * *` for 9:00 AM each day. Write days of the week and months as numbers, since their names aren’t accepted. Sunday is `0`, not `7`. The form rejects an expression that runs more often than once per hour.
 
-You can also ask Claude in any Desktop session to set the schedule. Claude isn’t held to the once-per-hour limit and can set a single run at a future time. For example, ask “run the test suite every 30 minutes” or “next Monday at 9am, summarize the pull requests merged since Friday.”
+You can also ask Claude in a local Desktop session to set the schedule. Claude isn’t held to the once-per-hour limit and can set a single run at a future time. For example, ask “run the test suite every 30 minutes” or “next Monday at 9am, summarize the pull requests merged since Friday.”
 
 ## [](#how-scheduled-tasks-run)How scheduled tasks run
 
@@ -203,7 +203,7 @@ In the **Code** tab, click **Scheduled** in the sidebar, then click a task in th
 
 You can also manage tasks by asking Claude, letting a task update itself, or editing a task’s prompt on disk:
 
-- **Ask Claude**: list, create, edit, and pause tasks by asking Claude in any Desktop session. For example, “pause my dependency-audit task” or “show me my scheduled tasks.” To delete a task, use the **Delete** button on its detail page.
+- **Ask Claude**: list, create, edit, and pause tasks by asking Claude in a local Desktop session. For example, “pause my dependency-audit task” or “show me my scheduled tasks.”
 - **Let a task update itself**: for a task to change its own schedule or prompt with the `update_scheduled_task` MCP tool, click **Run now** and approve the call each time
 - **Edit the prompt on disk**: open `~/.claude/scheduled-tasks/<task-name>/SKILL.md`, or `scheduled-tasks/<task-name>/SKILL.md` under [`CLAUDE_CONFIG_DIR`](../02-Claude-Code-CLI/env-vars.md) if you set that variable. The file uses YAML frontmatter for `name` and `description`, with the prompt as the body. Changes take effect on the next run. Schedule, folder, and enabled state are not in this file: change them through the Edit form or ask Claude.
 

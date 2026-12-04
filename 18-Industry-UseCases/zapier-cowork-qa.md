@@ -2,7 +2,7 @@
 title: "Zapier Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zapier-cowork-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:51Z"
+fetched_at: "2026-12-04T06:22:14Z"
 tags: ["api", "case-studies", "skills"]
 ---
 

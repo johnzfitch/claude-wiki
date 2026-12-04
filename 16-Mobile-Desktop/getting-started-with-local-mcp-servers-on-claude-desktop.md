@@ -2,7 +2,7 @@
 title: "Getting Started with Local MCP Servers on Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-03T06:28:56Z"
+fetched_at: "2026-12-04T06:21:59Z"
 tags: ["desktop", "enterprise", "mcp"]
 ---
 
@@ -66,7 +66,7 @@ Click “Install Extension…” and select the .mcpb file. Follow the prompts t
 
 **Note:** Enterprise policy controls at the user-machine level will override any in-app controls (blocklist and allowlist). If you want to use an in-app control, ensure `isDesktopExtensionEnabled` and `isDesktopExtensionDirectoryEnabled` are not set to "false" so the allowlist can populate the available registry.
 
-For controlling desktop extensions through system policies, please refer to our [desktop enterprise configuration documentation](../13-Enterprise-Admin/enterprise-configuration.md).
+For controlling desktop extensions through system policies, please refer to our [desktop enterprise configuration documentation](https://support.claude.com/en/articles/12622667-enterprise-configuration).
 
 ## Troubleshooting desktop extension installation issues
 

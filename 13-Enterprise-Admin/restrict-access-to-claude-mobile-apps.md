@@ -2,13 +2,11 @@
 title: "Restrict access to Claude Mobile apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:31:11Z"
+fetched_at: "2026-12-04T06:21:22Z"
 tags: ["api", "enterprise", "mobile"]
 ---
 
 # Restrict access to Claude Mobile apps
-
-Updated today
 
 
 Owners, Primary Owners, and users in custom roles with Owner access can use the **Mobile app restriction** setting to choose whether members of their organization can use Claude Mobile apps with their work account. This article explains the restriction options, how to apply them to your organization or to specific roles, and what users see when they're blocked.

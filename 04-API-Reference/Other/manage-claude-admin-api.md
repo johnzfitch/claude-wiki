@@ -154,7 +154,7 @@ Claude Console organizations have five organization-level roles. For details, se
 | Role | Permissions |
 |----|----|
 | user | Can use playground |
-| claude_code_user | Can use playground and [Claude Code](../../01-Getting-Started/overview.md) |
+| claude_code_user | Can use playground and [Claude Code](../../02-Claude-Code-CLI/code-home.md) |
 | developer | Can use playground and manage API keys |
 | billing | Can use playground and manage billing details |
 | admin | Can do all of the preceding, plus manage users |

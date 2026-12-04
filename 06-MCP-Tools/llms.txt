@@ -7443,6 +7443,7 @@ Platforms that manage or route connections between MCP clients and servers.
 | Client | [MCP Apps](extensions-apps-overview.md) | [Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
 |----|:--:|:--:|:--:|:--:|:--:|:--:|
 | [Archestra.AI](https://www.archestra.ai/) |  |  |  |  |  |  |
+| [agentgateway](https://agentgateway.dev/) |  |  |  |  |  |  |
 
 An Events entry that names delivery modes means the client supports only those modes out of poll, push and webhook. Clients marked with a check support all three. Most of these implementations predate SEP-3415 reaching Final and track the draft specification.
 
@@ -39984,7 +39985,7 @@ Use an existing identity provider or authorization server product. Client regist
 - **Audience.** Your MCP server must reject tokens that weren’t issued for it. The `resource` value from the client should become the token’s audience, which is the `aud` claim in a JWT. Some products need a setting for this, or let you configure the audience on a scope instead. Others always use their own identifier. In that case, compare the audience with that identifier, and keep your server’s URL as the PRM `resource`. The identifier must belong to this MCP server only, so don’t share one application registration between servers.
 - **Metadata.** It must serve metadata through RFC 8414 or OpenID Connect Discovery. The metadata must contain `code_challenge_methods_supported`. Look at the real document, because some products support PKCE but leave this value out, and clients that follow the specification then refuse to connect.
 - **CIMD.** It should support CIMD, which it advertises with `client_id_metadata_document_supported`. In some products you have to enable this, or list the client domains you accept.
-- **Token format.** The examples below need signed JWT access tokens. Otherwise, you need an introspection endpoint.
+- **Token format.** The examples below need signed JWT access tokens. Otherwise, you need another way to validate tokens, such as a vendor SDK or an introspection endpoint.
 - **Public clients.** Many MCP clients have no secret. The authorization server must accept them, and its `token_endpoint_auth_methods_supported` should contain `none`.
 - **Scopes.** Define a scope such as `mcp:tools` and make it available to the clients that will connect. Some products add a prefix to scope names. If yours does, use the full name everywhere the examples use `mcp:tools`. If you define more than one scope, read [Scope Minimization](modelcontextprotocol-io-draft-tutorials-security-security-best-practices.md#scope-minimization), and list only the scopes needed for basic use in `scopes_supported`.
 - **Token lifetime.** Access tokens should be short-lived, because a stolen token works until it expires. The authorization server must rotate refresh tokens for public clients.
@@ -40418,7 +40419,27 @@ For per-tool authorization with `[Authorize]`, see [Identity and Role Propagatio
 
 ### [](#opaque-tokens)Opaque Tokens
 
-If your authorization server issues opaque tokens, use its [token introspection](https://datatracker.ietf.org/doc/html/rfc7662) endpoint instead of validating a JWT. Its URL is the `introspection_endpoint` value in the metadata. The endpoint requires authorization, so your MCP server needs its own credentials at the authorization server. If you use HTTP Basic authentication, form-encode the client ID and secret first. The credentials must be allowed to introspect tokens for this server. If they aren’t, the response for a valid token has `active` set to `false`. If `active` is `false`, reject the token. If it is `true`, check that `aud` contains the expected audience before you report the resource to the SDK. Check `scope` and `exp` too. These values are optional in the RFC, so make sure your authorization server returns them, and reject a token whose `aud` is missing. If the endpoint can’t be reached or returns an error status, even a `401`, treat that as an outage. If you cache tokens or results, encrypt the tokens and delete each entry no later than the token expires. Keep your server’s credentials in a secret manager. In TypeScript and Python, make the call in the verifier. In C#, replace `AddJwtBearer` with an authentication handler that supports introspection.
+If your authorization server issues opaque tokens, use its SDK or validation API if it has one. If it supports [token introspection](https://datatracker.ietf.org/doc/html/rfc7662), its metadata lists the endpoint as `introspection_endpoint`.
+
+To call the introspection endpoint, your MCP server needs its own credentials at the authorization server, with permission to introspect tokens issued for it. Without that permission, the authorization server might report valid tokens as inactive instead of returning an error.
+
+With introspection, reject the token unless the response meets all of these:
+
+| Field | Requirement |
+|----|----|
+| `active` | Must be `true`. |
+| `aud` | Must be present and contain the expected audience, usually your server’s URL. |
+| `exp` | Must be in the future. |
+
+Don’t reject a token for a missing scope. Pass its `scope` values to the SDK, which answers a missing scope with a `403` challenge, so the client can request it. Rejecting the token produces a `401`.
+
+RFC 7662 makes `aud`, `scope`, and `exp` optional. Check that your authorization server returns them, and enable any that it omits. Reject a token whose response lacks `aud` or `exp`.
+
+If the introspection endpoint can’t be reached or returns an error, answer the client with a `5xx`. A `401` makes the client sign the user in again. This includes a `401` from the introspection endpoint, which means the authorization server rejected your MCP server’s credentials. If you cache tokens or results, encrypt the tokens and delete each entry by the time its token expires. With the TypeScript and Python SDKs, validate the token in your verifier. With `expectedResource` (TypeScript) or `validate_token_resource` (Python) set, as in the examples above, the SDK compares the `resource` value your verifier returns with your server’s URL. It doesn’t check the token’s audience, so check `aud` before you return `resource`. If introspection fails, throw from the verifier and the client gets a `5xx`. In TypeScript, throw an error that isn’t an `OAuthError`. In Python, raise an exception instead of returning `None`. For MCP servers written in C#, use your authorization server’s ASP.NET Core library in place of `AddJwtBearer`, if one exists. Otherwise, if the authorization server supports introspection, use `AddOAuth2Introspection` from the [`Duende.AspNetCore.Authentication.OAuth2Introspection`](https://www.nuget.org/packages/Duende.AspNetCore.Authentication.OAuth2Introspection) package. With this handler:
+
+- Check `aud` in the `OnTokenValidated` event. The handler doesn’t validate it.
+- In `OnAuthenticationFailed`, check `context.Error` and throw unless the token is inactive, so the client gets a `500`. The handler answers an introspection failure with a `401`, the same as an inactive token.
+- Write the `401` and `403` challenges elsewhere, such as in an `IAuthorizationMiddlewareResultHandler`. The handler has no `OnChallenge` or `OnForbidden` event, and its `401` has no `WWW-Authenticate` header.
 
 ### [](#deploying-beyond-localhost)Deploying Beyond Localhost
 
@@ -43573,13 +43594,13 @@ If the call still doesn’t become a task after these checks, use a terminal ses
 MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-claude-ai) that support them on [protocol revision 2026-07-28](#mcp-client-runtimes). Tool calls can become tasks in these places:
 
 - [Cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start yourself in Anthropic-hosted environments
-- New chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) on Pro, Max, Ultra, and Team plans
+- New chats in the [unified Claude experience](../../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md) on Pro, Max, Ultra, and Team plans
 
 Not every existing chat has tasks. If a tool that works only as a task fails in an existing chat on one of those plans, try a new chat. Only some accounts get MCP tasks in these other places:
 
 - New chats in the unified Claude experience on Free and Enterprise plans
 - The **Cowork** option, on accounts without the unified experience, where the message box offers a choice of **Chat** or **Cowork**
-- [Recurring work that you schedule](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork) from a chat or from Cowork
+- [Recurring work that you schedule](../../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md) from a chat or from Cowork
 
 You can’t turn MCP tasks on for your account in a setting. If a tool that works only as a task fails in one of those places, run it from a terminal session on a paid plan. In cloud sessions, servers from `.mcp.json` or a plugin get no tasks, so a tool that works only as a task returns the server’s error. Add a remote server as a connector instead. Expect calls without tasks in cases such as these, and run a tool that needs tasks from a terminal session:
 
@@ -43648,7 +43669,7 @@ settings.json
 
 ### [](#mcp-tasks-for-server-authors)MCP tasks for server authors
 
-If you build an MCP server, you can answer a long-running `tools/call` with a task. The [MCP tasks extension](../Extensions/extensions-tasks-overview.md) defines the messages you send. On a [protocol revision 2026-07-28](#mcp-client-runtimes) connection, each request carries Claude Code’s client capabilities at `params._meta["io.modelcontextprotocol/clientCapabilities"]`, with `"io.modelcontextprotocol/tasks": {}` under `extensions`. A `tools/call` request that [can’t become a task](#requirements-for-mcp-tasks) omits that extension.
+If you build an MCP server, you can answer a long-running `tools/call` with a task. The [MCP tasks extension](../Extensions/extensions-tasks-overview.md) defines the messages you send. On a [protocol revision 2026-07-28](#mcp-client-runtimes) connection, each request carries Claude Code’s client capabilities at `params._meta["io.modelcontextprotocol/clientCapabilities"]`, with `"io.modelcontextprotocol/tasks": {}` under `extensions`. A `tools/call` request that [can’t become a task](#requirements-for-mcp-tasks) omits that extension. For a tool whose `tools/list` entry names an [MCP App](https://claude.com/docs/connectors/building/mcp-apps/getting-started) view to all clients, calls from a claude.ai chat’s main conversation omit the extension too. To answer those calls, finish the work and return the tool’s output in the `tools/call` response.
 
 #### [](#answer-the-call-with-a-task)Answer the call with a task
 
@@ -43670,13 +43691,13 @@ Answer with a task only when the request carries the extension, or the call fail
 | Field | How Claude Code handles it |
 |----|----|
 | `resultType` | Set it to `"task"` to mark the reply as a task. Without it, Claude Code reads the reply as a plain result |
-| `taskId` | Required. At most 128 printable ASCII characters with no spaces, or Claude gets a tool error beginning `MCP server "<name>" returned a malformed task handle for tool "<tool>"`. Keep the ID answerable across connections, because after a resume Claude Code asks about it on a new connection |
+| `taskId` | Required. At most 1,024 printable ASCII characters with no spaces, or the call fails with a tool error beginning `MCP server "<name>" returned a malformed task handle for tool "<tool>"`. Keep the ID answerable across connections, because after a resume Claude Code asks about it on a new connection |
 | `status` | Required. One of `working`, `input_required`, `completed`, `failed`, or `cancelled`. Another value gives the `Unsupported result type` error |
 | `createdAt`, `lastUpdatedAt`, `ttlMs` | Required by the tasks extension, and `ttlMs` may be `null`. Claude Code doesn’t drop a task because its `ttlMs` has passed |
 | `pollIntervalMs` | Optional. Milliseconds between `tasks/get` requests, read again from each `tasks/get` response. Outside the cloud, Claude Code clamps the value to between 250 and 30000, and uses 2000 when the field is absent or `null`. For the cloud, see [Choose a time to live and a poll interval](#choose-a-time-to-live-and-a-poll-interval) |
 | `statusMessage` | Optional. `/tasks` shows the value from your latest `tasks/get` response, not this first one, and a response that omits the field clears it. A [status message from Claude Code](#status-messages-on-an-mcp-task) can take its place |
 
-Claude Code accepts a task answer that omits `createdAt`, `lastUpdatedAt`, or `ttlMs`, or that sets `pollIntervalMs` to `null`. Before v2.1.317, the call failed with the `Unsupported result type` error instead. To work with those versions too, send the three fields that the tasks extension requires, and send `pollIntervalMs` as a number or not at all. On an HTTP or claude.ai connector server, the task answer has to start within the [per-request timer](#time-limits-on-mcp-tool-calls), so accept the job and answer first, then do the work.
+Claude Code accepts a task answer that omits `createdAt`, `lastUpdatedAt`, or `ttlMs`, or that sets `pollIntervalMs` to `null`. Before v2.1.317, the call failed with the `Unsupported result type` error instead. To work with those versions too, send the three fields that the tasks extension requires, and send `pollIntervalMs` as a number or not at all. Before v2.1.332, the `taskId` limit was 128 characters. To work with those versions too, keep your IDs within 128. On an HTTP or claude.ai connector server, the task answer has to start within the [per-request timer](#time-limits-on-mcp-tool-calls), so accept the job and answer first, then do the work.
 
 #### [](#report-status-results-and-questions)Report status, results, and questions
 

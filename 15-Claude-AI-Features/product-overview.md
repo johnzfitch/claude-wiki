@@ -1,8 +1,9 @@
 ---
 title: "Claude | The AI assistant for work"
-source_url: "https://www.anthropic.com/claude"
+source_url: "https://www.claude.com/product/overview"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:31:19Z"
+fetched_at: "2026-12-04T06:23:08Z"
+last_modified: "Fri, 04 Dec 2026 06:20:16 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -259,11 +260,11 @@ Learn more
 - [Connectors](https://claude.com/marketplace/connectors-plugins) — Connect the apps you already use, including interactive MCP apps.
 - [Files and folders](https://academy.claude.com/use-cases/organize-files-by-whats-in-them) — Work with the files and folders already on your desktop.
 - [Browser use](https://claude.com/claude-in-chrome) — Browse and act on the web through Claude in Chrome and the built-in browser.
-- [Computer use](let-claude-use-your-computer-in-cowork.md) — See and use your screen (beta).
+- [Computer use](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) — See and use your screen (beta).
 
 ### Make it yours
 
-- [Skills](https://claude.com/skills) — Teach Claude new skills, record them, and share with your team.
+- [Skills](../08-Plugins-Skills/claude-com-skills.md) — Teach Claude new skills, record them, and share with your team.
 - [Plugins](https://claude.com/marketplace/plugins) — Add plugins from the marketplace to extend what Claude can do.
 - [Custom connectors and MCPs](https://claude.com/marketplace/connectors-plugins) — Build your own connectors and MCPs, including local desktop extensions.
 

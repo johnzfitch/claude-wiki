@@ -2,11 +2,13 @@
 title: "Use the built-in browser in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:29:16Z"
+fetched_at: "2026-12-04T06:21:17Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Use the built-in browser in Claude Cowork
+
+Updated today
 
 
 Claude Cowork has a browser built into the Claude Desktop app. This article explains how the built-in browser works, how it differs from Claude in Chrome, and how to choose which one Claude uses.
@@ -15,7 +17,7 @@ Claude Cowork has a browser built into the Claude Desktop app. This article expl
 
 The built-in browser is available in Cowork in Claude Desktop for macOS, Windows, and Linux (beta) on Pro, Max, and Ultra plans, and on Team and Enterprise plans unless an owner has turned it off. When the desktop app is online, it's also available in Cowork on web or mobile.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ## How the built-in browser works
 
@@ -40,6 +42,22 @@ You can also sign in to sites as you go, and Claude remembers your logins across
 The built-in browser is separate from your own browser. Claude doesn't see your saved logins unless you choose to import them.
 
 **Note:** Anything you sign in to inside the built-in browser is available to Claude in future Cowork sessions on that computer. Be deliberate about which sites you sign in to, especially sites that handle money or personal information.
+
+### Sensitive information you enter
+
+When you type into a page in the built-in browser, Claude is designed not to see:
+
+- Passwords in password fields
+
+- Credit card information
+
+- One-time codes
+
+- Other information we detect as sensitive, such as Social Security numbers
+
+Detection won't catch everything. Other sensitive information you enter might enter Claude's context.
+
+**Important:** Don't enter information in the browser that you don't want Claude to see.
 
 ## Built-in browser or Claude in Chrome
 
@@ -79,7 +97,7 @@ The built-in browser runs the same safeguards as Claude in Chrome:
 
 Any AI agent that acts in a browser can be targeted by prompt injection, where instructions hidden in a webpage try to redirect Claude. These safeguards reduce that risk but can't remove it. Start with sites you trust, stay close to tasks with real consequences, and stop the task if something looks off.
 
-Learn more in **[Use Claude in Chrome safely](use-claude-in-chrome-safely-claude-help-center.md)** and **[Use Claude Cowork safely](use-claude-cowork-safely-claude-help-center.md)**.
+Learn more in **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** and **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135)**.
 
 **Important:** We strongly advise against using the built-in browser or Claude in Chrome to manage or take actions involving sensitive information, such as financial accounts, medical information, or other people's personal data.
 
@@ -87,4 +105,4 @@ Learn more in **[Use Claude in Chrome safely](use-claude-in-chrome-safely-claude
 
 ## On Team and Enterprise plans
 
-Your organization's owner controls whether the built-in browser and Claude in Chrome are available. If you don't see the built-in browser, or the **Preferred browser** setting is missing an option, contact your admin. For admin documentation, see **[Set up browser use in Claude Cowork for Team and Enterprise plans](../17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans-claude-help-center.md)**.
+Your organization's owner controls whether the built-in browser and Claude in Chrome are available. If you don't see the built-in browser, or the **Preferred browser** setting is missing an option, contact your admin. For admin documentation, see **[Set up browser use in Claude Cowork for Team and Enterprise plans](https://support.claude.com/en/articles/16635803)**.

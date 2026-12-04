@@ -44,7 +44,7 @@ Detailed documentation of Claude Opus 5.5.
 
 
 
-[Claude Fable 5.1 and Mythos 5.1 System Card](../../15-Claude-AI-Features/claude-fable-5-1-mythos-5-1-system-card.md)
+[Claude Fable 5.1 and Mythos 5.1 System Card](../../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md)
 
 Detailed documentation of Claude Fable 5.1 and Claude Mythos 5.1.
 
@@ -56,7 +56,7 @@ Detailed documentation of Claude Opus 5.
 
 
 
-[Claude Sonnet 5 System Card](../../15-Claude-AI-Features/claude-sonnet-5-system-card.md)
+[Claude Sonnet 5 System Card](../../19-Reference/added-a-footnote-in-8-9-2-browsecomp-with-a-reproduction-recipe-via-public.md)
 
 Detailed documentation of Claude Sonnet 5.
 
@@ -86,19 +86,19 @@ Detailed documentation of Claude Mythos Preview.
 
 
 
-[Claude Sonnet 4.6 System Card](../../15-Claude-AI-Features/claude-sonnet-4-6-system-card.md)
+[Claude Sonnet 4.6 System Card](../../19-Reference/sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md)
 
 Detailed documentation of Claude Sonnet 4.6.
 
 
 
-[Claude Opus 4.6 System Card](../../15-Claude-AI-Features/claude-opus-4-6-system-card.md)
+[Claude Opus 4.6 System Card](../../19-Reference/updated-all-instances-of-osworld-to-specify-osworld-verified-ee9df636.md)
 
 Detailed documentation of Claude Opus 4.6.
 
 
 
-[Claude Opus 4.5 System Card](../../15-Claude-AI-Features/claude-opus-4-5-system-card.md)
+[Claude Opus 4.5 System Card](../../19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md)
 
 Detailed documentation of Claude Opus 4.5.
 
@@ -110,13 +110,13 @@ Detailed documentation of Claude Haiku 4.5.
 
 
 
-[Claude Sonnet 4.5 System Card](../../15-Claude-AI-Features/claude-sonnet-4-5-system-card.md)
+[Claude Sonnet 4.5 System Card](../../19-Reference/updated-footnote-24-stress-testing-deliberative-alignment-to-correct.md)
 
 Detailed documentation of Claude Sonnet 4.5.
 
 
 
-[Claude Opus 4.1 System Card](../../15-Claude-AI-Features/claude-opus-4-1-system-card.md)
+[Claude Opus 4.1 System Card](../../19-Reference/updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md)
 
 Detailed documentation of Claude Opus 4.1.
 

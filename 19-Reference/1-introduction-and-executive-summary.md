@@ -1,8 +1,8 @@
 ---
 title: "1 Introduction and executive summary​"
-source_url: "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted Risk Report August 2026 .pdf"
+source_url: "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%2520Risk%2520Report%2520August%25202026%2520.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:26:48Z"
+fetched_at: "2026-12-04T06:22:50Z"
 tags: ["news-research"]
 ---
 

@@ -1,8 +1,8 @@
 ---
-title: "Claude Opus 4 7 System Card Bac05932B0"
-source_url: "https://www.anthropic.com/claude-opus-4-7-system-card"
+title: "​This system card describes Claude Opus 4.7, a large language model from…"
+source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-03T06:31:21Z"
+fetched_at: "2026-12-04T06:22:32Z"
 tags: ["news-research"]
 ---
 

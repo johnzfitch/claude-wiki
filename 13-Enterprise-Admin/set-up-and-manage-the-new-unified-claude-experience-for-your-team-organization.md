@@ -2,11 +2,13 @@
 title: "Set up and manage the new unified Claude experience for your Team organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:31:10Z"
+fetched_at: "2026-12-04T06:21:21Z"
 tags: ["enterprise"]
 ---
 
 # Set up and manage the new unified Claude experience for your Team organization
+
+Updated today
 
 
 The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Users no longer choose between chat and Cowork before they start. Every chat starts the same way, and when a task needs to run code or work with files, Claude continues the same chat in an Anthropic-managed cloud environment and returns the finished work for review.
@@ -51,7 +53,7 @@ The new unified Claude experience isn't available yet for organizations that use
 
 4.  Ask users to refresh the Claude app if they don't see the new experience right away.
 
-Scheduled tasks and session history keep working after the change. You don't need to update or recreate anything.
+Scheduled tasks and session history keep working after the change. You don't need to update or recreate anything. Scheduled tasks in the cloud may wait for approval or finish without tools on Needs approval.
 
 ### If you take no action
 
@@ -87,7 +89,7 @@ Deletion finishes in the background. We may retain content flagged by our trust 
 
 ## Manage usage
 
-Tasks that run code or work with files can use more of a member’s seat allowance than a quick chat. If your organization has turned on **[usage credits](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans)**, work beyond that allowance is billed at standard rates, up to any organization-wide spend limit you set in **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**. Per-member limits are also available for some organizations.
+Tasks that run code or work with files can use more of a member’s seat allowance than a quick chat. If your organization has turned on **[usage credits](../17-Billing-Plans/manage-usage-credits-for-team-and-seat-based-enterprise-plans.md)**, work beyond that allowance is billed at standard rates, up to any organization-wide spend limit you set in **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**. Per-member limits are also available for some organizations.
 
 ------------------------------------------------------------------------
 

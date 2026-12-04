@@ -2,7 +2,7 @@
 title: "PayPal Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/paypal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:42Z"
+fetched_at: "2026-12-04T06:23:18Z"
 tags: ["case-studies"]
 ---
 
@@ -29,16 +29,31 @@ Account management teams use AMOS (an Account Management Operating System), an A
 
 In addition, PayPal is a partner on Anthropic’s AI Fluency for Small Business course, which helps small business staff—whether in customer interactions, back-office management, supply chain operations, or leadership—build practical collaboration skills.
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
 
 
+### MVB Bank gives its teams 87,000 hours back with Claude
+
+
+### How Capitec uses Claude to safely serve 26 million bank clients
+
+
+### etoro rebuilds its apps, agents, and brand with Claude
+
+
 ### Transforming e-commerce in Latin America
-
-
-### How Qonto delegates financial admin for small businesses with Claude on Amazon Bedrock
-
-
-### Pictet turns weeks of work into hours with Claude Code
-
-
-### How Satispay’s engineers write 75% of their code with Claude

@@ -2,13 +2,11 @@
 title: "Upload files to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8241126-uploading-files-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:31:13Z"
+fetched_at: "2026-12-04T06:21:24Z"
 tags: ["claude-ai"]
 ---
 
 # Upload files to Claude
-
-Updated today
 
 
 This article explains how to upload documents and images to Claude, including supported file types, size limits, and how to get started.

@@ -2,7 +2,7 @@
 title: "Skillfully Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/skillfully"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:45Z"
+fetched_at: "2026-12-04T06:23:23Z"
 tags: ["api", "case-studies", "evaluation"]
 ---
 
@@ -63,6 +63,21 @@ Major employers like Bloomberg use Skillfully to transform campus recruiting at 
 Skillfully envisions a fundamental transformation in how organizations evaluate talent. Their roadmap includes expanding Claude’s role in providing personalized feedback and coaching to job seekers, helping candidates understand their strengths and potential growth areas, plus powering new automations that help employers deliver a brand-positive candidate experience at a global scale.
 
 Through their partnership with Claude, Skillfully aims to make hiring both more efficient and more human. “Instead of reducing candidates to checkboxes on a resume, we want to create rich, dynamic interactions where people can truly showcase their abilities and feel seen for who they are,” explained Waikart. By combining Claude’s advanced capabilities with their commitment to human-centric hiring, Skillfully is working to create a future where everyone has the opportunity to demonstrate—and benefit from—their true potential.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

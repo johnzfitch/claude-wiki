@@ -2,7 +2,7 @@
 title: "Legora Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/legora"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:29:45Z"
+fetched_at: "2026-12-04T06:23:13Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -83,6 +83,9 @@ With Claude at their foundation, Legora is building the future of legal technolo
 ## Related stories
 
 
+### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
+
+
 ### Spellbook runs 530,000 contract reviews a month with Claude
 
 
@@ -90,6 +93,3 @@ With Claude at their foundation, Legora is building the future of legal technolo
 
 
 ### Eve Legal helps plaintiff law firms settle cases 60 days faster with Claude
-
-
-### GC AI powers legal workflows for 1,500 companies, saving lawyers 14 hours a week with Claude

@@ -60,7 +60,7 @@ Navigate to [claude.ai/analytics/claude-code](https://claude.ai/analytics/claude
 - **Leaderboard**: top contributors ranked by Claude Code usage
 - **Data export**: download contribution data as CSV for custom reporting
 
-For per-user token counts and cost estimates, configure [OpenTelemetry export](monitoring-usage.md), or export the [spend report](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) from your organization’s analytics settings, which lists token usage and estimated usage-credit spend per user and per model.
+For per-user token counts and cost estimates, configure [OpenTelemetry export](monitoring-usage.md), or export the [spend report](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md) from your organization’s analytics settings, which lists token usage and estimated usage-credit spend per user and per model.
 
 ### [](#enable-contribution-metrics)Enable contribution metrics
 
@@ -218,7 +218,7 @@ The team insights table shows these per-user columns for the date range you sele
 - **Spend**: per-user total API costs.
 - **Lines accepted**: per-user total of lines that the Edit and Write tools added or removed in accepted edits.
 
-Spend figures in the Console dashboard are estimates for analytics purposes. For actual costs, refer to the [Cost page](../04-API-Reference/Other/settings-profile.md).
+Spend figures in the Console dashboard are estimates for analytics purposes. For actual costs, refer to the [Cost page](../04-API-Reference/Other/spending-rate-limits.md).
 
 ## [](#related-resources)Related resources
 

@@ -89,7 +89,7 @@ Claude Fable 5.1 understands diagrams, charts, and tables nested in files and PD
 
 Claude Fable 5.1 includes robust safeguards for cybersecurity and biology. Many queries in these domains are automatically routed to less capable models if flagged by these safeguards. You won’t be charged Fable prices for rerouted requests. [Learn more](https://www.anthropic.com/20-Models/why-claude-switched-models-in-your-conversation-with-fable-5-2d51d90ee2.md) about how the fallback experience works.
 
-We extensively test and evaluate our models to ensure they meet Anthropic’s standards for safety, security, and reliability. The accompanying [system card](claude-fable-5-1-mythos-5-1-system-card.md) covers safety results in depth.
+We extensively test and evaluate our models to ensure they meet Anthropic’s standards for safety, security, and reliability. The accompanying [system card](../19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md) covers safety results in depth.
 
 ## Data retention
 
@@ -181,7 +181,7 @@ Pricing depends on how you want to use Claude Fable 5.1. To learn more, check ou
 - [Claude Security](product-claude-security.md)
 - [Claude in Chrome](https://claude.com/claude-in-chrome)
 - [Claude for Microsoft 365](https://claude.com/claude-for-microsoft-365)
-- [Skills](https://www.claude.com/skills)
+- [Skills](../08-Plugins-Skills/claude-com-skills.md)
 - [Download app](https://claude.ai/download)
 - [Pricing](../17-Billing-Plans/pricing.md)
 - [Log in to Claude](https://claude.ai/)
@@ -202,7 +202,7 @@ Pricing depends on how you want to use Claude Fable 5.1. To learn more, check ou
 - [Customer support](../18-Industry-UseCases/customer-support.md)
 - [Cybersecurity](../18-Industry-UseCases/cybersecurity.md)
 - [Enterprise](../18-Industry-UseCases/enterprise.md)
-- [Financial services](../18-Industry-UseCases/financial-services.md)
+- [Financial services](../18-Industry-UseCases/finance.md)
 - [Government](../18-Industry-UseCases/government.md)
 - [Healthcare](../18-Industry-UseCases/healthcare.md)
 - [Higher education](../18-Industry-UseCases/education.md)

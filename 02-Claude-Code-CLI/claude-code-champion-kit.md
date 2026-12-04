@@ -2,7 +2,7 @@
 title: "Claude Code champion kit | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14555399-claude-code-champion-kit"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:13Z"
+fetched_at: "2026-12-04T06:21:13Z"
 tags: ["claude-code"]
 ---
 
@@ -141,4 +141,4 @@ The techniques below are the ones that most reliably move someone from a first t
 
 [TABLE]
 
-Thank you for taking on this role. People adopt new tools because someone they trust showed them it was worth the effort, and that is the contribution you are making. Claude Code is updated frequently; please verify version-specific details against **[code.claude.com/docs](../01-Getting-Started/overview.md)** before distributing this material internally.
+Thank you for taking on this role. People adopt new tools because someone they trust showed them it was worth the effort, and that is the contribution you are making. Claude Code is updated frequently; please verify version-specific details against **[code.claude.com/docs](code-home.md)** before distributing this material internally.

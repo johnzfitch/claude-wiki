@@ -2,13 +2,11 @@
 title: "Cancel your Pro, Max, or Ultra subscription | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-03T06:31:13Z"
+fetched_at: "2026-12-04T06:21:24Z"
 tags: ["billing", "desktop"]
 ---
 
 # Cancel your Pro, Max, or Ultra subscription
-
-Updated today
 
 
 You may cancel your Pro, Max, or Ultra plan subscription at any time by following the cancellation instructions for the platform you signed up on. Your cancellation will take effect at the end of your current billing period and you can continue using your paid plan until then.
@@ -17,7 +15,7 @@ You may cancel your Pro, Max, or Ultra plan subscription at any time by followin
 
 - To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
 
-- Cancelling doesn't refund any usage credits you've purchased. Your balance stays on your account, but usage credits can only be used with an active paid plan. Learn more about **[usage credit expiration and refunds](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans#h_3499c80e6a)**.
+- Cancelling doesn't refund any usage credits you've purchased. Your balance stays on your account, but usage credits can only be used with an active paid plan. Learn more about **[usage credit expiration and refunds](manage-usage-credits-for-paid-claude-plans.md#h_3499c80e6a)**.
 
 - Monthly API credits included with Max, Ultra, and Team plans aren’t purchased, so they can’t be refunded. They expire at the end of each billing cycle. If you cancel or get a refund for your plan, new monthly credits stop, and credits you already have stay usable until they expire.
 

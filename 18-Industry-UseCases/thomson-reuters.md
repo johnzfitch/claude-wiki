@@ -2,7 +2,7 @@
 title: "Thomson Reuters Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/thomson-reuters"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:48Z"
+fetched_at: "2026-12-04T06:22:11Z"
 tags: ["api", "bedrock", "case-studies", "enterprise"]
 ---
 
@@ -88,6 +88,9 @@ Thomson Reuters aims to fundamentally transform how legal and tax professionals 
 ## Related stories
 
 
+### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
+
+
 ### Spellbook runs 530,000 contract reviews a month with Claude
 
 
@@ -95,6 +98,3 @@ Thomson Reuters aims to fundamentally transform how legal and tax professionals 
 
 
 ### Eve Legal helps plaintiff law firms settle cases 60 days faster with Claude
-
-
-### GC AI powers legal workflows for 1,500 companies, saving lawyers 14 hours a week with Claude

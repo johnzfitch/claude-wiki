@@ -2,7 +2,7 @@
 title: "Use the GitHub integration | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10167454-using-the-github-integration"
 category: "14-Connectors"
-fetched_at: "2026-12-03T06:30:42Z"
+fetched_at: "2026-12-04T06:20:56Z"
 tags: ["connectors", "git", "github"]
 ---
 

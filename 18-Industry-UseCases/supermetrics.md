@@ -2,7 +2,7 @@
 title: "Supermetrics: manage ad campaigns in a Claude conversation | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/supermetrics"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:29:54Z"
+fetched_at: "2026-12-04T06:23:01Z"
 tags: ["case-studies"]
 ---
 

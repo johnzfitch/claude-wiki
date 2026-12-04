@@ -2,8 +2,7 @@
 title: "Claude Science (beta) | Claude by Anthropic"
 source_url: "https://www.claude.com/product/claude-science"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:31:52Z"
-last_modified: "Thu, 03 Dec 2026 06:25:08 GMT"
+fetched_at: "2026-12-04T06:23:31Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -205,6 +204,10 @@ Blog
 
 ## FAQ
 
+### I used to use the app. Is Claude Science going away?
+
+No. Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. [Learn more (opens in new tab)](https://claude.com/docs/claude-science/migration-faq) about the move and how to bring over your projects from the app.
+
 ### I used the Claude Science app before. How do I access my previous work in Claude?
 
 Your previous work from the Claude Science desktop app is still stored on the computer or server you used to access the app. From that same device, visit [claude.ai/move-claude-science (opens in new tab)](https://claude.ai/move-claude-science) and follow the steps to select which Claude Science app work you’d like to add to Claude. On Team and Enterprise plans, your admin may need to set this up first. Adding work uploads a copy to your Claude account. The originals stay where they are. Because your work is stored on your own computer or server, you can add your Claude Science app work to Claude even after access to the app ends.
@@ -229,7 +232,7 @@ No. Claude Science is the workbench where specialized tools work together. Scien
 
 ### Is my research data private?
 
-Claude Science runs in Claude, so your chats and files are stored under the same data policies as the rest of your Claude account. On Team and Enterprise plans, [by default, we don’t use your inputs or outputs to train our models (opens in new tab)](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training). On Free, Pro, and Max plans, you can view your settings at Settings \> Privacy. See how we handle data for [Team and Enterprise plans (opens in new tab)](https://privacy.claude.com/en/articles/9267385-does-anthropic-act-as-a-data-processor-or-controller) and for [Free, Pro, and Max plans (opens in new tab)](https://privacy.claude.com/en/articles/10458704-how-does-anthropic-protect-the-personal-data-of-claude-users). Contact sales to discuss your team’s specific needs.
+Claude Science runs in Claude, so your chats and files are stored under the same data policies as the rest of your Claude account. On Team and Enterprise plans, [by default, we don’t use your inputs or outputs to train our models (opens in new tab)](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training). On Free, Pro, Max, and Ultra plans, you can view your settings at Settings \> Privacy. See how we handle data for [Team and Enterprise plans (opens in new tab)](https://privacy.claude.com/en/articles/9267385-does-anthropic-act-as-a-data-processor-or-controller) and for [Free, Pro, Max, and Ultra plans (opens in new tab)](https://privacy.claude.com/en/articles/10458704-how-does-anthropic-protect-the-personal-data-of-claude-users). Contact sales to discuss your team’s specific needs.
 
 ### Where can I use Claude Science?
 

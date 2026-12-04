@@ -2,8 +2,8 @@
 title: "Observability with OpenTelemetry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/observability"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-25T06:24:19Z"
-last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
+fetched_at: "2026-12-04T06:21:32Z"
+last_modified: "Fri, 04 Dec 2026 04:41:04 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -247,7 +247,7 @@ Telemetry is structural by default. Durations, model names, and tool names are r
 | Variable | Adds |
 |----|----|
 | `OTEL_LOG_USER_PROMPTS=1` | Prompt text on `claude_code.user_prompt` events and on the `claude_code.interaction` span |
-| `OTEL_LOG_TOOL_DETAILS=1` | Tool input arguments such as file paths, shell commands, and search patterns on `claude_code.tool_result` events, and real agent, skill, plugin, and MCP server names on the [cost and token metrics](../13-Enterprise-Admin/monitoring-usage.md#cost-counter). The built-in rule the auto mode classifier named when it blocked a call, as [`classifier_category`](../13-Enterprise-Admin/monitoring-usage.md#tool-decision-event) on `claude_code.tool_decision` events |
+| `OTEL_LOG_TOOL_DETAILS=1` | Tool input arguments such as file paths, shell commands, and search patterns on `claude_code.tool_result` events, and real agent, skill, plugin, and MCP server names on the [cost and token metrics](../13-Enterprise-Admin/monitoring-usage.md#cost-counter). The policy or built-in rule the auto mode classifier named when it blocked a call, as [`classifier_category`](../13-Enterprise-Admin/monitoring-usage.md#tool-decision-event) on `claude_code.tool_decision` events |
 | `OTEL_LOG_TOOL_CONTENT=1` | A [`tool.output` span event](../13-Enterprise-Admin/monitoring-usage.md#tool-output-span-event) on `claude_code.tool` with file contents, Bash output, and what MCP tools, WebFetch, and WebSearch return, truncated at 60 KB by default, configurable via `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH`, which requires Claude Code v2.1.214 or later. Results from MCP tools, WebFetch, and WebSearch require Claude Code v2.1.283 or later. Requires [tracing](#read-agent-traces) to be enabled. Span attributes carry tool content under [their own gates](../13-Enterprise-Admin/monitoring-usage.md#new-context-gates) |
 | `OTEL_LOG_RAW_API_BODIES` | Full Anthropic Messages API request and response JSON as `claude_code.api_request_body` and `claude_code.api_response_body` log events. Set to `1` for inline bodies truncated at [60 KB by default](../13-Enterprise-Admin/monitoring-usage.md#common-configuration-variables), or `file:<dir>` for untruncated bodies on disk with a `body_ref` path in the event. Bodies can include the entire conversation history, with extended-thinking content redacted. Enabling this implies consent to everything the three variables above would reveal |
 

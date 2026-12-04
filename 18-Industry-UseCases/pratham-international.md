@@ -2,7 +2,7 @@
 title: "Pratham International Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pratham-international"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:42Z"
+fetched_at: "2026-12-04T06:23:19Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -93,6 +93,21 @@ Chavan sees assessment as just the starting point for something larger: a system
 “Instead of asking children questions about the curriculum, ask them what they know,” Chavan said. “If we flip that, we can flip the education system from being a filtration mechanism to one that offers differentiated pathways based on a child’s interests and background knowledge. Before AI, this was not possible.”
 
 The partnership is already expanding. Anthropic will support Pratham’s Tech in TaRL (Teaching at the Right Level) initiative, an AI-powered teacher support system with a randomized controlled trial planned for several thousand students. The two organizations are also exploring educational digital public infrastructure (including knowledge graphs), as well as geographic expansion to Kenya, Rwanda, and communities across the Global South. Pratham’s three-year goal is to evolve the ATM into a learning and credentialing engine that recognizes competencies gained through non-linear pathways, available to learners worldwide.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

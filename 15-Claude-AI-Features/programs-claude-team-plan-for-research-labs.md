@@ -329,7 +329,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 - [Design](product-design.md)
 - [Connectors](https://www.claude.com/marketplace/connectors-plugins)
 - [Plugins](https://www.claude.com/marketplace/plugins)
-- [Skills](https://www.claude.com/skills)
+- [Skills](../08-Plugins-Skills/claude-com-skills.md)
 
 ## Extensions
 
@@ -360,7 +360,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 ## Industries
 
 - [Financial advisors](../18-Industry-UseCases/financial-advisors.md)
-- [Financial services](../18-Industry-UseCases/financial-services.md)
+- [Financial services](../18-Industry-UseCases/finance.md)
 - [Government](../18-Industry-UseCases/government.md)
 - [Healthcare](../18-Industry-UseCases/healthcare.md)
 - [Higher education](../18-Industry-UseCases/education.md)
@@ -378,7 +378,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -454,7 +454,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 - [Design](product-design.md)
 - [Connectors](https://www.claude.com/marketplace/connectors-plugins)
 - [Plugins](https://www.claude.com/marketplace/plugins)
-- [Skills](https://www.claude.com/skills)
+- [Skills](../08-Plugins-Skills/claude-com-skills.md)
 
 ## Extensions
 
@@ -485,7 +485,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 ## Industries
 
 - [Financial advisors](../18-Industry-UseCases/financial-advisors.md)
-- [Financial services](../18-Industry-UseCases/financial-services.md)
+- [Financial services](../18-Industry-UseCases/finance.md)
 - [Government](../18-Industry-UseCases/government.md)
 - [Healthcare](../18-Industry-UseCases/healthcare.md)
 - [Higher education](../18-Industry-UseCases/education.md)
@@ -503,7 +503,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)

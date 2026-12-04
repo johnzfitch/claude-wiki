@@ -2,7 +2,7 @@
 title: "Get started with 1Password for Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15936181-get-started-with-1password-for-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:29:16Z"
+fetched_at: "2026-12-04T06:21:16Z"
 tags: ["agents", "claude-ai"]
 ---
 
@@ -102,4 +102,4 @@ Credentials are injected through a secure channel handled by 1Password, outside 
 
 ## Stay safe
 
-1Password for Claude reduces credential exposure, but browser-based AI still carries risk. Check each approval prompt so you know which credential Claude is requesting before it's used, and review **[Use Claude in Chrome safely](use-claude-in-chrome-safely-claude-help-center.md)** before working with sensitive accounts.
+1Password for Claude reduces credential exposure, but browser-based AI still carries risk. Check each approval prompt so you know which credential Claude is requesting before it's used, and review **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** before working with sensitive accounts.

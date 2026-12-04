@@ -2,7 +2,7 @@
 title: "Stairwell Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/stairwell"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:46Z"
+fetched_at: "2026-12-04T06:23:24Z"
 tags: ["api", "case-studies", "security"]
 ---
 

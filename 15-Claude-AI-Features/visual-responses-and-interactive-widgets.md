@@ -2,7 +2,7 @@
 title: "Visual and interactive content | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13641943-visual-and-interactive-content"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-03T06:30:59Z"
+fetched_at: "2026-12-04T06:21:10Z"
 tags: ["claude-ai"]
 ---
 
@@ -45,7 +45,7 @@ When a diagram, chart, or interactive element would explain something better tha
 
 Unlike weather and recipes, custom visuals don’t pull from a fixed data source. Claude generates the layout, logic, and interactivity specific to your question.
 
-For details and tips, see **[Custom visuals in chat](custom-visuals-in-chat.md)**.
+For details and tips, see **[Custom visuals in chat](https://support.claude.com/en/articles/13979539-custom-visuals-in-chat)**.
 
 ------------------------------------------------------------------------
 

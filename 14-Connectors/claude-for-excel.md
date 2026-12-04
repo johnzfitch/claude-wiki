@@ -1,9 +1,8 @@
 ---
 title: "Claude for Microsoft 365 | Claude by Anthropic"
-source_url: "https://www.claude.com/claude-for-excel"
+source_url: "https://www.claude.com/claude-for-powerpoint"
 category: "14-Connectors"
-fetched_at: "2026-12-03T06:29:46Z"
-last_modified: "Thu, 03 Dec 2026 06:22:02 GMT"
+fetched_at: "2026-12-04T06:21:09Z"
 tags: ["connectors"]
 ---
 
@@ -155,7 +154,7 @@ Drop a PDF or doc into any sidebar. Claude reads it alongside your open file and
 
 When a process is right, save it as a skill. The team can use it the same way in all four apps.
 
-[Learn more](https://www.claude.com/skills)
+[Learn more](../08-Plugins-Skills/claude-com-skills.md)
 
 ### Type or talk, whichever is faster
 

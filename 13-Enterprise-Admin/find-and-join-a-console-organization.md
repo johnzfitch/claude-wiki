@@ -2,7 +2,7 @@
 title: "Find and join a Console organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14793921-find-and-join-a-console-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:31:03Z"
+fetched_at: "2026-12-04T06:22:06Z"
 tags: ["enterprise"]
 ---
 

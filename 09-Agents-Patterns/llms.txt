@@ -1753,7 +1753,7 @@ Learn how organizations like NBIM, Brex, and Verisk build and deply AI agents a
 
 Learn more about how organizations like Visa, Citi, and NBIM are transforming their industries with Claude for Financial Services.
 
-[See here](../18-Industry-UseCases/financial-services.md)
+[See here](../18-Industry-UseCases/finance.md)
 
 ## Related articles
 

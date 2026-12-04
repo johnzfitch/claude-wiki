@@ -2,7 +2,7 @@
 title: "Plan for restricted models and access programs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466097"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-03T06:31:10Z"
+fetched_at: "2026-12-04T06:21:21Z"
 tags: ["billing"]
 ---
 

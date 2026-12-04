@@ -2,13 +2,11 @@
 title: "HIPAA-ready Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-03T06:30:55Z"
+fetched_at: "2026-12-04T06:22:12Z"
 tags: ["api", "billing", "enterprise"]
 ---
 
 # HIPAA-ready Enterprise plans
-
-Updated today
 
 
 This feature is available for Enterprise plans only (both self-serve and sales-assisted).

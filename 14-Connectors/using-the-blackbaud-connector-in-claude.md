@@ -2,7 +2,7 @@
 title: "Using the Blackbaud connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923221-using-the-blackbaud-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-12-03T06:29:05Z"
+fetched_at: "2026-12-04T06:21:56Z"
 tags: ["connectors"]
 ---
 

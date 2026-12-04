@@ -2,7 +2,8 @@
 title: "Customer stories | Claude by Anthropic"
 source_url: "https://www.claude.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:29:34Z"
+fetched_at: "2026-12-04T06:22:38Z"
+last_modified: "Fri, 04 Dec 2026 06:20:28 GMT"
 tags: ["case-studies"]
 ---
 
@@ -203,7 +204,19 @@ Grid
 
 List
 
-295 stories
+299 stories
+
+
+### MVB Bank gives its teams 87,000 hours back with Claude
+
+
+### How Capitec uses Claude to safely serve 26 million bank clients
+
+
+### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
+
+
+### etoro rebuilds its apps, agents, and brand with Claude
 
 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
@@ -238,19 +251,7 @@ List
 
 ### A conversation with IRC on turning frontline health data into action in Burkina Faso
 
-
-### The International Rescue Committee turns fragmented health data into faster decisions with Claude
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Impel is building an agent for every job with Claude
-
-
-### Carvana turns Slack alerts into production fixes with Claude Tag
-
-View more
+[View more](customers.md)
 
 ## Count on Claude
 

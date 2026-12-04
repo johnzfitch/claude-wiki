@@ -2,7 +2,7 @@
 title: "Tines Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tines"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-03T06:31:47Z"
+fetched_at: "2026-12-04T06:23:26Z"
 tags: ["api", "case-studies", "security"]
 ---
 
