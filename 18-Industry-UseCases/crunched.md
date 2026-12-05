@@ -2,7 +2,7 @@
 title: "Crunched Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/crunched"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:04Z"
+fetched_at: "2026-12-05T06:21:06Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -82,21 +82,6 @@ Transactions happen under tight deadlines with finite resources. Senior dealmake
 With Claude Opus 4.5, Crunched enables this economically useful work that was previously cost-prohibitive. The pattern extends across project and deal types. Private equity teams bring full analytical rigor to early-stage deals that previously only received deep analysis at later stages. Investment bankers run additional scenarios that strengthen client recommendations. The ability to economically pursue inherently valuable analyses earlier and more comprehensively resonates with senior dealmakers across finance and consulting.
 
 “We’re fundamentally changing how power users work in Excel,” Borge said, “Automating all grunt work, one pain point at a time, tailoring Crunched to each firms’ specific needs.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

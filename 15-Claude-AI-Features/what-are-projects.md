@@ -2,7 +2,7 @@
 title: "What are projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9517075-what-are-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:35Z"
+fetched_at: "2026-12-05T06:20:15Z"
 tags: ["claude-ai", "enterprise", "rag"]
 ---
 
@@ -92,6 +92,6 @@ For users on Team and Enterprise plans, classic projects can be shared with othe
 
 Multiple members can contribute documents, create chats, and work together within the same project environment, making projects ideal for team collaboration.
 
-For more information on getting started with projects, see **[How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)**
+For more information on getting started with projects, see **[How can I create and manage projects?](../22-Safety-Policy/how-can-i-create-and-manage-projects.md)**
 
-For more information on private projects and visibility settings on Team and Enterprise plans, see **[Project visibility and sharing](project-visibility-and-sharing.md)**.
+For more information on private projects and visibility settings on Team and Enterprise plans, see **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**.

@@ -2,13 +2,13 @@
 title: "How am I billed for my Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-04T06:21:47Z"
+fetched_at: "2026-12-05T06:20:11Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # How am I billed for my Enterprise plan?
 
-October 13, 2026
+Updated today
 
 
 Enterprise plan billing has two parts: a fixed seat fee and separate usage charges. The seat fee covers platform access. Usage is billed on top of that, based on what your team actually consumes.
@@ -17,7 +17,7 @@ How billing works depends on whether your organization is on a self-serve or sal
 
 **Important:** The main sections of this article describe the current Enterprise seat billing model, which applies to all new Enterprise plans.
 
-- If your organization was provisioned before the transition to the single Enterprise seat and you see **Chat** and **Chat + Claude Code** seat types in **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)**, skip to the **[Chat and Chat + Claude Code seats section](#h_f6aa4f4dd2)**.
+- If your organization was provisioned before the transition to the single Enterprise seat and you see **Chat** and **Chat + Claude Code** seat types in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**, skip to the **[Chat and Chat + Claude Code seats section](#h_f6aa4f4dd2)**.
 
 - If your organization is on a seat-based plan with **Standard** and **Premium** seats, skip to the **[seat-based plans section](#h_3b87de90bd)**.
 
@@ -167,7 +167,7 @@ If usage stops on your Enterprise plan, here's how Owners, Primary Owners, and c
 
 **Important:** Chat and Chat + Claude Code are legacy seat types that are no longer available for new Enterprise contracts. This section only applies to organizations that were provisioned with these seat types before the transition to the single Enterprise seat. If you recently signed a new Enterprise contract, the main sections of this article apply to you—your plan uses the single Enterprise seat.
 
-Some existing usage-based Enterprise organizations currently have two seat types with different pricing. If you see **Chat** and **Chat + Claude Code** seats in **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)**, this section applies to you.
+Some existing usage-based Enterprise organizations currently have two seat types with different pricing. If you see **Chat** and **Chat + Claude Code** seats in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**, this section applies to you.
 
 Seat fees are billed annually. Usage billing works the same way as described in the **[Usage billing section](#h_540cbc3861)** above: separately from seat fees, at API rates, and in arrears on sales-assisted plans.
 
@@ -185,7 +185,7 @@ If you have questions about your upcoming renewal, reach out to your Anthropic C
 
 Some Enterprise organizations are on older seat-based plans with **Standard** and **Premium** seats. These plans charge a flat monthly fee per seat that includes a usage allowance, which is a different model than the usage-based billing described above.
 
-If you see "Standard" and "Premium" seats in **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)**, this section applies to you.
+If you see "Standard" and "Premium" seats in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**, this section applies to you.
 
 On seat-based plans, usage credits are available to allow team members to continue working after reaching their seat's included limits. For details on how usage credits work and how they're billed on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
 

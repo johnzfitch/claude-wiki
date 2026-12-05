@@ -2,8 +2,8 @@
 title: "React to events with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/events"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-04T06:21:25Z"
-last_modified: "Fri, 04 Dec 2026 04:40:59 GMT"
+fetched_at: "2026-12-05T06:20:11Z"
+last_modified: "Sat, 05 Dec 2026 04:49:01 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -71,7 +71,7 @@ on('tool.call', async ($, e, next) => {
 })
 ```
 
-Before each tool runs, a dim line such as `● my-mod: Claude is about to use Bash` appears in the transcript, where `my-mod` is your plugin’s name. The tool runs as it would without the mod. To act after the event, `await next(e)`, do your work, and return the result. This hook logs each tool after it has run:
+Before each tool runs, a dim line such as `my-mod: Claude is about to use Bash` appears in the transcript, where `my-mod` is your plugin’s name. To act after the event, `await next(e)`, do your work, and return the result. This hook logs each tool after it has run:
 
 ```python
 on('tool.call', async ($, e, next) => {

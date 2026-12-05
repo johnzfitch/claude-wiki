@@ -2,8 +2,8 @@
 title: "Manage mods for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/admin"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-02T06:25:11Z"
-last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
+fetched_at: "2026-12-05T06:20:02Z"
+last_modified: "Sat, 05 Dec 2026 05:21:38 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -194,7 +194,7 @@ The [mods API](plugins-mods-api.md), written `$` in a mod’s code, is how a mod
 | Call | What it means |
 |:---|:---|
 | `$.fs.read`, `$.fs.write` | Reads or writes files anywhere the user can |
-| `$.process.run`, `$.process.spawn` | Starts programs as the user |
+| `$.process.run`, `$.process.spawn`, `$.process.open` | Starts programs as the user. For a mod that calls `$.process.open`, the `calls:` line also lists `$.process.spawn`. |
 | `$.http.fetch` | Makes network requests |
 | `$.env.get`, `$.settings.read` | Reads environment variables and settings, which can hold API keys. An `env reads:` line in the output names each variable. |
 | `$.env.set` | Sets an environment variable for Claude Code and for commands and MCP servers it starts afterward, which can change what those programs run. An `env writes:` line names each variable. |

@@ -2,7 +2,7 @@
 title: "I’ve been using other large language models (LLMs) to power my product. How should I alter my prompts when switching to Claude? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114533-i-ve-been-using-other-large-language-models-llms-to-power-my-product-how-should-i-alter-my-prompts-when-switching-to-claude"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-04T06:22:11Z"
+fetched_at: "2026-12-05T06:20:45Z"
 tags: ["prompting", "safety"]
 ---
 

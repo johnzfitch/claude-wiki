@@ -132,7 +132,7 @@ Add users
 You can add users through either method:
 
 - Bulk invite users from the Console’s Members page at [platform.claude.com/settings/members](../04-API-Reference/Other/platform-claude-com-playground.md): click **Invite to organization**
-- [Set up SSO](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)
+- [Set up SSO](../21-Account-Support/setting-up-single-sign-on-sso.md)
 
 3
 

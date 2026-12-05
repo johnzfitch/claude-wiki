@@ -2,11 +2,13 @@
 title: "Block files and email from Claude by sensitivity label | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:09Z"
+fetched_at: "2026-12-05T06:20:43Z"
 tags: ["claude-ai"]
 ---
 
 # Block files and email from Claude by sensitivity label
+
+Updated in the last 15 minutes
 
 
 Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block in Claude. Claude then doesn't work with content that has those labels in the Microsoft 365 connector and in Claude for Excel, PowerPoint, Word, and Outlook.
@@ -127,7 +129,19 @@ To check the add-ins, see **[Check that blocking works](https://claude.com/docs/
 
 To stop blocking a label, open “Blocked sensitivity labels,” then remove it.
 
-To stop blocking all of your organization's labels, disconnect the tenant. If another Claude organization is connected to your tenant, the labels it blocks stay blocked in the Microsoft 365 connector. The approval you gave Claude in Microsoft Entra stays until you remove it in Microsoft Entra. To remove it, an admin with at least the Cloud Application Administrator role can go to **Entra ID \> Enterprise apps**, set the application type filter to **All applications**, open **M365 Tenant Verification for Claude**, go to **Properties**, and click “Delete.” This removes the approval for every Claude organization connected to your tenant.
+To stop blocking all of your organization's labels, disconnect the tenant. If another Claude organization is connected to your tenant, the labels it blocks stay blocked in the Microsoft 365 connector. The approval you gave Claude in Microsoft Entra stays until you remove it in Microsoft Entra.
+
+**Important:** Deleting this approval removes it for every Claude organization connected to your tenant.
+
+To remove it, you need at least the Cloud Application Administrator role in Microsoft Entra:
+
+1.  Go to **Entra ID \> Enterprise apps**.
+
+2.  Set the application type filter to **All applications**.
+
+3.  Open `M365 Tenant Verification for Claude`.
+
+4.  Go to **Properties** and click “Delete.”
 
 If your organization moves off the Enterprise plan or enables HIPAA, label blocking isn't available anymore. You can't add labels, and the ones on your list may not be blocked. You can still remove the labels from your list.
 
@@ -203,7 +217,7 @@ Label blocking doesn't evaluate your data loss prevention policies, or policies 
 
 ### Can I see which files or emails were blocked?
 
-Claude's audit logs don't include an event for each blocked item. Connecting or disconnecting a tenant, and adding or removing a label, are recorded in your organization's **[audit logs](../13-Enterprise-Admin/access-audit-logs.md)**.
+Claude's audit logs don't include an event for each blocked item. Connecting or disconnecting a tenant, and adding or removing a label, are recorded in your organization's **[audit logs](https://support.claude.com/en/articles/9970975-access-audit-logs)**.
 
 ### Does label blocking change people's access in Microsoft 365?
 

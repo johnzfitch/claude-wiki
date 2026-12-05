@@ -2,7 +2,7 @@
 title: "Enterprise configuration for Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-04T06:21:54Z"
+fetched_at: "2026-12-05T06:20:17Z"
 tags: ["desktop", "enterprise"]
 ---
 
@@ -50,7 +50,7 @@ Deploy configuration settings through your enterprise management solution using 
 
 [TABLE]
 
-Setting any Claude Desktop policy key hides the **Release channel** setting, and that device follows Stable. A device already on Latest keeps its version until a newer Stable version comes out. Learn more about **[choosing a release channel](../16-Mobile-Desktop/install-claude-desktop.md#h_ac219b3bde)**.
+Setting any Claude Desktop policy key hides the **Release channel** setting, and that device follows Stable. A device already on Latest keeps its version until a newer Stable version comes out. Learn more about **[choosing a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde)**.
 
 **Note:** If your policy template doesn't list `disableConnectorSignInInApp`, add the key by hand. If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for another one (such as `disableAutoUpdates`) is ignored. Put all the keys you use in the profile.
 

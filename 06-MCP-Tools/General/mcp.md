@@ -2,8 +2,8 @@
 title: "Connect Claude Code to tools via MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-04T06:21:15Z"
-last_modified: "Fri, 04 Dec 2026 04:44:04 GMT"
+fetched_at: "2026-12-05T06:20:00Z"
+last_modified: "Sat, 05 Dec 2026 04:49:05 GMT"
 tags: ["claude-code", "desktop", "mcp", "prompting", "search", "skills"]
 ---
 
@@ -423,7 +423,7 @@ With tool search enabled, when a server finishes connecting while Claude is work
 Toggle a server off in the `/mcp` panel to stop Claude Code from connecting to it without losing its configuration. Claude Code still lists the server in `/mcp`, marked as disabled. When you toggle a server, Claude Code records your choice per project in `~/.claude.json`, in one of two lists that cover disjoint sets of servers:
 
 - `disabledMcpServers`: an opt-out list for user-configured servers, plugin servers, servers your organization [provides through managed settings](managed-mcp.md#provide-servers-through-managed-settings), the claude.ai connectors Claude Code [fetches itself](#how-connectors-reach-claude-code), and built-in servers that default to on. Claude Code doesn’t connect to a server you list here. When you disable a claude.ai connector with the per-project `/mcp` toggle described in [Disable claude.ai connectors](#disable-claude-ai-connectors), Claude Code writes it to this list under its display name, for example `claude.ai Slack`.
-- `enabledMcpServers`: an opt-in list for built-in servers that default to off, such as `computer-use`. Claude Code connects to a default-off server only when you list it here.
+- `enabledMcpServers`: an opt-in list for built-in servers that default to off, such as `computer-use`. To turn on `computer-use`, see [Enable computer use](../../02-Claude-Code-CLI/computer-use.md#enable-computer-use).
 
 Claude Code consults exactly one of the two lists for each server, so neither list overrides the other. If you add a regular server to `enabledMcpServers`, or a default-off built-in server to `disabledMcpServers`, Claude Code ignores the entry. `disabledMcpServers` and `enabledMcpServers` are unrelated to [`enabledMcpjsonServers`](../../02-Claude-Code-CLI/settings-reference.md#enabledmcpjsonservers) and [`disabledMcpjsonServers`](../../02-Claude-Code-CLI/settings-reference.md#disabledmcpjsonservers), which control approval of servers defined in a project’s `.mcp.json` file.
 
@@ -590,7 +590,7 @@ A task on a remote server keeps running after you exit. A stdio server’s proce
 
 #### [](#requirements-for-mcp-tasks)What a call needs to become an MCP task
 
-For the cloud, see [MCP tasks in cloud sessions and claude.ai chats](#mcp-tasks-in-the-cloud). Elsewhere, a tool call becomes an MCP task only when it meets all of these conditions:
+For the cloud, see [MCP tasks in cloud sessions and claude.ai chats](#mcp-tasks-in-the-cloud). Elsewhere, a tool call can become an MCP task only when it meets all of these conditions, and the server still decides on each call whether to start one:
 
 - The server supports tasks
 - The server is an HTTP, stdio, or claude.ai connector server connected on [protocol revision 2026-07-28](#mcp-client-runtimes). Setting [`MCP_SDK_GENERATION=v1` or `MCP_PROTOCOL_NEGOTIATION=legacy`](../../02-Claude-Code-CLI/env-vars.md) rules that out
@@ -637,7 +637,7 @@ Not every existing chat has tasks. If a tool that works only as a task fails in 
 
 - New chats in the unified Claude experience on Free and Enterprise plans
 - The **Cowork** option, on accounts without the unified experience, where the message box offers a choice of **Chat** or **Cowork**
-- [Recurring work that you schedule](../../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md) from a chat or from Cowork
+- [Recurring work that you schedule](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork) from a chat or from Cowork
 
 You can’t turn MCP tasks on for your account in a setting. If a tool that works only as a task fails in one of those places, run it from a terminal session on a paid plan. In cloud sessions, servers from `.mcp.json` or a plugin get no tasks, so a tool that works only as a task returns the server’s error. Add a remote server as a connector instead. Expect calls without tasks in cases such as these, and run a tool that needs tasks from a terminal session:
 

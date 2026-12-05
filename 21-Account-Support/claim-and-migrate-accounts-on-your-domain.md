@@ -2,7 +2,7 @@
 title: "Claim and migrate accounts on your domain | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14625619-claim-and-migrate-accounts-on-your-domain"
 category: "21-Account-Support"
-fetched_at: "2026-12-04T06:22:00Z"
+fetched_at: "2026-12-05T06:20:32Z"
 tags: ["account"]
 ---
 
@@ -27,9 +27,9 @@ Before you can enable domain claiming, your organization must have all of the fo
 
 2.  Complete domain verification (DNS).
 
-3.  Enforce SSO (not just configured—SSO must be actively enforced). See **[Set up single sign-on (SSO)](set-up-single-sign-on-sso.md)**.
+3.  Enforce SSO (not just configured—SSO must be actively enforced). See **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**.
 
-4.  Enable JIT provisioning or SCIM. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**.
+4.  Enable JIT provisioning or SCIM. See **[Set up JIT or SCIM provisioning](../13-Enterprise-Admin/set-up-jit-or-scim-provisioning.md)**.
 
 These prerequisites exist to prevent people from being locked out of Claude during the migration process. If SSO is enforced and provisioning is active, everyone on your domain will have a path to sign in after their accounts are migrated.
 
@@ -91,7 +91,7 @@ To migrate accounts on a domain you verified later:
 
 1.  Wait for the current claim's 30-day window to end. Only one claim can be in progress at a time.
 
-2.  Verify the new domain if you haven't already. See **[Set up single sign-on (SSO)](set-up-single-sign-on-sso.md)**.
+2.  Verify the new domain if you haven't already. See **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**.
 
 3.  Review the accounts on the new domain, then initiate a new claim. This claim has its own 30-day window, and the accounts on the new domain receive the same email and in-product notifications.
 
@@ -123,6 +123,6 @@ Domain claiming integrates with your existing SSO and provisioning setup:
 
 ### What happens if my organization doesn’t have enough seats available for migrated users?
 
-If you purchased your Enterprise plan directly through Anthropic, you'll see an error message in organization settings prompting you to **[buy more seats](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md)**.
+If you purchased your Enterprise plan directly through Anthropic, you'll see an error message in organization settings prompting you to **[buy more seats](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans)**.
 
 If you purchased your Enterprise plan through the AWS Marketplace, migrated users will see a message asking them to contact their admin when they try to log in after the migration.

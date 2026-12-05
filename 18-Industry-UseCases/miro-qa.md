@@ -2,7 +2,7 @@
 title: "Miro Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/miro-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:22:03Z"
+fetched_at: "2026-12-05T06:21:55Z"
 tags: ["case-studies"]
 ---
 

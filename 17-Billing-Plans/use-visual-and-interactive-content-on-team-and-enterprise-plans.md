@@ -2,7 +2,7 @@
 title: "Use visual and interactive content on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13663666-use-visual-and-interactive-content-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-04T06:21:56Z"
+fetched_at: "2026-12-05T06:20:27Z"
 tags: ["billing", "enterprise"]
 ---
 

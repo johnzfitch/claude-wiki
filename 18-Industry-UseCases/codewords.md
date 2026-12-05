@@ -2,7 +2,7 @@
 title: "CodeWords Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/codewords"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:21:54Z"
+fetched_at: "2026-12-05T06:21:43Z"
 tags: ["api", "case-studies"]
 ---
 

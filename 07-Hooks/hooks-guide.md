@@ -2,8 +2,8 @@
 title: "Automate actions with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks-guide"
 category: "07-Hooks"
-fetched_at: "2026-12-03T06:29:58Z"
-last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
+fetched_at: "2026-12-05T06:20:05Z"
+last_modified: "Sat, 05 Dec 2026 04:49:05 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting"]
 ---
 
@@ -361,7 +361,7 @@ You can replace the `echo` with any command that produces dynamic output, like `
 
 ### [](#audit-configuration-changes)Audit configuration changes
 
-Track when settings or skills files change during a session. The `ConfigChange` event fires when an external process or editor modifies a configuration file, so you can log changes for compliance or block unauthorized modifications. This example appends each event to an audit log. Add this to `~/.claude/settings.json`:
+To track when settings or skills files change during a session, use a [`ConfigChange` hook](hooks.md#configchange). This example appends each `ConfigChange` event to an audit log. Add this to `~/.claude/settings.json`:
 
 ```python
 {
@@ -381,7 +381,7 @@ Track when settings or skills files change during a session. The `ConfigChange` 
 }
 ```
 
-The matcher filters by configuration type: `user_settings`, `project_settings`, `local_settings`, `policy_settings`, or `skills`. To block a change from taking effect, exit with code 2 or return `{"decision": "block"}`. See the [ConfigChange reference](hooks.md#configchange) for the full input schema. To confirm the hook records changes, edit a settings file in another editor while a session is running, then open `~/claude-config-audit.log`: the hook appends one JSON line per change with the timestamp, source, and file path.
+The matcher filters by configuration type: `user_settings`, `project_settings`, `local_settings`, `policy_settings`, or `skills`. For the input schema and the changes that skip the hook, see the [ConfigChange reference](hooks.md#configchange). To confirm the hook records changes, edit a settings file in another editor while a session is running, then open `~/claude-config-audit.log`: the hook appends one JSON line per change with the timestamp, source, and file path.
 
 ### [](#reload-environment-when-directory-or-files-change)Reload environment when directory or files change
 
@@ -520,7 +520,7 @@ Each hook has a `type` that determines how it runs. Most hooks use `"type": "com
 
 ### [](#combine-results-from-multiple-hooks)Combine results from multiple hooks
 
-When multiple hooks match the same event, every hook’s command runs to completion before Claude Code merges the results. One hook returning `deny` doesn’t stop sibling hooks from executing. Don’t rely on one hook’s `deny` to suppress side effects in another hook. After all matching hooks finish, Claude Code combines their outputs. For `PreToolUse` permission decisions, the most restrictive answer applies, in the order `deny`, `defer`, `ask`, `allow`. Text from `additionalContext` is kept from every hook and passed to Claude together. The example below registers two `PreToolUse` hooks on `Bash`. The first appends every command to a log file and exits 0. The second runs a script that exits 2 to deny when the command contains `rm -rf`:
+When multiple `PreToolUse` hooks return a permission decision for the same tool call, the most restrictive decision applies, in the order `deny`, `defer`, `ask`, `allow`. Don’t rely on one hook’s `deny` to suppress side effects in another hook. The example below registers two `PreToolUse` hooks on `Bash`. The first appends every command to a log file and exits 0. The second runs a script that exits 2 to deny when the command contains `rm -rf`:
 
 ```python
 {

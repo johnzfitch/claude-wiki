@@ -2,7 +2,7 @@
 title: "Delivery Hero Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/delivery-hero"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:05Z"
+fetched_at: "2026-12-05T06:21:06Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -99,21 +99,6 @@ Schäfer is set to expand Delivery Hero’s Herogen team and raise its year-end 
 Schäfer is also candid about what comes next. As agentic engineering accelerates the development phase, the constraint shifts downstream. “If you churn out five times more changes to your production environment, you will have five times more incidents if the change failure rate remains at the same level,” he noted. The team is investing in agent-driven operations and safer rollouts alongside expanding what Herogen can build.
 
 “Every fifth pull request that’s merged, we want that to be done by Herogen in 2026,” Schäfer said. “It’s a very ambitious target, but we’re betting on the improvement in LLMs, especially in Claude, to help us with that.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

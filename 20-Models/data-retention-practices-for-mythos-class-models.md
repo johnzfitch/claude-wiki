@@ -2,7 +2,7 @@
 title: "Data retention practices for Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models"
 category: "20-Models"
-fetched_at: "2026-12-04T06:22:21Z"
+fetched_at: "2026-12-05T06:20:02Z"
 tags: ["models"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Claude apps gateway configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:28:26Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-05T06:20:00Z"
+last_modified: "Sat, 05 Dec 2026 06:01:45 GMT"
 tags: ["claude-code", "cli", "enterprise"]
 ---
 
@@ -255,7 +255,7 @@ The `session` block shapes the bearer tokens the gateway mints after sign-in: th
 
 | Field | Required | Description |
 |----|----|----|
-| `jwt_secret` | Yes | At least 32 bytes of entropy, for example from `openssl rand -base64 32`. Signs the gateway’s HS256 bearer tokens. Accepts a single string or an array for rotation: index 0 signs and all entries verify. To rotate, prepend a new secret, wait `ttl_hours`, then drop the old one. |
+| `jwt_secret` | Yes | At least 32 bytes of entropy, for example from `openssl rand -base64 32`. Signs the gateway’s HS256 bearer tokens. Accepts a single string or an array for rotation: index 0 signs and all entries verify. To rotate the secret, see [JWT secret rotation](claude-apps-gateway-deploy.md#jwt-secret-rotation). |
 | `ttl_hours` | No | Gateway bearer token lifetime. Default `1`. The CLI silently refreshes before expiry when the IdP issues refresh tokens. A shorter lifetime deprovisions faster; a longer one makes fewer IdP round-trips. If your IdP can’t issue refresh tokens because `offline_access` is unavailable, there is no silent refresh, so raise this to `8` or `12` to avoid sending developers back to the browser login every hour. |
 
 ### [](#store)`store`

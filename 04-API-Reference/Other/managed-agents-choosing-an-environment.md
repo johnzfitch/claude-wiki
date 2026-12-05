@@ -93,7 +93,7 @@ You also give up these cloud environment features:
 
 ## Differences on Amazon Bedrock
 
-If you use Claude Managed Agents through Amazon Bedrock, AWS operates the service. The agent’s built-in tools run in your own AWS account or on your own machine. To set that up, follow AWS’s documentation. See [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock).
+If you use Claude Managed Agents through Amazon Bedrock, AWS operates the service. The agent’s built-in tools run in your own AWS account or on your own machine. To set that up, follow AWS’s documentation. See [Claude Managed Agents for Amazon Bedrock](managed-agents-amazon-bedrock.md).
 
 ## Differences on cloud platforms
 

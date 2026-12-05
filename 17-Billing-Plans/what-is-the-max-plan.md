@@ -2,7 +2,7 @@
 title: "What is the Max plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11049741-what-is-the-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-04T06:20:58Z"
+fetched_at: "2026-12-05T06:20:23Z"
 tags: ["billing"]
 ---
 
@@ -23,7 +23,7 @@ The Max plan is designed for users who collaborate with Claude frequently and ne
 
 - **Priority access**: Be among the first to experience new models, features, and products.
 
-- **Access to Claude Code: [Use Claude Code](use-claude-code-with-your-pro-max-or-ultra-plan-claude-help-center.md)** for your terminal-based coding workflows with one unified subscription.
+- **Access to Claude Code: [Use Claude Code](https://support.claude.com/en/articles/11145838)** for your terminal-based coding workflows with one unified subscription.
 
 - **Longer, multi-step tasks:** Hand Claude work like reports, spreadsheets, and presentations, and it keeps going in the background. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
@@ -77,6 +77,6 @@ Max plans have a five-hour limit, a weekly usage limit that applies across all m
 
 Additional usage limits may apply to manage capacity and ensure fair access to all users. For example, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. We don't guarantee uninterrupted service.
 
-For more information about usage and length limits, refer to **[Understanding usage and length limits](../22-Safety-Policy/understanding-usage-and-length-limits.md)**. For guidance on using your Max or Ultra capacity efficiently, we also have **[Usage limit best practices](usage-limit-best-practices.md)**.
+For more information about usage and length limits, refer to **[Understanding usage and length limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits)**. For guidance on using your Max or Ultra capacity efficiently, we also have **[Usage limit best practices](usage-limit-best-practices.md)**.
 
-**Note:** If you have a limit reset, you can use it to reset your five-hour session limit or weekly usage limits back to full. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
+**Note:** If you have a limit reset, you can use it to reset your five-hour session limit or weekly usage limits back to full. Learn more **[about limit resets](../15-Claude-AI-Features/what-is-a-limit-reset-claude-help-center.md)**.

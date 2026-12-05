@@ -1,8 +1,8 @@
 ---
 title: "Anthropic partnered with the Collective Intelligence"
-source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/65408ee2b9c99abe53e432f300e7f43ef69fb6e4.pdf"
+source_url: "https://www-cdn.anthropic.com/65408ee2b9c99abe53e432f300e7f43ef69fb6e4/CCAI_public_comparison_2023.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:52Z"
+fetched_at: "2026-12-05T06:20:47Z"
 tags: ["news-research"]
 ---
 

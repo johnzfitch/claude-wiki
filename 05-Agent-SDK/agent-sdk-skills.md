@@ -2,8 +2,8 @@
 title: "Extend agents with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/skills"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-03T06:29:50Z"
-last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
+fetched_at: "2026-12-05T06:19:21Z"
+last_modified: "Sat, 05 Dec 2026 04:49:01 GMT"
 tags: ["agents", "claude-code", "sdk", "skills"]
 ---
 
@@ -194,7 +194,7 @@ A skill with [`user-invocable: false`](../08-Plugins-Skills/skills.md#control-wh
 
 ### [](#dispatch-commands-by-name)Dispatch commands by name
 
-Send a command by including it in your prompt string, the same way you send regular text. Dispatch doesn’t depend on the `skills` option. Sending `/<name>` runs a user-invocable skill even when your `skills` list omits it. Commands that act on conversation history, such as `/compact`, need prior messages to work with. A `/<name>` that matches neither a command in the session nor a built-in Claude Code command doesn’t fail the query. Claude Code sends the prompt to Claude as an ordinary message, with a note that the command didn’t run, so the query spends a model turn and returns Claude’s reply. Before v2.1.274, a `/<name>` that matched nothing returned `Unknown command: /<name>` as the result without a model turn. A `/<name>` that matches a built-in Claude Code command that isn’t available in the session, such as `/theme`, returns `/theme isn't available in this environment.` as the result without a model turn.
+To run a command, start your prompt string with `/<name>`. Dispatch doesn’t depend on the `skills` option. Sending `/<name>` runs a user-invocable skill even when your `skills` list omits it. Commands that act on conversation history, such as `/compact`, need prior messages to work with. A `/<name>` that matches neither a command in the session nor a built-in Claude Code command doesn’t fail the query. Claude Code sends the prompt to Claude as an ordinary message, with a note that the command didn’t run, so the query spends a model turn and returns Claude’s reply. Before v2.1.274, a `/<name>` that matched nothing returned `Unknown command: /<name>` as the result without a model turn. A `/<name>` that matches a built-in Claude Code command that isn’t available in the session, such as `/theme`, returns `/theme isn't available in this environment.` as the result without a model turn.
 
 When a command reaches the `maxTurns` / `max_turns` limit, the query ends with an error result instead of `success`. For the error-result contract, see [Handle the result](agent-sdk-agent-loop.md#handle-the-result). If your command might hit the limit, do one of these:
 

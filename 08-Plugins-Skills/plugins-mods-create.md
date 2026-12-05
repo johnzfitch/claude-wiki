@@ -2,8 +2,8 @@
 title: "Create a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/create"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:49Z"
-last_modified: "Tue, 01 Dec 2026 04:42:28 GMT"
+fetched_at: "2026-12-05T06:19:38Z"
+last_modified: "Sat, 05 Dec 2026 04:49:03 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -309,7 +309,7 @@ When Claude Code loads a mod from `--plugin-dir` in an interactive session, or a
 | `index.d.ts` in a directory named for a plugin | What that plugin adds to the mods API. There’s one directory for each plugin your `plugin.json` lists under `dependencies`. |
 | `tsconfig.json` | Compiler options that fit a hooks module |
 
-If your mod has no `tsconfig.json` of its own, Claude Code adds one at the mod’s root that extends the generated one, so your editor and `tsc -p ./first-mod` type-check the mod without more setup. Events and methods can change between releases, so use these files as the reference for your version. To look up an event or method, [search `claude-code/index.d.ts`](plugins-mods-reference.md#look-up) for its name, such as `'tool.call'`.
+If your mod has no `tsconfig.json` of its own, Claude Code adds one at the mod’s root that extends the generated one, so your editor and `tsc -p ./first-mod` type-check the mod without more setup. To look up an event or method, [search `claude-code/index.d.ts`](plugins-mods-reference.md#look-up) for its name, such as `'tool.call'`.
 
 ### [](#check-what-claude-code-reads-from-your-mod)Check what Claude Code reads from your mod
 
@@ -392,7 +392,7 @@ A mod is a plugin, so you version it in the manifest and people install and upda
 - **Your whole organization**: an administrator can [install your organization’s mods](plugins-mods-admin.md#install-your-organizations-mods) through managed settings
 - **Anyone**: make your marketplace’s repository public, or [submit the plugin to Anthropic’s directory](plugins-publish.md#submit-to-anthropics-directory)
 
-Before you do, check the plugin’s `name`: `claude plugin validate` fails a name that [looks like one of Anthropic’s own](plugins-reference.md#name), such as one that starts with `claude-`. The events and methods can change between releases, so your README is the place to say which Claude Code version you tested with. Keep developing against the directory with `--plugin-dir`, not against an [installed copy](plugins-loading.md#in-place-and-copied-plugins).
+Before you do, check the plugin’s `name`: `claude plugin validate` fails a name that [looks like one of Anthropic’s own](plugins-reference.md#name), such as one that starts with `claude-`. Keep developing against the directory with `--plugin-dir`, not against an [installed copy](plugins-loading.md#in-place-and-copied-plugins).
 
 ## [](#next-steps)Next steps
 

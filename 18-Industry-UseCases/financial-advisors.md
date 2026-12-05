@@ -2,7 +2,8 @@
 title: "Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/financial-advisors"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:33Z"
+fetched_at: "2026-12-05T06:21:12Z"
+last_modified: "Sat, 05 Dec 2026 06:17:14 GMT"
 tags: ["case-studies", "cli"]
 ---
 
@@ -200,7 +201,7 @@ Use plugins in Claude
 
 Plugins customize how Claude works for your role, team, and company. Each plugin bundles skills, connectors, and sub-agents into a single package, so you get a ready-to-go setup.
 
-[Learn more](../15-Claude-AI-Features/use-plugins-in-claude.md)
+[Learn more](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 
 
 ## Connect Claude to your tools

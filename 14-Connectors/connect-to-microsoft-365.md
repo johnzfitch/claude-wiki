@@ -2,13 +2,11 @@
 title: "Connect to Microsoft 365 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365"
 category: "14-Connectors"
-fetched_at: "2026-12-04T06:22:20Z"
+fetched_at: "2026-12-05T06:20:01Z"
 tags: ["connectors"]
 ---
 
 # Connect to Microsoft 365
-
-Updated today
 
 
 Connecting Microsoft 365 lets Claude search, analyze, and act on your Outlook email, calendar, and your OneDrive files, plus SharePoint and Teams with a work or school account. Ask Claude for what you need, and it pulls the right information or takes the action.
@@ -29,7 +27,7 @@ Your company or school gives you this account, which is tied to a Microsoft Entr
 
 ### Before you connect
 
-Before anyone in your organization can connect, an admin needs to set up Microsoft 365. On Team and Enterprise plans, your Claude organization Owner or Primary Owner enables Microsoft 365 for the organization. In every tenant, a Microsoft Entra Global Administrator also needs to grant a one-time consent. For details on the admin side, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
+Before anyone in your organization can connect, an admin needs to set up Microsoft 365. On Team and Enterprise plans, your Claude organization Owner or Primary Owner enables Microsoft 365 for the organization. In every tenant, a Microsoft Entra Global Administrator also needs to grant a one-time consent. For details on the admin side, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
 
 ### Connect your account
 
@@ -101,7 +99,7 @@ These exceptions don't apply in organizations that have enabled HIPAA. On Free, 
 
 Claude can always search and analyze your data. Your admin decides whether Claude can also take actions like sending email, updating your calendar, creating files, or sending Teams messages. Claude can't change Teams settings or permissions.
 
-For the full list of permissions the integration requests, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)** or the [**Microsoft 365 connector security guide**](microsoft-365-connector-security-guide.md).
+For the full list of permissions the integration requests, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)** or the [**Microsoft 365 connector security guide**](microsoft-365-connector-security-guide.md).
 
 ### Disconnect your account
 
@@ -123,7 +121,7 @@ Disconnecting removes Claude's access to your Microsoft 365 data. Reconnecting l
 
 - Your IT team may need to approve third-party app access. If your organization restricts unapproved apps, ask your admin to check organizational policies.
 
-- If Microsoft keeps asking you to verify or sends you back to sign in, a Conditional Access policy may be blocking the connection. Ask your Microsoft Entra admin to see **[Conditional Access is blocking the connection](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_c7635fb6e2)**.
+- If Microsoft keeps asking you to verify or sends you back to sign in, a Conditional Access policy may be blocking the connection. Ask your Microsoft Entra admin to see **[Conditional Access is blocking the connection](set-up-the-microsoft-365-connector.md#h_c7635fb6e2)**.
 
 - Try a different browser, or disable ad blockers and privacy extensions that might block authentication popups.
 
@@ -149,7 +147,7 @@ Yes. Claude can search shared mailboxes you have delegate access to in Microsoft
 
 **Why don't I see write tools?**
 
-Write tools require extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and will require approval, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
+Write tools require extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and will require approval, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
 
 **Why does Claude ask me to confirm before it sends or changes something?**
 
@@ -363,7 +361,7 @@ Microsoft 365 stays under your control once connected. A few things to keep in m
 
 5.  Search by exact file name or unique keywords from the document.
 
-6.  If SharePoint’s own search finds a file but Claude doesn’t, ask your Microsoft 365 admin to see **[Claude doesn’t find files that SharePoint search finds](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_cfbc8cb240)**.
+6.  If SharePoint’s own search finds a file but Claude doesn’t, ask your Microsoft 365 admin to see **[Claude doesn’t find files that SharePoint search finds](set-up-the-microsoft-365-connector.md#h_cfbc8cb240)**.
 
 ### Search results are incomplete or irrelevant
 

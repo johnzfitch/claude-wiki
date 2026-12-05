@@ -2,7 +2,7 @@
 title: "Use connectors to extend Claude's capabilities | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
 category: "14-Connectors"
-fetched_at: "2026-12-04T06:22:01Z"
+fetched_at: "2026-12-05T06:19:45Z"
 tags: ["connectors", "enterprise", "security"]
 ---
 
@@ -137,7 +137,7 @@ To configure action restrictions:
 
 **Note:** Action restrictions work alongside source-system permissions. Even when you allow a write action in Claude, a person still needs the underlying permission in the source system to make that change. Restricting actions in Claude never grants more access than the source system permits—it only narrows it.
 
-**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so Always allow doesn't raise members above a role set to Needs approval. Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
+**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so Always allow doesn't raise members above a role set to Needs approval. Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
 
 ### Turn on file transfers
 

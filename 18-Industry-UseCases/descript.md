@@ -1,8 +1,8 @@
 ---
 title: "Descript Claude Platform (API) case study | Claude by Anthropic"
-source_url: "https://www.claude.com/customers/descript"
+source_url: "https://www.anthropic.com/customers/descript"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:06Z"
+fetched_at: "2026-12-05T06:21:34Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -54,7 +54,7 @@ Claude Platform
 
 Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
 
-[Read more](https://www.claude.com/platform/api)
+[Read more](https://www.anthropic.com/platform/api)
 
 ## The solution
 

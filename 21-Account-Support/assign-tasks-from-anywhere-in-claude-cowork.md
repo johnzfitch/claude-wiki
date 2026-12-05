@@ -2,7 +2,7 @@
 title: "Assign tasks from anywhere in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork"
 category: "21-Account-Support"
-fetched_at: "2026-12-04T06:22:16Z"
+fetched_at: "2026-12-05T06:19:58Z"
 tags: ["account"]
 ---
 
@@ -13,7 +13,7 @@ tags: ["account"]
 
 Claude Cowork gives you one continuous conversation with Claude that you can reach from your phone or your desktop. With Dispatch, you can message Claude from your phone and have it work on your desktop computer, using your local files, connectors, plugins, and apps, then come back to the finished work.
 
-Dispatch runs your tasks on your desktop, so your computer needs to be awake and the Claude Desktop app open while Claude works. This is different from a cloud session, which runs on Anthropic's servers and keeps working even when your computer is off. For where Cowork runs on each surface, see **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
+Dispatch runs your tasks on your desktop, so your computer needs to be awake and the Claude Desktop app open while Claude works. This is different from a cloud session, which runs on Anthropic's servers and keeps working even when your computer is off. For where Cowork runs on each surface, see **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
 
 ## Availability
 
@@ -79,7 +79,7 @@ To find them, open ~/Library/Application Support/Claude on macOS or ~/.config/Cl
 
 - **Projects (beta):** The new version of projects is rolling out gradually. If you have it, start a project to continue your work. You can message Claude from your phone, and Claude can work with files on your computer while it's awake and connected. To use your files, connect a folder on your computer, then ask Claude to run a thread there. Learn more in **[What are projects?](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)**
 
-- **Cowork in the cloud:** Start a task on the web, in Claude Desktop, or in Claude Mobile, and Claude keeps working even when your computer is off. Each task is its own session. Tasks that use files, apps, or a browser on your computer need Claude Desktop open. When you start a task in Claude Mobile, you can choose your computer under "Devices," and Claude asks before using a folder. Your computer must be awake with Claude Desktop open. On Team and Enterprise plans, Computer access (also called Remote control) must also be turned on for your organization. Organizations with the HIPAA configuration applied can't use Cowork in the cloud. Learn more in **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
+- **Cowork in the cloud:** Start a task on the web, in Claude Desktop, or in Claude Mobile, and Claude keeps working even when your computer is off. Each task is its own session. Tasks that use files, apps, or a browser on your computer need Claude Desktop open. When you start a task in Claude Mobile, you can choose your computer under "Devices," and Claude asks before using a folder. Your computer must be awake with Claude Desktop open. On Team and Enterprise plans, Computer access (also called Remote control) must also be turned on for your organization. Organizations with the HIPAA configuration applied can't use Cowork in the cloud. Learn more in **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
 
 - **Claude Code:** Remote Control for Claude Code isn't affected by this change.
 
@@ -141,13 +141,13 @@ You control what Claude remembers. You can view, edit, and delete your memory at
 
 You can set up tasks that Claude runs automatically on a schedule. Tell Claude once to check your email every morning, pull your metrics every week, or compile a Friday report, and it handles it from there without being asked again.
 
-For more on setting up and managing scheduled tasks, see **[Schedule recurring tasks in Cowork](../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md)**.
+For more on setting up and managing scheduled tasks, see **[Schedule recurring tasks in Cowork](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork)**.
 
 ### Computer use
 
 Claude can use the apps on your computer to complete tasks you assign through Dispatch. If you ask Claude to update a spreadsheet in Excel, navigate an internal dashboard, or run your dev tools, Claude can work directly with those apps on your desktop.
 
-For details on how computer use works, permissions, and safety guidance, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/computer-use-safety.md)**.
+For details on how computer use works, permissions, and safety guidance, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
 
 **Note:** Computer use isn't available in the Linux beta. On a Linux desktop, Dispatch still works with your files, connectors, and plugins, but it can't drive desktop apps through computer use.
 
@@ -169,7 +169,7 @@ While you use Dispatch, make sure you:
 
 Only connect these agents if you're comfortable with what they *could* do, not just what you intend them to do.
 
-For additional safety guidance, see **[Use Cowork safely](https://support.claude.com/en/articles/13364135-use-cowork-safely)**.
+For additional safety guidance, see **[Use Cowork safely](../15-Claude-AI-Features/use-cowork-safely.md)**.
 
 ------------------------------------------------------------------------
 
@@ -177,9 +177,9 @@ For additional safety guidance, see **[Use Cowork safely](https://support.claude
 
 The following limitations apply:
 
-- **Your desktop must be active.** Dispatch works with the local files and apps on your desktop computer, so your computer needs to be awake and the Claude Desktop app open while Claude works. If you want Claude to keep working while your computer is off, start a cloud session instead. See **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
+- **Your desktop must be active.** Dispatch works with the local files and apps on your desktop computer, so your computer needs to be awake and the Claude Desktop app open while Claude works. If you want Claude to keep working while your computer is off, start a cloud session instead. See **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
 
-- **Computer use has different safety properties than other Cowork tools.** Claude clicks, types, and navigates your screen directly rather than going through connectors or permission-gated file access. For details, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/computer-use-safety.md)**.
+- **Computer use has different safety properties than other Cowork tools.** Claude clicks, types, and navigates your screen directly rather than going through connectors or permission-gated file access. For details, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
 
 - **One continuous thread.** There's no way to start a new thread or manage multiple threads. All messages live in a single conversation.
 

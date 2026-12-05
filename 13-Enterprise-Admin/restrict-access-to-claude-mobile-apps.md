@@ -2,7 +2,7 @@
 title: "Restrict access to Claude Mobile apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-04T06:21:22Z"
+fetched_at: "2026-12-05T06:20:56Z"
 tags: ["api", "enterprise", "mobile"]
 ---
 
@@ -47,7 +47,7 @@ To use a custom role to restrict only some people:
 
 4.  Assign the role to a group, and add people to that group.
 
-5.  On the **Members** page, set each person's role to **Custom**. They'll then have only the access their custom roles give. Learn more about **[managing custom roles](https://support.claude.com/en/articles/13930452)**.
+5.  On the **Members** page, set each person's role to **Custom**. They'll then have only the access their custom roles give. Learn more about **[managing custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
 
 If the organization setting and a user's custom roles differ, the most restrictive option applies. A role can add to your organization's restriction but can't loosen it, and one restricting role is enough to block someone. To block everyone except a few people, leave the organization at **No restriction**. Then assign a custom role with a restriction to a group that contains everyone else, and change each of those people's role to **Custom** on the **Members** page.
 

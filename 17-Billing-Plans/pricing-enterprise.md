@@ -2,7 +2,8 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing/enterprise"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-04T06:23:31Z"
+fetched_at: "2026-12-05T06:21:10Z"
+last_modified: "Sat, 05 Dec 2026 06:18:56 GMT"
 tags: ["billing", "enterprise"]
 ---
 
@@ -12,7 +13,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Trusted by the world’s leading organizations
 

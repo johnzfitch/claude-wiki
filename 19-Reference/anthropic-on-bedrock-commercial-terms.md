@@ -1,8 +1,8 @@
 ---
 title: "‭Anthropic on Bedrock - Commercial Terms‬"
-source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/6b68a6508f0210c5fe08f0199caa05c4ee6fb4dc.pdf"
+source_url: "https://www-cdn.anthropic.com/6b68a6508f0210c5fe08f0199caa05c4ee6fb4dc/Anthropic-on-Bedrock-Commercial-Terms-of-Service_Dec_2023.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:52Z"
+fetched_at: "2026-12-05T06:20:59Z"
 tags: ["bedrock", "news-research"]
 ---
 

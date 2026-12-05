@@ -37,7 +37,7 @@ Remote MCP servers function similarly to local MCP servers but are hosted on the
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](draft-develop-build-server.md)
 
 ## [](#connecting-to-a-remote-mcp-server)Connecting to a Remote MCP Server

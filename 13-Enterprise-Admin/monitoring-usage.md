@@ -2,8 +2,8 @@
 title: "Monitoring - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/monitoring-usage"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:30:01Z"
-last_modified: "Thu, 03 Dec 2026 06:22:59 GMT"
+fetched_at: "2026-12-05T06:20:08Z"
+last_modified: "Sat, 05 Dec 2026 04:49:01 GMT"
 tags: ["bedrock", "claude-code", "enterprise", "security"]
 ---
 
@@ -155,7 +155,7 @@ Administrators can configure OpenTelemetry settings for all users through the [m
     "OTEL_METRICS_EXPORTER": "otlp",
     "OTEL_LOGS_EXPORTER": "otlp",
     "OTEL_EXPORTER_OTLP_PROTOCOL": "grpc",
-    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://collector.example.com:4317",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "https://collector.example.com:4317",
     "OTEL_EXPORTER_OTLP_HEADERS": "Authorization=Bearer example-token"
   }
 }

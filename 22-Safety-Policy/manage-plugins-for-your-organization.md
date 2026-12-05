@@ -2,11 +2,13 @@
 title: "Manage plugins for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-04T06:22:01Z"
+fetched_at: "2026-12-05T06:20:23Z"
 tags: ["plugins", "safety"]
 ---
 
 # Manage plugins for your organization
+
+Updated today
 
 
 Plugin marketplaces let Team and Enterprise plan owners distribute curated plugins to everyone in their organization. You create a marketplace, add plugins to it, and control exactly which plugins your team members can see and use. Plugins you distribute appear in chat (on the web and the Chat tab in Claude Desktop), in Claude Cowork, and in Claude Code sessions where members sign in with the same Claude account.
@@ -19,7 +21,7 @@ For a reference version of these controls, see **[Manage plugins for your organi
 
 **Note:** Turning off Skills for your organization also stops skills and plugins from syncing to Claude Code, and removes the ones that already synced there. Turning off Cowork doesn't affect the sync to Claude Code. To keep skills and plugins in Claude but stop only the sync, set `syncClaudeAiSkills` and `syncClaudeAiPlugins` to `false` in Claude Code managed settings. Learn more about **[Claude Code admin setup](../01-Getting-Started/setup.md#advanced-setup)**.
 
-**Note:** Marketplaces are how owners distribute plugins to their organization. Users can also share a plugin they built with specific colleagues or groups, or submit it to be published to your organization's library. Sharing and publishing are controlled by the settings in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab, and plugin submissions are reviewed there on the "Requests" tab. Learn more about **[using plugins in Claude](../15-Claude-AI-Features/use-plugins-in-claude.md)** and **[letting users publish skills and plugins to your organization](../15-Claude-AI-Features/provision-and-manage-skills-for-your-organization.md#h_1abc45a27c)**[.](../15-Claude-AI-Features/provision-and-manage-skills-for-your-organization.md#h_1abc45a27c)
+**Note:** Marketplaces are how owners distribute plugins to their organization. Users can also share a plugin they built with specific colleagues or groups, or submit it to be published to your organization's library. Sharing and publishing are controlled by the settings in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab, and plugin submissions are reviewed there on the "Requests" tab. Learn more about **[using plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)** and **[letting users publish skills and plugins to your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)**[.](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)
 
 ------------------------------------------------------------------------
 
@@ -99,7 +101,7 @@ You can use both approaches in parallel. For example, run a GitHub-synced market
 
 7.  Click "Upload" to add your plugins to a new marketplace.
 
-If you upload a plugin with the same name as an existing one, it overwrites the previous version automatically. You don't need to delete the old one first.
+If you upload a plugin with the same name as an existing one, it's saved as a new version. You don't need to delete the old one first, and earlier versions aren't deleted. See **[Update and remove plugins](#h_e557580d6c)**.
 
 ### Set up a GitHub-synced marketplace
 
@@ -137,7 +139,7 @@ Additional resources:
 
     1.  **[Enable Cowork](https://support.claude.com/en/articles/13455879-use-cowork-on-team-and-enterprise-plans#h_71cdc52dfc)**
 
-    2.  **[Enable Skills](../15-Claude-AI-Features/provision-and-manage-skills-for-your-organization.md#h_7673241237)**
+    2.  **[Enable Skills](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_7673241237)**
 
 2.  Go to **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** and click the “Marketplaces” tab.
 
@@ -159,7 +161,7 @@ The Claude GitHub App's **Webhooks (Read & Write)** permission must also be appr
 
 Once enabled, automatic sync for a GitHub repository runs when a pull request that includes a plugin version bump is merged to the repository's default branch. Direct pushes to the default branch don't trigger a sync. You can always trigger a sync manually by clicking "Re-sync" on the marketplace.
 
-During a sync, Cowork compares the latest commit in your repo against the last-synced commit. If nothing has changed, the sync is skipped. If there are changes, Cowork reads the manifest, validates each plugin, and replaces all plugins in the marketplace with the current state of the repo. Syncs can take up to 30 minutes depending on the number of plugins.
+During a sync, Cowork compares the latest commit in your repo against the last-synced commit. If nothing has changed, the sync is skipped. If there are changes, Cowork reads the manifest, validates each plugin, and updates the plugins in the marketplace to match the current state of the repo. Syncs can take up to 30 minutes depending on the number of plugins.
 
 **Important:** If a sync fails, members keep the last synced version of each plugin. Check the failure message, fix the repo, and re-sync.
 
@@ -261,6 +263,8 @@ Once your marketplace has plugins, you control how they're distributed using ins
 
 [TABLE]
 
+These settings apply to the whole plugin, not to one version. When you change a plugin from "Not available" to another setting, or give more groups access, the members who gain access can also open its earlier versions, including versions added while it was hidden.
+
 **Important:** Plugins set to "Installed by default" or "Required" also install in Claude Code for users who sign in with their Claude account. In Claude Code, the plugin's hooks, sub-agents, and MCP servers run on the user's computer, and a "Required" plugin can't be disabled there. Review a plugin's hooks before you set it to "Required." Learn more about **[synced plugins](../08-Plugins-Skills/plugins-reference.md#synced-plugins)** in the Claude Code docs.
 
 ### Set preferences
@@ -361,17 +365,45 @@ For every source type the lists accept, see **[Restrict what users can install](
 
 ### Manual marketplaces
 
-To update a plugin, upload a new ZIP file with the same plugin name. The new version overwrites the existing one automatically. Plugin names are the unique identifier, so `legal` will always replace `legal`.
+To update a plugin, upload a new ZIP file with the same plugin name. It's saved as a new version. Members get it automatically, unless it hasn't passed your organization's security scan or someone already chose a specific version. Plugin names are the unique identifier, so uploading `legal` always updates `legal`.
+
+**Important:** Uploading a new version doesn't delete the earlier ones. Members who can see the plugin can still open them and read their files. To take something out of every version, see **[Remove a file or sensitive information from all versions](#h_2526c8c07a)**.
+
+To change which version members get, open the plugin's version history and select "Revert to this version" or "Make this the current version." Neither one deletes anything, and you can't delete a single version. After you revert, members stay on the earlier version until you make another one current, even if you upload a new version.
 
 To remove a plugin, delete it from your marketplace in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** under the “Inventory” tab.
 
 ### GitHub-synced marketplaces
 
-Push your changes to the connected repository, then go to **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** and click the “Marketplaces” tab, find your marketplace, and click "Update" to trigger a sync. Each sync replaces all plugins with the current state of the repo. If an owner has enabled "Sync automatically" for the marketplace, a sync also runs whenever a pull request with a plugin version bump is merged to the repository's default branch.
+Push your changes to the connected repository, then go to **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** and click the “Marketplaces” tab, find your marketplace, and click "Update" to trigger a sync. Each sync updates the plugins to match the current state of the repo. A changed plugin is saved as a new version, and earlier versions stay in its version history. If an owner has enabled "Sync automatically" for the marketplace, a sync also runs whenever a pull request with a plugin version bump is merged to the repository's default branch.
 
 For GitLab-synced marketplaces, see **[Set up a GitLab-synced marketplace](#h_6be3dfbfbc)**.
 
-To remove a plugin, delete it from the repository and trigger a sync.
+To remove a plugin, remove its entry from `marketplace.json` and trigger a sync. If it's the only plugin in the marketplace, the sync removes nothing. See **[Remove a file or sensitive information from all versions](#h_2526c8c07a)**.
+
+### Remove a file or sensitive information from all versions
+
+Uploading a fix or reverting doesn't remove a file, because every version is kept. To remove it, delete the plugin and add it again. If it contained a password or key, change that first, since people may already have a copy.
+
+To replace a plugin in a manual marketplace:
+
+1.  In **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)**, delete the plugin from the "Inventory" tab.
+
+2.  Upload the fixed plugin.
+
+3.  Set its access again. Until you do, it uses the marketplace's default access.
+
+To replace a plugin in a synced marketplace:
+
+1.  Remove the plugin's entry from `marketplace.json` and sync.
+
+2.  Check that it's gone from the "Inventory" tab.
+
+3.  Add the fixed plugin back and sync again.
+
+If it's the only plugin in the marketplace, select "Delete source" instead, then connect the fixed repository and set access again.
+
+If you can't delete it yet, set it to "Not available" for everyone, including groups with their own setting. This hides it from members but doesn't delete anything.
 
 ------------------------------------------------------------------------
 

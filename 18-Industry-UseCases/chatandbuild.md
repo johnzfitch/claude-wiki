@@ -2,7 +2,7 @@
 title: "ChatAndBuild Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/chatandbuild"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:02Z"
+fetched_at: "2026-12-05T06:21:04Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -71,21 +71,6 @@ The economic potential is significant. With 140,000 users who could sell AI agen
 ChatAndBuild’s vision extends far beyond current achievements. The company is developing a Language-Optimized AI Development Suite that will help developers automatically optimize their prompts and agent training across languages to maximize capability per token.
 
 “Linguistic diversity is becoming a competitive advantage, challenging English dominance in AI,” Buchanan explained. “We’re creating cognitive derivatives—financial instruments based on agent performance. Imagine AI agent futures markets, or insurance products for cognitive assets.” As ChatAndBuild scales to millions of NFAs, they’re pushing Claude’s capabilities in novel directions: persistent learning, cross-agent collaboration, and complex reasoning chains.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

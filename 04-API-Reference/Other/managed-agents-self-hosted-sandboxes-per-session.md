@@ -2,7 +2,7 @@
 title: "Run one sandbox per session - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-27T06:22:31Z"
+fetched_at: "2026-12-05T06:20:19Z"
 tags: ["api", "sdk"]
 ---
 
@@ -69,8 +69,11 @@ The chart runs on GKE, Amazon EKS, and other clusters. Set up the following befo
 
 - **In the cluster:** The [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) controller (on GKE, the Agent Sandbox add-on), nodes that run gVisor, and a network plugin that enforces NetworkPolicy.
 - **In your own namespace:** Restricted Pod Security Standard labels, a Secret with the environment ID and [environment key](managed-agents-self-hosted-sandboxes.md#run-your-first-session), and the dispatcher’s TLS certificate.
+- **On GKE:** GKE 1.35, or 1.36.3-gke.1767000 or a later 1.36 version, and a [maintenance exclusion](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/maintenance-windows-and-exclusions#configuring_a_maintenance_exclusion) that blocks minor version upgrades.
 
 The [install guide on GitHub](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md) has the setup steps for each kind of cluster. It also covers upgrades and key rotation.
+
+On GKE, sandboxes can fail after an automatic upgrade to the next minor version. The exclusion lasts at most until the end of support for the cluster’s minor version. Before it ends, upgrade the cluster yourself with the steps in [Upgrading a GKE cluster](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#upgrading-a-gke-cluster) in the install guide.
 
 Save your settings as `cma-values.yaml`. The install fails without the three settings in this file:
 
@@ -82,6 +85,7 @@ cma-values.yaml
 
 ```python
 platform: gke             # or eks, or generic for any other cluster
+# A GKE cluster on Cloud DNS or with NodeLocal DNSCache also needs a gke setting.
 egress:
   # The chart already blocks the private ranges. List your other addresses
   # that sandboxes must not reach.
@@ -91,14 +95,20 @@ egress:
     public: true          # the Claude API has a public address
 ```
 
-The install guide lists the settings that depend on your cluster, such as `gke.dns` on GKE Autopilot. It also says when `egress.clusterIsPrivate: true` takes the place of `egress.clusterCIDRs`.
+On GKE, your cluster’s DNS setup determines whether the file also needs a top-level `gke` setting. Autopilot clusters need one, and so do new Standard clusters by default. On a new Standard cluster with the default setup, the install succeeds without it, but sandboxes can’t resolve hostnames.
+
+- **Cloud DNS for GKE, with or without NodeLocal DNSCache:** `gke: {dns: cloudDns}`. Autopilot clusters use Cloud DNS. For a Standard cluster, the **DNS provider** field on the cluster’s page in the Google Cloud console shows the provider.
+- **kube-dns with [NodeLocal DNSCache](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nodelocal-dns-cache):** `gke: {dns: nodeLocalCache, kubeDnsUpstreamIP: <address>}`. To print the address, run `kubectl -n kube-system get svc kube-dns-upstream -o jsonpath='{.spec.clusterIP}'`. New Standard clusters have this setup by default. A kube-dns cluster runs the cache if `kubectl -n kube-system get pods` lists `node-local-dns` pods.
+- **kube-dns without the cache:** No `gke` setting is necessary.
+
+The install guide lists the other settings that depend on your cluster. It also says when `egress.clusterIsPrivate: true` takes the place of `egress.clusterCIDRs`.
 
 Then, install the chart:
 
 ```python
 helm install cma \
   oci://us-docker.pkg.dev/anthropic-public-registry/sandboxes/charts/cma-sandboxes \
-  --version 0.1.0 \
+  --version 0.1.1 \
   --namespace cma \
   -f cma-values.yaml \
   --wait
@@ -142,7 +152,7 @@ A poller on the host claims work and calls your script once for each work item. 
 
     ``` shiki
     FROM your-base-image
-    ARG ANT_VERSION=2.14.0
+    ARG ANT_VERSION=2.16.0
     ARG TARGETARCH
     RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
         curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \
@@ -170,14 +180,16 @@ A poller on the host claims work and calls your script once for each work item. 
     export ANTHROPIC_WORK_SECRET
     mkdir -p "/host/outputs/$ANTHROPIC_SESSION_ID"
     exec docker run --rm \
-      -e ANTHROPIC_SESSION_ID -e ANTHROPIC_ENVIRONMENT_KEY \
-      -e ANTHROPIC_WORK_ID -e ANTHROPIC_ENVIRONMENT_ID -e ANTHROPIC_BASE_URL \
+      -e ANTHROPIC_SESSION_ID -e ANTHROPIC_WORK_ID \
+      -e ANTHROPIC_ENVIRONMENT_ID -e ANTHROPIC_BASE_URL \
       -e ANTHROPIC_WORK_SECRET \
       -v "/host/outputs/$ANTHROPIC_SESSION_ID":/workspace \
       your-image
     ```
 
     The poller sets `ANTHROPIC_WORK_ID`, `ANTHROPIC_ENVIRONMENT_ID`, `ANTHROPIC_SESSION_ID`, and `ANTHROPIC_ENVIRONMENT_KEY`. `ANTHROPIC_BASE_URL` reaches the script only if you set it on the poller’s host. The script reads `ANTHROPIC_WORK_SECRET` from the work item’s JSON on standard input. See [Environment variables](managed-agents-self-hosted-sandboxes-reference.md#environment-variables).
+
+    The script leaves the environment key on the host, and the worker in the sandbox authenticates with the [work item’s secret](#forward-the-work-items-secret). If you replace `docker run`, pass only the five variables that it names with `-e`, not the script’s whole environment.
 
     `/host/outputs` is a host directory you choose. Mounting it at `/workspace` lets you retrieve the session’s deliverables after the sandbox exits. The mount also picks up the downloaded `skills/` tree and any intermediate files.
 
@@ -193,7 +205,7 @@ A poller on the host claims work and calls your script once for each work item. 
 
 ## Forward the work item’s secret
 
-Each claimed work item can carry a `secret` that Anthropic issues for that session. The worker that runs the session needs it to mount [memory stores](managed-agents-self-hosted-sandboxes-memory.md).
+Each claimed work item can carry a `secret` that Anthropic issues for that session. When it does, the worker that runs the session authenticates with the secret. The worker also needs it to mount [memory stores](managed-agents-self-hosted-sandboxes-memory.md).
 
 A worker that claims and runs sessions in one process passes the secret along itself. `EnvironmentWorker` with `run()` is one such worker, and `ant beta:worker poll` without `--on-work` is another. When your own code sits between the claim and the worker, you forward the secret:
 
@@ -202,7 +214,21 @@ A worker that claims and runs sessions in one process passes the secret along it
 | `ant beta:worker poll --on-work` | The `secret` field of the work item JSON on your script’s standard input | `ANTHROPIC_WORK_SECRET` in the sandbox’s environment |
 | The Python, TypeScript, or Go SDK’s `work.poller()` | The `secret` field of each claimed work item | `ANTHROPIC_WORK_SECRET` in the sandbox’s environment or the `work_secret` argument to `handle_item()` |
 
-Pass the secret only into the sandbox that serves that session, and never log it. See [Security model](managed-agents-self-hosted-sandboxes-security.md) for how it relates to the environment key.
+The agent’s commands can read the worker’s environment variables, so limit what you pass into the sandbox:
+
+- **The secret:** Pass it only into the sandbox that serves that session, and never log it.
+- **The environment key:** Keep it out of the sandbox. It gives access to every session in the environment.
+
+See [Security model](managed-agents-self-hosted-sandboxes-security.md) for how the two credentials relate.
+
+To run on the secret alone, the worker in the sandbox needs one of these versions or later:
+
+- `ant` CLI 1.32.0 (1.33.0 to use memory stores)
+- Python SDK 1.5.0
+- TypeScript SDK 0.125.0
+- Go SDK 1.72.0
+
+A worker that has no usable secret and no environment key exits with an error and runs no tool calls. An older worker exits the same way. The error names the environment key, but don’t add the key. Check the worker’s version, and check that the secret reaches the sandbox.
 
 ## Launch sandboxes from the SDK poller
 
@@ -239,7 +265,6 @@ from anthropic.types.beta.environments import BetaSelfHostedWork
 
 SANDBOX_ENV = (
     "ANTHROPIC_ENVIRONMENT_ID",
-    "ANTHROPIC_ENVIRONMENT_KEY",
     "ANTHROPIC_WORK_ID",
     "ANTHROPIC_SESSION_ID",
     "ANTHROPIC_WORK_SECRET",
@@ -249,9 +274,9 @@ SANDBOX_ENV = (
 
 async def launch_container(work: BetaSelfHostedWork) -> None:
     print(f"claimed session {work.data.id}")
-    # Replace `docker run` with your own sandbox launcher. Forward the environment
-    # key (never your API key) and the work item's per-session secret: the worker
-    # inside needs the secret to mount the session's memory stores.
+    # Replace `docker run` with your own sandbox launcher. Forward the work item's
+    # secret, never the environment key or your API key. The worker inside
+    # authenticates with the secret.
     env = os.environ | {
         "ANTHROPIC_WORK_ID": work.id,
         "ANTHROPIC_SESSION_ID": work.data.id,
@@ -281,7 +306,7 @@ asyncio.run(main())
 
 ## Run the SDK worker inside the sandbox
 
-Replace the `ant beta:worker run` entrypoint with an SDK entrypoint when the sandbox must [serve custom tools](managed-agents-self-hosted-sandboxes-custom-tools.md) or use [non-default memory sync settings](managed-agents-self-hosted-sandboxes-memory.md#configure-sync). The entrypoint constructs `EnvironmentWorker` and calls `handle_item()`, which reads the same `ANTHROPIC_*` variables that the spawn script forwards.
+Replace the `ant beta:worker run` entrypoint with an SDK entrypoint when the sandbox must [serve custom tools](managed-agents-self-hosted-sandboxes-custom-tools.md) or use [non-default memory sync settings](managed-agents-self-hosted-sandboxes-memory.md#configure-sync). The entrypoint constructs `EnvironmentWorker` and calls `handle_item()`, which reads the same `ANTHROPIC_*` variables that the spawn script forwards. The client needs no credential of its own, because the worker authenticates with the [work item’s secret](#forward-the-work-items-secret).
 
 cURL
 
@@ -308,19 +333,16 @@ Python
 ```python
 import asyncio
 import contextlib
-import os
 import signal
 from anthropic import AsyncAnthropic
 from anthropic.lib.environments import EnvironmentWorker
 
 
 async def main() -> None:
-    async with AsyncAnthropic(
-        auth_token=os.environ["ANTHROPIC_ENVIRONMENT_KEY"]
-    ) as client:
+    async with AsyncAnthropic() as client:
         worker = EnvironmentWorker(client, workdir="/workspace")
         # With no arguments, handle_item() reads the ANTHROPIC_* variables the spawn
-        # script forwarded, including ANTHROPIC_WORK_SECRET.
+        # script forwarded. It authenticates with ANTHROPIC_WORK_SECRET.
         task = asyncio.create_task(worker.handle_item())
         # Canceling the task when the container is stopped lets the worker upload
         # changed memory files and remove the store directories before it exits.

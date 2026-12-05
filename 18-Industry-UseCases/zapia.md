@@ -2,7 +2,7 @@
 title: "Zapia Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zapia"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:29Z"
+fetched_at: "2026-12-05T06:21:27Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -87,21 +87,6 @@ The team was impressed by Haiku’s performance. Olloniego noted, “The reasoni
 BrainLogic sees Zapia as the start of AI’s impact on commerce in Latin America. They aim to make Zapia a vital commerce companion for millions in the region by using Claude’s evolving capabilities on Google Cloud. Loeff explains, “AI will help people in remote regions without access to most services but with a cell phone connection. They can talk to a personal AI assistant about their problems and get responses in their own dialect and cultural context.”
 
 Looking ahead, Zapia is poised to play a crucial role in Latin America’s technological advancement. Loeff concludes, “It will empower local artisans in remote villages and ambitious digital entrepreneurs alike. AI has the potential to democratize high-quality services across Latin America, regardless of location or economic status. It’s a tool that helps everyone.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

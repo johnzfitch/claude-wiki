@@ -2,7 +2,7 @@
 title: "NP-Hardness of Approximating the Closest Vector Problem"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/e2cdf9dad157f298842a1224779ac0a8999e1da5.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:50Z"
+fetched_at: "2026-12-05T06:21:12Z"
 tags: ["news-research"]
 ---
 

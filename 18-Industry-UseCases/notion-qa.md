@@ -2,7 +2,7 @@
 title: "Notion Q&A | Claude Managed Agents | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/notion-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:17Z"
+fetched_at: "2026-12-05T06:21:16Z"
 tags: ["agents", "case-studies", "skills"]
 ---
 
@@ -105,21 +105,6 @@ A lot of these skills are basically auto-maintained. Once there’s a merged pul
 **Liu:** The interface is becoming more about human beings reviewing the work of agents. We are the translation layer to agents. We’ll keep the same primitives around the page and the database, but we’re going to build a lot more around version control and humans in the loop.
 
 The question becomes: how can humans become the reviewers of agentic work rather than directly the doers? I think that paradigm applies to a lot of AI.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

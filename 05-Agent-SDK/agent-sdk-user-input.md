@@ -2,8 +2,8 @@
 title: "Handle approvals and user input - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/user-input"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-03T06:29:45Z"
-last_modified: "Thu, 03 Dec 2026 06:22:59 GMT"
+fetched_at: "2026-12-05T06:19:57Z"
+last_modified: "Sat, 05 Dec 2026 05:19:23 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -289,6 +289,9 @@ TypeScript
 
 ```python
 async def can_use_tool(tool_name, input_data, context):
+    if not await ask_user(f"Allow {tool_name}?"):
+        return PermissionResultDeny(message="User declined")
+
     if tool_name == "Bash":
         # User approved, but scope all commands to sandbox
         sandboxed_input = {**input_data}
@@ -301,6 +304,10 @@ async def can_use_tool(tool_name, input_data, context):
 
 ```python
 canUseTool: async (toolName, input) => {
+  if (!(await askUser(`Allow ${toolName}?`))) {
+    return { behavior: "deny", message: "User declined" };
+  }
+
   if (toolName === "Bash") {
     // User approved, but scope all commands to sandbox
     const sandboxedInput = {
@@ -393,23 +400,28 @@ TypeScript
 
 ```python
 async def can_use_tool(tool_name, input_data, context):
-    if tool_name == "Bash" and "rm" in input_data.get("command", ""):
+    if tool_name == "Bash" and input_data.get("command", "").startswith("rm "):
         # User doesn't want to delete, suggest archiving instead
         return PermissionResultDeny(
             message="User doesn't want to delete files. They asked if you could compress them into an archive instead."
         )
+    if not await ask_user(f"Allow {tool_name}?"):
+        return PermissionResultDeny(message="User declined")
     return PermissionResultAllow(updated_input=input_data)
 ```
 
 ```python
 canUseTool: async (toolName, input) => {
-  if (toolName === "Bash" && input.command.includes("rm")) {
+  if (toolName === "Bash" && (input.command as string).startsWith("rm ")) {
     // User doesn't want to delete, suggest archiving instead
     return {
       behavior: "deny",
       message:
         "User doesn't want to delete files. They asked if you could compress them into an archive instead."
     };
+  }
+  if (!(await askUser(`Allow ${toolName}?`))) {
+    return { behavior: "deny", message: "User declined" };
   }
   return { behavior: "allow", updatedInput: input };
 };

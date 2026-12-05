@@ -2,7 +2,7 @@
 title: "Claude Fable models on your plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-04T06:22:20Z"
+fetched_at: "2026-12-05T06:20:02Z"
 tags: ["billing"]
 ---
 
@@ -15,7 +15,7 @@ Fable 5 models all work the same way on your plan. On Max plans, Ultra plans, pr
 
 Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5 are available on all paid plans (Pro, Max, Ultra, Team, and Enterprise).
 
-**Note:** For a limited time after the Fable 5.2 launch, subscribers on eligible paid plans get extra Fable usage. Learn more about the **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
+**Note:** For a limited time after the Fable 5.2 launch, subscribers on eligible paid plans get extra Fable usage. Learn more about the **[Claude Fable 5.2 launch offers](../15-Claude-AI-Features/claude-fable-5-2-launch-offers-claude-help-center.md)**.
 
 ## How Fable models work on each plan
 

@@ -2,11 +2,13 @@
 title: "How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:14Z"
+fetched_at: "2026-12-05T06:20:34Z"
 tags: ["agents", "claude-ai"]
 ---
 
 # How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?
+
+November 4, 2026
 
 
 Some Claude products, including **[Claude Duet](product-claude-duet.md)**, can use a browser hosted by Anthropic to complete tasks at a user's direction. This is known as agentic browser use. This article explains how website owners can identify traffic from this type of agentic browser use and choose whether to allow it.

@@ -2,8 +2,8 @@
 title: "Manage Claude Code plugins for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/org"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:30:09Z"
-last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
+fetched_at: "2026-12-05T06:19:39Z"
+last_modified: "Sat, 05 Dec 2026 04:49:03 GMT"
 tags: ["claude-code", "containers", "plugins"]
 ---
 
@@ -190,7 +190,7 @@ The managed `strictKnownMarketplaces` allowlist and `blockedMarketplaces` blockl
 
 Where the two lists are enforced depends on where you set them:
 
-- **The claude.ai admin console**: Claude Code enforces both lists in the sessions that [read server-managed settings](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies). claude.ai checks them when anyone in your organization adds a marketplace from a git repository on claude.ai, or from the Desktop app’s **Customize** or **Plugins** page outside the Code tab. That covers a marketplace a member adds for their own account and one added for the whole organization under [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces). claude.ai refuses a repository that the allowlist doesn’t admit or that the blocklist names. It doesn’t re-check a marketplace that was added in either place before you set the lists, and it doesn’t check uploaded plugins.
+- **The claude.ai admin console**: Claude Code enforces both lists in the sessions that [read server-managed settings](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies). claude.ai checks them when anyone in your organization adds a marketplace from a git repository on claude.ai, or from the Desktop app’s **Customize** or **Plugins** page outside the Code tab. That covers a marketplace a member adds for their own account and one added for the whole organization. claude.ai refuses a repository that the allowlist doesn’t allow or that the blocklist names. It doesn’t re-check a marketplace that was added in either place before you set the lists, and it doesn’t check uploaded plugins.
 - **A managed settings file, OS-level policy, or other managed source**: Claude Code enforces both lists where it reads that source. claude.ai doesn’t read it.
 
 While any allowlist is set, or a blocklist names any source other than [`skills-dir`](#blocklist-with-blockedmarketplaces), a plugin whose marketplace Claude Code can’t find doesn’t load. `/plugin` shows the policy error for it rather than a not-found error. The common case is a stale `enabledPlugins` entry for a marketplace nobody registered.

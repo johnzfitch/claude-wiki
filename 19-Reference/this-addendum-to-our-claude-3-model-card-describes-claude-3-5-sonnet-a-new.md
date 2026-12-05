@@ -1,8 +1,8 @@
 ---
 title: "This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new…"
-source_url: "https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf"
+source_url: "https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:51Z"
+fetched_at: "2026-12-05T06:21:08Z"
 tags: ["news-research"]
 ---
 

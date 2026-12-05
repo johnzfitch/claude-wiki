@@ -2,7 +2,7 @@
 title: "Getting started with Claude for nonprofits · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12893767-getting-started-with-claude-for-nonprofits"
 category: "01-Getting-Started"
-fetched_at: "2026-12-04T06:21:52Z"
+fetched_at: "2026-12-05T06:20:21Z"
 tags: ["connectors", "getting-started"]
 ---
 
@@ -61,6 +61,10 @@ Government agencies, political campaigns, higher education institutions, and hea
 #### How does validation work?
 
 We partner with [Goodstack(opens in new tab)](https://validate.poweredbypercent.com/anthropic) for nonprofit verification. Team plan validation takes 2–3 minutes. If you have issues with verification, [contact Goodstack(opens in new tab)](https://help.goodstack.org/).
+
+#### Does my approval expire?
+
+It can. If you don't yet have a Claude account with the email address you used for verification, create one within 30 days of your approval, or you'll need to [apply again(opens in new tab)](https://validate.poweredbypercent.com/anthropic). Teams already on nonprofit pricing aren't affected.
 
 #### How long does the discount last?
 

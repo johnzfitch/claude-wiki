@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-04T06:21:24Z"
-last_modified: "Fri, 04 Dec 2026 04:44:55 GMT"
+fetched_at: "2026-12-05T06:20:09Z"
+last_modified: "Sat, 05 Dec 2026 04:49:02 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -123,7 +123,7 @@ The Bash sandbox and auto mode work independently and combine, with the exceptio
 When you start a new session in a terminal, Claude Code takes the permission mode from the first of these that applies:
 
 1.  The `--permission-mode` flag, or `--dangerously-skip-permissions`
-2.  `permissions.defaultMode` in a [settings file](settings.md#where-settings-live) If you set `"auto"` in `.claude/settings.json` or `.claude/settings.local.json`, the value doesn’t take effect, and Claude Code then uses the built-in default rather than a `defaultMode` from `~/.claude/settings.json`. If you set `"bypassPermissions"` in those two files, it doesn’t take effect either, and the session starts in Manual mode. The other values apply from any settings file.
+2.  `permissions.defaultMode` in a [settings file](settings.md#where-settings-live) If you set `"auto"` or `"bypassPermissions"` in `.claude/settings.json` or `.claude/settings.local.json`, the value [doesn’t take effect](settings-reference.md#permissions-defaultmode). If you set `"bypassPermissions"` in one of those files and no other settings file sets `defaultMode`, the session starts in Manual mode.
 3.  The built-in default
 
 Conversations the VS Code extension starts follow the extension’s own list in [Switch permission modes](#switch-permission-modes). For the permission mode Claude Code starts a resumed session in, see [permission mode on resume](sessions.md#permission-mode-on-resume). The built-in `auto` default requires Claude Code v2.1.228 or later on macOS, Linux, and WSL, and v2.1.233 or later on native Windows. On earlier versions, the built-in default is Manual. The built-in default depends on how you run Claude Code. The first row that matches your session applies. The table covers sessions you start in a terminal or through the VS Code extension; for the desktop app and claude.ai, see the Desktop and Web tabs in [Switch permission modes](#switch-permission-modes).
@@ -338,7 +338,7 @@ Auto mode is available only when your account meets all of these requirements:
 
   Older models, including Sonnet 4.5, Opus 4.5, Haiku 4.5, and claude-3 models, are not supported on any provider.
 
-If Claude Code reports auto mode as unavailable, first check these requirements and whether any settings file sets [`disableAutoMode`](settings-reference.md#disableautomode). Anthropic may also have turned auto mode off server-side, or the server may have rejected auto mode for your account. A session that received either answer keeps auto mode off until the session ends, so start a new session later. A separate message that names a model and says auto mode “cannot determine the safety” of an action means a classifier request failed. That failure is usually transient, but on Amazon Bedrock it can repeat until your account can invoke the named model. See the [error reference](errors.md#auto-mode-cannot-determine-the-safety-of-an-action) for the causes and what to do. If you set `defaultMode: "auto"` in [settings](settings-reference.md#all-settings) and a terminal session starts in Manual mode with no error, the setting is likely in `.claude/settings.json` or `.claude/settings.local.json`. `auto` doesn’t take effect from those files. Move it to `~/.claude/settings.json`. For a conversation the VS Code extension started, check the extension’s own list in [Switch permission modes](#switch-permission-modes) instead.
+If Claude Code reports auto mode as unavailable, first check these requirements and whether any settings file sets [`disableAutoMode`](settings-reference.md#disableautomode). Anthropic may also have turned auto mode off server-side, or the server may have rejected auto mode for your account. A session that received either answer keeps auto mode off until the session ends, so start a new session later. A separate message that names a model and says auto mode “cannot determine the safety” of an action means a classifier request failed. That failure is usually transient, but on Amazon Bedrock it can repeat until your account can invoke the named model. See the [error reference](errors.md#auto-mode-cannot-determine-the-safety-of-an-action) for the causes and what to do.
 
 ### [](#enable-auto-mode-on-bedrock-agent-platform-or-foundry)Auto mode on Bedrock, Agent Platform, or Foundry
 
@@ -685,7 +685,7 @@ In a session started with [`--restricted`](cli-reference.md#cli-flags), which re
 - For the project’s `.claude/` folder: **Yes, and allow Claude to edit files in this project’s .claude folder for this session**
 - For `~/.claude/`: **Yes, and allow Claude to edit files in its ~/.claude folder for this session**
 
-Protected directories:
+Protected directories include the following:
 
 - `.git`
 - `.config/git`
@@ -705,7 +705,7 @@ Protected directories:
 - A directory you loaded with [`--plugin-dir`](../08-Plugins-Skills/plugins-mods-create.md#change-a-mod-with-claude), because Claude Code reloads and runs a mod’s code from it when a file changes
 - `~/.claude/dev-mods/`, or `dev-mods/` in the directory [`CLAUDE_CONFIG_DIR`](env-vars.md) points to, where Claude saves the [mods it writes for you](../08-Plugins-Skills/plugins-mods-create.md#ask-claude-for-a-mod)
 
-Protected files:
+Protected files include the following:
 
 - `.gitconfig`, `.gitmodules`
 - `.bashrc`, `.bash_profile`, `.bash_login`, `.bash_aliases`, `.bash_logout`, `.zshrc`, `.zprofile`, `.zshenv`, `.zlogin`, `.zlogout`, `.profile`, `.envrc`

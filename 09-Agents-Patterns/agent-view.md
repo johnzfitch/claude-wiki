@@ -2,8 +2,8 @@
 title: "Manage multiple agents with agent view - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-view"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-03T06:29:56Z"
-last_modified: "Thu, 03 Dec 2026 06:23:01 GMT"
+fetched_at: "2026-12-05T06:19:28Z"
+last_modified: "Sat, 05 Dec 2026 04:49:05 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -638,10 +638,10 @@ Claude Code forwards a gateway in front of a cloud provider. If the shell you di
 
 For a session you dispatch from an agent view opened with `←`, Claude Code takes the permission mode from the first of these that applies:
 
-1.  The target directory’s [`permissions.defaultMode`](../02-Claude-Code-CLI/settings-reference.md#permissions-defaultmode). `auto` and `bypassPermissions` [take effect only from managed settings, a `--settings` file, or `~/.claude/settings.json`](../02-Claude-Code-CLI/settings-reference.md#permissions-defaultmode). Claude Code refuses a `defaultMode` from the project’s `.claude/settings.json` or `.claude/settings.local.json` that selects a more permissive mode than the session you came from was in.
+1.  The target directory’s [`permissions.defaultMode`](../02-Claude-Code-CLI/settings-reference.md#permissions-defaultmode). `auto` and `bypassPermissions` [take effect only from managed settings, a `--settings` file, or `~/.claude/settings.json`](../02-Claude-Code-CLI/settings-reference.md#permissions-defaultmode). Claude Code refuses a `defaultMode` from the project’s `.claude/settings.json` or `.claude/settings.local.json` that selects a more permissive mode than the session you came from was in. For example, if you dispatch from a plan-mode session into a directory whose `.claude/settings.json` sets `defaultMode` to `acceptEdits`, the new session starts in plan mode. If you move that `defaultMode` to `~/.claude/settings.json`, the new session starts in `acceptEdits` mode.
 2.  The permission mode of the session you came from. If that session was in `bypassPermissions` mode, the new session can start in Manual mode instead, with the notice `Bypass permissions was requested at launch and ignored`. That happens when your acceptance of the bypass disclaimer is only in `.claude/settings.local.json` or a `--settings` file. Continue in Manual mode, or [add that acceptance to `~/.claude/settings.json`](../02-Claude-Code-CLI/permission-modes.md#bypass-permissions-ignored-in-a-background-session).
 
-When Claude Code refuses a source’s mode as too permissive, the next source in the list decides. For example, if you dispatch from a plan-mode session into a directory whose checked-in settings ask for `acceptEdits`, the new session starts in plan mode. If you move that `defaultMode` to `~/.claude/settings.json`, it applies regardless of the permission mode of the session you came from. Permissiveness runs plan, then Manual and `dontAsk`, then `acceptEdits` and auto, which each count as more permissive than the other, then `bypassPermissions`.
+Permissiveness runs plan, then Manual and `dontAsk`, then `acceptEdits` and auto, which each count as more permissive than the other, then `bypassPermissions`.
 
 #### [](#dispatch-defaults)Dispatch defaults
 
@@ -878,7 +878,7 @@ On macOS, the background session host runs as its own process and requests acces
 
 ### [](#background-sessions-can’t-reach-local-network-hosts-on-macos)Background sessions can’t reach local-network hosts on macOS
 
-On macOS 15 and later, the system blocks a process from reaching devices on your local network until you grant Local Network permission, so a command targeting a LAN address can fail with `connect: no route to host` in a background session even though it works in a foreground terminal. The first command in a background session that connects to a local-network address triggers the macOS Local Network permission prompt for Claude Code. Grant it once and those commands reach LAN hosts the same way they do in a foreground terminal.
+On macOS 15 and later, a command that works in your terminal can fail with `connect: no route to host` in a background session that lacks Local Network permission. If macOS asks for permission to find devices on local networks, click **Allow**, then have that session run the command again.
 
 ### [](#a-session-is-slow-to-respond-after-attaching)A session is slow to respond after attaching
 

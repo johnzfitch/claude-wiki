@@ -2,7 +2,7 @@
 title: "OpusClip Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/opusclip"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:22:55Z"
+fetched_at: "2026-12-05T06:21:40Z"
 tags: ["case-studies", "claude-code", "cli"]
 ---
 

@@ -2,7 +2,7 @@
 title: "PwC Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pwc-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:22:57Z"
+fetched_at: "2026-12-05T06:21:42Z"
 tags: ["case-studies", "claude-code"]
 ---
 

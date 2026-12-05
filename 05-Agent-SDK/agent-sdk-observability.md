@@ -2,8 +2,8 @@
 title: "Observability with OpenTelemetry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/observability"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-04T06:21:32Z"
-last_modified: "Fri, 04 Dec 2026 04:41:04 GMT"
+fetched_at: "2026-12-05T06:19:57Z"
+last_modified: "Sat, 05 Dec 2026 06:19:07 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -81,7 +81,7 @@ OTEL_ENV = {
     "OTEL_LOGS_EXPORTER": "otlp",
     # Standard OTLP transport configuration.
     "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
-    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://collector.example.com:4318",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "https://collector.example.com:4318",
     "OTEL_EXPORTER_OTLP_HEADERS": "Authorization=Bearer your-token",
 }
 
@@ -110,7 +110,7 @@ const otelEnv = {
   OTEL_LOGS_EXPORTER: "otlp",
   // Standard OTLP transport configuration.
   OTEL_EXPORTER_OTLP_PROTOCOL: "http/protobuf",
-  OTEL_EXPORTER_OTLP_ENDPOINT: "http://collector.example.com:4318",
+  OTEL_EXPORTER_OTLP_ENDPOINT: "https://collector.example.com:4318",
   OTEL_EXPORTER_OTLP_HEADERS: "Authorization=Bearer your-token",
 };
 

@@ -2,7 +2,7 @@
 title: "Aura Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/aura"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:22:59Z"
+fetched_at: "2026-12-05T06:21:01Z"
 tags: ["api", "bedrock", "case-studies"]
 ---
 
@@ -82,21 +82,6 @@ For Aura’s engineering team, Claude eliminated the need for Ωfour to five eng
 Aura aims to revolutionize how organizations access Organizational Decision Intelligence. Lotfi said, “We want to automate these reports and ensure people can access insights as quickly as opening their email, rather than building reports from scratch.”
 
 They’re already expanding their impact, launching APIs with major high-frequency trading hedge funds and developing new sentiment analysis capabilities. By combining their deep understanding of workforce dynamics with Claude’s capabilities in Amazon Bedrock, Aura continues to transform how organizations understand and act on Organizational Decision Intelligence.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

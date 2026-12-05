@@ -2,7 +2,7 @@
 title: "With this release, we made several changes to how we sample and classify"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:46Z"
+fetched_at: "2026-12-05T06:20:52Z"
 tags: ["news-research"]
 ---
 

@@ -2,11 +2,13 @@
 title: "Move from standalone Claude Design to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:06Z"
+fetched_at: "2026-12-05T06:20:39Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Move from standalone Claude Design to Claude
+
+Updated today
 
 
 Claude Design now lives in Claude. The standalone Claude Design site (claude.ai/design) will close on December 14, 2026, and you can still access it until that date. This article explains what's changing and when, how to move your design systems today, and what happens to your projects.
@@ -55,9 +57,9 @@ When you move a design system, the original stays in the standalone version. You
 
 ### Start the move
 
-1.  Open the **Artifacts** page in Claude.
+1.  Open the **Artifacts** page in Claude. If you see **Library** instead, open it.
 
-2.  Click "Move team design systems" in the "Claude Design lives here now" banner. If you've closed the banner, choose it from the Claude Design menu. To open the menu, click the "…" button on the Design tile under "Make something new." If there's no Design tile, click the "…" button at the top right of the page.
+2.  Click "Move team design systems" in the "Claude Design lives here now" banner. If you've closed the banner, choose it from the Claude Design menu. To open the menu, click the "…" button on the Design tile under "Make something new." If there's no Design tile, click the "…" button at the top right of the page. In **Library**, if there's no Design tile, click the filter icon and select "Claude Design."
 
 3.  Click "Move" to confirm. On individual plans, there's no confirmation step, and the move starts right away.
 

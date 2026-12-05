@@ -2,7 +2,7 @@
 title: "Today’s innovative businesses need two things to stay ahead:"
 source_url: "https://www-cdn.anthropic.com/38a1fb9db81446402a70bc45d104327aab12f3fe.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:42Z"
+fetched_at: "2026-12-05T06:20:45Z"
 tags: ["news-research"]
 ---
 

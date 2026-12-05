@@ -2,8 +2,8 @@
 title: "Platforms and integrations - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/platforms"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-01T06:25:32Z"
-last_modified: "Tue, 01 Dec 2026 04:42:28 GMT"
+fetched_at: "2026-12-05T06:20:01Z"
+last_modified: "Sat, 05 Dec 2026 04:49:20 GMT"
 tags: ["claude-code"]
 ---
 
@@ -38,7 +38,7 @@ Choose a platform based on how you like to work and where your project lives.
 | Platform | Best for | What you get |
 |:---|:---|:---|
 | [CLI](../01-Getting-Started/quickstart.md) | Terminal workflows, scripting, remote servers | Full feature set, [Agent SDK](headless.md), [computer use](computer-use.md) on macOS with a [supported plan](feature-availability.md#availability-by-subscription-plan), third-party providers |
-| [Desktop](../16-Mobile-Desktop/desktop.md) | Visual review, parallel sessions, managed setup | Diff viewer, app preview, [computer use](../16-Mobile-Desktop/desktop.md#let-claude-use-your-computer) on Pro, Max, and Ultra |
+| [Desktop](../16-Mobile-Desktop/desktop.md) | Visual review, parallel sessions, managed setup | Diff viewer, app preview, [computer use](../16-Mobile-Desktop/desktop.md#let-claude-use-your-computer) with a supported plan |
 | [VS Code](../03-IDE-Integrations/vs-code.md) | Working inside VS Code without switching to a terminal | Inline diffs, integrated terminal, file context |
 | [JetBrains](../03-IDE-Integrations/jetbrains.md) | Working inside IntelliJ, PyCharm, WebStorm, or other JetBrains IDEs | Diff viewer, selection sharing, terminal session |
 | [Web](claude-code-on-the-web.md) | Long-running tasks that don’t need much steering, or work that should continue when you’re offline | Cloud, Anthropic-managed by default; continues after you disconnect |

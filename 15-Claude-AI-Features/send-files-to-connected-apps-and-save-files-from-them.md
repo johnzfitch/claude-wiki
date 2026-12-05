@@ -2,13 +2,11 @@
 title: "Send files to connected apps and save files from them | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:28Z"
+fetched_at: "2026-12-05T06:20:09Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Send files to connected apps and save files from them
-
-Updated today
 
 
 Claude can send a file to an app you've connected, and it can save a file that the app offers. For example, Claude can upload a presentation it just made to your cloud storage, or pull in a contract so you can review it together. This article explains where file transfers work, how to use them, and how your files are handled.

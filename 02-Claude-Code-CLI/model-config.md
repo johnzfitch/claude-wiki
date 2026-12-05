@@ -2,8 +2,8 @@
 title: "Model configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/model-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-04T06:20:40Z"
-last_modified: "Fri, 04 Dec 2026 04:40:59 GMT"
+fetched_at: "2026-12-05T06:19:37Z"
+last_modified: "Sat, 05 Dec 2026 04:49:01 GMT"
 tags: ["claude-code"]
 ---
 
@@ -284,7 +284,7 @@ Every surface enforces the allowlist it receives. Which delivery mechanism reach
 
 #### [](#when-the-allowlist-limits-cowork)When the allowlist limits Cowork
 
-On Team plans, claude.ai applies a non-empty `availableModels` list from your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) to Cowork. On an Enterprise plan, you can’t use the list to limit members’ Cowork sessions or their conversations in the [new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md). claude.ai stopped applying it to them on November 30, 2026. Claude Code outside Cowork still follows the list. To keep a model out of Cowork and those conversations on an Enterprise plan, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models), which sets [organization model restrictions](#organization-model-restrictions). The Models page has no switch for Haiku models or for a model that isn’t generally available. You can’t disable a model there for one product alone, so members lose it in Claude Code and chat as well as Cowork. On a Team plan, members meet the list in Cowork’s picker and in sessions that run remotely:
+On Team plans, claude.ai applies a non-empty `availableModels` list from your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) to Cowork. On an Enterprise plan, you can’t use the list to limit members’ Cowork sessions or their conversations in the [new unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization). claude.ai stopped applying it to them on November 30, 2026. Claude Code outside Cowork still follows the list. To keep a model out of Cowork and those conversations on an Enterprise plan, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models), which sets [organization model restrictions](#organization-model-restrictions). The Models page has no switch for Haiku models or for a model that isn’t generally available. You can’t disable a model there for one product alone, so members lose it in Claude Code and chat as well as Cowork. On a Team plan, members meet the list in Cowork’s picker and in sessions that run remotely:
 
 - **Model picker**: Cowork’s picker normally hides or greys out the models outside the list, wherever the session runs
 - **Remote Cowork sessions**: the server also checks the model a user picks, and rejects one outside the list
@@ -477,7 +477,7 @@ To see the level set for your session after a fallback, run `/effort status`. To
 
 #### [](#check-what-triggered-fallback)Check what triggered fallback
 
-Fallback can trigger on the first request of a session, before you send anything unusual, because the first request carries workspace context such as your CLAUDE.md content and git status. A repository that contains security or biology material can trip the classifier on that context alone. To check whether customizations are the trigger, start a session with `claude --safe-mode`, which disables customizations such as CLAUDE.md, skills, MCP servers, and hooks. Git status and directory names are not customizations and are still included.
+Fallback can trigger on the first request of a session, before you send anything unusual, because the first request carries workspace context such as your CLAUDE.md content and git status. A repository that contains security or biology material can trip the classifier on that context alone. To check whether customizations are the trigger, start a session with `claude --safe-mode`, which [disables your customizations](debug-your-config.md#test-against-a-clean-configuration), such as CLAUDE.md, skills, MCP servers, and hooks. Git status and directory names are still included.
 
 #### [](#ask-before-switching)Ask before switching
 

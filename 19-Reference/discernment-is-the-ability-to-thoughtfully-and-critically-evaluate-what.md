@@ -2,7 +2,7 @@
 title: "Discernment is the ability to thoughtfully and critically evaluate what"
 source_url: "https://www-cdn.anthropic.com/99c028dbb44fcc976b26588d98c676540f2aea38.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:27Z"
+fetched_at: "2026-12-05T06:20:24Z"
 tags: ["news-research"]
 ---
 

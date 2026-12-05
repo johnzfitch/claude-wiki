@@ -1,8 +1,9 @@
 ---
 title: "Intercom Claude Platform (API) case study | Claude by Anthropic"
-source_url: "https://www.anthropic.com/customers/intercom"
+source_url: "https://www.claude.com/customers/intercom"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:22:54Z"
+fetched_at: "2026-12-05T06:21:51Z"
+last_modified: "Sat, 05 Dec 2026 06:16:02 GMT"
 tags: ["api", "case-studies"]
 ---
 

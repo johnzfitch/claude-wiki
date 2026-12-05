@@ -2,7 +2,7 @@
 title: "Cyera Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cyera-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:05Z"
+fetched_at: "2026-12-05T06:21:06Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 
@@ -118,21 +118,6 @@ People are finding it’s not that it was never part of their job, but that they
 **Tustin:** Really make sure that leaders understand that learning these tools requires time, and that time is either going to come from the work bucket or the personal bucket. We want people to be really proficient at using AI, so we have to invest in enablement.
 
 If you’re worried about shadow AI, create a sandbox environment to test in. I don’t think shadow AI is a bad metric. It shows you have innovative employees who see the possibilities in front of them.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

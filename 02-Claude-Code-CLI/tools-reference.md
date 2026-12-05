@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:30:12Z"
-last_modified: "Thu, 03 Dec 2026 06:26:14 GMT"
+fetched_at: "2026-12-05T06:20:17Z"
+last_modified: "Sat, 05 Dec 2026 04:49:00 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -245,7 +245,7 @@ For long-running processes such as dev servers or watch builds, Claude can set `
 
 #### [](#when-a-background-command-stops)When a background command stops
 
-A command that a [foreground subagent](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background) started stops when that subagent’s run ends, whether it finished, failed, or was interrupted. A command that the main conversation or a background subagent started keeps running after a final response, until it exits, is stopped, or reaches its [time limit](#time-limit-for-background-commands). While a command that the main conversation started is still running, a run in non-interactive mode with the `-p` flag [stays open after its result](headless.md#background-tasks-at-exit) until that command exits or reaches its time limit. A command that a background subagent started is stopped when the run exits.
+A command that a [foreground subagent](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background) started stops when that subagent’s run ends, whether it finished, failed, or was interrupted. A command that the main conversation or a background subagent started keeps running after a final response, until it exits, is stopped, or reaches its [time limit](#time-limit-for-background-commands). When you run Claude Code in non-interactive mode with the `-p` flag, it [can wait after the result](headless.md#background-tasks-at-exit) for a command that the main conversation started. When that `-p` run exits, Claude Code stops the commands that a background subagent started.
 
 #### [](#time-limit-for-background-commands)Time limit for background commands
 

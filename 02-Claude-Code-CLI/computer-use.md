@@ -2,8 +2,8 @@
 title: "Let Claude use your computer from the CLI - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/computer-use"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:59Z"
-last_modified: "Thu, 03 Dec 2026 06:22:55 GMT"
+fetched_at: "2026-12-05T06:19:29Z"
+last_modified: "Sat, 05 Dec 2026 04:49:04 GMT"
 tags: ["claude-code", "cli", "desktop"]
 ---
 
@@ -42,7 +42,7 @@ Enable computer use in the Claude Code CLI so Claude can open apps, click, type,
 
 Copy pageCopy page
 
-Computer use is a research preview on macOS for Pro, Max, and Ultra plans. It is not available on Team or Enterprise plans. It requires an interactive session.
+Computer use is available on macOS for Pro, Max, and Ultra plans, and in public beta for Team and Enterprise plans. It requires an interactive session. On Team and Enterprise, you need Claude Code v2.1.336 or later, and an Owner must turn on computer use for your organization.
 
 Computer use lets Claude open apps, control your screen, and work on your machine the way you would. From the CLI, Claude can compile a Swift app, launch it, click through every button, and screenshot the result, all in the same conversation where it wrote the code. This page covers how computer use works in the CLI. For the Desktop app on macOS or Windows, see [computer use in Desktop](../16-Mobile-Desktop/desktop.md#let-claude-use-your-computer).
 
@@ -68,7 +68,12 @@ Screen control is reserved for things nothing else can reach: native apps, simul
 
 ## [](#enable-computer-use)Enable computer use
 
-Computer use is available as a built-in MCP server called `computer-use`. It’s off by default until you enable it.
+Computer use is available as a built-in MCP server called `computer-use`. It’s off by default until you enable it. If Claude Code asks **Turn on computer use?** during a task, choose **Turn on** to allow it in all your projects except any where you’ve disabled it in `/mcp`. Then grant the macOS permissions in the last step below. If you choose either of the other answers, computer use stays off:
+
+- **Not now**: Claude Code can ask again later
+- **Turn off**: Claude Code doesn’t ask again in any project until you enable computer use in `/mcp`
+
+To turn it on yourself, follow these steps in any project where `/mcp` shows `computer-use` as disabled:
 
 1
 
@@ -86,7 +91,7 @@ Find `computer-use` in the server list. It shows as disabled.
 
 Enable the server
 
-Select `computer-use` and choose **Enable**. The setting persists per project.
+Select `computer-use` and choose **Enable**. If Claude Code asks **Turn on computer use?**, choose **Turn on**.
 
 3
 
@@ -146,7 +151,7 @@ The first time Claude uses your computer in each turn, a macOS notification appe
 
 ## [](#safety-and-the-trust-boundary)Safety and the trust boundary
 
-Unlike the [sandboxed Bash tool](sandboxing.md), computer use runs on your actual desktop with access to the apps you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](https://support.claude.com/en/articles/14128542) for best practices.
+Unlike the [sandboxed Bash tool](sandboxing.md), computer use runs on your actual desktop with access to the apps you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md) for best practices.
 
 The built-in guardrails reduce risk without requiring configuration:
 
@@ -205,7 +210,7 @@ The CLI and Desktop surfaces share the same computer use engine, with a few diff
 | Enable | Toggle in [Settings](../16-Mobile-Desktop/desktop.md#enable-computer-use) | Enable `computer-use` in `/mcp` |
 | Personal denied apps list | Configurable in Settings | Not available |
 | Auto-unhide toggle | Optional | Always on |
-| Dispatch integration | Dispatch-spawned sessions can use computer use | Not applicable |
+| Dispatch integration | Dispatch-spawned sessions can use computer use on Pro, Max, and Ultra plans | Not applicable |
 
 ## [](#troubleshooting)Troubleshooting
 
@@ -225,6 +230,8 @@ The server only appears on eligible setups. Check that:
 - Your plan [includes computer use](feature-availability.md#availability-by-subscription-plan). Run `/status` to confirm your subscription.
 - You’re authenticated through claude.ai. Computer use is not available with third-party providers like Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. If you access Claude exclusively through a third-party provider, you need a separate claude.ai account to use this feature.
 - You’re in an interactive session. Computer use is not available in non-interactive mode with the `-p` flag.
+- On Team or Enterprise, you’ve updated to Claude Code v2.1.336 or later. Run `claude --version` to check, and [update Claude Code](../01-Getting-Started/setup.md#update-claude-code) if it’s older.
+- On Team or Enterprise, an Owner has turned on computer use for your organization. Ask an Owner to confirm that you have access, then start a new session. If `computer-use` is still missing, start another session.
 
 ## [](#see-also)See also
 
@@ -232,7 +239,7 @@ The server only appears on eligible setups. Check that:
 - [Claude in Chrome](../03-IDE-Integrations/chrome.md): browser automation for web-based tasks
 - [MCP](../06-MCP-Tools/General/mcp.md): connect Claude to structured tools and APIs
 - [Sandboxing](sandboxing.md): how Claude’s Bash tool isolates filesystem and network access
-- [Computer use safety guide](https://support.claude.com/en/articles/14128542): best practices for safe computer use
+- [Computer use safety guide](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md): best practices for safe computer use
 
 
 Chrome extension

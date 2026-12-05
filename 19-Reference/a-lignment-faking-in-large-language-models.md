@@ -2,7 +2,7 @@
 title: "A LIGNMENT FAKING IN LARGE LANGUAGE MODELS"
 source_url: "https://www-cdn.anthropic.com/6c89adec4e3241a22e2929aea41660923d2c7927.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:33Z"
+fetched_at: "2026-12-05T06:21:15Z"
 tags: ["news-research"]
 ---
 

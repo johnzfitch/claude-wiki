@@ -2,8 +2,7 @@
 title: "Zingage Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zingage"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:29Z"
-last_modified: "Fri, 04 Dec 2026 06:10:49 GMT"
+fetched_at: "2026-12-05T06:21:08Z"
 tags: ["api", "case-studies"]
 ---
 

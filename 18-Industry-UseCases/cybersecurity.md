@@ -2,7 +2,8 @@
 title: "Claude for Cybersecurity | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/cybersecurity"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:09Z"
+fetched_at: "2026-12-05T06:21:56Z"
+last_modified: "Sat, 05 Dec 2026 06:09:20 GMT"
 tags: ["case-studies", "security"]
 ---
 
@@ -326,6 +327,11 @@ In the field
 
 TitleDate
 
+- [Updating our coordinated vulnerability disclosure policy timelinesDateNovember 16, 2026](../19-Reference/coordinated-vulnerability-disclosure-timelines.md)
+- [Discovering and exploiting vulnerabilities in critical, real-world software with ClaudeDateOctober 27, 2026](../19-Reference/discovering-vulnerabilities-with-claude.md)
+- [LLMs are making formal software verification feasible at a much larger scaleDateOctober 22, 2026](../19-Reference/formal-verification.md)
+- [Using Claude to reduce the attack surface of codeDateOctober 20, 2026](../19-Reference/attack-surface-reduction.md)
+- [Launching an opt-in vulnerability-finding service for open-source softwareDateOctober 8, 2026](../19-Reference/launching-opt-in-vuln-finding-service-for-open-source.md)
 - [GLM-5.3 and the spread of advanced cyber capabilitiesDateSeptember 29, 2026](../19-Reference/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md)
 - [Countering misuse of AI: September 2026DateSeptember 10, 2026](https://www.anthropic.com/threat-intelligence-report-september-2026)
 - [Discovering cryptographic weaknesses with ClaudeDateJuly 28, 2026](../19-Reference/discovering-cryptographic-weaknesses.md)
@@ -344,8 +350,11 @@ TitleDate
 
 Titlecontent typeDate
 
+- [The enterprise guide to securing coding agentscontent typeBlogDateNovember 23, 2026](https://www.claude.com/resources/articles/enterprise-guide-to-securing-coding-agents)
+- [The State of Cybersecurity: What Frontier AI Changes for Security Leaderscontent typeWebinarDateNovember 5, 2026](https://www.claude.com/resources/webinars/the-state-of-cybersecurity)
 - [Developing Enterprise Frontier Safeguards with our customerscontent typeGuideDateSeptember 1, 2026](../19-Reference/enterprise-frontier-safeguards.md)
 - [Getting started with Claude Securitycontent typeTutorialDateOctober 7, 2026](https://academy.claude.com/tutorials/getting-started-with-claude-security)
+- [Zero risk isn't the job: a CISO's guide to agentic AIcontent typeBlogDateJuly 17, 2026](https://www.claude.com/resources/articles/ciso-guide-to-agentic-ai)
 - [Using LLMs to secure source codecontent typeBlogDateMay 27, 2026](https://www.claude.com/resources/articles/using-llms-to-secure-source-code)
 - [Zero Trust for AI Agentscontent typeeBookDateMay 27, 2026](https://www.claude.com/resources/articles/zero-trust-for-ai-agents)
 - [Secure the Advantage: A CISO's Guide to Agentic AIcontent typeBlogDateMay 12, 2026](https://claude.com/resources/webinars/secure-the-advantage-a-cisos-guide-to-agentic-ai)
@@ -355,7 +364,11 @@ Titlecontent typeDate
 
 Titlecontent typeDate
 
+- [Introducing the Anthropic Cyber Missioncontent typeBlogDateOctober 8, 2026](../19-Reference/anthropic-cyber-mission.md)
+- [Expanding the Cyber Verification Programcontent typeBlogDateOctober 6, 2026](../19-Reference/cyber-verification-program.md)
+- [How Comcast and Booz Allen use Claude Mythos to find exploit chains and secure their codebasescontent typeBlogDateOctober 6, 2026](https://www.claude.com/resources/articles/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases)
 - [Bringing the cybersecurity capabilities of Claude Mythos 5 to more defenderscontent typeBlogDateAugust 21, 2026](https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders)
+- [Government of Alberta uses Claude to find and fix cybersecurity vulnerabilities across government systemscontent typeBlogDateJuly 6, 2026](../19-Reference/alberta-government-claude-cybersecurity.md)
 - [Claude Security: Putting Claude to Work for Defenderscontent typeWebinarDateMay 28, 2026](https://claude.com/resources/webinars/claude-security-putting-claude-to-work-for-defenders)
 - [How our partners are putting Opus to work for cybersecuritycontent typeBlogDateMay 21, 2026](https://www.claude.com/resources/articles/how-our-partners-are-putting-opus-to-work-for-cybersecurity)
 - [How Anthropic's cybersecurity team built a threat detection platform with Claude Codecontent typeBlogDateMay 12, 2026](https://www.claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity)

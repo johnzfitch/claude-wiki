@@ -2,7 +2,7 @@
 title: "Hebbia Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/hebbia"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:10Z"
+fetched_at: "2026-12-05T06:21:10Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -68,21 +68,6 @@ Hebbia envisions a future where AI augments knowledge workers’ capabilities, a
 Looking ahead, Hebbia is advancing toward their vision of a fully autonomous AI knowledge worker. “In three months, users will simply drop a folder into Hebbia, and it will orchestrate the analysis, split the document by categories, run all the matrices, and create the final report,” said Mehta. In five years, Hebbia sees AI evolving to achieve true autonomy, working alongside humans as an invaluable partner in knowledge work.
 
 With Claude as a key enabler, Hebbia is not just changing document analysis—they’re reimagining the future of knowledge work, creating a world where humans are empowered to think bigger, dive deeper, and achieve more than ever before.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

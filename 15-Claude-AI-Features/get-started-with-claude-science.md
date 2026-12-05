@@ -2,13 +2,11 @@
 title: "Get started with Claude Science | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16563838-get-started-with-claude-science"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:08Z"
+fetched_at: "2026-12-05T06:20:29Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Science
-
-Updated today
 
 
 Claude Science (beta) adds tools for scientific research to Claude, like writing and running analysis code, searching scientific databases, and connecting to remote compute. Results are saved with a record of how each was made. Access is moving from the standalone desktop app into Claude, so you can use it at **[claude.ai/science](https://claude.ai/science)**.

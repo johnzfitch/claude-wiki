@@ -2,13 +2,11 @@
 title: "Microsoft 365 connector security guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide"
 category: "14-Connectors"
-fetched_at: "2026-12-04T06:21:52Z"
+fetched_at: "2026-12-05T06:20:21Z"
 tags: ["connectors", "security"]
 ---
 
 # Microsoft 365 connector security guide
-
-Updated today
 
 
 The Microsoft 365 connector is an **Anthropic-hosted integration** that enables Claude to securely access Microsoft 365 services (Outlook, SharePoint, OneDrive, Teams) through user-delegated permissions. Anthropic has completed Microsoft's publisher verification process, associating our verified Microsoft Partner Network account with these applications to confirm our organizational identity.
@@ -27,7 +25,7 @@ The connector operates as a **secure proxy**, and your original Microsoft 365 do
 
 ### Restrict access
 
-The connector provides **multiple layers of access control** to address your security requirements. For detailed information on administration of the Microsoft 365 connector, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
+The connector provides **multiple layers of access control** to address your security requirements. For detailed information on administration of the Microsoft 365 connector, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
 
 **1. Microsoft Entra tenant requirement**
 
@@ -47,19 +45,19 @@ You can selectively disable specific capabilities via Microsoft Entra Admin Cent
 
 The connector has no separate setting for OneDrive files or SharePoint files, and file search needs permissions that cover both (Files.Read.All, Files.ReadWrite.All, or Sites.Read.All). Running admin consent again adds back every permission the connector requests, so revoke again any you still want removed. Permissions granted to one user stay after a tenant-wide revoke: they're on the app's User consent tab, and removing them takes Microsoft Graph or PowerShell.
 
-Some Microsoft Graph permissions overlap, so each row lists the permissions the connector now requests for that access. Your grant may include others, so check it too. If your tenant allows user consent, require assignment on both Claude applications so that only an administrator can approve their permissions. Only the people you assign can then use the connector. See **[Restrict who can use the connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_e493840768)** in Set up the Microsoft 365 connector. Tenant-wide changes apply to everyone in your organization, except people with permissions granted to them individually. People can also choose to disable capabilities during a chat by selectively toggling off the connector's tools.
+Some Microsoft Graph permissions overlap, so each row lists the permissions the connector now requests for that access. Your grant may include others, so check it too. If your tenant allows user consent, require assignment on both Claude applications so that only an administrator can approve their permissions. Only the people you assign can then use the connector. See **[Restrict who can use the connector](set-up-the-microsoft-365-connector.md#h_e493840768)** in Set up the Microsoft 365 connector. Tenant-wide changes apply to everyone in your organization, except people with permissions granted to them individually. People can also choose to disable capabilities during a chat by selectively toggling off the connector's tools.
 
 **4. Microsoft Conditional Access**
 
 Your Conditional Access policies apply to the connector, but not always in the way they apply to a user working directly in Microsoft 365. When a user connects, Entra evaluates your policies against their sign-in. Every later request is made by Claude's servers. In our testing, Entra evaluates those requests as coming from **[Anthropic’s outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses)**, identifying the member and carrying the device recorded when they connected, rather than the member’s current device or network. What that means for each kind of policy:
 
-- **Group-based access**: Supported. Scope your policy to specific security groups, or set **Assignment required** on both Claude applications as described in **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
+- **Group-based access**: Supported. Scope your policy to specific security groups, or set **Assignment required** on both Claude applications as described in **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
 
 - **Multi-factor authentication (MFA)**: Supported. MFA is enforced when the member signs in to connect. If your MFA policy doesn't apply to the connector sign-in, for example because it targets specific applications, or has conditions that can skip MFA there, create a separate policy with no conditions that requires MFA for the two Claude applications.
 
 - **Device compliance**: Supported, with a difference in when it's checked. In our testing, the policy is evaluated against the device the member connects from. A device that doesn't meet the policy isn't stopped at the connect screen; its requests fail from the first tool call afterwards. The connection then carries that device record, and ongoing access is checked against the record rather than the device currently in use, until the member next reconnects. Each member's most recent connection is the one that counts. The record is only created if the member's browser can prove the device to Entra, so a compliant device used with a browser profile that isn't signed in to your organization is treated as not compliant. Members who are blocked (`AADSTS53000`) fix it by reconnecting from a device that meets the policy, in a browser signed in to your organization. Keep the policy assigned to the Claude applications; excluding them removes the check.
 
-- **Location and network restrictions**: Not supported. In our testing, the server-side requests always appear to come from Anthropic's IP ranges, wherever the member is, so a policy that limits sign-ins to your network or VPN blocks the connector for every member. The same applies to sign-in frequency policies. Learn how to exclude Anthropic's IP ranges in **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
+- **Location and network restrictions**: Not supported. In our testing, the server-side requests always appear to come from Anthropic's IP ranges, wherever the member is, so a policy that limits sign-ins to your network or VPN blocks the connector for every member. The same applies to sign-in frequency policies. Learn how to exclude Anthropic's IP ranges in **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
 
 **Warning:** Don't change a device policy to require a compliant device *or* multi-factor authentication as a workaround. In our testing the MFA proof carries through the stored connection in the same way, so the policy can end up satisfied for every member and the device requirement stops doing anything reliable.
 

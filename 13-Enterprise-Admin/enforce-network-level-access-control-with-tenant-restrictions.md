@@ -2,11 +2,13 @@
 title: "Enforce network-level access control with Tenant Restrictions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-04T06:21:08Z"
+fetched_at: "2026-12-05T06:20:37Z"
 tags: ["enterprise", "security"]
 ---
 
 # Enforce network-level access control with Tenant Restrictions
+
+Updated today
 
 
 Tenant Restrictions are available for members of Enterprise plans and Console organizations.
@@ -67,7 +69,7 @@ Members of Enterprise plans can find this in two different places:
 
 1.  Navigate to **[Settings \> Account](https://claude.ai/settings/account)** and find **Organization ID**.
 
-2.  Navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** and scroll down to the bottom of the page to locate **Organization ID**.
+2.  Navigate to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)** and scroll down to the bottom of the page to locate **Organization ID**.
 
 Members of Console organizations can find this in **[Settings \> Organization](../04-API-Reference/Other/platform-claude-com-playground.md)**.
 

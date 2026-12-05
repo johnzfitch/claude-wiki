@@ -2,11 +2,13 @@
 title: "Crisis Helpline Support in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13171706-crisis-helpline-support-in-claude"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-04T06:21:55Z"
+fetched_at: "2026-12-05T06:20:24Z"
 tags: ["safety"]
 ---
 
 # Crisis Helpline Support in Claude
+
+November 4, 2026
 
 
 For medical emergencies, active injuries, or situations where you're in immediate physical danger, please contact emergency services (such as 911 in the US and Canada, or 112 in much of Europe) or go to your nearest emergency room.

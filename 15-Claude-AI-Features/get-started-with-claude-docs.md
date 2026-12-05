@@ -2,7 +2,7 @@
 title: "Get started with Claude Docs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:23Z"
+fetched_at: "2026-12-05T06:20:05Z"
 tags: ["claude-ai"]
 ---
 
@@ -93,7 +93,7 @@ People with edit access can work on the same doc at the same time as you and Cla
 
 ## Use Claude Docs with a keyboard
 
-To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how shortcuts are written. For the full list of shortcuts, including the keys for tables, images, links, and the list of doc tabs, see **[Claude Docs keyboard shortcuts](https://support.claude.com/en/articles/17458093)**.
+To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how shortcuts are written. For the full list of shortcuts, including the keys for tables, images, links, and the list of doc tabs, see **[Claude Docs keyboard shortcuts](https://support.claude.com/en/articles/17458093)**.
 
 This section calls a doc's tabs doc tabs, so they aren't confused with the Tab key.
 
@@ -217,7 +217,7 @@ You can also ask Claude to turn a doc into a presentation with Claude Slides.
 
 ## Usage
 
-Claude Docs counts toward your plan's usage limits, like the rest of your work with Claude. Larger requests, like drafting a long doc from several sources, use more of your limit than a typical message. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
+Claude Docs counts toward your plan's usage limits, like the rest of your work with Claude. Larger requests, like drafting a long doc from several sources, use more of your limit than a typical message. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**.
 
 ------------------------------------------------------------------------
 
@@ -225,7 +225,7 @@ Claude Docs counts toward your plan's usage limits, like the rest of your work w
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners turn Claude Docs on or off in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. On Enterprise plans, owners can also limit it to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**, which also covers offboarding and the Compliance API.
+Owners turn Claude Docs on or off in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. On Enterprise plans, owners can also limit it to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**, which also covers offboarding and the Compliance API.
 
 ------------------------------------------------------------------------
 

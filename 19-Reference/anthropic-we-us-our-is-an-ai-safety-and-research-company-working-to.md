@@ -2,7 +2,7 @@
 title: "Anthropic (“we,” “us,” “our”) is an AI safety and research company working to…"
 source_url: "https://www-cdn.anthropic.com/3b74cd637f0e6887b11aa7c8d339c95298227009.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:21:31Z"
+fetched_at: "2026-12-05T06:20:20Z"
 tags: ["news-research", "search"]
 ---
 

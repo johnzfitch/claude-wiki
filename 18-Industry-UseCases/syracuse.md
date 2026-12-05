@@ -2,7 +2,7 @@
 title: "Syracuse University Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/syracuse"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:25Z"
+fetched_at: "2026-12-05T06:21:24Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -103,21 +103,6 @@ A budget planning officer told Elstad that work that had previously taken hours 
 Looking ahead, the class search and registration project has five more phases planned, and each major project is making the next one faster as departments across the university articulate their data rules for the first time.
 
 For Rubin, the momentum reinforces the original bet: that preparing students to work with AI is as important as any single product the university builds on it. “AI is going to be a life skill,” Rubin said of the university’s decision to push forward with Claude. “When a professor redesigns an exam and scores jump 12 points, when a budget officer finishes in minutes what used to take hours, when a dean pulls a donor report that used to take two weeks; that’s when you know it’s working. AI isn’t just a tool we hand our community, it’s a skill we teach them to use well. That’s what we’re building toward across the university.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

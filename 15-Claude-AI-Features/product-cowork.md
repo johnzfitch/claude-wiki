@@ -2,8 +2,8 @@
 title: "Claude Cowork | Claude by Anthropic"
 source_url: "https://www.claude.com/product/cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:23:32Z"
-last_modified: "Fri, 04 Dec 2026 06:11:23 GMT"
+fetched_at: "2026-12-05T06:21:11Z"
+last_modified: "Sat, 05 Dec 2026 06:11:01 GMT"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -195,13 +195,13 @@ See how Anthropic uses Claude Cowork to answer questions on past decisions.
 
 Claude Cowork takes real actions on your files and in connected tools. Enterprise admins can configure permissions to customize security according to their needs.
 
-[Read our safety guide (opens in new tab)](using-cowork-safely.md)
+[Read our safety guide (opens in new tab)](https://support.claude.com/en/articles/13364135-using-cowork-safely)
 
 ### You decide what Claude can access
 
 You choose the folders and tools. Claude is designed to work only within what you choose. Deleting anything needs your approval.
 
-[Learn more (opens in new tab)](https://support.claude.com/en/articles/13364135-use-cowork-safely)
+[Learn more (opens in new tab)](use-cowork-safely.md)
 
 ### Claude asks before acting
 
@@ -383,13 +383,13 @@ Getting started with Claude Cowork
 
 This article explains how to use Claude Cowork to bring Claude Code's agentic capabilities to Claude Desktop for knowledge work beyond coding.
 
-[Read more (opens in new tab)](getting-started-with-cowork.md)
+[Read more (opens in new tab)](https://support.claude.com/en/articles/13345190-getting-started-with-cowork)
 
 Getting started with Claude Cowork
 
 This article explains how to use Claude Cowork to bring Claude Code's agentic capabilities to Claude Desktop for knowledge work beyond coding.
 
-[Read more (opens in new tab)](getting-started-with-cowork.md)
+[Read more (opens in new tab)](https://support.claude.com/en/articles/13345190-getting-started-with-cowork)
 
 ## Get started with Claude Cowork
 

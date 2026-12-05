@@ -2,7 +2,7 @@
 title: "​Effective​​April 29, 2026​April 2, 2026​"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/7c534a9e7a82d4411dd568d85ffbcd14ac243a62.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:47Z"
+fetched_at: "2026-12-05T06:20:53Z"
 tags: ["news-research"]
 ---
 

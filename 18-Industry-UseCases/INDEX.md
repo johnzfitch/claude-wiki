@@ -1,6 +1,6 @@
 # Industry Use Cases
 
-330 pages. The full text of every page is in [llms.txt](llms.txt).
+329 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [A conversation with IRC on frontline health data | Claude by Anthropic](irc-qa.md) — health facilities across 40 countries
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](adalat-ai.md) — 50–200% productivity gains
@@ -330,5 +330,4 @@
 - [Zencoder Claude Agent SDK case study | Claude by Anthropic](zencoder.md) — In AI code churn compared to previous best solutions
 - [Zendesk Claude and AWS case study | Claude by Anthropic](zendesk.md) — 1 million custom agent executions
 - [Zingage Claude Platform (API) case study | Claude by Anthropic](zingage.md) — in after-hours labor costs at one Medicaid agency
-- [Zoom Claude Platform (API) case study | Claude by Anthropic](customers-zoom.md) — in meeting summary accuracy
 - [Zoom Claude Platform (API) case study | Claude by Anthropic](zoom.md) — in meeting summary accuracy

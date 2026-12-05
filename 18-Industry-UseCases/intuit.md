@@ -2,7 +2,7 @@
 title: "Intuit Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/intuit"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:22:50Z"
+fetched_at: "2026-12-05T06:21:34Z"
 tags: ["api", "case-studies"]
 ---
 

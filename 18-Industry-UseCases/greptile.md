@@ -2,7 +2,7 @@
 title: "Greptile Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/greptile"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:09Z"
+fetched_at: "2026-12-05T06:21:10Z"
 tags: ["agents", "api", "case-studies", "sdk"]
 ---
 
@@ -80,21 +80,6 @@ The results show up in production. In one example from an NVIDIA open-source rep
 Customers have noticed the difference. “Despite having a tech stack that has repeatedly proven difficult for AI to grasp, Greptile has delivered consistent review insights with a good signal-to-noise ratio that has won over even our most discerning engineers,” says Jarrod Ruhdland, Principal Engineer at Brex.
 
 Greptile continues to expand what’s possible with the Agent SDK, building new capabilities that would have been far more difficult to develop and maintain without it. For a company reviewing over a billion lines of code each month, the ability to focus on domain expertise rather than infrastructure has become a strategic advantage.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

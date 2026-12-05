@@ -2,7 +2,7 @@
 title: "Use Claude with iOS apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11869619-using-claude-with-ios-apps"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-04T06:21:49Z"
+fetched_at: "2026-12-05T06:20:12Z"
 tags: ["desktop"]
 ---
 
@@ -31,7 +31,7 @@ Claude can help you:
 
 - **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
 
-**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
+**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
 
 ### Limitations
 

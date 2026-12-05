@@ -2,8 +2,8 @@
 title: "Channels reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/channels-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:28:25Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-05T06:19:59Z"
+last_modified: "Sat, 05 Dec 2026 06:19:07 GMT"
 tags: ["claude-code", "prompting", "search"]
 ---
 
@@ -71,7 +71,7 @@ The [Server options](#server-options) and [Notification format](#notification-fo
 
 ## [](#example-build-a-webhook-receiver)Example: build a webhook receiver
 
-This walkthrough builds a single-file server that listens for HTTP requests and forwards them into your Claude Code session. By the end, anything that can send an HTTP POST, like a CI pipeline, a monitoring alert, or a `curl` command, can push events to Claude. This example uses [Bun](https://bun.sh) as the runtime for its built-in HTTP server and TypeScript support. You can use [Node](https://nodejs.org) or [Deno](https://deno.com) instead; the only requirement is the [MCP SDK](https://www.npmjs.com/package/@modelcontextprotocol/sdk).
+This walkthrough builds a single-file server that listens for HTTP requests and forwards them into your Claude Code session. By the end, anything on your machine that can send an HTTP POST, like a CI pipeline, a monitoring alert, or a `curl` command, can push events to Claude. This example uses [Bun](https://bun.sh) as the runtime for its built-in HTTP server and TypeScript support. You can use [Node](https://nodejs.org) or [Deno](https://deno.com) instead; the only requirement is the [MCP SDK](https://www.npmjs.com/package/@modelcontextprotocol/sdk).
 
 1
 
@@ -88,7 +88,7 @@ bun add @modelcontextprotocol/sdk zod
 
 Write the channel server
 
-Create a file called `webhook.ts`. This is your entire channel server: it connects to Claude Code over stdio, and it listens for HTTP POSTs on port 8788. When a request arrives, it pushes the body to Claude as a channel event.
+Create a file called `webhook.ts`. This is your entire channel server: it connects to Claude Code over stdio, and it listens for HTTP POSTs on port 8788. When a POST arrives, it pushes the body to Claude as a channel event.
 
 webhook.ts
 
@@ -111,12 +111,17 @@ const mcp = new Server(
 // Connect to Claude Code over stdio (Claude Code spawns this process)
 await mcp.connect(new StdioServerTransport())
 
-// Start an HTTP server that forwards every POST to Claude
+// Start an HTTP server that forwards POSTs to Claude
 Bun.serve({
   port: 8788,  // any open port works
-  // localhost-only: nothing outside this machine can POST
+  // blocks other machines; the fetch handler below blocks web pages on this one
   hostname: '127.0.0.1',
   async fetch(req) {
+    // a web page on this machine can reach this port too: browsers put Origin on a POST or a
+    // cross-site read, and DNS rebinding leaves a Host that isn't local, so refuse either
+    const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(req.headers.get('host') ?? '')
+    if (!local || req.headers.has('origin')) return new Response('forbidden', { status: 403 })
+    if (req.method !== 'POST') return new Response('POST only', { status: 405 })
     const body = await req.text()
     await mcp.notification({
       method: 'notifications/claude/channel',
@@ -135,7 +140,7 @@ The file configures the server, connects over stdio, and starts an HTTP listener
 
 - **Server configuration**: creates the MCP server with `claude/channel` in its capabilities, which is what tells Claude Code this is a channel. Claude Code delivers the [`instructions`](#server-options) string to Claude as context when the server connects: tell Claude what events to expect, whether to reply, and how to route replies if it should.
 - **Stdio connection**: connects to Claude Code over stdin/stdout. This is standard for any [MCP server](https://modelcontextprotocol.io/docs/concepts/transports#standard-io).
-- **HTTP listener**: starts a local web server on port 8788. Every POST body gets forwarded to Claude as a channel event via `mcp.notification()`. The `content` becomes the event body, and each `meta` entry becomes an attribute on the `<channel>` tag. The listener needs access to the `mcp` instance, so it runs in the same process. You could split it into separate modules for a larger project.
+- **HTTP listener**: starts a local web server on port 8788. Each POST body gets forwarded to Claude as a channel event via `mcp.notification()`, unless its `Host` isn’t `localhost` or `127.0.0.1`, or it carries an `Origin` header. The `content` becomes the event body, and each `meta` entry becomes an attribute on the `<channel>` tag. The listener needs access to the `mcp` instance, so it runs in the same process. You could split it into separate modules for a larger project.
 
 3
 
@@ -195,6 +200,7 @@ Your terminal renders the event as a one-line summary, `← webhook: build faile
 
 - **`curl` succeeds but nothing reaches Claude**: run `/mcp` in your session to check the server’s status. A `failed` status usually means a dependency or import error in your server file. To see the stderr trace, restart with `claude --debug --dangerously-load-development-channels server:webhook` and check the debug log at `~/.claude/debug/<session-id>.txt`.
 - **`curl` fails with “connection refused”**: the port is either not bound yet or a stale process from an earlier run is holding it. `lsof -i :<port>` shows what’s listening; `kill` the stale process before restarting your session.
+- **`curl` prints `forbidden`**: the server accepts only a `Host` of `localhost` or `127.0.0.1` and no `Origin` header. Send the request to `localhost` on your port, with no `Origin` header.
 
 The [fakechat server](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/fakechat) extends this pattern with a web UI, file attachments, and a reply tool for two-way chat.
 
@@ -408,6 +414,10 @@ Bun.serve({
   hostname: '127.0.0.1',
   idleTimeout: 0,  // don't close idle SSE streams
   async fetch(req) {
+    // a web page on this machine can reach this port too: browsers put Origin on a POST or a
+    // cross-site read, and DNS rebinding leaves a Host that isn't local, so refuse either
+    const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(req.headers.get('host') ?? '')
+    if (!local || req.headers.has('origin')) return new Response('forbidden', { status: 403 })
     const url = new URL(req.url)
 
     // GET /events: SSE stream so curl -N can watch Claude's replies live
@@ -425,6 +435,8 @@ Bun.serve({
       })
     }
 
+    if (req.method !== 'POST') return new Response('POST only', { status: 405 })
+
     // POST: forward to Claude as a channel event
     const body = await req.text()
     const chat_id = String(nextId++)
@@ -440,7 +452,7 @@ Bun.serve({
 })
 ```
 
-See all 86 lines
+See all 92 lines
 
 The [fakechat server](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/fakechat) shows a more complete example with file attachments and message editing.
 
@@ -459,6 +471,8 @@ await mcp.notification({ ... })
 ```
 
 Gate on the sender’s identity, not the chat or room identity: `message.from.id` in the example, not `message.chat.id`. In group chats, these differ, and gating on the room would let anyone in an allowlisted group inject messages into the session. The [Telegram](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/telegram) and [Discord](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/discord) channels gate direct messages on a sender allowlist the same way. They bootstrap the list by [pairing](channels.md#security). See either implementation for the full pairing flow. The [iMessage](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/imessage) channel takes a different approach: it detects the user’s own addresses from the Messages database at startup and lets them through automatically, with other senders added by handle.
+
+If you bind to `127.0.0.1`, other machines can’t reach your port, but a web page open in a browser on the same machine can. Start your handler with the [walkthrough’s](#example-build-a-webhook-receiver) `Host` and `Origin` checks, and refuse non-POST requests before anything reaches Claude.
 
 ## [](#relay-permission-prompts)Relay permission prompts
 
@@ -704,6 +718,10 @@ Bun.serve({
   hostname: '127.0.0.1',
   idleTimeout: 0,  // don't close idle SSE streams
   async fetch(req) {
+    // a web page on this machine can reach this port too: browsers put Origin on a POST or a
+    // cross-site read, and DNS rebinding leaves a Host that isn't local, so refuse either
+    const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(req.headers.get('host') ?? '')
+    if (!local || req.headers.has('origin')) return new Response('forbidden', { status: 403 })
     const url = new URL(req.url)
 
     // GET /events: SSE stream so curl -N can watch replies and prompts live
@@ -720,6 +738,8 @@ Bun.serve({
         headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' },
       })
     }
+
+    if (req.method !== 'POST') return new Response('POST only', { status: 405 })
 
     // everything else is inbound: gate on sender first
     const body = await req.text()
@@ -750,7 +770,7 @@ Bun.serve({
 })
 ```
 
-See all 133 lines
+See all 139 lines
 
 Test the verdict path in three terminals. The first is your Claude Code session, started with the [development flag](#test-during-the-research-preview) so it spawns `webhook.ts`:
 

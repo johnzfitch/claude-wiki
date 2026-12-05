@@ -2,7 +2,7 @@
 title: "Mercy Corps Q&A | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/prosper-global-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:19Z"
+fetched_at: "2026-12-05T06:20:58Z"
 tags: ["case-studies"]
 ---
 

@@ -368,6 +368,109 @@ Create an interactive artifact showing: portfolio summary with weighted returns 
 
 ---
 
+## Get started with Claude | Claude Help Center
+
+Source: https://support.claude.com/en/articles/8114491-get-started-with-claude
+Path: 01-Getting-Started/get-started-with-claude.md
+
+# Get started with Claude
+
+
+## What is Claude?
+
+Claude is a large language model (LLM) built by Anthropic. It's trained to be a helpful, honest, and harmless assistant with a conversational tone.
+
+## How to access Claude
+
+You can access Claude through several platforms:
+
+- **Web**: Visit **[claude.ai](https://claude.ai/)** to chat with Claude in a web browser.
+
+- **Desktop**: **[Download Claude Desktop](https://claude.ai/download)** for Mac or Windows.
+
+- **Mobile**: Download Claude for iOS or Android to chat on your mobile device.
+
+## Supported locations
+
+You must be in one of our **[supported locations](../15-Claude-AI-Features/where-can-i-access-claude.md)** to access Claude.
+
+## Is there an age requirement to use Claude?
+
+You must be at least 18 years old to use our services.
+
+## How to talk to Claude
+
+### What is a prompt?
+
+You use **prompts** to communicate with Claude. The best approach is to speak to Claude like you would a coworker or friend - naturally and conversationally. Your prompts can range from simple questions to complex requests:
+
+- **Simple questions**: "How do I hang a picture frame in my room?"
+
+- **Complex requests**: Multi-step projects, analysis, creative writing, coding, or technical tasks.
+
+### Use the Claude chat interface
+
+Type your prompt into the chat interface and click the submit button to start a conversation with Claude. You can click the "+" button in the lower left or type "/" to view additional options and commands:
+
+
+------------------------------------------------------------------------
+
+## Understanding Claude's capabilities
+
+### Which model am I talking to?
+
+The model you're currently chatting with is displayed either below your text input (on web and desktop) or in the message box (on mobile). If you don't see it, tap the message box. You can click on the model you're using to open the model selector and switch to another available model.
+
+You can also choose how much effort Claude puts into each response and whether it uses extended thinking. Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+
+### Can I chat with Claude in different languages?
+
+Claude has extensive training in English and performs well in many other common languages. It also has some ability to communicate in less common languages and has extensive knowledge of programming languages.
+
+For instructions to select a language in your settings, see **[How to use Claude in your preferred language](../15-Claude-AI-Features/how-to-use-claude-in-your-preferred-language.md).**
+
+### Are there any usage limits or limits on chat length?
+
+While using the free Claude plan, there is a session-based usage limit that will reset every five hours. Also, the number of messages you can send will vary based on demand, and we may impose other types of usage limits to ensure fair access to all users. Claude will notify you when you’ve reached your limit, or if your prompt exceeds the available context window.
+
+For more information about usage and length limits, refer to **[How do usage and length limits work?](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**
+
+### How do I increase my usage limits?
+
+We also have several paid subscriptions that offer additional usage. For more information, refer to our **[Plans & Pricing page](../17-Billing-Plans/pricing.md)**.
+
+### Can I import my conversation history from another AI provider?
+
+No, it's not possible to import conversation history from another AI provider into Claude at this time. However, Free, Pro, Max, and Ultra users can use the memory import feature to transfer memory from other AI providers into Claude. For more information, see **[Import and export your memory from Claude](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude)**.
+
+------------------------------------------------------------------------
+
+## Tips for getting started
+
+1.  **Start simple**: Begin with straightforward questions to get familiar with how Claude responds.
+
+2.  **Be specific**: The more specific your request, the better Claude can assist you.
+
+3.  **Iterate**: Don't hesitate to refine your prompts or ask follow-up questions.
+
+4.  **Explore**: Try different types of tasks - from having Claude answer basic questions to using it as a collaboration partner for more involved projects.
+
+------------------------------------------------------------------------
+
+## Next steps
+
+Once you've started using Claude, you can:
+
+- **[Customize your appearance settings](../15-Claude-AI-Features/customizing-your-appearance-settings.md)**
+
+- **[Explore Claude’s personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)**
+
+- Learn more about designing effective prompts in our **[prompt engineering documentation](../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md)**.
+
+- For additional features and more usage, consider **[upgrading to a paid plan](../17-Billing-Plans/pricing.md)**.
+
+---
+
 ## Get started with Claude - Claude Platform Docs
 
 Source: https://platform.claude.com/docs/en/get-started
@@ -670,6 +773,10 @@ Government agencies, political campaigns, higher education institutions, and hea
 
 We partner with [Goodstack(opens in new tab)](https://validate.poweredbypercent.com/anthropic) for nonprofit verification. Team plan validation takes 2–3 minutes. If you have issues with verification, [contact Goodstack(opens in new tab)](https://help.goodstack.org/).
 
+#### Does my approval expire?
+
+It can. If you don't yet have a Claude account with the email address you used for verification, create one within 30 days of your approval, or you'll need to [apply again(opens in new tab)](https://validate.poweredbypercent.com/anthropic). Teams already on nonprofit pricing aren't affected.
+
 #### How long does the discount last?
 
 The nonprofit discount remains active as long as your organization maintains its nonprofit status.
@@ -707,109 +814,6 @@ Visit the [use case library(opens in new tab)](https://support.claude.com/all?ki
 - [Common nonprofit use cases](#common-nonprofit-use-cases)
 - [Frequently asked questions](#frequently-asked-questions)
 - [Troubleshooting](#troubleshooting)
-
----
-
-## Get started with Claude | Claude Help Center
-
-Source: https://support.claude.com/en/articles/8114491-getting-started-with-claude
-Path: 01-Getting-Started/getting-started-with-claude.md
-
-# Get started with Claude
-
-
-## What is Claude?
-
-Claude is a large language model (LLM) built by Anthropic. It's trained to be a helpful, honest, and harmless assistant with a conversational tone.
-
-## How to access Claude
-
-You can access Claude through several platforms:
-
-- **Web**: Visit **[claude.ai](https://claude.ai/)** to chat with Claude in a web browser.
-
-- **Desktop**: **[Download Claude Desktop](https://claude.ai/download)** for Mac or Windows.
-
-- **Mobile**: Download Claude for iOS or Android to chat on your mobile device.
-
-## Supported locations
-
-You must be in one of our **[supported locations](../15-Claude-AI-Features/where-can-i-access-claude.md)** to access Claude.
-
-## Is there an age requirement to use Claude?
-
-You must be at least 18 years old to use our services.
-
-## How to talk to Claude
-
-### What is a prompt?
-
-You use **prompts** to communicate with Claude. The best approach is to speak to Claude like you would a coworker or friend - naturally and conversationally. Your prompts can range from simple questions to complex requests:
-
-- **Simple questions**: "How do I hang a picture frame in my room?"
-
-- **Complex requests**: Multi-step projects, analysis, creative writing, coding, or technical tasks.
-
-### Use the Claude chat interface
-
-Type your prompt into the chat interface and click the submit button to start a conversation with Claude. You can click the "+" button in the lower left or type "/" to view additional options and commands:
-
-
-------------------------------------------------------------------------
-
-## Understanding Claude's capabilities
-
-### Which model am I talking to?
-
-The model you're currently chatting with is displayed either below your text input (on web and desktop) or in the message box (on mobile). If you don't see it, tap the message box. You can click on the model you're using to open the model selector and switch to another available model.
-
-You can also choose how much effort Claude puts into each response and whether it uses extended thinking. Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
-
-### Can I chat with Claude in different languages?
-
-Claude has extensive training in English and performs well in many other common languages. It also has some ability to communicate in less common languages and has extensive knowledge of programming languages.
-
-For instructions to select a language in your settings, see **[How to use Claude in your preferred language](../15-Claude-AI-Features/how-to-use-claude-in-your-preferred-language.md).**
-
-### Are there any usage limits or limits on chat length?
-
-While using the free Claude plan, there is a session-based usage limit that will reset every five hours. Also, the number of messages you can send will vary based on demand, and we may impose other types of usage limits to ensure fair access to all users. Claude will notify you when you’ve reached your limit, or if your prompt exceeds the available context window.
-
-For more information about usage and length limits, refer to **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**
-
-### How do I increase my usage limits?
-
-We also have several paid subscriptions that offer additional usage. For more information, refer to our **[Plans & Pricing page](../17-Billing-Plans/pricing.md)**.
-
-### Can I import my conversation history from another AI provider?
-
-No, it's not possible to import conversation history from another AI provider into Claude at this time. However, Free, Pro, Max, and Ultra users can use the memory import feature to transfer memory from other AI providers into Claude. For more information, see **[Import and export your memory from Claude](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude)**.
-
-------------------------------------------------------------------------
-
-## Tips for getting started
-
-1.  **Start simple**: Begin with straightforward questions to get familiar with how Claude responds.
-
-2.  **Be specific**: The more specific your request, the better Claude can assist you.
-
-3.  **Iterate**: Don't hesitate to refine your prompts or ask follow-up questions.
-
-4.  **Explore**: Try different types of tasks - from having Claude answer basic questions to using it as a collaboration partner for more involved projects.
-
-------------------------------------------------------------------------
-
-## Next steps
-
-Once you've started using Claude, you can:
-
-- **[Customize your appearance settings](../15-Claude-AI-Features/customizing-your-appearance-settings.md)**
-
-- **[Explore Claude’s personalization features](../15-Claude-AI-Features/understanding-claude-s-personalization-features.md)**
-
-- Learn more about designing effective prompts in our **[prompt engineering documentation](../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md)**.
-
-- For additional features and more usage, consider **[upgrading to a paid plan](../17-Billing-Plans/pricing.md)**.
 
 ---
 
@@ -1489,7 +1493,7 @@ The visual streams in alongside the text and the conversation keeps going. You c
 
 ### What this is, practically[](#what-this-is-practically)
 
-- **Appears as part of Claude's answer** — in the flow of the conversation, not a side panel. If you've used [Artifacts(opens in new tab)](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them), this is the lighter version.
+- **Appears as part of Claude's answer** — in the flow of the conversation, not a side panel. If you've used [Artifacts(opens in new tab)](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md), this is the lighter version.
 - **Interactive, often.** Sliders, draggable points, buttons, interactive elements, and even sound.
 - **Built from what you gave it** — can use context from the conversation, files you uploaded, or what Claude knows about you.
 - **Diagrams, charts, tools** — not image generation.

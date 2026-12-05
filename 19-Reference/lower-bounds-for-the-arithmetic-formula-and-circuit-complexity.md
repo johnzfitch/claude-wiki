@@ -2,7 +2,7 @@
 title: "Lower bounds for the arithmetic formula and circuit complexity"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/6d76536cc87bf228aad29d55fd71b029e2e956b9.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:32Z"
+fetched_at: "2026-12-05T06:21:09Z"
 tags: ["news-research"]
 ---
 

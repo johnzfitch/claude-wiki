@@ -247,7 +247,7 @@ To work in a GitHub repository in a cloud session, [connect your GitHub account]
 
 ### [](#”claude-code-isn’t-available-on-your-account”)”Claude Code isn’t available on your account”
 
-Your seat in the selected organization doesn’t include Claude Code. If you belong to another organization, click **Switch organization** on that page. Otherwise, ask an Owner of the organization to assign you a [seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
+Your seat in the selected organization doesn’t include Claude Code. If you belong to another organization, click **Switch organization** on that page. Otherwise, ask an Owner of the organization to assign you a [seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md).
 
 ### [](#/web-setup-says-“not-signed-in-to-claude”)`/web-setup` says “Not signed in to Claude”
 

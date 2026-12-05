@@ -2,7 +2,7 @@
 title: "Claude Code Best Practices \\ Anthropic"
 source_url: "https://www.anthropic.com/news/claude-code-best-practices"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:54Z"
+fetched_at: "2026-12-05T06:20:55Z"
 tags: ["claude-code", "news-research"]
 ---
 

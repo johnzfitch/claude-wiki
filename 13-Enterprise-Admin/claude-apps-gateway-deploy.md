@@ -2,8 +2,8 @@
 title: "Claude apps gateway deployment and operations - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-deploy"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-29T06:23:06Z"
-last_modified: "Sun, 29 Nov 2026 01:28:11 GMT"
+fetched_at: "2026-12-05T06:19:29Z"
+last_modified: "Sat, 05 Dec 2026 04:49:03 GMT"
 tags: ["claude-code", "enterprise", "security"]
 ---
 
@@ -250,9 +250,9 @@ To keep signed-in developers working through a short Postgres outage such as a d
 
 Rotate the signing secret in stages so existing sessions stay valid:
 
-1.  Generate a new secret. Prepend it to the `session.jwt_secret` array.
-2.  Roll the deployment. New tokens sign with the new secret; old tokens still verify.
-3.  After `ttl_hours` plus a margin, remove the old secret and roll again.
+1.  Generate a new secret. Set the `session.jwt_secret` field to an array with the old secret first and the new secret last, then roll the deployment.
+2.  After every replica has restarted, move the new secret to the front of the array and roll again. New tokens sign with the new secret; old tokens still verify.
+3.  After every replica has restarted a second time, wait the `ttl_hours` lifetime plus a margin. Then remove the old secret and roll again.
 
 Rotation is also the only way to force sessions out before they expire: bearer tokens validate locally against the JWT secret, so there is no per-session revocation. Replacing the secret outright, without keeping the old one in the array, invalidates every outstanding session at once. For individual offboarding, deprovision the user in your IdP; their session ends within `ttl_hours`.
 

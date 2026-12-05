@@ -2,7 +2,7 @@
 title: "DÉCLARATION DE CONFIDENTIALITÉ À L'INTENTION DES CANDIDATS ET DES EMPLOYÉS"
 source_url: "https://www-cdn.anthropic.com/3d3e38b375b81436a4b8151e24303b023c7c21ee.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:30Z"
+fetched_at: "2026-12-05T06:20:56Z"
 tags: ["news-research"]
 ---
 

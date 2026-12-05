@@ -2,7 +2,7 @@
 title: "Use dictation on Claude Mobile | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-04T06:21:57Z"
+fetched_at: "2026-12-05T06:19:41Z"
 tags: ["desktop", "mobile"]
 ---
 
@@ -13,7 +13,7 @@ Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Ent
 
 Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
 
-**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
+**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](../15-Claude-AI-Features/use-voice-mode.md)**.
 
 ## Get started with dictation
 
@@ -75,6 +75,6 @@ To change your dictation language on Claude for iOS or Android:
 
 By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
 
-On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
+On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](../15-Claude-AI-Features/share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
 
 Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.

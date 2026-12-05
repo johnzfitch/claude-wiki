@@ -2,7 +2,7 @@
 title: "Control project sharing for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9927533-how-can-i-disable-public-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:37Z"
+fetched_at: "2026-12-05T06:20:17Z"
 tags: ["claude-ai"]
 ---
 
@@ -69,7 +69,7 @@ On Enterprise plans, you can turn project sharing on or off for specific roles.
 
 4.  Click "Save role."
 
-**Share projects** must be on at the organization level before roles can control it. Role changes can take up to 15 minutes to apply. See **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
+**Share projects** must be on at the organization level before roles can control it. Role changes can take up to 15 minutes to apply. See **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 ## Turn project sharing back on
 
@@ -81,4 +81,4 @@ On Enterprise plans, you can turn project sharing on or off for specific roles.
 
 - Existing sharing settings and permissions don't change.
 
-To learn how users share projects, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
+To learn how users share projects, see **[Manage project visibility and sharing](manage-project-visibility-and-sharing.md)**.

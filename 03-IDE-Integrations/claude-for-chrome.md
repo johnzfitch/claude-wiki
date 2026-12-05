@@ -2,8 +2,7 @@
 title: "Claude in Chrome | Claude by Anthropic"
 source_url: "https://www.claude.com/claude-for-chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-04T06:21:27Z"
-last_modified: "Fri, 04 Dec 2026 06:15:47 GMT"
+fetched_at: "2026-12-05T06:19:52Z"
 tags: ["claude-code", "ide"]
 ---
 
@@ -183,7 +182,7 @@ Guide
 
 Claude in Chrome Permissions Guide
 
-[Read more (opens in new tab)](../15-Claude-AI-Features/claude-for-chrome-permissions-guide.md)
+[Read more (opens in new tab)](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)
 
 1 of 3
 
@@ -209,7 +208,7 @@ Guide
 
 Claude in Chrome Permissions Guide
 
-[Read more (opens in new tab)](../15-Claude-AI-Features/claude-for-chrome-permissions-guide.md)
+[Read more (opens in new tab)](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)
 
 Start on the page you’re already on
 

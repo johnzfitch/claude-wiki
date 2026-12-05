@@ -95,7 +95,7 @@ Product Manager, Datadog
 
 ### Get started
 
-Claude Design is available for Claude Pro, Max, Team, and Enterprise subscribers. Access is included with your plan and uses your subscription limits, with the option to continue beyond those limits by enabling [extra usage](https://support.claude.com/en/articles/12429409-manage-extra-usage-for-paid-claude-plans).
+Claude Design is available for Claude Pro, Max, Team, and Enterprise subscribers. Access is included with your plan and uses your subscription limits, with the option to continue beyond those limits by enabling [extra usage](../17-Billing-Plans/manage-extra-usage-for-paid-claude-plans.md).
 
 For Enterprise organizations, Claude Design is off by default. Admins can enable it in [Organization settings](../21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans.md).
 

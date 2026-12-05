@@ -2,7 +2,7 @@
 title: "Getting Started with Claude for Life Sciences · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614768-getting-started-with-claude-for-life-sciences"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:21:54Z"
+fetched_at: "2026-12-05T06:20:16Z"
 tags: ["claude-ai", "connectors", "search"]
 ---
 
@@ -49,7 +49,7 @@ Through Model Context Protocol (MCP) [connectors(opens in new tab)](../14-Connec
 
 Claude also includes connectors to other workplace and productivity platforms like Microsoft 365, Gmail, Google Drive, Box, Databricks, Slack, and many more. Explore [all available Claude connectors(opens in new tab)](../04-API-Reference/Other/partners-mcp.md).
 
-You can add custom connectors to connect Claude directly to the tools and data sources that matter most to your workflows. Learn more about [setting up custom connectors(opens in new tab)](../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md).
+You can add custom connectors to connect Claude directly to the tools and data sources that matter most to your workflows. Learn more about [setting up custom connectors(opens in new tab)](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
 
 ## Common research & discovery use cases[](#common-research-discovery-use-cases)
 

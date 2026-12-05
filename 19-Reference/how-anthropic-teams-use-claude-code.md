@@ -2,7 +2,7 @@
 title: "How Anthropic teams use Claude Code | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:21:48Z"
+fetched_at: "2026-12-05T06:20:37Z"
 tags: ["claude-code", "news-research"]
 ---
 

@@ -2,9 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:21:02Z"
-last_modified: "Fri, 04 Dec 2026 06:18:48 GMT"
-tags: ["agents", "bedrock", "enterprise", "mcp", "mobile", "news-research", "plugins", "security"]
+fetched_at: "2026-12-05T06:20:29Z"
+last_modified: "Sat, 05 Dec 2026 06:18:11 GMT"
+tags: ["agents", "bedrock", "enterprise", "hooks", "mcp", "mobile", "news-research", "plugins"]
 ---
 
 # Changelog
@@ -135,6 +135,30 @@ Enterprise
 Individual
 
 Team
+
+Dec 4, 2026
+
+Dec 4, 2026
+
+## [Inference hooks can now check uploaded files](https://support.claude.com/changelog/inference-hooks-check-uploaded-files)
+
+File checks, now in beta for Inference hooks, let your organization's endpoint deny covered file uploads in claude.ai before Claude stores them.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
+Dec 3, 2026
+
+Dec 3, 2026
+
+## [Manage the Claude Platform with Terraform](https://support.claude.com/changelog/manage-claude-platform-with-terraform)
+
+The Anthropic Terraform provider is now available in beta, so you can manage Claude Platform resources as code.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
+
++3
 
 Dec 2, 2026
 
@@ -319,28 +343,6 @@ Nov 24, 2026
 Your monthly recap of how you work with Claude is now generally available, including in the iPhone and Android apps.
 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
-
-+1
-
-Nov 23, 2026
-
-Nov 23, 2026
-
-## [Enterprise Frontier Safeguards (EFS) is now in public beta](https://support.claude.com/changelog/enterprise-frontier-safeguards-is-now-available-in-beta)
-
-EFS provides detection of sophisticated misuse, while remaining compatible with zero data retention (ZDR): neither Anthropic nor any cloud providers retain enterprises' data.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Safeguards](https://support.claude.com/changelog?feature=safeguards)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
-
-+3
-
-Nov 23, 2026
-
-## [Earlier Claude Security version retires](https://support.claude.com/changelog/earlier-claude-security-version-retires)
-
-The earlier version of Claude Security is retired, and most Enterprise projects have moved automatically to the latest version.
-
-[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude Security](https://support.claude.com/changelog?product=claude-security)[Security](https://support.claude.com/changelog?department=security)
 
 +1
 

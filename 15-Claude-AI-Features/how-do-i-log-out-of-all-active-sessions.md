@@ -2,13 +2,11 @@
 title: "How do I log out of all active sessions? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10310342-how-do-i-log-out-of-all-active-sessions"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:20:57Z"
+fetched_at: "2026-12-05T06:20:22Z"
 tags: ["claude-ai", "claude-code"]
 ---
 
 # How do I log out of all active sessions?
-
-Updated today
 
 
 If you need to sign out of your Claude account across all devices, you can do this through **[Settings \> Account](https://claude.ai/settings/account)** on the web version of Claude. This is particularly useful if you've forgotten to log out on a shared device or suspect unauthorized access to your account.

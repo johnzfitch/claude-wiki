@@ -2,7 +2,7 @@
 title: "Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-04T06:22:15Z"
+fetched_at: "2026-12-05T06:20:35Z"
 tags: ["desktop", "enterprise"]
 ---
 
@@ -23,7 +23,7 @@ The move has two parts. You deploy Claude Desktop on 3P, and each user copies th
 
 You'll need:
 
-- An Owner or Primary Owner of your Claude Enterprise organization. Only the Primary Owner can run an **[organization export](https://support.claude.com/en/articles/13346720-export-your-organization-s-data)**.
+- An Owner or Primary Owner of your Claude Enterprise organization. Only the Primary Owner can run an **[organization export](export-your-organization-s-data.md)**.
 
 - An admin for the cloud account, project, or subscription that will run inference.
 
@@ -58,7 +58,7 @@ The import is a one-time copy. It doesn't stay in sync with claude.ai, but you c
 
 **Note:** Primary Owners **[don't see the personal "Export data" button](https://support.claude.com/en/articles/9450526-export-your-claude-data)**. Use your pilot to test how the Primary Owner's own history will move.
 
-**Important:** Content that a user has deleted, or that your retention settings have removed, **[isn't included in any export](https://support.claude.com/en/articles/13346720-export-your-organization-s-data)**. Check your retention period before you set your timeline.
+**Important:** Content that a user has deleted, or that your retention settings have removed, **[isn't included in any export](export-your-organization-s-data.md)**. Check your retention period before you set your timeline.
 
 ### Replace shared projects
 
@@ -84,7 +84,7 @@ Claude Desktop includes tools for this move, and most are off until an admin tur
 
 Both of these settings must be on before users can import history from your Claude Enterprise organization. Both are off by default.
 
-1.  **In claude.ai:** Have an Owner or Primary Owner go to **Organization settings \> Data and privacy** and turn on **[Allow members to export their own data](https://support.claude.com/en/articles/13346720-export-your-organization-s-data)**.
+1.  **In claude.ai:** Have an Owner or Primary Owner go to **Organization settings \> Data and privacy** and turn on **[Allow members to export their own data](export-your-organization-s-data.md)**.
 
 2.  **In Claude Desktop:** Turn on the import wizard. In the Enterprise Admin Console, go to **Capabilities** **\> Claude.ai data import** and turn on **[Enable import](https://claude.com/docs/third-party/claude-desktop/admin-console)**. With MDM or a bootstrap server, set `enabled` to `true` under **[`claudeAiImport`](https://claude.com/docs/third-party/claude-desktop/configuration#claudeaiimport)**.
 
@@ -176,11 +176,11 @@ To learn how we approach prompt injection, see **[Mitigating the risk of prompt 
 
 Read these if they apply to you:
 
-- **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
+- **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
 
 - **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091):** Every sign-in your users will see, and what to do if you're also changing identity providers (IdPs).
 
-- **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md):** For organizations in the Cyber Verification Program or another access program, or that use custom roles to limit models.
+- **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097):** For organizations in the Cyber Verification Program or another access program, or that use custom roles to limit models.
 
 - **[Compare cloud providers](https://support.claude.com/en/articles/18466110):** How Amazon Bedrock, Google Cloud, and Microsoft Foundry differ on data handling, sign-in, web search, and public sector needs.
 
@@ -232,7 +232,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - List every sign-in your users will see, and note any IdP change planned for the same period. See **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091)**.
 
-- List the access programs, restricted models, and custom roles you use today. See **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md)**.
+- List the access programs, restricted models, and custom roles you use today. See **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097)**.
 
 ### Phase 2: Set up the new environment
 
@@ -258,7 +258,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Set budget alerts with your provider, and turn on cost attribution before the first user signs in.
 
-- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md)**.
+- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061)**.
 
 - If you hold an access program grant, link the cloud account in the Verification Portal and turn on access. Allow for the lead time.
 
@@ -272,7 +272,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Confirm that devices can reach the **[hosts that sign-in import needs](https://claude.com/docs/third-party/claude-desktop/telemetry)**.
 
-- Have the Primary Owner run an **[organization export](https://support.claude.com/en/articles/13346720-export-your-organization-s-data)** for your records. The download link expires after 24 hours and may work only once, so download the file right away.
+- Have the Primary Owner run an **[organization export](export-your-organization-s-data.md)** for your records. The download link expires after 24 hours and may work only once, so download the file right away.
 
 - Send each wave the **Checklist for users**, along with your cutoff date.
 
@@ -306,13 +306,13 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - For CLI users, narrow `allowedProviders` to the new provider, except on computers where users stay signed in to claude.ai in Claude Desktop, and retire your server-managed settings.
 
-- Control personal accounts on your domain and network with **[Restrict organization creation](../21-Account-Support/set-up-single-sign-on-sso.md)** and **[Tenant Restrictions](enforce-network-level-access-control-with-tenant-restrictions.md)**. If you use the console, include the new organization's ID in the allowed list.
+- Control personal accounts on your domain and network with **[Restrict organization creation](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)** and **[Tenant Restrictions](enforce-network-level-access-control-with-tenant-restrictions.md)**. If you use the console, include the new organization's ID in the allowed list.
 
-- Run a final organization export and **[audit log export](access-audit-logs.md)**. A removed user's data **[is still included in the Primary Owner's exports](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
+- Run a final organization export and **[audit log export](https://support.claude.com/en/articles/9970975-access-audit-logs)**. A removed user's data **[is still included in the Primary Owner's exports](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
 
 - Some work may have to stay on Claude Enterprise, for example under an access program your cloud provider doesn't support yet, or for users who need the mobile apps. If so, keep those seats and reduce the size of the organization instead of closing it.
 
-- Remove users. With SCIM, users you remove from your IdP app **[are removed automatically](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**. With JIT, they stay in your member list until an admin removes them. A user you remove only in Claude is added again the next time they log in with SSO. If your Enterprise Admin Console organization shares the SCIM directory, check how removing users from the IdP app affects it first. Removed users **[lose access immediately](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, but removal **[doesn't delete their account or data](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
+- Remove users. With SCIM, users you remove from your IdP app **[are removed automatically](set-up-jit-or-scim-provisioning.md)**. With JIT, they stay in your member list until an admin removes them. A user you remove only in Claude is added again the next time they log in with SSO. If your Enterprise Admin Console organization shares the SCIM directory, check how removing users from the IdP app affects it first. Removed users **[lose access immediately](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, but removal **[doesn't delete their account or data](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
 
 - To clear stored data sooner, you can shorten your **[custom data retention period](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans)**. Anything outside the new period is scheduled for permanent deletion as soon as you save, so finish your exports first. The minimum period is 30 days, and it doesn't cover the memory of users you've already removed. Chats in projects follow the project retention period instead, and artifacts published with a public link aren't deleted.
 
@@ -340,11 +340,11 @@ After the move, contact your cloud provider about the inference service, and con
 
 - **[Enterprise deployment overview for Claude Code](../02-Claude-Code-CLI/third-party-integrations.md)**
 
-- **[Export your organization's data](https://support.claude.com/en/articles/13346720-export-your-organization-s-data)**
+- **[Export your organization's data](export-your-organization-s-data.md)**
 
 - **[Switching to a different Identity Provider (IdP)](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**
 
-- **[Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program)**
+- **[Cyber Verification Program](../21-Account-Support/cyber-verification-program.md)**
 
 - **[Covered Models](../15-Claude-AI-Features/covered-models.md)**
 

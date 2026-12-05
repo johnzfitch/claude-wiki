@@ -2,7 +2,7 @@
 title: "Introducing the analysis tool in Claude.ai | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/analysis-tool"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:35Z"
+fetched_at: "2026-12-05T06:21:35Z"
 tags: ["news-research"]
 ---
 

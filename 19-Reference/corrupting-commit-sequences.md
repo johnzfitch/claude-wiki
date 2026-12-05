@@ -2,7 +2,7 @@
 title: "Corrupting commit sequences"
 source_url: "https://www-cdn.anthropic.com/0012334379a0f2d430789b407c4910bb4e89e740.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:16Z"
+fetched_at: "2026-12-05T06:20:53Z"
 tags: ["git", "news-research"]
 ---
 

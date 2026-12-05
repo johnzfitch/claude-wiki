@@ -2,7 +2,7 @@
 title: "Carta Healthcare Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/carta-healthcare"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:01Z"
+fetched_at: "2026-12-05T06:21:03Z"
 tags: ["api", "case-studies", "cli"]
 ---
 
@@ -93,21 +93,6 @@ Today, she trusts Lighthouse completely. For complex cases, she even uses it as 
 Selecting Claude as the core LLM has fundamentally changed Carta Healthcare’s business model. By automating the cognitive work of abstracting unstructured clinical data, Claude and Lighthouse transformed the company’s clinicians “from manual data hunters into high-value validators,” explained Crowder. Carta Healthcare reports 100% customer retention; 90% of customers also expand their engagement over time.
 
 Looking ahead, Carta Healthcare plans to expand their AI capabilities to handle more complex registry scenarios, including cases with multiple procedures. “We are excited to grow both our usage of Anthropic’s models.” Crowder said. “We also look forward to expanding our technical relationship as we explore new possibilities with Claude.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

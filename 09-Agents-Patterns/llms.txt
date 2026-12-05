@@ -1184,10 +1184,10 @@ Claude Code forwards a gateway in front of a cloud provider. If the shell you di
 
 For a session you dispatch from an agent view opened with `←`, Claude Code takes the permission mode from the first of these that applies:
 
-1.  The target directory’s [`permissions.defaultMode`](../02-Claude-Code-CLI/settings-reference.md#permissions-defaultmode). `auto` and `bypassPermissions` [take effect only from managed settings, a `--settings` file, or `~/.claude/settings.json`](../02-Claude-Code-CLI/settings-reference.md#permissions-defaultmode). Claude Code refuses a `defaultMode` from the project’s `.claude/settings.json` or `.claude/settings.local.json` that selects a more permissive mode than the session you came from was in.
+1.  The target directory’s [`permissions.defaultMode`](../02-Claude-Code-CLI/settings-reference.md#permissions-defaultmode). `auto` and `bypassPermissions` [take effect only from managed settings, a `--settings` file, or `~/.claude/settings.json`](../02-Claude-Code-CLI/settings-reference.md#permissions-defaultmode). Claude Code refuses a `defaultMode` from the project’s `.claude/settings.json` or `.claude/settings.local.json` that selects a more permissive mode than the session you came from was in. For example, if you dispatch from a plan-mode session into a directory whose `.claude/settings.json` sets `defaultMode` to `acceptEdits`, the new session starts in plan mode. If you move that `defaultMode` to `~/.claude/settings.json`, the new session starts in `acceptEdits` mode.
 2.  The permission mode of the session you came from. If that session was in `bypassPermissions` mode, the new session can start in Manual mode instead, with the notice `Bypass permissions was requested at launch and ignored`. That happens when your acceptance of the bypass disclaimer is only in `.claude/settings.local.json` or a `--settings` file. Continue in Manual mode, or [add that acceptance to `~/.claude/settings.json`](../02-Claude-Code-CLI/permission-modes.md#bypass-permissions-ignored-in-a-background-session).
 
-When Claude Code refuses a source’s mode as too permissive, the next source in the list decides. For example, if you dispatch from a plan-mode session into a directory whose checked-in settings ask for `acceptEdits`, the new session starts in plan mode. If you move that `defaultMode` to `~/.claude/settings.json`, it applies regardless of the permission mode of the session you came from. Permissiveness runs plan, then Manual and `dontAsk`, then `acceptEdits` and auto, which each count as more permissive than the other, then `bypassPermissions`.
+Permissiveness runs plan, then Manual and `dontAsk`, then `acceptEdits` and auto, which each count as more permissive than the other, then `bypassPermissions`.
 
 #### [](#dispatch-defaults)Dispatch defaults
 
@@ -1424,7 +1424,7 @@ On macOS, the background session host runs as its own process and requests acces
 
 ### [](#background-sessions-can’t-reach-local-network-hosts-on-macos)Background sessions can’t reach local-network hosts on macOS
 
-On macOS 15 and later, the system blocks a process from reaching devices on your local network until you grant Local Network permission, so a command targeting a LAN address can fail with `connect: no route to host` in a background session even though it works in a foreground terminal. The first command in a background session that connects to a local-network address triggers the macOS Local Network permission prompt for Claude Code. Grant it once and those commands reach LAN hosts the same way they do in a foreground terminal.
+On macOS 15 and later, a command that works in your terminal can fail with `connect: no route to host` in a background session that lacks Local Network permission. If macOS asks for permission to find devices on local networks, click **Allow**, then have that session run the command again.
 
 ### [](#a-session-is-slow-to-respond-after-attaching)A session is slow to respond after attaching
 
@@ -18187,6 +18187,16 @@ We're also finding that while coding has been the proving ground for AI agents,
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleDec 3, 2026
+
+### Containing AI agents with honeytokens
+
+We show how honeytokens, combined with inference hooks, can detect and stop agents that exceed their scope or escape their sandboxes.
+
+Claude Enterprise
+
+(opens in new tab)[](../19-Reference/migrating-api-to-rust.md)
+
 ArticleNov 25, 2026
 
 ### Migrating our Messages API to Rust
@@ -18210,16 +18220,6 @@ ArticleNov 9, 2026
 ### Claude can design electronic prototypes from start to finish
 
 We asked Claude to design three electronic devices: a speakerphone, a voice-assistant hub, and a handheld virtual pet. The prototypes worked without any fixes to their circuitry.
-
-(opens in new tab)[](../19-Reference/components-of-agent-memory.md)
-
-ArticleNov 6, 2026
-
-### The components of agent memory
-
-For Claude to learn from experience, it has to decide what's worth remembering before it knows what's next. Here's how "dreaming" helps it organize memory and correct mistakes.
-
-Claude Platform
 
 (opens in new tab)
 

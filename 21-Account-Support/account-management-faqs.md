@@ -2,18 +2,18 @@
 title: "Account management FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13325567-account-management-faqs"
 category: "21-Account-Support"
-fetched_at: "2026-12-04T06:21:08Z"
+fetched_at: "2026-12-05T06:20:37Z"
 tags: ["account", "enterprise"]
 ---
 
 # Account management FAQs
 
-October 23, 2026
+Updated today
 
 
 ## How do I change my team name?
 
-Owners can update the team name on their plan by navigating to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** and clicking "Update" under the current team name. Type in a new name and click "Save."
+Owners can update the team name on their plan by navigating to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)** and clicking "Update" under the current team name. Type in a new name and click "Save."
 
 ## How can I change a Team or Enterprise plan member’s name?
 

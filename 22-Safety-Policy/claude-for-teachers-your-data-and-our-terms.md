@@ -2,13 +2,11 @@
 title: "Claude for Teachers: your data and our terms | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-04T06:21:16Z"
+fetched_at: "2026-12-05T06:20:47Z"
 tags: ["safety"]
 ---
 
 # Claude for Teachers: your data and our terms
-
-Updated today
 
 
 ## Overview
@@ -85,7 +83,7 @@ Some Team plan features are turned off for Claude for Teachers. You won't see bi
 
 ### School and district organizations
 
-When your school or district sets up Claude for Teachers, teachers are members of a **[Claude Enterprise organization](../15-Claude-AI-Features/set-up-claude-for-teachers-for-your-school-or-district-claude-help-center.md)** that the district owns and manages.
+When your school or district sets up Claude for Teachers, teachers are members of a **[Claude Enterprise organization](https://support.claude.com/en/articles/16559896)** that the district owns and manages.
 
 What's different from an individual Claude for K-12 Teachers account:
 

@@ -2,7 +2,7 @@
 title: "‭This appendix contains additional details, analyses, and results for…"
 source_url: "https://www-cdn.anthropic.com/6864c9b2d4a2abf9acce9913d4ec46d1e26b8d0e.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:26Z"
+fetched_at: "2026-12-05T06:20:22Z"
 tags: ["news-research"]
 ---
 

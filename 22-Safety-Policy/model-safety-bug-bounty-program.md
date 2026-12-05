@@ -2,13 +2,11 @@
 title: "Model Safety Bug Bounty Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12119250-model-safety-bug-bounty-program"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-04T06:21:48Z"
+fetched_at: "2026-12-05T06:20:16Z"
 tags: ["safety"]
 ---
 
 # Model Safety Bug Bounty Program
-
-Updated today
 
 
 ## Purpose

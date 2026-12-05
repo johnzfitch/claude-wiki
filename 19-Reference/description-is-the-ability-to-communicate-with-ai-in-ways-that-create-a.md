@@ -2,7 +2,7 @@
 title: "Description is the ability to communicate with AI in ways that create a…"
 source_url: "https://www-cdn.anthropic.com/8216cbfffb3c07053f2a959868a89087949f4779.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:21:33Z"
+fetched_at: "2026-12-05T06:20:49Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Connect your tools to unlock a smarter, more capable AI companion · Claude Academy"
 source_url: "https://support.claude.com/en/articles/11817150-connect-your-tools-to-unlock-a-smarter-more-capable-ai-companion"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:21:00Z"
+fetched_at: "2026-12-05T06:20:26Z"
 tags: ["claude-ai", "connectors", "mcp"]
 ---
 
@@ -22,7 +22,7 @@ Loading
 
 ## MCP-powered capabilities, without the complex setup[](#mcp-powered-capabilities-without-the-complex-setup)
 
-Connectors let Claude understand and take action in your connected tools. The connectors directory shows both first-party and Model Context Protocol (MCP) integrations, which are a secure way for Claude to connect with your tools and data. This transforms Claude from a helpful assistant into an informed collaborator who understands and can help with your work. To learn more about custom MCP servers, see [Get started with custom connectors using remote MCP(opens in new tab)](../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md).
+Connectors let Claude understand and take action in your connected tools. The connectors directory shows both first-party and Model Context Protocol (MCP) integrations, which are a secure way for Claude to connect with your tools and data. This transforms Claude from a helpful assistant into an informed collaborator who understands and can help with your work. To learn more about custom MCP servers, see [Get started with custom connectors using remote MCP(opens in new tab)](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
 
 In short, think of Connectors as giving Claude a key to an otherwise locked door. Suddenly, with your direction, Claude can:
 

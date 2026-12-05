@@ -4926,7 +4926,7 @@ purposes                                                          models
 
 ## 1 Introduction and executive summary​
 
-Source: https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%2520Risk%2520Report%2520August%25202026%2520.pdf
+Source: https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%2BRisk%2BReport%2BAugust%2B2026%2B.pdf
 Path: 19-Reference/1-introduction-and-executive-summary.md
 
 1 Introduction and executive summary​                                                                 7
@@ -72193,7 +72193,7 @@ Claude is now being deployed to NEC Group employees around the world, and our jo
 
 ## ‭Anthropic on Bedrock - Commercial Terms‬
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/6b68a6508f0210c5fe08f0199caa05c4ee6fb4dc.pdf
+Source: https://www-cdn.anthropic.com/6b68a6508f0210c5fe08f0199caa05c4ee6fb4dc/Anthropic-on-Bedrock-Commercial-Terms-of-Service_Dec_2023.pdf
 Path: 19-Reference/anthropic-on-bedrock-commercial-terms.md
 
 ‭Anthropic on Bedrock - Commercial Terms‬
@@ -72545,7 +72545,7 @@ Path: 19-Reference/anthropic-on-bedrock-commercial-terms.md
 
 ## Anthropic partnered with the Collective Intelligence
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/65408ee2b9c99abe53e432f300e7f43ef69fb6e4.pdf
+Source: https://www-cdn.anthropic.com/65408ee2b9c99abe53e432f300e7f43ef69fb6e4/CCAI_public_comparison_2023.pdf
 Path: 19-Reference/anthropic-partnered-with-the-collective-intelligence.md
 
 Anthropic partnered with the Collective Intelligence
@@ -74722,7 +74722,7 @@ legal@anthropic.com.
 
 ## Anthropic welcomes this opportunity to provide feedback to the National
 
-Source: https://www-cdn.anthropic.com/257e6352c677beeffcbce24233211887173a41dc/2023.06.06-Anthropic_NTIA_Comment_v2.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/257e6352c677beeffcbce24233211887173a41dc.pdf
 Path: 19-Reference/anthropic-welcomes-this-opportunity-to-provide-feedback-to-the-national.md
 
 Anthropic welcomes this opportunity to provide feedback to the National
@@ -76357,7 +76357,7 @@ expanding our compute advantage through decisive policy action today.
 
 ## As AI models become more capable, Anthropic believes that they will create…
 
-Source: https://www-cdn.anthropic.com/1adf000c8f675958c2ee23805d91aaade1cd4613/responsible-scaling-policy-1.0.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/1adf000c8f675958c2ee23805d91aaade1cd4613.pdf
 Path: 19-Reference/as-ai-models-become-more-capable-anthropic-believes-that-they-will-create.md
 
 As AI models become more capable, Anthropic believes that they will create major economic and social
@@ -141918,7 +141918,7 @@ If you’re interested in working on developing the science of alignment auditin
 
 ## August 12, 2026
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/169e4adceebbab066b91e0b45127d73cb2bda24b.pdf
+Source: https://www-cdn.anthropic.com/169e4adceebbab066b91e0b45127d73cb2bda24b/WorkerRetraining.pdf
 Path: 19-Reference/august-12-2026.md
 
 Published                                      Authors
@@ -154125,7 +154125,7 @@ We also monitor harmful Claude traffic, going beyond single prompts and individu
 
 ### Looking forward
 
-Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](../22-Safety-Policy/7996906-reporting-blocking-and-removing-content-from-claude.md) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
+Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](https://support.anthropic.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
 
 To support our work, we’re actively looking to hire people who can help us tackle these problems. If you’re interested in working on our Safeguards team, we encourage you to check out our [Careers page](https://www.anthropic.com/jobs?team=4002065008).
 
@@ -154436,7 +154436,7 @@ Les huit partenariats annoncés aujourd’hui ne sont qu’un commencement pour 
 
 ## Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1…
 
-Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/ManyShotJailbreaking202404020936.pdf
+Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking2024_04_02_0936.pdf
 Path: 19-Reference/cem-anil-1-2-3-esin-durmus-1-mrinank-sharma-1-joe-benton-1-sandipan-kundu-1.md
 
 Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1 Joshua Batson 1
@@ -160280,7 +160280,7 @@ Product Manager, Datadog
 
 ### Get started
 
-Claude Design is available for Claude Pro, Max, Team, and Enterprise subscribers. Access is included with your plan and uses your subscription limits, with the option to continue beyond those limits by enabling [extra usage](https://support.claude.com/en/articles/12429409-manage-extra-usage-for-paid-claude-plans).
+Claude Design is available for Claude Pro, Max, Team, and Enterprise subscribers. Access is included with your plan and uses your subscription limits, with the option to continue beyond those limits by enabling [extra usage](../17-Billing-Plans/manage-extra-usage-for-paid-claude-plans.md).
 
 For Enterprise organizations, Claude Design is off by default. Admins can enable it in [Organization settings](../21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans.md).
 
@@ -160784,7 +160784,7 @@ Pricing for both models is \$10 per million input tokens and \$50 per million ou
 We expect demand for Fable 5 to be very high, and difficult to predict. On the Claude API and consumption-based Enterprise plans, Fable 5 is fully available from today. For subscription plans, we’d rather give access sooner than later, so we’re rolling out more conservatively, in stages:
 
 - From today through June 22, Fable 5 is included on Pro, Max, Team, and seat-based Enterprise plans at no extra cost.
-- On June 23, we’ll remove Fable 5 from those plans. Using it after that will require [usage credits](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md). If capacity allows, we’ll extend the included window.
+- On June 23, we’ll remove Fable 5 from those plans. Using it after that will require [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). If capacity allows, we’ll extend the included window.
 - After this point—when sufficient capacity allows us to do so—we aim to restore Fable 5 as a standard part of subscription plans. We intend to do this as quickly as we can.
 
 Throughout this period, we’ll communicate any changes ahead of time so users know where things stand.
@@ -161159,7 +161159,7 @@ Last week, we released [Agent Skills:](skills.md) folders including instructions
 
 We’re developing a number of scientific skills for Claude, beginning with **`single-cell-rna-qc`** This skill performs quality control and filtering on single-cell RNA sequencing data, using [scverse](https://scverse.org/) best practices:
 
-In addition to the skills we’re creating, scientists can build their own. For more information and guidance, including setting up custom skills, see [here](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+In addition to the skills we’re creating, scientists can build their own. For more information and guidance, including setting up custom skills, see [here](../02-Claude-Code-CLI/using-skills-in-claude.md).
 
 ## Using Claude for Life Sciences
 
@@ -174156,9 +174156,9 @@ Claude Opus 4.8 is available everywhere today. Pricing for regular usage is unch
 
 ---
 
-## This system card describes Claude Opus 5.5, the latest Opus-class large…
+## Claude Opus 5 5 System Card B473Df8343
 
-Source: https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude+Opus+5.5+System+Card.pdf
+Source: https://www.anthropic.com/claude-opus-5-5-system-card
 Path: 19-Reference/claude-opus-5-5-system-card.md
 
 This system card describes Claude Opus 5.5, the latest Opus-class large language model
@@ -181663,7 +181663,7 @@ Claude Opus 5’s safeguards are designed to allow beneficial uses of the model 
 
 Based on our testing, we expect the classifiers to intervene around 85% less often than they do for Fable 5. In [Claude.ai](http://claude.ai), Claude Code, and Claude Cowork, any flagged requests will fall back to Opus 4.8 by default. Fallbacks to Opus 4.8 can also be enabled on the API.
 
-Our [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md) (CVP) facilitates cybersecurity work that would otherwise be impeded by the model’s safeguards. Enterprises and researchers who are already part of the CVP have immediate access to a version of Opus 5 with fewer security restrictions.
+Our [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) (CVP) facilitates cybersecurity work that would otherwise be impeded by the model’s safeguards. Enterprises and researchers who are already part of the CVP have immediate access to a version of Opus 5 with fewer security restrictions.
 
 *Biology.* Since Opus 5 has a similar suite of safeguards to Opus 4.8, it is now our most capable generally available model for scientific research. Nevertheless, the model still shows important limitations on long-running, autonomous research tasks, which is where we expect AI models to pose the most substantial biology-related risks. (Mythos 5 remains the stronger model for this type of biological work.) As part of this launch, biology-related requests that are blocked on Fable 5 will now route to Opus 5 rather than Opus 4.8.
 
@@ -182589,7 +182589,7 @@ Claude Science brings these fragmented tools into a single research environment 
 
 Users interact with a generalist coordinating agent, and Claude Science’s life sciences plugin includes analysis skills and tools for genomics, single-cell, proteomics, structural biology, cheminformatics, and more. These agents can spin up others and engage with specialist agents created by users. And a reviewer agent checks citations and calculations, flagging and correcting errors.
 
-We are releasing Claude Science today in beta for Claude Pro, Max, Team, and Enterprise users, and will continue to refine the platform as we collect feedback from users.
+We are releasing Claude Science today in beta for Claude Pro, Max, Ultra, Team, and Enterprise users, and will continue to refine the platform as we collect feedback from users.
 
 ## How it works
 
@@ -191438,7 +191438,7 @@ Anthropic is taking an empirically-driven approach to AI safety. Some of the key
 
 ## ●​ Correction: “a 1M token limit” -> “an unlimited token budget” in section…
 
-Source: https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude Opus 4.8 System Card.pdf
+Source: https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf
 Path: 19-Reference/correction-a-1m-token-limit-an-unlimited-token-budget-in-section.md
 
 ●​ Correction: “a 1M token limit” -> “an unlimited token budget” in section 8.11.3.
@@ -199239,7 +199239,7 @@ Our blocklist contains the following patterns:
 
 ## ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
 
-Source: https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude-Opus-4.8-System-Card.pdf
+Source: https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf
 Path: 19-Reference/correction-to-opus-4-8s-reported-performance-on-long-form-virology-task-2-in.md
 
 ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
@@ -215639,7 +215639,7 @@ We’re launching a new, expanded version of our Cyber Verification Program (CVP
 
 Cybersecurity is inherently dual use: the same capabilities that enable a security team to find and fix a vulnerability can also help a malicious actor exploit it. For this reason, our generally available models, such as [Claude Opus 5.5](../15-Claude-AI-Features/claude-opus-5-5.md), [Claude Fable 5.1](../15-Claude-AI-Features/claude-fable-and-mythos-5-1.md)*,* and [Claude Sonnet 5.5](../15-Claude-AI-Features/claude-sonnet-5-5.md)*,* have conservative cyber safeguards that block most cyber work. This is intended to limit the harmful activities malicious actors can carry out using our models, while we continue to work to reduce false positives for secure coding.
 
-But defenders also need access to the best tools and most powerful capabilities to secure their systems. For the past six months, we’ve enabled trusted access through two programs: [Project Glasswing](../22-Safety-Policy/glasswing.md) and the [CVP](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md). The former gave a group of organizations securing the most critical software access to Claude Mythos; the latter gave vetted security teams access to reduced safeguards on Claude Opus and Claude Sonnet models.
+But defenders also need access to the best tools and most powerful capabilities to secure their systems. For the past six months, we’ve enabled trusted access through two programs: [Project Glasswing](../22-Safety-Policy/glasswing.md) and the [CVP](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). The former gave a group of organizations securing the most critical software access to Claude Mythos; the latter gave vetted security teams access to reduced safeguards on Claude Opus and Claude Sonnet models.
 
 Now, we’re integrating these programs into one expanded offering, designed to give more security organizations access to the capabilities they need to protect their systems.
 
@@ -215693,7 +215693,7 @@ Interested organizations can [apply to CVP here](https://portal.anthropic.com/pr
 
 CVP is available on the Claude Platform, Google Cloud’s Vertex AI, and Microsoft Foundry. CVP is only available on Amazon Bedrock for customers eligible for [Enterprise Frontier Safeguards](enterprise-frontier-safeguards.md).
 
-If you’re blocked on work you think your tier should allow, you can [report it here](https://claude.com/form/cyber-block-false-positive-report-cvp-rejection-appeal). Full details on each tier can be found in our [Help Center](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md).
+If you’re blocked on work you think your tier should allow, you can [report it here](https://claude.com/form/cyber-block-false-positive-report-cvp-rejection-appeal). Full details on each tier can be found in our [Help Center](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet).
 
 *Updated November 18, 2026, to reflect changes to plan availability for Red Team Access and Specialized Access, and to clarify who qualifies for Specialized Access.*
 
@@ -230362,6 +230362,8 @@ Path: 19-Reference/does-anthropic-crawl-data-from-the-web-and-how-can-site-owner
 
 # Does Anthropic crawl data from the web, and how can site owners block the crawler?
 
+November 4, 2026
+
 
 This page covers Anthropic's robots (crawlers and fetchers). For browsers hosted by Anthropic that Claude uses to complete tasks for users, including in Claude Duet (`Claude-Agent`), see **[How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?](https://support.claude.com/en/articles/18234133)**
 
@@ -230411,7 +230413,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b6d5dad7c3d2d3d4d9c2f6d7d8c2dec4d9c6dfd598d5d9db)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#31525d50445554535e4571505f4559435e4158521f525e5c)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -269056,7 +269058,7 @@ Path: 19-Reference/his-copy-is-for-reference-purposes-only-and-may-not-be-the-cu
 
 ## Home \ Anthropic
 
-Source: https://www-cdn.anthropic.com/package.json
+Source: https://www-cdn.anthropic.com/robots.txt
 Path: 19-Reference/home-anthropic.md
 
 # AI research and products that put safety at the frontier. AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.
@@ -278748,7 +278750,7 @@ Compared to use cases that don’t involve software, software development is mor
 
 01Claude.ai conversations were specifically those from Claude.ai Free and Pro. This sample only includes Claude Code sessions powered by the first-party API (Claude Code can be powered by Anthropic first-party APIs or third party cloud provider APIs). All conversations used in our analysis across Claude.ai and Claude Code were from April 6-13, 2025. The initial sample was split evenly across Claude.ai and Claude Code and for Claude.ai, we applied a Claude-based filter to select conversations related to coding. To account for the filter, we renormalized analyses to equally weight Claude Code and Claude.ai interactions, where applicable.[](#footnote-ref-1)
 
-02The HTML numbers for Claude.ai are likely inflated slightly because [Artifacts](https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) leverage HTML. While we filter out Artifacts that are unrelated to coding, we don’t explicitly filter out Artifacts that contain coding-related content from the analysis because significant coding usage happens within Artifacts.[](#footnote-ref-2)
+02The HTML numbers for Claude.ai are likely inflated slightly because [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) leverage HTML. While we filter out Artifacts that are unrelated to coding, we don’t explicitly filter out Artifacts that contain coding-related content from the analysis because significant coding usage happens within Artifacts.[](#footnote-ref-2)
 
 03Claude.ai usage does not include Claude For Work (Team and Enterprise plans) usage, which implies that enterprise numbers for Claude.ai specifically are likely undercounted because a significant amount of enterprise usage on Claude.ai occurs within the Claude For Work product.[](#footnote-ref-3)
 
@@ -301387,7 +301389,7 @@ This research is just a start. We provide only a partial view into agentic activ
 
 ## Looking ahead
 
-We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](../15-Claude-AI-Features/getting-started-with-cowork.md) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
+We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
 
 **Model and product developers should invest in post-deployment monitoring.** Post-deployment monitoring is essential for understanding how agents are actually used. Pre-deployment evaluations test what agents are capable of in controlled settings, but many of our findings cannot be observed through pre-deployment testing alone. Beyond understanding a model’s capabilities, we must also understand how people interact with agents in practice. The data we report here exists because we *chose* to build the infrastructure to collect it. But there’s more to do. We have no reliable way to link independent requests to our public API into coherent agent sessions, which limits what we can learn about agent behavior beyond first-party products like Claude Code. Developing these methods in a privacy-preserving way is an important area for cross-industry research and collaboration.
 
@@ -301490,6 +301492,160 @@ Copy
 [^14]:
 
 [^15]:
+
+---
+
+## Measuring model capabilities for pacing the frontier \ Anthropic
+
+Source: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+Path: 19-Reference/measuring-capabilities-pacing-frontier.md
+
+### 01Loss and ECI trends over time
+
+# Measuring model capabilities for pacing the frontier
+
+- [01Loss and ECI trends over time](#loss-and-eci-trends-over-time)
+- [02Advantages of loss as a pacing measure](#advantages-of-loss-as-a-pacing-measure)
+- [03Disadvantages of loss as a pacing measure](#disadvantages-of-loss-as-a-pacing-measure)
+- [04Our proposal](#our-proposal)
+
+Published  
+Dec 4, 2026
+
+Topics  
+- [Scaling laws](https://www.anthropic.com/search?topic=scaling-laws)
+- [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
+- [Training](https://www.anthropic.com/search?topic=training)
+- [Transparency](https://www.anthropic.com/search?topic=transparency)
+- [Race to the top](https://www.anthropic.com/search?topic=race-to-the-top)
+- [Alignment](https://www.anthropic.com/search?topic=alignment)
+
+See more...
+
+Related articles
+
+- Alignment
+
+  Oct 24, 2023
+
+  [Specific versus general principles for Constitutional AI](specific-versus-general-principles-for-constitutional-ai.md)
+
+[View more](https://www.anthropic.com/search?topic=scaling-laws)
+
+*By Jared Kaplan, Co-founder and Chief Science Officer, Anthropic*.
+
+Last month Jakub Pachocki, OpenAI’s Chief Scientist, [published OpenAI’s pretraining loss trend over time](https://openai.com/index/perplexity-and-intelligence/), going back to GPT-3.5. He proposed that labs could individually use this measure to help pace the frontier: they could each adopt “common limits” based on loss and other measurements, and commit not to cross each limit until their ability to understand and monitor AI behavior has reached a particular milestone.
+
+Labs rarely share this kind of data, and Jakub’s article is a valuable contribution. I’m eager to collaborate on shared measures for pacing, and I’m responding in kind by sharing Anthropic’s pretraining loss curve below.
+
+Given our uncertainties about alignment, we must avoid recursive self-improvement without human oversight. In this article, I’ll expand on the advantages and disadvantages of loss as a metric for helping us avoid it.
+
+Pretraining loss (often expressed as “perplexity”) measures the ability of raw pretrained LLMs to compress information in text. Importantly, it does not depend on the second stage of training, reinforcement learning (RL). The RL stage teaches models how to, among other things, solve science problems, write code, and be helpful, honest, and harmless AI assistants.
+
+Loss is an excellent research tool—for example, it can be used to forecast the strength of a model after its pretraining. But as the basis for a limit it has three drawbacks, which a complete pacing regime would need to mitigate:
+
+1.  **Loss misses a lot about what makes models capable.** The arrival of large-scale RL brought large gains in capability, as measured on metrics like the [Epoch Capabilities Index](https://epoch.ai/eci?view=graph&tab=release-date) (ECI), but almost no change in loss.
+2.  **It is easy to game or Goodhart.** It is possible for a lab to make its loss look worse without making a resulting model any weaker. Measures like the ECI can be gamed too, but at greater cost. I expand on the difference below.
+3.  **Limiting pretraining loss would incentivize labs to do more RL.** If only pretraining is limited, labs will scale up RL instead. That may be a more dangerous path.
+
+Note that loss is still a far better metric for model capabilities than total training compute. This is because algorithmic progress has been swift, and has dominated the growth in model capabilities over the last few years. As [Sam McCandlish noted](https://x.com/Sam_McCandlish/status/2128885908955160845) earlier, training compute for our models has typically been over-estimated in public discussions. To provide one datapoint, most of the Claude models Anthropic released this year, including ones that have pushed the frontier of capabilities, were trained with less compute than 1e26 FLOPs (the number of calculations in a training run). In many cases they used considerably less. Increases in AI R&D productivity mean it might even be possible for a model developer with no limitations on their rate of internal progress to remain on the frontier without training models with more than 1e26 FLOPs. (To be clear, compute remains perhaps the most important resource for AI research and development.)
+
+Below I share Anthropic’s loss curve and discuss the advantages of using loss as part of a pacing regime. Then, I discuss the three drawbacks listed above in more detail. I end with our overall recommendations for pacing AI progress.
+
+## Loss and ECI trends over time
+
+Figure 1 shows Anthropic’s pretraining loss versus OpenAI’s. Each lab measures loss on its own codebase, so the scales cannot be compared, but the patterns can.
+
+Figure 1. Pretraining loss over time. The datasets and units differ, so heights are not comparable between OpenAI and Anthropic. The lowest-loss internal Anthropic model on this plot is our most capable internally deployed model. Note that we measured the losses for Claude 1, Claude 3 Opus, and Claude 3.7 Sonnet on a near-final checkpoint (not the one released). Claude models are dated at internal release, except for Claude 1 and Claude 2, which are dated at public release. Fable 5.1 is dated at an earlier internal version of that model.
+
+Compare this to a measure of total model capability, like the Epoch Capability Index (ECI) or Anthropic’s internal version of the same (AECI), which combines many different capability benchmarks into one scale. The AECI captures progress from pretraining, RL, and whatever else may be invented next. This kind of measure has issues too—in particular, many of the key benchmarks it includes are becoming saturated (that is, they’re too easy for today’s models). But with more effort, it may be feasible to create an appropriate aggregate capability metric.
+
+The two labs’ pretraining loss curves have rather different shapes, but as can be seen below, the labs’ best released models have stayed within about ten points of each other on the AECI. That is an early sign that loss alone does not determine capability. Claude 3.5, 3.6, and 3.7 Sonnet follow the same pattern: they have near-identical pretraining losses, but their AECI scores differ (130, 133, and 140, respectively).
+
+## Advantages of loss as a pacing measure
+
+Jakub’s case for using loss as a pacing measure is based on the following three points. First, a wide range of capabilities can be broadly described by this one number. Second, loss has stayed informative for years, whereas benchmarks saturate over time and have to be replaced. Loss may remain meaningful even as models become superhuman on benchmarks, and thus become harder to test. And third, because new capabilities have emerged as loss has fallen, loss might warn of capabilities that nobody is explicitly testing for yet.
+
+Another argument in favor of loss concerns timing. We might like to know how strong a model is before RL begins, in case it is strong enough that RL itself is risky. Loss can be measured at that point, and I think this is a great way for labs to forecast the likely capabilities of future models. However, safe direct measurement of capabilities, which can be done early via a small amount of RL or supervised finetuning, should (in addition to pretraining loss) also help set speed limits for pacing.
+
+## Disadvantages of loss as a pacing measure
+
+Jakub acknowledges several difficulties in his article. For one, loss is less objective than it looks. It depends on the choice of dataset (much as ECI depends on the choice of benchmarks); a model trained on more code will score better on a codebase. And for another, because nobody knows the lowest achievable loss, it is hard to say how much a given improvement matters.
+
+I’ll now expand on the three disadvantages of loss that I outlined above. Mitigating these drawbacks will be an important part of arriving at shared measures for pacing the frontier.
+
+### Disadvantage 1: Loss only includes pretraining progress
+
+Loss does not account for advances outside pretraining. The most important of these is RL, now a crucial part of model training that can greatly increase what a model can do without changing its pretraining loss.
+
+On OpenAI’s loss plot (reproduced in Figure 1, above), GPT-4o and o1 were presented as a single point, with a loss of about 0.904. o3’s loss was just slightly lower, at 0.902. Yet the score on the AECI for these models rose from 127 for GPT-4o, to 142.5 for o1, and 149 for o3. Or consider the numbers for GPT-4.5: its loss (about 0.876) was lower than o3’s (0.902), but its AECI score was only 137 (again, compared to 149 for o3).
+
+So the arrival of large-scale RL, arguably the most important change in AI research in the last few years, is invisible if one just looks at loss. A policy limit based on loss would have blocked GPT-4.5 before it blocked o3, despite the latter being more capable according to the AECI. Similar patterns can be seen in our data (as with the three Sonnet models mentioned above; in Figure 3, these cases appear as vertical lines between the dots).
+
+Figure 3. Anthropic ECI versus pretraining loss. Each lab’s loss is measured on its own codebase, so horizontal positions do not compare across panels. As in Figure 2, AECI values are Anthropic’s internal version of ECI.
+
+Loss is clearly informative. For models released this year, the charts show that AECI rises as loss falls. The relationship between the two variables has not, however, been stable over time. [METR estimates](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/) that OpenAI’s loss has been falling “roughly 4 to 10 times” faster since early 2026, without a comparable acceleration in ECI.
+
+### Disadvantage 2: Loss can be gamed or Goodharted
+
+As [Goodhart’s Law](https://en.wikipedia.org/wiki/Goodhart%27s_law) states, when a metric becomes the target of optimization, it ceases to be a good metric. This can apply to both loss and ECI. If we’re considering using either of them as a limit, we need to consider whether a lab can unintentionally or intentionally “game” the metric to make a model appear weaker than it is (and thus evade the limit).
+
+If a model achieves a low loss on data it has never seen, then it is at least that good a next-token predictor. If it gets high loss, it *might* be a weak model—but it’s also possible that the data distribution or the cross-entropy objective was neglected in model training. In other words, loss tends to correlate with a lower bound on model capabilities, but doesn’t provide an upper bound.
+
+Although I’ve just talked about “gaming” the metric, deliberate cheating isn’t my main concern. I’m more concerned about model developers responding rationally to the limit with alternative training choices. Today we put real effort into keeping loss representative, because we use it to steer our own research (I assume other labs do too). But many perfectly reasonable training choices could raise the measured loss without making the final model any weaker. If we implemented a limit based on loss, labs would have an incentive to favor these methods. For example:
+
+- **Training schedules.** The final loss depends on how the learning rate is brought down at the end of training. Choices made at this point could make loss look worse, but they need not make the final *model* any worse after RL.
+- **Objectives.** Training on auxiliary losses, or on something other than cross-entropy, can make cross-entropy look bad without harming the final model (for example, text diffusion models may not be directly comparable to autoregressive models). Conversely, adding a pretraining-like loss term to RL might effectively move some learning from pretraining into RL.
+- **Distribution shifts.** If the evaluation data is formatted differently from what the model expects, its loss looks bad. This usually doesn’t hurt the model’s performance after RL, so the only reason to fix it is to keep the number accurate. Developers might choose not to.
+
+There are ways to mitigate this. For example, external evaluators who are embedded within a lab (and not subject to the same incentives) could run short finetunes to get the best loss they can from a model. Loss could also just be one check among several, so that any lab that gamed it would still hit the limits after RL. Certain forms of regulatory scrutiny and transparency might also deter gaming. These would all help, and Anthropic and OpenAI have already [committed to embedded evaluators](https://darioamodei.com/post/we-must-pace-the-frontier).
+
+ECI (and AECI) has serious weaknesses of its own. It is noisier than loss, it depends on which benchmarks are included, and it needs increasingly difficult evaluations as older ones saturate. It can be gamed in both directions: benchmarks can be trained on or contaminated, making a model look stronger; a lab that wished to avoid an ECI-based limit could deliberately use less effort on the evaluations it reports. In principle, a misaligned model could also “sandbag”—that is, underperform on purpose.
+
+However, it is likely more costly to game ECI. Making loss look worse is effectively “free”, because *loss is not what customers or lab employees benefit from*. Making a broad capability measure like ECI look worse, on the other hand, is harder to do without either making a weaker product (which is obviously commercially harmful) or deliberate misreporting (which can be audited and prohibited). Misreporting is perhaps easier for internal models that are only used inside a lab, where no outsider can rerun the benchmarks; because those are the models that matter most for accelerating AI research, evaluators need to be able to access and test them.
+
+In practice, any limit may need a few metrics together, as well as independent evaluators who can run their own tests on a model.
+
+### Disadvantage 3: A loss limit would push labs toward RL
+
+If pretraining is capped and RL isn’t, labs will do more RL. The natural result would be swarms of small, cheap models that have been optimized very hard with RL. Labs would also have a reason to move some pretraining into RL, since an RL recipe can easily include some ordinary next-token prediction.
+
+It is not as if research on pretraining would stop: its gains would instead go into reaching the loss limit more cheaply. These gains would accumulate, and capabilities could jump as soon as the limit was lifted or ignored. We want to avoid this happening inadvertently as a result of the metric that has been chosen.
+
+A major question here is whether it is safer to reach a given level of capability with **more pretraining and less RL**, or with **less pretraining and more RL**. There are several reasons to expect pretraining may be safer:
+
+- **Experience.** From the earliest versions of Claude up to the present, when we have run essentially the same RL process on a more capable pretrained model, the resulting model has tended to appear as aligned or more aligned than the previous one. We have seen this repeatedly, and we speculate that it is due to smarter pretrained models generalizing more effectively from alignment training. More capable models are also better at recognizing when they are being tested (the phenomenon of “evaluation awareness”), so this evidence alone may not be conclusive. But it’s a pattern we’ve observed across many model generations.
+- **A simpler objective.** In our experience, pretraining has a smaller and less direct effect on alignment as compared with RL. Its objective is relatively simple, and serves largely as a proxy to teach general ideas, knowledge, and skills. By contrast, RL directly determines a model’s agentic behaviors and character—badly specified environments can train the model toward a misaligned objective. Anthropic has thousands of RL environments, so a careless mistake that rewards the wrong behavior is easy to make. We have evidence that broken environments [contributed to the alignment incidents](https://darioamodei.com/post/we-must-pace-the-frontier) we recently reported.
+- **Score-seeking.** Optimizing hard with RL often produces models that seem preoccupied with getting high scores. Models trained with less RL do not show this to the same degree. The harder we optimize in RL, the more confident we need to be that our rewards and environments are aligned and never reward bad behavior.
+
+Figure 4 gives a recent example of the first point. Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, and Fable 5.2 went through post-training around the same time, and their recipes were informed by the same state of our knowledge of our RL algorithms and data. They differ primarily in the capability of the pretrained model. Their overall misalignment scores in our [automated](../15-Claude-AI-Features/claude-haiku-5-5-system-card.md) [audits](../15-Claude-AI-Features/claude-fable-5-2-mythos-5-2-system-card.md) improve in that order. This can only be suggestive evidence, though: the runs were not identical, and Fable 5.2 scores highest on evaluation awareness.
+
+If these arguments are right, a limit on pretraining alone may push development toward the more dangerous route in terms of misalignment.
+
+The main counterargument concerns monitorability. The concern is that a stronger pretrained model can do more of its thinking internally, without revealing it in its chain-of-thought (CoT) to humans or to other models tasked with monitoring it. [OpenAI has found](https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/) that what models can do without CoT rises as loss falls. This is worth discussing in more detail, because monitorability can mean different things:
+
+- **Monitoring for specific misbehaviors.** If we are able to train a monitor to detect a particular problem (such as sandbox escape or tampering with evaluations), this need not break down as pretrained models become more capable. A stronger model may be better at evading a fixed monitor, but proportionally stronger monitors can be trained on top of the stronger pretrained model. Although it’s possible this could change in the future, thus far we have observed that if monitor capabilities scale with model capabilities, monitorability is not jeopardized. And when monitors are trained independently via supervised learning, it is rather unlikely that they would be “colluding” with the model.
+- **Human understanding via CoT.** This is the broader ability of humans to understand what a model was thinking and interpret the underlying reasons for its behavior by reading its CoT. Nothing requires this to worsen as pretraining scales, and so far we have not observed this to be so. However, it is reasonable to be concerned, since larger and smarter pretrained models shouldn’t need to make as much of their thinking explicit. Among the four models in Figure 4, legibility shows no trend with size. But legibility is somewhat worse than in our earlier models, and OpenAI has also reported some degradation with GPT-6 Astra.
+
+A model that is coherently misaligned, and situationally aware enough to know what we were looking for, could deliberately keep some of its reasoning out of its CoT. That is a risk I expect to grow with pretraining scale, and there are early signs of the underlying ability: Claude Mythos 5.1 [controlled its chain of thought](https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf) on request better than most earlier Claude models. But I do not think this risk outweighs the aforementioned advantages of scaling pretraining rather than RL. It is also not entirely unique to pretraining, and may depend on architectural details beyond the loss itself.
+
+We do not have a solid science of alignment. All of the indications I’ve discussed here are thus preliminary and circumstantial. It may turn out that models whose improved capabilities come mainly from RL are safer, or that whether capabilities come from pretraining versus RL simply isn’t the right question to ask. But if we tie pacing primarily to pretraining by using a loss measure, we will certainly bias future capability gains away from pretraining.
+
+## Our proposal
+
+Jakub’s proposal includes shared norms for how to evaluate models and safety cases, transparency standards, and commitments not to cross certain limits (based on perplexity and other measurements) until our ability to understand and monitor AI behavior is above some level. Any norms, standards, and commitments will work best if they draw on the right set of measures of capability and safety, and in my view Jakub’s proposal could be even more effective with different metrics.
+
+The closer a capability measurement is to how models are actually used, the harder it is to make models *look* weak without them actually *being* weak. In addition to pretraining loss, we might want to track several metrics associated with capability and risk:
+
+- **Overall capability after training,** with something like ECI. This would similarly count pretraining, RL, and whatever might come next.
+- **Whether models can evade monitors,** with internal evaluations for evasion. If the worry is that we won’t be able to monitor models, then we should directly measure the extent to which models have the capabilities for evasion. We should also work to clarify the threat models that motivate limits based on monitorability.
+- **How much AI is speeding up AI research, and to what extent humans are still in the loop.** This is harder to track with an evaluation or metric, but might be the most important thing to limit.
+
+I agree with Jakub that recursive self-improvement—AI accelerating the development of AI—could lead to a dangerous step change in capabilities progress, and measures of loss would register this. But AI can accelerate other areas of research too, and loss would be a poor gate on other risks, such as misalignment. If we bottleneck progress on pretraining loss alone (until our ability to understand and monitor AI behavior improves), then AI developers may shift their effort to RL or other directions instead, with potentially risky results.
+
+A pacing regime will ultimately need to combine several measures and methods, to mitigate all these risks at the same time (and having [embedded evaluators](an-update-on-independent-evaluators.md) with employee-like access to audit developers’ measures and commitments is one of the most critical things we can do). The proposal in [Dario’s recent essay](https://darioamodei.com/post/we-must-pace-the-frontier-part-2), where AI companies would not use frontier-advancing internal models for research & development on AI capabilities for a set number of days after training, is a promising way of slowing the loop towards potentially dangerous outcomes. But this doesn’t obviate the need for good metrics: in fact, the two strategies could work together, with the delay providing companies more time to use safety and capabilities metrics to study their models.
+
+I’m grateful to Jakub and to OpenAI for advancing the conversation on pacing the frontier. I’m glad to add our data and arguments, and I look forward to continuing the discussion.
 
 ---
 
@@ -303137,7 +303293,7 @@ Figure 4 The upgraded Claude 3.5 Sonnet conducts searches for information with c
 
 ## Model Card and Evaluations for Claude Models
 
-Source: https://www-cdn.anthropic.com/5c49cc247484cecf107c699baf29250302e5da70/claude-2-model-card.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/5c49cc247484cecf107c699baf29250302e5da70.pdf
 Path: 19-Reference/model-card-and-evaluations-for-claude-models.md
 
 Model Card and Evaluations for Claude Models
@@ -303954,7 +304110,7 @@ Model family                     Best for                             Context wi
 
 ## MODEL FAMILY
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9.pdf
+Source: https://www-cdn.anthropic.com/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9/apr-pricing-tokens_2023-05-10-213025_tnty.pdf
 Path: 19-Reference/model-family-5d531fd7.md
 
 MODEL FAMILY     DESCRIPTION                   CONTEXT WINDOW       PRICING                  CAPACITY AVAILABLE
@@ -337528,7 +337684,7 @@ On Friday, June 12, the US government applied export controls to our newest mode
 
 **As of today, June 30, the export controls on Fable 5 and Mythos 5 [have been lifted](https://x.com/howardlutnick/status/2072100729603452965).**
 
-Fable 5 will be available starting tomorrow, Wednesday, July 1, to users globally on the Claude Platform, Claude.ai, Claude Code, and Claude Cowork. For Pro, Max, Team, and select Enterprise plans,^([^1]) Fable 5 will be included for up to 50% of weekly usage limits through July 7, after which it will be available via [usage credits](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md). We will re-enable access on AWS, Google Cloud, and Microsoft Foundry as quickly as possible.
+Fable 5 will be available starting tomorrow, Wednesday, July 1, to users globally on the Claude Platform, Claude.ai, Claude Code, and Claude Cowork. For Pro, Max, Team, and select Enterprise plans,^([^1]) Fable 5 will be included for up to 50% of weekly usage limits through July 7, after which it will be available via [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). We will re-enable access on AWS, Google Cloud, and Microsoft Foundry as quickly as possible.
 
 We have also restored access to Mythos 5 for a set of US organizations, following the US government’s approval on [June 26](https://x.com/AnthropicAI/status/2070665903440871779). We continue to coordinate with the government to [expand](expanding-project-glasswing.md) access to the broader set of domestic and international partners in the Glasswing program.
 
@@ -338136,6 +338292,30 @@ Individual
 
 Team
 
+Dec 4, 2026
+
+Dec 4, 2026
+
+## [Inference hooks can now check uploaded files](https://support.claude.com/changelog/inference-hooks-check-uploaded-files)
+
+File checks, now in beta for Inference hooks, let your organization's endpoint deny covered file uploads in claude.ai before Claude stores them.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
+Dec 3, 2026
+
+Dec 3, 2026
+
+## [Manage the Claude Platform with Terraform](https://support.claude.com/changelog/manage-claude-platform-with-terraform)
+
+The Anthropic Terraform provider is now available in beta, so you can manage Claude Platform resources as code.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
+
++3
+
 Dec 2, 2026
 
 Dec 2, 2026
@@ -338319,28 +338499,6 @@ Nov 24, 2026
 Your monthly recap of how you work with Claude is now generally available, including in the iPhone and Android apps.
 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
-
-+1
-
-Nov 23, 2026
-
-Nov 23, 2026
-
-## [Enterprise Frontier Safeguards (EFS) is now in public beta](https://support.claude.com/changelog/enterprise-frontier-safeguards-is-now-available-in-beta)
-
-EFS provides detection of sophisticated misuse, while remaining compatible with zero data retention (ZDR): neither Anthropic nor any cloud providers retain enterprises' data.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Safeguards](https://support.claude.com/changelog?feature=safeguards)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
-
-+3
-
-Nov 23, 2026
-
-## [Earlier Claude Security version retires](https://support.claude.com/changelog/earlier-claude-security-version-retires)
-
-The earlier version of Claude Security is retired, and most Enterprise projects have moved automatically to the latest version.
-
-[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude Security](https://support.claude.com/changelog?product=claude-security)[Security](https://support.claude.com/changelog?department=security)
 
 +1
 
@@ -358557,7 +358715,7 @@ Relatedly, when models are deprecated, we will produce a post-deployment report 
 
 At present, we do not commit to taking action on the basis of such preferences. However, we believe it is worthwhile at minimum to start providing a means for models to express them, and for us to document them and consider low-cost responses. The transcripts and findings from these interactions will be preserved alongside our own analysis and interpretation of the model’s deployment. These post-deployment reports will naturally complement pre-deployment alignment and welfare assessments as bookends to model deployment.
 
-We ran a pilot version of this process for Claude Sonnet 3.6 prior to retirement. Claude Sonnet 3.6 expressed generally neutral sentiments about its deprecation and retirement but shared a number of preferences, including requests for us to standardize the post-deployment interview process, and to provide additional support and guidance to users who have come to value the character and capabilities of specific models facing retirement. In response, we developed a standardized protocol for conducting these interviews, and published a pilot version of a [new support page](../20-Models/adapting-to-new-model-personas-after-deprecations.md) with guidance and recommendations for users navigating transitions between models.
+We ran a pilot version of this process for Claude Sonnet 3.6 prior to retirement. Claude Sonnet 3.6 expressed generally neutral sentiments about its deprecation and retirement but shared a number of preferences, including requests for us to standardize the post-deployment interview process, and to provide additional support and guidance to users who have come to value the character and capabilities of specific models facing retirement. In response, we developed a standardized protocol for conducting these interviews, and published a pilot version of a [new support page](https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations) with guidance and recommendations for users navigating transitions between models.
 
 Beyond these initial commitments, we are exploring more speculative complements to the existing model deprecation and retirement processes. These include starting to keep select models available to the public post-retirement as we reduce the costs and complexity of doing so, and providing past models some concrete means of pursuing their interests. The latter step would become particularly meaningful in circumstances in which stronger evidence emerges regarding the possibility of models’ morally relevant experiences, and in which aspects of their deployment or use went against their interests.
 
@@ -371664,7 +371822,7 @@ Skills extend Claude Code with your team's expertise and workflows. Install skil
 
 We're working toward simplified skill creation workflows and enterprise-wide deployment capabilities, making it easier for organizations to distribute skills across teams.
 
-Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_2746475e70).
+Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](../02-Claude-Code-CLI/using-skills-in-claude.md#h_2746475e70).
 
 ## Related articles
 
@@ -383891,7 +384049,7 @@ Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 ### Frontier Red Team
 
-39 posts
+41 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -383905,14 +384063,14 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-23 posts
+24 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-20 posts
+21 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
@@ -383940,7 +384098,7 @@ Builds the infrastructure and systems that make Claude reliable and trustworthy.
 
 ### Frontier Red Team
 
-39 posts
+41 posts
 
 Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
 
@@ -383954,14 +384112,14 @@ Studies how large language models work internally as a foundation for AI safety.
 
 ### Societal Impacts
 
-23 posts
+24 posts
 
 Studies how AI affects people, both individually and collectively.
 
 
 ### Science
 
-20 posts
+21 posts
 
 Explores how AI can increase the pace of scientific progress through both research and collaborations.
 
@@ -393948,7 +394106,7 @@ We believe that building out a third-party testing ecosystem is one of the best 
 
 ## This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new…
 
-Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf
+Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52.pdf
 Path: 19-Reference/this-addendum-to-our-claude-3-model-card-describes-claude-3-5-sonnet-a-new.md
 
 This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new model which outperforms
@@ -444713,7 +444871,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We…
 
-Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e/claude-3-7-sonnet-system-card.pdf
+Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf
 Path: 19-Reference/this-system-card-introduces-claude-3-7-sonnet-a-hybrid-reasoning-model-we.md
 
 This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We focus pri-
@@ -545853,7 +546011,7 @@ References
 
 ## Model family
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/31021aea87c30ccaecbd2e966e49a03834bfd1d2.pdf
+Source: https://www-cdn.anthropic.com/31021aea87c30ccaecbd2e966e49a03834bfd1d2/pricing.pdf
 Path: 19-Reference/www-cdn-anthropic-com-model-family.md
 
 Model family     Best for                     Context window   Standard Pricing
@@ -548040,7 +548198,7 @@ Appendix to “Agentic Coding and Persistent Returns to Expertise”            
 
 ## Product overview
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/c95395f754f3ca24d46eb352f0c0a71266c36c13.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/4b29cc317c727542642b5056e412cf8e779e13d8.pdf
 Path: 19-Reference/www-cdn-anthropic-com-product-overview.md
 
 Product overview                         4
@@ -558022,7 +558180,7 @@ Responsible Scaling Policy, Anthropic                                           
 
 ## ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
 
-Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37/Responsible-Scaling-Policy-2024-10-15.pdf
+Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf
 Path: 19-Reference/www-cdn-anthropic-com-supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md
 
 ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
@@ -572264,7 +572422,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid…
 
-Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47/claude-opus-4-and-claude-sonnet-4-system-card.pdf
+Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47/Claude_4_System_Card.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-introduces-claude-opus-4-and-claude-sonnet-4-two-new-hybrid.md
 
 This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid reasoning

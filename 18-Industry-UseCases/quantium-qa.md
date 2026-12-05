@@ -2,7 +2,7 @@
 title: "Quantium Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/quantium-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:20Z"
+fetched_at: "2026-12-05T06:21:19Z"
 tags: ["agents", "case-studies", "claude-code", "enterprise"]
 ---
 
@@ -91,21 +91,6 @@ The thing most enterprises don’t realize yet is that the agent layer doesn’t
 ## Claude Cowork is the newest piece of this picture. Where does it fit for you, and what’s holding broader enterprise rollout back?
 
 **Spratt:** With the increased capability of Cowork, we’re carefully weighing how we balance this with our trust obligations. Identity management is one of the major components we’re thinking about. Rolling out Cowork well requires admins to actually set up their roles for knowledge workers so agents can act autonomously.Once that mapping exists, the information security guardrails fall into place. The demand for Cowork is enormous. Every CIO and CISO we talk to is asking about it.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,13 +2,11 @@
 title: "Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list"
 category: "20-Models"
-fetched_at: "2026-12-04T06:21:22Z"
+fetched_at: "2026-12-05T06:20:55Z"
 tags: ["claude-code", "models"]
 ---
 
 # Claude Sonnet 4.6 is leaving the model selector and model list
-
-Updated today
 
 
 We’re removing Claude Sonnet 4.6 from the model selector in Claude and the model list in Claude Code for some plans. We recommend Claude Sonnet 5.5 as a replacement. This article explains what’s changing and when, where Sonnet 4.6 stays available, and what happens to your existing chats and Claude Code sessions.
@@ -55,7 +53,7 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
+Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
 
 ### In Claude Code
 

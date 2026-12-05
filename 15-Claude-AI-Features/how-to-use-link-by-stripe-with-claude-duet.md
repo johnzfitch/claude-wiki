@@ -2,11 +2,13 @@
 title: "How to use Link by Stripe with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:13Z"
+fetched_at: "2026-12-05T06:20:33Z"
 tags: ["claude-ai"]
 ---
 
 # How to use Link by Stripe with Claude Duet
+
+November 4, 2026
 
 
 Connect Link, Stripe's digital wallet, to Claude Duet so it can pay for purchases you approve.

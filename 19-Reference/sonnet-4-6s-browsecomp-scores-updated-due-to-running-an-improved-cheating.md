@@ -2,7 +2,7 @@
 title: "​●​ ​Sonnet 4.6’s BrowseComp scores updated due to running an improved cheating​"
 source_url: "https://www-cdn.anthropic.com/bbd8ef16d70b7a1665f14f306ee88b53f686aa75.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:38Z"
+fetched_at: "2026-12-05T06:21:04Z"
 tags: ["news-research"]
 ---
 

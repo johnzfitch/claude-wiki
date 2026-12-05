@@ -1,6 +1,6 @@
 # News, Research & Reference
 
-817 pages. The full text of every page is in [llms.txt](llms.txt).
+818 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [$100 million for the Claude Partner Network \ Anthropic](claude-partner-network.md) — We’re launching the Claude Partner Network, a program for partner organizations helping enterprises adopt Claude. We’re committing an initial \$100 million to…
 - [1 Introduction and executive summary​](1-introduction-and-executive-summary-da96a150.md) — 1 Introduction and executive summary​                                                      5
@@ -236,6 +236,7 @@
 - [Claude Opus 4 and 4.1 can end certain conversations \ Anthropic](end-subset-conversations.md) — We recently gave Claude Opus 4 and 4.1 the ability to end conversations in our consumer chat interfaces. This ability is intended for use in rare, extreme…
 - [Claude Opus 4.1 \ Anthropic](claude-opus-4-1.md) — Today we're releasing Claude Opus 4.1, an upgrade to Claude Opus 4 on agentic tasks, real-world coding, and reasoning. We plan to release substantially larger…
 - [Claude Opus 4.6 \ Anthropic](claude-opus-4-6.md) — We’re upgrading our smartest model.
+- [Claude Opus 5 5 System Card B473Df8343](claude-opus-5-5-system-card.md) — This system card describes Claude Opus 5.5, the latest Opus-class large language model
 - [Claude Partner Network Services Track and Partner Hub \ Anthropic](services-track-partner-hub.md) — Almost every large enterprise is moving AI into production, and many have discovered something important: a successful pilot is not the same as a system a…
 - [Claude reveals ECDSA curve origins \ Anthropic](ecdsa-curve-origins.md) — “It’s just timestamps”: the decades-old mystery of the origins of one of the most popular cryptographic standards has been explained.
 - [Claude Science, an AI workbench for scientists \ Anthropic](claude-science-ai-workbench.md) — AI has the potential to dramatically accelerate the pace of scientific discovery and the development of healthcare interventions. Since launching our efforts…
@@ -530,6 +531,7 @@
 - [Measuring faithfulness in Chain-of-Thought reasoning \ Anthropic](measuring-faithfulness-in-chain-of-thought-reasoning.md) — Large language models (LLMs) perform better when they produce step-by-step, “Chain-of-Thought” (CoT) reasoning before answering a question, but it is unclear…
 - [Measuring LLMs' impact on N-day exploits \ Anthropic](n-days.md) — Winnie Xiao, Tim Abbott, Nicholas Carlini, Newton Cheng, David Forsythe, Keane Lucas, Milad Nasr, and Shikhar Sakhuja
 - [Measuring LLMs’ ability to develop exploits \ Anthropic](exploit-evals.md) — Newton Cheng, Keane Lucas, Winnie Xiao, Nicholas Carlini, and Milad Nasr
+- [Measuring model capabilities for pacing the frontier \ Anthropic](measuring-capabilities-pacing-frontier.md) — By Jared Kaplan, Co-founder and Chief Science Officer, Anthropic.
 - [Measuring political bias in Claude \ Anthropic](political-even-handedness.md) — - We work to train Claude to be politically even-handed in its responses. We want it to treat opposing political viewpoints with equal depth, engagement, and…
 - [Measuring political bias in Claude \ Anthropic](research-political-even-handedness.md) — - We work to train Claude to be politically even-handed in its responses. We want it to treat opposing political viewpoints with equal depth, engagement, and…
 - [Measuring progress on scalable oversight \ Anthropic](measuring-progress-on-scalable-oversight-for-large-language-models.md) — Developing safe and useful general-purpose AI systems will require us to make progress on scalable oversight: the problem of supervising systems that…
@@ -722,7 +724,6 @@
 - [This system card describes Claude Opus 4.6, a large language model from…](this-system-card-describes-claude-opus-4-6-a-large-language-model-from.md) — This system card describes Claude Opus 4.6, a large language model from Anthropic.
 - [This system card describes Claude Opus 5, the latest large language model from…](this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md) — This system card describes Claude Opus 5, the latest large language model from Anthropic.
 - [This system card describes Claude Opus 5, the latest large language model from…](www-cdn-anthropic-com-this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md) — This system card describes Claude Opus 5, the latest large language model from Anthropic.
-- [This system card describes Claude Opus 5.5, the latest Opus-class large…](claude-opus-5-5-system-card.md) — This system card describes Claude Opus 5.5, the latest Opus-class large language model
 - [This system card describes Claude Sonnet 5, the latest model in Anthropic’s…](this-system-card-describes-claude-sonnet-5-the-latest-model-in-anthropics.md) — This system card describes Claude Sonnet 5, the latest model in Anthropic’s Sonnet family.
 - [This system card describes Claude Sonnet 5, the latest model in Anthropic’s…](www-cdn-anthropic-com-this-system-card-describes-claude-sonnet-5-the-latest-model-in-anthropics.md) — This system card describes Claude Sonnet 5, the latest model in Anthropic’s Sonnet family.
 - [This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We…](this-system-card-introduces-claude-3-7-sonnet-a-hybrid-reasoning-model-we.md) — This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We focus pri-

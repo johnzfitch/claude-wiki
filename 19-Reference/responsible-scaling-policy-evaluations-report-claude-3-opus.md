@@ -2,7 +2,7 @@
 title: "Responsible Scaling Policy Evaluations Report – Claude 3 Opus"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/210523b8e11b09c704c5e185fd362fe9e648d457.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:47Z"
+fetched_at: "2026-12-05T06:20:52Z"
 tags: ["evaluation", "news-research"]
 ---
 

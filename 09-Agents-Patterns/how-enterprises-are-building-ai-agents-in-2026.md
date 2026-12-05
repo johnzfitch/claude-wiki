@@ -2,7 +2,7 @@
 title: "How enterprises are building AI agents in 2026 | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-enterprises-are-building-ai-agents-in-2026"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-04T06:21:27Z"
+fetched_at: "2026-12-05T06:19:52Z"
 tags: ["agents", "enterprise"]
 ---
 
@@ -71,6 +71,16 @@ We're also finding that while coding has been the proving ground for AI agents,
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleDec 3, 2026
+
+### Containing AI agents with honeytokens
+
+We show how honeytokens, combined with inference hooks, can detect and stop agents that exceed their scope or escape their sandboxes.
+
+Claude Enterprise
+
+(opens in new tab)[](../19-Reference/migrating-api-to-rust.md)
+
 ArticleNov 25, 2026
 
 ### Migrating our Messages API to Rust
@@ -94,15 +104,5 @@ ArticleNov 9, 2026
 ### Claude can design electronic prototypes from start to finish
 
 We asked Claude to design three electronic devices: a speakerphone, a voice-assistant hub, and a handheld virtual pet. The prototypes worked without any fixes to their circuitry.
-
-(opens in new tab)[](../19-Reference/components-of-agent-memory.md)
-
-ArticleNov 6, 2026
-
-### The components of agent memory
-
-For Claude to learn from experience, it has to decide what's worth remembering before it knows what's next. Here's how "dreaming" helps it organize memory and correct mistakes.
-
-Claude Platform
 
 (opens in new tab)

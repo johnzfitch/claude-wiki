@@ -2,8 +2,8 @@
 title: "Quickstart - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/quickstart"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-17T06:24:23Z"
-last_modified: "Tue, 17 Nov 2026 03:41:13 GMT"
+fetched_at: "2026-12-05T06:19:21Z"
+last_modified: "Sat, 05 Dec 2026 04:49:04 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -185,7 +185,7 @@ async def main():
     async for message in query(
         prompt="Review utils.py for bugs that would cause crashes. Fix any issues you find.",
         options=ClaudeAgentOptions(
-            allowed_tools=["Read", "Edit", "Glob"],  # Auto-approve these tools
+            allowed_tools=["Read", "Glob"],  # Auto-approve these tools
             permission_mode="acceptEdits",  # Auto-approve file edits
         ),
     ):
@@ -210,7 +210,7 @@ import { query } from "@anthropic-ai/claude-agent-sdk";
 for await (const message of query({
   prompt: "Review utils.py for bugs that would cause crashes. Fix any issues you find.",
   options: {
-    allowedTools: ["Read", "Edit", "Glob"], // Auto-approve these tools
+    allowedTools: ["Read", "Glob"], // Auto-approve these tools
     permissionMode: "acceptEdits" // Auto-approve file edits
   }
 })) {
@@ -233,7 +233,7 @@ This code has three main parts:
 
 1.  **`query`**: the main entry point that creates the agentic loop. It returns an async iterator, so you use `async for` to stream messages as Claude works. See the full API in the [Python](agent-sdk-python.md#query) or [TypeScript](agent-sdk-typescript.md#query) SDK reference.
 2.  **`prompt`**: what you want Claude to do. Claude figures out which tools to use based on the task.
-3.  **`options`**: configuration for the agent. This example uses `allowedTools` to pre-approve `Read`, `Edit`, and `Glob`, and `permissionMode: "acceptEdits"` to auto-approve file changes. Other options include `systemPrompt`, `mcpServers`, and more. See all options for [Python](agent-sdk-python.md#claudeagentoptions) or [TypeScript](agent-sdk-typescript.md#options).
+3.  **`options`**: configuration for the agent. This example uses `allowedTools` to pre-approve `Read` and `Glob`, and `permissionMode: "acceptEdits"` to auto-approve file changes. Other options include `systemPrompt`, `mcpServers`, and more. See all options for [Python](agent-sdk-python.md#claudeagentoptions) or [TypeScript](agent-sdk-typescript.md#options).
 
 The `async for` loop keeps running as Claude thinks, calls tools, observes results, and decides what to do next. Each iteration yields a message: Claude’s reasoning, a tool call, a tool result, or the final outcome. The SDK handles the orchestration, tool execution, context management, and retries, so you consume the stream. The loop ends when Claude finishes the task or hits an error. The message handling inside the loop filters for human-readable output. Without filtering, you’d see raw message objects including system initialization and internal state, which is useful for debugging but noisy otherwise.
 
@@ -293,14 +293,14 @@ TypeScript
 
 ```python
 options = ClaudeAgentOptions(
-    allowed_tools=["Read", "Edit", "Glob", "WebSearch"], permission_mode="acceptEdits"
+    allowed_tools=["Read", "Glob", "WebSearch"], permission_mode="acceptEdits"
 )
 ```
 
 ```python
 const _ = {
   options: {
-    allowedTools: ["Read", "Edit", "Glob", "WebSearch"],
+    allowedTools: ["Read", "Glob", "WebSearch"],
     permissionMode: "acceptEdits"
   }
 };
@@ -314,7 +314,7 @@ TypeScript
 
 ```python
 options = ClaudeAgentOptions(
-    allowed_tools=["Read", "Edit", "Glob"],
+    allowed_tools=["Read", "Glob"],
     permission_mode="acceptEdits",
     system_prompt="You are a senior Python developer. Always follow PEP 8 style guidelines.",
 )
@@ -323,7 +323,7 @@ options = ClaudeAgentOptions(
 ```python
 const _ = {
   options: {
-    allowedTools: ["Read", "Edit", "Glob"],
+    allowedTools: ["Read", "Glob"],
     permissionMode: "acceptEdits",
     systemPrompt: "You are a senior Python developer. Always follow PEP 8 style guidelines."
   }
@@ -338,14 +338,14 @@ TypeScript
 
 ```python
 options = ClaudeAgentOptions(
-    allowed_tools=["Read", "Edit", "Glob", "Bash"], permission_mode="acceptEdits"
+    allowed_tools=["Read", "Glob", "Bash"], permission_mode="acceptEdits"
 )
 ```
 
 ```python
 const _ = {
   options: {
-    allowedTools: ["Read", "Edit", "Glob", "Bash"],
+    allowedTools: ["Read", "Glob", "Bash"],
     permissionMode: "acceptEdits"
   }
 };
@@ -377,3 +377,9 @@ Now that you’ve created your first agent, learn how to extend its capabilities
 - **[Hosting](agent-sdk-hosting.md)**: deploy agents to Docker, cloud, and CI/CD
 - **[Example agents](https://github.com/anthropics/claude-agent-sdk-demos)**: see complete examples: email assistant, research agent, and more
 - **[Troubleshooting](agent-sdk-troubleshooting.md)**: fix errors when the CLI fails to start or exits, or a result arrives without structured output
+
+
+Overview
+
+
+Migration Guide

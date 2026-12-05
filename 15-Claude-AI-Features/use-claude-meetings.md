@@ -2,7 +2,7 @@
 title: "Use Claude Meetings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18325154-use-claude-meetings"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:14Z"
+fetched_at: "2026-12-05T06:20:34Z"
 tags: ["claude-ai"]
 ---
 
@@ -13,7 +13,7 @@ Claude Meetings, now in beta, lets you add Claude to a Google Meet call as a vis
 
 Claude Meetings is rolling out in beta on Team and Enterprise plans in Claude and Claude Desktop. While it's in beta, it isn't available to some organizations, including those with zero data retention (ZDR), HIPAA-ready configuration, or customer-managed encryption keys (CMEK).
 
-On Team plans, Claude Meetings is on by default, and an owner can turn it off. On Enterprise plans, an owner turns it on for all or part of the organization. To turn it on for part of the organization, an owner uses custom roles. Learn more about **[managing custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
+On Team plans, Claude Meetings is on by default, and an owner can turn it off. On Enterprise plans, an owner turns it on for all or part of the organization. To turn it on for part of the organization, an owner uses custom roles. Learn more about **[managing custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 ## Add Claude to a call
 

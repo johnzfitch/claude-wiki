@@ -2,7 +2,7 @@
 title: "AIG Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/aig-case-study"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:22:56Z"
+fetched_at: "2026-12-05T06:20:59Z"
 tags: ["case-studies"]
 ---
 
@@ -33,21 +33,6 @@ Over the last year, AIG has expanded Underwriting by AIG Assist to eight lines o
 Another area of exploration for AIG is enabling teams of purpose-built agents that could amplify what its underwriting teams can do, built and deployed with Anthropic’s help. For example, in one scenario under consideration, an agent takes in submissions and extracts data, another checks risk against underwriting guidelines, a third benchmarks pricing against portfolio targets, and a collaboration agent pulls their work together—with underwriters overseeing every decision.
 
 1.  As of March 31, 2026
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

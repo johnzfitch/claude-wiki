@@ -2,7 +2,7 @@
 title: "Send Security posture events to your SIEM - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/send-events"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-27T06:22:30Z"
+fetched_at: "2026-12-05T06:20:05Z"
 tags: ["api", "security"]
 ---
 

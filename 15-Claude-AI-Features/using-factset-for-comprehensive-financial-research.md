@@ -2,7 +2,7 @@
 title: "Using FactSet for comprehensive financial research · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220212-using-factset-for-comprehensive-financial-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:05Z"
+fetched_at: "2026-12-05T06:19:48Z"
 tags: ["claude-ai", "search"]
 ---
 

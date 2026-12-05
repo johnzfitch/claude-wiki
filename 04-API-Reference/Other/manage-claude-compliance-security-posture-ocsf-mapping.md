@@ -2,7 +2,7 @@
 title: "Map Security posture events to OCSF - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/ocsf-mapping"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-27T06:22:12Z"
+fetched_at: "2026-12-05T06:19:40Z"
 tags: ["api", "security"]
 ---
 

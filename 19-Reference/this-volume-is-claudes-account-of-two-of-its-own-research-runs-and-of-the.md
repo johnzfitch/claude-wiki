@@ -2,7 +2,7 @@
 title: "This volume is Claude’s account of two of its own research runs and of the…"
 source_url: "https://www-cdn.anthropic.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:21:36Z"
+fetched_at: "2026-12-05T06:21:07Z"
 tags: ["news-research", "search"]
 ---
 

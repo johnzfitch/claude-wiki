@@ -2,8 +2,8 @@
 title: "Deploy managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:29:59Z"
-last_modified: "Thu, 03 Dec 2026 06:23:41 GMT"
+fetched_at: "2026-12-05T06:20:06Z"
+last_modified: "Sat, 05 Dec 2026 04:49:00 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -95,7 +95,7 @@ The file in the steps above is one of four ways to get managed settings onto a m
 
 - **Delivery controls**: [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper), [`wslInheritsWindowsSettings`](../02-Claude-Code-CLI/settings-reference.md#wslinheritswindowssettings), and [`managedSourcesBehavior`](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior)
 - **Gateway login keys**: [`forceLoginGatewayUrl`](../02-Claude-Code-CLI/settings-reference.md#forcelogingatewayurl), [`gatewayInternalNetworks`](../02-Claude-Code-CLI/settings-reference.md#gatewayinternalnetworks), and the `"gateway"` value of [`forceLoginMethod`](../02-Claude-Code-CLI/settings-reference.md#forceloginmethod)
-- **Sign-in requirement**: [`enforceAnthropicSignIn`](../02-Claude-Code-CLI/settings-reference.md#enforceanthropicsignin)
+- **Sign-in keys**: [`enforceAnthropicSignIn`](../02-Claude-Code-CLI/settings-reference.md#enforceanthropicsignin) and [`allowedAdminConsoleOrgUUIDs`](../02-Claude-Code-CLI/settings-reference.md#allowedadminconsoleorguuids)
 
 With a managed settings file or an MDM profile, everyone it reaches gets one policy. To give one group of developers a different policy, deploy a different file or profile to that group. On an Enterprise plan, you can also [give each group its own configuration](server-managed-settings.md#give-groups-different-settings) in server-managed settings. A self-hosted [Claude apps gateway](claude-apps-gateway.md) delivers managed settings per IdP group. When more than one mechanism delivers a policy to the same machine, Claude Code by default uses one and ignores the others. [How Claude Code combines managed sources](#how-claude-code-combines-managed-sources) gives the order and the opt-in that applies every source. The MDM and file rows are together called endpoint-managed settings, because the policy is stored on the developer’s device, as opposed to the server-managed row, where Claude Code fetches it. The following table compares the mechanisms by how you deliver them, when Claude Code reads them, and when each one fits:
 
@@ -120,7 +120,7 @@ A deployed policy reaches the developer’s sessions as follows:
   - **In a full VM sandbox**: when your Claude Desktop managed configuration sets [`requireCoworkFullVmSandbox`](https://claude.com/docs/third-party/claude-desktop/configuration#requirecoworkfullvmsandbox), Claude Code runs inside a virtual machine where the device’s MDM policy and managed settings file aren’t present.
   - **Remote Cowork sessions**: these run on Anthropic-managed VMs, where Claude Code has no device policy to read.
 
-  In each case, claude.ai applies the admin console’s [`strictKnownMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#strictknownmarketplaces) and [`blockedMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#blockedmarketplaces) lists when anyone adds a marketplace from a git repository on claude.ai or from Cowork’s **Customize** or **Plugins** page. [How restrictions work](../08-Plugins-Skills/plugins-org.md#restrict-what-users-can-install) describes that check. The [surface coverage](../02-Claude-Code-CLI/model-config.md#surface-coverage) table compares Cowork with the other surfaces.
+  In each case, claude.ai applies the admin console’s [`strictKnownMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#strictknownmarketplaces) and [`blockedMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#blockedmarketplaces) lists when anyone adds a marketplace from a git repository on claude.ai or from Cowork’s **Customize** or **Plugins** page. [How restrictions work](../08-Plugins-Skills/plugins-org.md#restrict-what-users-can-install) describes that check. The [surface coverage](../02-Claude-Code-CLI/model-config.md#surface-coverage) table compares Cowork with the other surfaces. If you set [`browserExternalPageTools`](../02-Claude-Code-CLI/settings-reference.md#browserexternalpagetools) or [`disableBrowserExternalNavigation`](../02-Claude-Code-CLI/settings-reference.md#disablebrowserexternalnavigation), you also [restrict the desktop app’s built-in browser](../16-Mobile-Desktop/desktop.md#external-browsing-settings-also-apply-to-cowork-and-chat) in chat and in local, full VM sandbox, and remote Cowork sessions. The desktop app reads these two keys itself, separately from Claude Code, from the admin console or the device’s MDM policy or managed settings file.
 - **Running sessions**: most changes reach a running session on the schedule in the [delivery mechanism table](#choose-a-delivery-mechanism), without a restart.
   - Changes to [`forceRemoteSettingsRefresh`](../02-Claude-Code-CLI/settings-reference.md#forceremotesettingsrefresh), [`requiredMinimumVersion`](../02-Claude-Code-CLI/settings-reference.md#requiredminimumversion), and [some user-editable keys](../02-Claude-Code-CLI/settings.md#when-edits-take-effect) take effect at the next session start.
   - A new or changed [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper) entry takes effect at the next launch. If server-managed settings shadow the helper at that launch, the helper runs as soon as a fetch reports those settings removed.
@@ -212,6 +212,7 @@ On a machine with an MDM policy or managed settings file, Claude Code takes the 
 
 - `forceLoginOrgUUID` and `forceLoginMethod` set to `"claudeai"` or `"console"`: if the policy or file omits either key, the value in remote settings applies. Until every client runs v2.1.299 or later, set the keys in [server-managed settings](server-managed-settings.md) from claude.ai as well
 - The [gateway login keys](#choose-a-delivery-mechanism): Claude Code doesn’t use a value in remote settings for the gateway sign-in
+- [`allowedAdminConsoleOrgUUIDs`](../02-Claude-Code-CLI/settings-reference.md#allowedadminconsoleorguuids): Claude Code ignores a value in remote settings
 
 ### [](#compose-every-managed-source)Compose every managed source
 
@@ -304,10 +305,15 @@ On the developer’s machine, run `/status` inside Claude Code and read the `Set
 - `(parent process)`: an [embedding host](#let-an-embedding-host-add-policy) supplied restrictive settings
 - `(helper)`: a [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper) configured by the selected MDM or file source
 
-When Claude Code found a managed source on the machine and didn’t select it, a second line, `Skipped sources`, names each such source. Read it to distinguish a policy that never reached the machine from one that reached it and that a higher-priority source overrode. Requires Claude Code v2.1.242 or later. When the policy isn’t applying, the `Setting sources` line tells you which of two problems you have:
+These `/status` lines name a managed source that reached the machine and that Claude Code didn’t select:
+
+- `Skipped sources`: a higher-priority source overrode it. Requires Claude Code v2.1.242 or later
+- `Partly applied sources`: the developer is signed in to an Enterprise Admin Console organization, and some of the source’s settings [apply alongside the organization’s](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#which-settings-take-priority). Requires Claude Code v2.1.336 or later
+
+When the policy isn’t applying, the `Setting sources` line tells you which of two problems you have:
 
 - **The line is missing**: Claude Code found no managed source that delivers a policy key. If you deployed a managed settings file, check that it sits at the path for the OS and that it contains a [policy key](#how-claude-code-combines-managed-sources) rather than only the control keys. A file that isn’t valid JSON doesn’t produce this state; Claude Code [refuses to start](#find-entries-claude-code-dropped) instead. When you deployed through server-managed settings instead, run `claude doctor`, which reports the [fetch outcome](server-managed-settings.md#verify-settings-delivery).
-- **The line names a source other than the one you deployed**: a higher-priority source is present and Claude Code ignored yours, and `Skipped sources` lists it. [How Claude Code combines managed sources](#how-claude-code-combines-managed-sources) gives the order.
+- **The line names a source other than the one you deployed**: if `Skipped sources` names yours, a higher-priority source is present. [How Claude Code combines managed sources](#how-claude-code-combines-managed-sources) gives the order.
 
 ### [](#find-entries-claude-code-dropped)Find entries Claude Code dropped
 
@@ -361,6 +367,7 @@ The fail-closed rule for keys with a single restrictive value and the per-field 
 | `strictKnownMarketplaces` | Enforced as an empty allowlist until the value is fixed, so no [marketplace source](../08-Plugins-Skills/plugins-org.md#restrict-what-users-can-install) is admitted. An individual entry that is invalid or can’t be enforced, such as a `hostPattern` regex that doesn’t compile, is stripped and the valid subset is enforced. |
 | `availableModels` | Enforced as an empty allowlist until fixed, so only the Default model is available; a non-string entry is stripped and the valid subset enforced. |
 | [`availableModelsMatch`](../02-Claude-Code-CLI/settings-reference.md#availablemodelsmatch) | Treated as `exact` until the value is fixed. |
+| [`allowedAdminConsoleOrgUUIDs`](../02-Claude-Code-CLI/settings-reference.md#allowedadminconsoleorguuids) | Treated as an empty list until the value is fixed. |
 | `forceLoginOrgUUID` | No organization is permitted to log in until the value is fixed. |
 | `gatewayInternalNetworks` | When the invalid value comes from the highest managed source on the machine, `/login` refuses every new [cloud gateway](claude-apps-gateway.md#allow-a-gateway-on-public-address-space-you-own) sign-in on that machine until the value is fixed. |
 | `crossSessionInbound` | Treated as `refuse`, the most restrictive value, so inbound [cross-session messages](../02-Claude-Code-CLI/cross-session-messaging.md#control-inbound-messages) are refused until the value is fixed. The developer sees [a warning](../02-Claude-Code-CLI/errors.md#crosssessioninbound-must-be-one-of-accept-hold-refuse). |

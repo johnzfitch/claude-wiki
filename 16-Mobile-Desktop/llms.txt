@@ -154,7 +154,7 @@ Claude Desktop for Windows requires the **[Virtual Machine Platform](https://sup
 
 The feature takes effect after the machine restarts. The `-NoRestart` flag suppresses the automatic restart for silent deployment, so schedule one through your management tool.
 
-**Note:** You can run your endpoint detection and response (EDR) sensor in Cowork in beta. Learn more about **[running your EDR sensor in Claude Cowork](../15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork.md)**.
+**Note:** You can run your endpoint detection and response (EDR) sensor in Cowork in beta. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.
 
 ## Download
 
@@ -200,7 +200,7 @@ By default, Claude Desktop checks for updates approximately every four hours and
 
 **Option 1: Your MDM manages versions.** Set the `disableAutoUpdates` policy to `1` and push new MSIX builds through your MDM on your own schedule. See **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)** for the policy location.
 
-**Option 2: Claude Desktop manages versions.** Leave `disableAutoUpdates` unset. Deploy the MSIX once via a Win32-wrapped `Add-AppxProvisionedPackage` install, then use a custom detection script that checks `Get-AppxPackage -Name Claude` for a version greater than or equal to the one you provisioned. This keeps your MDM reporting **Installed** after the app self-updates. If no Claude policy is set on the computer, users can also switch to the Latest release channel. Learn more about **[choosing a release channel](install-claude-desktop.md#h_ac219b3bde)**.
+**Option 2: Claude Desktop manages versions.** Leave `disableAutoUpdates` unset. Deploy the MSIX once via a Win32-wrapped `Add-AppxProvisionedPackage` install, then use a custom detection script that checks `Get-AppxPackage -Name Claude` for a version greater than or equal to the one you provisioned. This keeps your MDM reporting **Installed** after the app self-updates. If no Claude policy is set on the computer, users can also switch to the Latest release channel. Learn more about **[choosing a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde)**.
 
 ## Configuration
 
@@ -1055,6 +1055,8 @@ Path: 16-Mobile-Desktop/desktop-wsl.md
 
 ## On this page
 
+Back to top
+
 - [Requirements](#requirements)
 - [Start a WSL session](#start-a-wsl-session)
 - [What works in a WSL session](#what-works-in-a-wsl-session)
@@ -1073,19 +1075,13 @@ Copy pageCopy page
 
 On Windows, the Code tab can run a session inside a WSL 2 distribution instead of on Windows itself. The session’s Claude Code process, its tools, and git all execute inside the distribution, using its Linux toolchain and native Linux paths, the same environment your project targets. Use a WSL session when your repository lives inside the distribution’s filesystem. Working on those files from Windows goes through a network filesystem, which is slow and breaks file watching; running the session inside the distribution avoids both.
 
-
-[​](#requirements)
-
-Requirements
+## [](#requirements)Requirements
 
 - Windows 10 or 11 with [WSL 2](https://learn.microsoft.com/windows/wsl/install). WSL 1 isn’t supported.
 - At least one installed distribution (for example, Ubuntu).
 - `git` installed inside the distribution.
 
-
-[​](#start-a-wsl-session)
-
-Start a WSL session
+## [](#start-a-wsl-session)Start a WSL session
 
 1
 
@@ -1107,10 +1103,7 @@ The first session in a folder shows the workspace trust dialog. You grant trust 
 
 The first session in a distribution takes a little longer while Claude sets up inside it. You can also open a `\\wsl.localhost\...` folder from the normal folder picker, and it reopens inside that distribution.
 
-
-[​](#what-works-in-a-wsl-session)
-
-What works in a WSL session
+## [](#what-works-in-a-wsl-session)What works in a WSL session
 
 Parallel sessions, side chats, visual diff review, branch and pull request status, and worktrees all work, backed by the git and toolchain inside the distribution. “Open in editor” opens VS Code connected to the distribution through [Remote - WSL](https://code.visualstudio.com/docs/remote/wsl). If a Desktop feature is unavailable or limited in a WSL session, check whether it’s one of these:
 
@@ -1119,22 +1112,22 @@ Parallel sessions, side chats, visual diff review, branch and pull request statu
 - **File editing**: you can view files in the [file pane](desktop.md#open-and-edit-files) but can’t edit them there, so ask Claude to make the changes
 - **Attachments**: if the **+** menu shows **Add image** in place of **Add files or photos**, you can attach only images. See [Add files and context to prompts](desktop.md#add-files-and-context-to-prompts).
 
+### [](#if-the-terminal-or-connectors-are-unavailable)If the terminal or connectors are unavailable
 
-[​](#if-the-terminal-or-connectors-are-unavailable)
-
-If the terminal or connectors are unavailable
-
-You can’t turn on the integrated terminal or connectors for a WSL session yourself:
+You can’t turn on the integrated terminal or connectors for a WSL session in settings:
 
 - **Claude account**: the two features are rolling out separately. Select **Help \> Check for Updates…**, and if a feature is still missing after you update, there’s nothing to do.
-- **[Third-party provider](../02-Claude-Code-CLI/third-party-integrations.md)**: WSL sessions don’t get the terminal or connectors, and updating Desktop doesn’t change that
+- **[Third-party provider](../02-Claude-Code-CLI/third-party-integrations.md)**: before Claude Desktop v7.37095.0, the **Connectors** entry in the **+** menu is grayed out in WSL sessions, and from that version on you can use it. If [your version](desktop.md#check-your-version) is earlier, select **Help \> Check for Updates…**, or ask your administrator to update Desktop if you don’t see that item. The terminal stays unavailable after you update.
 
-
-[​](#managed-devices)
-
-Managed devices
+## [](#managed-devices)Managed devices
 
 On devices managed by an organization, WSL sessions may be unavailable. If session start fails with a message that the device is managed, that’s controlled by your administrator. Administrators: see [how settings reach devices](../13-Enterprise-Admin/admin-setup.md#decide-how-settings-reach-devices) in the deployment guide.
+
+
+Linux (beta)
+
+
+Scheduled tasks
 
 ---
 
@@ -1161,6 +1154,7 @@ Back to top
   - [Approve Claude’s actions on a site](#approve-claude%E2%80%99s-actions-on-a-site)
   - [Choose between the Browser and the Chrome extension](#choose-between-the-browser-and-the-chrome-extension)
   - [Restrict external browsing for your organization](#restrict-external-browsing-for-your-organization)
+  - [External browsing settings also apply to Cowork and chat](#external-browsing-settings-also-apply-to-cowork-and-chat)
   - [Review changes with diff view](#review-changes-with-diff-view)
   - [Review your code](#review-your-code)
   - [Monitor pull request status](#monitor-pull-request-status)
@@ -1416,7 +1410,7 @@ If you closed the notice, open the file again to bring it back.
 
 To keep [HTML previews in SSH and WSL sessions](#preview-html-files-in-ssh-and-wsl-sessions) from running scripts in the Browser pane and the [**Files** pane](#open-and-edit-files), set the [`disableRemotePreviewScripts` managed setting](#managed-settings) to `true`. Users can still browse external sites. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane.
 
-To stop scripts in the Browser pane’s HTML previews on versions before v5.1231.0, update Desktop, or also set `disableBrowserExternalNavigation` to `true`. Users then [can’t browse external sites](#restrict-external-browsing-for-your-organization) on any computer that receives `disableBrowserExternalNavigation`. For the file pane, both keys require v7.37095.0 or later, so update Desktop.
+To stop scripts in the Browser pane’s HTML previews on versions before v5.1231.0, update Desktop, or also set `disableBrowserExternalNavigation` to `true`. Users then [can’t browse external sites](#restrict-external-browsing-for-your-organization) on any computer that receives `disableBrowserExternalNavigation`. Before you set `disableBrowserExternalNavigation`, check [how it affects Cowork and chat](#external-browsing-settings-also-apply-to-cowork-and-chat). For the file pane, both keys require v7.37095.0 or later, so update Desktop.
 
 Set each key in your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), or in a [Claude Code MDM policy or managed settings file](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy) on the computer that runs Desktop. Desktop doesn’t read these keys from the remote machine, the WSL distribution, a [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper), or [Desktop’s own policies](#device-management-policies). With a [third-party provider](../02-Claude-Code-CLI/third-party-integrations.md), use the MDM policy or the file.
 
@@ -1456,7 +1450,16 @@ The Browser pane uses a clean browser profile, separate from your personal brows
 
 #### [](#restrict-external-browsing-for-your-organization)Restrict external browsing for your organization
 
-The Browser follows the same [site allowlist and blocklist controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
+The Browser follows the same [site allowlist and blocklist controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
+
+#### [](#external-browsing-settings-also-apply-to-cowork-and-chat)External browsing settings also apply to Cowork and chat
+
+If you set `browserExternalPageTools` or `disableBrowserExternalNavigation`, you also restrict the built-in browser in the Desktop app’s [Cowork](https://claude.com/docs/cowork/overview) and chat, because it’s the same browser as the Code tab’s Browser pane. Each setting restricts more in Cowork and chat than in the Code tab:
+
+- **`browserExternalPageTools` set to `"disabled"`**: Claude’s tools can’t open, read, or act on pages in the built-in browser, including localhost pages. Users can still browse in it themselves.
+- **`disableBrowserExternalNavigation` set to `true`**: the built-in browser is off for users and Claude, including for localhost pages
+
+The [Claude in Chrome extension](../03-IDE-Integrations/chrome.md) stays on when you set either key. To restrict the extension, use the [Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md).
 
 ### [](#review-changes-with-diff-view)Review changes with diff view
 
@@ -1603,11 +1606,11 @@ In either layout, type `/context` in the prompt box to print a per-category brea
 
 Computer use lets Claude open your apps, control your screen, and work directly on your machine the way you would. Ask Claude to interact with a desktop tool that has no CLI, or automate something that only works through a GUI. For running and testing iOS apps, Desktop opens the dedicated [iOS Simulator pane](desktop-ios-simulator.md) instead of controlling your screen; the pane works without enabling computer use.
 
-Computer use in the Code tab is available on macOS and Windows and requires a Pro, Max, or Ultra plan. It is not available on Team or Enterprise plans. The Claude Desktop app must be running. On macOS, computer use requires macOS 14 or later.
+Computer use in the Code tab is available on macOS and Windows for Pro, Max, and Ultra plans. Computer use is in public beta for Team and Enterprise plans. The Claude Desktop app must be running. On macOS, computer use requires macOS 14 or later.On Team and Enterprise, you need Claude Desktop [v18.33141.0 or later](#check-your-version), and an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) must turn on computer use in [**Organization settings \> Capabilities**](https://claude.ai/admin-settings/capabilities). [Some organizations can’t turn on computer use](../17-Billing-Plans/set-up-computer-use-for-team-and-enterprise-plans.md#h_4a9b58b109).
 
-Check that computer use is [on in Settings](#enable-computer-use) before you ask Claude to control your screen. On macOS, you also need to grant Accessibility and Screen Recording permissions. On macOS, computer use can also run in the background: Claude works in the apps you’ve approved while you keep working.
+Check that computer use is [on in Settings](#enable-computer-use) before you ask Claude to control your screen. On macOS, you also need to grant Accessibility and Screen Recording permissions. On macOS 15 or later, computer use can also run in the background: Claude works in the apps you’ve approved while you keep working.
 
-Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](https://support.claude.com/en/articles/14128542) for best practices.
+Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md) for best practices.
 
 ### [](#when-computer-use-applies)When computer use applies
 
@@ -1627,23 +1630,18 @@ The [per-app access tiers](#app-permissions) reinforce this: browsers are capped
 
 Update the desktop app
 
-Make sure you have the latest version of Claude Desktop. On macOS and Windows, download or update at [claude.com/download](https://claude.com/download); on Linux, update through your package manager ([instructions](desktop-linux.md)). Then restart the app.
+Make sure you have the latest version of Claude Desktop. On macOS and Windows, download or update at [claude.com/download](https://claude.com/download); on Linux, update through your package manager ([instructions](desktop-linux.md)). Then restart the app.On Team or Enterprise, if [your version](#check-your-version) is still below v18.33141.0, check for updates again later. If a [device policy](#device-management-policies) turns off auto-updates, ask your administrator for v18.33141.0 or later.
 
 2
 
 Turn on the toggle
 
-In the desktop app, open **Settings**, then:
-
-- **If the Settings menu lists This computer**: go to **This computer \> System**
-- **Otherwise**: go to **Capabilities**
-
-Under **Computer use**, turn on **Enable computer use**:
+In the desktop app, open **Settings \> Capabilities**. Under **Computer use**, turn on **Enable computer use**:
 
 - **Windows**: the toggle takes effect immediately and setup is complete
 - **macOS**: continue to the next step
 
-If you don’t see the toggle, confirm you’re on macOS or Windows with a Pro, Max, or Ultra plan, then update and restart the app.
+If the toggle is missing or grayed out, check that you meet the [plan and platform requirements](#let-claude-use-your-computer), then update and restart the app. If you have a custom role on Enterprise, ask an Owner to give that role access to computer use.
 
 3
 
@@ -1658,7 +1656,7 @@ The Settings page shows the current status of each permission. If either is deni
 
 ### [](#app-permissions)App permissions
 
-The first time Claude needs to use an app, a prompt appears in your session. Click **Allow for this session** or **Deny**. Approvals last for the current session, or 30 minutes in [Dispatch-spawned sessions](#sessions-from-dispatch). The prompt also shows what level of control Claude gets for that app. These tiers are fixed by app category and can’t be changed:
+The first time Claude needs to use an app, a prompt appears in your session. Click **Allow for this session** or **Deny**. The prompt also shows what level of control Claude gets for that app. These tiers are fixed by app category and can’t be changed:
 
 | Tier | What Claude can do | Applies to |
 |:---|:---|:---|
@@ -1829,7 +1827,7 @@ Dispatch is being retired and isn’t available to new users. If you still use D
 
 #### [](#follow-a-session-that-dispatch-started)Follow a session that Dispatch started
 
-The session that Dispatch starts appears in the Code tab’s sidebar with your other sessions. With the sidebar’s [default grouping and sorting](#organize-and-find-sessions), look for the newest session in the group for the folder it runs in. You get a push notification on your phone when it finishes or needs your approval. If you have [computer use](#let-claude-use-your-computer) enabled, Dispatch-spawned Code sessions can use it too. App approvals in those sessions expire after 30 minutes and re-prompt, rather than lasting the full session like regular Code sessions.
+The session that Dispatch starts appears in the Code tab’s sidebar with your other sessions. With the sidebar’s [default grouping and sorting](#organize-and-find-sessions), look for the newest session in the group for the folder it runs in. You get a push notification on your phone when it finishes or needs your approval. Dispatch-spawned Code sessions can use [computer use](#let-claude-use-your-computer) if you have it enabled on a Pro, Max, or Ultra plan. App approvals in those sessions expire after 30 minutes and re-prompt.
 
 ## [](#extend-claude-code)Extend Claude Code
 
@@ -1848,7 +1846,7 @@ These cases are covered on other pages:
 - **Connectors is grayed out in a WSL session**: see [If the terminal or connectors are unavailable](desktop-wsl.md#check-for-the-terminal-and-connectors)
 - **Cloud sessions**: see [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code)
 
-Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, add MCP servers manually via [settings files](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md).
+Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, add MCP servers manually via [settings files](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
 
 ### [](#use-skills)Use skills
 
@@ -3393,9 +3391,9 @@ Managed settings override project and user settings and apply to Claude Code ses
 | `disableAutoMode` | set to `"disable"` to remove [Auto](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) mode from the mode selector. Also accepted under `permissions`. |
 | `autoMode` | customize what the auto mode classifier trusts and blocks across your organization. See [Configure auto mode](../02-Claude-Code-CLI/auto-mode-config.md). |
 | `model` | set a [starting model ID for new local sessions](#set-the-model-that-new-sessions-start-on) |
-| `browserExternalPageTools` | set to `"disabled"` to prevent Claude from using tools to read or act on external pages in the [Browser pane](#browse-external-sites). Users can still navigate to external sites themselves, and local dev server previews are unaffected. |
+| `browserExternalPageTools` | set to `"disabled"` to prevent Claude from using tools to read or act on external pages in the [Browser pane](#browse-external-sites). Users can still go to external sites themselves, and local dev server previews in the Code tab are unaffected. In [Cowork and chat](#external-browsing-settings-also-apply-to-cowork-and-chat), Claude can’t use its tools on pages in the built-in browser, including localhost pages. |
 | `disableMobileSimulatorTools` | set to `true` to block Claude’s tools for controlling and capturing devices in the [iOS Simulator pane](desktop-ios-simulator.md#turn-off-simulator-access). The pane stays usable for the user’s own taps; only Claude’s access is removed. The value must be the JSON boolean `true`; the string `"true"` is ignored. |
-| `disableBrowserExternalNavigation` | set to `true` to turn off external browsing in the [Browser pane](#browse-external-sites) entirely. Users and Claude can’t go to external sites, and localhost dev server previews are unaffected. HTML files that users open in Desktop’s SSH and WSL sessions [don’t run scripts](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). For the file pane, that requires Claude Desktop v7.37095.0 or later. The value must be the JSON boolean `true`; the string `"true"` is ignored. |
+| `disableBrowserExternalNavigation` | set to `true` to block external sites for users and Claude in the [Browser pane](#browse-external-sites). Code tab localhost previews still load. In [Cowork and chat](#external-browsing-settings-also-apply-to-cowork-and-chat), it turns off the built-in browser. HTML files that users open in Desktop’s SSH and WSL sessions [don’t run scripts](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). For the file pane, that requires Claude Desktop v7.37095.0 or later. The value must be the JSON boolean `true`; the string `"true"` is ignored. |
 | `disableRemotePreviewScripts` | set to `true` to [turn off scripts in HTML files](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) that users open in Desktop’s SSH and WSL sessions, without turning off external browsing. Desktop doesn’t read it from the remote machine or the WSL distribution. The value must be the JSON boolean `true`; the string `"true"` is ignored. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane. |
 | `sshConfigs` | pre-configure [SSH connections](#pre-configure-ssh-connections-for-your-team) that appear in the environment selector. Users can’t delete managed connections or edit anything but their own **Worktree folder**. |
 | `sshHostCommands` | give users [SSH connections whose host comes from a command](#distribute-commands-to-your-team), alongside their own. Desktop reads it from the managed settings file or MDM policy on the computer, and ignores it in [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md). Requires Claude Desktop v3.6556.0 or later on macOS or Linux, or v4.16336.0 or later on Windows, signed in with a Claude account. On Windows, Desktop also has to [connect through the OpenSSH client](#use-your-ssh-configuration). |
@@ -3414,7 +3412,7 @@ It stays off even when your [server-managed settings](../13-Enterprise-Admin/ser
 - **Local sessions on this machine**: a managed settings file deployed to disk applies. Managed settings pushed remotely through the admin console also reach these sessions on Anthropic’s API when the session authenticates with an [eligible login](../13-Enterprise-Admin/server-managed-settings.md#platform-availability), following the same [settings precedence](../02-Claude-Code-CLI/settings.md#settings-precedence) as the terminal CLI.
 - **[Cloud sessions](#cloud-sessions)**: receive [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md); device-deployed files don’t reach them, because they run on Anthropic-managed VMs. Sessions routed to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) also read the managed settings file in the runner image. [How Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) says when that file applies.
 - **[SSH sessions](#ssh-sessions)**: the session reads the managed settings file from the remote host. Desktop itself reads `sshConfigs`, `sshHostAllowlist`, `disableSshSavedPasswords`, and `disableDesktopLocalSessions` on the local machine. If you deliver more than one managed source, see [`sshConfigs`](../02-Claude-Code-CLI/settings-reference.md#sshconfigs) for that key and [Keys that apply from server-managed settings and managed settings on a computer](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer) for the other three.
-- **[Cowork](https://claude.com/docs/cowork/overview) sessions**: in a Cowork session on this machine, Claude Code never fetches admin-console settings, even when the user signs in with a Team or Enterprise account, and reads policy deployed to the machine unless your Claude Desktop configuration sets `requireCoworkFullVmSandbox`. Remote Cowork sessions receive neither. See [where and when a policy applies](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies) for which device files reach Cowork, and [MCP permission rules](../02-Claude-Code-CLI/permissions.md#mcp) for how `Bash` and `WebFetch` rules apply to Cowork’s tools.
+- **[Cowork](https://claude.com/docs/cowork/overview) sessions**: in a Cowork session on this machine, Claude Code never fetches admin-console settings, even when the user signs in with a Team or Enterprise account, and reads policy deployed to the machine unless your Claude Desktop configuration sets `requireCoworkFullVmSandbox`. Remote Cowork sessions receive neither. See [where and when a policy applies](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies) for which device files reach Cowork, and [MCP permission rules](../02-Claude-Code-CLI/permissions.md#mcp) for how `Bash` and `WebFetch` rules apply to Cowork’s tools. If you set `browserExternalPageTools` or `disableBrowserExternalNavigation`, you also [restrict Desktop’s built-in browser](#external-browsing-settings-also-apply-to-cowork-and-chat) in chat and in local, full VM sandbox, and remote Cowork sessions. Desktop reads these two keys itself, separately from Claude Code, from the admin console or the machine’s Claude Code MDM policy or managed settings file.
 
 In local and SSH sessions, the desktop app delivers each user’s connected claude.ai connectors to Claude Code directly. No MCP setting or `managed-mcp.json` reaches those connectors, whichever settings source or file location you use. To block a connector’s tools in these sessions, use your organization’s [connector tool controls](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools). [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code) shows which settings govern connectors in each kind of session. To keep users from overriding `permissions.disableBypassPermissionsMode` or `disableAutoMode`, set it in managed settings. If you set `permissions.disableBypassPermissionsMode` or `disableAutoMode` in the managed settings in force on the local machine, an SSH session’s mode selector doesn’t offer that mode, whatever the remote host sets. For the permission, plugin, and delivery keys only a managed source can set, see [Keys only managed settings can set](../13-Enterprise-Admin/managed-settings.md#managed-only-settings).
 
@@ -3572,7 +3570,7 @@ With either list, also allow `hcaptcha.com` and `*.hcaptcha.com` for the [hCaptc
 
 ### [](#authentication-and-sso)Authentication and SSO
 
-Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
+Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](../21-Account-Support/setting-up-single-sign-on-sso.md) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
 
 ### [](#data-handling)Data handling
 
@@ -3700,7 +3698,7 @@ To see which version of the desktop app you’re running, do the following:
 - **macOS**: click **Claude** in the menu bar, then **About Claude**
 - **Windows**: click **Help**, then **About Claude**
 
-Click the version number to copy it to your clipboard. To get new versions sooner on Claude Desktop v4.29.0 or later, set **Release channel** to **Latest**. Go to **Settings \> This computer \> System**, or to **Settings \> Desktop app** if the menu doesn’t list **This computer**. For where the setting is available and what to expect when you switch back to **Stable**, see [Choose a release channel](install-claude-desktop.md#h_ac219b3bde).
+Click the version number to copy it to your clipboard. To get new versions sooner on Claude Desktop v4.29.0 or later, set **Release channel** to **Latest**. Go to **Settings \> This computer \> System**, or to **Settings \> Desktop app** if the menu doesn’t list **This computer**. For where the setting is available and what to expect when you switch back to **Stable**, see [Choose a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde).
 
 #### [](#claude-code-version-in-the-code-tab)Claude Code version in the Code tab
 
@@ -4188,36 +4186,6 @@ Note that if you have an active Claude Pro subscription and would like to uninst
 
 ---
 
-## Install Claude for Android | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9612887-how-do-i-install-claude-for-android
-Path: 16-Mobile-Desktop/how-do-i-install-claude-for-android.md
-
-# Install Claude for Android
-
-October 30, 2026
-
-
-## Install the Claude for Android app
-
-You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our **[Play Store listing](https://play.google.com/store/apps/details?id=com.anthropic.claude)**. Click on “Install” from the app listing to prompt your download.
-
-## Why can’t I find Claude for Android in the Play Store?
-
-If you’re unable to locate Claude for Android in your Play Store, you may be located in an **[unsupported region](https://support.claude.com/en/articles/8461763)**, using an unsupported device, or using an unsupported version of Android.
-
-## What versions of Android are supported?
-
-We currently support Android 8.0 Oreo and above.
-
-## Uninstall the Claude for Android app
-
-To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
-
-Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_916bc20742)**.
-
----
-
 ## How to update Claude for Android | Claude Help Center
 
 Source: https://support.claude.com/en/articles/11825394-how-to-update-claude-for-android
@@ -4266,10 +4234,40 @@ If you aren’t seeing the latest features on Claude for iOS, you may need to up
 
 ---
 
+## Install Claude for Android | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9612887-install-claude-for-android
+Path: 16-Mobile-Desktop/install-claude-for-android.md
+
+# Install Claude for Android
+
+October 30, 2026
+
+
+## Install the Claude for Android app
+
+You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our **[Play Store listing](https://play.google.com/store/apps/details?id=com.anthropic.claude)**. Click on “Install” from the app listing to prompt your download.
+
+## Why can’t I find Claude for Android in the Play Store?
+
+If you’re unable to locate Claude for Android in your Play Store, you may be located in an **[unsupported region](https://support.claude.com/en/articles/8461763)**, using an unsupported device, or using an unsupported version of Android.
+
+## What versions of Android are supported?
+
+We currently support Android 8.0 Oreo and above.
+
+## Uninstall the Claude for Android app
+
+To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
+
+Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](../17-Billing-Plans/cancel-your-pro-or-max-subscription.md#h_916bc20742)**.
+
+---
+
 ## Install Claude Desktop | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10065433-install-claude-desktop
-Path: 16-Mobile-Desktop/install-claude-desktop.md
+Source: https://support.claude.com/en/articles/10065433-installing-claude-desktop
+Path: 16-Mobile-Desktop/installing-claude-desktop.md
 
 # Install Claude Desktop
 
@@ -4438,7 +4436,7 @@ With Cowork, Claude can:
 
 Cowork runs code in an isolated virtual machine on your computer. File reads and writes are limited to folders you connect, and network access follows your egress settings.
 
-To learn more, see **[Get started with Cowork](https://support.claude.com/en/articles/13345190-get-started-with-cowork)**.
+To learn more, see **[Get started with Cowork](../15-Claude-AI-Features/get-started-with-cowork.md)**.
 
 **Setup requirements for Claude Cowork on Linux**
 
@@ -4460,8 +4458,8 @@ Cowork on Linux has its own setup requirements. Cowork runs your tasks in a virt
 
 ## Install Claude for iOS | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9266462-install-claude-for-ios
-Path: 16-Mobile-Desktop/install-claude-for-ios.md
+Source: https://support.claude.com/en/articles/9266462-installing-claude-for-ios
+Path: 16-Mobile-Desktop/installing-claude-for-ios.md
 
 # Install Claude for iOS
 
@@ -4822,7 +4820,7 @@ Once Claude can see a folder, you can ask Claude to:
 - *Sort a cluttered Downloads folder into clearly named subfolders.*
 - *Each month, add the new invoices to that same spreadsheet, building a running record.*
 
-A task like that can later [run on a schedule(opens in new tab)](../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md).
+A task like that can later [run on a schedule(opens in new tab)](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork).
 
 ### Apps[](#apps)
 
@@ -4854,7 +4852,7 @@ A task in Claude, on the web or the desktop app, can also work in your own Chrom
 
 
 
-Some pages carry hidden text meant to mislead an AI, and safety checks reduce that risk without removing it. Start with sites you trust, and handle anything sensitive yourself, like bank accounts or health records. See [Use Claude in Chrome safely(opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) and [Use the built-in browser(opens in new tab)](https://support.claude.com/en/articles/16607400).
+Some pages carry hidden text meant to mislead an AI, and safety checks reduce that risk without removing it. Start with sites you trust, and handle anything sensitive yourself, like bank accounts or health records. See [Use Claude in Chrome safely(opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) and [Use the built-in browser(opens in new tab)](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md).
 
 ### Your screen, through computer use[](#your-screen-through-computer-use-beta)
 
@@ -4903,7 +4901,7 @@ Working in your folders, the built-in browser, computer use, and Record a skill 
 - Computer use is on Mac and Windows. Check [Let Claude use your computer(opens in new tab)](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) to see whether your plan includes it. On Team and Enterprise plans, it's in beta, and your admin decides whether to turn it on.
 - Record a skill is on Pro, Max, Ultra, and Team, on Mac.
 
-On Team and Enterprise plans, your admin can limit which extensions are allowed. See [Install Claude Desktop(opens in new tab)](install-claude-desktop.md).
+On Team and Enterprise plans, your admin can limit which extensions are allowed. See [Install Claude Desktop(opens in new tab)](https://support.claude.com/en/articles/10065433-install-claude-desktop).
 
 ### All of it together[](#all-of-it-together)
 
@@ -4940,331 +4938,10 @@ Loading
 
 ---
 
-## Use Claude Cowork on web, desktop, and mobile | Claude Help Center
-
-Source: https://support.claude.com/en/articles/15520349
-Path: 16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md
-
-# Use Claude Cowork on web, desktop, and mobile
-
-
-Claude Cowork is available on desktop, web, mobile, and in the Claude in Chrome side panel. Your sessions and files live with your Claude account and go where you go, on any device. This article explains how to start a Cowork session and what's available on each surface.
-
-## Availability
-
-Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise):
-
-- **Claude Desktop for macOS, Windows, and Linux (beta):** All paid plans. Download or update at **claude.com/download**.
-
-- **Web and Claude Mobile:** Pro, Max, Ultra, and Team plans (in beta on Team), and Enterprise plans when an owner enables it.
-
-- **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls#h_bdb63199e1)**.
-
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
-
-------------------------------------------------------------------------
-
-## Start a Cowork session
-
-On desktop, web, and mobile, chat and Cowork share one home, so you start both from the same place. Find the message box, select "Cowork" in the bottom left corner, then describe your task. To go back to a regular conversation, select "Chat."
-
-If you have the new Claude experience, there's no "Cowork" option to select. Describe your task in any conversation, and Claude takes it from there.
-
-The Chrome side panel works differently. Opening the side panel starts a Cowork session directly, with no selector to switch between chat and Cowork.
-
-- **Web:** Go to **[claude.ai](https://claude.ai)** and find the “Home” tab.
-
-- **Mobile:** Open the latest version of Claude for iOS or Claude for Android. If you don't see the Cowork option in the message box, update the app.
-
-- **Desktop:** Open the latest version of the Claude Desktop app. If you don't see the Cowork option in the message box, update the app. Desktop is the full Cowork experience, where Claude can also use your local files and browser.
-
-- **Chrome:** Click the Claude icon in your Chrome toolbar to open the side panel. The side panel starts a Cowork session, so there's no need to select "Cowork" first.
-
-**Note:** To run a task without using or adding to your memory, turn off "Memory" in the "+" menu before you start the task.
-
-------------------------------------------------------------------------
-
-## How Cowork in the cloud works
-
-When using Cowork in the cloud, Claude's work runs on Anthropic's servers instead of your computer, and your sessions and files are saved to your Claude account. This changes what Cowork can do:
-
-- Work continues in the background. Close your laptop and Claude keeps going.
-
-- Scheduled tasks run with no device online.
-
-- The same sessions and files are available on desktop, web, and mobile.
-
-- On Pro, Max, and Ultra plans, new sessions run in the cloud on every surface. Tasks you started on your computer before October 6 stay there so you can finish them.
-
-There’s no setting to choose where a task runs on Pro, Max, and Ultra plans.
-
-For details on how cloud and local sessions are isolated and what each can access, see **[Claude Cowork architecture overview](https://support.claude.com/en/articles/14479288)**. For safety guidance, see **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135)**.
-
-------------------------------------------------------------------------
-
-## What changed for Pro, Max, and Ultra plans on October 6
-
-On October 6, 2026, new Cowork tasks on Pro, Max, and Ultra plans run in the cloud. The **Only on your computer** option in **[Settings \> General](https://claude.ai/settings/general)** was removed. If you were still set to run Cowork only on your computer, you’re moved to the cloud the next time you open the desktop app, and you’ll see a notice. There’s nothing to set up, and you can’t switch back.
-
-Tasks you already started on your computer stay there, and you can keep working on them until they're done. Each one shows a banner saying it runs only on this computer.
-
-Your folders stay on your computer. Claude reaches only the folders you've connected, through the desktop app, and only while it's open. When a task needs a file in the cloud, Claude fetches a copy of just that file. When you delete a session, the copies Claude fetched are deleted too, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Whether your conversations are used to improve Claude follows the **Help improve our AI models** setting in **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
-
-Scheduled tasks you created on your computer move to the cloud automatically. New scheduled tasks run in the cloud. See **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
-
-Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. See **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
-
-### If you want tasks to run on your computer
-
-For new tasks that run only on your computer, use Claude Code in the desktop app. It runs on your computer and keeps your folders and history there. **[Get Claude Code desktop](https://claude.com/download)**. To bring a Cowork task with you:
-
-1.  Open the task and select “Download task data.”
-
-2.  Unzip the download and open the folder in Claude Code.
-
-3.  Run /port-task-data to pick up with your context.
-
-To keep a copy of everything, select “Export your Cowork data” on the card on the desktop home.
-
-If you use Claude at work and at home and want them separate, use a separate account for each. Shared logins aren't supported.
-
-------------------------------------------------------------------------
-
-## What's available on each surface
-
-Here's what you can use on each surface:
-
-[TABLE]
-
-A few notes on the table:
-
-- \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
-
-- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](../15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork-claude-help-center.md)** and **[Use live artifacts in Claude Cowork](../15-Claude-AI-Features/use-live-artifacts-in-claude-cowork-claude-help-center.md)**.
-
-- Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](../15-Claude-AI-Features/use-live-artifacts-in-claude-cowork-claude-help-center.md)**.
-
-- Local connectors and plugins that include local MCP servers work through the desktop app only.
-
-- Scheduled tasks run in the cloud, so they no longer need your computer to be awake. For more information, see **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
-
-- Computer use is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, computer use is in beta and rolling out to organizations gradually. It doesn't work in tasks started with the "Cowork" option. It works in the new Claude experience once an owner turns it on. For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
-
-## What requires the desktop app
-
-Some capabilities reach things on your computer, so they need the Claude Desktop app open on your machine, even when your session runs in the cloud:
-
-- **Local file access.** Claude reads and writes files in folders you've connected on your computer. A session in the cloud reaches these files only while the desktop app is open, only for folders you've connected, and with the permissions you've already set.
-
-- **Local connectors.** This includes plugins using those connectors.
-
-- **Browser use.** On desktop, Claude uses a browser built into the Claude Desktop app by default, or your own Chrome browser through Claude in Chrome if that's your preferred browser. When the desktop app is online, the built-in browser is also available in Cowork on web or mobile. A session started on desktop can be steered from web or mobile while the desktop app stays open. In the Chrome side panel, Claude can read the tab you're on without the desktop app. Claude driving a browser as part of a task still needs the desktop app open. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
-
-- **Computer use.** Claude clicks, types, and navigates your screen directly.
-
-## Move between surfaces
-
-When using Cowork in the cloud, sessions follow your account, so you can switch surfaces mid-task:
-
-1.  Start a task on any surface.
-
-2.  Open the same session from another surface to check progress, answer Claude's questions, or redirect the work.
-
-3.  Pick up the finished output wherever you are.
-
-For example, start a task in the Chrome side panel while you're looking at a dashboard, then pick it up on desktop to work with the downloaded files.
-
-When Claude finishes a task or needs your input, you'll get a notification on your phone. To get started, see **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190)**.
-
----
-
-## Use quick entry with Claude Desktop on Mac | Claude Help Center
-
-Source: https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac
-Path: 16-Mobile-Desktop/use-quick-entry-with-claude-desktop-on-mac.md
-
-# Use quick entry with Claude Desktop on Mac
-
-November 2, 2026
-
-
-Quick entry is a redesigned experience for Claude Desktop on Mac that lets you access Claude instantly from anywhere on your computer. With quick entry, you can start chats, capture screenshots, share application windows, and use voice dictation to interact with Claude without navigating away from your current task.
-
-Quick entry is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans) using Claude Desktop on macOS.
-
-## Key features
-
-Quick entry includes three main capabilities:
-
-- **Instant access**: Double-tap the Option key to open Claude from any app.
-
-- **Visual context**: Capture screenshots or click application windows to share what you're working on.
-
-- **Voice input**: Press Caps Lock to dictate your message to Claude with real-time transcription.
-
-## System requirements
-
-To use quick entry, you need:
-
-- macOS 12 or later for quick entry features
-
-- macOS 14 or later for voice dictation
-
-- Claude Desktop installed and running (can be in the background)
-
-## Setting up quick entry
-
-When you first open the updated version of Claude Desktop, you'll see a prompt to enable quick entry shortcuts.
-
-### Enable the chat shortcut
-
-1.  Check the box for **Turn on shortcut** in the quick entry prompt.
-
-2.  Click "Continue."
-
-3.  Double-tap the Option key to test the shortcut.
-
-4.  Moving forward, manage this in **Settings \> Desktop app** (or **Settings \> System**, under **This computer**, in the older Settings layout).
-
-Once enabled, double-tapping Option will open a text box where you can type your message and start a new chat. You can also click "New chat" to see your five most recent conversations.
-
-
-### Enable the voice shortcut (optional)
-
-The voice dictation shortcut is disabled by default because it takes over your Caps Lock key.
-
-To enable voice dictation:
-
-1.  Check the box for **Turn on shortcut** in the voice dictation prompt.
-
-2.  Click "Continue."
-
-3.  Press Caps Lock once to start dictating.
-
-4.  Press Caps Lock again when you're finished speaking.
-
-5.  Click the arrow to send your transcribed message to Claude.
-
-6.  Moving forward, manage this in Settings \> Desktop app (or Settings \> System, under This computer, in the older Settings layout).
-
-## Using quick entry
-
-### Start a quick conversation
-
-1.  Double-tap the Option key from any application.
-
-2.  Type your message in the text box that appears.
-
-3.  Click the arrow icon or press Enter to send your message to Claude.
-
-### Capture a screenshot
-
-1.  Open quick entry by double-tapping the Option key.
-
-2.  A "Drag to take a screenshot" prompt will appear by your cursor.
-
-3.  Click and drag to select the area of your screen you want to screenshot.
-
-4.  The screenshot will be attached to your message to Claude.
-
-### Share an application window
-
-1.  Open quick entry by double-tapping the Option key.
-
-2.  Click an application window to attach its contents to your message.
-
-3.  Add any additional context or questions.
-
-4.  Send your message to Claude.
-
-### Use voice dictation
-
-1.  Press Caps Lock to start dictating (if enabled).
-
-2.  Speak your message—you'll see your words transcribed in real-time.
-
-3.  Press Caps Lock again to stop dictating.
-
-4.  Review your transcribed message.
-
-5.  Click the arrow to send it to Claude.
-
-## Customizing shortcuts
-
-You can customize quick entry shortcuts in your Claude Desktop settings.
-
-1.  Open Claude Desktop.
-
-2.  Go to **Settings \> Desktop app** (or **Settings \> System**, under **This computer**, in the older Settings layout).
-
-3.  Choose from the following next to **Quick access shortcut**:
-
-    - Double-tap Option (default)
-
-    - Option + Space
-
-    - Custom keyboard shortcut
-
-4.  Click the dropdown next to **Voice shortcut** to:
-
-    - Enable Caps Lock for voice input
-
-    - Set a custom keyboard shortcut
-
-    - Disable the shortcut entirely
-
-## Permissions
-
-Quick entry requires certain macOS permissions to function:
-
-- **Screen recording**: Required to capture screenshots and share application windows.
-
-- **Accessibility**: Required for quick entry functionality.
-
-- **Speech recognition**: Required for voice dictation (macOS 14+ only).
-
-You can review or change these permissions in System Settings \> Privacy & Security.
-
-## Common use cases
-
-Quick entry is designed for moments when you need Claude's help without breaking your flow:
-
-- **Code review**: Share error messages or application windows directly with Claude for debugging assistance.
-
-- **Quick answers**: Get instant assistance from Claude without switching away from your current task.
-
-- **Research and writing**: Capture screenshots while browsing and ask contextual questions.
-
-- **Brainstorming**: Use voice dictation for hands-free ideation while thinking or moving around.
-
-## FAQ
-
-### Do I need to keep Claude Desktop open to use quick entry?
-
-Yes. Claude Desktop needs to be running on your Mac, but it can run in the background. You don't need to have the Claude window visible.
-
-### Can I use quick entry on Windows?
-
-No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features.
-
-### Is my voice recorded when I use dictation?
-
-Voice dictation transcribes your speech to text in real-time. The transcribed text is sent to Claude as part of your message, just like any other text input.
-
-### Can I disable quick entry after enabling it?
-
-Yes. You can disable quick entry shortcuts at any time in **Settings \> Desktop app** (or **Settings \> System**, under **This computer**, in the older Settings layout). You can turn off the quick access shortcut, voice shortcut, or both.
-
-### What if the shortcuts conflict with other apps?
-
-You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The voice shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.
-
----
-
 ## Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10263469-using-claude-app-intents-shortcuts-and-widgets-on-ios
-Path: 16-Mobile-Desktop/using-claude-app-intents-shortcuts-and-widgets-on-ios.md
+Source: https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios
+Path: 16-Mobile-Desktop/use-claude-app-intents-shortcuts-and-widgets-on-ios.md
 
 # Use Claude app intents, shortcuts, and widgets on iOS
 
@@ -5413,10 +5090,148 @@ You can now quickly access the "Analyze Photo with Claude" control without needi
 
 ---
 
+## Use Claude Cowork on web, desktop, and mobile | Claude Help Center
+
+Source: https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile
+Path: 16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md
+
+# Use Claude Cowork on web, desktop, and mobile
+
+
+Claude Cowork is available on desktop, web, mobile, and in the Claude in Chrome side panel. Your sessions and files live with your Claude account and go where you go, on any device. This article explains how to start a Cowork session and what's available on each surface.
+
+## Availability
+
+Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise):
+
+- **Claude Desktop for macOS, Windows, and Linux (beta):** All paid plans. Download or update at **claude.com/download**.
+
+- **Web and Claude Mobile:** Pro, Max, Ultra, and Team plans (in beta on Team), and Enterprise plans when an owner enables it.
+
+- **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md#h_bdb63199e1)**.
+
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+
+------------------------------------------------------------------------
+
+## Start a Cowork session
+
+On desktop, web, and mobile, chat and Cowork share one home, so you start both from the same place. Find the message box, select "Cowork" in the bottom left corner, then describe your task. To go back to a regular conversation, select "Chat."
+
+If you have the new Claude experience, there's no "Cowork" option to select. Describe your task in any conversation, and Claude takes it from there.
+
+The Chrome side panel works differently. Opening the side panel starts a Cowork session directly, with no selector to switch between chat and Cowork.
+
+- **Web:** Go to **[claude.ai](https://claude.ai)** and find the “Home” tab.
+
+- **Mobile:** Open the latest version of Claude for iOS or Claude for Android. If you don't see the Cowork option in the message box, update the app.
+
+- **Desktop:** Open the latest version of the Claude Desktop app. If you don't see the Cowork option in the message box, update the app. Desktop is the full Cowork experience, where Claude can also use your local files and browser.
+
+- **Chrome:** Click the Claude icon in your Chrome toolbar to open the side panel. The side panel starts a Cowork session, so there's no need to select "Cowork" first.
+
+**Note:** To run a task without using or adding to your memory, turn off "Memory" in the "+" menu before you start the task.
+
+------------------------------------------------------------------------
+
+## How Cowork in the cloud works
+
+When using Cowork in the cloud, Claude's work runs on Anthropic's servers instead of your computer, and your sessions and files are saved to your Claude account. This changes what Cowork can do:
+
+- Work continues in the background. Close your laptop and Claude keeps going.
+
+- Scheduled tasks run with no device online.
+
+- The same sessions and files are available on desktop, web, and mobile.
+
+- On Pro, Max, and Ultra plans, new sessions run in the cloud on every surface. Tasks you started on your computer before October 6 stay there so you can finish them.
+
+There’s no setting to choose where a task runs on Pro, Max, and Ultra plans.
+
+For details on how cloud and local sessions are isolated and what each can access, see **[Claude Cowork architecture overview](https://support.claude.com/en/articles/14479288)**. For safety guidance, see **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135)**.
+
+------------------------------------------------------------------------
+
+## What changed for Pro, Max, and Ultra plans on October 6
+
+On October 6, 2026, new Cowork tasks on Pro, Max, and Ultra plans run in the cloud. The **Only on your computer** option in **[Settings \> General](https://claude.ai/settings/general)** was removed. If you were still set to run Cowork only on your computer, you’re moved to the cloud the next time you open the desktop app, and you’ll see a notice. There’s nothing to set up, and you can’t switch back.
+
+Tasks you already started on your computer stay there, and you can keep working on them until they're done. Each one shows a banner saying it runs only on this computer.
+
+Your folders stay on your computer. Claude reaches only the folders you've connected, through the desktop app, and only while it's open. When a task needs a file in the cloud, Claude fetches a copy of just that file. When you delete a session, the copies Claude fetched are deleted too, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Whether your conversations are used to improve Claude follows the **Help improve our AI models** setting in **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
+
+Scheduled tasks you created on your computer move to the cloud automatically. New scheduled tasks run in the cloud. See **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
+
+Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. See **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
+
+### If you want tasks to run on your computer
+
+For new tasks that run only on your computer, use Claude Code in the desktop app. It runs on your computer and keeps your folders and history there. **[Get Claude Code desktop](https://claude.com/download)**. To bring a Cowork task with you:
+
+1.  Open the task and select “Download task data.”
+
+2.  Unzip the download and open the folder in Claude Code.
+
+3.  Run /port-task-data to pick up with your context.
+
+To keep a copy of everything, select “Export your Cowork data” on the card on the desktop home.
+
+If you use Claude at work and at home and want them separate, use a separate account for each. Shared logins aren't supported.
+
+------------------------------------------------------------------------
+
+## What's available on each surface
+
+Here's what you can use on each surface:
+
+[TABLE]
+
+A few notes on the table:
+
+- \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
+
+- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+
+- Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+
+- Local connectors and plugins that include local MCP servers work through the desktop app only.
+
+- Scheduled tasks run in the cloud, so they no longer need your computer to be awake. For more information, see **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
+
+- Computer use is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, computer use is in beta and rolling out to organizations gradually. It doesn't work in tasks started with the "Cowork" option. It works in the new Claude experience once an owner turns it on. For more information, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md)**.
+
+## What requires the desktop app
+
+Some capabilities reach things on your computer, so they need the Claude Desktop app open on your machine, even when your session runs in the cloud:
+
+- **Local file access.** Claude reads and writes files in folders you've connected on your computer. A session in the cloud reaches these files only while the desktop app is open, only for folders you've connected, and with the permissions you've already set.
+
+- **Local connectors.** This includes plugins using those connectors.
+
+- **Browser use.** On desktop, Claude uses a browser built into the Claude Desktop app by default, or your own Chrome browser through Claude in Chrome if that's your preferred browser. When the desktop app is online, the built-in browser is also available in Cowork on web or mobile. A session started on desktop can be steered from web or mobile while the desktop app stays open. In the Chrome side panel, Claude can read the tab you're on without the desktop app. Claude driving a browser as part of a task still needs the desktop app open. Learn more in **[Use the built-in browser in Claude Cowork](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md)**.
+
+- **Computer use.** Claude clicks, types, and navigates your screen directly.
+
+## Move between surfaces
+
+When using Cowork in the cloud, sessions follow your account, so you can switch surfaces mid-task:
+
+1.  Start a task on any surface.
+
+2.  Open the same session from another surface to check progress, answer Claude's questions, or redirect the work.
+
+3.  Pick up the finished output wherever you are.
+
+For example, start a task in the Chrome side panel while you're looking at a dashboard, then pick it up on desktop to work with the downloaded files.
+
+When Claude finishes a task or needs your input, you'll get a notification on your phone. To get started, see **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190)**.
+
+---
+
 ## Use Claude with Android apps | Claude Help Center
 
-Source: https://support.claude.com/en/articles/11869629-using-claude-with-android-apps
-Path: 16-Mobile-Desktop/using-claude-with-android-apps.md
+Source: https://support.claude.com/en/articles/11869629-use-claude-with-android-apps
+Path: 16-Mobile-Desktop/use-claude-with-android-apps.md
 
 # Use Claude with Android apps
 
@@ -5724,6 +5539,189 @@ Health Connect permissions are managed separately from other app permissions. Wh
 
 ---
 
+## Use quick entry with Claude Desktop on Mac | Claude Help Center
+
+Source: https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac
+Path: 16-Mobile-Desktop/use-quick-entry-with-claude-desktop-on-mac.md
+
+# Use quick entry with Claude Desktop on Mac
+
+November 2, 2026
+
+
+Quick entry is a redesigned experience for Claude Desktop on Mac that lets you access Claude instantly from anywhere on your computer. With quick entry, you can start chats, capture screenshots, share application windows, and use voice dictation to interact with Claude without navigating away from your current task.
+
+Quick entry is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans) using Claude Desktop on macOS.
+
+## Key features
+
+Quick entry includes three main capabilities:
+
+- **Instant access**: Double-tap the Option key to open Claude from any app.
+
+- **Visual context**: Capture screenshots or click application windows to share what you're working on.
+
+- **Voice input**: Press Caps Lock to dictate your message to Claude with real-time transcription.
+
+## System requirements
+
+To use quick entry, you need:
+
+- macOS 12 or later for quick entry features
+
+- macOS 14 or later for voice dictation
+
+- Claude Desktop installed and running (can be in the background)
+
+## Setting up quick entry
+
+When you first open the updated version of Claude Desktop, you'll see a prompt to enable quick entry shortcuts.
+
+### Enable the chat shortcut
+
+1.  Check the box for **Turn on shortcut** in the quick entry prompt.
+
+2.  Click "Continue."
+
+3.  Double-tap the Option key to test the shortcut.
+
+4.  Moving forward, manage this in **Settings \> Desktop app** (or **Settings \> System**, under **This computer**, in the older Settings layout).
+
+Once enabled, double-tapping Option will open a text box where you can type your message and start a new chat. You can also click "New chat" to see your five most recent conversations.
+
+
+### Enable the voice shortcut (optional)
+
+The voice dictation shortcut is disabled by default because it takes over your Caps Lock key.
+
+To enable voice dictation:
+
+1.  Check the box for **Turn on shortcut** in the voice dictation prompt.
+
+2.  Click "Continue."
+
+3.  Press Caps Lock once to start dictating.
+
+4.  Press Caps Lock again when you're finished speaking.
+
+5.  Click the arrow to send your transcribed message to Claude.
+
+6.  Moving forward, manage this in Settings \> Desktop app (or Settings \> System, under This computer, in the older Settings layout).
+
+## Using quick entry
+
+### Start a quick conversation
+
+1.  Double-tap the Option key from any application.
+
+2.  Type your message in the text box that appears.
+
+3.  Click the arrow icon or press Enter to send your message to Claude.
+
+### Capture a screenshot
+
+1.  Open quick entry by double-tapping the Option key.
+
+2.  A "Drag to take a screenshot" prompt will appear by your cursor.
+
+3.  Click and drag to select the area of your screen you want to screenshot.
+
+4.  The screenshot will be attached to your message to Claude.
+
+### Share an application window
+
+1.  Open quick entry by double-tapping the Option key.
+
+2.  Click an application window to attach its contents to your message.
+
+3.  Add any additional context or questions.
+
+4.  Send your message to Claude.
+
+### Use voice dictation
+
+1.  Press Caps Lock to start dictating (if enabled).
+
+2.  Speak your message—you'll see your words transcribed in real-time.
+
+3.  Press Caps Lock again to stop dictating.
+
+4.  Review your transcribed message.
+
+5.  Click the arrow to send it to Claude.
+
+## Customizing shortcuts
+
+You can customize quick entry shortcuts in your Claude Desktop settings.
+
+1.  Open Claude Desktop.
+
+2.  Go to **Settings \> Desktop app** (or **Settings \> System**, under **This computer**, in the older Settings layout).
+
+3.  Choose from the following next to **Quick access shortcut**:
+
+    - Double-tap Option (default)
+
+    - Option + Space
+
+    - Custom keyboard shortcut
+
+4.  Click the dropdown next to **Voice shortcut** to:
+
+    - Enable Caps Lock for voice input
+
+    - Set a custom keyboard shortcut
+
+    - Disable the shortcut entirely
+
+## Permissions
+
+Quick entry requires certain macOS permissions to function:
+
+- **Screen recording**: Required to capture screenshots and share application windows.
+
+- **Accessibility**: Required for quick entry functionality.
+
+- **Speech recognition**: Required for voice dictation (macOS 14+ only).
+
+You can review or change these permissions in System Settings \> Privacy & Security.
+
+## Common use cases
+
+Quick entry is designed for moments when you need Claude's help without breaking your flow:
+
+- **Code review**: Share error messages or application windows directly with Claude for debugging assistance.
+
+- **Quick answers**: Get instant assistance from Claude without switching away from your current task.
+
+- **Research and writing**: Capture screenshots while browsing and ask contextual questions.
+
+- **Brainstorming**: Use voice dictation for hands-free ideation while thinking or moving around.
+
+## FAQ
+
+### Do I need to keep Claude Desktop open to use quick entry?
+
+Yes. Claude Desktop needs to be running on your Mac, but it can run in the background. You don't need to have the Claude window visible.
+
+### Can I use quick entry on Windows?
+
+No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features.
+
+### Is my voice recorded when I use dictation?
+
+Voice dictation transcribes your speech to text in real-time. The transcribed text is sent to Claude as part of your message, just like any other text input.
+
+### Can I disable quick entry after enabling it?
+
+Yes. You can disable quick entry shortcuts at any time in **Settings \> Desktop app** (or **Settings \> System**, under **This computer**, in the older Settings layout). You can turn off the quick access shortcut, voice shortcut, or both.
+
+### What if the shortcuts conflict with other apps?
+
+You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The voice shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.
+
+---
+
 ## Use Claude with iOS apps | Claude Help Center
 
 Source: https://support.claude.com/en/articles/11869619-using-claude-with-ios-apps
@@ -5754,7 +5752,7 @@ Claude can help you:
 
 - **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
 
-**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
+**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
 
 ### Limitations
 
@@ -6026,7 +6024,7 @@ Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Ent
 
 Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
 
-**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
+**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](../15-Claude-AI-Features/use-voice-mode.md)**.
 
 ## Get started with dictation
 
@@ -6088,7 +6086,7 @@ To change your dictation language on Claude for iOS or Android:
 
 By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
 
-On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
+On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](../15-Claude-AI-Features/share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
 
 Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.
 

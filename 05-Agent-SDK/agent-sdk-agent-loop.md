@@ -2,8 +2,8 @@
 title: "How the agent loop works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/agent-loop"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-02T06:24:23Z"
-last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
+fetched_at: "2026-12-05T06:19:57Z"
+last_modified: "Sat, 05 Dec 2026 05:08:35 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk"]
 ---
 
@@ -216,7 +216,7 @@ You can limit how many turns the loop takes, how much it costs, how deeply Claud
 | Max turns (`max_turns` / `maxTurns`) | Maximum number of [turns](#turns-and-messages) | No limit |
 | Max budget (`max_budget_usd` / `maxBudgetUsd`) | Estimated spend at which the loop stops | No limit |
 
-When either limit is hit, the SDK returns a `ResultMessage` with a corresponding error subtype (`error_max_turns` or `error_max_budget_usd`). See [Handle the result](#handle-the-result) for how to check these subtypes and [`ClaudeAgentOptions`](agent-sdk-python.md#claudeagentoptions) / [`Options`](agent-sdk-typescript.md#options) for syntax. The budget cap covers [subagents](agent-sdk-subagents.md): their spend counts toward the total. Once spend reaches the cap, spawning another subagent fails with `Budget limit reached`, and Claude Code stops any background subagents still running. The cap-enforcement behaviors require Claude Code v2.1.217 or later. With [streaming input](agent-sdk-streaming-vs-single-mode.md), a message that is still queued when a turn ends at the max-turns limit stays queued. Claude Code doesn’t add it to that turn’s last model call. It starts a new turn for the message, and the max-turns count starts over for that turn. The budget total keeps accumulating across messages, and once spend reaches `maxBudgetUsd`, later messages in the same conversation end with the `error_max_budget_usd` result. A [`/clear`](agent-sdk-cost-tracking.md) starts the budget over.
+When a turn reaches either limit, the SDK returns a `ResultMessage` with a corresponding error subtype (`error_max_turns` or `error_max_budget_usd`). See [Handle the result](#handle-the-result) for how to check these subtypes and [`ClaudeAgentOptions`](agent-sdk-python.md#claudeagentoptions) / [`Options`](agent-sdk-typescript.md#options) for syntax. The budget cap covers [subagents](agent-sdk-subagents.md): their spend counts toward the total. Once spend reaches the cap, spawning another subagent fails with `Budget limit reached`, and Claude Code stops any background subagents still running. The cap-enforcement behaviors require Claude Code v2.1.217 or later. With [streaming input](agent-sdk-streaming-vs-single-mode.md), a message that is still queued when a turn ends at the max-turns limit stays queued. Claude Code doesn’t add it to that turn’s last model call. It starts a new turn for the message, and the max-turns count starts over for that turn. The budget total keeps accumulating across messages, and once spend reaches `maxBudgetUsd`, later messages in the same conversation end with the `error_max_budget_usd` result. A [`/clear`](agent-sdk-cost-tracking.md) starts the budget over.
 
 #### [](#budget-headroom)Budget headroom
 
@@ -251,7 +251,7 @@ The permission mode option (`permission_mode` in Python, `permissionMode` in Typ
 | `"plan"` | Claude explores and plans. Edits made with Claude’s file tools go to your `canUseTool` callback even when an allow rule matches them | You want Claude to produce a plan first, such as during code review or before a large change |
 | `"dontAsk"` | Never prompts. Tools pre-approved by [permission rules](../02-Claude-Code-CLI/settings-reference.md#permission-settings) run, and so do calls that need no approval in `default` mode, such as file reads inside your working directories. Every call that would otherwise prompt is denied, though a [mod](../08-Plugins-Skills/plugins-mods-overview.md) you installed can still approve [some of those calls](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods). A few calls, such as [reads from network paths](../02-Claude-Code-CLI/permissions.md#network-paths), are denied even if you’ve allowed them. For the list, see [Don’t ask mode](agent-sdk-permissions.md#don%E2%80%99t-ask-mode-dontask) | Headless agents with nobody to approve calls |
 | `"auto"` | Uses a model classifier to review actions such as shell commands and network requests, allowing or blocking each one it reviews. See [Auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) for availability and the decision order | Autonomous agents that still want safety guardrails on tool use |
-| `"bypassPermissions"` | Runs tool calls without asking for approval, including calls to tools you didn’t list in `allowedTools`. A few calls still go to your `canUseTool` callback, listed under [Bypass permissions mode](agent-sdk-permissions.md#bypass-permissions-mode-bypasspermissions). In the TypeScript SDK, also requires `allowDangerouslySkipPermissions: true` in `options`. Can’t be used when running as root on Unix. Use only in isolated environments where the agent’s actions can’t affect systems you care about | CI, containers, or other isolated environments |
+| `"bypassPermissions"` | Runs tool calls without asking for approval, including calls to tools you didn’t list in `allowedTools`. A few calls still go to your `canUseTool` callback, listed under [Bypass permissions mode](agent-sdk-permissions.md#bypass-permissions-mode-bypasspermissions). To avoid a startup failure on Linux and macOS, run the agent as a non-root user. Use only in isolated environments where the agent’s actions can’t affect systems you care about | CI, containers, or other isolated environments |
 
 For interactive applications, use `"default"` with a tool approval callback to surface approval prompts. For agents that edit files on a dev machine, use `"acceptEdits"`. Reserve `"bypassPermissions"` for CI, containers, or other isolated environments. See [Permissions](agent-sdk-permissions.md) for full details.
 
@@ -270,7 +270,7 @@ Here’s how each component affects context in the SDK:
 | Source | When it loads | Impact |
 |:---|:---|:---|
 | **System prompt** | Every request | Small fixed cost, always present |
-| **CLAUDE.md files** | Session start, via [`settingSources`](agent-sdk-claude-code-features.md) | Full content in every request (but prompt-cached) |
+| **CLAUDE.md files** | Session start, via [`settingSources`](agent-sdk-claude-code-features.md) | Content in every request (but prompt-cached) |
 | **Tool definitions** | Every request for core built-in tools such as Bash, Read, and Edit; on demand for MCP tools and other built-in tools, which [tool search](agent-sdk-mcp.md#mcp-tool-search) defers by default | Every schema loads upfront in the cases under [Configure tool search](agent-sdk-tool-search.md#configure-tool-search) |
 | **Conversation history** | Accumulates over turns | Grows with each turn: prompts, responses, tool inputs, tool outputs |
 | **Skill descriptions** | Session start, via setting sources | Short summaries; full content loads only when invoked |

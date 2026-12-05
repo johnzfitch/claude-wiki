@@ -2,7 +2,7 @@
 title: "A fundamental problem for AI safety is that nobody"
 source_url: "https://www-cdn.anthropic.com/ca4ddbd1273fff6f4c71f5475469f030b2010073.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:30Z"
+fetched_at: "2026-12-05T06:20:51Z"
 tags: ["news-research"]
 ---
 

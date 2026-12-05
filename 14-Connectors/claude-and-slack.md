@@ -2,7 +2,7 @@
 title: "Claude and Slack | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/claude-and-slack"
 category: "14-Connectors"
-fetched_at: "2026-12-04T06:21:07Z"
+fetched_at: "2026-12-05T06:19:51Z"
 tags: ["connectors", "slack"]
 ---
 

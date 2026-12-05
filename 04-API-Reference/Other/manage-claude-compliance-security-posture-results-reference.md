@@ -2,7 +2,7 @@
 title: "Security posture results reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-27T06:22:25Z"
+fetched_at: "2026-12-05T06:20:06Z"
 tags: ["api", "security"]
 ---
 

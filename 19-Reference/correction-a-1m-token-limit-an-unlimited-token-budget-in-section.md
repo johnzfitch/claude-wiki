@@ -1,8 +1,8 @@
 ---
 title: "●​ Correction: “a 1M token limit” -> “an unlimited token budget” in section…"
-source_url: "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude Opus 4.8 System Card.pdf"
+source_url: "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:39Z"
+fetched_at: "2026-12-05T06:21:06Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "GitLab Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/gitlab-enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:09Z"
+fetched_at: "2026-12-05T06:20:49Z"
 tags: ["case-studies", "enterprise", "git"]
 ---
 

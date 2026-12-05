@@ -2,11 +2,13 @@
 title: "Get started with centralized management | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18232924-get-started-with-centralized-management"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-04T06:21:20Z"
+fetched_at: "2026-12-05T06:20:53Z"
 tags: ["safety"]
 ---
 
 # Get started with centralized management
+
+Updated today
 
 
 Centralized management gives your parent organization its own admin console at **[admin.claude.com](https://admin.claude.com)**, where you manage company-wide settings such as single sign-on (SSO), directory sync, verified domains, and groups in one place. This article explains what changes when you enroll, how to enroll your parent organization, and how to use each part of the console.
@@ -75,7 +77,7 @@ An eligible admin of any child organization can start enrollment at **admin.clau
 
 If your network uses tenant restrictions, add the parent organization ID to your list of allowed organization IDs (the anthropic-allowed-org-ids header) before anyone starts setup, and keep the IDs already there. Without the parent ID, parent owners and admins on that network can't manage the parent console.
 
-Copy the parent organization ID from **Organization settings \> Organization** in Claude, or from **Settings \> Organization** in Console. The child organizations you administer also need to be on the list, or setup may fail.
+Copy the parent organization ID from **Organization settings \> Organization and access** in Claude, or from **Settings \> Organization** in Console. The child organizations you administer also need to be on the list, or setup may fail.
 
 ### Complete setup
 

@@ -1,8 +1,8 @@
 ---
 title: "‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬"
-source_url: "https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37/Responsible-Scaling-Policy-2024-10-15.pdf"
+source_url: "https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:22:46Z"
+fetched_at: "2026-12-05T06:21:17Z"
 tags: ["news-research"]
 ---
 

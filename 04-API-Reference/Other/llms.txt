@@ -905,8 +905,8 @@ For more information about using remote MCP servers with the Claude API, see the
 
 ## API key best practices: keep your keys safe and secure | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-Path: 04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md
+Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure
+Path: 04-API-Reference/Other/api-key-best-practices-keep-your-keys-safe-and-secure.md
 
 # API key best practices: keep your keys safe and secure
 
@@ -12445,7 +12445,7 @@ The following runtimes are supported:
 - Vercel Edge Runtime.
 - Jest 28 or greater with the `"node"` environment (`"jsdom"` is not supported at this time).
 - Nitro v2.6 or greater.
-- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](api-key-best-practices-keeping-your-keys-safe-and-secure.md)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
+- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
 
 Note that React Native is not supported at this time.
 
@@ -13884,8 +13884,8 @@ If you're using Claude through AWS Bedrock, your usage is non-refundable. If you
 
 ## Invite members to the Claude Console | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13443764-invite-members-to-the-claude-console
-Path: 04-API-Reference/Other/invite-members-to-the-claude-console.md
+Source: https://support.claude.com/en/articles/13443764-inviting-members-to-the-claude-console
+Path: 04-API-Reference/Other/inviting-members-to-the-claude-console.md
 
 # Invite members to the Claude Console
 
@@ -19665,7 +19665,7 @@ This list is not exhaustive. Review it with your team before you set up CMEK.
 | Analytics: skills and connectors | Changed. Admin analytics for skills and connectors don’t include usage in chat, including chat in the unified Claude experience. They also hide the names of custom connectors and replace the names of custom skills and custom plugins with a placeholder. These changes apply in the claude.ai analytics dashboard and through the [Claude Enterprise Analytics API](manage-claude-analytics-api.md). |
 | Response ratings: thumbs up and thumbs down | Off. Members can’t rate Claude’s responses. |
 | [Skill and plugin security scanning](../Agents-Tools/agents-and-tools-agent-skills-enterprise.md#skill-content-scanning) | Off. You can’t turn the setting on, and skills and plugins are installed without a scan. |
-| [OpenTelemetry export](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
+| [OpenTelemetry export](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
 | Claude in Slack (beta) | Off. Claude declines requests, even if an admin turns the product on. |
 | Analytics: smart reports and contribution metrics | Off, regardless of your organization’s settings: [Claude smart reports](https://claude.ai/analytics/insights) and [Claude Code contribution metrics](https://claude.ai/analytics/claude-code) from GitHub. Contribution metrics are in beta. |
 | Claude Security (beta) | Off, regardless of your organization’s settings. |
@@ -21089,7 +21089,7 @@ Anthropic provides two analytics APIs: the Claude Enterprise Analytics API and t
 
 ### OpenTelemetry logging
 
-[Cowork’s OpenTelemetry logging](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) stream per-event telemetry, including token, cost, and host metadata, to a collector you run as activity occurs, whereas the Compliance API returns retained per-session transcripts from Anthropic on request and works with your existing Compliance Access Key. OpenTelemetry logging can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OpenTelemetry logging, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
+[Cowork’s OpenTelemetry logging](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) stream per-event telemetry, including token, cost, and host metadata, to a collector you run as activity occurs, whereas the Compliance API returns retained per-session transcripts from Anthropic on request and works with your existing Compliance Access Key. OpenTelemetry logging can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OpenTelemetry logging, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
 
 ### Inference hooks
 
@@ -22333,7 +22333,7 @@ See [Sessions on users’ machines](manage-claude-compliance-sessions.md#retriev
 
 ### How does session coverage compare with OpenTelemetry logging (OTEL) for Cowork and Claude Code?
 
-[Cowork’s OpenTelemetry logging](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) overlap with the session endpoints but answer different needs: OTEL streams per-event telemetry to infrastructure you run as activity occurs, whereas the Compliance API lets you retrieve retained per-session transcripts from Anthropic after the fact. OTEL can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OTEL, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
+[Cowork’s OpenTelemetry logging](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) overlap with the session endpoints but answer different needs: OTEL streams per-event telemetry to infrastructure you run as activity occurs, whereas the Compliance API lets you retrieve retained per-session transcripts from Anthropic after the fact. OTEL can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OTEL, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
 
 OTEL events and Compliance API records share organization and user identifiers, so you can join them.
 
@@ -24116,7 +24116,7 @@ Capture of local sessions is tied to the Compliance API being enabled for your o
 - Local sessions from products other than Cowork and Claude Code in organizations with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) enabled. In those organizations, the local session endpoints return Cowork and Claude Code sessions only, and captured session content is stored for 30 days.
 - Local sessions for which [zero data retention (ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) is in effect. These sessions are excluded from list results, and the retrieve and messages endpoints return 404 for them.
 
-Anthropic recommends the Compliance API for retrieving session content. The following table compares [local sessions](#retrieve-local-sessions) and [remote sessions](#retrieve-remote-sessions) with the OpenTelemetry-based alternatives available for Cowork and Claude Code, [Cowork’s OpenTelemetry logging](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md).
+Anthropic recommends the Compliance API for retrieving session content. The following table compares [local sessions](#retrieve-local-sessions) and [remote sessions](#retrieve-remote-sessions) with the OpenTelemetry-based alternatives available for Cowork and Claude Code, [Cowork’s OpenTelemetry logging](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md).
 
 |  | Local sessions (on users’ machines) | Remote sessions (in the cloud) | OpenTelemetry logging |
 |----|----|----|----|
@@ -34460,7 +34460,7 @@ Look up spans and their attributes.
 
 [TABLE]
 
-For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md).
+For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry).
 
 ## Send traces to a partner platform
 
@@ -46516,6 +46516,99 @@ Not eligible for HIPAA. Applies to all Managed Agents sub-features.
 
 ---
 
+## Claude Managed Agents for Amazon Bedrock - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/managed-agents/amazon-bedrock
+Path: 04-API-Reference/Other/managed-agents-amazon-bedrock.md
+
+# Claude Managed Agents for Amazon Bedrock
+
+Copy page
+
+
+
+Set up the SDK to call Claude Managed Agents on Amazon Bedrock, and see the default permission policies there.
+
+Copy page
+
+
+
+[Claude Managed Agents](managed-agents-overview.md) is available in beta on Amazon Bedrock, where AWS operates and bills it. You send requests to Amazon Bedrock and sign them with your AWS credentials. The agent’s built-in tools run in your own AWS account or on your own machine.
+
+Claude Managed Agents on Amazon Bedrock works with other AWS services. When the agent’s built-in tools run on Amazon Bedrock AgentCore Runtime in your AWS account, each session gets its own container. Agents reach MCP tools through Amazon Bedrock AgentCore Gateway, which controls access with the IAM roles you define. You can use Amazon EventBridge to run agents on a schedule. For integration details, see AWS’s documentation.
+
+## Set up your AWS account
+
+To set up your AWS account, create an agent, and run a session, see [AWS’s documentation for Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html). AWS’s documentation also lists where the API on Amazon Bedrock differs from the Anthropic-hosted service.
+
+## Set up the SDK
+
+The SDK calls Claude Managed Agents through a different client from the one in [Claude in Amazon Bedrock (`bedrock-mantle`)](../Guides/build-with-claude-claude-in-amazon-bedrock.md#making-your-first-request).
+
+1.  1
+
+    ### Install the SDK
+
+    Install the [latest version of the SDK](../Guides/build-with-claude-claude-in-amazon-bedrock.md#install-an-sdk) with the commands on the Claude in Amazon Bedrock page. The same packages include this client. If you already have the SDK, upgrade it with your package manager.
+
+2.  2
+
+    ### Set your environment variables
+
+    Set `AWS_REGION` to a [region where Claude Managed Agents is available](../Guides/build-with-claude-claude-in-amazon-bedrock.md#claude-managed-agents-regions). Unset `AWS_BEARER_TOKEN_BEDROCK` so that the client signs your requests with your AWS credentials.
+
+3.  3
+
+    ### Create the client
+
+    This client sends Claude Managed Agents requests to `https://bedrock.{region}.amazonaws.com/anthropic`. It finds your credentials through the default AWS credential chain.
+
+    cURL
+    CLI
+    Python
+    TypeScript
+    C#
+    Go
+    Java
+    PHP
+    Ruby
+
+    Python
+
+    
+
+    ``` shiki
+    from anthropic import AnthropicBedrock
+
+    client = AnthropicBedrock()
+    ```
+
+## Find agents, sessions, and memory stores
+
+On Amazon Bedrock, the SDK supports three Claude Managed Agents resources. Use the names in this table, even where the other Claude Managed Agents guides show different ones:
+
+| Resource      | On the client               |
+|---------------|-----------------------------|
+| Agents        | `client.beta.agents`        |
+| Sessions      | `client.beta.sessions`      |
+| Memory stores | `client.beta.memory_stores` |
+
+These resources also have their own parameter types, such as `BedrockAgentCreateParams` for creating an agent. That type requires `execution_identity`. For the values that `execution_identity` and `model` take, see [AWS’s documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html).
+
+## Permission policy defaults
+
+On Amazon Bedrock, the agent toolset and MCP toolsets get their own default [permission policy](managed-agents-permission-policies.md), the same for both. A toolset has no permission policy when its [`default_config` field](managed-agents-permission-policies.md#set-a-policy-for-a-toolset) names none or is left out.
+
+- An agent toolset or MCP toolset that a request sends with no permission policy gets [the `auto` policy](managed-agents-permission-policies.md#let-the-server-evaluate-each-call-with-auto), or `always_ask` where `auto` isn’t available.
+- In the response to the request that sends the toolset, its `default_config.permission_policy` shows which of the two policies it got.
+- A [`configs` entry](managed-agents-permission-policies.md#override-an-individual-tool-policy) that names no policy gets the policy that its toolset’s `default_config` holds when the toolset is saved.
+- When you read the agent back, the entry shows that policy. If you send those tools back and change only `default_config`, the entry keeps that policy. An entry sent again with no policy takes what `default_config` then holds.
+- Under `always_ask`, no call runs without your approval, and under `auto`, a call can wait for it or be denied. A client written for the Claude API, where the agent toolset’s calls don’t pause by default, should handle confirmation requests here: see [Respond to confirmation requests](managed-agents-permission-policies.md#respond-to-confirmation-requests).
+- Under `auto`, the calls of a tool that an MCP server adds later are evaluated like any others and can run without your approval. If a person must approve a toolset’s calls, set its `default_config.permission_policy` to `always_ask`. Set `always_ask` too on each `configs` entry that shows another policy when you read the agent back, because an entry’s own policy overrides its toolset’s.
+- For agents that you create in the Amazon Bedrock console, see [AWS’s documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html) for the values the console sets.
+
+---
+
 ## Session budgets - Claude Platform Docs
 
 Source: https://platform.claude.com/docs/en/managed-agents/budgets
@@ -46960,7 +47053,7 @@ You also give up these cloud environment features:
 
 ## Differences on Amazon Bedrock
 
-If you use Claude Managed Agents through Amazon Bedrock, AWS operates the service. The agent’s built-in tools run in your own AWS account or on your own machine. To set that up, follow AWS’s documentation. See [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock).
+If you use Claude Managed Agents through Amazon Bedrock, AWS operates the service. The agent’s built-in tools run in your own AWS account or on your own machine. To set that up, follow AWS’s documentation. See [Claude Managed Agents for Amazon Bedrock](managed-agents-amazon-bedrock.md).
 
 ## Differences on cloud platforms
 
@@ -60406,8 +60499,11 @@ The chart runs on GKE, Amazon EKS, and other clusters. Set up the following befo
 
 - **In the cluster:** The [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) controller (on GKE, the Agent Sandbox add-on), nodes that run gVisor, and a network plugin that enforces NetworkPolicy.
 - **In your own namespace:** Restricted Pod Security Standard labels, a Secret with the environment ID and [environment key](managed-agents-self-hosted-sandboxes.md#run-your-first-session), and the dispatcher’s TLS certificate.
+- **On GKE:** GKE 1.35, or 1.36.3-gke.1767000 or a later 1.36 version, and a [maintenance exclusion](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/maintenance-windows-and-exclusions#configuring_a_maintenance_exclusion) that blocks minor version upgrades.
 
 The [install guide on GitHub](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md) has the setup steps for each kind of cluster. It also covers upgrades and key rotation.
+
+On GKE, sandboxes can fail after an automatic upgrade to the next minor version. The exclusion lasts at most until the end of support for the cluster’s minor version. Before it ends, upgrade the cluster yourself with the steps in [Upgrading a GKE cluster](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#upgrading-a-gke-cluster) in the install guide.
 
 Save your settings as `cma-values.yaml`. The install fails without the three settings in this file:
 
@@ -60419,6 +60515,7 @@ cma-values.yaml
 
 ```python
 platform: gke             # or eks, or generic for any other cluster
+# A GKE cluster on Cloud DNS or with NodeLocal DNSCache also needs a gke setting.
 egress:
   # The chart already blocks the private ranges. List your other addresses
   # that sandboxes must not reach.
@@ -60428,14 +60525,20 @@ egress:
     public: true          # the Claude API has a public address
 ```
 
-The install guide lists the settings that depend on your cluster, such as `gke.dns` on GKE Autopilot. It also says when `egress.clusterIsPrivate: true` takes the place of `egress.clusterCIDRs`.
+On GKE, your cluster’s DNS setup determines whether the file also needs a top-level `gke` setting. Autopilot clusters need one, and so do new Standard clusters by default. On a new Standard cluster with the default setup, the install succeeds without it, but sandboxes can’t resolve hostnames.
+
+- **Cloud DNS for GKE, with or without NodeLocal DNSCache:** `gke: {dns: cloudDns}`. Autopilot clusters use Cloud DNS. For a Standard cluster, the **DNS provider** field on the cluster’s page in the Google Cloud console shows the provider.
+- **kube-dns with [NodeLocal DNSCache](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nodelocal-dns-cache):** `gke: {dns: nodeLocalCache, kubeDnsUpstreamIP: <address>}`. To print the address, run `kubectl -n kube-system get svc kube-dns-upstream -o jsonpath='{.spec.clusterIP}'`. New Standard clusters have this setup by default. A kube-dns cluster runs the cache if `kubectl -n kube-system get pods` lists `node-local-dns` pods.
+- **kube-dns without the cache:** No `gke` setting is necessary.
+
+The install guide lists the other settings that depend on your cluster. It also says when `egress.clusterIsPrivate: true` takes the place of `egress.clusterCIDRs`.
 
 Then, install the chart:
 
 ```python
 helm install cma \
   oci://us-docker.pkg.dev/anthropic-public-registry/sandboxes/charts/cma-sandboxes \
-  --version 0.1.0 \
+  --version 0.1.1 \
   --namespace cma \
   -f cma-values.yaml \
   --wait
@@ -60479,7 +60582,7 @@ A poller on the host claims work and calls your script once for each work item. 
 
     ``` shiki
     FROM your-base-image
-    ARG ANT_VERSION=2.14.0
+    ARG ANT_VERSION=2.16.0
     ARG TARGETARCH
     RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
         curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \
@@ -60507,14 +60610,16 @@ A poller on the host claims work and calls your script once for each work item. 
     export ANTHROPIC_WORK_SECRET
     mkdir -p "/host/outputs/$ANTHROPIC_SESSION_ID"
     exec docker run --rm \
-      -e ANTHROPIC_SESSION_ID -e ANTHROPIC_ENVIRONMENT_KEY \
-      -e ANTHROPIC_WORK_ID -e ANTHROPIC_ENVIRONMENT_ID -e ANTHROPIC_BASE_URL \
+      -e ANTHROPIC_SESSION_ID -e ANTHROPIC_WORK_ID \
+      -e ANTHROPIC_ENVIRONMENT_ID -e ANTHROPIC_BASE_URL \
       -e ANTHROPIC_WORK_SECRET \
       -v "/host/outputs/$ANTHROPIC_SESSION_ID":/workspace \
       your-image
     ```
 
     The poller sets `ANTHROPIC_WORK_ID`, `ANTHROPIC_ENVIRONMENT_ID`, `ANTHROPIC_SESSION_ID`, and `ANTHROPIC_ENVIRONMENT_KEY`. `ANTHROPIC_BASE_URL` reaches the script only if you set it on the poller’s host. The script reads `ANTHROPIC_WORK_SECRET` from the work item’s JSON on standard input. See [Environment variables](managed-agents-self-hosted-sandboxes-reference.md#environment-variables).
+
+    The script leaves the environment key on the host, and the worker in the sandbox authenticates with the [work item’s secret](#forward-the-work-items-secret). If you replace `docker run`, pass only the five variables that it names with `-e`, not the script’s whole environment.
 
     `/host/outputs` is a host directory you choose. Mounting it at `/workspace` lets you retrieve the session’s deliverables after the sandbox exits. The mount also picks up the downloaded `skills/` tree and any intermediate files.
 
@@ -60530,7 +60635,7 @@ A poller on the host claims work and calls your script once for each work item. 
 
 ## Forward the work item’s secret
 
-Each claimed work item can carry a `secret` that Anthropic issues for that session. The worker that runs the session needs it to mount [memory stores](managed-agents-self-hosted-sandboxes-memory.md).
+Each claimed work item can carry a `secret` that Anthropic issues for that session. When it does, the worker that runs the session authenticates with the secret. The worker also needs it to mount [memory stores](managed-agents-self-hosted-sandboxes-memory.md).
 
 A worker that claims and runs sessions in one process passes the secret along itself. `EnvironmentWorker` with `run()` is one such worker, and `ant beta:worker poll` without `--on-work` is another. When your own code sits between the claim and the worker, you forward the secret:
 
@@ -60539,7 +60644,21 @@ A worker that claims and runs sessions in one process passes the secret along it
 | `ant beta:worker poll --on-work` | The `secret` field of the work item JSON on your script’s standard input | `ANTHROPIC_WORK_SECRET` in the sandbox’s environment |
 | The Python, TypeScript, or Go SDK’s `work.poller()` | The `secret` field of each claimed work item | `ANTHROPIC_WORK_SECRET` in the sandbox’s environment or the `work_secret` argument to `handle_item()` |
 
-Pass the secret only into the sandbox that serves that session, and never log it. See [Security model](managed-agents-self-hosted-sandboxes-security.md) for how it relates to the environment key.
+The agent’s commands can read the worker’s environment variables, so limit what you pass into the sandbox:
+
+- **The secret:** Pass it only into the sandbox that serves that session, and never log it.
+- **The environment key:** Keep it out of the sandbox. It gives access to every session in the environment.
+
+See [Security model](managed-agents-self-hosted-sandboxes-security.md) for how the two credentials relate.
+
+To run on the secret alone, the worker in the sandbox needs one of these versions or later:
+
+- `ant` CLI 1.32.0 (1.33.0 to use memory stores)
+- Python SDK 1.5.0
+- TypeScript SDK 0.125.0
+- Go SDK 1.72.0
+
+A worker that has no usable secret and no environment key exits with an error and runs no tool calls. An older worker exits the same way. The error names the environment key, but don’t add the key. Check the worker’s version, and check that the secret reaches the sandbox.
 
 ## Launch sandboxes from the SDK poller
 
@@ -60576,7 +60695,6 @@ from anthropic.types.beta.environments import BetaSelfHostedWork
 
 SANDBOX_ENV = (
     "ANTHROPIC_ENVIRONMENT_ID",
-    "ANTHROPIC_ENVIRONMENT_KEY",
     "ANTHROPIC_WORK_ID",
     "ANTHROPIC_SESSION_ID",
     "ANTHROPIC_WORK_SECRET",
@@ -60586,9 +60704,9 @@ SANDBOX_ENV = (
 
 async def launch_container(work: BetaSelfHostedWork) -> None:
     print(f"claimed session {work.data.id}")
-    # Replace `docker run` with your own sandbox launcher. Forward the environment
-    # key (never your API key) and the work item's per-session secret: the worker
-    # inside needs the secret to mount the session's memory stores.
+    # Replace `docker run` with your own sandbox launcher. Forward the work item's
+    # secret, never the environment key or your API key. The worker inside
+    # authenticates with the secret.
     env = os.environ | {
         "ANTHROPIC_WORK_ID": work.id,
         "ANTHROPIC_SESSION_ID": work.data.id,
@@ -60618,7 +60736,7 @@ asyncio.run(main())
 
 ## Run the SDK worker inside the sandbox
 
-Replace the `ant beta:worker run` entrypoint with an SDK entrypoint when the sandbox must [serve custom tools](managed-agents-self-hosted-sandboxes-custom-tools.md) or use [non-default memory sync settings](managed-agents-self-hosted-sandboxes-memory.md#configure-sync). The entrypoint constructs `EnvironmentWorker` and calls `handle_item()`, which reads the same `ANTHROPIC_*` variables that the spawn script forwards.
+Replace the `ant beta:worker run` entrypoint with an SDK entrypoint when the sandbox must [serve custom tools](managed-agents-self-hosted-sandboxes-custom-tools.md) or use [non-default memory sync settings](managed-agents-self-hosted-sandboxes-memory.md#configure-sync). The entrypoint constructs `EnvironmentWorker` and calls `handle_item()`, which reads the same `ANTHROPIC_*` variables that the spawn script forwards. The client needs no credential of its own, because the worker authenticates with the [work item’s secret](#forward-the-work-items-secret).
 
 cURL
 
@@ -60645,19 +60763,16 @@ Python
 ```python
 import asyncio
 import contextlib
-import os
 import signal
 from anthropic import AsyncAnthropic
 from anthropic.lib.environments import EnvironmentWorker
 
 
 async def main() -> None:
-    async with AsyncAnthropic(
-        auth_token=os.environ["ANTHROPIC_ENVIRONMENT_KEY"]
-    ) as client:
+    async with AsyncAnthropic() as client:
         worker = EnvironmentWorker(client, workdir="/workspace")
         # With no arguments, handle_item() reads the ANTHROPIC_* variables the spawn
-        # script forwarded, including ANTHROPIC_WORK_SECRET.
+        # script forwarded. It authenticates with ANTHROPIC_WORK_SECRET.
         task = asyncio.create_task(worker.handle_item())
         # Canceling the task when the container is stopped lets the worker upload
         # changed memory files and remove the store directories before it exits.
@@ -66387,7 +66502,7 @@ A feature-rich way to put Claude in every employee's hands, billed through AWS.
 
 ## Google Cloud | Claude by Anthropic
 
-Source: https://www.claude.com/partners/google-cloud-vertex-ai
+Source: https://www.claude.com/partners/google-cloud
 Path: 04-API-Reference/Other/partners-google-cloud.md
 
 # Claude on Google Cloud
@@ -66593,7 +66708,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1285
+Show all 1287
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -66705,7 +66820,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 593](https://www.claude.com/marketplace/plugins)
+[Show all 613](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -66745,7 +66860,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 8
+Show all 9
 
 ### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
 
@@ -66774,15 +66889,6 @@ Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural 
 
 Add Zoho CRM in Claude (opens in new tab)
 
-### [Hertz Car Rental](https://www.claude.com/marketplace/connectors/hertz-car-rental)
-
-Anthropic verifiedTrending
-
-Book Hertz rental cars
-
-
-Add Hertz Car Rental in Claude (opens in new tab)
-
 ### [Zoho Invoice](https://www.claude.com/marketplace/connectors/zohoinvoice)
 
 Anthropic verifiedTrending
@@ -66810,6 +66916,24 @@ Your books, open to Claude: accounts and balances, transactions, budgets, net wo
 
 Add Orla in Claude (opens in new tab)
 
+### [Hertz Car Rental](https://www.claude.com/marketplace/connectors/hertz-car-rental)
+
+Anthropic verifiedTrending
+
+Book Hertz rental cars
+
+
+Add Hertz Car Rental in Claude (opens in new tab)
+
+### [Adspirer Marketing Analytics & Attribution](https://www.claude.com/marketplace/connectors/adspirer-marketing-analytics-attribution)
+
+Anthropic verifiedTrending
+
+Read-only marketing analytics across Google, Meta, TikTok, LinkedIn, Amazon, Microsoft, ChatGPT and Walmart Ads plus GA4 and Search Console — blended ROAS, attribution and conversion-tracking audits.
+
+
+Add Adspirer Marketing Analytics & Attribution in Claude (opens in new tab)
+
 ### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
 
 Anthropic verifiedTrending
@@ -66822,6 +66946,15 @@ Add Zoho Projects in Claude (opens in new tab)
 ## New connectors
 
 Show all 4
+
+### [Katana Cloud Inventory](https://www.claude.com/marketplace/connectors/katana-cloud-inventory)
+
+Anthropic verifiedNew
+
+Run inventory, orders and production in Katana from Claude
+
+
+Add Katana Cloud Inventory in Claude (opens in new tab)
 
 ### [Concentriq LS](https://www.claude.com/marketplace/connectors/concentriq-ls)
 
@@ -66850,18 +66983,9 @@ Live Indian Railways answers in Claude: train running status, station boards, tr
 
 Add RailCore in Claude (opens in new tab)
 
-### [Capital Group](https://www.claude.com/marketplace/connectors/capital-group)
-
-Anthropic verifiedNew
-
-Investment and portfolio insights, right in your workflow
-
-
-Add Capital Group in Claude (opens in new tab)
-
 ## All connectors
 
-1285 connectors
+1287 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -66899,15 +67023,6 @@ Search, create, autofill, and export Canva designs
 
 Add Canva in Claude (opens in new tab)
 
-### [Slack](https://www.claude.com/marketplace/connectors/slack)
-
-Anthropic verified
-
-Send messages, create canvases, and fetch Slack data
-
-
-Add Slack in Claude (opens in new tab)
-
 ### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
 
 Anthropic verified
@@ -66917,14 +67032,14 @@ Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
 
 Add Microsoft 365 in Claude (opens in new tab)
 
-### [Notion](https://www.claude.com/marketplace/connectors/notion)
+### [Slack](https://www.claude.com/marketplace/connectors/slack)
 
 Anthropic verified
 
-Connect your Notion workspace to search, update, and power workflows across tools
+Send messages, create canvases, and fetch Slack data
 
 
-Add Notion in Claude (opens in new tab)
+Add Slack in Claude (opens in new tab)
 
 ### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
 
@@ -66934,6 +67049,15 @@ Zoho Mail MCP Server lets AI assistants access and manage emails using natural l
 
 
 Add Zoho Mail in Claude (opens in new tab)
+
+### [Notion](https://www.claude.com/marketplace/connectors/notion)
+
+Anthropic verified
+
+Connect your Notion workspace to search, update, and power workflows across tools
+
+
+Add Notion in Claude (opens in new tab)
 
 ### [Atlassian](https://www.claude.com/marketplace/connectors/atlassian)
 
@@ -66971,6 +67095,15 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
+### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
+
+Anthropic verifiedTrending
+
+Build and edit presentations
+
+
+Add Beautiful.ai MCP in Claude (opens in new tab)
+
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
 Anthropic verified
@@ -66980,14 +67113,14 @@ CRM context for every answer, insight, and action
 
 Add HubSpot in Claude (opens in new tab)
 
-### [Hertz Car Rental](https://www.claude.com/marketplace/connectors/hertz-car-rental)
+### [Zoho Invoice](https://www.claude.com/marketplace/connectors/zohoinvoice)
 
 Anthropic verifiedTrending
 
-Book Hertz rental cars
+Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billing data using natural language.
 
 
-Add Hertz Car Rental in Claude (opens in new tab)
+Add Zoho Invoice in Claude (opens in new tab)
 
 ### [Linear](https://www.claude.com/marketplace/connectors/linear)
 
@@ -67007,32 +67140,23 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 Add Asana in Claude (opens in new tab)
 
-### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
+### [Hertz Car Rental](https://www.claude.com/marketplace/connectors/hertz-car-rental)
 
 Anthropic verifiedTrending
 
-Build and edit presentations
+Book Hertz rental cars
 
 
-Add Beautiful.ai MCP in Claude (opens in new tab)
+Add Hertz Car Rental in Claude (opens in new tab)
 
-### [Zoho Invoice](https://www.claude.com/marketplace/connectors/zohoinvoice)
+### [Orla](https://www.claude.com/marketplace/connectors/orla)
 
 Anthropic verifiedTrending
 
-Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billing data using natural language.
+Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
 
 
-Add Zoho Invoice in Claude (opens in new tab)
-
-### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
-
-Anthropic verified
-
-Manage databases, authentication, and storage
-
-
-Add Supabase in Claude (opens in new tab)
+Add Orla in Claude (opens in new tab)
 
 ### [monday.com](https://www.claude.com/marketplace/connectors/monday)
 
@@ -67043,6 +67167,15 @@ monday.com project management & CRM for projects, tasks, portfolios, boards, wor
 
 Add monday.com in Claude (opens in new tab)
 
+### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
+
+Anthropic verified
+
+Manage databases, authentication, and storage
+
+
+Add Supabase in Claude (opens in new tab)
+
 ### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
 Anthropic verified
@@ -67051,15 +67184,6 @@ Build, manage, and analyze your Shopify store
 
 
 Add Shopify in Claude (opens in new tab)
-
-### [Granola](https://www.claude.com/marketplace/connectors/granola)
-
-Anthropic verified
-
-The AI notepad for meetings, now in Claude. Ask about your notes, transcripts and meeting context.
-
-
-Add Granola in Claude (opens in new tab)
 
 ### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
 
@@ -68118,7 +68242,7 @@ Companies building with the Claude API
 
 ## Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center
 
-Source: https://support.claude.com/en/articles/16761192-preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect-against-distillation
+Source: https://support.claude.com/en/articles/16761192
 Path: 04-API-Reference/Other/preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect.md
 
 # Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation

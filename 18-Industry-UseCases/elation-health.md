@@ -2,7 +2,7 @@
 title: "Elation Health Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/elation-health"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:23:06Z"
+fetched_at: "2026-12-05T06:21:07Z"
 tags: ["api", "case-studies", "cli", "evaluation"]
 ---
 
@@ -88,21 +88,6 @@ Looking ahead, Elation is exploring how Claude can help reconcile external docum
 
 “We see our relationship with Anthropic as a long-term, strategic partnership centered on bringing clinician-focused AI to primary care,” said Fong. “Looking ahead, we expect to deepen collaboration around evaluation frameworks, domain-specific prompting patterns, and emerging model capabilities that can further reduce primary care burden.”
 
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

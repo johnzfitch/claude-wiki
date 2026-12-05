@@ -2,7 +2,7 @@
 title: "Anthropic supports the responsible use of Claude in political campaigns. Used…"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/027b10ca405e9bb66b98c88d911b4b21a0b70123.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-04T06:21:38Z"
+fetched_at: "2026-12-05T06:21:22Z"
 tags: ["news-research"]
 ---
 

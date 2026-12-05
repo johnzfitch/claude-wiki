@@ -2,7 +2,7 @@
 title: "Assembled Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/assembled"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-04T06:21:50Z"
+fetched_at: "2026-12-05T06:21:39Z"
 tags: ["api", "case-studies"]
 ---
 

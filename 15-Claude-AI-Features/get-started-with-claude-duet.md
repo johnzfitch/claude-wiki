@@ -2,7 +2,7 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-04T06:22:12Z"
+fetched_at: "2026-12-05T06:20:33Z"
 tags: ["claude-ai"]
 ---
 
@@ -87,7 +87,7 @@ Claude Duet also works with a few partner services:
 
 - **Link:** Pay for purchases you approve with Link, Stripe’s digital wallet. Learn more about **[how to use Link by Stripe with Claude Duet](https://support.claude.com/en/articles/17666484)**.
 
-- **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify’s wallet. Learn more about **[how to use Shop Pay with Claude Duet](https://support.claude.com/en/articles/17666489)**.
+- **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify’s wallet. Learn more about **[how to use Shop Pay with Claude Duet](how-to-use-shop-pay-with-claude-duet-claude-help-center.md)**.
 
 Claude Duet is designed to ask before each purchase, and each purchase uses a one-time card that only works for that purchase. Link and Shop Pay are available only in Claude Duet for now, and you connect them in Claude Duet, not in the connectors directory.
 
@@ -123,7 +123,7 @@ Claude Duet can also make mistakes, such as misreading a thread or misjudging wh
 
 **Pricing.** During the research preview, Claude Duet is included with Pro, Max, and Ultra plans at no extra cost.
 
-**Usage limits.** Claude Duet uses your plan's usage limits, including any five-hour session limit and your weekly limits, at the same rate as chats in Claude. Work it does in the background, like the morning brief and check-ins, also counts, so you may reach your limits sooner than with chat alone. Learn more about **[usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work#h_673be3815f)**.
+**Usage limits.** Claude Duet uses your plan's usage limits, including any five-hour session limit and your weekly limits, at the same rate as chats in Claude. Work it does in the background, like the morning brief and check-ins, also counts, so you may reach your limits sooner than with chat alone. Learn more about **[usage limits](../22-Safety-Policy/how-do-usage-and-length-limits-work.md#h_673be3815f)**.
 
 **Limit resets.** During the research preview, we add full limit resets to your account so you have room to try Claude Duet. Each one refills both your five-hour session and weekly limits when you choose to use it in **[Settings \> Usage](https://claude.ai/settings/usage)** on the web or in Claude Desktop. The number you get depends on your plan:
 
@@ -131,7 +131,7 @@ Claude Duet can also make mistakes, such as misreading a thread or misjudging wh
 
 - Max and Ultra: one limit reset
 
-Unused limit resets expire on December 15, 2026. Learn more about **[limit resets](what-is-a-limit-reset.md)**.
+Unused limit resets expire on December 15, 2026. Learn more about **[limit resets](https://support.claude.com/en/articles/17007452-what-is-a-limit-reset)**.
 
 ## Privacy, safety, and control
 

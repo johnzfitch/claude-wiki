@@ -2,7 +2,7 @@
 title: "Text watermark - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/text-watermark"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-27T06:22:27Z"
+fetched_at: "2026-12-05T06:20:17Z"
 tags: ["api"]
 ---
 
