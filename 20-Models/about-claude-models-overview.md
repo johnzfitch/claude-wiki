@@ -1,8 +1,8 @@
 ---
 title: "Models overview - Claude Platform Docs"
-source_url: "https://platform.claude.com/en/docs/about-claude/models/overview"
+source_url: "https://platform.claude.com/docs/en/models/overview"
 category: "20-Models"
-fetched_at: "2026-11-28T06:36:33Z"
+fetched_at: "2026-12-06T06:32:24Z"
 tags: ["api", "models", "prompting"]
 ---
 
@@ -240,9 +240,9 @@ Whether you’re a developer looking to integrate Claude into your applications 
 
 
 
-[Intro to Claude](../01-Getting-Started/intro.md)
+[Start building with Claude](../04-API-Reference/Other/home.md)
 
-Explore Claude’s capabilities and development flow.
+Choose a model, pick how you build, and install an SDK.
 
 
 

@@ -2,7 +2,7 @@
 title: "League Q&A | Claude Enterprise | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/league-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:21:13Z"
+fetched_at: "2026-12-06T06:34:03Z"
 tags: ["agents", "case-studies", "enterprise", "evaluation"]
 ---
 

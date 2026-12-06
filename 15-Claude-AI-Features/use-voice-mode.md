@@ -2,13 +2,11 @@
 title: "Use voice mode | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11101966-use-voice-mode"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:19:44Z"
+fetched_at: "2026-12-06T06:33:05Z"
 tags: ["claude-ai"]
 ---
 
 # Use voice mode
-
-Updated today
 
 
 Voice mode allows you to have complete spoken conversations with Claude. Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.

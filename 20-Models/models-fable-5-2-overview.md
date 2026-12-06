@@ -16,7 +16,7 @@ For demanding reasoning and long-horizon agentic work
 
 claude-fable-5-2
 
-[Try in playground](../04-API-Reference/Other/platform-claude-com-playground.md)
+[Try in playground](../04-API-Reference/Other/playground.md)
 
 Copy page
 

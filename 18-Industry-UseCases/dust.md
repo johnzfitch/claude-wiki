@@ -2,7 +2,7 @@
 title: "Dust Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/dust"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:20:46Z"
+fetched_at: "2026-12-06T06:33:21Z"
 tags: ["agents", "api", "case-studies", "enterprise", "prompting"]
 ---
 

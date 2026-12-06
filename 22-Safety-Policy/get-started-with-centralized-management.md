@@ -2,13 +2,11 @@
 title: "Get started with centralized management | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18232924-get-started-with-centralized-management"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-05T06:20:53Z"
+fetched_at: "2026-12-06T06:32:59Z"
 tags: ["safety"]
 ---
 
 # Get started with centralized management
-
-Updated today
 
 
 Centralized management gives your parent organization its own admin console at **[admin.claude.com](https://admin.claude.com)**, where you manage company-wide settings such as single sign-on (SSO), directory sync, verified domains, and groups in one place. This article explains what changes when you enroll, how to enroll your parent organization, and how to use each part of the console.

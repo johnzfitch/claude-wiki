@@ -2,7 +2,7 @@
 title: "Record Heartbeat - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/environments/work/heartbeat"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:23Z"
+fetched_at: "2026-12-06T06:30:29Z"
 tags: ["api"]
 ---
 
@@ -271,6 +271,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -429,7 +433,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [heartbeat_precondition_failed](https://platform.claude.com/docs/en/api/http/beta/environments/work#beta_heartbeat_precondition_failed)HTTP status 412
+
+
+HTTP status 412error_code: "heartbeat_precondition_failed"
+
+
 
 `expected_last_heartbeat` does not match the stored heartbeat, so another worker may hold the lease.
 

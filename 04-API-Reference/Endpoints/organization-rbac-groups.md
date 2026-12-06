@@ -2,7 +2,7 @@
 title: "RBAC Groups - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/rbac_groups"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:36:19Z"
+fetched_at: "2026-12-06T06:31:10Z"
 tags: ["api"]
 ---
 
@@ -47,13 +47,13 @@ Retrieve an RBAC Group by ID.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Delete RBAC Group](https://platform.claude.com/docs/en/api/http/organization/rbac_groups/delete)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 ##### Models
 
@@ -179,7 +179,7 @@ error_code: "rbac_group_owner_access_unconfirmed"
 
 
 
-"rbac_group_grants_owner_access"⁠HTTP status 400
+HTTP status 400error_code: "rbac_group_grants_owner_access"
 
 
 
@@ -197,7 +197,7 @@ error_code: "rbac_group_grants_owner_access"
 
 
 
-"rbac_group_owner_access_unconfirmed"⁠HTTP status 400
+HTTP status 400error_code: "rbac_group_owner_access_unconfirmed"
 
 
 
@@ -225,10 +225,10 @@ List members of an RBAC Group.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}/members
 
-Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Remove RBAC Group Member](https://platform.claude.com/docs/en/api/http/organization/rbac_groups/members/remove)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.

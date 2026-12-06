@@ -2,7 +2,7 @@
 title: "Batch processing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:25Z"
+fetched_at: "2026-12-06T06:30:23Z"
 tags: ["api", "rag"]
 ---
 
@@ -73,7 +73,7 @@ This is especially useful for bulk operations that don’t require immediate res
 - A Message Batch is limited to either 100,000 Message requests or 256 MB in size, whichever is reached first.
 - The system processes each batch as fast as possible, with most batches completing within 1 hour. You can access batch results when all messages have completed or after 24 hours, whichever comes first. Batches expire if processing does not complete within 24 hours.
 - Batch results are available for 29 days after creation. After that, you can still view the batch, but its results are no longer available for download.
-- Batches are scoped to a [Workspace in the Claude Console](../Other/platform-claude-com-playground.md). You can view all batches (and their results) that were created within the Workspace your request runs in.
+- Batches are scoped to a [Workspace in the Claude Console](../Other/playground.md). You can view all batches (and their results) that were created within the Workspace your request runs in.
 - Rate limits apply to both Batches API HTTP requests and the number of requests within a batch waiting to be processed. See [Message Batches API rate limits](../Endpoints/rate-limits.md#message-batches-api). Additionally, processing might be slowed down based on current demand and your request volume. In that case, you might see more requests expiring after 24 hours.
 - Because of high throughput and concurrent processing, batches might go slightly over the [spend limit](../Other/manage-claude-workspaces.md#setting-workspace-limits) configured in the Claude Console for your Workspace.
 - Each batched request must have [`max_tokens`](../Endpoints/messages-create.md#create.max_tokens)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. of at least `1`. `max_tokens: 0` ([cache pre-warming](build-with-claude-prompt-caching.md#pre-warming-the-cache)) is not supported inside a batch, because an ephemeral cache entry written during batch processing would likely expire before the follow-up request runs.
@@ -223,7 +223,7 @@ Output
 
 ### Tracking your batch
 
-The Message Batch’s [`processing_status`](../Endpoints/messages-batches-retrieve.md#message_batch.processing_status)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. field indicates the stage of processing the batch is in. It starts as `in_progress`, then updates to `ended` once all the requests in the batch have finished processing, and results are ready. You can monitor the state of your batch by visiting the [Console](https://platform.claude.com/settings/workspaces/default/batches), or using the retrieval endpoint.
+The Message Batch’s [`processing_status`](../Endpoints/messages-batches-retrieve.md#message_batch.processing_status)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. field indicates the stage of processing the batch is in. It starts as `in_progress`, then updates to `ended` once all the requests in the batch have finished processing, and results are ready. You can monitor the state of your batch by visiting the [Console](https://platform.claude.com/workspaces/default/messages/batches), or using the retrieval endpoint.
 
 #### [Retrieve a Message Batch](../Endpoints/messages-batches-retrieve.md)
 

@@ -322,7 +322,7 @@ The client for Claude Models on Google Cloud (Anthropic managed) takes the setti
 | Location | `ANTHROPIC_GOOGLE_CLOUD_LOCATION` | `global` |
 | Base URL | `ANTHROPIC_GOOGLE_CLOUD_BASE_URL` | Derived from the project, location, and workspace ID |
 
-Leave the location at `global`. The location is separate from where inference runs, so for US-only inference, set `inference_geo: "us"` on each request, as described in [Data residency](../Other/manage-claude-data-residency.md#inference-geo).
+Leave the location at `global`. The location is separate from where inference runs, so for US-only inference, set `inference_geo: "us"` on each request, as described in [Data residency](build-with-claude-data-residency.md#inference-geo).
 
 The `ant` CLI takes the same settings as flags:
 
@@ -439,7 +439,7 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 - [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)
 - [Context editing](build-with-claude-context-editing.md) Beta
 - [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md)
-- [Data residency](../Other/manage-claude-data-residency.md)
+- [Data residency](build-with-claude-data-residency.md)
 - [Effort](build-with-claude-effort.md)
   - [Per-message effort](build-with-claude-effort-per-message.md) Beta
 - [Enterprise Frontier Safeguards](../Other/manage-claude-enterprise-frontier-safeguards-overview.md) Beta
@@ -557,7 +557,7 @@ While the [Compliance API](../Other/manage-claude-compliance-api.md) is off, it 
 To change the Compliance API setting for the Anthropic organization that setup creates, follow these steps:
 
 1.  [Open the Claude Console](#using-the-claude-console).
-2.  Go to [Compliance in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/settings/security`).
+2.  Go to [Compliance in the Claude Console](../Other/playground.md) (`platform.claude.com/settings/security`).
 3.  Use the **Compliance API** toggle.
 
 #### Customer-managed encryption keys
@@ -617,7 +617,7 @@ Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic manag
 
 Claude Models on Google Cloud (Anthropic managed) is also subject to [ramp limits](../Endpoints/rate-limits.md#ramp-limits), which cap how fast your Anthropic organization’s token usage on a model can grow.
 
-To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/usage/limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
+To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/playground.md) (`platform.claude.com/usage/limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
 
 To read your limits from code, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 

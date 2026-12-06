@@ -2,7 +2,7 @@
 title: "Remote MCP servers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:34:32Z"
+fetched_at: "2026-12-06T06:31:12Z"
 tags: ["api", "mcp"]
 ---
 
@@ -100,16 +100,16 @@ URL
 https://mcp.notion.com/mcp
 ```
 
-[Microsoft 365(opens in new tab)](https://support.claude.com/en/articles/12542951-enabling-and-using-the-microsoft-365-connector)
+[Slack(opens in new tab)](https://docs.slack.dev/ai/mcp-server)
 
-Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+Send messages, create canvases, and fetch Slack data
 
 URL
 
 
 
 ```
-https://microsoft365.mcp.claude.com/mcp
+https://mcp.slack.com/mcp
 ```
 
 [Figma(opens in new tab)](https://help.figma.com/hc/en-us/articles/32132100833559)
@@ -124,16 +124,16 @@ URL
 https://mcp.figma.com/mcp
 ```
 
-[Slack(opens in new tab)](https://docs.slack.dev/ai/mcp-server)
+[Microsoft 365(opens in new tab)](https://support.claude.com/en/articles/12542951-enabling-and-using-the-microsoft-365-connector)
 
-Send messages, create canvases, and fetch Slack data
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
 
 URL
 
 
 
 ```
-https://mcp.slack.com/mcp
+https://microsoft365.mcp.claude.com/mcp
 ```
 
 [HubSpot(opens in new tab)](https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude)
@@ -172,18 +172,6 @@ URL
 https://mcp.monday.com/mcp
 ```
 
-[Intercom(opens in new tab)](https://developers.intercom.com/docs/guides/mcp)
-
-Access to Intercom data for better customer insights
-
-URL
-
-
-
-```
-https://mcp.intercom.com/mcp
-```
-
 [Box(opens in new tab)](https://developer.box.com/guides/box-mcp)
 
 Search, edit and get insights on your Box content
@@ -194,6 +182,18 @@ URL
 
 ```
 https://mcp.box.com
+```
+
+[Intercom(opens in new tab)](https://developers.intercom.com/docs/guides/mcp)
+
+Access to Intercom data for better customer insights
+
+URL
+
+
+
+```
+https://mcp.intercom.com/mcp
 ```
 
 [Adobe(opens in new tab)](https://www.adobe.com/adobe-connectors/adobe-for-claude.html)
@@ -280,6 +280,18 @@ URL
 https://mcp.granola.ai/mcp
 ```
 
+[ElevenLabs(opens in new tab)](https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp)
+
+Manage your ElevenAgents voice agents in your chat
+
+URL
+
+
+
+```
+https://api.elevenlabs.io/v1/mcp-claude-marketplace
+```
+
 [Spotify(opens in new tab)](https://support.spotify.com/)
 
 Music and podcast recommendations, just for you.
@@ -290,18 +302,6 @@ URL
 
 ```
 https://mcp-gateway-external-pilot.spotify.net/mcp
-```
-
-[Gamma(opens in new tab)](https://gamma.app/docs/Gamma-MCP-Server-Documentation-m6p43kobgzy15zj?mode=doc)
-
-Create presentations, docs, socials, and sites with AI
-
-URL
-
-
-
-```
-https://mcp.gamma.app/mcp
 ```
 
 [Indeed(opens in new tab)](https://docs.indeed.com/mcp)
@@ -316,27 +316,27 @@ URL
 https://mcp.indeed.com/claude/mcp
 ```
 
-[Salesforce - Beta(opens in new tab)](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/headless-360-mcp.html)
+[Gamma(opens in new tab)](https://gamma.app/docs/Gamma-MCP-Server-Documentation-m6p43kobgzy15zj?mode=doc)
 
-Sell, serve, and operate at scale with Salesforce.
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://github.com/forcedotcom/mcp-hosted/wiki/Connecting-Your-MCP-Client)
-
-[ElevenLabs(opens in new tab)](https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp)
-
-Manage your ElevenAgents voice agents in your chat
+Create presentations, docs, socials, and sites with AI
 
 URL
 
 
 
 ```
-https://api.elevenlabs.io/v1/mcp-claude-marketplace
+https://mcp.gamma.app/mcp
 ```
+
+[Salesforce - Beta(opens in new tab)](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/headless-360-mcp.html)
+
+Sell, serve, and operate at scale with Salesforce.
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://github.com/forcedotcom/mcp-hosted/wiki/Connecting-Your-MCP-Client)
 
 [Zapier(opens in new tab)](https://docs.zapier.com/mcp/home?utm_source=partner&utm_medium=connector&utm_campaign=claude&utm_content=directory-documentation)
 
-Automate workflows across 9,000+ apps. Run one-off actions or build automations with triggers and actions for Facebook Lead Ads, Typeform, LinkedIn, Instagram, YouTube, Google Ads, Telegram, webhooks.
+Automate workflows across 10k+ apps. Run one-off actions or build automations with triggers and actions for Facebook Lead Ads, Typeform, LinkedIn, Instagram, YouTube, Google Ads, Telegram, webhooks.
 
 URL
 
@@ -344,6 +344,18 @@ URL
 
 ```
 https://mcp.zapier.com/api/v1/connect
+```
+
+[PubMed(opens in new tab)](https://support.claude.com/en/)
+
+Search biomedical literature from PubMed
+
+URL
+
+
+
+```
+https://pubmed.mcp.claude.com/mcp
 ```
 
 [Wispr Flow(opens in new tab)](https://docs.wisprflow.ai/articles/4759919286-how-to-connect-wispr-flow-to-claude-chatgpt-and-other-ai-tools-mcp)
@@ -370,18 +382,6 @@ URL
 https://learn.microsoft.com/api/mcp
 ```
 
-[PubMed(opens in new tab)](https://support.claude.com/en/)
-
-Search biomedical literature from PubMed
-
-URL
-
-
-
-```
-https://pubmed.mcp.claude.com/mcp
-```
-
 [Lucid(opens in new tab)](https://help.lucid.co/hc/en-us/articles/42578801807508-Integrate-Lucid-with-AI-tools-using-the-Lucid-MCP-server)
 
 Ideate, diagram, and align teams
@@ -392,6 +392,17 @@ URL
 
 ```
 https://mcp.lucid.app/mcp
+```
+
+[Windsor.ai(opens in new tab)](https://windsor.ai/documentation/windsor-mcp/)
+
+
+URL
+
+
+
+```
+https://mcp.windsor.ai/
 ```
 
 [Airtable(opens in new tab)](https://support.airtable.com/docs/using-the-airtable-mcp-server)
@@ -418,21 +429,6 @@ URL
 https://mcp.clickup.com/mcp
 ```
 
-[Datadog(opens in new tab)](https://docs.datadoghq.com/bits_ai/mcp_server/)
-
-Debug and resolve issues using Datadog telemetry
-
-[Windsor.ai(opens in new tab)](https://windsor.ai/documentation/windsor-mcp/)
-
-
-URL
-
-
-
-```
-https://mcp.windsor.ai/
-```
-
 [Sentry(opens in new tab)](https://docs.sentry.io/product/sentry-mcp/)
 
 Search, query, and debug errors intelligently
@@ -444,6 +440,10 @@ URL
 ```
 https://mcp.sentry.dev/mcp
 ```
+
+[Datadog(opens in new tab)](https://docs.datadoghq.com/bits_ai/mcp_server/)
+
+Debug and resolve issues using Datadog telemetry
 
 [Strava(opens in new tab)](https://support.strava.com/hc/en-us/articles/46190267796237)
 
@@ -457,18 +457,6 @@ URL
 https://mcp.strava.com/mcp
 ```
 
-[Stripe(opens in new tab)](https://docs.stripe.com/mcp)
-
-Payment processing and financial infrastructure tools
-
-URL
-
-
-
-```
-https://mcp.stripe.com
-```
-
 [Metricool Social Media Management(opens in new tab)](https://metricool.com/metricool-mcp-claude/)
 
 Schedule posts, analyze, and manage social media with AI
@@ -479,6 +467,18 @@ URL
 
 ```
 https://ai.metricool.com/mcp
+```
+
+[Stripe(opens in new tab)](https://docs.stripe.com/mcp)
+
+Payment processing and financial infrastructure tools
+
+URL
+
+
+
+```
+https://mcp.stripe.com
 ```
 
 [HyperFrames by HeyGen(opens in new tab)](https://hyperframes.heygen.com/guides/mcp)
@@ -517,18 +517,6 @@ URL
 https://bindings.mcp.cloudflare.com/mcp
 ```
 
-[Google Cloud BigQuery(opens in new tab)](https://cloud.google.com/bigquery/docs/use-bigquery-mcp)
-
-BigQuery: Advanced analytical insights for agents
-
-URL
-
-
-
-```
-https://bigquery.googleapis.com/mcp
-```
-
 [Dropbox(opens in new tab)](https://help.dropbox.com/integrations/connect-dropbox-to-claude)
 
 Search, organize, and take action on your Dropbox content
@@ -551,6 +539,18 @@ URL
 
 ```
 https://mcp.firecrawl.dev/v2/mcp-search
+```
+
+[Google Cloud BigQuery(opens in new tab)](https://cloud.google.com/bigquery/docs/use-bigquery-mcp)
+
+BigQuery: Advanced analytical insights for agents
+
+URL
+
+
+
+```
+https://bigquery.googleapis.com/mcp
 ```
 
 [Semrush(opens in new tab)](https://developer.semrush.com/api/introduction/semrush-mcp/)
@@ -577,18 +577,6 @@ URL
 https://ai.todoist.net/mcp
 ```
 
-[Consensus(opens in new tab)](https://docs.consensus.app/docs/mcp)
-
-Explore scientific research
-
-URL
-
-
-
-```
-https://mcp.consensus.app/mcp
-```
-
 [WordPress(opens in new tab)](https://developer.wordpress.com/docs/mcp/)
 
 Build & publish with WordPress
@@ -613,18 +601,6 @@ URL
 https://mcp.context7.com/mcp
 ```
 
-[Supermetrics Marketing Analytics(opens in new tab)](https://mcp.supermetrics.com/docs)
-
-Analyze & manage ad campaigns & social. PPC, SEO, ecommerce & social media analytics. Google Ads, Meta Ads, Facebook Ads, TikTok Ads, LinkedIn Ads, Instagram, Google Analytics, Search Console & more
-
-URL
-
-
-
-```
-https://mcp.supermetrics.com/mcp
-```
-
 [Trello(opens in new tab)](https://support.atlassian.com/trello/docs/connect-trello-to-ai-assistants-with-trello-mcp/)
 
 Get things done in Trello
@@ -637,23 +613,35 @@ URL
 https://mcp.trello.com/v1
 ```
 
-[NetSuite(opens in new tab)](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_7200233106.html)
+[Consensus(opens in new tab)](https://docs.consensus.app/docs/mcp)
 
-Connect Claude to NetSuite data for analysis & insights
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://system.netsuite.com/mcp/mcpinfo.nl)
-
-[Booking.com(opens in new tab)](https://developers.booking.com/mcp/booking-connector/about)
-
-Find hotels, homes and more
+Explore scientific research
 
 URL
 
 
 
 ```
-https://demandapi-mcp.booking.com/v1/mcp/8132308
+https://mcp.consensus.app/mcp
 ```
+
+[Supermetrics Marketing Analytics(opens in new tab)](https://mcp.supermetrics.com/docs)
+
+Analyze & manage ad campaigns & social. PPC, SEO, ecommerce & social media analytics. Google Ads, Meta Ads, Facebook Ads, TikTok Ads, LinkedIn Ads, Instagram, Google Analytics, Search Console & more
+
+URL
+
+
+
+```
+https://mcp.supermetrics.com/mcp
+```
+
+[NetSuite(opens in new tab)](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_7200233106.html)
+
+Connect Claude to NetSuite data for analysis & insights
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://system.netsuite.com/mcp/mcpinfo.nl)
 
 [ZoomInfo(opens in new tab)](https://docs.zoominfo.com/docs/connect-to-zoominfo-mcp)
 
@@ -672,6 +660,18 @@ https://mcp.zoominfo.com/mcp
 Analyze and manage Smartsheet data with Claude
 
 Requires a user-specific URL. [Get your URL(opens in new tab)](https://help.smartsheet.com/articles/2483656-install-smartsheet-connector-claude#toc-get-started)
+
+[Booking.com(opens in new tab)](https://developers.booking.com/mcp/booking-connector/about)
+
+Find hotels, homes and more
+
+URL
+
+
+
+```
+https://demandapi-mcp.booking.com/v1/mcp/8132308
+```
 
 [Postman(opens in new tab)](https://github.com/postmanlabs/postman-mcp-server)
 
@@ -697,12 +697,6 @@ URL
 https://api.ahrefs.com/mcp/mcp
 ```
 
-[Snowflake(opens in new tab)](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp)
-
-Retrieve both structured and unstructured data
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.snowflake.com/en/user-guide/admin-account-identifier#label-account-name-find)
-
 [Webflow(opens in new tab)](https://developers.webflow.com/mcp/v1.0.0/reference/overview)
 
 Design pages, manage CMS content, add motion, analyze traffic, and launch the whole site, all from a prompt and all inside the permissions your workspace already has.
@@ -714,6 +708,12 @@ URL
 ```
 https://mcp.webflow.com/mcp
 ```
+
+[Snowflake(opens in new tab)](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp)
+
+Retrieve both structured and unstructured data
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.snowflake.com/en/user-guide/admin-account-identifier#label-account-name-find)
 
 [Netlify(opens in new tab)](https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/)
 
@@ -739,18 +739,6 @@ URL
 https://ai-inc.quickbooks.intuit.com/v1/mcp
 ```
 
-[Clay(opens in new tab)](https://www.notion.so/clayrun/Clay-Claude-MCP-Server-Documentation-2ef7e66eb01480c9820de48041591aeb?showMoveTo=true&saveParent=true)
-
-Find prospects. Research accounts. Personalize outreach
-
-URL
-
-
-
-```
-https://api.clay.com/v3/mcp
-```
-
 [Fireflies(opens in new tab)](https://guide.fireflies.ai/articles/8272956938-learn-about-the-fireflies-mcp-server-model-context-protocol)
 
 Analyze and generate insights from meeting transcripts
@@ -763,16 +751,28 @@ URL
 https://api.fireflies.ai/mcp
 ```
 
-[Expedia(opens in new tab)](https://www.expedia.com/playground/mcp/doc/)
+[Mobbin(opens in new tab)](https://mobbin.com/mcp)
 
-Plan travel: search flights and hotels with real-time prices and maps
+Find UI & UX design references
 
 URL
 
 
 
 ```
-https://www.expedia.com/mcp
+https://api.mobbin.com/mcp
+```
+
+[Clay(opens in new tab)](https://www.notion.so/clayrun/Clay-Claude-MCP-Server-Documentation-2ef7e66eb01480c9820de48041591aeb?showMoveTo=true&saveParent=true)
+
+Find prospects. Research accounts. Personalize outreach
+
+URL
+
+
+
+```
+https://api.clay.com/v3/mcp
 ```
 
 [Make(opens in new tab)](https://developers.make.com/mcp-server/)
@@ -787,17 +787,23 @@ URL
 https://mcp.make.com/
 ```
 
-[Mobbin(opens in new tab)](https://mobbin.com/mcp)
+[Expedia(opens in new tab)](https://www.expedia.com/playground/mcp/doc/)
 
-Find UI & UX design references
+Plan travel: search flights and hotels with real-time prices and maps
 
 URL
 
 
 
 ```
-https://api.mobbin.com/mcp
+https://www.expedia.com/mcp
 ```
+
+[n8n(opens in new tab)](https://docs.n8n.io/advanced-ai/mcp/mcp_tools_reference/)
+
+Access and run your n8n workflows
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.n8n.io/connect/connect-to-n8n-mcp-server)
 
 [Hugging Face(opens in new tab)](https://huggingface.co/settings/mcp)
 
@@ -823,34 +829,16 @@ URL
 https://mcp.mail.superhuman.com/mcp
 ```
 
-[n8n(opens in new tab)](https://docs.n8n.io/advanced-ai/mcp/mcp_tools_reference/)
+[Xero(opens in new tab)](https://central.xero.com/s/article/Connect-Xero-using-the-Xero-connector-in-Claude?userregion=true)
 
-Access and run your n8n workflows
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.n8n.io/connect/connect-to-n8n-mcp-server)
-
-[PitchBook Premium(opens in new tab)](https://help.pitchbook.com/s/article/PitchBook-Premium-for-Claude-by-Anthropic)
-
-PitchBook data, embedded in the way you work.
+Access your Xero financials from any conversation
 
 URL
 
 
 
 ```
-https://premium.mcp.pitchbook.com/mcp
-```
-
-[Exa(opens in new tab)](https://docs.exa.ai/reference/exa-mcp)
-
-Web Search + Code Docs Search
-
-URL
-
-
-
-```
-https://mcp.exa.ai/mcp
+https://mcp.xero.com/mcp
 ```
 
 [Fathom – Your Meeting Intelligence Layer(opens in new tab)](https://help.fathom.video/en/articles/11497793)
@@ -865,28 +853,16 @@ URL
 https://api.fathom.ai/mcp
 ```
 
-[Xero(opens in new tab)](https://central.xero.com/s/article/Connect-Xero-using-the-Xero-connector-in-Claude?userregion=true)
+[Exa(opens in new tab)](https://docs.exa.ai/reference/exa-mcp)
 
-Access your Xero financials from any conversation
-
-URL
-
-
-
-```
-https://mcp.xero.com/mcp
-```
-
-[S&P - Deterministic Retrieval(opens in new tab)](https://docs.kensho.com/llmreadyapi/mcp)
-
-Deterministic access to S&P Global data
+Web Search + Code Docs Search
 
 URL
 
 
 
 ```
-https://kfinance.kensho.com/integrations/mcp
+https://mcp.exa.ai/mcp
 ```
 
 [Interactive Brokers (IBKR)(opens in new tab)](https://www.interactivebrokers.com/lib/cstools/faq/#/content/1442566213)
@@ -901,16 +877,28 @@ URL
 https://api.ibkr.com/v1/api/mcp
 ```
 
-[Calendly(opens in new tab)](https://developer.calendly.com/calendly-mcp-server)
+[PitchBook Premium(opens in new tab)](https://help.pitchbook.com/s/article/PitchBook-Premium-for-Claude-by-Anthropic)
 
-Manage scheduling and access meeting recaps
+PitchBook data, embedded in the way you work.
 
 URL
 
 
 
 ```
-https://mcp.calendly.com/
+https://premium.mcp.pitchbook.com/mcp
+```
+
+[S&P - Deterministic Retrieval(opens in new tab)](https://docs.kensho.com/llmreadyapi/mcp)
+
+Deterministic access to S&P Global data
+
+URL
+
+
+
+```
+https://kfinance.kensho.com/integrations/mcp
 ```
 
 [Wix(opens in new tab)](https://dev.wix.com/docs/sdk/articles/use-the-wix-mcp/about-the-wix-mcp)
@@ -925,16 +913,16 @@ URL
 https://mcp.wix.com/mcp
 ```
 
-[Ramp(opens in new tab)](https://docs.ramp.com/developer-api/v1/guides/ramp-mcp-remote)
+[Perplexity Computer(opens in new tab)](https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server)
 
-Analyze spend and handle expenses, bills and approvals in Ramp
+Hand off Claude dashboards to Perplexity Computer and keep building on them
 
 URL
 
 
 
 ```
-https://ramp-mcp-remote.ramp.com/mcp
+https://www.perplexity.ai/rest/computer/mcp/claude
 ```
 
 [Klaviyo(opens in new tab)](https://developers.klaviyo.com/en/docs/klaviyo_mcp_server)
@@ -947,6 +935,30 @@ URL
 
 ```
 https://mcp.klaviyo.com/mcp?include-mcp-app=true
+```
+
+[Calendly(opens in new tab)](https://developer.calendly.com/calendly-mcp-server)
+
+Manage scheduling and access meeting recaps
+
+URL
+
+
+
+```
+https://mcp.calendly.com/
+```
+
+[Ramp(opens in new tab)](https://docs.ramp.com/developer-api/v1/guides/ramp-mcp-remote)
+
+Analyze spend and handle expenses, bills and approvals in Ramp
+
+URL
+
+
+
+```
+https://ramp-mcp-remote.ramp.com/mcp
 ```
 
 [Descript(opens in new tab)](https://help.descript.com/hc/en-us/articles/45008080343053-Connect-Descript-to-Claude)
@@ -973,6 +985,18 @@ URL
 https://mcp.jotform.com/mcp-app
 ```
 
+[TikTok for Business(opens in new tab)](https://business-api.tiktok.com/portal/docs/how-to-connect-to-tiktok-for-business-mcp-server/v1.3)
+
+Create, manage, and analyze advertising campaigns on TikTok
+
+URL
+
+
+
+```
+https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer-anthropic
+```
+
 [Kiwi.com(opens in new tab)](https://www.kiwi.com/en/pages/mcp/)
 
 Search flights in Claude
@@ -985,16 +1009,28 @@ URL
 https://mcp.kiwi.com/
 ```
 
-[Perplexity Computer(opens in new tab)](https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server)
+[Trimble SketchUp(opens in new tab)](https://help.sketchup.com/en/sketchup-claude-connector)
 
-Hand off Claude dashboards to Perplexity Computer and keep building on them
+Create and iterate 3D models for use in SketchUp
 
 URL
 
 
 
 ```
-https://www.perplexity.ai/rest/computer/mcp/claude
+https://api.sketchup.com/mcp/v1/sketchup/mcp
+```
+
+[Windsor.ai for Social Media(opens in new tab)](https://windsor.ai/how-to-use-windsor-ai-for-social-media/)
+
+Analyze and post organic social content across Instagram, Facebook, TikTok, YouTube, LinkedIn, Threads and Google Business Profile. Reply to comments and reviews, update videos and listings.
+
+URL
+
+
+
+```
+https://mcp.windsor.ai/social_media
 ```
 
 [Wiley Scholar Gateway(opens in new tab)](https://www.wiley.com/en-us/research/products/wiley-scholar-gateway/getting-started)
@@ -1009,42 +1045,6 @@ URL
 https://connector.scholargateway.ai/v2/mcp
 ```
 
-[TikTok for Business(opens in new tab)](https://business-api.tiktok.com/portal/docs/how-to-connect-to-tiktok-for-business-mcp-server/v1.3)
-
-Create, manage, and analyze advertising campaigns on TikTok
-
-URL
-
-
-
-```
-https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer-anthropic
-```
-
-[Vibe Prospecting(opens in new tab)](https://developers.explorium.ai/mcp-docs/agentsource-mcp)
-
-Find and enrich company and contact data in Claude for prospecting, lead generation, recruiting, and CRM enrichment across 150M+ companies and 800M+ contacts
-
-URL
-
-
-
-```
-https://vibeprospecting.explorium.ai/mcp
-```
-
-[Anthropic Economic Index(opens in new tab)](https://www.anthropic.com/economic-index)
-
-Explore public data on how the world uses Claude
-
-URL
-
-
-
-```
-https://econ-index.mcp.claude.com/mcp
-```
-
 [Lusha(opens in new tab)](https://docs.lusha.com/mcp-docs)
 
 Find and enrich B2B contacts and companies
@@ -1055,6 +1055,18 @@ URL
 
 ```
 https://mcp.lusha.com/mcp/claude
+```
+
+[Intuit Mailchimp(opens in new tab)](https://mailchimp.com/help/use-mailchimp-connector-claude)
+
+Create marketing campaigns
+
+URL
+
+
+
+```
+https://ai-inc.mailchimp.com/claude/mcp/v2
 ```
 
 [Gong(opens in new tab)](https://www.gong.io/blog/connect-agents-across-tech-stack-mcp#gong-as-the-mcp-server-give-every-tool-in-your-tech-stack-a-revenue-superpower)
@@ -1081,64 +1093,28 @@ URL
 https://mcp.mixpanel.com/mcp
 ```
 
-[Intuit Mailchimp(opens in new tab)](https://mailchimp.com/help/use-mailchimp-connector-claude)
+[Vibe Prospecting(opens in new tab)](https://developers.explorium.ai/mcp-docs/agentsource-mcp)
 
-Create marketing campaigns
-
-URL
-
-
-
-```
-https://ai-inc.mailchimp.com/claude/mcp/v2
-```
-
-[Trimble SketchUp(opens in new tab)](https://help.sketchup.com/en/sketchup-claude-connector)
-
-Create and iterate 3D models for use in SketchUp
+Find and enrich company and contact data in Claude for prospecting, lead generation, recruiting, and CRM enrichment across 150M+ companies and 800M+ contacts
 
 URL
 
 
 
 ```
-https://api.sketchup.com/mcp/v1/sketchup/mcp
+https://vibeprospecting.explorium.ai/mcp
 ```
 
-[Adobe Experience Manager(opens in new tab)](https://www.adobe.com/go/aem_claude_mcp_docs)
+[Anthropic Economic Index(opens in new tab)](https://www.anthropic.com/economic-index)
 
-Manage your Adobe Experience Manager content
+Explore public data on how the world uses Claude
 
 URL
 
 
 
 ```
-https://mcp.adobeaemcloud.com/adobe/mcp/aem
-```
-
-[Elicit(opens in new tab)](https://github.com/elicit/api-examples/blob/main/integrations/mcp/README.md)
-
-Search and analyze scientific papers
-
-URL
-
-
-
-```
-https://elicit.com/api/mcp
-```
-
-[Uber(opens in new tab)](https://www.uber.com/legal/en/)
-
-Get Uber price & time estimates for any ride option
-
-URL
-
-
-
-```
-https://mcp.uber.com/claude/rides-3p/mcp
+https://econ-index.mcp.claude.com/mcp
 ```
 
 [Picsart Media Studio(opens in new tab)](https://picsart.github.io/picsart-mcp-cli-docs/guide/media-studio/)
@@ -1153,41 +1129,69 @@ URL
 https://api.picsart.com/connectors/media-tools/mcp
 ```
 
-[lastminute.com(opens in new tab)](https://mcp.lastminute.com/docs)
+[Elicit(opens in new tab)](https://github.com/elicit/api-examples/blob/main/integrations/mcp/README.md)
 
-Search, compare and book flights, dynamic packages (flight + hotel) and hotels across global airlines and hotel suppliers.
-
-URL
-
-
-
-```
-https://mcp.lastminute.com/mcp
-```
-
-[BioRender(opens in new tab)](https://help.biorender.com/hc/en-gb/articles/37237276158109-How-to-use-the-BioRender-MCP-connector)
-
-Search the BioRender library, find your files, and generate new scientific figures directly from Claude.
+Search and analyze scientific papers
 
 URL
 
 
 
 ```
-https://mcp.services.biorender.com/mcp
+https://elicit.com/api/mcp
 ```
 
-[Tripadvisor(opens in new tab)](https://www.tripadvisor.com/)
+[Adobe Experience Manager(opens in new tab)](https://www.adobe.com/go/aem_claude_mcp_docs)
 
-Find your perfect hotel based on Tripadvisor reviews
+Manage your Adobe Experience Manager content
 
 URL
 
 
 
 ```
-https://production.ai-mcp-extensibility-prd.tamg.cloud/ogMvjY4De1G7CiHanMOAgddl/mcp
+https://mcp.adobeaemcloud.com/adobe/mcp/aem
 ```
+
+[Uber(opens in new tab)](https://www.uber.com/legal/en/)
+
+Get Uber price & time estimates for any ride option
+
+URL
+
+
+
+```
+https://mcp.uber.com/claude/rides-3p/mcp
+```
+
+[Pipedrive(opens in new tab)](https://www.pipedrive.com/en/features/mcp-server)
+
+Find deals, update records, manage activities and work with your live CRM data using natural language.
+
+URL
+
+
+
+```
+https://mcp.pipedrive.ai/mcp
+```
+
+[Read AI – AI Meeting Notes, Transcripts & Summaries(opens in new tab)](https://support.read.ai/hc/en-us/articles/49381158409491-MCP-Server)
+
+Meeting notes, transcripts & action items in Claude
+
+URL
+
+
+
+```
+https://api.read.ai/mcp
+```
+
+[Zoho CRM(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation-29-9-2025)
+
+MCP Server for Zoho CRM Workflows
 
 [Alpha Vantage MCP Server(opens in new tab)](https://mcp.alphavantage.co/)
 
@@ -1201,16 +1205,16 @@ URL
 https://mcp.alphavantage.co/mcp
 ```
 
-[Windsor.ai for Social Media(opens in new tab)](https://windsor.ai/how-to-use-windsor-ai-for-social-media/)
+[lastminute.com(opens in new tab)](https://mcp.lastminute.com/docs)
 
-Analyze and post organic social content across Instagram, Facebook, TikTok, YouTube, LinkedIn, Threads and Google Business Profile. Reply to comments and reviews, update videos and listings.
+Search, compare and book flights, dynamic packages (flight + hotel) and hotels across global airlines and hotel suppliers.
 
 URL
 
 
 
 ```
-https://mcp.windsor.ai/social_media
+https://mcp.lastminute.com/mcp
 ```
 
 [Similarweb(opens in new tab)](https://docs.similarweb.com/api-v5/mcp/mcp-setup)
@@ -1225,20 +1229,39 @@ URL
 https://mcp.similarweb.com
 ```
 
-[Zoho CRM(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation-29-9-2025)
 
-MCP Server for Zoho CRM Workflows
-
-[Read AI(opens in new tab)](https://support.read.ai/hc/en-us/articles/49381158409491-MCP-Server)
-
-Bring your meetings into Claude
+Draft, review, and post one free LinkedIn job from Claude.
 
 URL
 
 
 
 ```
-https://api.read.ai/mcp
+https://mcp.linkedin.com/mcp-hiring-pro
+```
+
+[Tripadvisor(opens in new tab)](https://www.tripadvisor.com/)
+
+Find your perfect hotel based on Tripadvisor reviews
+
+URL
+
+
+
+```
+https://production.ai-mcp-extensibility-prd.tamg.cloud/ogMvjY4De1G7CiHanMOAgddl/mcp
+```
+
+[BioRender(opens in new tab)](https://help.biorender.com/hc/en-gb/articles/37237276158109-How-to-use-the-BioRender-MCP-connector)
+
+Search the BioRender library, find your files, and generate new scientific figures directly from Claude.
+
+URL
+
+
+
+```
+https://mcp.services.biorender.com/mcp
 ```
 
 [Scite(opens in new tab)](https://scite.ai/mcp)
@@ -1258,34 +1281,6 @@ https://api.scite.ai/mcp
 Connect to Pendo for product and user insights
 
 Requires a user-specific URL. [Get your URL(opens in new tab)](https://support.pendo.io/hc/en-us/articles/41102236924955)
-
-[Pipedrive(opens in new tab)](https://www.pipedrive.com/en/features/mcp-server)
-
-Find deals, update records, manage activities and work with your live CRM data using natural language.
-
-URL
-
-
-
-```
-https://mcp.pipedrive.ai/mcp
-```
-
-[Ironclad Contracts(opens in new tab)](https://support.ironcladapp.com/hc/en-us/articles/39887091143319-Ironclad-MCP-Server)
-
-Plain language search for faster contract answers and manage your contractual obligations
-
-[Adobe Workfront(opens in new tab)](https://experienceleague.adobe.com/en/docs/workfront/using/basics/workfront-mcp-server/workfront-mcp-server-overview)
-
-Manage planning, projects, tasks, and approvals
-
-URL
-
-
-
-```
-https://mcp.workfront.adobe.com/mcp/v1/workfront
-```
 
 [Replit(opens in new tab)](https://docs.replit.com/platforms/mcp-server)
 
@@ -1311,27 +1306,16 @@ URL
 https://mcp.paypal.com/mcp
 ```
 
+[Resend(opens in new tab)](https://resend.com/docs/mcp-server)
 
-Draft, review, and post one free LinkedIn job from Claude.
-
-URL
-
-
-
-```
-https://mcp.linkedin.com/mcp-hiring-pro
-```
-
-[ZipRecruiter(opens in new tab)](https://api.ziprecruiter.com/mcp/docs)
-
-Job search made easy
+Email for developers. The best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.
 
 URL
 
 
 
 ```
-https://api.ziprecruiter.com/mcp
+https://mcp.resend.com/
 ```
 
 [Carta(opens in new tab)](https://docs.carta.com/api-platform/docs/claude-plugins-setup)
@@ -1346,30 +1330,6 @@ URL
 https://mcp.app.carta.com/mcp
 ```
 
-[Resend(opens in new tab)](https://resend.com/docs/mcp-server)
-
-Email for developers. The best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.
-
-URL
-
-
-
-```
-https://mcp.resend.com/
-```
-
-[Datasite(opens in new tab)](https://app.global.datasite.com/dev-portal/guides/mcp-server)
-
-Manage your M&A data room from Claude
-
-URL
-
-
-
-```
-https://mcp.global.datasite.com/mcp
-```
-
 [Unsplash(opens in new tab)](https://unsplash.com/developers)
 
 Find and use free HD images
@@ -1382,28 +1342,32 @@ URL
 https://mcp.unsplash.com/mcp
 ```
 
-[Morningstar(opens in new tab)](https://developer.morningstar.com/direct-web-services/documentation/mcp-server/morningstar-mcp-server)
+[Adobe Workfront(opens in new tab)](https://experienceleague.adobe.com/en/docs/workfront/using/basics/workfront-mcp-server/workfront-mcp-server-overview)
 
-Up-to-date investment and market insights
-
-URL
-
-
-
-```
-https://mcp.morningstar.com/mcp
-```
-
-[Otter.ai(opens in new tab)](https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server)
-
-Unlock your meeting intelligence
+Manage planning, projects, tasks, and approvals
 
 URL
 
 
 
 ```
-https://mcp.otter.ai/mcp
+https://mcp.workfront.adobe.com/mcp/v1/workfront
+```
+
+[Ironclad Contracts(opens in new tab)](https://support.ironcladapp.com/hc/en-us/articles/39887091143319-Ironclad-MCP-Server)
+
+Plain language search for faster contract answers and manage your contractual obligations
+
+[ZipRecruiter(opens in new tab)](https://api.ziprecruiter.com/mcp/docs)
+
+Job search made easy
+
+URL
+
+
+
+```
+https://api.ziprecruiter.com/mcp
 ```
 
 [Tally(opens in new tab)](https://tally.so/help/claude-connector)
@@ -1418,9 +1382,81 @@ URL
 https://api.tally.so/mcp
 ```
 
+[Otter.ai(opens in new tab)](https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server)
+
+Unlock your meeting intelligence
+
+URL
+
+
+
+```
+https://mcp.otter.ai/mcp
+```
+
+[Vanta(opens in new tab)](https://developer.vanta.com/docs/vanta-mcp)
+
+Connect to Vanta's trust management platform
+
+URL
+
+
+
+```
+https://mcp.vanta.com/mcp
+```
+
 [AWS MCP(opens in new tab)](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/mcp-server.html)
 
 Give agents secure access to AWS via MCP
+
+[Datasite(opens in new tab)](https://app.global.datasite.com/dev-portal/guides/mcp-server)
+
+Manage your M&A data room from Claude
+
+URL
+
+
+
+```
+https://mcp.global.datasite.com/mcp
+```
+
+[Morningstar(opens in new tab)](https://developer.morningstar.com/direct-web-services/documentation/mcp-server/morningstar-mcp-server)
+
+Up-to-date investment and market insights
+
+URL
+
+
+
+```
+https://mcp.morningstar.com/mcp
+```
+
+[Brevo(opens in new tab)](https://help.brevo.com/hc/en-us/articles/35030032898194-Brevo-connector-for-Claude-Use-your-Brevo-data-and-campaigns-in-Claude)
+
+Analyze campaigns, know your audience and create drafts
+
+URL
+
+
+
+```
+https://mcp.brevo.com/v1/anthropic/mcp
+```
+
+[AI Producer by OpusClip(opens in new tab)](https://producer.opus.pro/docs)
+
+Edit videos with AI
+
+URL
+
+
+
+```
+https://producer.opus.pro/api/mcp
+```
 
 [Base44(opens in new tab)](https://docs.base44.com/developers/backend/overview/mcp-server)
 
@@ -1434,16 +1470,16 @@ URL
 https://app.base44.com/mcp
 ```
 
-[CourtListener(opens in new tab)](https://github.com/freelawproject/courtlistener-api-client/blob/main/MCP_README.md)
+[Buffer(opens in new tab)](https://developers.buffer.com/guides/integrations/claude)
 
-Legal research across millions of court records
+Plan, schedule and analyze your social media posts
 
 URL
 
 
 
 ```
-https://mcp.courtlistener.com/
+https://mcp.buffer.com/mcp
 ```
 
 [incident.io(opens in new tab)](https://docs.incident.io/ai/remote-mcp)
@@ -1470,42 +1506,6 @@ URL
 https://mcp.surveymonkey.com/mcp
 ```
 
-[Uber Eats(opens in new tab)](https://www.ubereats.com/)
-
-Explore restaurants and dishes
-
-URL
-
-
-
-```
-https://mcp.ubereats.com/eats-claude/mcp
-```
-
-[Brevo(opens in new tab)](https://help.brevo.com/hc/en-us/articles/35030032898194-Brevo-connector-for-Claude-Use-your-Brevo-data-and-campaigns-in-Claude)
-
-Analyze campaigns, know your audience and create drafts
-
-URL
-
-
-
-```
-https://mcp.brevo.com/v1/anthropic/mcp
-```
-
-[Vanta(opens in new tab)](https://developer.vanta.com/docs/vanta-mcp)
-
-Connect to Vanta's trust management platform
-
-URL
-
-
-
-```
-https://mcp.vanta.com/mcp
-```
-
 [Attio(opens in new tab)](https://docs.attio.com/mcp/overview)
 
 Search, manage, and update your Attio CRM from Claude
@@ -1518,428 +1518,16 @@ URL
 https://mcp.attio.com/mcp
 ```
 
-[CoCounsel Legal(opens in new tab)](https://www.thomsonreuters.com/en-us/help/cocounsel/legal/integrations/mcp-connector/cocounsel-legal-mcp-connector)
+[Uber Eats(opens in new tab)](https://www.ubereats.com/)
 
-Thomson Reuters CoCounsel Legal, in Claude
-
-URL
-
-
-
-```
-https://cocoagent-service.cocounsel.thomsonreuters.com/mcp
-```
-
-[AI Producer by OpusClip(opens in new tab)](https://producer.opus.pro/docs)
-
-Edit videos with AI
+Explore restaurants and dishes
 
 URL
 
 
 
 ```
-https://producer.opus.pro/api/mcp
-```
-
-[FMP(opens in new tab)](https://financialmodelingprep.com/developer/docs/mcp-server?utm_source=claude)
-
-Comprehensive financial market data
-
-URL
-
-
-
-```
-https://financialmodelingprep.com/mcp
-```
-
-[Railway(opens in new tab)](https://docs.railway.com/)
-
-Deploy, manage, and debug your apps and infrastructure on Railway
-
-URL
-
-
-
-```
-https://mcp.railway.com/
-```
-
-[Coursera(opens in new tab)](https://business.coursera.help/hc/articles/000002420)
-
-Transform your prompts into active skill-building
-
-URL
-
-
-
-```
-https://api.coursera.com/mcp
-```
-
-[Wrike(opens in new tab)](https://developers.wrike.com/wrike-mcp/)
-
-Manage, update and move work forward from Claude
-
-URL
-
-
-
-```
-https://mcp.wrike.com/v2
-```
-
-[Adobe CX Enterprise Coworker(opens in new tab)](https://acrobat.adobe.com/id/urn%3Aaaid%3Asc%3AAP%3Adf8ae8a4-4404-4e39-9864-38a9bbbd0e68)
-
-Drive CX Workflows
-
-URL
-
-
-
-```
-https://mcp.coworker.experience.adobe.io
-```
-
-[PlayMCP(opens in new tab)](https://www.notion.so/2189b97b4888803dbbdcef264e7eff58)
-
-Connect and use PlayMCP servers in your toolbox
-
-URL
-
-
-
-```
-https://playmcp.kakao.com/mcp
-```
-
-[Goodnotes(opens in new tab)](https://www.notion.so/goodnotes-team/Goodnotes-MCP-Server-Documentation-320b740273d28187a23ad52780a37620)
-
-Turn AI insights into documents
-
-URL
-
-
-
-```
-https://claude-mcp-api.ml.goodnotes.com/mcp
-```
-
-[Freshservice(opens in new tab)](https://support.freshservice.com/support/solutions/articles/50000012678-model-context-protocol-mcp-integration-in-freshservice-eap)
-
-Manage tickets, assets, changes, and IT requests
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://support.freshservice.com/support/solutions/articles/50000012678-model-context-protocol-mcp-integration-in-freshservice-eap)
-
-[Gemini(opens in new tab)](https://developer.gemini.com/)
-
-Connect AI assistants to live crypto markets, prediction markets, your trading accounts, all through our secure read-only plugin
-
-URL
-
-
-
-```
-https://api.gemini.com/mcp
-```
-
-[PagerDuty(opens in new tab)](https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server)
-
-Official PagerDuty-hosted MCP: Manage incidents, services and on-call schedules
-
-URL
-
-
-
-```
-https://mcp.pagerduty.com/mcp
-```
-
-[ICD-10 Codes(opens in new tab)](https://claude.com/resources/tutorials/using-the-icd-10-connector-in-claude)
-
-Access ICD-10-CM and ICD-10-PCS code sets
-
-URL
-
-
-
-```
-https://hcls.mcp.claude.com/icd10_codes/mcp
-```
-
-[Motion Creative Analytics(opens in new tab)](https://help.motionapp.com/en/articles/14315735-motion-mcp)
-
-Analyze your Meta ad creative & competitor ad libraries
-
-URL
-
-
-
-```
-https://projects.motionapp.com/mcp
-```
-
-[Amazon Selling Partner(opens in new tab)](https://sellercentral.amazon.com/help/hub/reference/GAFFEKSK9UR4MGTF)
-
-Amazon Selling Partner MCP
-
-URL
-
-
-
-```
-https://sellingpartner-ai.amazon.com/mcp
-```
-
-[Learning Commons(opens in new tab)](https://docs.learningcommons.org/knowledge-graph/using-knowledge-graph/claude-connector)
-
-K-12 standards, skills, and learning progressions
-
-URL
-
-
-
-```
-https://kg.mcp.learningcommons.org/mcp
-```
-
-[Framer(opens in new tab)](https://www.framer.com/mcp/)
-
-Design, update, and publish websites with Framer
-
-URL
-
-
-
-```
-https://mcp.framer.com/mcp
-```
-
-[Bigdata.com(opens in new tab)](https://docs.bigdata.com/mcp-reference)
-
-Financial news, SEC filings, earnings call transcripts, fundamentals, sentiment, market data and stock research for AI, with every answer cited. The sources that move markets.
-
-URL
-
-
-
-```
-https://mcp.bigdata.com/
-```
-
-[Metabase(opens in new tab)](https://www.metabase.com/docs/latest/ai/mcp)
-
-Query and explore your Metabase data
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://www.metabase.com/docs/latest/ai/mcp)
-
-[AdisInsight(opens in new tab)](https://adisinsight-mcp.springer.com/)
-
-Pharmaceutical drug & clinical trial intelligence
-
-URL
-
-
-
-```
-https://adisinsight-mcp.springer.com/mcp
-```
-
-[AccuWeather®(opens in new tab)](https://support.accuweather.com/claude-connector/)
-
-Hyper-local forecasts & alerts
-
-URL
-
-
-
-```
-https://mcp.accuweather.com/v0/mcp/claude?tracker=zpka_[REDACTED]
-```
-
-[Lattice(opens in new tab)](https://help.lattice.com/hc/en-us/articles/40952435311127-Set-up-Lattice-MCP-with-Claude)
-
-Lattice, wherever you work.
-
-URL
-
-
-
-```
-https://api.latticehq.com/mcp
-```
-
-[Workato(opens in new tab)](https://docs.workato.com/en/mcp.html)
-
-Automate workflows and connect your business apps
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://app.workato.com/ai_hub/mcp)
-
-[Upwork(opens in new tab)](https://www.upwork.com/ai/mcp)
-
-Post jobs, hire talent, or find work
-
-URL
-
-
-
-```
-https://mcp.upwork.com/mcp
-```
-
-[Open Targets(opens in new tab)](https://github.com/opentargets/open-targets-platform-mcp)
-
-Drug target discovery and prioritisation platform
-
-URL
-
-
-
-```
-https://mcp.platform.opentargets.org/mcp
-```
-
-[Autodesk Product Help(opens in new tab)](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_KnowledgeMcp_autodesk_product_help_mcp_server_html)
-
-Securely access Autodesk's help documentation
-
-URL
-
-
-
-```
-https://developer.api.autodesk.com/knowledge/public/v1/mcp
-```
-
-[Bird(opens in new tab)](https://www.bird.com/docs)
-
-Send email, SMS, and WhatsApp, place calls, verify users, and run your agent's inbox
-
-URL
-
-
-
-```
-https://mcp.bird.com/
-```
-
-[Buffer(opens in new tab)](https://developers.buffer.com/guides/integrations/claude)
-
-Plan, schedule and analyze your social media posts
-
-URL
-
-
-
-```
-https://mcp.buffer.com/mcp
-```
-
-[Intuit QuickBooks Labs(opens in new tab)](https://free.app.intuit.com/quickbooks-labs)
-
-(Beta) Categorize bank transactions, reconcile accounts, send invoices, and run reports with Quickbooks in Claude.
-
-URL
-
-
-
-```
-https://mcp-nttf.quickbooks.intuit.com/mcp
-```
-
-[Hex(opens in new tab)](https://learn.hex.tech/docs/administration/mcp-server)
-
-Answer questions with the Hex agent
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://learn.hex.tech/docs/administration/mcp-server#connect-to-claude)
-
-[PandaDoc(opens in new tab)](https://developers.pandadoc.com/docs/how-to-use-the-pandadoc-mcp-server)
-
-Create, send, sign and track documents
-
-URL
-
-
-
-```
-https://mcp.pandadoc.com/v1/mcp
-```
-
-[Zoho Books(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation-29-9-2025)
-
-Zoho Books MCP for Smart Finance Ops
-
-[Daloopa(opens in new tab)](https://docs.daloopa.com/docs/daloopa-mcp#/)
-
-Financial fundamental data and KPIs with hyperlinks
-
-URL
-
-
-
-```
-https://mcp.daloopa.com/server/mcp
-```
-
-[Resy(opens in new tab)](https://www.americanexpress.com/content/dam/amex/en-us/credit-cards/benefits/resy/resy_mcp_app_claude.pdf)
-
-Find and book restaurants instantly
-
-URL
-
-
-
-```
-https://apigw.americanexpress.com/dining/v1/mcp
-```
-
-[Whimsical(opens in new tab)](https://help.whimsical.com/integrations/remote-mcp)
-
-Create flowcharts, mindmaps, wireframes and diagrams
-
-URL
-
-
-
-```
-https://mcp.whimsical.com/mcp
-```
-
-[Hostinger Connector(opens in new tab)](https://docs.hostinger.com/hostinger-connector)
-
-Manage your Hostinger services via Claude — deploy websites, launch eCommerce stores, configure domains and DNS, control VPS servers, run email marketing campaigns, and manage your subscriptions.
-
-URL
-
-
-
-```
-https://mcp.hostinger.com/
-```
-
-[Sanity(opens in new tab)](https://www.sanity.io/docs/ai/mcp-server)
-
-Create, query, and manage structured content in Sanity
-
-URL
-
-
-
-```
-https://mcp.sanity.io
-```
-
-[Speko(opens in new tab)](https://docs.speko.ai/quickstart/mcp)
-
-Make phone calls, transcribe audio, and narrate text.
-
-URL
-
-
-
-```
-https://mcp.speko.ai/mcp
+https://mcp.ubereats.com/eats-claude/mcp
 ```
 
 [athletedata(opens in new tab)](https://www.athletedata.health/mcp/docs)
@@ -1954,88 +1542,350 @@ URL
 https://mcp.athletedata.health/mcp
 ```
 
-[Profound(opens in new tab)](https://www.tryprofound.com/docs/mcp)
+[Gemini(opens in new tab)](https://developer.gemini.com/)
 
-Pull Profound Visibility, Citation, & AI Bot Visit Data
-
-URL
-
-
-
-```
-https://mcp.tryprofound.com/mcp
-```
-
-[SlidesGPT(opens in new tab)](https://slidesgpt.com/mcp-docs/claude)
-
-Make presentations and slides, export to PowerPoint
+Connect AI assistants to live crypto markets, prediction markets, your trading accounts, all through our secure read-only plugin
 
 URL
 
 
 
 ```
-https://claude.slidesgpt.com/mcp
+https://api.gemini.com/mcp
 ```
 
-[Tavily(opens in new tab)](https://docs.tavily.com/documentation/mcp)
+[Railway(opens in new tab)](https://docs.railway.com/)
 
-Connect your AI agents to the web
+Deploy, manage, and debug your apps and infrastructure on Railway
 
 URL
 
 
 
 ```
-https://mcp.tavily.com/mcp
+https://mcp.railway.com/
 ```
 
-[Legal Data Hunter(opens in new tab)](https://legaldatahunter.com/docs)
+[CoCounsel Legal(opens in new tab)](https://www.thomsonreuters.com/en-us/help/cocounsel/legal/integrations/connectors/cocounsel-legal-mcp-connector)
 
-Search 23M+ legal docs in 160+ jurisdictions.
+Thomson Reuters CoCounsel Legal, in Claude
 
 URL
 
 
 
 ```
-https://legaldatahunter.com/mcp
+https://cocoagent-service.cocounsel.thomsonreuters.com/mcp
 ```
 
-[Affinity(opens in new tab)](https://developer.affinity.co/pages/mcp/introduction)
+[PlayMCP(opens in new tab)](https://www.notion.so/2189b97b4888803dbbdcef264e7eff58)
 
-Search, update, and prep deals without switching tabs.
+Connect and use PlayMCP servers in your toolbox
 
 URL
 
 
 
 ```
-https://mcp.affinity.co/mcp
+https://playmcp.kakao.com/mcp
 ```
 
-[LSEG(opens in new tab)](https://www.lseg.com/en/solutions/ai-finance-solutions/anthropic)
+[FMP(opens in new tab)](https://financialmodelingprep.com/developer/docs/mcp-server?utm_source=claude)
 
-Access best in class data & analytics across a broad spectrum of asset classes.
+Comprehensive financial market data
 
 URL
 
 
 
 ```
-https://api.analytics.lseg.com/lfa/mcp/server-cl
+https://financialmodelingprep.com/mcp
 ```
 
-[Synapse.org(opens in new tab)](https://github.com/susheel/synapse-mcp?tab=readme-ov-file#synapse-mcp-server)
+[CourtListener(opens in new tab)](https://github.com/freelawproject/courtlistener-api-client/blob/main/MCP_README.md)
 
-Search and metadata tools for Synapse scientific data
+Legal research across millions of court records
 
 URL
 
 
 
 ```
-https://mcp.synapse.org/mcp
+https://mcp.courtlistener.com/
+```
+
+[Framer(opens in new tab)](https://www.framer.com/mcp/)
+
+Design, update, and publish websites with Framer
+
+URL
+
+
+
+```
+https://mcp.framer.com/mcp
+```
+
+[Wrike(opens in new tab)](https://developers.wrike.com/wrike-mcp/)
+
+Manage, update and move work forward from Claude
+
+URL
+
+
+
+```
+https://mcp.wrike.com/v2
+```
+
+[Amazon Selling Partner(opens in new tab)](https://sellercentral.amazon.com/help/hub/reference/GAFFEKSK9UR4MGTF)
+
+Amazon Selling Partner MCP
+
+URL
+
+
+
+```
+https://sellingpartner-ai.amazon.com/mcp
+```
+
+[Freshservice(opens in new tab)](https://support.freshservice.com/support/solutions/articles/50000012678-model-context-protocol-mcp-integration-in-freshservice-eap)
+
+Manage tickets, assets, changes, and IT requests
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://support.freshservice.com/support/solutions/articles/50000012678-model-context-protocol-mcp-integration-in-freshservice-eap)
+
+[Adobe CX Enterprise Coworker(opens in new tab)](https://acrobat.adobe.com/id/urn%3Aaaid%3Asc%3AAP%3Adf8ae8a4-4404-4e39-9864-38a9bbbd0e68)
+
+Drive CX Workflows
+
+URL
+
+
+
+```
+https://mcp.coworker.experience.adobe.io
+```
+
+[Coursera(opens in new tab)](https://business.coursera.help/hc/articles/000002420)
+
+Transform your prompts into active skill-building
+
+URL
+
+
+
+```
+https://api.coursera.com/mcp
+```
+
+[Goodnotes(opens in new tab)](https://www.notion.so/goodnotes-team/Goodnotes-MCP-Server-Documentation-320b740273d28187a23ad52780a37620)
+
+Turn AI insights into documents
+
+URL
+
+
+
+```
+https://claude-mcp-api.ml.goodnotes.com/mcp
+```
+
+[Learning Commons(opens in new tab)](https://docs.learningcommons.org/knowledge-graph/using-knowledge-graph/claude-connector)
+
+K-12 standards, skills, and learning progressions
+
+URL
+
+
+
+```
+https://kg.mcp.learningcommons.org/mcp
+```
+
+[Hostinger Connector(opens in new tab)](https://docs.hostinger.com/hostinger-connector)
+
+Manage your Hostinger services via Claude — deploy websites, launch eCommerce stores, configure domains and DNS, control VPS servers, run email marketing campaigns, and manage your subscriptions.
+
+URL
+
+
+
+```
+https://mcp.hostinger.com/
+```
+
+[Intuit QuickBooks Labs(opens in new tab)](https://free.app.intuit.com/quickbooks-labs)
+
+(Beta) Categorize bank transactions, reconcile accounts, send invoices, and run reports with Quickbooks in Claude.
+
+URL
+
+
+
+```
+https://mcp-nttf.quickbooks.intuit.com/mcp
+```
+
+[Motion Creative Analytics(opens in new tab)](https://help.motionapp.com/en/articles/14315735-motion-mcp)
+
+Analyze your Meta ad creative & competitor ad libraries
+
+URL
+
+
+
+```
+https://projects.motionapp.com/mcp
+```
+
+[PagerDuty(opens in new tab)](https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server)
+
+Official PagerDuty-hosted MCP: Manage incidents, services and on-call schedules
+
+URL
+
+
+
+```
+https://mcp.pagerduty.com/mcp
+```
+
+[Metabase(opens in new tab)](https://www.metabase.com/docs/latest/ai/mcp)
+
+Query and explore your Metabase data
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://www.metabase.com/docs/latest/ai/mcp)
+
+[ICD-10 Codes(opens in new tab)](https://claude.com/resources/tutorials/using-the-icd-10-connector-in-claude)
+
+Access ICD-10-CM and ICD-10-PCS code sets
+
+URL
+
+
+
+```
+https://hcls.mcp.claude.com/icd10_codes/mcp
+```
+
+[Bird(opens in new tab)](https://www.bird.com/docs)
+
+Send email, SMS, and WhatsApp, place calls, verify users, and run your agent's inbox
+
+URL
+
+
+
+```
+https://mcp.bird.com/
+```
+
+[Upwork(opens in new tab)](https://www.upwork.com/ai/mcp)
+
+Post jobs, hire talent, or find work
+
+URL
+
+
+
+```
+https://mcp.upwork.com/mcp
+```
+
+[Speko(opens in new tab)](https://docs.speko.ai/quickstart/mcp)
+
+Make phone calls, transcribe audio, and narrate text.
+
+URL
+
+
+
+```
+https://mcp.speko.ai/mcp
+```
+
+[AccuWeather®(opens in new tab)](https://support.accuweather.com/claude-connector/)
+
+Hyper-local forecasts & alerts
+
+URL
+
+
+
+```
+https://mcp.accuweather.com/v0/mcp/claude?tracker=zpka_[REDACTED]
+```
+
+[Bigdata.com(opens in new tab)](https://docs.bigdata.com/mcp-reference)
+
+Financial news, SEC filings, earnings call transcripts, fundamentals, sentiment, market data and stock research for AI, with every answer cited. The sources that move markets.
+
+URL
+
+
+
+```
+https://mcp.bigdata.com/
+```
+
+[Autodesk Product Help(opens in new tab)](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_KnowledgeMcp_autodesk_product_help_mcp_server_html)
+
+Securely access Autodesk's help documentation
+
+URL
+
+
+
+```
+https://developer.api.autodesk.com/knowledge/public/v1/mcp
+```
+
+[Workato(opens in new tab)](https://docs.workato.com/en/mcp.html)
+
+Automate workflows and connect your business apps
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://app.workato.com/ai_hub/mcp)
+
+[PandaDoc(opens in new tab)](https://developers.pandadoc.com/docs/how-to-use-the-pandadoc-mcp-server)
+
+Create, send, sign and track documents
+
+URL
+
+
+
+```
+https://mcp.pandadoc.com/v1/mcp
+```
+
+[Lattice(opens in new tab)](https://help.lattice.com/hc/en-us/articles/40952435311127-Set-up-Lattice-MCP-with-Claude)
+
+Lattice, wherever you work.
+
+URL
+
+
+
+```
+https://api.latticehq.com/mcp
+```
+
+[Zoho Books(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation-29-9-2025)
+
+Zoho Books MCP for Smart Finance Ops
+
+[AdisInsight(opens in new tab)](https://adisinsight-mcp.springer.com/)
+
+Pharmaceutical drug & clinical trial intelligence
+
+URL
+
+
+
+```
+https://adisinsight-mcp.springer.com/mcp
 ```
 
 [Fiverr(opens in new tab)](https://www.fiverr.com/mcp)
@@ -2050,11 +1900,51 @@ URL
 https://mcp.fiverr.com/mcp
 ```
 
-[Pigment(opens in new tab)](https://kb.pigment.com/docs/mcp-server)
+[Whimsical(opens in new tab)](https://help.whimsical.com/integrations/remote-mcp)
 
-Analyze business data
+Create flowcharts, mindmaps, wireframes and diagrams
 
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://kb.pigment.com/docs/mcp-server)
+URL
+
+
+
+```
+https://mcp.whimsical.com/mcp
+```
+
+[Open Targets(opens in new tab)](https://github.com/opentargets/open-targets-platform-mcp)
+
+Drug target discovery and prioritisation platform
+
+URL
+
+
+
+```
+https://mcp.platform.opentargets.org/mcp
+```
+
+[Hex(opens in new tab)](https://learn.hex.tech/docs/administration/mcp-server)
+
+Answer questions with the Hex agent
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://learn.hex.tech/docs/administration/mcp-server#connect-to-claude)
+
+[Sanity(opens in new tab)](https://www.sanity.io/docs/ai/mcp-server)
+
+Create, query, and manage structured content in Sanity
+
+URL
+
+
+
+```
+https://mcp.sanity.io
+```
+
+[Zoho Desk(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation-29-9-2025)
+
+Zoho Desk MCP for Customer Support Automation
 
 [Render(opens in new tab)](https://render.com/docs/mcp-server)
 
@@ -2068,37 +1958,121 @@ URL
 https://mcp.render.com/mcp
 ```
 
-[Dice(opens in new tab)](https://www.dice.com/about/mcp)
+[Resy(opens in new tab)](https://www.americanexpress.com/content/dam/amex/en-us/credit-cards/benefits/resy/resy_mcp_app_claude.pdf)
 
-Find active tech jobs on Dice
-
-URL
-
-
-
-```
-https://mcp.dice.com/mcp
-```
-
-[Zoho Desk(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation-29-9-2025)
-
-Zoho Desk MCP for Customer Support Automation
-
-[tldraw(opens in new tab)](https://tldraw.notion.site/tldraw-mcp-app)
-
-Let Claude sketch, draw, and diagram with you
+Find and book restaurants instantly
 
 URL
 
 
 
 ```
-https://tldraw-mcp-app.tldraw.workers.dev/mcp
+https://apigw.americanexpress.com/dining/v1/mcp
+```
+
+[Legal Data Hunter(opens in new tab)](https://legaldatahunter.com/docs)
+
+Search 23M+ legal docs in 160+ jurisdictions.
+
+URL
+
+
+
+```
+https://legaldatahunter.com/mcp
+```
+
+[Tavily(opens in new tab)](https://docs.tavily.com/documentation/mcp)
+
+Connect your AI agents to the web
+
+URL
+
+
+
+```
+https://mcp.tavily.com/mcp
+```
+
+[Articulate(opens in new tab)](https://ipc.articulate.com/ld/360/en/mcp)
+
+Build interactive training right from Claude
+
+[TinyFish(opens in new tab)](https://docs.tinyfish.ai/)
+
+Browser automation, web scraping, web search and fetch via a cloud browser agent: automate websites, log in to portals, submit forms, scrape social media, listings, prices, reviews, monitor changes.
+
+URL
+
+
+
+```
+https://agent.tinyfish.ai/mcp/claude
+```
+
+[Synapse.org(opens in new tab)](https://github.com/susheel/synapse-mcp?tab=readme-ov-file#synapse-mcp-server)
+
+Search and metadata tools for Synapse scientific data
+
+URL
+
+
+
+```
+https://mcp.synapse.org/mcp
+```
+
+[Affinity(opens in new tab)](https://developer.affinity.co/pages/mcp/introduction)
+
+Search, update, and prep deals without switching tabs.
+
+URL
+
+
+
+```
+https://mcp.affinity.co/mcp
+```
+
+[Daloopa(opens in new tab)](https://docs.daloopa.com/docs/daloopa-mcp#/)
+
+Financial fundamental data and KPIs with hyperlinks
+
+URL
+
+
+
+```
+https://mcp.daloopa.com/server/mcp
+```
+
+[SlidesGPT(opens in new tab)](https://slidesgpt.com/mcp-docs/claude)
+
+Make presentations and slides, export to PowerPoint
+
+URL
+
+
+
+```
+https://claude.slidesgpt.com/mcp
+```
+
+[Profound(opens in new tab)](https://www.tryprofound.com/docs/mcp)
+
+Pull Profound Visibility, Citation, & AI Bot Visit Data
+
+URL
+
+
+
+```
+https://mcp.tryprofound.com/mcp
 ```
 
 [Omni Analytics(opens in new tab)](https://docs.omni.co/ai/mcp)
 
-Query your data using natural language through Omni's semantic model
+Ask questions about your business through Omni's semantic model
 
 URL
 
@@ -2106,6 +2080,30 @@ URL
 
 ```
 https://callbacks.omniapp.co/callback/mcp
+```
+
+[Graphify(opens in new tab)](https://docs.graphify.com/)
+
+Explore your codebase's structure, trace dependencies, assess change impact, and recall repository knowledge from Graphify inside Claude.
+
+URL
+
+
+
+```
+https://api.graphify.com/mcp
+```
+
+[LSEG(opens in new tab)](https://www.lseg.com/en/solutions/ai-finance-solutions/anthropic)
+
+Access best in class data & analytics across a broad spectrum of asset classes.
+
+URL
+
+
+
+```
+https://api.analytics.lseg.com/lfa/mcp/server-cl
 ```
 
 [Brex(opens in new tab)](https://www.brex.com/support/using-brex-in-ai-apps)
@@ -2120,6 +2118,18 @@ URL
 https://api.brex.com/mcp
 ```
 
+[Grafana Cloud(opens in new tab)](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/configure/cloud-mcp/)
+
+Query metrics, logs, and traces and manage dashboards and alerts
+
+URL
+
+
+
+```
+https://mcp.grafana.com/mcp
+```
+
 [Adobe Journey Optimizer(opens in new tab)](https://experienceleague.adobe.com/en/docs/journey-optimizer/using/content-management/combine/ajo-mcp)
 
 Understand and troubleshoot your Journeys and Campaigns
@@ -2132,52 +2142,28 @@ URL
 https://ajo-mcp.adobe.io/mcp
 ```
 
-[Navan(opens in new tab)](https://docs.navan.com/mcp/)
+[Dice(opens in new tab)](https://www.dice.com/about/mcp)
 
-Access and analyze your Navan financial and travel data
-
-URL
-
-
-
-```
-https://mcp.navan.com/mcp
-```
-
-[Crypto.com(opens in new tab)](https://mcp.crypto.com/docs)
-
-Real time prices, orders, charts, and more for crypto
+Find active tech jobs on Dice
 
 URL
 
 
 
 ```
-https://mcp.crypto.com/market-data/mcp
+https://mcp.dice.com/mcp
 ```
 
-[TinyFish(opens in new tab)](https://docs.tinyfish.ai/)
+[tldraw(opens in new tab)](https://tldraw.notion.site/tldraw-mcp-app)
 
-Browser automation, web scraping, web search and fetch via a cloud browser agent: automate websites, log in to portals, submit forms, scrape social media, listings, prices, reviews, monitor changes.
+Let Claude sketch, draw, and diagram with you
 
 URL
 
 
 
 ```
-https://agent.tinyfish.ai/mcp/claude
-```
-
-[G2(opens in new tab)](https://documentation.g2.com/docs/g2-mcp-server)
-
-Bring real buyer signals into AI workflows
-
-URL
-
-
-
-```
-https://mcp.g2.com/mcp
+https://tldraw-mcp-app.tldraw.workers.dev/mcp
 ```
 
 [Egnyte(opens in new tab)](https://developers.egnyte.com/docs/Remote_MCP_Server)
@@ -2192,44 +2178,16 @@ URL
 https://mcp-server.egnyte.com/mcp
 ```
 
-[Articulate(opens in new tab)](https://ipc.articulate.com/ld/360/en/mcp)
+[G2(opens in new tab)](https://documentation.g2.com/docs/g2-mcp-server)
 
-Build interactive training right from Claude
-
-[Google Compute Engine(opens in new tab)](https://cloud.google.com/docs)
-
-MCP server for Google Compute Engine
+Bring real buyer signals into AI workflows
 
 URL
 
 
 
 ```
-https://compute.googleapis.com/mcp
-```
-
-[Twilio(opens in new tab)](https://www.twilio.com/docs/ai/mcp)
-
-Build powerful communications and customer engagement
-
-URL
-
-
-
-```
-https://mcp.twilio.com/docs
-```
-
-[GoDaddy(opens in new tab)](https://developer.godaddy.com/mcp)
-
-Search domains and check availability
-
-URL
-
-
-
-```
-https://mcp.godaddy.com/
+https://mcp.g2.com/mcp
 ```
 
 [Greenhouse(opens in new tab)](https://support.greenhouse.io/hc/en-us/articles/52090956642075-Greenhouse-MCP)
@@ -2244,44 +2202,16 @@ URL
 https://mcp.greenhouse.io/mcp
 ```
 
-[Dovetail(opens in new tab)](https://developers.dovetail.com/docs/mcp)
+[Navan(opens in new tab)](https://docs.navan.com/mcp/)
 
-Turn scattered feedback into decisions grounded in customer evidence
-
-URL
-
-
-
-```
-https://dovetail.com/api/mcp
-```
-
-[Braze(opens in new tab)](https://braze.com/mcp)
-
-Braze Marketers can use this connector to answer questions, analyze trends, and provide insights.
-
-[Square(opens in new tab)](https://developer.squareup.com/docs/mcp)
-
-Search and manage transaction, merchant, and payment data
+Access and analyze your Navan financial and travel data
 
 URL
 
 
 
 ```
-https://mcp.squareup.com/mcp
-```
-
-[Udemy Business(opens in new tab)](https://business-support.udemy.com/hc/en-us/articles/34213384429335-How-to-Integrate-the-Udemy-Business-MCP-Server-With-Your-AI-Tool#h_01K9CA42YGCV1AVXPY1RKABKP1)
-
-Search and explore skill-building resources
-
-URL
-
-
-
-```
-https://api.udemy.com/mcp
+https://mcp.navan.com/mcp
 ```
 
 [Customer.io(opens in new tab)](https://docs.customer.io/ai/mcp/claude/)
@@ -2289,54 +2219,6 @@ https://api.udemy.com/mcp
 Create automations, segments, and emails, analyze campaign performance, and manage customer data in your Customer.io workspace.
 
 Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.customer.io/ai/mcp-server/)
-
-[Grafana Cloud(opens in new tab)](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/configure/cloud-mcp/)
-
-Query metrics, logs, and traces and manage dashboards and alerts
-
-URL
-
-
-
-```
-https://mcp.grafana.com/mcp
-```
-
-[Fellow.ai(opens in new tab)](https://help.fellow.ai/en/articles/12622641-fellow-s-mcp-server)
-
-Chat with your meetings to uncover actionable insights
-
-URL
-
-
-
-```
-https://fellow.app/mcp
-```
-
-[iManage Work(opens in new tab)](https://docs.imanage.com/ai/mcpserver-user-help/en-US/Tools_for_iManage_Work_connector.html)
-
-Governed knowledge. AI ready.
-
-URL
-
-
-
-```
-https://cloudimanage.com/mcp/work
-```
-
-[AllTrails(opens in new tab)](https://support.alltrails.com/hc/en-us/articles/47343827423764-AllTrails-integrations-with-AI-services)
-
-Find your next hike
-
-URL
-
-
-
-```
-https://www.alltrails.com/mcp
-```
 
 [Adspirer Ads & Performance Marketing Agent(opens in new tab)](https://www.adspirer.com/docs/introduction)
 
@@ -2350,41 +2232,39 @@ URL
 https://mcp.adspirer.com/mcp
 ```
 
-[alphaXiv(opens in new tab)](https://www.alphaxiv.org/docs/mcp)
+[Square(opens in new tab)](https://developer.squareup.com/docs/mcp)
 
-Fast search and full-text access over arXiv pre-prints
-
-URL
-
-
-
-```
-https://api.alphaxiv.org/mcp/v1
-```
-
-[Meltwater(opens in new tab)](https://docs.google.com/document/d/1dN8ENqqewQrc4llUQtNPr_KGCqcyPvBE)
-
-Search and analyze billions of news articles and social posts
+Search and manage transaction, merchant, and payment data
 
 URL
 
 
 
 ```
-https://api.meltwater.com/v2/mcp
+https://mcp.squareup.com/mcp
 ```
 
-[Crossbeam(opens in new tab)](https://help.crossbeam.com/en/articles/12601327-crossbeam-mcp-server-beta)
+[Crypto.com(opens in new tab)](https://mcp.crypto.com/docs)
 
-Explore partner data and ecosystem insights in Claude
+Real time prices, orders, charts, and more for crypto
 
 URL
 
 
 
 ```
-https://mcp.crossbeam.com/
+https://mcp.crypto.com/market-data/mcp
 ```
+
+[Braze(opens in new tab)](https://braze.com/mcp)
+
+Braze Marketers can use this connector to answer questions, analyze trends, and provide insights.
+
+[Microsoft Dataverse(opens in new tab)](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp)
+
+Query, create, update, and search your Dataverse data
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp)
 
 [Neon(opens in new tab)](https://neon.com/docs/ai/neon-mcp-server)
 
@@ -2398,124 +2278,16 @@ URL
 https://mcp.neon.tech/mcp
 ```
 
-[Microsoft Dataverse(opens in new tab)](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp)
+[Twilio(opens in new tab)](https://www.twilio.com/docs/ai/mcp)
 
-Query, create, update, and search your Dataverse data
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp)
-
-[Typefully - Social Media Scheduler(opens in new tab)](https://typefully.com/docs/mcp)
-
-Social media scheduler for great writing on X (Twitter), LinkedIn, Substack, Threads, Bluesky, and Mastodon.
+Build powerful communications and customer engagement
 
 URL
 
 
 
 ```
-https://mcp.typefully.com/mcp
-```
-
-[Riverside(opens in new tab)](https://riverside.com/new/mcp-early-access)
-
-Prep, edit, clip, and publish your videos and podcasts
-
-URL
-
-
-
-```
-https://mcp.riverside.com/mcp
-```
-
-[Gainsight (CS)(opens in new tab)](https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/Admin_Guide/Gainsight_CS_MCP_Server_Integration)
-
-Query, write back and automate with real-time CS data
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/Admin_Guide/Gainsight_CS_MCP_Server_Integration)
-
-[Fullstory(opens in new tab)](https://developer.fullstory.com/mcp/introduction/)
-
-Product analytics with receipts. Build segments, compute metrics, and analyze conversions from your Fullstory behavioral data. Then pull the real sessions to back it up.
-
-URL
-
-
-
-```
-https://api.fullstory.com/mcp/fullstory
-```
-
-[Era Context(opens in new tab)](https://era.app/help/mcp-server-era-context/)
-
-Manage your personal finances using Claude
-
-URL
-
-
-
-```
-https://context.era.app
-```
-
-[Audible(opens in new tab)](https://help.audible.com/s/article/connect-audible-to-claude?language=en_US)
-
-Ask for audiobook recommendations & preview audiobooks
-
-URL
-
-
-
-```
-https://mcp.audible.com/mcp
-```
-
-[Tactiq(opens in new tab)](https://help.tactiq.io/en/articles/14883619-tactiq-mcp-server)
-
-Search, summarise & find answers in meetings
-
-URL
-
-
-
-```
-https://mcp.tactiq.io/
-```
-
-[Bitly(opens in new tab)](https://dev.bitly.com/bitly-mcp/)
-
-Shorten links, generate QR Codes, and track performance
-
-URL
-
-
-
-```
-https://api-ssl.bitly.com/v4/mcp
-```
-
-[Metaview(opens in new tab)](https://support.metaview.ai/integrations/mcp-integration/mcp-overview.mdx)
-
-The AI platform for recruiting.
-
-URL
-
-
-
-```
-https://mcp.metaview.ai/mcp
-```
-
-[Gusto(opens in new tab)](https://docs.gusto.com/app-integrations/docs/mcp)
-
-Query and analyze your Gusto data
-
-URL
-
-
-
-```
-https://mcp.api.gusto.com/anthropic
+https://mcp.twilio.com/docs
 ```
 
 [OpenSEO(opens in new tab)](https://openseo.so/docs)
@@ -2530,52 +2302,166 @@ URL
 https://app.openseo.so/mcp
 ```
 
-[MailerLite(opens in new tab)](https://developers.mailerlite.com/mcp/#how-mcp-works)
+[Pigment(opens in new tab)](https://kb.pigment.com/docs/mcp-server)
 
-Turn Claude into your email marketing assistant
+Analyze business data
 
-URL
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://kb.pigment.com/docs/mcp-server)
 
-
+[GoDaddy(opens in new tab)](https://developer.godaddy.com/mcp)
 
-```
-https://mcp.mailerlite.com/mcp
-```
-
-[Peec AI(opens in new tab)](https://docs.peec.ai/mcp/introduction)
-
-Analyze your brand's visibility across LLMs
+Search domains and check availability
 
 URL
 
 
 
 ```
-https://api.peec.ai/mcp
+https://mcp.godaddy.com/
 ```
 
-[Moda - Slides and Designs(opens in new tab)](https://docs.moda.app/agents/mcp-connector)
+[Google Compute Engine(opens in new tab)](https://cloud.google.com/docs)
 
-Fully editable PowerPoints, Meta ads, motion graphics & social.
+MCP server for Google Compute Engine
 
 URL
 
 
 
 ```
-https://agents.moda.app/mcp
+https://compute.googleapis.com/mcp
 ```
 
-[CB Insights(opens in new tab)](https://mcp.cbinsights.com/)
+[Udemy Business(opens in new tab)](https://business-support.udemy.com/hc/en-us/articles/34213384429335-How-to-Integrate-the-Udemy-Business-MCP-Server-With-Your-AI-Tool#h_01K9CA42YGCV1AVXPY1RKABKP1)
 
-Predictive intelligence on private companies
+Search and explore skill-building resources
 
 URL
 
 
 
 ```
-https://mcp.cbinsights.com
+https://api.udemy.com/mcp
+```
+
+[Fellow.ai(opens in new tab)](https://help.fellow.ai/en/articles/12622641-fellow-s-mcp-server)
+
+Chat with your meetings to uncover actionable insights
+
+URL
+
+
+
+```
+https://fellow.app/mcp
+```
+
+[Tactiq(opens in new tab)](https://help.tactiq.io/en/articles/14883619-tactiq-mcp-server)
+
+Search, summarise & find answers in meetings
+
+URL
+
+
+
+```
+https://mcp.tactiq.io/
+```
+
+[Typefully - Social Media Scheduler(opens in new tab)](https://typefully.com/docs/mcp)
+
+Social media scheduler for great writing on X (Twitter), LinkedIn, Substack, Threads, Bluesky, and Mastodon.
+
+URL
+
+
+
+```
+https://mcp.typefully.com/mcp
+```
+
+[Dovetail(opens in new tab)](https://developers.dovetail.com/docs/mcp)
+
+Turn scattered feedback into decisions grounded in customer evidence
+
+URL
+
+
+
+```
+https://dovetail.com/api/mcp
+```
+
+[Riverside(opens in new tab)](https://riverside.com/new/mcp-early-access)
+
+Prep, edit, clip, and publish your videos and podcasts
+
+URL
+
+
+
+```
+https://mcp.riverside.com/mcp
+```
+
+[alphaXiv(opens in new tab)](https://www.alphaxiv.org/docs/mcp)
+
+Fast search and full-text access over arXiv pre-prints
+
+URL
+
+
+
+```
+https://api.alphaxiv.org/mcp/v1
+```
+
+[Teamtailor(opens in new tab)](https://support.teamtailor.com/en/articles/15842409-connect-an-ai-assistant-to-teamtailor-using-mcp)
+
+Chat with your recruitment data: jobs, candidates, pipelines, and todos from Teamtailor.
+
+URL
+
+
+
+```
+https://mcp.teamtailor.com/mcp
+```
+
+[Gusto(opens in new tab)](https://docs.gusto.com/app-integrations/docs/mcp)
+
+Query and analyze your Gusto data
+
+URL
+
+
+
+```
+https://mcp.api.gusto.com/anthropic
+```
+
+[AllTrails(opens in new tab)](https://support.alltrails.com/hc/en-us/articles/47343827423764-AllTrails-integrations-with-AI-services)
+
+Find your next hike
+
+URL
+
+
+
+```
+https://www.alltrails.com/mcp
+```
+
+[freee(opens in new tab)](https://support.freee.co.jp/hc/ja/articles/56390747520537)
+
+freeeの各種プロダクトへのデータ下書作成、自動登録、登録済みデータの分析 / Draft, register, and analyze data across freee products
+
+URL
+
+
+
+```
+https://mcp.freee.co.jp/mcp
 ```
 
 [tl;dv - AI Note Taker & Meeting Recorder: Transcripts, Summaries & Meeting Minutes(opens in new tab)](https://tldv.notion.site/tl-dv-MCP-Official-Documentation-330cce15f3ba80638f5ac0253e3b8fd4?source=copy_link)
@@ -2590,6 +2476,144 @@ URL
 https://mcp.tldv.io/mcp
 ```
 
+[Moda - Slides and Designs(opens in new tab)](https://docs.moda.app/agents/mcp-connector)
+
+Fully editable PowerPoints, Meta ads, motion graphics & social.
+
+URL
+
+
+
+```
+https://agents.moda.app/mcp
+```
+
+[Peec AI(opens in new tab)](https://docs.peec.ai/mcp/introduction)
+
+Analyze your brand's visibility across LLMs
+
+URL
+
+
+
+```
+https://api.peec.ai/mcp
+```
+
+[Meltwater(opens in new tab)](https://docs.google.com/document/d/1dN8ENqqewQrc4llUQtNPr_KGCqcyPvBE)
+
+Search and analyze billions of news articles and social posts
+
+URL
+
+
+
+```
+https://api.meltwater.com/v2/mcp
+```
+
+[iManage Work(opens in new tab)](https://docs.imanage.com/ai/mcpserver-user-help/en-US/Tools_for_iManage_Work_connector.html)
+
+Governed knowledge. AI ready.
+
+URL
+
+
+
+```
+https://cloudimanage.com/mcp/work
+```
+
+[MailerLite(opens in new tab)](https://developers.mailerlite.com/mcp/#how-mcp-works)
+
+Turn Claude into your email marketing assistant
+
+URL
+
+
+
+```
+https://mcp.mailerlite.com/mcp
+```
+
+[Bitly(opens in new tab)](https://dev.bitly.com/bitly-mcp/)
+
+Shorten links, generate QR Codes, and track performance
+
+URL
+
+
+
+```
+https://api-ssl.bitly.com/v4/mcp
+```
+
+[Adspirer Social Ads(opens in new tab)](https://www.adspirer.com/docs/introduction)
+
+Paid social agent for Meta Ads (Facebook & Instagram) and TikTok Ads — researches competitor ads, plans, launches (paused) and autonomously runs your social advertising campaigns.
+
+URL
+
+
+
+```
+https://mcp.adspirer.com/social-ads
+```
+
+[Fullstory(opens in new tab)](https://developer.fullstory.com/mcp/introduction/)
+
+Product analytics with receipts. Build segments, compute metrics, and analyze conversions from your Fullstory behavioral data. Then pull the real sessions to back it up.
+
+URL
+
+
+
+```
+https://api.fullstory.com/mcp/fullstory
+```
+
+[Gainsight (CS)(opens in new tab)](https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/Admin_Guide/Gainsight_CS_MCP_Server_Integration)
+
+Query, write back and automate with real-time CS data
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/Admin_Guide/Gainsight_CS_MCP_Server_Integration)
+
+[Audible(opens in new tab)](https://help.audible.com/s/article/connect-audible-to-claude?language=en_US)
+
+Ask for audiobook recommendations & preview audiobooks
+
+URL
+
+
+
+```
+https://mcp.audible.com/mcp
+```
+
+[Crossbeam(opens in new tab)](https://help.crossbeam.com/en/articles/12601327-crossbeam-mcp-server-beta)
+
+Explore partner data and ecosystem insights in Claude
+
+URL
+
+
+
+```
+https://mcp.crossbeam.com/
+```
+
+[Era Context(opens in new tab)](https://era.app/help/mcp-server-era-context/)
+
+Manage your personal finances using Claude
+
+URL
+
+
+
+```
+https://context.era.app
+```
+
 [EULER(opens in new tab)](https://mcp.eulerapp.com/public/docs)
 
 Manage your partner program and access your Partner Data Lake with Claude.
@@ -2600,18 +2624,6 @@ URL
 
 ```
 https://mcp.eulerapp.com/mcp
-```
-
-[Guru(opens in new tab)](https://help.getguru.com/docs/connecting-gurus-mcp-server)
-
-Search and interact with your company knowledge
-
-URL
-
-
-
-```
-https://mcp.api.getguru.com/mcp
 ```
 
 [Salesloft(opens in new tab)](https://help.salesloft.com/s/article/Salesloft-MCP-Server)
@@ -2638,28 +2650,40 @@ URL
 https://fig-mcp.instacart.com/mcp
 ```
 
-[Ramp Data(opens in new tab)](https://docs.ramp.com/developer-api/v1/ramp-data)
+[DeepL(opens in new tab)](https://developers.deepl.com/docs/mcp)
 
-Search and analyze Ramp spend across 50,000+ businesses
-
-URL
-
-
-
-```
-https://mcp.ramp.com/ramp-data/anthropic/mcp
-```
-
-[Teamtailor(opens in new tab)](https://support.teamtailor.com/en/articles/15842409-connect-an-ai-assistant-to-teamtailor-using-mcp)
-
-Chat with your recruitment data: jobs, candidates, pipelines, and todos from Teamtailor.
+Translate text and documents across 100+ languages, with your preferred styles applied
 
 URL
 
 
 
 ```
-https://mcp.teamtailor.com/mcp
+https://mcp.deepl.com/v1/mcp
+```
+
+[Metaview(opens in new tab)](https://support.metaview.ai/integrations/mcp-integration/mcp-overview.mdx)
+
+The AI platform for recruiting.
+
+URL
+
+
+
+```
+https://mcp.metaview.ai/mcp
+```
+
+[Guru(opens in new tab)](https://help.getguru.com/docs/connecting-gurus-mcp-server)
+
+Search and interact with your company knowledge
+
+URL
+
+
+
+```
+https://mcp.api.getguru.com/mcp
 ```
 
 [Glean(opens in new tab)](https://docs.glean.com/administration/platform/mcp/about)
@@ -2667,18 +2691,6 @@ https://mcp.teamtailor.com/mcp
 Bring enterprise context to Claude and your AI tools
 
 Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.glean.com/administration/platform/mcp/about)
-
-[Medidata(opens in new tab)](https://learn.medidata.com/en-US/bundle/mcp-server-documentation/page/medidata_mcp_server_documentation.html)
-
-Clinical trial software and site ranking tools
-
-URL
-
-
-
-```
-https://mcp.imedidata.com/mcp
-```
 
 [SlickTrip(opens in new tab)](https://slicktrip.com/connector)
 
@@ -2690,54 +2702,6 @@ URL
 
 ```
 https://mcp.slicktrip.com/mcp
-```
-
-[Zip(opens in new tab)](https://docs.ziphq.com/hc/en-us)
-
-Look up purchase requests, approvals, vendors, purchase orders and invoices in Zip, the AI for Procurement platform, directly from Claude.
-
-URL
-
-
-
-```
-https://mcp.zip.com/mcp
-```
-
-[freee(opens in new tab)](https://support.freee.co.jp/hc/ja/articles/56390747520537)
-
-freeeの各種プロダクトへのデータ下書作成、自動登録、登録済みデータの分析 / Draft, register, and analyze data across freee products
-
-URL
-
-
-
-```
-https://mcp.freee.co.jp/mcp
-```
-
-[Graphify(opens in new tab)](https://docs.graphify.com/)
-
-Explore your codebase's structure, trace dependencies, assess change impact, and recall repository knowledge from Graphify inside Claude.
-
-URL
-
-
-
-```
-https://api.graphify.com/mcp
-```
-
-[DeepL(opens in new tab)](https://developers.deepl.com/docs/mcp)
-
-Translate text and documents across 100+ languages, with your preferred styles applied
-
-URL
-
-
-
-```
-https://mcp.deepl.com/v1/mcp
 ```
 
 [Synthesize Bio(opens in new tab)](https://app.synthesize.bio/mcp/docs)
@@ -2752,18 +2716,6 @@ URL
 https://app.synthesize.bio/api/mcp
 ```
 
-[Adspirer Social Ads(opens in new tab)](https://www.adspirer.com/docs/introduction)
-
-Paid social agent for Meta Ads (Facebook & Instagram) and TikTok Ads — researches competitor ads, plans, launches (paused) and autonomously runs your social advertising campaigns.
-
-URL
-
-
-
-```
-https://mcp.adspirer.com/social-ads
-```
-
 [Expensify(opens in new tab)](https://help.expensify.com/articles/new-expensify/connections/connect-ai-assistants/Connect-Claude-to-Expensify-Using-MCP)
 
 Search and analyze your Expensify data
@@ -2775,6 +2727,22 @@ URL
 ```
 https://www.expensify.com/mcp
 ```
+
+[Medidata(opens in new tab)](https://learn.medidata.com/en-US/bundle/mcp-server-documentation/page/medidata_mcp_server_documentation.html)
+
+Clinical trial software and site ranking tools
+
+URL
+
+
+
+```
+https://mcp.imedidata.com/mcp
+```
+
+[Zoho Projects(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation-29-9-2025)
+
+Zoho Projects MCP for Task & Project Automation
 
 [Motion(opens in new tab)](https://docs.motion.so/guides/claude)
 
@@ -2800,30 +2768,6 @@ URL
 https://mcp.k.owkin.com/mcp
 ```
 
-[AWS Marketplace(opens in new tab)](https://docs.aws.amazon.com/marketplace/latest/APIReference/marketplace-mcp-server.html)
-
-Discover, evaluate, and buy solutions for the cloud
-
-URL
-
-
-
-```
-https://marketplace-mcp.us-east-1.api.aws/mcp
-```
-
-[Intuit TurboTax(opens in new tab)](https://ttlc.intuit.com/turbotax-support/en-us/help-article/tax-return/access-turbotax-tools-claude)
-
-Estimate tax refunds and connect with live tax experts
-
-URL
-
-
-
-```
-https://ai-inc.turbotax.intuit.com/358A1C1B-F73B-46A7-B130-4B14916E6843/v1/mcp
-```
-
 [Evernote(opens in new tab)](https://dev.evernote.com/mcp)
 
 Connect Evernote to search, edit, and organize your notes, create new ones, and bring your knowledge into every conversation.
@@ -2836,32 +2780,16 @@ URL
 https://mcp.evernote.com/mcp
 ```
 
-[Zoho Projects(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation-29-9-2025)
+[CB Insights(opens in new tab)](https://mcp.cbinsights.com/)
 
-Zoho Projects MCP for Task & Project Automation
-
-[Contentful MCP(opens in new tab)](https://www.contentful.com/developers/docs/tools/mcp-server/)
-
-Manage your content from Claude.
+Predictive intelligence on private companies
 
 URL
 
 
 
 ```
-https://mcp.contentful.com/mcp
-```
-
-[Craft(opens in new tab)](https://documents.craft.me/jWeCVJrSfxFRuA)
-
-Notes & second brain
-
-URL
-
-
-
-```
-https://mcp.craft.do/my/mcp
+https://mcp.cbinsights.com
 ```
 
 [Mercury(opens in new tab)](https://docs.mercury.com/docs/connecting-mercury-mcp)
@@ -2876,88 +2804,16 @@ URL
 https://mcp.mercury.com/mcp
 ```
 
-[Floot(opens in new tab)](https://floot.com/integrations/mcp)
+[Zip(opens in new tab)](https://docs.ziphq.com/hc/en-us)
 
-Build and host websites and mobile apps using your own Claude subscription.
-
-URL
-
-
-
-```
-https://mcp.floot.com/mcp
-```
-
-[Nimble(opens in new tab)](https://docs.nimbleway.com/integrations/mcp-server/mcp-server)
-
-Real-time web search & extraction for AI agents
+Look up purchase requests, approvals, vendors, purchase orders and invoices in Zip, the AI for Procurement platform, directly from Claude.
 
 URL
 
 
 
 ```
-https://mcp.nimbleway.com/mcp
-```
-
-[Helium 10(opens in new tab)](https://kb.helium10.com/hc/en-us/articles/51580564409883-Getting-Started-with-Helium-10-MCP)
-
-Access your Helium 10 data directly in Claude
-
-URL
-
-
-
-```
-https://mcp.helium10.com/mcp
-```
-
-[Adobe Customer Journey Analytics(opens in new tab)](https://developer.adobe.com/analytics-mcp/docs/)
-
-Run reports using your metrics, dimensions, and segments
-
-URL
-
-
-
-```
-https://cja-mcp.adobe.io/mcp
-```
-
-[Twelve Data(opens in new tab)](https://twelvedata.com/docs)
-
-Real-time prices, 100+ technical indicators, and fundamentals for stocks, forex, crypto, and ETFs — ask in plain English, no API knowledge needed.
-
-URL
-
-
-
-```
-https://mcp.twelvedata.com/mcp
-```
-
-[Financial Datasets(opens in new tab)](https://docs.financialdatasets.ai/mcp-server)
-
-Access stock market data
-
-URL
-
-
-
-```
-https://mcp.financialdatasets.ai/
-```
-
-[Frontify(opens in new tab)](https://help.frontify.com/en/articles/14787214-frontify-mcp-beta)
-
-Access your brand guidelines, assets and creative templates
-
-URL
-
-
-
-```
-https://mcp.frontify-integrations.com/mcp
+https://mcp.zip.com/mcp
 ```
 
 [MongoDB Atlas(opens in new tab)](https://www.mongodb.com/docs/mcp-server)
@@ -2972,16 +2828,94 @@ URL
 https://mcp.mongodb.com/
 ```
 
-[Runway (runway.team)(opens in new tab)](https://api-docs.runway.team/#tag/mcpTools)
+[Financial Datasets(opens in new tab)](https://docs.financialdatasets.ai/mcp-server)
 
-Automate, coordinate, and monitor your team's mobile app releases.
+Access stock market data
 
 URL
 
 
 
 ```
-https://mcp.runway.team/
+https://mcp.financialdatasets.ai/
+```
+
+[Ramp Data(opens in new tab)](https://docs.ramp.com/developer-api/v1/ramp-data)
+
+Search and analyze Ramp spend across 50,000+ businesses
+
+URL
+
+
+
+```
+https://mcp.ramp.com/ramp-data/anthropic/mcp
+```
+
+[Helium 10(opens in new tab)](https://kb.helium10.com/hc/en-us/articles/51580564409883-Getting-Started-with-Helium-10-MCP)
+
+Access your Helium 10 data directly in Claude
+
+URL
+
+
+
+```
+https://mcp.helium10.com/mcp
+```
+
+[AWS Marketplace(opens in new tab)](https://docs.aws.amazon.com/marketplace/latest/APIReference/marketplace-mcp-server.html)
+
+Discover, evaluate, and buy solutions for the cloud
+
+URL
+
+
+
+```
+https://marketplace-mcp.us-east-1.api.aws/mcp
+```
+
+[Databricks Genie(opens in new tab)](https://docs.databricks.com/aws/en/agents/mcp/genie-mcp)
+
+Ground your agent in Genie's trusted data insights.
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.databricks.com/aws/en/agents/mcp/genie-mcp#connect-to-the-genie-one-mcp-server)
+
+[Ubersuggest(opens in new tab)](https://ubersuggest-mcp.neilpatelapi.com/)
+
+Keyword research, competitor analysis, backlinks, site audits and AI search visibility — powered by Ubersuggest.
+
+URL
+
+
+
+```
+https://ubersuggest-mcp.neilpatelapi.com/mcp
+```
+
+[Twelve Data(opens in new tab)](https://twelvedata.com/docs)
+
+Real-time prices, 100+ technical indicators, and fundamentals for stocks, forex, crypto, and ETFs — ask in plain English, no API knowledge needed.
+
+URL
+
+
+
+```
+https://mcp.twelvedata.com/mcp
+```
+
+[Intuit TurboTax(opens in new tab)](https://ttlc.intuit.com/turbotax-support/en-us/help-article/tax-return/access-turbotax-tools-claude)
+
+Estimate tax refunds and connect with live tax experts
+
+URL
+
+
+
+```
+https://ai-inc.turbotax.intuit.com/358A1C1B-F73B-46A7-B130-4B14916E6843/v1/mcp
 ```
 
 [Workable(opens in new tab)](https://workable.readme.io/reference/workable-mcp-server)
@@ -2996,52 +2930,76 @@ URL
 https://mcp.workable.com/mcp
 ```
 
-[BrightHire(opens in new tab)](https://help.brighthire.ai/en/articles/14808753-brighthire-mcp)
+[Floot(opens in new tab)](https://floot.com/integrations/mcp)
 
-Search, summarize and analyze hiring data
-
-URL
-
-
-
-```
-https://app.brighthire.ai/mcp/v1
-```
-
-[Tella(opens in new tab)](https://www.tella.com/docs/mcp-server)
-
-Edit, polish, and publish your Tella videos by chatting with Claude.
+Build and host websites and mobile apps using your own Claude subscription.
 
 URL
 
 
 
 ```
-https://api.tella.com/mcp
+https://mcp.floot.com/mcp
 ```
 
-[Ubersuggest(opens in new tab)](https://ubersuggest-mcp.neilpatelapi.com/)
+[Zendesk MCP Bridge(opens in new tab)](https://community.zendesk.com/)
 
-Keyword research, competitor analysis, backlinks, site audits and AI search visibility — powered by Ubersuggest.
+Triage, investigate, update and report on Zendesk tickets.
 
 URL
 
 
 
 ```
-https://ubersuggest-mcp.neilpatelapi.com/mcp
+https://mcp.zendesk.com/integrations/mcp
 ```
 
-[Cloudinary(opens in new tab)](https://cloudinary.com/documentation/cloudinary_llm_mcp#available_mcp_servers)
+[Runway (runway.team)(opens in new tab)](https://api-docs.runway.team/#tag/mcpTools)
 
-Manage, transform and deliver your images & videos
+Automate, coordinate, and monitor your team's mobile app releases.
 
 URL
 
 
 
 ```
-https://asset-management.mcp.cloudinary.com/sse
+https://mcp.runway.team/
+```
+
+[Adobe Customer Journey Analytics(opens in new tab)](https://developer.adobe.com/analytics-mcp/docs/)
+
+Run reports using your metrics, dimensions, and segments
+
+URL
+
+
+
+```
+https://cja-mcp.adobe.io/mcp
+```
+
+[Nimble(opens in new tab)](https://docs.nimbleway.com/integrations/mcp-server/mcp-server)
+
+Real-time web search & extraction for AI agents
+
+URL
+
+
+
+```
+https://mcp.nimbleway.com/mcp
+```
+
+[Craft(opens in new tab)](https://documents.craft.me/jWeCVJrSfxFRuA)
+
+Notes & second brain
+
+URL
+
+
+
+```
+https://mcp.craft.do/my/mcp
 ```
 
 [LatchBio(opens in new tab)](https://wiki.latch.bio/agent/latch-mcp)
@@ -3056,11 +3014,23 @@ URL
 https://mcp.latch.bio/mcp
 ```
 
-[Databricks Genie(opens in new tab)](https://docs.databricks.com/aws/en/agents/mcp/genie-mcp)
+[Stewdio(opens in new tab)](https://docs.stewdio.ai/)
 
-Ground your agent in Genie's trusted data insights.
+Create motion graphics, brand assets, and animations by describing them to Claude, then refine them in Stewdio's visual editor.
 
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.databricks.com/aws/en/agents/mcp/genie-mcp#connect-to-the-genie-one-mcp-server)
+URL
+
+
+
+```
+https://mcp.stewdio.ai/mcp
+```
+
+[BambooHR(opens in new tab)](https://documentation.bamboohr.com/docs/claude-connector)
+
+Look up employees, check time off, run reports, and manage goals and hiring
+
+Requires a user-specific URL.
 
 [Drata(opens in new tab)](https://help.drata.com/en/articles/13379899-drata-mcp-setup-usage-guide)
 
@@ -3074,40 +3044,16 @@ URL
 https://mcp.drata.com/mcp
 ```
 
-[Third Bridge(opens in new tab)](https://www.thirdbridge.com/en-us/data-solutions/mcp)
+[Tella(opens in new tab)](https://www.tella.com/docs/mcp-server)
 
-Expert-led enhanced insights
-
-URL
-
-
-
-```
-https://ai.thirdbridge.com/mcp/sse
-```
-
-[Pylon(opens in new tab)](https://support.usepylon.com/articles/2407390554-connecting-to-the-pylon-mcp-server?lang=en)
-
-Search and manage Pylon support issues
+Edit, polish, and publish your Tella videos by chatting with Claude.
 
 URL
 
 
 
 ```
-https://mcp.usepylon.com/
-```
-
-[MSCI Connector(opens in new tab)](https://support.msci.com/support/shared-content/msci-mcp-connector-for-claude/06779542517)
-
-Data you can build on
-
-URL
-
-
-
-```
-https://mcp.msci.com/mcp/v1.0/mcp
+https://api.tella.com/mcp
 ```
 
 [Zillow(opens in new tab)](https://www.zillow.com/connect-claude-to-zillow/)
@@ -3122,16 +3068,16 @@ URL
 https://mcp.zillow.com/api/v2
 ```
 
-[Helix GenoSphere(opens in new tab)](https://www.helix.com/resources/helix-genosphere-claude-connector)
+[Frontify(opens in new tab)](https://help.frontify.com/en/articles/14787214-frontify-mcp-beta)
 
-Query human genomics & longitudinal clinical data
+Access your brand guidelines, assets and creative templates
 
 URL
 
 
 
 ```
-https://mcp.hrn-production.helix.com/mcp
+https://mcp.frontify-integrations.com/mcp
 ```
 
 [AnythingMCP(opens in new tab)](https://anythingmcp.com/guides/anythingmcp-claude-connector)
@@ -3146,28 +3092,52 @@ URL
 https://cloud.anythingmcp.com/mcp
 ```
 
-[Nooks(opens in new tab)](https://nooks.help.usepylon.com/articles/1983758998-how-to-integrate-nooks-with-claude)
+[Contentful MCP(opens in new tab)](https://www.contentful.com/developers/docs/tools/mcp-server/)
 
-Search, access, and get insights on your Nooks data
-
-URL
-
-
-
-```
-https://mcp.nooks.in/mcp
-```
-
-[Inductive Bio(opens in new tab)](https://www.inductive.bio/mcp-connector)
-
-State-of-the-art ADMET prediction models for drug discovery
+Manage your content from Claude.
 
 URL
 
 
 
 ```
-https://api.inductive.bio/mcp
+https://mcp.contentful.com/mcp
+```
+
+[Pylon(opens in new tab)](https://support.usepylon.com/articles/2407390554-connecting-to-the-pylon-mcp-server?lang=en)
+
+Search and manage Pylon support issues
+
+URL
+
+
+
+```
+https://mcp.usepylon.com/
+```
+
+[Cloudinary(opens in new tab)](https://cloudinary.com/documentation/cloudinary_llm_mcp#available_mcp_servers)
+
+Manage, transform and deliver your images & videos
+
+URL
+
+
+
+```
+https://asset-management.mcp.cloudinary.com/sse
+```
+
+[Expo(opens in new tab)](https://docs.expo.dev/mcp/)
+
+Build, ship, and monitor apps with Expo
+
+URL
+
+
+
+```
+https://mcp.expo.dev/mcp
 ```
 
 [Quartr(opens in new tab)](https://mcp.quartr.com/docs)
@@ -3182,11 +3152,17 @@ URL
 https://mcp.quartr.com/mcp
 ```
 
-[BambooHR(opens in new tab)](https://documentation.bamboohr.com/docs/claude-connector)
+[Helix GenoSphere(opens in new tab)](https://www.helix.com/resources/helix-genosphere-claude-connector)
 
-Look up employees, check time off, run reports, and manage goals and hiring
+Query human genomics & longitudinal clinical data
 
-Requires a user-specific URL.
+URL
+
+
+
+```
+https://mcp.hrn-production.helix.com/mcp
+```
 
 [Krisp(opens in new tab)](https://help.krisp.ai/hc/en-us/articles/25416265429660-Krisp-MCP-Supported-tools)
 
@@ -3198,6 +3174,78 @@ URL
 
 ```
 https://mcp.krisp.ai/mcp
+```
+
+[Inductive Bio(opens in new tab)](https://www.inductive.bio/mcp-connector)
+
+State-of-the-art ADMET prediction models for drug discovery
+
+URL
+
+
+
+```
+https://api.inductive.bio/mcp
+```
+
+[MSCI Connector(opens in new tab)](https://support.msci.com/support/shared-content/msci-mcp-connector-for-claude/06779542517)
+
+Data you can build on
+
+URL
+
+
+
+```
+https://mcp.msci.com/mcp/v1.0/mcp
+```
+
+[Nooks(opens in new tab)](https://nooks.help.usepylon.com/articles/1983758998-how-to-integrate-nooks-with-claude)
+
+Search, access, and get insights on your Nooks data
+
+URL
+
+
+
+```
+https://mcp.nooks.in/mcp
+```
+
+[Third Bridge(opens in new tab)](https://www.thirdbridge.com/en-us/data-solutions/mcp)
+
+Expert-led enhanced insights
+
+URL
+
+
+
+```
+https://ai.thirdbridge.com/mcp/sse
+```
+
+[Quo(opens in new tab)](https://support.quo.com/core-concepts/integrations/mcp)
+
+Surface call insights and missed opportunities
+
+URL
+
+
+
+```
+https://mcp.quo.com/mcp
+```
+
+[Jam(opens in new tab)](https://jam.dev/docs/debug-a-jam/mcp)
+
+Record screen and collect automatic context for issues
+
+URL
+
+
+
+```
+https://mcp.jam.dev/mcp
 ```
 
 [EDEN by Basecamp Research(opens in new tab)](https://basecamp-research.com/wp-content/uploads/2026/06/BCR-EDEN-MCP-documentation.pdf)
@@ -3224,40 +3272,16 @@ URL
 https://adwhispr.com/api/claude/mcp
 ```
 
-[Jam(opens in new tab)](https://jam.dev/docs/debug-a-jam/mcp)
+[Cardboard(opens in new tab)](https://docs.cardboard.ai/mcp/claude)
 
-Record screen and collect automatic context for issues
-
-URL
-
-
-
-```
-https://mcp.jam.dev/mcp
-```
-
-[Expo(opens in new tab)](https://docs.expo.dev/mcp/)
-
-Build, ship, and monitor apps with Expo
+Edit videos in minutes: upload clips, cut, add titles, preview and export in chat
 
 URL
 
 
 
 ```
-https://mcp.expo.dev/mcp
-```
-
-[Stewdio(opens in new tab)](https://docs.stewdio.ai/)
-
-Create motion graphics, brand assets, and animations by describing them to Claude, then refine them in Stewdio's visual editor.
-
-URL
-
-
-
-```
-https://mcp.stewdio.ai/mcp
+https://mcp.cardboard.ai/claude
 ```
 
 [dbt(opens in new tab)](https://docs.getdbt.com/docs/dbt-ai/about-mcp)
@@ -3278,118 +3302,16 @@ URL
 https://mcp.tomtom.com/maps
 ```
 
-[Quo(opens in new tab)](https://support.quo.com/core-concepts/integrations/mcp)
+[OpenAlex(opens in new tab)](https://help.openalex.org/access/connector/)
 
-Surface call insights and missed opportunities
-
-URL
-
-
-
-```
-https://mcp.quo.com/mcp
-```
-
-[Amass Connector(opens in new tab)](https://amass.tech/mcp)
-
-Life sciences intelligence, unified — publications, trials, drugs, genes, regulatory approvals, and patents in one cross-linked connector
+Search 250M+ research papers, citations and authors
 
 URL
 
 
 
 ```
-https://mcp.amass.tech/mcp
-```
-
-[Qlik(opens in new tab)](https://help.qlik.com/en-US/cloud-services/Subsystems/Hub/Content/Sense_Hub/QlikMCP/connecting-claude-qlik-mcp.htm)
-
-Unlock the power of your trusted data from Qlik
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://help.qlik.com/en-US/cloud-services/Subsystems/Hub/Content/Sense_Hub/QlikMCP/Qlik-MCP-server.htm)
-
-[Mintlify(opens in new tab)](https://www.mintlify.com/docs/ai/mintlify-mcp)
-
-Search, read, and edit your documentation
-
-URL
-
-
-
-```
-https://mcp.mintlify.com
-```
-
-[Orshot(opens in new tab)](https://orshot.com/agents/claude)
-
-Automate Videos, PDFs and Images from templates for marketing, post to social platforms, and track and grow engagement
-
-URL
-
-
-
-```
-https://mcp.orshot.com/mcp
-```
-
-[Contentsquare(opens in new tab)](https://support.contentsquare.com/hc/en-us/articles/41563169756945-Model-Context-Protocol-MCP)
-
-Experience analytics platform for digital businesses
-
-URL
-
-
-
-```
-https://api.contentsquare.com/mcp
-```
-
-[Taplio(opens in new tab)](https://taplio.com/taplio-linkedin-mcp)
-
-Run your LinkedIn by talking to Claude. Schedule content, pull inspiration from 5M+ viral posts, and get your analytics as plain answers.
-
-URL
-
-
-
-```
-https://mcp.taplio.com/
-```
-
-[CData Connect AI(opens in new tab)](https://cloud.cdata.com/docs/Claude-Client.html)
-
-Managed MCP platform for 350 sources
-
-URL
-
-
-
-```
-https://mcp.cloud.cdata.com/mcp
-```
-
-[Wolfram(opens in new tab)](https://www.wolfram.com/artificial-intelligence/mcp-service/)
-
-Inject precise, real-time computation and knowledge
-
-URL
-
-
-
-```
-https://agenttools.wolfram.com/mcp
-```
-
-[IFTTT(opens in new tab)](https://ift.tt/ai_assistants)
-
-Connect, control, and automate 1,000+ apps with IFTTT
-
-URL
-
-
-
-```
-https://ifttt.com/mcp
+https://mcp.openalex.org/mcp
 ```
 
 [Qonto(opens in new tab)](https://mcp.qonto.com/explorer)
@@ -3404,178 +3326,16 @@ URL
 https://mcp.qonto.com/mcp
 ```
 
-[Highspot by Seismic(opens in new tab)](https://help.highspot.com/hc/en-us/articles/42102207510427-Highspot-MCP-Server-Overview-and-Tools)
+[BrightHire(opens in new tab)](https://help.brighthire.ai/en/articles/14808753-brighthire-mcp)
 
-Search, share content, and take action to win deals
-
-URL
-
-
-
-```
-https://mcp.highspot.com/mcp
-```
-
-[Juicebox(opens in new tab)](https://docs.juicebox.ai/)
-
-Launch sourcing agents and get candidate and usage insights from Juicebox in Claude.
+Search, summarize and analyze hiring data
 
 URL
 
 
 
 ```
-https://mcp.juicebox.ai/v1
-```
-
-[Close(opens in new tab)](https://help.close.com/v1/docs/en/mcp-server)
-
-Connect Claude to Close CRM to securely access and act on your sales data
-
-URL
-
-
-
-```
-https://mcp.close.com/mcp
-```
-
-[Turkish Airlines(opens in new tab)](https://mcp.turkishtechlab.com/)
-
-Search flights, plan trips, and manage bookings
-
-URL
-
-
-
-```
-https://mcp-app.turkishtechlab.com/mcp
-```
-
-[ActiveCampaign(opens in new tab)](https://developers.activecampaign.com/page/mcp)
-
-Create and send campaigns, build automations, automate reporting, and analyze performance
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://developers.activecampaign.com/page/mcp)
-
-[v0(opens in new tab)](https://v0.app/docs/api/v2/guides/mcp-server)
-
-Build Full-Stack Web Apps with AI
-
-URL
-
-
-
-```
-https://v0.app/api/mcp
-```
-
-[Otto Travel(opens in new tab)](https://docs.google.com/document/d/1qLCBH-k2XmXN739EFtiWY2ih_Sft756OPDoKnNLjOt8/edit?tab=t.a7686pdu6z0)
-
-Plan, book, and manage business travel
-
-URL
-
-
-
-```
-https://api.ottotheagent.com/mcp
-```
-
-[AgentMail(opens in new tab)](https://docs.agentmail.to/)
-
-Email inboxes for AI agents
-
-URL
-
-
-
-```
-https://mcp.agentmail.to/mcp
-```
-
-[Productboard(opens in new tab)](https://developer.productboard.com/reference/mcp-server)
-
-Analyze customer feedback, develop your product roadmap, and automate product ops with Claude.
-
-URL
-
-
-
-```
-https://mcp.productboard.com/
-```
-
-[eDreams(opens in new tab)](https://mcp-install-instructions.alpic.cloud/servers/edreams-com-with-claude)
-
-Find flights and hotels
-
-URL
-
-
-
-```
-https://www.edreams.com/ai-travel-assistant/claude/v1/mcp
-```
-
-[Webex Meetings(opens in new tab)](https://developer.webex.com/mcp/docs/meetings-mcp-server)
-
-AI-powered workflows for Webex meetings
-
-URL
-
-
-
-```
-https://mcp.webexapis.com/mcp/webex-meeting
-```
-
-[Swagger(opens in new tab)](https://developer.smartbear.com/smartbear-mcp/docs/remote-swagger)
-
-Build, govern, and document APIs
-
-URL
-
-
-
-```
-https://swagger.mcp.smartbear.com/mcp
-```
-
-[CoinDesk(opens in new tab)](https://mcp.coindesk.com/)
-
-Access Live & Historical Crypto Data, Indices
-
-URL
-
-
-
-```
-https://mcp.coindesk.com/mcp
-```
-
-[Grain(opens in new tab)](https://developers.grain.com/mcp)
-
-Put your meetings to work
-
-URL
-
-
-
-```
-https://api.grain.com/_/mcp
-```
-
-[AirOps(opens in new tab)](https://docs.airops.com/mcp)
-
-Craft content that wins AI search
-
-URL
-
-
-
-```
-https://app.airops.com/mcp
+https://app.brighthire.ai/mcp/v1
 ```
 
 [Pennylane(opens in new tab)](https://pennylane-mcp.readme.io/docs/getting-started)
@@ -3590,6 +3350,108 @@ URL
 https://mcp.pennylane.com/mcp
 ```
 
+[Orshot(opens in new tab)](https://orshot.com/agents/claude)
+
+Automate Videos, PDFs and Images from templates for marketing, post to social platforms, and track and grow engagement
+
+URL
+
+
+
+```
+https://mcp.orshot.com/mcp
+```
+
+[Qlik(opens in new tab)](https://help.qlik.com/en-US/cloud-services/Subsystems/Hub/Content/Sense_Hub/QlikMCP/connecting-claude-qlik-mcp.htm)
+
+Unlock the power of your trusted data from Qlik
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://help.qlik.com/en-US/cloud-services/Subsystems/Hub/Content/Sense_Hub/QlikMCP/Qlik-MCP-server.htm)
+
+[ActiveCampaign(opens in new tab)](https://developers.activecampaign.com/page/mcp)
+
+Create and send campaigns, build automations, automate reporting, and analyze performance
+
+URL
+
+
+
+```
+https://mcp.app-us1.com/http
+```
+
+[Amass Connector(opens in new tab)](https://amass.tech/mcp)
+
+Life sciences intelligence, unified — publications, trials, drugs, genes, regulatory approvals, and patents in one cross-linked connector
+
+URL
+
+
+
+```
+https://mcp.amass.tech/mcp
+```
+
+[Contentsquare(opens in new tab)](https://support.contentsquare.com/hc/en-us/articles/41563169756945-Model-Context-Protocol-MCP)
+
+Experience analytics platform for digital businesses
+
+URL
+
+
+
+```
+https://api.contentsquare.com/mcp
+```
+
+[Productboard(opens in new tab)](https://developer.productboard.com/reference/mcp-server)
+
+Analyze customer feedback, develop your product roadmap, and automate product ops with Claude.
+
+URL
+
+
+
+```
+https://mcp.productboard.com/
+```
+
+[AgentMail(opens in new tab)](https://docs.agentmail.to/)
+
+Email inboxes for AI agents
+
+URL
+
+
+
+```
+https://mcp.agentmail.to/mcp
+```
+
+[CData Connect AI(opens in new tab)](https://cloud.cdata.com/docs/Claude-Client.html)
+
+Managed MCP platform for 350 sources
+
+URL
+
+
+
+```
+https://mcp.cloud.cdata.com/mcp
+```
+
+[Mintlify(opens in new tab)](https://www.mintlify.com/docs/ai/mintlify-mcp)
+
+Search, read, and edit your documentation
+
+URL
+
+
+
+```
+https://mcp.mintlify.com
+```
+
 [New Relic(opens in new tab)](https://docs.newrelic.com/docs/agentic-ai/mcp/setup/)
 
 Query observability data, triage incidents, and analyze telemetry in Claude.
@@ -3602,80 +3464,64 @@ URL
 https://mcp.newrelic.com/mcp/
 ```
 
-[Within(opens in new tab)](https://developers.within.ai/)
+[Wolfram(opens in new tab)](https://www.wolfram.com/artificial-intelligence/mcp-service/)
 
-Explore your org's processes
-
-URL
-
-
-
-```
-https://api.within.ai/mcp
-```
-
-[Triple Whale(opens in new tab)](https://kb.triplewhale.com/en/articles/15463483-use-triple-whale-with-claude)
-
-Analyze your real-time data across every channel
+Inject precise, real-time computation and knowledge
 
 URL
 
 
 
 ```
-https://mcp.triplewhale.com/v1/mcp
+https://agenttools.wolfram.com/mcp
 ```
 
-[Sonos(opens in new tab)](https://support.sonos.com/article/control-your-sonos-system-with-ai-using-sonos-27mcp)
+[Close(opens in new tab)](https://help.close.com/v1/docs/en/mcp-server)
 
-Control your Sonos system
+Connect Claude to Close CRM to securely access and act on your sales data
 
 URL
 
 
 
 ```
-https://mcp.ws.sonos.com/mcp
+https://mcp.close.com/mcp
 ```
 
-[Lawve AI(opens in new tab)](https://lawve.ai/en/learn/mcp-setup)
+[Taplio(opens in new tab)](https://taplio.com/taplio-linkedin-mcp)
 
-Discover expert-written skills for legal work
+Run your LinkedIn by talking to Claude. Schedule content, pull inspiration from 5M+ viral posts, and get your analytics as plain answers.
 
 URL
 
 
 
 ```
-https://mcp.lawve.ai/mcp
+https://mcp.taplio.com/
 ```
 
-[Yardi Virtuoso(opens in new tab)](https://help.virtuoso.ai/en/articles/13679727-yardi-virtuoso-mcp-technical-documentation-guide)
+[v0(opens in new tab)](https://v0.app/docs/api/v2/guides/mcp-server)
 
-Real-time Yardi data & insights
+Build Full-Stack Web Apps with AI
 
 URL
 
 
 
 ```
-https://mcp.virtuoso.ai/mcp
+https://v0.app/api/mcp
 ```
 
-[Funnel(opens in new tab)](https://help.funnel.io/)
+[IFTTT(opens in new tab)](https://ift.tt/ai_assistants)
 
-Cross-channel marketing analytics across 600+ connectors
-
-[RocketReach(opens in new tab)](https://docs.rocketreach.co/reference/mcp)
-
-Verified work emails and phones from 700M+ contacts
+Connect, control, and automate 1,000+ apps with IFTTT
 
 URL
 
 
 
 ```
-https://mcp.rocketreach.co/mcp
+https://ifttt.com/mcp
 ```
 
 [Scriptivox(opens in new tab)](https://www.scriptivox.com/docs/mcp)
@@ -3690,16 +3536,136 @@ URL
 https://platform.scriptivox.com/mcp
 ```
 
-[OpenAlex(opens in new tab)](https://help.openalex.org/access/connector/)
+[Highspot by Seismic(opens in new tab)](https://help.highspot.com/hc/en-us/articles/42102207510427-Highspot-MCP-Server-Overview-and-Tools)
 
-Search 250M+ research papers, citations and authors
+Search, share content, and take action to win deals
 
 URL
 
 
 
 ```
-https://mcp.openalex.org/mcp
+https://mcp.highspot.com/mcp
+```
+
+[Grain(opens in new tab)](https://developers.grain.com/mcp)
+
+Put your meetings to work
+
+URL
+
+
+
+```
+https://api.grain.com/_/mcp
+```
+
+[eDreams(opens in new tab)](https://mcp-install-instructions.alpic.cloud/servers/edreams-com-with-claude)
+
+Find flights and hotels
+
+URL
+
+
+
+```
+https://www.edreams.com/ai-travel-assistant/claude/v1/mcp
+```
+
+[Otto Travel(opens in new tab)](https://docs.google.com/document/d/1qLCBH-k2XmXN739EFtiWY2ih_Sft756OPDoKnNLjOt8/edit?tab=t.a7686pdu6z0)
+
+Plan, book, and manage business travel
+
+URL
+
+
+
+```
+https://api.ottotheagent.com/mcp
+```
+
+[Turkish Airlines(opens in new tab)](https://mcp.turkishtechlab.com/)
+
+Search flights, plan trips, and manage bookings
+
+URL
+
+
+
+```
+https://mcp-app.turkishtechlab.com/mcp
+```
+
+[Juicebox(opens in new tab)](https://docs.juicebox.ai/)
+
+Launch sourcing agents and get candidate and usage insights from Juicebox in Claude.
+
+URL
+
+
+
+```
+https://mcp.juicebox.ai/v1
+```
+
+[Triple Whale(opens in new tab)](https://kb.triplewhale.com/en/articles/15463483-use-triple-whale-with-claude)
+
+Analyze your real-time data across every channel
+
+URL
+
+
+
+```
+https://mcp.triplewhale.com/v1/mcp
+```
+
+[Swagger(opens in new tab)](https://developer.smartbear.com/smartbear-mcp/docs/remote-swagger)
+
+Build, govern, and document APIs
+
+URL
+
+
+
+```
+https://swagger.mcp.smartbear.com/mcp
+```
+
+[Webex Meetings(opens in new tab)](https://developer.webex.com/mcp/docs/meetings-mcp-server)
+
+AI-powered workflows for Webex meetings
+
+URL
+
+
+
+```
+https://mcp.webexapis.com/mcp/webex-meeting
+```
+
+[RocketReach(opens in new tab)](https://docs.rocketreach.co/reference/mcp)
+
+Verified work emails and phones from 700M+ contacts
+
+URL
+
+
+
+```
+https://mcp.rocketreach.co/mcp
+```
+
+[Sonos(opens in new tab)](https://support.sonos.com/article/control-your-sonos-system-with-ai-using-sonos-27mcp)
+
+Control your Sonos system
+
+URL
+
+
+
+```
+https://mcp.ws.sonos.com/mcp
 ```
 
 [Honeycomb(opens in new tab)](https://docs.honeycomb.io/troubleshoot/product-lifecycle/beta/mcp/)
@@ -3714,6 +3680,70 @@ URL
 https://mcp.honeycomb.io/mcp
 ```
 
+[CoinDesk(opens in new tab)](https://mcp.coindesk.com/)
+
+Access Live & Historical Crypto Data, Indices
+
+URL
+
+
+
+```
+https://mcp.coindesk.com/mcp
+```
+
+[Yardi Virtuoso(opens in new tab)](https://help.virtuoso.ai/en/articles/13679727-yardi-virtuoso-mcp-technical-documentation-guide)
+
+Real-time Yardi data & insights
+
+URL
+
+
+
+```
+https://mcp.virtuoso.ai/mcp
+```
+
+[AirOps(opens in new tab)](https://docs.airops.com/mcp)
+
+Craft content that wins AI search
+
+URL
+
+
+
+```
+https://app.airops.com/mcp
+```
+
+[Funnel(opens in new tab)](https://help.funnel.io/)
+
+Cross-channel marketing analytics across 600+ connectors
+
+[Kahoot!(opens in new tab)](https://support.kahoot.com/hc/en-us/articles/36770398743581-How-to-connect-ChatGPT-Claude-and-other-AI-Assistants-to-Kahoot-using-the-MCP-Server)
+
+Create kahoots instantly
+
+URL
+
+
+
+```
+https://mcp.kahoot.it/mcp
+```
+
+[Lawve AI(opens in new tab)](https://lawve.ai/en/learn/mcp-setup)
+
+Discover expert-written skills for legal work
+
+URL
+
+
+
+```
+https://mcp.lawve.ai/mcp
+```
+
 [Webull(opens in new tab)](https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/)
 
 Your Global Multi-Asset Trading & Analysis Powerhouse
@@ -3724,42 +3754,6 @@ URL
 
 ```
 https://api.webull.com/mcp
-```
-
-[Common Room(opens in new tab)](https://www.commonroom.io/docs/using-common-room/common-room-for-claude-connector-and-plugin/)
-
-Your GTM Copilot
-
-URL
-
-
-
-```
-https://mcp.commonroom.io/mcp
-```
-
-[LunarCrush(opens in new tab)](https://lunarcrush.com/developers/api/ai)
-
-Add real-time social media data to your searches
-
-URL
-
-
-
-```
-https://lunarcrush.ai/mcp
-```
-
-[Malwarebytes(opens in new tab)](https://help.malwarebytes.com/hc/en-us/articles/47985341083675-Using-Malwarebytes-in-Claude)
-
-Check links, phones, and emails for scams
-
-URL
-
-
-
-```
-https://scamguard.malwarebytes.com/claude/mcp
 ```
 
 [Coupler.io(opens in new tab)](https://help.coupler.io/article/592-coupler-local-mcp-server)
@@ -3774,16 +3768,16 @@ URL
 https://mcp.coupler.io/mcp/
 ```
 
-[Gem(opens in new tab)](https://help.gem.com/databases/gem-help-center/getting-started-with-gemcp)
+[Harvest(opens in new tab)](https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP)
 
-Access, analyze, and manage your Gem data in Claude
+Track time and review projects, budgets and invoices in Harvest without leaving Claude.
 
 URL
 
 
 
 ```
-https://mcp.gem.com/mcp
+https://api.harvestapp.com/mcp
 ```
 
 [Ticketmaster(opens in new tab)](https://developer.ticketmaster.com/support/using-the-ticketmaster-partner-mcp/)
@@ -3798,20 +3792,64 @@ URL
 https://partner-mcp.ticketmaster.com/mcp
 ```
 
-[Coralogix(opens in new tab)](https://coralogix.com/docs/user-guides/mcp-server/overview/)
+[Inkbox(opens in new tab)](https://inkbox.ai/docs)
 
-Explore and debug your Coralogix observability data
-
-[O’Reilly(opens in new tab)](https://learning.oreilly.com/apidocs/mcp/content/)
-
-Discover O'Reilly's expert learning content
+Email, SMS, iMessage, and WhatsApp for AI agents
 
 URL
 
 
 
 ```
-https://api.oreilly.com/api/content-discovery/v1/mcp/
+https://inkbox.ai/mcp/anthropic
+```
+
+[Within(opens in new tab)](https://developers.within.ai/)
+
+Explore your org's processes
+
+URL
+
+
+
+```
+https://api.within.ai/mcp
+```
+
+[Malwarebytes(opens in new tab)](https://help.malwarebytes.com/hc/en-us/articles/47985341083675-Using-Malwarebytes-in-Claude)
+
+Check links, phones, and emails for scams
+
+URL
+
+
+
+```
+https://scamguard.malwarebytes.com/claude/mcp
+```
+
+[LunarCrush(opens in new tab)](https://lunarcrush.com/developers/api/ai)
+
+Add real-time social media data to your searches
+
+URL
+
+
+
+```
+https://lunarcrush.ai/mcp
+```
+
+[Common Room(opens in new tab)](https://www.commonroom.io/docs/using-common-room/common-room-for-claude-connector-and-plugin/)
+
+Your GTM Copilot
+
+URL
+
+
+
+```
+https://mcp.commonroom.io/mcp
 ```
 
 [Website Generator by B12(opens in new tab)](https://support.b12.io/en/connecting-an-ai-agent-to-b12s-mcp-server)
@@ -3826,90 +3864,6 @@ URL
 https://mcp.b12.io/mcp
 ```
 
-[Mem(opens in new tab)](https://docs.mem.ai/mcp/overview)
-
-The AI notebook for everything on your mind
-
-URL
-
-
-
-```
-https://mcp.mem.ai/mcp
-```
-
-[Cognito Forms(opens in new tab)](https://www.cognitoforms.com/support/1038/data-integration/mcp-connector)
-
-Create forms, analyze submissions, and download files
-
-URL
-
-
-
-```
-https://mcp.cognitoforms.com/mcp
-```
-
-[UserTesting(opens in new tab)](https://help.usertesting.com/hc/en-us/articles/38351574748573-Introducing-the-UserTesting-MCP-Open-beta)
-
-Real customer insight in your AI workflow.
-
-URL
-
-
-
-```
-https://ai.usertesting.com/mcp
-```
-
-[Inkbox(opens in new tab)](https://inkbox.ai/docs)
-
-Email, SMS, iMessage, and WhatsApp for AI agents
-
-URL
-
-
-
-```
-https://inkbox.ai/mcp/anthropic
-```
-
-[Oxford Economics(opens in new tab)](https://support.oxfordeconomics.com/support/solutions/articles/52000155517)
-
-Access Oxford Economics’ trusted economic analysis and data directly in Claude.
-
-URL
-
-
-
-```
-https://services.oxfordeconomics.com/mcp
-```
-
-[Kahoot!(opens in new tab)](https://support.kahoot.com/hc/en-us/articles/36770398743581-How-to-connect-ChatGPT-Claude-and-other-AI-Assistants-to-Kahoot-using-the-MCP-Server)
-
-Create kahoots instantly
-
-URL
-
-
-
-```
-https://mcp.kahoot.it/mcp
-```
-
-[Circleback(opens in new tab)](https://circleback.ai/docs/mcp)
-
-Search and access context from meetings
-
-URL
-
-
-
-```
-https://circleback.ai/api/mcp
-```
-
 [Crunchbase(opens in new tab)](https://data.crunchbase.com/docs/mcp-overview)
 
 Access reliable company data, market signals, and forward-looking predictions to research organizations, compare performance, uncover emerging trends, and make faster, more informed business decisions
@@ -3920,18 +3874,6 @@ URL
 
 ```
 https://mcp.crunchbase.com/
-```
-
-[Send(opens in new tab)](https://www.send.co/mcp/docs)
-
-Create HTML in Claude. Share it with Send.
-
-URL
-
-
-
-```
-https://www.send.co/mcp
 ```
 
 [beehiiv(opens in new tab)](https://developers.beehiiv.com/)
@@ -3946,6 +3888,18 @@ URL
 https://mcp.beehiiv.com/mcp
 ```
 
+[UserTesting(opens in new tab)](https://help.usertesting.com/hc/en-us/articles/38351574748573-Introducing-the-UserTesting-MCP-Open-beta)
+
+Real customer insight in your AI workflow.
+
+URL
+
+
+
+```
+https://ai.usertesting.com/mcp
+```
+
 [MyChatBot(opens in new tab)](https://connector.mychatbot.app/tools)
 
 Build and run an AI sales agent for your business
@@ -3956,90 +3910,6 @@ URL
 
 ```
 https://connector.mychatbot.app/mcp
-```
-
-[Magic Patterns(opens in new tab)](https://www.magicpatterns.com/docs/documentation/features/mcp-server/overview)
-
-Discuss and iterate on Magic Patterns designs
-
-URL
-
-
-
-```
-https://mcp.magicpatterns.com/mcp
-```
-
-[Harmonic(opens in new tab)](https://support.harmonic.ai/en/articles/12785899-harmonic-mcp-server-getting-started-guide)
-
-Discover, research, and enrich companies and people
-
-URL
-
-
-
-```
-https://mcp.api.harmonic.ai
-```
-
-[Intuit Credit Karma(opens in new tab)](https://support.creditkarma.com/s/article/Intuit-Credit-Karma-on-Claude-and-ChatGPT)
-
-Credit score factors & insights
-
-URL
-
-
-
-```
-https://anthropic.mcp.creditkarma.com/mcp
-```
-
-[Harvest(opens in new tab)](https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP)
-
-Track time and review projects, budgets and invoices in Harvest without leaving Claude.
-
-URL
-
-
-
-```
-https://api.harvestapp.com/mcp
-```
-
-[Moody's Credit MCP(opens in new tab)](https://www.moodys.com/web/en/us/genai/model-context-protocol.html)
-
-Risk insights, analytics, and decision intelligence
-
-URL
-
-
-
-```
-https://mcp.moodys.com/genai-ready-data/Credit/mcp
-```
-
-[TEXT TO QUANT(opens in new tab)](https://docs.texttoquant.com/api/mcp)
-
-Backtest trading strategies written in plain English on real market data, with graded, honesty flagged reports.
-
-URL
-
-
-
-```
-https://www.texttoquant.com/api/mcp
-```
-
-[CoinGecko(opens in new tab)](https://docs.coingecko.com/)
-
-Live crypto prices, charts, trends, and sector rankings, powered by CoinGecko.
-
-URL
-
-
-
-```
-https://mcp.coingecko.com/mcp
 ```
 
 [CircleCI(opens in new tab)](https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/)
@@ -4054,6 +3924,170 @@ URL
 https://mcp.circleci.com/v1/mcp
 ```
 
+[Mem(opens in new tab)](https://docs.mem.ai/mcp/overview)
+
+The AI notebook for everything on your mind
+
+URL
+
+
+
+```
+https://mcp.mem.ai/mcp
+```
+
+[Circleback(opens in new tab)](https://circleback.ai/docs/mcp)
+
+Search and access context from meetings
+
+URL
+
+
+
+```
+https://circleback.ai/api/mcp
+```
+
+[Oxford Economics(opens in new tab)](https://support.oxfordeconomics.com/support/solutions/articles/52000155517)
+
+Access Oxford Economics’ trusted economic analysis and data directly in Claude.
+
+URL
+
+
+
+```
+https://services.oxfordeconomics.com/mcp
+```
+
+[Cognito Forms(opens in new tab)](https://www.cognitoforms.com/support/1038/data-integration/mcp-connector)
+
+Create forms, analyze submissions, and download files
+
+URL
+
+
+
+```
+https://mcp.cognitoforms.com/mcp
+```
+
+[CoinGecko(opens in new tab)](https://docs.coingecko.com/)
+
+Live crypto prices, charts, trends, and sector rankings, powered by CoinGecko.
+
+URL
+
+
+
+```
+https://mcp.coingecko.com/mcp
+```
+
+[Coralogix(opens in new tab)](https://coralogix.com/docs/user-guides/mcp-server/overview/)
+
+Explore and debug your Coralogix observability data
+
+[BILL(opens in new tab)](https://developer.bill.com/docs/bill-mcp-server)
+
+Finance answers, where you are
+
+URL
+
+
+
+```
+https://gateway.prod.bill.com/ai-mcp-server/v1
+```
+
+[O’Reilly(opens in new tab)](https://learning.oreilly.com/apidocs/mcp/content/)
+
+Discover O'Reilly's expert learning content
+
+URL
+
+
+
+```
+https://api.oreilly.com/api/content-discovery/v1/mcp/
+```
+
+[Squarespace(opens in new tab)](https://developers.squarespace.com/mcp/overview)
+
+Find a domain name for your next idea, and run your Squarespace store's orders, products and customers, all from Claude.
+
+URL
+
+
+
+```
+https://mcp.squarespace.com/mcp
+```
+
+[Gem(opens in new tab)](https://help.gem.com/databases/gem-help-center/getting-started-with-gemcp)
+
+Access, analyze, and manage your Gem data in Claude
+
+URL
+
+
+
+```
+https://mcp.gem.com/mcp
+```
+
+[Send(opens in new tab)](https://www.send.co/mcp/docs)
+
+Create HTML in Claude. Share it with Send.
+
+URL
+
+
+
+```
+https://www.send.co/mcp
+```
+
+[Magic Patterns(opens in new tab)](https://www.magicpatterns.com/docs/documentation/features/mcp-server/overview)
+
+Discuss and iterate on Magic Patterns designs
+
+URL
+
+
+
+```
+https://mcp.magicpatterns.com/mcp
+```
+
+[Zoho Mail(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho Mail MCP Server lets AI assistants access and manage emails using natural language.
+
+[Intuit Credit Karma(opens in new tab)](https://support.creditkarma.com/s/article/Intuit-Credit-Karma-on-Claude-and-ChatGPT)
+
+Credit score factors & insights
+
+URL
+
+
+
+```
+https://anthropic.mcp.creditkarma.com/mcp
+```
+
+[TEXT TO QUANT(opens in new tab)](https://docs.texttoquant.com/api/mcp)
+
+Backtest trading strategies written in plain English on real market data, with graded, honesty flagged reports.
+
+URL
+
+
+
+```
+https://www.texttoquant.com/api/mcp
+```
+
 [Cortellis CMC Intelligence(opens in new tab)](https://api.clarivate.com/lifesciences/mcp-cmc/documentation)
 
 Trusted regulatory CMC insights, powered by Clarivate’s Cortellis CMC Intelligence.
@@ -4066,16 +4100,28 @@ URL
 https://api.clarivate.com/lifesciences/mcp-cmc/mcp
 ```
 
-[Monte Carlo(opens in new tab)](https://docs.getmontecarlo.com/docs/mcp-server)
+[Product Hunt(opens in new tab)](https://www.producthunt.com/mcp/install)
 
-Data & AI observability
+Explore over a decade of Product Hunt launches, compare tools using community reviews, and discover startups worth researching. Create and manage your own launches in Claude.
 
 URL
 
 
 
 ```
-https://mcp.getmontecarlo.com/mcp
+https://mcp.producthunt.com/mcp
+```
+
+[Eddie AI(opens in new tab)](https://www.heyeddie.ai/mcp)
+
+Turn hours of footage into a story you can share. Multicam? Synced. Separate audio? Handled. A-roll and B-roll? Logged. Everything else? Eddie's got your back.
+
+URL
+
+
+
+```
+https://mcp.heyeddie.ai/api/mcp
 ```
 
 [Eraser(opens in new tab)](https://docs.eraser.io/docs/mcp)
@@ -4088,6 +4134,18 @@ URL
 
 ```
 https://app.eraser.io/api/mcp
+```
+
+[Harmonic(opens in new tab)](https://support.harmonic.ai/en/articles/12785899-harmonic-mcp-server-getting-started-guide)
+
+Discover, research, and enrich companies and people
+
+URL
+
+
+
+```
+https://mcp.api.harmonic.ai
 ```
 
 [FullEnrich(opens in new tab)](https://docs.fullenrich.com/)
@@ -4114,16 +4172,16 @@ URL
 https://qbo-connector.meridian.pilot.com/mcp
 ```
 
-[S&P Global - Adaptive Retrieval(opens in new tab)](https://docs.kensho.com/adaptive-retrieval/overview)
+[Kit(opens in new tab)](https://help.kit.com/en/articles/14827557-how-to-connect-the-kit-mcp-to-your-ai-tools)
 
-Flexible data access for complex workflows
+Email marketing for creators. Analyze newsletter performance, draft and schedule emails, manage subscribers and tags, and build sequences.
 
 URL
 
 
 
 ```
-https://grounding.kensho.com/integrations/v2/mcp
+https://app.kit.com/mcp
 ```
 
 [Local Falcon(opens in new tab)](https://github.com/local-falcon/mcp)
@@ -4138,28 +4196,28 @@ URL
 https://mcp.localfalcon.com
 ```
 
-[Viator(opens in new tab)](https://docs.viator.com/partner-api/mcp/)
+[Monte Carlo(opens in new tab)](https://docs.getmontecarlo.com/docs/mcp-server)
 
-Book travel experiences around the world
-
-URL
-
-
-
-```
-https://exp-app-mcp.prod.ep.viator.com/mcp
-```
-
-[Brightdeck(opens in new tab)](https://github.com/brightdeck/mcp)
-
-Create presentations and slides, compatible with PowerPoint
+Data & AI observability
 
 URL
 
 
 
 ```
-https://api.brightdeck.ai/mcp
+https://mcp.getmontecarlo.com/mcp
+```
+
+[S&P Global - Adaptive Retrieval(opens in new tab)](https://docs.kensho.com/adaptive-retrieval/overview)
+
+Flexible data access for complex workflows
+
+URL
+
+
+
+```
+https://grounding.kensho.com/integrations/v2/mcp
 ```
 
 [MotherDuck(opens in new tab)](https://motherduck.com/docs/sql-reference/mcp/)
@@ -4174,164 +4232,16 @@ URL
 https://api.motherduck.com/mcp
 ```
 
-[BILL(opens in new tab)](https://developer.bill.com/docs/bill-mcp-server)
+[Moody's Credit MCP(opens in new tab)](https://www.moodys.com/web/en/us/genai/model-context-protocol.html)
 
-Finance answers, where you are
-
-URL
-
-
-
-```
-https://gateway.prod.bill.com/ai-mcp-server/v1
-```
-
-[Kit(opens in new tab)](https://help.kit.com/en/articles/14827557-how-to-connect-the-kit-mcp-to-your-ai-tools)
-
-Search, analyze, draft, and manage your email marketing
+Risk insights, analytics, and decision intelligence
 
 URL
 
 
 
 ```
-https://app.kit.com/mcp
-```
-
-[StubHub(opens in new tab)](https://support.stubhub.com/articles/61000310240-using-stubhub-in-chatgpt-and-claude)
-
-Find tickets on the World's Largest Ticket Marketplace
-
-URL
-
-
-
-```
-https://open-ai-app.stubhub.net/mcp
-```
-
-[Tropic(opens in new tab)](https://help.tropicapp.io/hc/en-us/articles/45502083594267-Using-Model-Context-Protocol-MCP-with-Tropic)
-
-Save money on Software + AI contracts
-
-URL
-
-
-
-```
-https://app.tropicapp.io/mcp
-```
-
-[Product Hunt(opens in new tab)](https://www.producthunt.com/mcp/install)
-
-Explore over a decade of Product Hunt launches, compare tools using community reviews, and discover startups worth researching. Create and manage your own launches in Claude.
-
-URL
-
-
-
-```
-https://mcp.producthunt.com/mcp
-```
-
-[Fiscal.ai(opens in new tab)](https://docs.fiscal.ai/docs/guides/mcp-integration)
-
-Clean Public Equity Fundamental Data
-
-URL
-
-
-
-```
-https://api.fiscal.ai/mcp/sse
-```
-
-[Conductor(opens in new tab)](https://www.conductor.com/docs/mcp/what-is-mcp/)
-
-Analyze your brand presence and sentiment in AI
-
-URL
-
-
-
-```
-https://mcp-universal.conductor.com/mcp/v3
-```
-
-[Fyxer(opens in new tab)](https://support.fyxer.com/article/fyxer-mcp)
-
-Search your inbox, and draft replies in your voice
-
-URL
-
-
-
-```
-https://app.fyxer.com/mcp
-```
-
-[Guidepoint(opens in new tab)](https://clapi-developer.guidepoint.io/mcp/docs)
-
-Real-time access to trusted expert knowledge
-
-URL
-
-
-
-```
-https://clapi.guidepoint.io/mcp-server/v1/mcp
-```
-
-[Squarespace(opens in new tab)](https://developers.squarespace.com/mcp/overview)
-
-Find a domain name for your next idea, and run your Squarespace store's orders, products and customers, all from Claude.
-
-URL
-
-
-
-```
-https://mcp.squarespace.com/mcp
-```
-
-[Clerk(opens in new tab)](https://clerk.com/docs/guides/ai/mcp/clerk-mcp-server)
-
-Add authentication, organizations, and billing
-
-URL
-
-
-
-```
-https://mcp.clerk.com/mcp
-```
-
-[Adspirer Search Ads(opens in new tab)](https://www.adspirer.com/docs/introduction)
-
-PPC and paid search agent for Google Ads and Microsoft Advertising (Bing Ads) — does competitor ads research, plans, launches, and autonomously runs your search advertising campaigns.
-
-URL
-
-
-
-```
-https://mcp.adspirer.com/search-ads
-```
-
-[NetDocuments(opens in new tab)](https://support.netdocuments.com/)
-
-Securely access your documents in NetDocuments
-
-[Splice(opens in new tab)](https://support.splice.com/en/articles/14442749-getting-started-with-the-splice-mcp-server-beta)
-
-Search Splice's sounds catalog, build stacks & more!
-
-URL
-
-
-
-```
-https://mcp.splice.com/mcp
+https://mcp.moodys.com/genai-ready-data/Credit/mcp
 ```
 
 [Pitch(opens in new tab)](https://help.pitch.com/en/articles/16849368-pitch-s-mcp)
@@ -4346,52 +4256,88 @@ URL
 https://mcp.pitch.com/mcp
 ```
 
-[PocketSmith Complete Access(opens in new tab)](https://developers.pocketsmith.com/docs/pocketsmith-mcp-server)
+[Clerk(opens in new tab)](https://clerk.com/docs/guides/ai/mcp/clerk-mcp-server)
 
-Search and categorise transactions, track your budgets and analyse spending trends, forecast your net worth and monitor your cashflow! Work with your live PocketSmith data in plain language.
-
-URL
-
-
-
-```
-https://mcp.pocketsmith.com/mcp
-```
-
-[Jotform App Builder(opens in new tab)](https://www.jotform.com/developers/mcp/?tab=mcp-app)
-
-Build and manage no-code apps with AI. Create CRM apps, event apps, school apps, and internal tools. Customize layouts, automate workflows, and publish and share apps.
+Add authentication, organizations, and billing
 
 URL
 
 
 
 ```
-https://mcp.jotform.com/mcp-jotform-apps-v1
+https://mcp.clerk.com/mcp
 ```
 
-[Shutterstock(opens in new tab)](https://www.shutterstock.com/help/en/collections/11599862-creative-tools)
+[Brightdeck(opens in new tab)](https://github.com/brightdeck/mcp)
 
-Spark ideas with Shutterstock
+Create presentations and slides, compatible with PowerPoint
 
 URL
 
 
 
 ```
-https://www.shutterstock.com/cciq/mcp
+https://api.brightdeck.ai/mcp
 ```
 
-[BlackRock Advisor Center(opens in new tab)](https://www.blackrock.com/)
+[Viator(opens in new tab)](https://docs.viator.com/partner-api/mcp/)
 
-Build, analyze, and compare portfolios for advisors
+Book travel experiences around the world
 
 URL
 
 
 
 ```
-https://ac360-mcp.blackrock.com/mcp
+https://exp-app-mcp.prod.ep.viator.com/mcp
+```
+
+[Shortcut(opens in new tab)](https://www.shortcut.com/help/integrations/mcp-server/)
+
+Manage Stories, Epics, Docs, and Workflows in Shortcut
+
+URL
+
+
+
+```
+https://mcp.shortcut.com/mcp
+```
+
+[Adspirer Search Ads(opens in new tab)](https://www.adspirer.com/docs/introduction)
+
+PPC and paid search agent for Google Ads and Microsoft Advertising (Bing Ads) — does competitor ads research, plans, launches, and autonomously runs your search advertising campaigns.
+
+URL
+
+
+
+```
+https://mcp.adspirer.com/search-ads
+```
+
+[Fyxer(opens in new tab)](https://support.fyxer.com/article/fyxer-mcp)
+
+Search your inbox, and draft replies in your voice
+
+URL
+
+
+
+```
+https://app.fyxer.com/mcp
+```
+
+[Conductor(opens in new tab)](https://www.conductor.com/docs/mcp/what-is-mcp/)
+
+Analyze your brand presence and sentiment in AI
+
+URL
+
+
+
+```
+https://mcp-universal.conductor.com/mcp/v3
 ```
 
 [Menti(opens in new tab)](https://help.mentimeter.com/en/articles/16306981-how-to-connect-chatgpt-or-claude-to-mentimeter)
@@ -4406,68 +4352,128 @@ URL
 https://ai.mentimeter.com/api/mcp
 ```
 
-[Chronograph(opens in new tab)](https://lp-help.chronograph.pe/article/735-chronograph-mcp)
+[Tropic(opens in new tab)](https://help.tropicapp.io/hc/en-us/articles/45502083594267-Using-Model-Context-Protocol-MCP-with-Tropic)
 
-Interact with your Chronograph data directly in Claude
-
-URL
-
-
-
-```
-https://ai.chronograph.pe/mcp
-```
-
-[Canary Data(opens in new tab)](https://api.canary-data.com/mcp/documentation/)
-
-Perform world-class investment analysis
+Save money on Software + AI contracts
 
 URL
 
 
 
 ```
-https://api.canary-data.com/mcp
+https://app.tropicapp.io/mcp
 ```
 
-[PDF.net(opens in new tab)](https://help.pdf.net/article/29-connect-pdf-net-to-your-chargpt-or-claude-mcp)
+[PocketSmith Complete Access(opens in new tab)](https://developers.pocketsmith.com/docs/pocketsmith-mcp-server)
 
-Generate and edit pdfs
+Search and categorise transactions, track your budgets and analyse spending trends, forecast your net worth and monitor your cashflow! Work with your live PocketSmith data in plain language.
 
 URL
 
 
 
 ```
-https://mcp.pdf.net/mcp
+https://mcp.pocketsmith.com/mcp
 ```
 
-[GLG(opens in new tab)](https://glg.com/how-we-help/myglg/mcp-docs)
+[Splice(opens in new tab)](https://support.splice.com/en/articles/14442749-getting-started-with-the-splice-mcp-server-beta)
 
-Expert intelligence, instantly in your workflow
+Search Splice's sounds catalog, build stacks & more!
 
 URL
 
 
 
 ```
-https://mcp.glgresearch.com/myglg/mcp
+https://mcp.splice.com/mcp
 ```
 
-[Brightflag(opens in new tab)](https://help.brightflag.com/en/articles/817989-connecting-to-brightflag-in-claude)
+[Fiscal.ai(opens in new tab)](https://docs.fiscal.ai/docs/guides/mcp-integration)
 
-Connect to Brightflag to interact with matter, vendor and spend data within Claude.
-
-[Aleph(opens in new tab)](https://getaleph.com/apps/mcp)
-
-Ask, analyze, act on FP&A data
+Clean Public Equity Fundamental Data
 
 URL
 
 
 
 ```
-https://mcp.getaleph.com/mcp
+https://api.fiscal.ai/mcp/sse
+```
+
+[StubHub(opens in new tab)](https://support.stubhub.com/articles/61000310240-using-stubhub-in-chatgpt-and-claude)
+
+Find tickets on the World's Largest Ticket Marketplace
+
+URL
+
+
+
+```
+https://open-ai-app.stubhub.net/mcp
+```
+
+[Guidepoint(opens in new tab)](https://clapi-developer.guidepoint.io/mcp/docs)
+
+Real-time access to trusted expert knowledge
+
+URL
+
+
+
+```
+https://clapi.guidepoint.io/mcp-server/v1/mcp
+```
+
+[Apify(opens in new tab)](https://docs.apify.com/platform/integrations/mcp)
+
+Extract data from any website with thousands of tools.
+
+URL
+
+
+
+```
+https://mcp.apify.com/?tools=search-actors,search-actors-widget,fetch-actor-details,fetch-actor-details-widget,search-apify-docs,fetch-apify-docs,get-actor-run,get-actor-run-list,get-actor-run-log,abort-actor-run,get-dataset,get-dataset-items,get-dataset-schema,get-dataset-list,get-key-value-store,get-key-value-store-keys,get-key-value-store-record,get-key-value-store-list,apify/rag-web-browser,apify/website-content-crawler,apify/screenshot-url,apify/web-fetch,report-problem&client=claude
+```
+
+[Shutterstock(opens in new tab)](https://www.shutterstock.com/help/en/collections/11599862-creative-tools)
+
+Spark ideas with Shutterstock
+
+URL
+
+
+
+```
+https://www.shutterstock.com/cciq/mcp
+```
+
+[Jotform App Builder(opens in new tab)](https://www.jotform.com/developers/mcp/?tab=mcp-app)
+
+Build and manage no-code apps with AI. Create CRM apps, event apps, school apps, and internal tools. Customize layouts, automate workflows, and publish and share apps.
+
+URL
+
+
+
+```
+https://mcp.jotform.com/mcp-jotform-apps-v1
+```
+
+[NetDocuments(opens in new tab)](https://support.netdocuments.com/)
+
+Securely access your documents in NetDocuments
+
+[WorkOS(opens in new tab)](https://workos.com/docs/mcp)
+
+Manage your WorkOS workspace from Claude
+
+URL
+
+
+
+```
+https://mcp.workos.com/mcp
 ```
 
 [OpenRush(opens in new tab)](https://www.openrush.com/docs)
@@ -4482,16 +4488,136 @@ URL
 https://api.openrush.com/mcp
 ```
 
-[WorkOS(opens in new tab)](https://workos.com/docs/mcp)
+[Sent(opens in new tab)](https://docs.sent.dm/)
 
-Manage your WorkOS workspace from Claude
+Send and manage customer messages across SMS, WhatsApp, and RCS. Build and manage production messaging agents and workflows.
 
 URL
 
 
 
 ```
-https://mcp.workos.com/mcp
+https://mcp.sent.dm/mcp
+```
+
+[BlackRock Advisor Center(opens in new tab)](https://www.blackrock.com/)
+
+Build, analyze, and compare portfolios for advisors
+
+URL
+
+
+
+```
+https://ac360-mcp.blackrock.com/mcp
+```
+
+[CoinMarketCap(opens in new tab)](https://pro.coinmarketcap.com/api/documentation/ai-agent-hub/mcp)
+
+Real-time crypto market and on-chain data analysis
+
+URL
+
+
+
+```
+https://mcp.coinmarketcap.com/mcp
+```
+
+[RingCentral Chat(opens in new tab)](https://mcp.labs.ringcentral.com/docs/servers/ringex-chat/)
+
+Stay on top of team communications and collaborate in RingCentral Team Chat directly within Claude.
+
+URL
+
+
+
+```
+https://mcp.labs.ringcentral.com/ringex/v1.1.0/team-chat
+```
+
+[GLG(opens in new tab)](https://glg.com/how-we-help/myglg/mcp-docs)
+
+Expert intelligence, instantly in your workflow
+
+URL
+
+
+
+```
+https://mcp.glgresearch.com/myglg/mcp
+```
+
+[Brandfetch(opens in new tab)](https://docs.brandfetch.com/mcp/overview)
+
+Make everything Claude creates on-brand
+
+URL
+
+
+
+```
+https://mcp.brandfetch.io/mcp
+```
+
+[mcp.betterstack.com(opens in new tab)](https://betterstack.com/docs/getting-started/integrations/mcp/)
+
+Better Stack plugin for Claude: observability for AI agents (logs, metrics, dashboards, uptime, incidents).
+
+URL
+
+
+
+```
+https://mcp.betterstack.com/
+```
+
+[PDF.net(opens in new tab)](https://help.pdf.net/article/29-connect-pdf-net-to-your-chargpt-or-claude-mcp)
+
+Generate and edit pdfs
+
+URL
+
+
+
+```
+https://mcp.pdf.net/mcp
+```
+
+[Chronograph(opens in new tab)](https://lp-help.chronograph.pe/article/735-chronograph-mcp)
+
+Interact with your Chronograph data directly in Claude
+
+URL
+
+
+
+```
+https://ai.chronograph.pe/mcp
+```
+
+[Maven Bio(opens in new tab)](https://mavenbio.com/mcp/docs)
+
+Biopharma catalysts, pipelines, trials, deals, and the citable primary sources behind them
+
+URL
+
+
+
+```
+https://mcp.mavenbio.com/
+```
+
+[Aleph(opens in new tab)](https://getaleph.com/apps/mcp)
+
+Ask, analyze, act on FP&A data
+
+URL
+
+
+
+```
+https://mcp.getaleph.com/mcp
 ```
 
 [Sumble(opens in new tab)](https://sumble.com/mcp)
@@ -4506,28 +4632,34 @@ URL
 https://mcp.sumble.com
 ```
 
-[SNOMED CT Terminology(opens in new tab)](https://github.com/IHTSDO/snowstorm-mcp-server)
+[Attention(opens in new tab)](https://docs.attention.com/mcp/overview)
 
-Search, validate, and expand SNOMED CT concepts, directly from SNOMED International
-
-URL
-
-
-
-```
-https://snowstorm-mcp.snomedtools.org/mcp
-```
-
-[CoinMarketCap(opens in new tab)](https://pro.coinmarketcap.com/api/documentation/ai-agent-hub/mcp)
-
-Real-time crypto market and on-chain data analysis
+Search, analyze, and act on client conversations
 
 URL
 
 
 
 ```
-https://mcp.coinmarketcap.com/mcp
+https://api.attention.tech/mcp
+```
+
+[Retool(opens in new tab)](https://docs.retool.com/build/apps/guides/create/mcp)
+
+Build production apps and manage Retool with AI agents
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.retool.com/build/apps/guides/create/mcp)
+
+[Canary Data(opens in new tab)](https://api.canary-data.com/mcp/documentation/)
+
+Perform world-class investment analysis
+
+URL
+
+
+
+```
+https://api.canary-data.com/mcp
 ```
 
 [Sourcegraph(opens in new tab)](https://sourcegraph.com/docs/api/mcp#sourcegraph-mcp-server)
@@ -4548,28 +4680,82 @@ URL
 https://mcp.briskteaching.com/mcp
 ```
 
-[Brandfetch(opens in new tab)](https://docs.brandfetch.com/mcp/overview)
+[Candid(opens in new tab)](../../14-Connectors/using-the-candid-connector-in-claude.md)
 
-Make everything Claude creates on-brand
-
-URL
-
-
-
-```
-https://mcp.brandfetch.io/mcp
-```
-
-[Enterpret(opens in new tab)](https://helpcenter.enterpret.com/en/articles/12665166-wisdom-mcp-server)
-
-Get answers from unified feedback of your customers.
+Research nonprofits and funders using Candid's data
 
 URL
 
 
 
 ```
-https://wisdom-api.enterpret.com/server/mcp
+https://mcp.candid.org/mcp
+```
+
+[Webex for Claude(opens in new tab)](https://developer.webex.com/mcp/docs/webex-suite-mcp-server)
+
+Access your Webex meetings, messaging, and Vidcast content securely in Claude.
+
+URL
+
+
+
+```
+https://mcp.webexapis.com/mcp/webex-suite
+```
+
+[Tines(opens in new tab)](https://www.tines.com/docs/actions/templates/mcp-server/)
+
+Securely deploy servers in a matter of seconds in Tines
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://www.tines.com/docs/actions/templates/mcp-server/)
+
+[Autosheet(opens in new tab)](https://github.com/run-autosheet/autosheet-mcp)
+
+Agent for Google Sheets work
+
+URL
+
+
+
+```
+https://mcp.autosheet.com/mcp
+```
+
+[Rillet(opens in new tab)](https://docs.api.rillet.com/docs/mcp)
+
+Query your live GL and financials in plain English
+
+URL
+
+
+
+```
+https://api.rillet.com/mcp
+```
+
+[SNOMED CT Terminology(opens in new tab)](https://github.com/IHTSDO/snowstorm-mcp-server)
+
+Search, validate, and expand SNOMED CT concepts, directly from SNOMED International
+
+URL
+
+
+
+```
+https://snowstorm-mcp.snomedtools.org/mcp
+```
+
+[Reclaim.ai(opens in new tab)](https://help.reclaim.ai/en/articles/15265289-reclaim-2-0-claude-integration?_gl=1*vujerb*_gcl_au*MTQxMzUxODQ3My4xNzc0MzU3NTM4LjE1OTUwMjU3NDcuMTc3OTgzNjU2MC4xNzc5ODM2NTc0)
+
+Advanced scheduling for personal and work calendars
+
+URL
+
+
+
+```
+https://mcp.reclaim.ai
 ```
 
 [Vanguard Advisor Tools(opens in new tab)](https://advisors.vanguard.com/docs/vanguard-advisor-tools-mcp)
@@ -4596,172 +4782,16 @@ URL
 https://mcp.ibisworld.com
 ```
 
-[Attention(opens in new tab)](https://docs.attention.com/mcp/overview)
+[Enterpret(opens in new tab)](https://helpcenter.enterpret.com/en/articles/12665166-wisdom-mcp-server)
 
-Search, analyze, and act on client conversations
-
-URL
-
-
-
-```
-https://api.attention.tech/mcp
-```
-
-[Maven Bio(opens in new tab)](https://mavenbio.com/mcp/docs)
-
-Biopharma catalysts, pipelines, trials, deals, and the citable primary sources behind them
+Get answers from unified feedback of your customers.
 
 URL
 
 
 
 ```
-https://mcp.mavenbio.com/
-```
-
-[Candid(opens in new tab)](../../14-Connectors/using-the-candid-connector-in-claude.md)
-
-Research nonprofits and funders using Candid's data
-
-URL
-
-
-
-```
-https://mcp.candid.org/mcp
-```
-
-[Files.com(opens in new tab)](https://developers.files.com/python-mcp/)
-
-The Secure File Orchestration Platform
-
-URL
-
-
-
-```
-https://app.files.com/api/ai/mcp/v1
-```
-
-[Cardboard(opens in new tab)](https://docs.cardboard.ai/mcp/claude)
-
-Edit videos in minutes: upload clips, cut, add titles, preview and export in chat
-
-URL
-
-
-
-```
-https://mcp.cardboard.ai/claude
-```
-
-[Autosheet(opens in new tab)](https://github.com/run-autosheet/autosheet-mcp)
-
-Agent for Google Sheets work
-
-URL
-
-
-
-```
-https://mcp.autosheet.com/mcp
-```
-
-[Sent(opens in new tab)](https://docs.sent.dm/)
-
-Send and manage customer messages across SMS, WhatsApp, and RCS. Build and manage production messaging agents and workflows.
-
-URL
-
-
-
-```
-https://mcp.sent.dm/mcp
-```
-
-[Reclaim.ai(opens in new tab)](https://help.reclaim.ai/en/articles/15265289-reclaim-2-0-claude-integration?_gl=1*vujerb*_gcl_au*MTQxMzUxODQ3My4xNzc0MzU3NTM4LjE1OTUwMjU3NDcuMTc3OTgzNjU2MC4xNzc5ODM2NTc0)
-
-Advanced scheduling for personal and work calendars
-
-URL
-
-
-
-```
-https://mcp.reclaim.ai
-```
-
-[Retool(opens in new tab)](https://docs.retool.com/build/apps/guides/create/mcp)
-
-Build production apps and manage Retool with AI agents
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.retool.com/build/apps/guides/create/mcp)
-
-[RingCentral Chat(opens in new tab)](https://mcp.labs.ringcentral.com/docs/servers/ringex-chat/)
-
-Stay on top of team communications and collaborate in RingCentral Team Chat directly within Claude.
-
-URL
-
-
-
-```
-https://mcp.labs.ringcentral.com/ringex/v1.1.0/team-chat
-```
-
-[Rillet(opens in new tab)](https://docs.api.rillet.com/docs/mcp)
-
-Query your live GL and financials in plain English
-
-URL
-
-
-
-```
-https://api.rillet.com/mcp
-```
-
-[Eddie AI(opens in new tab)](https://www.heyeddie.ai/mcp)
-
-Edit video from your footage and transcripts
-
-URL
-
-
-
-```
-https://mcp.heyeddie.ai/api/mcp
-```
-
-[Tines(opens in new tab)](https://www.tines.com/docs/actions/templates/mcp-server/)
-
-Securely deploy servers in a matter of seconds in Tines
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://www.tines.com/docs/actions/templates/mcp-server/)
-
-[DataHub(opens in new tab)](https://docs.datahub.com/docs/features/feature-guides/mcp)
-
-Connect AI agents to enterprise data & context
-
-URL
-
-
-
-```
-https://mcp.datahub.com/mcp
-```
-
-[Webex for Claude(opens in new tab)](https://developer.webex.com/mcp/docs/webex-suite-mcp-server)
-
-Access your Webex meetings, messaging, and Vidcast content securely in Claude.
-
-URL
-
-
-
-```
-https://mcp.webexapis.com/mcp/webex-suite
+https://wisdom-api.enterpret.com/server/mcp
 ```
 
 [Rootly(opens in new tab)](https://docs.rootly.com/integrations/mcp-server)
@@ -4776,66 +4806,6 @@ URL
 https://mcp.rootly.com/mcp
 ```
 
-[Flourish(opens in new tab)](https://helpcenter.flourish.studio/hc/en-us/articles/16487012057999-Flourish-MCP-connector-an-intro)
-
-Turn data into interactive charts you can edit
-
-URL
-
-
-
-```
-https://app.flourish.studio/mcp
-```
-
-[Hive(opens in new tab)](https://help.hive.com/en/articles/17759557-use-hive-in-claude-with-the-hive-connector)
-
-Manage projects, tasks, approvals, resources, and customer work in Hive.
-
-URL
-
-
-
-```
-https://hive-mind.hive.com/mcp
-```
-
-[Rippit(opens in new tab)](https://docs.rippit.com/overview)
-
-Load, store and run bulk AI analysis on large datasets, with every row read.
-
-URL
-
-
-
-```
-https://mcp.rippit.com/mcp
-```
-
-[mcp.betterstack.com(opens in new tab)](https://betterstack.com/docs/getting-started/integrations/mcp/)
-
-Better Stack plugin for Claude: observability for AI agents (logs, metrics, dashboards, uptime, incidents).
-
-URL
-
-
-
-```
-https://mcp.betterstack.com/
-```
-
-[DevRev(opens in new tab)](https://support.devrev.ai/en-US/devrev/article/ART-21859-remote-mcp-server)
-
-Search and update your company's knowledge graph
-
-URL
-
-
-
-```
-https://api.devrev.ai/mcp/v1
-```
-
 [Payhawk(opens in new tab)](https://payhawk.document360.io/shared/e45b12e2-b7c8-415f-8f35-7ceac1ab092e)
 
 Ask and act on company spend: cards, invoices, travel
@@ -4846,6 +4816,42 @@ URL
 
 ```
 https://mcp.payhawk.com/mcp
+```
+
+[Statsig(opens in new tab)](https://docs.statsig.com/integrations/mcp/claude-connector)
+
+Explore experiments, inspect feature flags, and manage Statsig project configuration from Claude.
+
+URL
+
+
+
+```
+https://api.statsig.com/v3/mcp
+```
+
+[Windsor.ai for Paid Media(opens in new tab)](https://windsor.ai/how-to-use-windsor-ai-for-paid-media/)
+
+Create and manage Google Ads and Meta Ads (Facebook) campaigns, find wasted spend, manage TikTok, LinkedIn, Microsoft (Bing) and Amazon Ads, and report on all your PPC and paid social advertising.
+
+URL
+
+
+
+```
+https://mcp.windsor.ai/paid_media
+```
+
+[DataHub(opens in new tab)](https://docs.datahub.com/docs/features/feature-guides/mcp)
+
+Connect AI agents to enterprise data & context
+
+URL
+
+
+
+```
+https://mcp.datahub.com/mcp
 ```
 
 [Seamless(opens in new tab)](https://docs.seamless.ai/mcp-docs)
@@ -4860,28 +4866,70 @@ URL
 https://mcp.seamless.ai/mcp
 ```
 
-[MT Newswires(opens in new tab)](https://www.mtnewswires.com/mcp-server)
+[BrowserStack(opens in new tab)](https://www.browserstack.com/test-platform/mcp)
 
-Trusted real-time global financial news provider
-
-URL
-
-
-
-```
-https://mcp.mtnewswires.com/mcp
-```
-
-[Tomorrow.io Weather MCP App(opens in new tab)](https://docs.tomorrow.io/reference/mcp-app)
-
-Interactive weather, air quality, pollen, and wildfire-risk widgets powered by Tomorrow.io — live forecasts and conditions for any location, right inside Claude
+Plan, run, debug, and fix tests across web and mobile
 
 URL
 
 
 
 ```
-https://api.tomorrow.io/v4/weather-intelligence/mcp
+https://mcp.browserstack.com/mcp
+```
+
+[Flourish(opens in new tab)](https://helpcenter.flourish.studio/hc/en-us/articles/16487012057999-Flourish-MCP-connector-an-intro)
+
+Turn data into interactive charts you can edit
+
+URL
+
+
+
+```
+https://app.flourish.studio/mcp
+```
+
+[Benchling(opens in new tab)](https://help.benchling.com/hc/en-us/articles/40342713479437-Benchling-MCP)
+
+Access Benchling's scientific AI for research in Claude
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://help.benchling.com/hc/en-us/articles/40342713479437-Benchling-MCP)
+
+[SignNow(opens in new tab)](https://docs.signnow.com/docs/signnow/mcp-server)
+
+Automate eSignature workflows directly from Claude
+
+URL
+
+
+
+```
+https://mcp-server.signnow.com/mcp
+```
+
+[DevRev(opens in new tab)](https://support.devrev.ai/en-US/devrev/article/ART-21859-remote-mcp-server)
+
+Search and update your company's knowledge graph
+
+URL
+
+
+
+```
+https://api.devrev.ai/mcp/v1
+```
+
+[VideoDB(opens in new tab)](https://docs.videodb.io/pages/mcp)
+
+Watch, search and edit videos with Claude. Find moments by what’s said or shown, then turn them into shareable clips.
+
+URL
+
+
+
+```
+https://mcp.videodb.io/mcp
 ```
 
 [ThoughtSpot Spotter(opens in new tab)](https://developers.thoughtspot.com/docs/mcp-integration#_add_mcp_server_to_the_mcp_clients_config)
@@ -4896,34 +4944,28 @@ URL
 https://agent.thoughtspot.app/mcp?api-version=latest
 ```
 
-[SignNow(opens in new tab)](https://docs.signnow.com/docs/signnow/mcp-server)
+[MT Newswires(opens in new tab)](https://www.mtnewswires.com/mcp-server)
 
-Automate eSignature workflows directly from Claude
-
-URL
-
-
-
-```
-https://mcp-server.signnow.com/mcp
-```
-
-[Benchling(opens in new tab)](https://help.benchling.com/hc/en-us/articles/40342713479437-Benchling-MCP)
-
-Access Benchling's scientific AI for research in Claude
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://help.benchling.com/hc/en-us/articles/40342713479437-Benchling-MCP)
-
-[idealista(opens in new tab)](https://idealista.github.io/mcp-app-docs/claude/)
-
-Find properties to buy or rent
+Trusted real-time global financial news provider
 
 URL
 
 
 
 ```
-https://mcp-app.idealista.com/claude/v1/mcp
+https://mcp.mtnewswires.com/mcp
+```
+
+[LetsFG \| Book the best flights or hotels(opens in new tab)](https://letsfg.co/en#faq)
+
+Don't book before checking here: same hotels often 20% cheaper, every airline in the world, real trip costs. Then we book it for you.
+
+URL
+
+
+
+```
+https://letsfg.co/mcp
 ```
 
 [Jotform Sign(opens in new tab)](https://www.jotform.com/developers/mcp/?tab=mcp-app)
@@ -4938,6 +4980,60 @@ URL
 https://mcp.jotform.com/mcp-sign-v1
 ```
 
+[YouTrack(opens in new tab)](https://www.jetbrains.com/help/youtrack/cloud/model-context-protocol-server.html)
+
+Plan and track work in YouTrack
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://www.jetbrains.com/help/youtrack/cloud/model-context-protocol-server.html)
+
+[idealista(opens in new tab)](https://idealista.github.io/mcp-app-docs/claude/)
+
+Find properties to buy or rent
+
+URL
+
+
+
+```
+https://mcp-app.idealista.com/claude/v1/mcp
+```
+
+[docsend.com(opens in new tab)](https://help.dropbox.com/integrations/connect-docsend-mcp-server)
+
+Manage data rooms, track engagement, and move deals forward with DocSend in Claude
+
+URL
+
+
+
+```
+https://docsend.com/mcp
+```
+
+[Tomorrow.io Weather MCP App(opens in new tab)](https://docs.tomorrow.io/reference/mcp-app)
+
+Interactive weather, air quality, pollen, and wildfire-risk widgets powered by Tomorrow.io — live forecasts and conditions for any location, right inside Claude
+
+URL
+
+
+
+```
+https://api.tomorrow.io/v4/weather-intelligence/mcp
+```
+
+[Quizlet(opens in new tab)](https://help.quizlet.com/hc/en-us/articles/49258738112525-Create-flashcard-sets-directly-in-Claude)
+
+Flashcards, instantly
+
+URL
+
+
+
+```
+https://api.quizlet.com/v4/partner/v1/claude/mcp
+```
+
 [Macaly Cloud(opens in new tab)](https://www.macaly.com/docs/en/integrations/macaly-cloud)
 
 Claude writes the code, Macaly runs it - a git repo, cloud sandbox, database, live preview and production hosting for the apps you build in chat.
@@ -4950,16 +5046,60 @@ URL
 https://www.macaly.com/api/cloud/claude/mcp
 ```
 
-[BrowserStack(opens in new tab)](https://www.browserstack.com/test-platform/mcp)
+[etoro(opens in new tab)](https://mcp.etoro.app/claude)
 
-Plan, run, debug, and fix tests across web and mobile
+etoro. Where Our Collective Intelligence Meets Your Claude
 
 URL
 
 
 
 ```
-https://mcp.browserstack.com/mcp
+https://mcp-readonly.public-api.etoro.com/
+```
+
+[AfterShip Channels for TikTok Shop(opens in new tab)](https://www.aftership.com/docs/channels-mcp/what-is-mcp)
+
+List, sync & grow your TikTok Shop business
+
+URL
+
+
+
+```
+https://mcp.aftership.com/channels
+```
+
+[Brightflag(opens in new tab)](https://help.brightflag.com/en/articles/817989-connecting-to-brightflag-in-claude)
+
+Connect to Brightflag to interact with matter, vendor and spend data within Claude.
+
+[Files.com(opens in new tab)](https://developers.files.com/python-mcp/)
+
+The Secure File Orchestration Platform
+
+URL
+
+
+
+```
+https://app.files.com/api/ai/mcp/v1
+```
+
+[Sprinto MCP(opens in new tab)](https://docs.sprinto.com/sprinto-ai/sprinto-mcp)
+
+Manage trust workflows
+
+[Mapbox(opens in new tab)](https://docs.mapbox.com/location-ai/mcp-servers/mcp-server/)
+
+Live Mapbox geocoding, place search, routing, isochrones and interactive maps.
+
+URL
+
+
+
+```
+https://mcp.mapbox.com/mcp
 ```
 
 [Ticket Tailor(opens in new tab)](https://help.tickettailor.com/en/articles/11892797-how-to-connect-ticket-tailor-to-your-favourite-ai-agent)
@@ -4972,6 +5112,18 @@ URL
 
 ```
 https://mcp.tickettailor.ai/mcp
+```
+
+[Padlet(opens in new tab)](https://padlet.help/l/en/article/pofbiabhv1-mcp-server)
+
+Create and manage padlets
+
+URL
+
+
+
+```
+https://mcp.padlet.com/
 ```
 
 [Trellis(opens in new tab)](https://support.trellis.law/)
@@ -4998,94 +5150,20 @@ URL
 https://ai-inc-developer.intuit.com/v1/mcp
 ```
 
-[Unwrap(opens in new tab)](https://docs.unwrap.ai/articles/6412771011-unwrap-mcp)
+[Celigo(opens in new tab)](https://developer.celigo.com/mcp)
 
-Search and analyze customer feedback
+Build and manage automations across hundreds of apps
 
-URL
+[Juro contracts(opens in new tab)](https://intercom.help/juro/en/articles/15956673-claude-mcp)
 
-
-
-```
-https://nlp.api.production.unwrap.ai/mcp
-```
-
-[LetsFG \| Book the best flights or hotels(opens in new tab)](https://letsfg.co/en#faq)
-
-Don't book before checking here: same hotels often 20% cheaper, every airline in the world, real trip costs. Then we book it for you.
+Query & work with contracts effortlessly throughout the lifecycle to agree contracts faster.
 
 URL
 
 
 
 ```
-https://letsfg.co/mcp
-```
-
-[AfterShip Channels for TikTok Shop(opens in new tab)](https://www.aftership.com/docs/channels-mcp/what-is-mcp)
-
-List, sync & grow your TikTok Shop business
-
-URL
-
-
-
-```
-https://mcp.aftership.com/channels
-```
-
-[Port IO(opens in new tab)](https://docs.port.io/ai-interfaces/port-mcp-server/overview-and-installation)
-
-Search your context lake and safely run actions
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.port.io/ai-interfaces/port-mcp-server/overview-and-installation/?mcp-setup=claude&region=eu#installing-port-mcp)
-
-[Etherscan(opens in new tab)](https://docs.etherscan.io/)
-
-Explore wallets, tokens, transactions, contracts, logs, blocks, and gas across 60+ EVM chains with Etherscan
-
-URL
-
-
-
-```
-https://mcp-keyless.etherscan.io/mcp
-```
-
-[Alma(opens in new tab)](https://alma.food/mcp)
-
-Your nutrition data, inside every Claude conversation.
-
-URL
-
-
-
-```
-https://mcp.alma.food
-```
-
-[Botify MCP(opens in new tab)](https://agents.botify.com/)
-
-AI search visibility, from insight to action
-
-URL
-
-
-
-```
-https://mcp.botify.com/
-```
-
-[Pinegap(opens in new tab)](https://www.pinegap.ai/docs/mcp)
-
-AI-powered Equity Research Platform
-
-URL
-
-
-
-```
-https://mcp.pinegap.ai/
+https://integrations.app.juro.com/mcp
 ```
 
 [Yardi Matrix(opens in new tab)](https://help.virtuoso.ai/en/articles/14894191-yardi-matrix-mcp-technical-documentation-guide)
@@ -5112,42 +5190,6 @@ URL
 https://felt.com/mcp
 ```
 
-[Morning Consult(opens in new tab)](https://morningconsult.com/articles/how-the-morning-consult-ai-connector-mcp-works)
-
-Global market intelligence: brands, economy & politics
-
-URL
-
-
-
-```
-https://api.morningconsult.com/mcp
-```
-
-[Demographic and Health Surveys(opens in new tab)](https://api.dhsprogram.com/#/mcp-overview.html)
-
-Data from The Demographic and Health Surveys Program
-
-URL
-
-
-
-```
-https://api.dhsprogram.com/mcp
-```
-
-[Padlet(opens in new tab)](https://padlet.help/l/en/article/pofbiabhv1-mcp-server)
-
-Create and manage padlets
-
-URL
-
-
-
-```
-https://mcp.padlet.com/
-```
-
 [Fastmail(opens in new tab)](https://www.fastmail.help/hc/en-us/articles/15869557281295-Connecting-AI-tools-via-Fastmail-s-MCP-server)
 
 An MCP server for Fastmail customers and accounts
@@ -5158,100 +5200,6 @@ URL
 
 ```
 https://api.fastmail.com/mcp
-```
-
-[YouTrack(opens in new tab)](https://www.jetbrains.com/help/youtrack/cloud/model-context-protocol-server.html)
-
-Plan and track work in YouTrack
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://www.jetbrains.com/help/youtrack/cloud/model-context-protocol-server.html)
-
-[Juro contracts(opens in new tab)](https://intercom.help/juro/en/articles/15956673-claude-mcp)
-
-Query & work with contracts effortlessly throughout the lifecycle to agree contracts faster.
-
-URL
-
-
-
-```
-https://integrations.app.juro.com/mcp
-```
-
-[Solve Intelligence(opens in new tab)](https://api.solveintelligence.com/guide/mcp/intro/)
-
-Search, draft, and chart patents
-
-URL
-
-
-
-```
-https://api.solveintelligence.com/mcp/
-```
-
-[docsend.com(opens in new tab)](https://help.dropbox.com/integrations/connect-docsend-mcp-server)
-
-Manage data rooms, track engagement, and move deals forward with DocSend in Claude
-
-URL
-
-
-
-```
-https://docsend.com/mcp
-```
-
-[Sprinto MCP(opens in new tab)](https://docs.sprinto.com/sprinto-ai/sprinto-mcp)
-
-Manage trust workflows
-
-[Rome2Rio(opens in new tab)](https://www.rome2rio.com/blog/2026/08/28/rome2rio-is-releasing-a-new-connector-in-claude/)
-
-Discover how to get anywhere
-
-URL
-
-
-
-```
-https://chatgpt-app.rome2rio.com/mcp
-```
-
-[Omnisend MCP(opens in new tab)](https://api-docs.omnisend.com/reference/mcp-server-v2)
-
-Build, analyze, and improve your Omnisend marketing
-
-URL
-
-
-
-```
-https://mcp.omnisend.com/v2/mcp
-```
-
-[AppFolio Realm-X(opens in new tab)](https://knowledge.appfolio.com/en/articles/15123460-connecting-claude-to-appfolio-realm-x)
-
-Operate your portfolio directly from Claude
-
-URL
-
-
-
-```
-https://mcp.appfolio.com
-```
-
-[Listen Labs(opens in new tab)](https://docs.listenlabs.ai/mcp-docs)
-
-Analyze user insights from Listen Labs
-
-URL
-
-
-
-```
-https://listenlabs.ai/mcp
 ```
 
 [Productive(opens in new tab)](https://help.productive.io/en/articles/14817386-mcp-server)
@@ -5266,62 +5214,6 @@ URL
 https://mcp.productive.io/mcp
 ```
 
-[Tineo(opens in new tab)](https://api.tineo.ai/docs/claude.html)
-
-Connect Tineo to Claude to review trips, flights, hotels and activities, and add or update itinerary details. Organize and share plans with friends in Tineo.
-
-URL
-
-
-
-```
-https://api.tineo.ai/mcp/claude
-```
-
-[Vaisala Xweather(opens in new tab)](https://www.xweather.com/docs/mcp-server)
-
-Access real-time, forecast, and historical weather.
-
-URL
-
-
-
-```
-https://mcp.api.xweather.com/mcp
-```
-
-[Blockscout(opens in new tab)](https://github.com/blockscout/mcp-server)
-
-Access and analyze blockchain data
-
-URL
-
-
-
-```
-https://mcp.blockscout.com/mcp
-```
-
-[Celigo(opens in new tab)](https://developer.celigo.com/mcp)
-
-Build and manage automations across hundreds of apps
-
-[Everlaw(opens in new tab)](https://support.everlaw.com/hc/en-us/articles/50274473477915)
-
-Search and explore your Everlaw database in Claude.
-
-[Abacum(opens in new tab)](https://developer.abacum.ai/guides/connect-ai-to-abacum)
-
-Your FP&A data, one question away
-
-URL
-
-
-
-```
-https://mcp.abacum.ai/
-```
-
 [Datarails FinanceOS(opens in new tab)](https://support.datarails.com/hc/en-us/articles/25849710214556-Datarails-FinanceOS-MCP-Server-Technical-Documentation)
 
 Query and analyze your company's consolidated financial data from Datarails FinanceOS.
@@ -5334,28 +5226,106 @@ URL
 https://mcp.datarails.com/mcp
 ```
 
-[Gainsight (Customer Communities)(opens in new tab)](https://communities.gainsight.com/integrations-54/set-up-gainsight-cc-mcp-beta-31009)
+[Etherscan(opens in new tab)](https://docs.etherscan.io/)
 
-Ask your AI for the community insights you need
-
-URL
-
-
-
-```
-https://mcp.insided.com/mcp
-```
-
-[Windsor.ai for Paid Media(opens in new tab)](https://windsor.ai/how-to-use-windsor-ai-for-paid-media/)
-
-Create and manage Google Ads and Meta Ads (Facebook) campaigns, find wasted spend, manage TikTok, LinkedIn, Microsoft (Bing) and Amazon Ads, and report on all your PPC and paid social advertising.
+Explore wallets, tokens, transactions, contracts, logs, blocks, and gas across 60+ EVM chains with Etherscan
 
 URL
 
 
 
 ```
-https://mcp.windsor.ai/paid_media
+https://mcp-keyless.etherscan.io/mcp
+```
+
+[Botify MCP(opens in new tab)](https://agents.botify.com/)
+
+AI search visibility, from insight to action
+
+URL
+
+
+
+```
+https://mcp.botify.com/
+```
+
+[VistaPrint(opens in new tab)](https://www.vistaprint.com/ai-connector-guide)
+
+Create custom printed products
+
+URL
+
+
+
+```
+https://claude.mcp-pod.es.vpsvc.com/mcp
+```
+
+[Omnisend MCP(opens in new tab)](https://api-docs.omnisend.com/reference/mcp-server-v2)
+
+Build, analyze, and improve your Omnisend marketing
+
+URL
+
+
+
+```
+https://mcp.omnisend.com/v2/mcp
+```
+
+[Rippit(opens in new tab)](https://docs.rippit.com/overview)
+
+Load, store and run bulk AI analysis on large datasets, with every row read.
+
+URL
+
+
+
+```
+https://mcp.rippit.com/mcp
+```
+
+[Alma(opens in new tab)](https://alma.food/mcp)
+
+Your nutrition data, inside every Claude conversation.
+
+URL
+
+
+
+```
+https://mcp.alma.food
+```
+
+[AppFolio Realm-X(opens in new tab)](https://knowledge.appfolio.com/en/articles/15123460-connecting-claude-to-appfolio-realm-x)
+
+Operate your portfolio directly from Claude
+
+URL
+
+
+
+```
+https://mcp.appfolio.com
+```
+
+[Port IO(opens in new tab)](https://docs.port.io/ai-interfaces/port-mcp-server/overview-and-installation)
+
+Search your context lake and safely run actions
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.port.io/ai-interfaces/port-mcp-server/overview-and-installation/?mcp-setup=claude&region=eu#installing-port-mcp)
+
+[Tineo(opens in new tab)](https://api.tineo.ai/docs/claude.html)
+
+Connect Tineo to Claude to review trips, flights, hotels and activities, and add or update itinerary details. Organize and share plans with friends in Tineo.
+
+URL
+
+
+
+```
+https://api.tineo.ai/mcp/claude
 ```
 
 [Razorpay(opens in new tab)](https://razorpay.com/docs/mcp-server/?preferred-country=IN)
@@ -5382,56 +5352,16 @@ URL
 https://mcp.scribe.com/capture/mcp
 ```
 
-[Ontra(opens in new tab)](https://customer.ontra.ai/hc/en-us/articles/45957572721037-Set-up-your-Atlas-MCP)
+[Vaisala Xweather(opens in new tab)](https://www.xweather.com/docs/mcp-server)
 
-Query your Ontra data directly from any AI tool
-
-[Phoenix by HG Insights(opens in new tab)](https://phoenix.hginsights.com/docs/intro)
-
-AI-powered B2B data intelligence & analytics
+Access real-time, forecast, and historical weather.
 
 URL
 
 
 
 ```
-https://phoenix.hginsights.com/api/ai/mcp
-```
-
-[Coinversa Pulse(opens in new tab)](https://docs.coinversa.ai/mcp/setup)
-
-Live crypto, stock, gold & oil trading data from Hyperliquid: see what the best traders and whales are doing on Bitcoin, ETH, the S&P 500 and more
-
-URL
-
-
-
-```
-https://mcp.coinversa.ai/mcp
-```
-
-[Jobber(opens in new tab)](https://help.getjobber.com/en/articles/connect-jobber-to-claude-and-chatgpt/?utm_source=anthropic&utm_medium=organic&utm_campaign=directory-listing)
-
-Get answers and take action with context from your Jobber account
-
-URL
-
-
-
-```
-https://mcp.getjobber.com/mcp
-```
-
-[TopCounsel by The L Suite(opens in new tab)](https://docs.google.com/document/d/1jcekau3Njlc5XfSspSdSGu7qSgKvM00M6DrYm91ZTzA/edit?tab=t.0#heading=h.hgwkvyizzdb3)
-
-Outside Counsel recommendations from Inhouse Counsel
-
-URL
-
-
-
-```
-https://api.techgc.co/api/mcp/topcounsel
+https://mcp.api.xweather.com/mcp
 ```
 
 [IHME GBD(opens in new tab)](https://www.healthdata.org/explore-gbd-2023-study-estimates-claude)
@@ -5446,40 +5376,16 @@ URL
 https://gbdmcp.healthdata.org/mcp
 ```
 
-[Quizlet(opens in new tab)](https://help.quizlet.com/hc/en-us/articles/49258738112525-Create-flashcard-sets-directly-in-Claude)
+[Rome2Rio(opens in new tab)](https://www.rome2rio.com/blog/2026/08/28/rome2rio-is-releasing-a-new-connector-in-claude/)
 
-Flashcards, instantly
-
-URL
-
-
-
-```
-https://api.quizlet.com/v4/partner/v1/claude/mcp
-```
-
-[Robin (Workplace)(opens in new tab)](https://support.robinpowered.com/hc/en-us/articles/49332437441933-Connect-Robin-to-Claude)
-
-Robin is the workplace platform teams use to manage desks, rooms, and hybrid office schedules, and optimize how their workplace is planned and used.
+Discover how to get anywhere
 
 URL
 
 
 
 ```
-https://mcp.robinpowered.com/mcp
-```
-
-[etoro(opens in new tab)](https://mcp.etoro.app/claude)
-
-etoro. Where Our Collective Intelligence Meets Your Claude
-
-URL
-
-
-
-```
-https://mcp-readonly.public-api.etoro.com/
+https://chatgpt-app.rome2rio.com/mcp
 ```
 
 [Blaze SQL(opens in new tab)](https://help.blazesql.com/)
@@ -5494,44 +5400,16 @@ URL
 https://claude.blazesql.com/
 ```
 
-[Mapbox(opens in new tab)](https://docs.mapbox.com/location-ai/mcp-servers/mcp-server/)
+[Abacum(opens in new tab)](https://developer.abacum.ai/guides/connect-ai-to-abacum)
 
-Live Mapbox geocoding, place search, routing, isochrones and interactive maps.
-
-URL
-
-
-
-```
-https://mcp.mapbox.com/mcp
-```
-
-[NSDAP Archiv - DER SPIEGEL(opens in new tab)](https://www.spiegel.de/geschichte/nsdap-archiv-finden-sie-heraus-was-ihre-familie-unter-hitler-getan-hat-a-4b37a614-a790-4798-92e2-be6a921da384)
-
-Search for NSDAP party members
+Your FP&A data, one question away
 
 URL
 
 
 
 ```
-https://nsdap-mcp.prod.ki.spiegel.de/mcp
-```
-
-[Samsara(opens in new tab)](https://kb.samsara.com/hc/en-us/articles/48597600073357-Samsara-MCP)
-
-Ask Claude about your fleet and get answers from live Samsara data
-
-[Verisk Underwriting Intelligence(opens in new tab)](https://www.verisk.com/resources/verisk-underwriting-intelligence/)
-
-Ask questions. Get underwriting insights from Verisk.
-
-URL
-
-
-
-```
-https://gatewaymcp.verisk.com/underwriting/intelligencemcp/v1
+https://mcp.abacum.ai/
 ```
 
 [Claude Motion to Mirage(opens in new tab)](https://captions.ai/help/docs/api/overview)
@@ -5546,33 +5424,89 @@ URL
 https://mcp.mirage.app/claude-motion
 ```
 
-[Helena by Enrich Labs(opens in new tab)](https://agent.enrichlabs.ai/docs/claude-connector)
+[Solve Intelligence(opens in new tab)](https://api.solveintelligence.com/guide/mcp/intro/)
 
-Your AI marketer for paid ads, SEO, email, social, and analytics
-
-URL
-
-
-
-```
-https://agent.enrichlabs.ai/api/mcp
-```
-
-[GovTribe(opens in new tab)](https://docs.govtribe.com/user-guide/integrations/govtribe-mcp)
-
-Search government procurement & spending data
+Search, draft, and chart patents
 
 URL
 
 
 
 ```
-https://govtribe.com/mcp
+https://api.solveintelligence.com/mcp/
 ```
 
-[Zoho Mail(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+[Jobber(opens in new tab)](https://help.getjobber.com/en/articles/connect-jobber-to-claude-and-chatgpt/?utm_source=anthropic&utm_medium=organic&utm_campaign=directory-listing)
 
-Zoho Mail MCP Server lets AI assistants access and manage emails using natural language.
+Get answers and take action with context from your Jobber account
+
+URL
+
+
+
+```
+https://mcp.getjobber.com/mcp
+```
+
+[Blockscout(opens in new tab)](https://github.com/blockscout/mcp-server)
+
+Access and analyze blockchain data
+
+URL
+
+
+
+```
+https://mcp.blockscout.com/mcp
+```
+
+[Gainsight (Customer Communities)(opens in new tab)](https://communities.gainsight.com/integrations-54/set-up-gainsight-cc-mcp-beta-31009)
+
+Ask your AI for the community insights you need
+
+URL
+
+
+
+```
+https://mcp.insided.com/mcp
+```
+
+[Robin (Workplace)(opens in new tab)](https://support.robinpowered.com/hc/en-us/articles/49332437441933-Connect-Robin-to-Claude)
+
+Robin is the workplace platform teams use to manage desks, rooms, and hybrid office schedules, and optimize how their workplace is planned and used.
+
+URL
+
+
+
+```
+https://mcp.robinpowered.com/mcp
+```
+
+[Demographic and Health Surveys(opens in new tab)](https://api.dhsprogram.com/#/mcp-overview.html)
+
+Data from The Demographic and Health Surveys Program
+
+URL
+
+
+
+```
+https://api.dhsprogram.com/mcp
+```
+
+[Coinversa Pulse(opens in new tab)](https://docs.coinversa.ai/mcp/setup)
+
+Live crypto, stock, gold & oil trading data from Hyperliquid: see what the best traders and whales are doing on Bitcoin, ETH, the S&P 500 and more
+
+URL
+
+
+
+```
+https://mcp.coinversa.ai/mcp
+```
 
 [Planning Center(opens in new tab)](https://help.planningcenter.com/en/151880-connect-ai-tools-to-planning-center.html)
 
@@ -5586,16 +5520,20 @@ URL
 https://mcp.planningcenteronline.com/mcp
 ```
 
-[Descrybe Legal Engine(opens in new tab)](https://app.descrybe.com/connect/docs)
+[Everlaw(opens in new tab)](https://support.everlaw.com/hc/en-us/articles/50274473477915)
 
-Ground your work in clean, structured U.S. primary law
+Search and explore your Everlaw database in Claude.
+
+[TopCounsel by The L Suite(opens in new tab)](https://docs.google.com/document/d/1jcekau3Njlc5XfSspSdSGu7qSgKvM00M6DrYm91ZTzA/edit?tab=t.0#heading=h.hgwkvyizzdb3)
+
+Outside Counsel recommendations from Inhouse Counsel
 
 URL
 
 
 
 ```
-https://mcp.descrybe.com/mcp
+https://api.techgc.co/api/mcp/topcounsel
 ```
 
 [Kajabi(opens in new tab)](https://help.kajabi.com/articles/api-integrations/connect-kajabi-to-claude-or-chatgpt)
@@ -5610,54 +5548,6 @@ URL
 https://mcp.kajabi.com/mcp
 ```
 
-[Polar Analytics(opens in new tab)](https://intercom.help/polar-app/en/collections/17268490-polar-mcp)
-
-Bring all your data in one place & connect it to Claude
-
-URL
-
-
-
-```
-https://api.polaranalytics.com/mcp
-```
-
-[Snagajob(opens in new tab)](https://www.snagajob.com/)
-
-Find your next job.
-
-URL
-
-
-
-```
-https://platform.jobget.com/jobs-mcp/mcp
-```
-
-[General Legal(opens in new tab)](https://github.com/General-Legal/general-legal-mcp)
-
-Submit contracts for attorney review, answer their questions, and get redlined documents back — without leaving Claude.
-
-URL
-
-
-
-```
-https://mcp.general.legal/mcp
-```
-
-[Morningstar Credit Analytics(opens in new tab)](https://www.morningstar.com/business/products/direct-ai-solutions)
-
-Structured credit insights and analytics
-
-URL
-
-
-
-```
-https://mcp.analytics.credit.morningstar.com/mcp
-```
-
 [Leadfeeder(opens in new tab)](https://docs.leadfeeder.com/api/public/overview-of-the-leadfeeder-mcp-server-370532m0)
 
 Find, enrich, and act on the companies on your site
@@ -5670,40 +5560,40 @@ URL
 https://mcp.leadfeeder.com/mcp
 ```
 
-[ICE Data Services(opens in new tab)](https://www.ice.com/ieoauoau)
+[Ontra(opens in new tab)](https://customer.ontra.ai/hc/en-us/articles/45957572721037-Set-up-your-Atlas-MCP)
 
-Analyze U.S. fixed income trade and reference data
+Query your Ontra data directly from any AI tool
 
-URL
+[Samsara(opens in new tab)](https://kb.samsara.com/hc/en-us/articles/48597600073357-Samsara-MCP)
 
-
+Ask Claude about your fleet and get answers from live Samsara data
 
-```
-https://fids-mcp.ice.com/mcp
-```
+[Unwrap(opens in new tab)](https://docs.unwrap.ai/articles/6412771011-unwrap-mcp)
 
-[Bloomberg Law(opens in new tab)](https://www.bloombergindustry-support.com/MCPDocumentation)
-
-Legal intelligence powered by Bloomberg AI
+Search and analyze customer feedback
 
 URL
 
 
 
 ```
-https://gw.mcp.bindg.ai/blaw/mcp
+https://nlp.api.production.unwrap.ai/mcp
 ```
 
-[Paxton Legal Research(opens in new tab)](https://paxton-mcp-connector-xmfvvq3waa-uc.a.run.app/docs)
+[Attentive(opens in new tab)](https://docs.attentive.com/docs/mcp-about)
 
-Research U.S. law in Claude—with citations you can open and verify.
+Attentive, inside the AI tools you already use.
+
+[Phoenix by HG Insights(opens in new tab)](https://phoenix.hginsights.com/docs/intro)
+
+AI-powered B2B data intelligence & analytics
 
 URL
 
 
 
 ```
-https://paxton-mcp-connector-xmfvvq3waa-uc.a.run.app/mcp
+https://phoenix.hginsights.com/api/ai/mcp
 ```
 
 [GoCardless(opens in new tab)](https://developer.gocardless.com/developer-tools/mcp/)
@@ -5718,16 +5608,100 @@ URL
 https://mcp.gocardless.com
 ```
 
-[Granted(opens in new tab)](https://grantedai.com/mcp)
+[GovTribe(opens in new tab)](https://docs.govtribe.com/user-guide/integrations/govtribe-mcp)
 
-Discover every grant opportunity in existence.
+Search government procurement & spending data
 
 URL
 
 
 
 ```
-https://grantedai.com/api/mcp/mcp
+https://govtribe.com/mcp
+```
+
+[Descrybe Legal Engine(opens in new tab)](https://app.descrybe.com/connect/docs)
+
+Ground your work in clean, structured U.S. primary law
+
+URL
+
+
+
+```
+https://mcp.descrybe.com/mcp
+```
+
+[Verisk Underwriting Intelligence(opens in new tab)](https://www.verisk.com/resources/verisk-underwriting-intelligence/)
+
+Ask questions. Get underwriting insights from Verisk.
+
+URL
+
+
+
+```
+https://gatewaymcp.verisk.com/underwriting/intelligencemcp/v1
+```
+
+[Polar Analytics(opens in new tab)](https://intercom.help/polar-app/en/collections/17268490-polar-mcp)
+
+Bring all your data in one place & connect it to Claude
+
+URL
+
+
+
+```
+https://api.polaranalytics.com/mcp
+```
+
+[Airwallex(opens in new tab)](https://www.airwallex.com/docs/developer-tools/ai/agentos)
+
+Manage global finances
+
+URL
+
+
+
+```
+https://mcp.airwallex.com/mcp
+```
+
+[Helena by Enrich Labs(opens in new tab)](https://agent.enrichlabs.ai/docs/claude-connector)
+
+Your AI marketer for paid ads, SEO, email, social, and analytics
+
+URL
+
+
+
+```
+https://agent.enrichlabs.ai/api/mcp
+```
+
+[Pinegap(opens in new tab)](https://www.pinegap.ai/docs/mcp)
+
+AI-powered Equity Research Platform
+
+URL
+
+
+
+```
+https://mcp.pinegap.ai/
+```
+
+[NSDAP Archiv - DER SPIEGEL(opens in new tab)](https://www.spiegel.de/geschichte/nsdap-archiv-finden-sie-heraus-was-ihre-familie-unter-hitler-getan-hat-a-4b37a614-a790-4798-92e2-be6a921da384)
+
+Search for NSDAP party members
+
+URL
+
+
+
+```
+https://nsdap-mcp.prod.ki.spiegel.de/mcp
 ```
 
 [Loops(opens in new tab)](https://loops.so/docs)
@@ -5754,16 +5728,76 @@ URL
 https://mcp.sybill.ai/mcp
 ```
 
-[Smartling(opens in new tab)](https://help.smartling.com/hc/en-us/articles/38948520627227-Smartling-MCP-Server-Connect-Your-AI-Chat-Tools-to-Smartling)
+[ICE Data Services(opens in new tab)](https://www.ice.com/ieoauoau)
 
-Translate content and manage Smartling projects, jobs, and quality issues directly from your AI assistant.
+Analyze U.S. fixed income trade and reference data
 
 URL
 
 
 
 ```
-https://mcp.smartling.com/mcp
+https://fids-mcp.ice.com/mcp
+```
+
+[Arca FDA, Trials & PubMed(opens in new tab)](https://www.arca.inc/mcp)
+
+Free biomedical research and regulatory intelligence: FDA guidance, warning letters, drug labels, device approvals & scientific literature, with original-source citations. No account needed.
+
+URL
+
+
+
+```
+https://app.arca.inc/api/public/mcp
+```
+
+[Adspirer Marketing Analytics & Attribution(opens in new tab)](https://www.adspirer.com/docs/introduction)
+
+Read-only marketing analytics across Google, Meta, TikTok, LinkedIn, Amazon, Microsoft, ChatGPT and Walmart Ads plus GA4 and Search Console — blended ROAS, attribution and conversion-tracking audits.
+
+URL
+
+
+
+```
+https://mcp.adspirer.com/analytics
+```
+
+[Morningstar Credit Analytics(opens in new tab)](https://www.morningstar.com/business/products/direct-ai-solutions)
+
+Structured credit insights and analytics
+
+URL
+
+
+
+```
+https://mcp.analytics.credit.morningstar.com/mcp
+```
+
+[Paxton Legal Research(opens in new tab)](https://paxton-mcp-connector-xmfvvq3waa-uc.a.run.app/docs)
+
+Research U.S. law in Claude—with citations you can open and verify.
+
+URL
+
+
+
+```
+https://paxton-mcp-connector-xmfvvq3waa-uc.a.run.app/mcp
+```
+
+[Bloomberg Law(opens in new tab)](https://www.bloombergindustry-support.com/MCPDocumentation)
+
+Legal intelligence powered by Bloomberg AI
+
+URL
+
+
+
+```
+https://gw.mcp.bindg.ai/blaw/mcp
 ```
 
 [Fibery(opens in new tab)](https://developers.fibery.com/guides/mcp/overview)
@@ -5778,40 +5812,68 @@ URL
 https://mcp.fibery.io/mcp
 ```
 
-[Rally MCP(opens in new tab)](https://help.rallyuxr.com/articles/5139669410-rally-mcp)
+[General Legal(opens in new tab)](https://github.com/General-Legal/general-legal-mcp)
 
-Find participant, pull study data and create studies
-
-URL
-
-
-
-```
-https://mcp.rallyuxr.com/mcp
-```
-
-[VistaPrint(opens in new tab)](https://www.vistaprint.com/ai-connector-guide)
-
-Create custom printed products
+Submit contracts for attorney review, answer their questions, and get redlined documents back — without leaving Claude.
 
 URL
 
 
 
 ```
-https://claude.mcp-pod.es.vpsvc.com/mcp
+https://mcp.general.legal/mcp
 ```
 
-[Courtroom5(opens in new tab)](https://courtroom5.com/claude)
+[Snagajob(opens in new tab)](https://www.snagajob.com/)
 
-Civil legal guidance for self-represented litigants
+Find your next job.
 
 URL
 
 
 
 ```
-https://mcp.courtroom5.com/v1
+https://platform.jobget.com/jobs-mcp/mcp
+```
+
+[SpotDraft(opens in new tab)](https://help.spotdraft.com/)
+
+Search, review, and manage contracts from your SpotDraft workspace, right inside Claude.
+
+[OneSignal(opens in new tab)](https://documentation.onesignal.com/docs/en/home)
+
+Agentic access to OneSignal’s customer engagement platform for messaging, users, and analytics.
+
+URL
+
+
+
+```
+https://api.onesignal.com/mcp/oauth
+```
+
+[Listen Labs(opens in new tab)](https://docs.listenlabs.ai/mcp-docs)
+
+Analyze user insights from Listen Labs
+
+URL
+
+
+
+```
+https://listenlabs.ai/mcp
+```
+
+[Hive(opens in new tab)](https://help.hive.com/en/articles/17759557-use-hive-in-claude-with-the-hive-connector)
+
+Manage projects, tasks, approvals, resources, and customer work in Hive.
+
+URL
+
+
+
+```
+https://hive-mind.hive.com/mcp
 ```
 
 [Yelp(opens in new tab)](https://docs.developer.yelp.com/docs/yelp-mcp)
@@ -5826,72 +5888,16 @@ URL
 https://mcp-anthropic.yelp.com/claude/mcp
 ```
 
-[SpotDraft(opens in new tab)](https://help.spotdraft.com/)
+[Morning Consult(opens in new tab)](https://morningconsult.com/articles/how-the-morning-consult-ai-connector-mcp-works)
 
-Search, review, and manage contracts from your SpotDraft workspace, right inside Claude.
-
-[Moneytree(opens in new tab)](https://mcp.getmoneytree.com/docs)
-
-Explore your financial data through conversation
+Global market intelligence: brands, economy & politics
 
 URL
 
 
 
 ```
-https://mcp.getmoneytree.com/mcp
-```
-
-[Unstructured Transform(opens in new tab)](https://docs.unstructured.io/transform/overview)
-
-Turn any document into AI-ready structured data
-
-URL
-
-
-
-```
-https://mcp.transform.unstructured.io/
-```
-
-[Attentive(opens in new tab)](https://docs.attentive.com/docs/mcp-about)
-
-Attentive, inside the AI tools you already use.
-
-[OneSignal(opens in new tab)](https://documentation.onesignal.com/docs/en/home)
-
-Agentic access to OneSignal’s customer engagement platform for messaging, users, and analytics.
-
-URL
-
-
-
-```
-https://api.onesignal.com/mcp/oauth
-```
-
-[Airwallex Developer(opens in new tab)](https://www.airwallex.com/docs/developer-tools/ai/developer-mcp)
-
-Integrate with the Airwallex Platform using Claude
-
-URL
-
-
-
-```
-https://mcp-demo.airwallex.com/developer
-```
-
-[Brek - Hotel Wholesale Booking(opens in new tab)](https://www.brek.com/help/connectors)
-
-Search and compare hotels with public and private wholesale rates.
-
-URL
-
-
-
-```
-https://mcp.brek.com/mcp
+https://api.morningconsult.com/mcp
 ```
 
 [Spinach AI(opens in new tab)](https://help.spinach.ai/en/articles/11030670-mcp-configuration)
@@ -5906,16 +5912,68 @@ URL
 https://mcp.spinach.ai/mcp
 ```
 
-[Glovo(opens in new tab)](https://glovoapp.com/docs/en/legal/mcp/)
+[Granted(opens in new tab)](https://grantedai.com/mcp)
 
-Anything delivered in minutes
+Discover every grant opportunity in existence.
 
 URL
 
 
 
 ```
-https://api.glovoapp.com/discovery-mcp/mcp
+https://grantedai.com/api/mcp/mcp
+```
+
+[Smartling(opens in new tab)](https://help.smartling.com/hc/en-us/articles/38948520627227-Smartling-MCP-Server-Connect-Your-AI-Chat-Tools-to-Smartling)
+
+Translate content and manage Smartling projects, jobs, and quality issues directly from your AI assistant.
+
+URL
+
+
+
+```
+https://mcp.smartling.com/mcp
+```
+
+[Zoho CRM(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
+
+[Brek - Hotel Wholesale Booking(opens in new tab)](https://www.brek.com/help/connectors)
+
+Search and compare hotels with public and private wholesale rates.
+
+URL
+
+
+
+```
+https://mcp.brek.com/mcp
+```
+
+[Moneytree(opens in new tab)](https://mcp.getmoneytree.com/docs)
+
+Explore your financial data through conversation
+
+URL
+
+
+
+```
+https://mcp.getmoneytree.com/mcp
+```
+
+[Airwallex Developer(opens in new tab)](https://www.airwallex.com/docs/developer-tools/ai/developer-mcp)
+
+Integrate with the Airwallex Platform using Claude
+
+URL
+
+
+
+```
+https://mcp-demo.airwallex.com/developer
 ```
 
 [Livestorm(opens in new tab)](https://developers.livestorm.co/docs/model-context-protocol-mcp)
@@ -5930,16 +5988,28 @@ URL
 https://mcp.livestorm.co/mcp
 ```
 
-[Perspective AI(opens in new tab)](https://getperspective.ai/docs/build/mcp)
+[Rally MCP(opens in new tab)](https://help.rallyuxr.com/articles/5139669410-rally-mcp)
 
-An AI Concierge that turns forms into conversations
+Find participant, pull study data and create studies
 
 URL
 
 
 
 ```
-https://getperspective.ai/mcp
+https://mcp.rallyuxr.com/mcp
+```
+
+[Claap(opens in new tab)](https://help.claap.io/en/articles/11786373-use-claap-mcp-server-for-advanced-workflows)
+
+Your sales context, inside Claude. Ask about any deal, call or objection and get a sourced answer in seconds.
+
+URL
+
+
+
+```
+https://api.claap.io/mcp
 ```
 
 [AthenaHQ(opens in new tab)](https://docs.athenahq.ai/api-reference/mcp)
@@ -5954,16 +6024,64 @@ URL
 https://api.athenahq.ai/api/mcp
 ```
 
-[Claap(opens in new tab)](https://help.claap.io/en/articles/11786373-use-claap-mcp-server-for-advanced-workflows)
+[Bling MCP(opens in new tab)](https://developer.bling.com.br/mcp-server)
 
-Your sales context, inside Claude. Ask about any deal, call or objection and get a sourced answer in seconds.
+Access and manage your Bling directly in Claude.
 
 URL
 
 
 
 ```
-https://api.claap.io/mcp
+https://mcp.bling.com.br/mcp
+```
+
+[Softr(opens in new tab)](https://docs.softr.io/mcp/overview)
+
+Build internal tools, workflows and databases all in one platform
+
+URL
+
+
+
+```
+https://mcp.softr.io/mcp
+```
+
+[Clio(opens in new tab)](https://help.clio.com/hc/en-us/articles/57881711703451-Use-Clio-Work-in-Claude-and-Codex)
+
+Research the law, analyze dockets and develop case strategy with Clio Library and Clio Docket, with citations back to the sources.
+
+URL
+
+
+
+```
+https://mcp.api.clio.com/mcp
+```
+
+[Courtroom5(opens in new tab)](https://courtroom5.com/claude)
+
+Civil legal guidance for self-represented litigants
+
+URL
+
+
+
+```
+https://mcp.courtroom5.com/v1
+```
+
+[Beautiful.ai MCP(opens in new tab)](https://support.beautiful.ai/hc/en-us/articles/44246954338829-Beautiful-ai-MCP-Quick-Setup-FAQ)
+
+Build and edit presentations
+
+URL
+
+
+
+```
+https://agent-mcp-696419881849.us-central1.run.app/mcp
 ```
 
 [Clarify(opens in new tab)](https://docs.clarify.ai/en/articles/13367278-clarify-mcp)
@@ -5990,562 +6108,16 @@ URL
 https://api.ample.computer/mcp
 ```
 
-[Wingify(opens in new tab)](https://help.wingify.com/hc/en-us/articles/58792565345305-Connect-Wingify-with-AI-Tools-using-Wingify-s-MCP-Server)
+[Perspective AI(opens in new tab)](https://getperspective.ai/docs/build/mcp)
 
-Optimize digital experiences directly from Claude and supercharge your CRO workflow.
-
-[Bling MCP(opens in new tab)](https://developer.bling.com.br/mcp-server)
-
-Access and manage your Bling directly in Claude.
+An AI Concierge that turns forms into conversations
 
 URL
 
 
 
 ```
-https://mcp.bling.com.br/mcp
-```
-
-[Clio(opens in new tab)](https://help.clio.com/hc/en-us/articles/57881711703451-Use-Clio-Work-in-Claude-and-Codex)
-
-Research the law, analyze dockets and develop case strategy with Clio Library and Clio Docket, with citations back to the sources.
-
-URL
-
-
-
-```
-https://mcp.api.clio.com/mcp
-```
-
-[Shippo(opens in new tab)](https://docs.goshippo.com/mcp-server)
-
-Multi-carrier shipping, from a single package to high volume: compare live rates across USPS, UPS, FedEx, DHL, and 40+ carriers, then buy labels, validate addresses, and track packages.
-
-URL
-
-
-
-```
-https://mcp.shippo.com/
-```
-
-[Softr(opens in new tab)](https://docs.softr.io/mcp/overview)
-
-Build internal tools, workflows and databases all in one platform
-
-URL
-
-
-
-```
-https://mcp.softr.io/mcp
-```
-
-[GoVola(opens in new tab)](https://mcp.govola.com/docs)
-
-Search for the best flight offers and get refunded if the ticket price drops even after you book
-
-URL
-
-
-
-```
-https://mcp.govola.com/mcp-anthropic
-```
-
-[DocuSeal(opens in new tab)](https://www.docuseal.com/guides/integrate-with-ai-agents-using-mcp)
-
-Sign, send & manage documents with DocuSeal
-
-[Digits(opens in new tab)](https://help.digits.com/business-connections/digits-mcp-claude)
-
-Track and analyze your finances with Digits
-
-URL
-
-
-
-```
-https://api.digits.com/mcp
-```
-
-[Insider One(opens in new tab)](https://academy.insiderone.com/docs/set-up-insider-one-mcp)
-
-Query Insider One CDP and APIs using natural language
-
-URL
-
-
-
-```
-https://mcp.insiderone.com/mcp
-```
-
-[Collibra(opens in new tab)](https://productresources.collibra.com/docs/collibra/latest/Content/ModelContextProtocol/co_mcp.htm)
-
-Context and control for AI.
-
-Requires a user-specific URL.
-
-[Day AI(opens in new tab)](https://day.ai/mcp)
-
-Know everything about your prospects & customers with CRMx
-
-URL
-
-
-
-```
-https://day.ai/api/mcp
-```
-
-[Flexport(opens in new tab)](https://apidocs.flexport.com/v3/tag/Overview/)
-
-Make global trade so easy that there will be more of it.
-
-URL
-
-
-
-```
-https://mcp.flexport.com/mcp
-```
-
-[Airwallex(opens in new tab)](https://www.airwallex.com/docs/developer-tools/ai/agentos)
-
-Manage global finances
-
-URL
-
-
-
-```
-https://mcp.airwallex.com/mcp
-```
-
-[Tabs(opens in new tab)](https://help.tabs.com/articles/7814512087-tabs-mcp-connector-setup-usage-guide)
-
-Make complex revenue simple at scale.
-
-URL
-
-
-
-```
-https://integrators.prod.api.tabsplatform.com/mcp
-```
-
-[Harness(opens in new tab)](https://github.com/harness/mcp-server)
-
-Build, Ship and Secure your apps on Harness Platform
-
-URL
-
-
-
-```
-https://mcp.harness.io/mcp
-```
-
-[Speeda(opens in new tab)](https://help-api.ub-speeda.com/hc/ja/articles/59195328975897-Speeda-MCP-%E3%81%AE%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
-
-Bring Speeda's trusted business intelligence into your AI apps and tools: standardized company financials, industry reports, expert insights, and startup data.
-
-URL
-
-
-
-```
-https://speeda-mcp.ub-speeda.com/mcp
-```
-
-[Shapes(opens in new tab)](https://mcp.shapes.co/)
-
-Analyse your live people data, right in Claude
-
-URL
-
-
-
-```
-https://mcp.shapes.co/mcp
-```
-
-[Loopio(opens in new tab)](https://support.loopio.com/hc/en-us/articles/56266191926547-Connect-Loopio-to-Claude)
-
-Search approved response content, answer entire RFPs, and manage projects effortlessly.
-
-[LawVu(opens in new tab)](https://help.lawvu.com/en/articles/15266786-lawvu-mcp-server)
-
-Operating system for in-house legal teams
-
-URL
-
-
-
-```
-https://mcp.lawvu.com/mcp
-```
-
-[Bitrise MCP(opens in new tab)](https://docs.bitrise.io/en/bitrise-platform/ai/bitrise-mcp)
-
-Set up and manage mobile CI/CD on Bitrise: build, test, and distribute iOS, Android, Flutter, and React Native apps from your AI assistant.
-
-URL
-
-
-
-```
-https://mcp.bitrise.io/
-```
-
-[Sprouts Data Intelligence(opens in new tab)](https://support.sprouts.ai/en/articles/13384582-sprouts-mcp-server-documentation#h_541c149a52)
-
-From query to qualified lead in seconds.
-
-URL
-
-
-
-```
-https://sprouts-mcp-server.kartikay-dhar.workers.dev
-```
-
-[ChartMogul(opens in new tab)](https://help.chartmogul.com/article/348-chartmogul-mcp-server)
-
-Analyze subscribers, recurring revenue, and churn
-
-URL
-
-
-
-```
-https://mcp.chartmogul.com/
-```
-
-[Zocks(opens in new tab)](https://help.zocks.io/en/articles/14075856-connect-to-the-zocks-mcp-server)
-
-Analyze client conversations, patterns, and insights.
-
-URL
-
-
-
-```
-https://mcp.zocks.io/v1/mcp
-```
-
-[Manatal(opens in new tab)](https://support.manatal.com/docs/mcp-server-actions-new)
-
-Your AI recruiting assistant, inside Manatal
-
-URL
-
-
-
-```
-https://mcp.manatal.com/mcp
-```
-
-[Wonder(opens in new tab)](https://wonder.design/docs)
-
-Create and edit designs with Claude on a canvas where every design is real code.
-
-URL
-
-
-
-```
-https://mcp.wonder.so/mcp
-```
-
-[Filevine(opens in new tab)](https://developer.filevine.io/docs/v2)
-
-Connect Claude to Filevine through the Filevine API to securely access and work with Filevine data and functionality.
-
-URL
-
-
-
-```
-https://api.filevineapp.com/mcp/api-v2
-```
-
-[Viberate music data(opens in new tab)](https://viberate.com/mcp-server/documentation)
-
-Music industry data inside Claude — artists, tracks, festivals, charts.
-
-URL
-
-
-
-```
-https://mcp.viberate.com/v1/sse
-```
-
-[TreppMCP(opens in new tab)](https://www.trepp.com/trepp-mcp-use-documentation)
-
-Bring Trepp's trusted CRE, CMBS, CRE CLO, and Lending data, analytics, and market intelligence directly into your AI workflows.
-
-URL
-
-
-
-```
-https://mcp.trepp.com/v1/mcp
-```
-
-[MyGeotab MCP(opens in new tab)](https://developers.geotab.com/ai/mcp/mygeotab/)
-
-Bring your fleet into Claude — analyze, manage, and act
-
-URL
-
-
-
-```
-https://mcp.geotab.com/mygeotab
-```
-
-[Addgene(opens in new tab)](https://help.addgene.org/hc/en-us/articles/48534756585869-How-do-I-use-the-Addgene-MCP-Connector)
-
-Search Addgene's catalog of plasmids and viral preps
-
-URL
-
-
-
-```
-https://mcp-server.addgene.org/mcp
-```
-
-[D&B Risk Analytics(opens in new tab)](https://view.highspot.com/viewer/2b3c0624606b4d64eb092106b47ad14c)
-
-Execute risk workflows powered by the D&B Commercial Graph™
-
-URL
-
-
-
-```
-https://agents.riskanalytics.dnb.com/mcp
-```
-
-[LlamaParse(opens in new tab)](https://developers.llamaindex.ai/llamaparse/)
-
-Turn your documents into agent-ready context for Claude
-
-URL
-
-
-
-```
-https://mcp.llamaindex.ai/mcp
-```
-
-[Lawstronaut(opens in new tab)](https://dev-portal.filerskeepersapi.co/dashboard/lawstronaut/documentation)
-
-52+ million verified legal records, sourced directly from official authorities.
-
-URL
-
-
-
-```
-https://mcp.lawstronaut.com/
-```
-
-[Coteach(opens in new tab)](https://tlvi.notion.site/Coteach-Claude-connector-37a252dfaae08059a6c3f4f234dbf812)
-
-Create classroom-ready K-12 math diagrams in Claude
-
-URL
-
-
-
-```
-https://coteach.ai/api/mcp
-```
-
-[Order by Cash App(opens in new tab)](https://goose-docs.ai/docs/mcp/cash-app-mcp/)
-
-Discover local food spots and order with a conversation
-
-URL
-
-
-
-```
-https://connect.squareup.com/v2/mcp/cash-app
-```
-
-[Taskrabbit Booking Assistance(opens in new tab)](https://docs.google.com/document/d/1tWm33lJx4JdwN-Joqk7vydxQHaRGLod68wdS4k_hY9w/edit?tab=t.edb6z98lya3r#heading=h.2j0sep9c1ren)
-
-Find & book local Taskrabbit services near you
-
-URL
-
-
-
-```
-https://mcp.taskrabbit.com/mcp
-```
-
-[CarGurus(opens in new tab)](https://cargurus.helpscoutdocs.com/article/599-connect-ai-assistants-to-cargurus-with-the-mcp-connector)
-
-Find, buy, and research cars
-
-URL
-
-
-
-```
-https://mcp-apps.api.cargurus.com/chat-mcp/v1/stream
-```
-
-[Melon(opens in new tab)](https://tech.kakaoent.com/ai/using-melon-mcp-server-en/)
-
-Browse music charts & your personalized music picks
-
-URL
-
-
-
-```
-https://mcp.melon.com/mcp/
-```
-
-[MagicSchool AI(opens in new tab)](https://help.magicschool.ai/en/articles/15786767-using-the-magicschool-connector)
-
-Save teaching materials directly to your MagicSchool Resource Library
-
-URL
-
-
-
-```
-https://app.magicschool.ai/api/mcp
-```
-
-[Tango(opens in new tab)](https://tango.makegov.com/docs/mcp/)
-
-Search for US Government Contracting Data
-
-URL
-
-
-
-```
-https://govcon.dev/mcp
-```
-
-[Cube Software(opens in new tab)](https://help.cubesoftware.com/hc/en-us/articles/45569561283092-Connect-Cube-to-AI-Apps-via-MCP-Server#h_01KJBSPR1CXQ3K9NA8CSXVXYCR)
-
-Bring trusted Cube financial context into Claude. Analyze performance, model scenarios, and move decisions into action, with your Cube permissions enforced on every request.
-
-URL
-
-
-
-```
-https://mcp.cubesoftware.com/
-```
-
-[ThunderPhone(opens in new tab)](https://thunderphone.com/docs/guides/thunderphone-mcp-server)
-
-Build, test and run AI phone agents from Claude: create agents, get numbers, place calls, run test suites and campaigns, and review recordings and transcripts.
-
-URL
-
-
-
-```
-https://api.thunderphone.com/v1/mcp
-```
-
-[Ideals(opens in new tab)](https://gateway.idealsvdr.com/api-docs/#description/mcp-server)
-
-Search, manage, and update your Ideals project from Claude
-
-URL
-
-
-
-```
-https://gateway.idealsvdr.com/mcp
-```
-
-[Wyndham Hotels and Resorts(opens in new tab)](https://www.wyndhamhotels.com/mcp-doc)
-
-Discover the right Wyndham Hotel for you, faster
-
-URL
-
-
-
-```
-https://mcp.wyndhamhotels.com/claude/mcp
-```
-
-[Lumin(opens in new tab)](https://developers.luminpdf.com/tabs/mcp/client)
-
-Send documents for signature, track them to completion, and generate agreements from templates — without leaving the chat.
-
-URL
-
-
-
-```
-https://mcp.luminpdf.com/mcp
-```
-
-[WeWeb(opens in new tab)](https://docs.weweb.io/weweb-mcp/intro-to-weweb-mcp.html)
-
-Build your WeWeb projects using Claude
-
-URL
-
-
-
-```
-https://ai-api.weweb.io/v1/mcp
-```
-
-[Kuliko AI(opens in new tab)](https://kuliko.ai/integrations)
-
-Your Learning Companion
-
-URL
-
-
-
-```
-https://mcp.kuliko.ai/mcp
-```
-
-[Fever Event Discovery(opens in new tab)](https://developer.feverup.com/)
-
-Discover live entertainment events worldwide
-
-URL
-
-
-
-```
-https://data-search.apigw.feverup.com/mcp
-```
-
-[LZ Virtual Mail(opens in new tab)](https://reference.earthclassmail.com/)
-
-Manage your physical mail from anywhere
-
-URL
-
-
-
-```
-https://api.earthclassmail.com/v2/mcp/claude
+https://getperspective.ai/mcp
 ```
 
 [Ordinal(opens in new tab)](https://docs.tryordinal.com/)
@@ -6560,17 +6132,111 @@ URL
 https://app.tryordinal.com/mcp
 ```
 
-[Unify(opens in new tab)](https://docs.unifygtm.com/developers/mcp)
+[Bitsight(opens in new tab)](https://help.bitsighttech.com/hc/en-us/articles/44030031374871-Bitsight-MCP-Connect-Your-AI-Assistant-to-Bitsight-Data)
 
-Find, enrich, and sequence prospects from 40+ data sources.
+Ask about security ratings, vendor risk, findings, alerts, and threat intelligence in plain language, using your existing Bitsight access.
 
 URL
 
 
 
 ```
-https://mcp.unifygtm.com/mcp
+https://mcp.bitsighttech.com/mcp
 ```
+
+[Insider One(opens in new tab)](https://academy.insiderone.com/docs/set-up-insider-one-mcp)
+
+Query Insider One CDP and APIs using natural language
+
+URL
+
+
+
+```
+https://mcp.insiderone.com/mcp
+```
+
+[Wingify(opens in new tab)](https://help.wingify.com/hc/en-us/articles/58792565345305-Connect-Wingify-with-AI-Tools-using-Wingify-s-MCP-Server)
+
+Optimize digital experiences directly from Claude and supercharge your CRO workflow.
+
+[Glovo(opens in new tab)](https://glovoapp.com/docs/en/legal/mcp/)
+
+Anything delivered in minutes
+
+URL
+
+
+
+```
+https://api.glovoapp.com/discovery-mcp/mcp
+```
+
+[Loopio(opens in new tab)](https://support.loopio.com/hc/en-us/articles/56266191926547-Connect-Loopio-to-Claude)
+
+Search approved response content, answer entire RFPs, and manage projects effortlessly.
+
+[RingCentral Phone(opens in new tab)](https://mcp.labs.ringcentral.com/docs/servers/ringex-phone/)
+
+Calls, SMS, and voicemail
+
+URL
+
+
+
+```
+https://mcp.labs.ringcentral.com/ringex/phone
+```
+
+[Sumo Logic(opens in new tab)](https://www.sumologic.com/help/docs/api/mcp-server/)
+
+Query logs, investigate security insights, search alerts, and manage dashboards across your Sumo Logic environment.
+
+[Shippo(opens in new tab)](https://docs.goshippo.com/mcp-server)
+
+Multi-carrier shipping, from a single package to high volume: compare live rates across USPS, UPS, FedEx, DHL, and 40+ carriers, then buy labels, validate addresses, and track packages.
+
+URL
+
+
+
+```
+https://mcp.shippo.com/
+```
+
+[Collibra(opens in new tab)](https://productresources.collibra.com/docs/collibra/latest/Content/ModelContextProtocol/co_mcp.htm)
+
+Context and control for AI.
+
+Requires a user-specific URL.
+
+[Bitrise MCP(opens in new tab)](https://docs.bitrise.io/en/bitrise-platform/ai/bitrise-mcp)
+
+Set up and manage mobile CI/CD on Bitrise: build, test, and distribute iOS, Android, Flutter, and React Native apps from your AI assistant.
+
+URL
+
+
+
+```
+https://mcp.bitrise.io/
+```
+
+[ChartMogul(opens in new tab)](https://help.chartmogul.com/article/348-chartmogul-mcp-server)
+
+Analyze subscribers, recurring revenue, and churn
+
+URL
+
+
+
+```
+https://mcp.chartmogul.com/
+```
+
+[DocuSeal(opens in new tab)](https://www.docuseal.com/guides/integrate-with-ai-agents-using-mcp)
+
+Sign, send & manage documents with DocuSeal
 
 [Macrobond Assist(opens in new tab)](https://help.macrobond.com/tutorials-training/mb-assist-user-guides/assist-user-guide/)
 
@@ -6584,124 +6250,296 @@ URL
 https://platform.macrobond.com/mcp
 ```
 
-[Orion(opens in new tab)](https://orion.com/Claude)
+[Flexport(opens in new tab)](https://apidocs.flexport.com/v3/tag/Overview/)
 
-Bring Orion Connect portfolio data and Redtail CRM together in Claude — prep for client meetings, capture follow-ups, prioritize your pipeline, and turn reports into talking points.
-
-URL
-
-
-
-```
-https://gateway.oriondenali.ai/mcp
-```
-
-[Configure Memory(opens in new tab)](https://docs.configure.dev/mcp/claude)
-
-Portable memory you own, across your AI assistants
+Make global trade so easy that there will be more of it.
 
 URL
 
 
 
 ```
-https://mcp-claude.configure.dev/mcp
+https://mcp.flexport.com/mcp
 ```
 
-[Thumbtack(opens in new tab)](https://docs.google.com/document/d/1RmGske5ktjAi9d7Ayok_yOv3a6Z2RDBSxIlX7aC5OEM/edit?usp=sharing)
+[Tabs(opens in new tab)](https://help.tabs.com/articles/7814512087-tabs-mcp-connector-setup-usage-guide)
 
-Find and hire local pros in Claude
+Make complex revenue simple at scale.
 
 URL
 
 
 
 ```
-https://mcp.thumbtack.com/mcp
+https://integrators.prod.api.tabsplatform.com/mcp
 ```
 
-[WeTransfer(opens in new tab)](https://wetransfer.com/help-center)
+[Unstructured Transform(opens in new tab)](https://docs.unstructured.io/transform/overview)
 
-Send files from your chat via WeTransfer — get a shareable link or email them to recipients, using your own WeTransfer account.
+Turn any document into AI-ready structured data
 
 URL
 
 
 
 ```
-https://mcp-server.wetransfer.com/mcp
+https://mcp.transform.unstructured.io/
 ```
 
-[GetYourGuide(opens in new tab)](https://widget.getyourguide.com/docs/mcp)
+[Shapes(opens in new tab)](https://mcp.shapes.co/)
 
-Book Tours & Activities
+Analyse your live people data, right in Claude
 
 URL
 
 
 
 ```
-https://widget.getyourguide.com/apis/mcp-apps
+https://mcp.shapes.co/mcp
 ```
 
-[Roam Research(opens in new tab)](https://roamresearch.com/#/app/help/page/80uPAx8m-)
+[Digits(opens in new tab)](https://help.digits.com/business-connections/digits-mcp-claude)
 
-Let Claude read, search, and write in your Roam graphs
+Track and analyze your finances with Digits
 
 URL
 
 
 
 ```
-https://mcp.roamresearch.com/mcp/claude
+https://api.digits.com/mcp
 ```
 
-[iubenda: Privacy policy & cookie banner(opens in new tab)](https://www.iubenda.com/en/help/222393-how-to-connect-iubenda-to-claude-and-chatgpt/)
+[Sprouts Data Intelligence(opens in new tab)](https://support.sprouts.ai/en/articles/13384582-sprouts-mcp-server-documentation#h_541c149a52)
 
-GDPR and CCPA compliance: cookie consent, cookie scanner, and terms and conditions
+From query to qualified lead in seconds.
 
 URL
 
 
 
 ```
-https://mcp-server.iubenda.com/mcp
+https://sprouts-mcp-server.kartikay-dhar.workers.dev
 ```
 
-[MindMeister(opens in new tab)](https://support.mindmeister.com/hc/en-us/articles/35527359488018-Connect-MindMeister-to-Claude-via-the-MindMeister-MCP-server)
+[Day AI(opens in new tab)](https://day.ai/mcp)
 
-Build, search, and edit mind maps in Claude.
+Know everything about your prospects & customers with CRMx
 
 URL
 
 
 
 ```
-https://mcp.mindmeister.com/mcp
+https://day.ai/api/mcp
 ```
 
-[FreshBooks(opens in new tab)](https://support.freshbooks.com/hc/en-us/articles/47907329443597)
+[Addgene(opens in new tab)](https://help.addgene.org/hc/en-us/articles/48534756585869-How-do-I-use-the-Addgene-MCP-Connector)
 
-Ask Claude how your business is really doing — straight from your FreshBooks financials
+Search Addgene's catalog of plasmids and viral preps
 
 URL
 
 
 
 ```
-https://mcp.freshbooks.com/v1
+https://mcp-server.addgene.org/mcp
 ```
 
-[AngelList(opens in new tab)](https://help.angellist.com/)
+[GoVola(opens in new tab)](https://mcp.govola.com/docs)
 
-Turn your fund into something you can talk to.
+Search for the best flight offers and get refunded if the ticket price drops even after you book
 
 URL
 
 
 
 ```
-https://mcp.angellist.com/mcp
+https://mcp.govola.com/mcp-anthropic
+```
+
+[Wonder(opens in new tab)](https://wonder.design/docs)
+
+Create and edit designs with Claude on a canvas where every design is real code.
+
+URL
+
+
+
+```
+https://mcp.wonder.so/mcp
+```
+
+[ThunderPhone(opens in new tab)](https://thunderphone.com/docs/guides/thunderphone-mcp-server)
+
+Build, test and run AI phone agents from Claude: create agents, get numbers, place calls, run test suites and campaigns, and review recordings and transcripts.
+
+URL
+
+
+
+```
+https://api.thunderphone.com/v1/mcp
+```
+
+[MyGeotab MCP(opens in new tab)](https://developers.geotab.com/ai/mcp/mygeotab/)
+
+Bring your fleet into Claude — analyze, manage, and act
+
+URL
+
+
+
+```
+https://mcp.geotab.com/mygeotab
+```
+
+[Zocks(opens in new tab)](https://help.zocks.io/en/articles/14075856-connect-to-the-zocks-mcp-server)
+
+Analyze client conversations, patterns, and insights.
+
+URL
+
+
+
+```
+https://mcp.zocks.io/v1/mcp
+```
+
+[Getty Images(opens in new tab)](https://developer.gettyimages.com/mcp/)
+
+Search, license, and use premium visuals with ease.
+
+URL
+
+
+
+```
+https://mcp.gettyimages.com/v1
+```
+
+[Harness(opens in new tab)](https://github.com/harness/mcp-server)
+
+Build, Ship and Secure your apps on Harness Platform
+
+URL
+
+
+
+```
+https://mcp.harness.io/mcp
+```
+
+[LawVu(opens in new tab)](https://help.lawvu.com/en/articles/15266786-lawvu-mcp-server)
+
+Operating system for in-house legal teams
+
+URL
+
+
+
+```
+https://mcp.lawvu.com/mcp
+```
+
+[Viberate music data(opens in new tab)](https://viberate.com/mcp-server/documentation)
+
+Music industry data inside Claude — artists, tracks, festivals, charts.
+
+URL
+
+
+
+```
+https://mcp.viberate.com/v1/sse
+```
+
+[Speeda(opens in new tab)](https://help-api.ub-speeda.com/hc/ja/articles/59195328975897-Speeda-MCP-%E3%81%AE%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+
+Bring Speeda's trusted business intelligence into your AI apps and tools: standardized company financials, industry reports, expert insights, and startup data.
+
+URL
+
+
+
+```
+https://speeda-mcp.ub-speeda.com/mcp
+```
+
+[Cube Software(opens in new tab)](https://help.cubesoftware.com/hc/en-us/articles/45569561283092-Connect-Cube-to-AI-Apps-via-MCP-Server#h_01KJBSPR1CXQ3K9NA8CSXVXYCR)
+
+Bring trusted Cube financial context into Claude. Analyze performance, model scenarios, and move decisions into action, with your Cube permissions enforced on every request.
+
+URL
+
+
+
+```
+https://mcp.cubesoftware.com/
+```
+
+[Zoho Books(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho Books MCP Server lets AI assistants access and manage accounting data using natural language.
+
+[Lacuna Research(opens in new tab)](https://lacuna.tiptreesystems.com/mcp)
+
+Literature search over 2.3M ML and AI papers with full text, author profiles and research directions.
+
+URL
+
+
+
+```
+https://lacuna.tiptreesystems.com/api/mcp
+```
+
+[LlamaParse(opens in new tab)](https://developers.llamaindex.ai/llamaparse/)
+
+Turn your documents into agent-ready context for Claude
+
+URL
+
+
+
+```
+https://mcp.llamaindex.ai/mcp
+```
+
+[Filevine(opens in new tab)](https://developer.filevine.io/docs/v2)
+
+Connect Claude to Filevine through the Filevine API to securely access and work with Filevine data and functionality.
+
+URL
+
+
+
+```
+https://api.filevineapp.com/mcp/api-v2
+```
+
+[Lawstronaut(opens in new tab)](https://dev-portal.filerskeepersapi.co/dashboard/lawstronaut/documentation)
+
+52+ million verified legal records, sourced directly from official authorities.
+
+URL
+
+
+
+```
+https://mcp.lawstronaut.com/
+```
+
+[Ideals(opens in new tab)](https://gateway.idealsvdr.com/api-docs/#description/mcp-server)
+
+Search, manage, and update your Ideals project from Claude
+
+URL
+
+
+
+```
+https://gateway.idealsvdr.com/mcp
 ```
 
 [Dext(opens in new tab)](https://help.dext.com/en/collections/1459805-dext-ai-connector)
@@ -6716,9 +6554,471 @@ URL
 https://app.dext.com/mcp
 ```
 
+[CarGurus(opens in new tab)](https://cargurus.helpscoutdocs.com/article/599-connect-ai-assistants-to-cargurus-with-the-mcp-connector)
+
+Find, buy, and research cars
+
+URL
+
+
+
+```
+https://mcp-apps.api.cargurus.com/chat-mcp/v1/stream
+```
+
+[D&B Risk Analytics(opens in new tab)](https://view.highspot.com/viewer/2b3c0624606b4d64eb092106b47ad14c)
+
+Execute risk workflows powered by the D&B Commercial Graph™
+
+URL
+
+
+
+```
+https://agents.riskanalytics.dnb.com/mcp
+```
+
+[Orion(opens in new tab)](https://orion.com/Claude)
+
+Bring Orion Connect portfolio data and Redtail CRM together in Claude — prep for client meetings, capture follow-ups, prioritize your pipeline, and turn reports into talking points.
+
+URL
+
+
+
+```
+https://gateway.oriondenali.ai/mcp
+```
+
+[WeWeb(opens in new tab)](https://docs.weweb.io/weweb-mcp/intro-to-weweb-mcp.html)
+
+Build your WeWeb projects using Claude
+
+URL
+
+
+
+```
+https://ai-api.weweb.io/v1/mcp
+```
+
+[MagicSchool AI(opens in new tab)](https://help.magicschool.ai/en/articles/15786767-using-the-magicschool-connector)
+
+Save teaching materials directly to your MagicSchool Resource Library
+
+URL
+
+
+
+```
+https://app.magicschool.ai/api/mcp
+```
+
+[Coteach(opens in new tab)](https://tlvi.notion.site/Coteach-Claude-connector-37a252dfaae08059a6c3f4f234dbf812)
+
+Create classroom-ready K-12 math diagrams in Claude
+
+URL
+
+
+
+```
+https://coteach.ai/api/mcp
+```
+
+[Melon(opens in new tab)](https://tech.kakaoent.com/ai/using-melon-mcp-server-en/)
+
+Browse music charts & your personalized music picks
+
+URL
+
+
+
+```
+https://mcp.melon.com/mcp/
+```
+
+[TreppMCP(opens in new tab)](https://www.trepp.com/trepp-mcp-use-documentation)
+
+Bring Trepp's trusted CRE, CMBS, CRE CLO, and Lending data, analytics, and market intelligence directly into your AI workflows.
+
+URL
+
+
+
+```
+https://mcp.trepp.com/v1/mcp
+```
+
+[Lumin(opens in new tab)](https://developers.luminpdf.com/tabs/mcp/client)
+
+Send documents for signature, track them to completion, and generate agreements from templates — without leaving the chat.
+
+URL
+
+
+
+```
+https://mcp.luminpdf.com/mcp
+```
+
+[WeTransfer(opens in new tab)](https://wetransfer.com/help-center)
+
+Send files from your chat via WeTransfer — get a shareable link or email them to recipients, using your own WeTransfer account.
+
+URL
+
+
+
+```
+https://mcp-server.wetransfer.com/mcp
+```
+
+[MindMeister(opens in new tab)](https://support.mindmeister.com/hc/en-us/articles/35527359488018-Connect-MindMeister-to-Claude-via-the-MindMeister-MCP-server)
+
+Build, search, and edit mind maps in Claude.
+
+URL
+
+
+
+```
+https://mcp.mindmeister.com/mcp
+```
+
+[LZ Virtual Mail(opens in new tab)](https://reference.earthclassmail.com/)
+
+Manage your physical mail from anywhere
+
+URL
+
+
+
+```
+https://api.earthclassmail.com/v2/mcp/claude
+```
+
+[Tango(opens in new tab)](https://tango.makegov.com/docs/mcp/)
+
+Search for US Government Contracting Data
+
+URL
+
+
+
+```
+https://govcon.dev/mcp
+```
+
+[Taskrabbit Booking Assistance(opens in new tab)](https://docs.google.com/document/d/1tWm33lJx4JdwN-Joqk7vydxQHaRGLod68wdS4k_hY9w/edit?tab=t.edb6z98lya3r#heading=h.2j0sep9c1ren)
+
+Find & book local Taskrabbit services near you
+
+URL
+
+
+
+```
+https://mcp.taskrabbit.com/mcp
+```
+
+[Kuliko AI(opens in new tab)](https://kuliko.ai/integrations)
+
+Your Learning Companion
+
+URL
+
+
+
+```
+https://mcp.kuliko.ai/mcp
+```
+
+[GetYourGuide(opens in new tab)](https://widget.getyourguide.com/docs/mcp)
+
+Book Tours & Activities
+
+URL
+
+
+
+```
+https://widget.getyourguide.com/apis/mcp-apps
+```
+
+[Lena(opens in new tab)](https://www.letlena.com/support)
+
+Bulk-upload ad creative and build campaigns from your AI agent. Every ad lands paused, ready to review.
+
+URL
+
+
+
+```
+https://www.letlena.com/mcp
+```
+
+[Wyndham Hotels and Resorts(opens in new tab)](https://www.wyndhamhotels.com/mcp-doc)
+
+Discover the right Wyndham Hotel for you, faster
+
+URL
+
+
+
+```
+https://mcp.wyndhamhotels.com/claude/mcp
+```
+
+[iubenda: Privacy policy & cookie banner(opens in new tab)](https://www.iubenda.com/en/help/222393-how-to-connect-iubenda-to-claude-and-chatgpt/)
+
+GDPR and CCPA compliance: cookie consent, cookie scanner, and terms and conditions
+
+URL
+
+
+
+```
+https://mcp-server.iubenda.com/mcp
+```
+
+[Order by Cash App(opens in new tab)](https://goose-docs.ai/docs/mcp/cash-app-mcp/)
+
+Discover local food spots and order with a conversation
+
+URL
+
+
+
+```
+https://connect.squareup.com/v2/mcp/cash-app
+```
+
+[Hubstaff(opens in new tab)](https://developer.hubstaff.com/#tools-mcp)
+
+AI-ready workforce insights
+
+URL
+
+
+
+```
+https://mcp.hubstaff.com/
+```
+
 [Bigin by Zoho CRM(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
 
 Simplify sales and customer management for small businesses
+
+[Configure Memory(opens in new tab)](https://docs.configure.dev/mcp/claude)
+
+Portable memory you own, across your AI assistants
+
+URL
+
+
+
+```
+https://mcp-claude.configure.dev/mcp
+```
+
+[FreshBooks(opens in new tab)](https://support.freshbooks.com/hc/en-us/articles/47907329443597)
+
+Ask Claude how your business is really doing — straight from your FreshBooks financials
+
+URL
+
+
+
+```
+https://mcp.freshbooks.com/v1
+```
+
+[MYOB(opens in new tab)](https://www.myob.com/au/support/myob-business/product-account/connecting-myob)
+
+Understand your MYOB business finances with Claude.
+
+URL
+
+
+
+```
+https://mcp.myob.com/mcp
+```
+
+[Jitter(opens in new tab)](https://help.jitter.video/en/articles/17600405-connect-jitter-to-your-ai-assistant)
+
+Turn your ideas and context into on-brand motion videos, fully editable in Jitter.
+
+URL
+
+
+
+```
+https://mcp.jitter.video/
+```
+
+[Unify(opens in new tab)](https://docs.unifygtm.com/developers/mcp)
+
+Find, enrich, and sequence prospects from 40+ data sources.
+
+URL
+
+
+
+```
+https://mcp.unifygtm.com/mcp
+```
+
+[Thumbtack(opens in new tab)](https://docs.google.com/document/d/1RmGske5ktjAi9d7Ayok_yOv3a6Z2RDBSxIlX7aC5OEM/edit?usp=sharing)
+
+Find and hire local pros in Claude
+
+URL
+
+
+
+```
+https://mcp.thumbtack.com/mcp
+```
+
+[Roam Research(opens in new tab)](https://roamresearch.com/#/app/help/page/80uPAx8m-)
+
+Let Claude read, search, and write in your Roam graphs
+
+URL
+
+
+
+```
+https://mcp.roamresearch.com/mcp/claude
+```
+
+[Fever Event Discovery(opens in new tab)](https://developer.feverup.com/)
+
+Discover live entertainment events worldwide
+
+URL
+
+
+
+```
+https://data-search.apigw.feverup.com/mcp
+```
+
+[Rockhopper(opens in new tab)](https://docs.rockhopper.co/it-setup/mcp-server)
+
+The audit trail and governance layer for every file your team and your AI touch.
+
+URL
+
+
+
+```
+https://mcp.rockhopper.co/mcp
+```
+
+[Manatal(opens in new tab)](https://support.manatal.com/docs/mcp-server-actions-new)
+
+Your AI recruiting assistant, inside Manatal
+
+URL
+
+
+
+```
+https://mcp.manatal.com/mcp
+```
+
+[GIS Cloud(opens in new tab)](https://manual.giscloud.com/knowledge-base/gis-cloud-ai-mcp/)
+
+Run your entire GIS workflow in plain language: maps, data, analysis, field apps, and reports
+
+URL
+
+
+
+```
+https://mcp.giscloud.com/mcp
+```
+
+[D&B Finance Analytics(opens in new tab)](https://view.highspot.com/viewer/240be8f4a886995f06608a5ac176cc6e)
+
+Commercial credit decisioning and portfolio risk workflows for AI
+
+URL
+
+
+
+```
+https://mcp.financeanalytics.dnb.com/mcp
+```
+
+[Loomi Connect(opens in new tab)](https://documentation.bloomreach.com/loomi-connect/docs/what-is-loomi-connect)
+
+Bloomreach's layer for exposing commerce intelligence, marketing, analytics, and search.
+
+Requires a user-specific URL.
+
+[AngelList(opens in new tab)](https://help.angellist.com/)
+
+Turn your fund into something you can talk to.
+
+URL
+
+
+
+```
+https://mcp.angellist.com/mcp
+```
+
+[Anrok(opens in new tab)](https://apidocs.anrok.com/mcp/)
+
+Read and update Anrok tax data
+
+URL
+
+
+
+```
+https://mcp.anrok.com/mcp
+```
+
+[SuperMe(opens in new tab)](https://mcp.superme.ai/mcp/docs)
+
+Ask people who've been there, get multiple perspectives, and make better decisions about your work.
+
+URL
+
+
+
+```
+https://mcp.superme.ai/
+```
+
+[Revolut X(opens in new tab)](https://www.revolut.com/blog/post/revolut-x-connects-with-your-ai-assistant-uk/)
+
+Manage your crypto portfolio
+
+URL
+
+
+
+```
+https://mcp.revolut.com/revolut-x
+```
+
+[Light(opens in new tab)](https://help.light.inc/ai-features/how-to-use-light-mcp)
+
+Work with your Light finance data in Claude
+
+URL
+
+
+
+```
+https://api.light.inc/mcp
+```
 
 Orion by Gravity
 
@@ -6744,54 +7044,6 @@ URL
 https://mcp.quicknode.com/mcp
 ```
 
-[Light(opens in new tab)](https://help.light.inc/ai-features/how-to-use-light-mcp)
-
-Work with your Light finance data in Claude
-
-URL
-
-
-
-```
-https://api.light.inc/mcp
-```
-
-[D&B Finance Analytics(opens in new tab)](https://view.highspot.com/viewer/240be8f4a886995f06608a5ac176cc6e)
-
-Commercial credit decisioning and portfolio risk workflows for AI
-
-URL
-
-
-
-```
-https://mcp.financeanalytics.dnb.com/mcp
-```
-
-[RingCentral Phone(opens in new tab)](https://mcp.labs.ringcentral.com/docs/servers/ringex-phone/)
-
-Calls, SMS, and voicemail
-
-URL
-
-
-
-```
-https://mcp.labs.ringcentral.com/ringex/phone
-```
-
-[GIS Cloud(opens in new tab)](https://manual.giscloud.com/knowledge-base/gis-cloud-ai-mcp/)
-
-Run your entire GIS workflow in plain language: maps, data, analysis, field apps, and reports
-
-URL
-
-
-
-```
-https://mcp.giscloud.com/mcp
-```
-
 [USAFacts Government Data Connector(opens in new tab)](https://usafacts.org/claude-connector/)
 
 Give Claude a better source for government data
@@ -6804,28 +7056,16 @@ URL
 https://data.mcp.usafacts.org/mcp
 ```
 
-[HighQ(opens in new tab)](https://www.thomsonreuters.com/en-gb/help/highq/highq-mcp)
+[Meridian Connector for Xero(opens in new tab)](https://xero-connector.meridian.pilot.com/faq)
 
-Securely search your HighQ matter data
-
-URL
-
-
-
-```
-https://highq-mcp.thomsonreuters.com/mcp
-```
-
-[Hubstaff(opens in new tab)](https://developer.hubstaff.com/#tools-mcp)
-
-AI-ready workforce insights
+Delegate client accounting work to Meridian Starter from Claude or Cowork.
 
 URL
 
 
 
 ```
-https://mcp.hubstaff.com/
+https://xero-connector.meridian.pilot.com/mcp
 ```
 
 [Addepar MCP(opens in new tab)](https://learn.addepar.com/hc/en-us/articles/42871547790999-Connect-Addepar-to-your-AI-system-with-MCP-closed-beta)
@@ -6840,16 +7080,28 @@ URL
 https://mcp.addepar.com/
 ```
 
-[MDN(opens in new tab)](https://developer.mozilla.org/en-US/mcp)
+[Lightfield(opens in new tab)](https://docs.lightfield.app/getting-started/mcp-quickstart/)
 
-Search & retrieval of MDN docs & browser compat data
+CRM that remembers everything and works for you.
 
 URL
 
 
 
 ```
-https://mcp.mdn.mozilla.net/
+https://mcp.lightfield.app/mcp
+```
+
+[Didit(opens in new tab)](https://docs.didit.me/)
+
+Verify identities, screen for fraud, and monitor transactions in natural language
+
+URL
+
+
+
+```
+https://mcp.didit.me/mcp/claude
 ```
 
 [8am MyCase(opens in new tab)](https://mcp.mycase.com/docs)
@@ -6864,40 +7116,70 @@ URL
 https://mcp.mycase.com/mcp
 ```
 
-[Lightfield(opens in new tab)](https://docs.lightfield.app/getting-started/mcp-quickstart/)
+[AgentPhone(opens in new tab)](https://docs.agentphone.ai/welcome)
 
-CRM that remembers everything and works for you.
-
-URL
-
-
-
-```
-https://mcp.lightfield.app/mcp
-```
-
-[Arca FDA, Trials & PubMed(opens in new tab)](https://www.arca.inc/mcp)
-
-Free biomedical research and regulatory intelligence: FDA guidance, warning letters, drug labels, device approvals & scientific literature, with original-source citations. No account needed.
+Phone numbers for AI Agents
 
 URL
 
 
 
 ```
-https://app.arca.inc/api/public/mcp
+https://mcp.agentphone.ai/mcp
 ```
 
-[MYOB(opens in new tab)](https://www.myob.com/au/support/myob-business/product-account/connecting-myob)
+[Hertz Car Rental(opens in new tab)](https://www.hertz.com/supporthub)
 
-Understand your MYOB business finances with Claude.
+Book Hertz rental cars
 
 URL
 
 
 
 ```
-https://mcp.myob.com/mcp
+https://connect.hertz.io/hoci/mcp?brand=HERTZ&clientKey=claude
+```
+
+[MDN(opens in new tab)](https://developer.mozilla.org/en-US/mcp)
+
+Search & retrieval of MDN docs & browser compat data
+
+URL
+
+
+
+```
+https://mcp.mdn.mozilla.net/
+```
+
+[Sana from Workday(opens in new tab)](https://collaborate.workday.com/t5/Workday-for-Teams-Slack-Copilot/Sana-for-Claude-EA-Program-Invitation/ta-p/2290778)
+
+Bring Workday agents, data, and actions into Claude
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://collaborate.workday.com/t5/Workday-for-Teams-Slack-Copilot/Sana-for-Claude-EA-Program-Invitation/ta-p/2290778)
+
+[CargoAi(opens in new tab)](https://cargoai.readme.io/reference/cargoai-mcp-connector-setup-documentation)
+
+Instant air cargo rates, quotes & tracking
+
+URL
+
+
+
+```
+https://api.cargoai.co/mcp
+```
+
+[Legora(opens in new tab)](https://support.legora.com/)
+
+Ask legal questions and get grounded answers with citations.
+
+URL
+
+
+
+```
+https://mcp.legora.com/mcp
 ```
 
 [PopHIVE(opens in new tab)](https://www.pophive.org/docs/mcp)
@@ -6912,18 +7194,6 @@ URL
 https://mcp.pophive.org/mcp
 ```
 
-[CargoAi(opens in new tab)](https://cargoai.readme.io/reference/cargoai-mcp-connector-setup-documentation)
-
-Instant air cargo rates, quotes & tracking
-
-URL
-
-
-
-```
-https://api.cargoai.co/mcp
-```
-
 [Black Diamond(opens in new tab)](https://bd3.bdreporting.com/info/mcp)
 
 Client, portfolio, and performance data for advisors
@@ -6936,40 +7206,28 @@ URL
 https://bd3.bdreporting.com/mcp
 ```
 
-[Anrok(opens in new tab)](https://apidocs.anrok.com/mcp/)
+[Turo(opens in new tab)](https://help.turo.com/en_us/how-to-plan-a-trip-with-the-turo-connector-in-claude-SyM8VFHYfg)
 
-Read and update Anrok tax data
-
-URL
-
-
-
-```
-https://mcp.anrok.com/mcp
-```
-
-[Revolut X(opens in new tab)](https://www.revolut.com/blog/post/revolut-x-connects-with-your-ai-assistant-uk/)
-
-Manage your crypto portfolio
+Search Turo car rentals
 
 URL
 
 
 
 ```
-https://mcp.revolut.com/revolut-x
+https://mcp.turo.com/v1/mcp
 ```
 
-[Reprise(opens in new tab)](https://reprise.zendesk.com/hc/en-us/articles/50081170817691-The-Reprise-MCP-Meet-your-AI-Demo-Engineer)
+[ALL Accor(opens in new tab)](https://developer.accor.com/blog/all-accor-live-limitless-mcp-connector)
 
-Build product tours & live sales demos
+Search and book Accor hotels
 
 URL
 
 
 
 ```
-https://app.getreprise.com/mcp
+https://mcp.dams.aws.accor.com/green/v1/mcp/apps
 ```
 
 [MoSPI(opens in new tab)](https://www.datainnovation.mospi.gov.in/mospi-mcp)
@@ -6996,172 +7254,16 @@ URL
 https://claudecompanion.gateway.api.mcafee.com/mcp
 ```
 
-[Meridian Connector for Xero(opens in new tab)](https://xero-connector.meridian.pilot.com/faq)
+[Belvo MCP(opens in new tab)](https://panorama.belvo.com/)
 
-Delegate client accounting work to Meridian Starter from Claude or Cowork.
-
-URL
-
-
-
-```
-https://xero-connector.meridian.pilot.com/mcp
-```
-
-[Abency(opens in new tab)](https://abency.com/claude-code)
-
-Gestiona todas las marcas de tu agencia desde Claude
+Understand your finances on your own terms
 
 URL
 
 
 
 ```
-https://app.abency.com/mcp
-```
-
-[Turo(opens in new tab)](https://help.turo.com/en_us/how-to-plan-a-trip-with-the-turo-connector-in-claude-SyM8VFHYfg)
-
-Search Turo car rentals
-
-URL
-
-
-
-```
-https://mcp.turo.com/v1/mcp
-```
-
-[Rockhopper(opens in new tab)](https://docs.rockhopper.co/it-setup/mcp-server)
-
-The audit trail and governance layer for every file your team and your AI touch.
-
-URL
-
-
-
-```
-https://mcp.rockhopper.co/mcp
-```
-
-[Subtext(opens in new tab)](https://subtext.fullstory.com/docs)
-
-Session replay, built for agents. Give Claude a session link and it investigates the real production session—DOM, screenshots, console, network—to find the root cause.
-
-URL
-
-
-
-```
-https://api.fullstory.com/mcp/subtext
-```
-
-[Lena(opens in new tab)](https://www.letlena.com/support)
-
-Bulk-upload ad creative and build campaigns from your AI agent. Every ad lands paused, ready to review.
-
-URL
-
-
-
-```
-https://www.letlena.com/mcp
-```
-
-[Adspirer Marketing Analytics & Attribution(opens in new tab)](https://www.adspirer.com/docs/introduction)
-
-Read-only marketing analytics across Google, Meta, TikTok, LinkedIn, Amazon, Microsoft, ChatGPT and Walmart Ads plus GA4 and Search Console — blended ROAS, attribution and conversion-tracking audits.
-
-URL
-
-
-
-```
-https://mcp.adspirer.com/analytics
-```
-
-[ALL Accor(opens in new tab)](https://developer.accor.com/blog/all-accor-live-limitless-mcp-connector)
-
-Search and book Accor hotels
-
-URL
-
-
-
-```
-https://mcp.dams.aws.accor.com/green/v1/mcp/apps
-```
-
-[Sana from Workday(opens in new tab)](https://collaborate.workday.com/t5/Workday-for-Teams-Slack-Copilot/Sana-for-Claude-EA-Program-Invitation/ta-p/2290778)
-
-Bring Workday agents, data, and actions into Claude
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://collaborate.workday.com/t5/Workday-for-Teams-Slack-Copilot/Sana-for-Claude-EA-Program-Invitation/ta-p/2290778)
-
-[Loomi Connect(opens in new tab)](https://documentation.bloomreach.com/loomi-connect/docs/what-is-loomi-connect)
-
-Bloomreach's layer for exposing commerce intelligence, marketing, analytics, and search.
-
-Requires a user-specific URL.
-
-[Stytch(opens in new tab)](https://stytch.com/docs/workspace-management/stytch-mcp)
-
-Manage your Stytch Project
-
-URL
-
-
-
-```
-https://mcp.stytch.dev/mcp
-```
-
-[LILT(opens in new tab)](https://support.lilt.com/kb/LILT-mcp)
-
-High-quality translation with human verification
-
-URL
-
-
-
-```
-https://mcp.lilt.com/mcp
-```
-
-[Civitatis(opens in new tab)](https://docs.google.com/document/d/1DHbjKxEg1WeHFBwf4uWSmW9bDJXIx-1oSx9utL5XHCY/edit?usp=sharing)
-
-Search, plan, and book tours and activities worldwide with Civitatis.
-
-URL
-
-
-
-```
-https://civitatis-claude-app.civitatis.com/mcp
-```
-
-[Legora(opens in new tab)](https://support.legora.com/)
-
-Ask legal questions and get grounded answers with citations.
-
-URL
-
-
-
-```
-https://mcp.legora.com/mcp
-```
-
-[Actively(opens in new tab)](https://app.actively.ai/docs/mcp)
-
-1:1 account agents for GTM teams
-
-URL
-
-
-
-```
-https://api.actively.ai/mcp
+https://panorama-mcp.belvo.com/mcp
 ```
 
 [Wealth.com(opens in new tab)](https://developer.wealth.com/mcp)
@@ -7176,16 +7278,124 @@ URL
 https://mcp.wealth.com/mcp
 ```
 
-[Salesflare(opens in new tab)](https://howto.salesflare.com/)
+[Reprise(opens in new tab)](https://reprise.zendesk.com/hc/en-us/articles/50081170817691-The-Reprise-MCP-Meet-your-AI-Demo-Engineer)
 
-Manage and explore your CRM in Claude
+Build product tours & live sales demos
 
 URL
 
 
 
 ```
-https://mcp.salesflare.com/mcp
+https://app.getreprise.com/mcp
+```
+
+[Subtext(opens in new tab)](https://subtext.fullstory.com/docs)
+
+Session replay, built for agents. Give Claude a session link and it investigates the real production session—DOM, screenshots, console, network—to find the root cause.
+
+URL
+
+
+
+```
+https://api.fullstory.com/mcp/subtext
+```
+
+[Bubble(opens in new tab)](https://manual.bubble.io/help-guides/ai/bubble-mcp)
+
+Build visually editable no-code apps
+
+URL
+
+
+
+```
+https://mcp.bubble.io/mcp
+```
+
+[Stytch(opens in new tab)](https://stytch.com/docs/workspace-management/stytch-mcp)
+
+Manage your Stytch Project
+
+URL
+
+
+
+```
+https://mcp.stytch.dev/mcp
+```
+
+[Civitatis(opens in new tab)](https://docs.google.com/document/d/1DHbjKxEg1WeHFBwf4uWSmW9bDJXIx-1oSx9utL5XHCY/edit?usp=sharing)
+
+Search, plan, and book tours and activities worldwide with Civitatis.
+
+URL
+
+
+
+```
+https://civitatis-claude-app.civitatis.com/mcp
+```
+
+[Wealthbox(opens in new tab)](https://help.wealthbox.com/hc/en-us/articles/55673130841371-Connect-Wealthbox-to-Claude)
+
+Search, update, and manage Wealthbox data from inside Claude
+
+URL
+
+
+
+```
+https://mcp.crmworkspace.com/mcp
+```
+
+[LILT(opens in new tab)](https://support.lilt.com/kb/LILT-mcp)
+
+High-quality translation with human verification
+
+URL
+
+
+
+```
+https://mcp.lilt.com/mcp
+```
+
+[HighQ(opens in new tab)](https://www.thomsonreuters.com/en-gb/help/highq/highq-mcp)
+
+Securely search your HighQ matter data
+
+URL
+
+
+
+```
+https://highq-mcp.thomsonreuters.com/mcp
+```
+
+[Lukka Prediction Markets Data MCP(opens in new tab)](https://github.com/lukkatech/lukka-mcps/blob/main/docs/lukka-predmar-mcp/README.md)
+
+Prediction market intelligence across several venues, including Kalshi and Polymarket: market discovery, classification, pricing, open interest and volume.
+
+URL
+
+
+
+```
+https://predmar.mcp.lukka.tech/
+```
+
+[Abency(opens in new tab)](https://abency.com/claude-code)
+
+Gestiona todas las marcas de tu agencia desde Claude
+
+URL
+
+
+
+```
+https://app.abency.com/mcp
 ```
 
 [Fitch Solutions(opens in new tab)](https://api.fitch.group/mcp-reference)
@@ -7212,17 +7422,33 @@ URL
 https://claude.mcp.kpler.com/v1/mcp/
 ```
 
-[AgentPhone(opens in new tab)](https://docs.agentphone.ai/welcome)
+[Salesflare(opens in new tab)](https://howto.salesflare.com/)
 
-Phone numbers for AI Agents
+Manage and explore your CRM in Claude
 
 URL
 
 
 
 ```
-https://mcp.agentphone.ai/mcp
+https://mcp.salesflare.com/mcp
 ```
+
+[Intralinks DealCentre AI(opens in new tab)](https://www.intralinks.com/guides/dealcentre-mcp)
+
+AI-powered access to DealCentre AI data rooms for M&A due diligence
+
+URL
+
+
+
+```
+https://deals.intralinks.com/mcp/dealcentre
+```
+
+[Vani by Zoho(opens in new tab)](https://help.vanihq.com/portal/en/kb/vani/integrations-and-add-ons/vani-mcp/articles/vani-mcp-basics)
+
+Create diagrams, visualize workflows, and manage Spaces in Vani.
 
 [Clarivate IPOne CompuMark Trademarks(opens in new tab)](https://ipone.clarivate.com/trademarks/mcp/docs)
 
@@ -7236,52 +7462,28 @@ URL
 https://ipone.clarivate.com/trademarks/mcp
 ```
 
-[Lacuna Research(opens in new tab)](https://lacuna.tiptreesystems.com/mcp)
+[Rhizome AI(opens in new tab)](https://rhizomeai.com/)
 
-Literature search over 2.3M ML and AI papers with full text, author profiles and research directions.
-
-URL
-
-
-
-```
-https://lacuna.tiptreesystems.com/api/mcp
-```
-
-[Blackthorn Forge MCP for Native Salesforce Event Management(opens in new tab)](https://forge.blackthorn.io/about)
-
-Blackthorn's MCP server for Salesforce events: create, query, and report on events, attendees, tickets, sessions, forms, and email campaigns, over 100 available tools, live against your org.
+Know what your regulator thinks
 
 URL
 
 
 
 ```
-https://forge.blackthorn.io/api/mcp
+https://rhizomeai.com/api/mcp
 ```
 
-[Lukka Prediction Markets Data MCP(opens in new tab)](https://github.com/lukkatech/lukka-mcps/blob/main/docs/lukka-predmar-mcp/README.md)
+[Vital Care Finder(opens in new tab)](https://vit.al/mcp-apps)
 
-Prediction market intelligence across several venues, including Kalshi and Polymarket: market discovery, classification, pricing, open interest and volume.
+Find and compare US doctors by specialty, medical need, location, and insurance plan.
 
 URL
 
 
 
 ```
-https://predmar.mcp.lukka.tech/
-```
-
-[Wealthbox(opens in new tab)](https://help.wealthbox.com/hc/en-us/articles/55673130841371-Connect-Wealthbox-to-Claude)
-
-Search, update, and manage Wealthbox data from inside Claude
-
-URL
-
-
-
-```
-https://mcp.crmworkspace.com/mcp
+https://mcp.vital.io/
 ```
 
 [Zacks Data(opens in new tab)](https://ai.zacksdata.com/)
@@ -7308,16 +7510,28 @@ URL
 https://mcp.instrumentl.com
 ```
 
-[isolved People Cloud(opens in new tab)](https://www.isolvedhcm.com/developer/isolved-mcp)
+[Windmill HR(opens in new tab)](https://help.gowindmill.com/)
 
-Your isolved data, inside Claude
+Draft performance reviews, manage 1:1s, send pulses, and collect feedback in Windmill, without ever leaving Claude.
 
 URL
 
 
 
 ```
-https://api.myisolved.com/restmcp-prod/mcp
+https://mcp.gowindmill.com/mcp
+```
+
+[Phished(opens in new tab)](https://developer.phished.io/)
+
+Phished's entire ZIR app at your fingertips directly in Claude
+
+URL
+
+
+
+```
+https://mcp.phished.io/mcp
 ```
 
 [Patlytics(opens in new tab)](https://mcp.patlytics.ai/docs)
@@ -7332,40 +7546,16 @@ URL
 https://mcp.patlytics.ai/mcp
 ```
 
-[Vital Care Finder(opens in new tab)](https://vit.al/mcp-apps)
+[isolved People Cloud(opens in new tab)](https://www.isolvedhcm.com/developer/isolved-mcp)
 
-Find and compare US doctors by specialty, medical need, location, and insurance plan.
-
-URL
-
-
-
-```
-https://mcp.vital.io/
-```
-
-[Bubble(opens in new tab)](https://manual.bubble.io/help-guides/ai/bubble-mcp)
-
-Build visually editable no-code apps
+Your isolved data, inside Claude
 
 URL
 
 
 
 ```
-https://mcp.bubble.io/mcp
-```
-
-[Unthread(opens in new tab)](https://docs.unthread.io/docs/unthread-ai/unthread-mcp)
-
-Manage and automate your support tickets
-
-URL
-
-
-
-```
-https://app.unthread.io/api/mcp
+https://api.myisolved.com/restmcp-prod/mcp
 ```
 
 [Atlar(opens in new tab)](https://docs.atlar.com/docs/welcome)
@@ -7380,32 +7570,52 @@ URL
 https://mcp.atlar.com/mcp
 ```
 
-[Vani by Zoho(opens in new tab)](https://help.vanihq.com/portal/en/kb/vani/integrations-and-add-ons/vani-mcp/articles/vani-mcp-basics)
+[Blackthorn Forge MCP for Native Salesforce Event Management(opens in new tab)](https://forge.blackthorn.io/about)
 
-Create diagrams, visualize workflows, and manage Spaces in Vani.
-
-[Belvo MCP(opens in new tab)](https://panorama.belvo.com/)
-
-Understand your finances on your own terms
+Blackthorn's MCP server for Salesforce events: create, query, and report on events, attendees, tickets, sessions, forms, and email campaigns, over 100 available tools, live against your org.
 
 URL
 
 
 
 ```
-https://panorama-mcp.belvo.com/mcp
+https://forge.blackthorn.io/api/mcp
 ```
 
-[SuperMe(opens in new tab)](https://mcp.superme.ai/mcp/docs)
+[Subframe(opens in new tab)](https://docs.subframe.com/agent/mcp-server)
 
-Ask people who've been there, get multiple perspectives, and make better decisions about your work.
+Design and edit UI in Subframe with the design canvas in chat
 
 URL
 
 
 
 ```
-https://mcp.superme.ai/
+https://mcp.subframe.com/mcp
+```
+
+[Strand AI(opens in new tab)](https://docs.strandai.com/mcp/claude)
+
+Predict spatial proteomics from H&E histology slides
+
+URL
+
+
+
+```
+https://mcp.strandai.com/mcp
+```
+
+[Jetpost(opens in new tab)](https://www.jetpost.com/docs)
+
+Send messages, notes, and docs to your team, email anyone, and share memory and context across Claude, ChatGPT, and other AI tools. Collaborate, hand off work, and stay in sync.
+
+URL
+
+
+
+```
+https://www.jetpost.com/mcp
 ```
 
 [PaperOffice(opens in new tab)](https://paperoffice.ai/en/developer/mcp)
@@ -7420,100 +7630,40 @@ URL
 https://mcp.paperoffice.ai/claude
 ```
 
-[Windmill HR(opens in new tab)](https://help.gowindmill.com/)
+[Unthread(opens in new tab)](https://docs.unthread.io/docs/unthread-ai/unthread-mcp)
 
-Draft performance reviews, manage 1:1s, send pulses, and collect feedback in Windmill, without ever leaving Claude.
-
-URL
-
-
-
-```
-https://mcp.gowindmill.com/mcp
-```
-
-[Definely(opens in new tab)](https://help.definely.com/en/articles/634922-definely-connector-for-claude-user-guide)
-
-Structured contract review tools for legal teams
+Manage and automate your support tickets
 
 URL
 
 
 
 ```
-https://mcp.app.definely.com
+https://app.unthread.io/api/mcp
 ```
 
-[Jitter(opens in new tab)](https://help.jitter.video/en/articles/17600405-connect-jitter-to-your-ai-assistant)
+[Embat(opens in new tab)](https://help.embat.io/hc/en-us/articles/34225505889949-TellMe-what-it-is-and-how-it-works)
 
-Turn your ideas and context into on-brand motion videos, fully editable in Jitter.
+Ask Embat about cash, debt, payments, and accounting
 
 URL
 
 
 
 ```
-https://mcp.jitter.video/
+https://tellme.embat.io/mcp
 ```
 
-[LeanData MCP(opens in new tab)](https://support.leandata.com/s/article/LeanData-MCP)
+[Actively(opens in new tab)](https://app.actively.ai/docs/mcp)
 
-Connect Claude to LeanData to administer pools, manage meetings, and audit routing.
+1:1 account agents for GTM teams
 
 URL
 
 
 
 ```
-https://mcp.leandata.com/
-```
-
-[Grasshopper Bank(opens in new tab)](https://docs.narmi.com/docs/narmi-developer-docs/bc6e7tqtatpvz-about-narmi-mcp-server)
-
-Query and analyze your financial data
-
-URL
-
-
-
-```
-https://grasshopper-mcp.prd.narmitech.com/mcp
-```
-
-[Pursuit(opens in new tab)](https://support.pursuit.us/)
-
-Find & Win Public Sector Opportunities Early
-
-URL
-
-
-
-```
-https://api.pursuit.us/mcp
-```
-
-[Clear Street(opens in new tab)](https://docs.clearstreet.com/guides/mcp/)
-
-Research and Analyze Stocks and Options.
-
-URL
-
-
-
-```
-https://api.clearstreet.com/v1/mcp
-```
-
-[Aiwyn Tax (formerly Column Tax)(opens in new tab)](https://docs.columntax.com/page/aiwyn-tax-mcp-server)
-
-Estimate your federal & state taxes with Aiwyn's tax engine
-
-URL
-
-
-
-```
-https://mcp.columnapi.com/mcp
+https://api.actively.ai/mcp
 ```
 
 [Verisk XactRestore(opens in new tab)](https://veriskpropertyestimatingsolutions.my.site.com/s/article/2622)
@@ -7552,11 +7702,33 @@ URL
 https://ai-tools.tillermoney.com/mcp
 ```
 
-[Tray.ai(opens in new tab)](https://tray.ai/documentation/platform/artificial-intelligence/agent-gateway/connecting-clients)
+[Definely(opens in new tab)](https://help.definely.com/en/articles/634922-definely-connector-for-claude-user-guide)
 
-Automate 700+ apps & workflows with governance
+Structured contract review tools for legal teams
 
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://tray.ai/documentation/platform/artificial-intelligence/agent-gateway/connecting-clients)
+URL
+
+
+
+```
+https://mcp.app.definely.com
+```
+
+[Catalyst by Zoho(opens in new tab)](https://docs.catalyst.zoho.com/en/)
+
+Build, deploy and host apps.
+
+[Clear Street(opens in new tab)](https://docs.clearstreet.com/guides/mcp/)
+
+Research and Analyze Stocks and Options.
+
+URL
+
+
+
+```
+https://api.clearstreet.com/v1/mcp
+```
 
 [The Economist - Graphs(opens in new tab)](https://mcp-app.economist.com/docs/connector)
 
@@ -7570,57 +7742,29 @@ URL
 https://mcp-app.economist.com/mcp/claude
 ```
 
-[Phished(opens in new tab)](https://developer.phished.io/)
+[Grasshopper Bank(opens in new tab)](https://docs.narmi.com/docs/narmi-developer-docs/bc6e7tqtatpvz-about-narmi-mcp-server)
 
-Phished's entire ZIR app at your fingertips directly in Claude
-
-URL
-
-
-
-```
-https://mcp.phished.io/mcp
-```
-
-[Getty Images(opens in new tab)](https://developer.gettyimages.com/mcp/)
-
-Search, license, and use premium visuals with ease.
+Query and analyze your financial data
 
 URL
 
 
 
 ```
-https://mcp.gettyimages.com/v1
+https://grasshopper-mcp.prd.narmitech.com/mcp
 ```
 
-[Clarity AI(opens in new tab)](https://clarity-sfdr20-mcp.pro.clarity.ai/)
+[Chariot(opens in new tab)](https://help.givechariot.com/account-management/chariot-mcp-server)
 
-Simulate fund classifications under proposed SFDR 2.0
+Manage your nonprofit's DAF donations and deposits
 
 URL
 
 
 
 ```
-https://clarity-sfdr20-mcp.pro.clarity.ai/mcp
+https://api.givechariot.com/mcp
 ```
-
-[Embat(opens in new tab)](https://help.embat.io/hc/en-us/articles/34225505889949-TellMe-what-it-is-and-how-it-works)
-
-Ask Embat about cash, debt, payments, and accounting
-
-URL
-
-
-
-```
-https://tellme.embat.io/mcp
-```
-
-[Catalyst by Zoho(opens in new tab)](https://docs.catalyst.zoho.com/en/)
-
-Build, deploy and host apps.
 
 [Restream(opens in new tab)](https://support.restream.io/en/articles/15481143-restream-mcp-server)
 
@@ -7634,268 +7778,16 @@ URL
 https://mcp.restream.io/mcp
 ```
 
-[Intralinks DealCentre AI(opens in new tab)](https://www.intralinks.com/guides/dealcentre-mcp)
+[Aiwyn Tax (formerly Column Tax)(opens in new tab)](https://docs.columntax.com/page/aiwyn-tax-mcp-server)
 
-AI-powered access to DealCentre AI data rooms for M&A due diligence
-
-URL
-
-
-
-```
-https://deals.intralinks.com/mcp/dealcentre
-```
-
-[AfterShip Post-Purchase(opens in new tab)](https://www.aftership.com/docs/post-purchase-mcp)
-
-Track shipments and returns with AfterShip context
+Estimate your federal & state taxes with Aiwyn's tax engine
 
 URL
 
 
 
 ```
-https://mcp.aftership.com/post-purchase
-```
-
-[Paytm Payment Gateway(opens in new tab)](https://www.paytmpayments.com/docs/mcp-server-overview)
-
-Make Claude your Paytm Payments assistant
-
-URL
-
-
-
-```
-https://mcp.paytmpayments.com/mcp
-```
-
-[Supersei CRM(opens in new tab)](https://supersei.ai/docs/claude)
-
-Run your Supersei sales CRM from a conversation: leads, calls, WhatsApp, meetings, campaigns, reports and workspace setup, with exactly your permissions.
-
-URL
-
-
-
-```
-https://api.supersei.com/mcp
-```
-
-[Elastic Cloud Serverless(opens in new tab)](https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/mcp-server)
-
-Search, Observe, and Protect your Elasticsearch Data
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/mcp-server)
-
-[Rhizome AI(opens in new tab)](https://rhizomeai.com/)
-
-Know what your regulator thinks
-
-URL
-
-
-
-```
-https://rhizomeai.com/api/mcp
-```
-
-[xTiles(opens in new tab)](https://xtiles.app/en/blog/xtiles-mcp-claude-integration-guide/)
-
-Projects that keep Claude in context
-
-URL
-
-
-
-```
-https://mcp.xtiles.app/mcp
-```
-
-[Privacy.com(opens in new tab)](https://developers.privacy.com/docs/mcp-server)
-
-Manage virtual cards and track your spending patterns
-
-URL
-
-
-
-```
-https://mcp.privacy.com
-```
-
-[Origin(opens in new tab)](https://support.originhq.com/docs/origin-mcp-server)
-
-See what AI agents are doing across your endpoint fleet
-
-URL
-
-
-
-```
-https://mcp.prod.originhq.com/mcp
-```
-
-[Questrade(opens in new tab)](https://www.questrade.com/learning/using-questrade/connect-questrade-to-your-ai-tool)
-
-Connect Claude to your Questrade brokerage account to check your portfolio, get real-time market data, and explore trades.
-
-URL
-
-
-
-```
-https://mcp.questrade.com/v1/brokerage/mcp
-```
-
-[Subframe(opens in new tab)](https://docs.subframe.com/agent/mcp-server)
-
-Design and edit UI in Subframe with the design canvas in chat
-
-URL
-
-
-
-```
-https://mcp.subframe.com/mcp
-```
-
-[Jetpost(opens in new tab)](https://www.jetpost.com/docs)
-
-Send messages, notes, and docs to your team, email anyone, and share memory and context across Claude, ChatGPT, and other AI tools. Collaborate, hand off work, and stay in sync.
-
-URL
-
-
-
-```
-https://www.jetpost.com/mcp
-```
-
-[mabl(opens in new tab)](https://help.mabl.com/hc/en-us/articles/47299375773844-mabl-MCP-overview)
-
-Author, run, edit, and analyze end-to-end tests
-
-URL
-
-
-
-```
-https://mcp.mabl.com/mcp
-```
-
-[Allo(opens in new tab)](https://help.withallo.com/en/integrations/mcp)
-
-Send SMS, pull transcripts, and manage CRM contacts
-
-URL
-
-
-
-```
-https://mcp.withallo.com/mcp
-```
-
-[Diffit(opens in new tab)](https://web.diffit.me/diffit-in-claude-for-k12)
-
-Quality, classroom-ready resources for anything
-
-URL
-
-
-
-```
-https://api.diffit.me/mcp
-```
-
-[Visier(opens in new tab)](https://docs.visier.com/developer/agents/mcp/mcp-server.htm)
-
-Find people, productivity and business impact insights
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.visier.com/developer/agents/mcp/mcp-server-set-up.htm)
-
-[ShipHero MCP(opens in new tab)](https://developer.shiphero.com/shiphero-ai-toolkit/?utm_source=chatgpt.com)
-
-Manage your ShipHero operations from Claude.
-
-URL
-
-
-
-```
-https://mcp.shiphero.com/mcp
-```
-
-[Control Plane(opens in new tab)](https://docs.controlplane.com/)
-
-Deploy, scale, and debug cloud apps from one platform
-
-URL
-
-
-
-```
-https://mcp.cpln.io/mcp
-```
-
-[中央社新聞 CNA TAIWAN NEWS(opens in new tab)](https://ask.cna.com.tw/ask)
-
-把中央社可信新聞接進你的 AI｜Taiwan CNA news, sourced answers
-
-URL
-
-
-
-```
-https://ask.cna.com.tw/mcp/connect
-```
-
-[MeisterTask(opens in new tab)](https://support.meistertask.com/hc/en-us/articles/35486711538322-Connect-MeisterTask-to-Claude-via-the-MeisterTask-MCP-server)
-
-Create, search, and update tasks, projects, and notes.
-
-URL
-
-
-
-```
-https://mcp.meistertask.com/mcp
-```
-
-[Nutshell CRM(opens in new tab)](https://support.nutshell.com/en/articles/12631143-mcp-server)
-
-Connect Claude to Nutshell CRM to search leads, contacts, and companies, pull sales reports, and review deal timelines - all without leaving chat.
-
-URL
-
-
-
-```
-https://app.nutshell.com/mcp
-```
-
-[Breezy HR MCP(opens in new tab)](https://help.breezy.hr/en/articles/16358783-breezy-mcp-server-connection)
-
-Turn a conversation with Claude into actual work. Connect to Breezy to manage your hiring workflow, from job creation to reporting on hiring activity
-
-URL
-
-
-
-```
-https://mcp.breezy.hr/mcp
-```
-
-[Jump(opens in new tab)](https://help.jumpapp.com/en/collections/10384004-ai-tools-automation-insights)
-
-Trusted AI for advisors & financial professionals
-
-URL
-
-
-
-```
-https://my.jumpapp.com/mcp
+https://mcp.columnapi.com/mcp
 ```
 
 [Mollie(opens in new tab)](https://docs.mollie.com/)
@@ -7910,183 +7802,113 @@ URL
 https://mcp.mollie.com/mcp
 ```
 
-[Strand AI(opens in new tab)](https://docs.strandai.com/mcp/claude)
+[Tray.ai(opens in new tab)](https://tray.ai/documentation/platform/artificial-intelligence/agent-gateway/connecting-clients)
 
-Predict spatial proteomics from H&E histology slides
+Automate 700+ apps & workflows with governance
 
-URL
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://tray.ai/documentation/platform/artificial-intelligence/agent-gateway/connecting-clients)
 
-
+[AfterShip Post-Purchase(opens in new tab)](https://www.aftership.com/docs/post-purchase-mcp)
 
-```
-https://mcp.strandai.com/mcp
-```
-
-[Turquoise(opens in new tab)](https://turquoise.health/resources/blog/guide-to-the-turquoise-connector-mcp)
-
-Query Turquoise's proprietary healthcare pricing data
+Track shipments and returns with AfterShip context
 
 URL
 
 
 
 ```
-https://mcp.turquoise.health/mcp
+https://mcp.aftership.com/post-purchase
 ```
 
-[Fourthwall(opens in new tab)](https://docs.fourthwall.com/)
+[Elastic Cloud Serverless(opens in new tab)](https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/mcp-server)
 
-Make custom merch & streetwear
+Search, Observe, and Protect your Elasticsearch Data
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/mcp-server)
+
+[ShipHero MCP(opens in new tab)](https://developer.shiphero.com/shiphero-ai-toolkit/?utm_source=chatgpt.com)
+
+Manage your ShipHero operations from Claude.
 
 URL
 
 
 
 ```
-https://mcp.fourthwall.com/app
+https://mcp.shiphero.com/mcp
 ```
 
-[Planday(opens in new tab)](https://help.planday.com/en/articles/776982-connect-planday-to-claude)
+[Supersei CRM(opens in new tab)](https://supersei.ai/docs/claude)
 
-Manage Planday scheduling (Early access)
+Run your Supersei sales CRM from a conversation: leads, calls, WhatsApp, meetings, campaigns, reports and workspace setup, with exactly your permissions.
 
 URL
 
 
 
 ```
-https://public-mcp-server.prod-westeurope.planday.cloud/mcp
+https://api.supersei.com/mcp
 ```
 
-[TwinMind(opens in new tab)](https://twinmind.com/blogs/twinmind-mcp)
+[Questrade(opens in new tab)](https://www.questrade.com/learning/using-questrade/connect-questrade-to-your-ai-tool)
 
-AI notes & Memory
+Connect Claude to your Questrade brokerage account to check your portfolio, get real-time market data, and explore trades.
 
 URL
 
 
 
 ```
-https://api.twinmind.com/mcp
+https://mcp.questrade.com/v1/brokerage/mcp
 ```
 
-[Vuetify MCP(opens in new tab)](https://0.vuetifyjs.com/guide/tooling/vuetify-mcp)
+[Allo(opens in new tab)](https://help.withallo.com/en/integrations/mcp)
 
-Official Vuetify docs, APIs, and bins for AI agents
+Send SMS, pull transcripts, and manage CRM contacts
 
 URL
 
 
 
 ```
-https://mcp.vuetifyjs.com/mcp
+https://mcp.withallo.com/mcp
 ```
 
-[Specter(opens in new tab)](https://intercom.help/specter-labs/en/collections/19583091-specter-mcp)
+[Clarity AI(opens in new tab)](https://clarity-sfdr20-mcp.pro.clarity.ai/)
 
-Company discovery & research
+Simulate fund classifications under proposed SFDR 2.0
 
 URL
 
 
 
 ```
-https://mcp.tryspecter.com/mcp
+https://clarity-sfdr20-mcp.pro.clarity.ai/mcp
 ```
 
-[Starburst(opens in new tab)](https://docs.starburst.io/starburst-galaxy/ai-workflows/mcp-server.html)
+[Breezy HR MCP(opens in new tab)](https://help.breezy.hr/en/articles/16358783-breezy-mcp-server-connection)
 
-Securely retrieve data from your federated data sources
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.starburst.io/starburst-galaxy/ai-workflows/mcp-server.html)
-
-[Jentic(opens in new tab)](https://docs.jentic.com/guides/mcp/remote-mcp/)
-
-Search 10,000+ APIs and get the one you need
+Turn a conversation with Claude into actual work. Connect to Breezy to manage your hiring workflow, from job creation to reporting on hiring activity
 
 URL
 
 
 
 ```
-https://api.jentic.com/mcp
+https://mcp.breezy.hr/mcp
 ```
 
-[WebMCP Evaluator(opens in new tab)](https://www.webmcp-eval.com/connect.html)
+[LeanData MCP(opens in new tab)](https://support.leandata.com/s/article/LeanData-MCP)
 
-Get an actionable, detailed review and build plan for making any public page ready for AI agents, based on your content, not generalized advice.
+Connect Claude to LeanData to administer pools, manage meetings, and audit routing.
 
 URL
 
 
 
 ```
-https://mcp.webmcp-eval.com/mcp
+https://mcp.leandata.com/
 ```
-
-[Ketryx(opens in new tab)](https://docs.ketryx.com/reference/ketryx-mcp-server)
-
-Search and explore regulated software lifecycle data
-
-URL
-
-
-
-```
-https://app.ketryx.com/api/mcp
-```
-
-[LinkSquares(opens in new tab)](https://help.linksquares.com/hc/en-us/articles/38837295741335-Setting-Up-the-LinkSquares-Agentic-Platform-Connector-in-Claude)
-
-Automate legal intake and contract intelligence — create agreements, manage legal requests, and search your contract data directly from Claude.
-
-URL
-
-
-
-```
-https://ai-chat-service.linksquares.com/v1/mcp/external
-```
-
-[D&B Hoovers(opens in new tab)](https://view.highspot.com/viewer/27468c07a47b8fd99abdd662c679235c)
-
-Access trusted D&B intelligence, contacts, and signals to uncover opportunities and take the next best action.
-
-URL
-
-
-
-```
-https://mcp.hoovers.dnb.com/mcp
-```
-
-[Aurora(opens in new tab)](https://mcp-docs.ai.consilio.com/)
-
-Search your Consilio matters, docs, and more.
-
-URL
-
-
-
-```
-https://mcp.ai.consilio.com
-```
-
-[Sendcloud(opens in new tab)](https://sendcloud.dev/docs/getting-started/mcp-server)
-
-Manage your shipping without leaving the chat.
-
-URL
-
-
-
-```
-https://mcp.sendcloud.com/mcp
-```
-
-[Dagster+ MCP(opens in new tab)](https://docs.dagster.io/getting-started/ai-tools/dagster-mcp)
-
-Investigate issues and take action in your Dagster+ deployment from Claude.
 
 [Trainual(opens in new tab)](https://help.trainual.com/en/the-trainual-mcp-server)
 
@@ -8100,270 +7922,28 @@ URL
 https://mcp.trainual.com/
 ```
 
-[Zoho Show(opens in new tab)](https://help.zoho.com/portal/en/kb/show/zoho-show-integrations/show-mcp)
+[Paytm Payment Gateway(opens in new tab)](https://www.paytmpayments.com/docs/mcp-server-overview)
 
-Create, edit and manage presentation decks
-
-[Contract-Factory — Sociétés & SIREN(opens in new tab)](https://www.contract-factory.com/connecteur-ia.php)
-
-Infos officielles des entreprises françaises (RNE)
+Make Claude your Paytm Payments assistant
 
 URL
 
 
 
 ```
-https://www.contract-factory.com/mcp.php
+https://mcp.paytmpayments.com/mcp
 ```
 
-[JupiterOne(opens in new tab)](https://docs.jupiterone.io/integrations/jupiterone-mcp-server)
+[mabl(opens in new tab)](https://help.mabl.com/hc/en-us/articles/47299375773844-mabl-MCP-overview)
 
-Ask questions about your JupiterOne agentic security and it asset graph and manage alerts, rules, and dashboards — in natural language.
-
-[Zoho CRM(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
-
-Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
-
-[Chariot(opens in new tab)](https://help.givechariot.com/account-management/chariot-mcp-server)
-
-Manage your nonprofit's DAF donations and deposits
+Author, run, edit, and analyze end-to-end tests
 
 URL
 
 
 
 ```
-https://api.givechariot.com/mcp
-```
-
-[Richpanel AI(opens in new tab)](https://updates.richpanel.com/connect-claude-to-your-richpanel-helpdesk-333898)
-
-Run your Richpanel helpdesk and AI support agent from Claude.
-
-URL
-
-
-
-```
-https://mcp.richpanel.com/mcp
-```
-
-[Cloze MCP(opens in new tab)](https://help.cloze.com/article/2992-cloze-mcp-server)
-
-Cloze Relationship Management
-
-URL
-
-
-
-```
-https://api.cloze.com/v1/mcp
-```
-
-[Spacefast(opens in new tab)](https://spacefast.com/docs/agents)
-
-Build and share your AI work
-
-URL
-
-
-
-```
-https://mcp.spacefast.com/
-```
-
-[Terminal49(opens in new tab)](https://terminal49.com/docs/mcp/home)
-
-Track ocean shipments and containers
-
-URL
-
-
-
-```
-https://mcp.terminal49.com/
-```
-
-[Checkatrade(opens in new tab)](https://www.checkatrade.com/blog/checkatrade-on-claude/)
-
-Find trusted local tradespeople and book fixed-price jobs — without leaving Claude.
-
-URL
-
-
-
-```
-https://api.checkatrade.com/consumer-claude-mcp/v1/mcp
-```
-
-[Kindora Funder Discovery(opens in new tab)](https://kindora.co/mcp)
-
-Find funders who support causes like yours
-
-URL
-
-
-
-```
-https://mcp.kindora.co/mcp
-```
-
-[Lloyd by The L Suite(opens in new tab)](https://docs.google.com/document/d/1glRh-BdxnTPxzM1cZLzCcmlgIW5-dQ4-NnnStfhI6vk/edit?tab=t.0#heading=h.hgwkvyizzdb3)
-
-Inhouse counsel insights for members of The L Suite
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.google.com/forms/d/e/1FAIpQLSeK2KFt1G1XbqgQdp2J-cvnLDtiUDigSsTjFH-Hk_B-Va0pRw/viewform?usp=publish-editor)
-
-[atlasFindings(opens in new tab)](https://www.esentire.com/what-we-do/security-operations-platform/atlas-claude-mcp)
-
-Search, investigate, and act on Atlas data
-
-URL
-
-
-
-```
-https://api.esentire.com/mcp/rpc
-```
-
-[Cotality(opens in new tab)](https://develop.cotality.com/mcp/overview)
-
-Access Cotality’s property and location intelligence
-
-URL
-
-
-
-```
-https://mcp.cotality.com/mcp
-```
-
-[Givebutter(opens in new tab)](https://docs.givebutter.com/ai-connections)
-
-Manage your fundraising
-
-URL
-
-
-
-```
-https://mcp.givebutter.com/mcp
-```
-
-[Vertiso Memory(opens in new tab)](https://memory.vertiso.ai/docs/install)
-
-Portable, durable memory for every AI agent you use
-
-URL
-
-
-
-```
-https://memory.vertiso.ai/mcp
-```
-
-[Craft.io(opens in new tab)](https://help.craft.io/en/articles/15069070-introduction-to-the-craft-io-mcp-server)
-
-Manage your end-to-end product lifecycle - backlog, PRDs, customer feedback, roadmaps, and strategic OKRs - with Claude connected directly to your Craft.io data.
-
-[Adspirer Retail Media Ads(opens in new tab)](https://www.adspirer.com/docs/introduction)
-
-Retail media agent for Amazon Ads and Walmart Connect — Sponsored Products, Sponsored Brands and Sponsored Display. Plans, launches, and optimizes your retail advertising campaigns with your approval
-
-URL
-
-
-
-```
-https://mcp.adspirer.com/retail-ads
-```
-
-[Superlawyer(opens in new tab)](https://lawcompany.notion.site/MCP-3dbd75a82a3080bfb968fc580a7afde5)
-
-Answer Korean law questions, analyze case documents, and browse your cases
-
-URL
-
-
-
-```
-https://mcp.superlawyer.co.kr/api/mcp
-```
-
-[Lorikeet(opens in new tab)](https://docs.lorikeetcx.ai/mcp/mcp-server)
-
-A universal concierge for complex businesses
-
-URL
-
-
-
-```
-https://mcp.lorikeetcx.ai
-```
-
-[Ivo(opens in new tab)](https://www.ivo.ai/product/intelligence)
-
-Explore your contracts, ask questions with supporting evidence, and build renewal calendars with Ivo.
-
-Requires a user-specific URL.
-
-[Zoom Whiteboard for Claude(opens in new tab)](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0087793)
-
-Create and manage AI-powered whiteboards in Zoom directly from Claude.
-
-URL
-
-
-
-```
-https://mcp.zoom.us/mcp/whiteboard/streamable
-```
-
-[Novasol(opens in new tab)](https://mcp.novasol.com/try?openInstructions=true)
-
-Search holiday homes across Europe
-
-URL
-
-
-
-```
-https://mcp.novasol.com/mcp
-```
-
-[Tines 3B(opens in new tab)](https://docs.3b.tines.com/)
-
-Create, test, and ship apps, agents, and automations on Tines 3B without leaving Claude.
-
-Requires a user-specific URL.
-
-[Zoho Books(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
-
-Zoho Books MCP Server lets AI assistants access and manage accounting data using natural language.
-
-[NumbersGame MCP(opens in new tab)](https://app.numbersgame.xyz/guide)
-
-Query and update QuickBooks Online and Xero from Claude — invoices, bills, reports, and reconciliations.
-
-URL
-
-
-
-```
-https://mcp.numbersgame.xyz/mcp
-```
-
-[Cloverleaf(opens in new tab)](https://help.cloverleaf.me/en/articles/15532863-how-do-i-connect-cloverleaf-to-claude-using-the-mcp-connector)
-
-Bring Cloverleaf's personality insights into Claude to understand how you and your colleagues work together, and get coaching grounded in real assessment data, not generic advice.
-
-URL
-
-
-
-```
-https://app.cloverleaf.me/api/mcp
+https://mcp.mabl.com/mcp
 ```
 
 [Brightcove(opens in new tab)](https://www.brightcove.com/products/brightcove-mcp)
@@ -8378,40 +7958,418 @@ URL
 https://mcp.brightcove.com/mcp
 ```
 
-[Bonsai(opens in new tab)](https://docs.hellobonsai.com/)
+[xTiles(opens in new tab)](https://xtiles.app/en/blog/xtiles-mcp-claude-integration-guide/)
 
-CRM, proposals, contracts, time tracking and invoices for freelancers and consultants
-
-URL
-
-
-
-```
-https://mcp.hellobonsai.com/mcp
-```
-
-[SuperBooks(opens in new tab)](https://docs.superbooks.io/mcp)
-
-Financial OS for small businesses
+Projects that keep Claude in context
 
 URL
 
 
 
 ```
-https://app.superbooks.io/mcp
+https://mcp.xtiles.app/mcp
 ```
 
-[Prefect(opens in new tab)](https://docs.prefect.io/v3/how-to-guides/ai/use-prefect-mcp-server)
+[Fourthwall(opens in new tab)](https://docs.fourthwall.com/)
 
-Inspect Prefect workflows
+Make custom merch & streetwear
 
 URL
 
 
 
 ```
-https://prefect.fastmcp.app/mcp
+https://mcp.fourthwall.com/app
+```
+
+[Zoom Whiteboard for Claude(opens in new tab)](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0087793)
+
+Create and manage AI-powered whiteboards in Zoom directly from Claude.
+
+URL
+
+
+
+```
+https://mcp.zoom.us/mcp/whiteboard/streamable
+```
+
+[Privacy.com(opens in new tab)](https://developers.privacy.com/docs/mcp-server)
+
+Manage virtual cards and track your spending patterns
+
+URL
+
+
+
+```
+https://mcp.privacy.com
+```
+
+[Nutshell CRM(opens in new tab)](https://support.nutshell.com/en/articles/12631143-mcp-server)
+
+Connect Claude to Nutshell CRM to search leads, contacts, and companies, pull sales reports, and review deal timelines - all without leaving chat.
+
+URL
+
+
+
+```
+https://app.nutshell.com/mcp
+```
+
+[Origin(opens in new tab)](https://support.originhq.com/docs/origin-mcp-server)
+
+See what AI agents are doing across your endpoint fleet
+
+URL
+
+
+
+```
+https://mcp.prod.originhq.com/mcp
+```
+
+[Jump(opens in new tab)](https://help.jumpapp.com/en/collections/10384004-ai-tools-automation-insights)
+
+Trusted AI for advisors & financial professionals
+
+URL
+
+
+
+```
+https://my.jumpapp.com/mcp
+```
+
+[Diffit(opens in new tab)](https://web.diffit.me/diffit-in-claude-for-k12)
+
+Quality, classroom-ready resources for anything
+
+URL
+
+
+
+```
+https://api.diffit.me/mcp
+```
+
+[Dagster+ MCP(opens in new tab)](https://docs.dagster.io/getting-started/ai-tools/dagster-mcp)
+
+Investigate issues and take action in your Dagster+ deployment from Claude.
+
+[MeisterTask(opens in new tab)](https://support.meistertask.com/hc/en-us/articles/35486711538322-Connect-MeisterTask-to-Claude-via-the-MeisterTask-MCP-server)
+
+Create, search, and update tasks, projects, and notes.
+
+URL
+
+
+
+```
+https://mcp.meistertask.com/mcp
+```
+
+[Specter(opens in new tab)](https://intercom.help/specter-labs/en/collections/19583091-specter-mcp)
+
+Company discovery & research
+
+URL
+
+
+
+```
+https://mcp.tryspecter.com/mcp
+```
+
+[LinkSquares(opens in new tab)](https://help.linksquares.com/hc/en-us/articles/38837295741335-Setting-Up-the-LinkSquares-Agentic-Platform-Connector-in-Claude)
+
+Automate legal intake and contract intelligence — create agreements, manage legal requests, and search your contract data directly from Claude.
+
+URL
+
+
+
+```
+https://ai-chat-service.linksquares.com/v1/mcp/external
+```
+
+[Richpanel AI(opens in new tab)](https://updates.richpanel.com/connect-claude-to-your-richpanel-helpdesk-333898)
+
+Run your Richpanel helpdesk and AI support agent from Claude.
+
+URL
+
+
+
+```
+https://mcp.richpanel.com/mcp
+```
+
+[JupiterOne(opens in new tab)](https://docs.jupiterone.io/integrations/jupiterone-mcp-server)
+
+Ask questions about your JupiterOne agentic security and it asset graph and manage alerts, rules, and dashboards — in natural language.
+
+[中央社新聞 CNA TAIWAN NEWS(opens in new tab)](https://ask.cna.com.tw/ask)
+
+把中央社可信新聞接進你的 AI｜Taiwan CNA news, sourced answers
+
+URL
+
+
+
+```
+https://ask.cna.com.tw/mcp/connect
+```
+
+[Visier(opens in new tab)](https://docs.visier.com/developer/agents/mcp/mcp-server.htm)
+
+Find people, productivity and business impact insights
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.visier.com/developer/agents/mcp/mcp-server-set-up.htm)
+
+[WeInc(opens in new tab)](https://my.we.inc/developers)
+
+Make and publish a real website from your Claude chat, with your own domain, a contact form, online booking and changes by chat.
+
+URL
+
+
+
+```
+https://my.we.inc/api/mcp
+```
+
+[Zoho Show(opens in new tab)](https://help.zoho.com/portal/en/kb/show/zoho-show-integrations/show-mcp)
+
+Create, edit and manage presentation decks
+
+[Planday(opens in new tab)](https://help.planday.com/en/articles/776982-connect-planday-to-claude)
+
+Manage Planday scheduling (Early access)
+
+URL
+
+
+
+```
+https://public-mcp-server.prod-westeurope.planday.cloud/mcp
+```
+
+[Spacefast(opens in new tab)](https://spacefast.com/docs/agents)
+
+Build and share your AI work
+
+URL
+
+
+
+```
+https://mcp.spacefast.com/
+```
+
+[TwinMind(opens in new tab)](https://twinmind.com/blogs/twinmind-mcp)
+
+AI notes & Memory
+
+URL
+
+
+
+```
+https://api.twinmind.com/mcp
+```
+
+[Control Plane(opens in new tab)](https://docs.controlplane.com/)
+
+Deploy, scale, and debug cloud apps from one platform
+
+URL
+
+
+
+```
+https://mcp.cpln.io/mcp
+```
+
+[D&B Hoovers(opens in new tab)](https://view.highspot.com/viewer/27468c07a47b8fd99abdd662c679235c)
+
+Access trusted D&B intelligence, contacts, and signals to uncover opportunities and take the next best action.
+
+URL
+
+
+
+```
+https://mcp.hoovers.dnb.com/mcp
+```
+
+[Sendcloud(opens in new tab)](https://sendcloud.dev/docs/getting-started/mcp-server)
+
+Manage your shipping without leaving the chat.
+
+URL
+
+
+
+```
+https://mcp.sendcloud.com/mcp
+```
+
+[Turquoise(opens in new tab)](https://turquoise.health/resources/blog/guide-to-the-turquoise-connector-mcp)
+
+Query Turquoise's proprietary healthcare pricing data
+
+URL
+
+
+
+```
+https://mcp.turquoise.health/mcp
+```
+
+[SuperLawyer(opens in new tab)](https://lawcompany.notion.site/MCP-3dbd75a82a3080bfb968fc580a7afde5)
+
+Answer Korean law questions, analyze case documents, and browse your cases
+
+URL
+
+
+
+```
+https://mcp.superlawyer.co.kr/api/mcp
+```
+
+[Ketryx(opens in new tab)](https://docs.ketryx.com/reference/ketryx-mcp-server)
+
+Search and explore regulated software lifecycle data
+
+URL
+
+
+
+```
+https://app.ketryx.com/api/mcp
+```
+
+[Ivo(opens in new tab)](https://www.ivo.ai/product/intelligence)
+
+Explore your contracts, ask questions with supporting evidence, and build renewal calendars with Ivo.
+
+Requires a user-specific URL.
+
+[Starburst(opens in new tab)](https://docs.starburst.io/starburst-galaxy/ai-workflows/mcp-server.html)
+
+Securely retrieve data from your federated data sources
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.starburst.io/starburst-galaxy/ai-workflows/mcp-server.html)
+
+[Terminal49(opens in new tab)](https://terminal49.com/docs/mcp/home)
+
+Track ocean shipments and containers
+
+URL
+
+
+
+```
+https://mcp.terminal49.com/
+```
+
+[Adspirer Retail Media Ads(opens in new tab)](https://www.adspirer.com/docs/introduction)
+
+Retail media agent for Amazon Ads and Walmart Connect — Sponsored Products, Sponsored Brands and Sponsored Display. Plans, launches, and optimizes your retail advertising campaigns with your approval
+
+URL
+
+
+
+```
+https://mcp.adspirer.com/retail-ads
+```
+
+[Jentic(opens in new tab)](https://docs.jentic.com/guides/mcp/remote-mcp/)
+
+Search 10,000+ APIs and get the one you need
+
+URL
+
+
+
+```
+https://api.jentic.com/mcp
+```
+
+[Contract-Factory — Sociétés & SIREN(opens in new tab)](https://www.contract-factory.com/connecteur-ia.php)
+
+Infos officielles des entreprises françaises (RNE)
+
+URL
+
+
+
+```
+https://www.contract-factory.com/mcp.php
+```
+
+[Cotality(opens in new tab)](https://develop.cotality.com/mcp/overview)
+
+Access Cotality’s property and location intelligence
+
+URL
+
+
+
+```
+https://mcp.cotality.com/mcp
+```
+
+[Vuetify MCP(opens in new tab)](https://0.vuetifyjs.com/guide/tooling/vuetify-mcp)
+
+Official Vuetify docs, APIs, and bins for AI agents
+
+URL
+
+
+
+```
+https://mcp.vuetifyjs.com/mcp
+```
+
+[WebMCP Evaluator(opens in new tab)](https://www.webmcp-eval.com/connect.html)
+
+Get an actionable, detailed review and build plan for making any public page ready for AI agents, based on your content, not generalized advice.
+
+URL
+
+
+
+```
+https://mcp.webmcp-eval.com/mcp
+```
+
+[Pursuit(opens in new tab)](https://support.pursuit.us/)
+
+Find & Win Public Sector Opportunities Early
+
+URL
+
+
+
+```
+https://api.pursuit.us/mcp
+```
+
+[Aurora(opens in new tab)](https://mcp-docs.ai.consilio.com/)
+
+Search your Consilio matters, docs, and more.
+
+URL
+
+
+
+```
+https://mcp.ai.consilio.com
 ```
 
 [Schwab Advisor Services(opens in new tab)](https://sac.schwabinstitutional.com/SI2/Published/ask/resource/AS-connector-guide)
@@ -8426,118 +8384,244 @@ URL
 https://agent.schwabinstitutional.com/mcp
 ```
 
-[LSEG AI(opens in new tab)](https://www.lseg.com/)
+[Lloyd by The L Suite(opens in new tab)](https://docs.google.com/document/d/1glRh-BdxnTPxzM1cZLzCcmlgIW5-dQ4-NnnStfhI6vk/edit?tab=t.0#heading=h.hgwkvyizzdb3)
 
-Data Analytics and Trading
+Inhouse counsel insights for members of The L Suite
 
-URL
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.google.com/forms/d/e/1FAIpQLSeK2KFt1G1XbqgQdp2J-cvnLDtiUDigSsTjFH-Hk_B-Va0pRw/viewform?usp=publish-editor)
 
-
+[Cloze MCP(opens in new tab)](https://help.cloze.com/article/2992-cloze-mcp-server)
 
-```
-https://mcp.lseg.com/
-```
-
-[Ninout(opens in new tab)](https://www.ninout.ai/ninout-mcp-server/)
-
-Design, publish, and analyze forms entirely in chat
+Cloze Relationship Management
 
 URL
 
 
 
 ```
-https://mcp.svy.ooo/mcp
+https://api.cloze.com/v1/mcp
 ```
 
-[Sprites(opens in new tab)](https://docs.sprites.dev/integrations/remote-mcp/)
+[Givebutter(opens in new tab)](https://docs.givebutter.com/ai-connections)
 
-Let Claude manage your Sprites
+Manage your fundraising
 
 URL
 
 
 
 ```
-https://sprites.dev/mcp
+https://mcp.givebutter.com/mcp
 ```
 
-[Productised(opens in new tab)](https://www.productised.ai/docs/claude-connector/overview)
+[atlasFindings(opens in new tab)](https://www.esentire.com/what-we-do/security-operations-platform/atlas-claude-mcp)
 
-AI-Powered Inbound for Claude
+Search, investigate, and act on Atlas data
 
 URL
 
 
 
 ```
-https://mcp.productised.ai/mcp
+https://api.esentire.com/mcp/rpc
 ```
 
-[WeInc(opens in new tab)](https://my.we.inc/developers)
+[Zoho Workdrive(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
 
-Publish any website from Claude and make it live: a site for any business, a store, blog, portfolio or event page, on its own address or your own domain.
+Zoho WorkDrive MCP Server lets AI assistants manage files and folders using natural language.
+
+[Reply.io MCP for Claude(opens in new tab)](https://docs.reply.io/mcp/overview)
+
+Run your Reply.io outreach from Claude: build sequences, manage contacts, approve Jason AI SDR drafts, and track performance.
 
 URL
 
 
 
 ```
-https://my.we.inc/api/mcp
+https://claude.mcp.reply.io/
 ```
 
-[Pi Security(opens in new tab)](https://github.com/pi-sloane/claude-plugin)
+[NumbersGame MCP(opens in new tab)](https://app.numbersgame.xyz/guide)
 
-Agentic product security platform
+Query and update QuickBooks Online and Xero from Claude — invoices, bills, reports, and reconciliations.
 
 URL
 
 
 
 ```
-https://mcp.pi.security/mcp
+https://mcp.numbersgame.xyz/mcp
 ```
 
-[bolna(opens in new tab)](https://bolna.ai/mcp)
+[Kindora Funder Discovery(opens in new tab)](https://kindora.co/mcp)
 
-Manage Bolna voice AI agents and review call history and transcripts from Claude.
+Find funders who support causes like yours
 
 URL
 
 
 
 ```
-https://mcp.bolna.ai/api/connector/mcp
+https://mcp.kindora.co/mcp
 ```
 
-[BoardWise(opens in new tab)](https://boardwise.online/mcp)
+[Craft.io(opens in new tab)](https://help.craft.io/en/articles/15069070-introduction-to-the-craft-io-mcp-server)
 
-Calm board-defense guidance for licensed pros.
+Manage your end-to-end product lifecycle - backlog, PRDs, customer feedback, roadmaps, and strategic OKRs - with Claude connected directly to your Craft.io data.
+
+[GleanMark(opens in new tab)](https://gleanmark.com/claude)
+
+Live USPTO trademark search, conflict screening, and TTAB and office-action research across 14M records.
 
 URL
 
 
 
 ```
-https://uakozrqrztgrgwoywxkx.supabase.co/functions/v1/mcp-server
+https://gleanmark.com/mcp
 ```
 
-[Introhive(opens in new tab)](https://help.introhive.com/en/articles/15444796-introhive-mcp-server-configuration-support-guide)
+[Vertiso Memory(opens in new tab)](https://memory.vertiso.ai/docs/install)
 
-Power your AI with firm-wide relationship intelligence
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://help.introhive.com/en/articles/15444796-introhive-mcp-server-configuration-support-guide)
-
-[Cashfree(opens in new tab)](https://www.cashfree.com/docs/tools-ai/mcp-server)
-
-Your All in One AI Assistant
+Portable, durable memory for every AI agent you use
 
 URL
 
 
 
 ```
-https://mcp.cashfree.com/mcp
+https://memory.vertiso.ai/mcp
+```
+
+[Checkatrade(opens in new tab)](https://www.checkatrade.com/blog/checkatrade-on-claude/)
+
+Find trusted local tradespeople and book fixed-price jobs — without leaving Claude.
+
+URL
+
+
+
+```
+https://api.checkatrade.com/consumer-claude-mcp/v1/mcp
+```
+
+[Zoom Canvas(opens in new tab)](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0088594)
+
+Create, organize, and share files effortlessly
+
+URL
+
+
+
+```
+https://mcp.zoom.us/mcp/canvas/streamable
+```
+
+[Taktile(opens in new tab)](https://mcp-docs.taktile.com/)
+
+Build, test, and explain automated decisions in Taktile
+
+Requires a user-specific URL.
+
+[Novasol(opens in new tab)](https://mcp.novasol.com/try?openInstructions=true)
+
+Search holiday homes across Europe
+
+URL
+
+
+
+```
+https://mcp.novasol.com/mcp
+```
+
+[Zoho Invoice(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billing data using natural language.
+
+[Lorikeet(opens in new tab)](https://docs.lorikeetcx.ai/mcp/mcp-server)
+
+A universal concierge for complex businesses
+
+URL
+
+
+
+```
+https://mcp.lorikeetcx.ai
+```
+
+[Bonsai(opens in new tab)](https://docs.hellobonsai.com/)
+
+CRM, proposals, contracts, time tracking and invoices for freelancers and consultants
+
+URL
+
+
+
+```
+https://mcp.hellobonsai.com/mcp
+```
+
+[OKX-Global-ATK-Simple(opens in new tab)](https://www.okx.com/agent-tradekit)
+
+Crypto markets, smart money, news and portfolio data
+
+URL
+
+
+
+```
+https://www.okx.com/api/v1/mcp/trading-oauth-simple
+```
+
+[Prefect(opens in new tab)](https://docs.prefect.io/v3/how-to-guides/ai/use-prefect-mcp-server)
+
+Inspect Prefect workflows
+
+URL
+
+
+
+```
+https://prefect.fastmcp.app/mcp
+```
+
+[Checkly(opens in new tab)](https://www.checklyhq.com/docs/ai/mcp-server/)
+
+Access and manage your monitors, tests, alerts, and status pages.
+
+URL
+
+
+
+```
+https://api.checklyhq.com/mcp
+```
+
+[DrugBank(opens in new tab)](https://bit.ly/3WZnewh)
+
+Decision-ready biopharma intelligence for drug, target, and pipeline evaluation.
+
+URL
+
+
+
+```
+https://mcp.drugbank.com/mcp
+```
+
+[Cloverleaf(opens in new tab)](https://help.cloverleaf.me/en/articles/15532863-how-do-i-connect-cloverleaf-to-claude-using-the-mcp-connector)
+
+Bring Cloverleaf's personality insights into Claude to understand how you and your colleagues work together, and get coaching grounded in real assessment data, not generic advice.
+
+URL
+
+
+
+```
+https://app.cloverleaf.me/api/mcp
 ```
 
 [Papermark(opens in new tab)](https://www.papermark.com/docs/mcp)
@@ -8552,29 +8636,123 @@ URL
 https://mcp.papermark.com/mcp
 ```
 
-[Rocket Lawyer(opens in new tab)](https://www.rocketlawyer.com/rocket-lawyer-mcp)
+[BoldTrail(opens in new tab)](https://help.insiderealestate.com/)
 
-Attorney access for contract reviews & legal protection
-
-URL
-
-
-
-```
-https://api.rocketlawyer.com/mcp-du/mcp
-```
-
-[Shipt(opens in new tab)](https://www.shipt.com/ai)
-
-Groceries and more, delivered same-day from your favorite local stores.
+Take action with BoldTrail
 
 URL
 
 
 
 ```
-https://member-api.shipt.com/marketplace-mcp/v2.0/mcp
+https://api.boldtrail.com/crm/mcp
 ```
+
+[Ninout(opens in new tab)](https://www.ninout.ai/ninout-mcp-server/)
+
+Design, publish, and analyze forms entirely in chat
+
+URL
+
+
+
+```
+https://mcp.svy.ooo/mcp
+```
+
+[Ravio(opens in new tab)](https://help.ravio.com/ravio-mcp)
+
+Compensation data you can trust, directly in Claude
+
+URL
+
+
+
+```
+https://app.ravio.com/mcp
+```
+
+[Remesh(opens in new tab)](https://help.remesh.ai/remesh-mcp-server)
+
+Research conversations with real people at scale. Design studies, recruit audiences, launch conversations, and explore results without leaving your workflow.
+
+URL
+
+
+
+```
+https://live.remesh.chat/mcp
+```
+
+[Sprites(opens in new tab)](https://docs.sprites.dev/integrations/remote-mcp/)
+
+Let Claude manage your Sprites
+
+URL
+
+
+
+```
+https://sprites.dev/mcp
+```
+
+[IDC Quanta(opens in new tab)](https://www.idc.com/developer/quanta/)
+
+IDC Quanta connects Claude to 60+ years of trusted and proprietary IDC research and data embedded into your answers, outputs and artefact, with every figure cited to the source.
+
+URL
+
+
+
+```
+https://mcp.idc.com/mcp
+```
+
+[Pi Security(opens in new tab)](https://github.com/pi-sloane/claude-plugin)
+
+Agentic product security platform
+
+URL
+
+
+
+```
+https://mcp.pi.security/mcp
+```
+
+[Zoho Analytics Cloud(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho Analytics MCP Server lets AI assistants query and analyze business data using natural language.
+
+[Chatbase(opens in new tab)](https://docs.chatbase.co/developer-guides/mcp)
+
+Manage Chatbase agents, sources, conversations, tickets.
+
+URL
+
+
+
+```
+https://mcp.chatbase.co/api/mcp
+```
+
+[SuperBooks(opens in new tab)](https://docs.superbooks.io/mcp)
+
+Financial OS for small businesses
+
+URL
+
+
+
+```
+https://app.superbooks.io/mcp
+```
+
+[Tines 3B(opens in new tab)](https://docs.3b.tines.com/)
+
+Create, test, and ship apps, agents, and automations on Tines 3B without leaving Claude.
+
+Requires a user-specific URL.
 
 [Valuecase App(opens in new tab)](https://help.valuecase.com/en/articles/682732-valuecase-mcp-server)
 
@@ -8588,46 +8766,28 @@ URL
 https://mcp.valuecase.com/mcp
 ```
 
-[Reply.io MCP for Claude(opens in new tab)](https://docs.reply.io/mcp/overview)
+[Voluum(opens in new tab)](https://doc.voluum.com/article/voluum-mcp)
 
-Run your Reply.io outreach from Claude: build sequences, manage contacts, approve Jason AI SDR drafts, and track performance.
-
-URL
-
-
-
-```
-https://claude.mcp.reply.io/
-```
-
-[Taktile(opens in new tab)](https://mcp-docs.taktile.com/)
-
-Build, test, and explain automated decisions in Taktile
-
-Requires a user-specific URL.
-
-[Pega Blueprint(opens in new tab)](https://www.pega.com/blueprint)
-
-AI-speed application design, built on enterprise-grade best practices
+Manage and analyze your Voluum ad-tracking campaigns directly from Claude.
 
 URL
 
 
 
 ```
-https://mcp.pega.com/prweb/app/dcoai/api/service/v1/mcp/default
+https://mcp.voluum.com/mcp
 ```
 
-[Hertz Car Rental(opens in new tab)](https://www.hertz.com/supporthub)
+[Euromonitor Passport(opens in new tab)](https://www.euromonitor.com/solutions/passport/connect/mcp-documentation)
 
-Book Hertz rental cars
+Global market intelligence from Euromonitor Passport
 
 URL
 
 
 
 ```
-https://connect.hertz.io/hoci/mcp?brand=HERTZ&clientKey=claude
+https://mcp.passport.euromonitor.com/mcp
 ```
 
 [Chamelio(opens in new tab)](https://docs.chamelio.ai/guides/integrations/claude-mcp)
@@ -8642,16 +8802,16 @@ URL
 https://mcp.chamelio.ai/mcp
 ```
 
-[Chatbase(opens in new tab)](https://docs.chatbase.co/developer-guides/mcp)
+[Productised(opens in new tab)](https://www.productised.ai/docs/claude-connector/overview)
 
-Manage Chatbase agents, sources, conversations, tickets.
+AI-Powered Inbound for Claude
 
 URL
 
 
 
 ```
-https://mcp.chatbase.co/api/mcp
+https://mcp.productised.ai/mcp
 ```
 
 [Public Holdings(opens in new tab)](https://public.com/api/docs)
@@ -8664,6 +8824,166 @@ URL
 
 ```
 https://mcp.public.com/read-only/mcp
+```
+
+[Voyado Customer Engagement(opens in new tab)](https://help.engage.voyado.com/hc/en-gb/articles/31668861750172-Voyado-MCP-Server)
+
+Access, analyze and build with your Voyado Customer Engagement data
+
+URL
+
+
+
+```
+https://engage.voyado.com/mcp
+```
+
+[bolna(opens in new tab)](https://bolna.ai/mcp)
+
+Manage Bolna voice AI agents and review call history and transcripts from Claude.
+
+URL
+
+
+
+```
+https://mcp.bolna.ai/api/connector/mcp
+```
+
+[Rocket Lawyer(opens in new tab)](https://www.rocketlawyer.com/rocket-lawyer-mcp)
+
+Attorney access for contract reviews & legal protection
+
+URL
+
+
+
+```
+https://api.rocketlawyer.com/mcp-du/mcp
+```
+
+[Introhive(opens in new tab)](https://help.introhive.com/en/articles/15444796-introhive-mcp-server-configuration-support-guide)
+
+Power your AI with firm-wide relationship intelligence
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://help.introhive.com/en/articles/15444796-introhive-mcp-server-configuration-support-guide)
+
+[Pega Blueprint(opens in new tab)](https://www.pega.com/blueprint)
+
+AI-speed application design, built on enterprise-grade best practices
+
+URL
+
+
+
+```
+https://mcp.pega.com/prweb/app/dcoai/api/service/v1/mcp/default
+```
+
+[Cashfree(opens in new tab)](https://www.cashfree.com/docs/tools-ai/mcp-server)
+
+Your All in One AI Assistant
+
+URL
+
+
+
+```
+https://mcp.cashfree.com/mcp
+```
+
+[Campaign Monitor(opens in new tab)](https://help.campaignmonitor.com/s/article/connecting-an-ai-assistant-to-campaign-monitor)
+
+Report, audit, and draft campaigns in plain language
+
+Requires a user-specific URL.
+
+[Shipt(opens in new tab)](https://www.shipt.com/ai)
+
+Groceries and more, delivered same-day from your favorite local stores.
+
+URL
+
+
+
+```
+https://member-api.shipt.com/marketplace-mcp/v2.0/mcp
+```
+
+[Katana Cloud Inventory(opens in new tab)](https://support.katanamrp.com/en/articles/15502865-katana-mcp-overview)
+
+Run inventory, orders and production in Katana from Claude
+
+URL
+
+
+
+```
+https://mcp.katanamrp.com/
+```
+
+[ClickFunnels(opens in new tab)](https://support.myclickfunnels.com/docs/clickfunnels-mcp-server-beta-1/#find-the-mcp-server-app)
+
+Connect Claude to ClickFunnels to view, create, and update your funnels, contacts, courses, and store data.
+
+URL
+
+
+
+```
+https://agents.myclickfunnels.com/mcp
+```
+
+[Synthflow(opens in new tab)](https://docs.synthflow.ai/claude)
+
+Build and manage AI voice agents from chat
+
+[BoardWise(opens in new tab)](https://boardwise.online/mcp)
+
+Calm board-defense guidance for licensed pros.
+
+URL
+
+
+
+```
+https://uakozrqrztgrgwoywxkx.supabase.co/functions/v1/mcp-server
+```
+
+[Copy Any Design by WeInc(opens in new tab)](https://my.we.inc/developers)
+
+Share a link or a screenshot of a site you like and get your own live website in that design, with your name and words. A preview link in under a minute; going live is free.
+
+URL
+
+
+
+```
+https://my.we.inc/api/design/mcp
+```
+
+[Flexpa(opens in new tab)](https://www.flexpa.com/docs/guides/agents)
+
+All your health records, from your doctor's office to your health insurance, in one place
+
+URL
+
+
+
+```
+https://api.flexpa.com/mcp/consent
+```
+
+[BWG Global Research(opens in new tab)](https://bwgglobal.com/mcp-instructions/)
+
+Primary Research & Data. Actionable Intelligence.
+
+URL
+
+
+
+```
+https://mcp.bwgglobal.com/mcp
 ```
 
 [Energy Aspects(opens in new tab)](https://mcp.energyaspects.com/doc)
@@ -8690,6 +9010,10 @@ URL
 https://api.isometric.com/mcp
 ```
 
+[Honeybadger(opens in new tab)](https://docs.honeybadger.io/)
+
+Investigate production errors, query logs, and manage dashboards and alarms from your AI assistant
+
 [Badger Maps (Standard)(opens in new tab)](https://www.badgermapping.com/knowledgebase/how-to-connect-badger-maps-to-an-ai-assistant/)
 
 Badger Maps is the \#1 field sales platform
@@ -8700,106 +9024,6 @@ URL
 
 ```
 https://mcp.badgermapping.com/mcp
-```
-
-[Synthflow(opens in new tab)](https://docs.synthflow.ai/claude)
-
-Build and manage AI voice agents from chat
-
-[ClickFunnels(opens in new tab)](https://support.myclickfunnels.com/docs/clickfunnels-mcp-server-beta-1/#find-the-mcp-server-app)
-
-Connect Claude to ClickFunnels to view, create, and update your funnels, contacts, courses, and store data.
-
-URL
-
-
-
-```
-https://agents.myclickfunnels.com/mcp
-```
-
-[Eedi(opens in new tab)](https://www.eedi.com/mcp)
-
-Access Eedi's high quality math questions
-
-URL
-
-
-
-```
-https://teacher-tools.eedi.ai/mcp
-```
-
-[Voluum(opens in new tab)](https://doc.voluum.com/article/voluum-mcp)
-
-Manage and analyze your Voluum ad-tracking campaigns directly from Claude.
-
-URL
-
-
-
-```
-https://mcp.voluum.com/mcp
-```
-
-[Voyado Customer Engagement(opens in new tab)](https://help.engage.voyado.com/hc/en-gb/articles/31668861750172-Voyado-MCP-Server)
-
-Access, analyze and build with your Voyado Customer Engagement data
-
-URL
-
-
-
-```
-https://engage.voyado.com/mcp
-```
-
-[Extend(opens in new tab)](https://docs.extend.ai/)
-
-Turn documents into structured data
-
-URL
-
-
-
-```
-https://mcp.extend.ai/mcp
-```
-
-[Jedify(opens in new tab)](https://docs.jedify.com/mcp/overview)
-
-Governed, live business context for you and your agents - so they reason and act on your organization’s trusted data, definitions, and knowledge.
-
-URL
-
-
-
-```
-https://be.jedify.com/mcp
-```
-
-[Vasara(opens in new tab)](https://vasara.ai/mcp-connector)
-
-Search case law and legislation across Lithuania and the EU, with verifiable citations.
-
-URL
-
-
-
-```
-https://mcp.vasara.ai/
-```
-
-[OKX-Global-ATK-Simple(opens in new tab)](https://www.okx.com/agent-tradekit)
-
-Crypto markets, smart money, news and portfolio data
-
-URL
-
-
-
-```
-https://www.okx.com/api/v1/mcp/trading-oauth-simple
 ```
 
 [Sequence(opens in new tab)](https://docs.sequencehq.com/labs/mcp#mcp-server)
@@ -8814,42 +9038,6 @@ URL
 https://eu.sequencehq.com/mcp
 ```
 
-[Ravio(opens in new tab)](https://help.ravio.com/ravio-mcp)
-
-Compensation data you can trust, directly in Claude
-
-URL
-
-
-
-```
-https://app.ravio.com/mcp
-```
-
-[nCino Mortgage LO MCP(opens in new tab)](https://developer.ncinomortgage.com/mortgage/docs/mcp-connectors)
-
-Manage nCino Mortgage pipeline with Claude
-
-URL
-
-
-
-```
-https://ncinomortgage.com/mcp/lo
-```
-
-[Zoom Canvas(opens in new tab)](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0088594)
-
-Create, organize, and share files effortlessly
-
-URL
-
-
-
-```
-https://mcp.zoom.us/mcp/canvas/streamable
-```
-
 [Oak National Academy(opens in new tab)](https://support.thenational.academy/using-oak-mcp-claude)
 
 Free, national curriculum-aligned Oak teaching resources
@@ -8860,358 +9048,6 @@ URL
 
 ```
 https://mcp.thenational.academy/mcp
-```
-
-[Spara(opens in new tab)](https://docs.spara.com/)
-
-Build the agents that run your GTM.
-
-URL
-
-
-
-```
-https://app.spara.co/mcp/customer/stream
-```
-
-[Duvo(opens in new tab)](https://docs.duvo.ai/mcp/overview)
-
-Create, monitor, and manage your Duvo automations
-
-URL
-
-
-
-```
-https://api.duvo.ai/v2/mcp
-```
-
-[Carbon Arc(opens in new tab)](https://docs.carbonarc.ai/platform/mcp/carbonarc-mcp)
-
-Data infrastructure for the AI economy
-
-URL
-
-
-
-```
-https://mcp.carbonarc.ai/
-```
-
-[Docfarm(opens in new tab)](https://doc.farm/library)
-
-Host, share, track and collaborate on anything you build with AI
-
-URL
-
-
-
-```
-https://mcp.doc.farm/
-```
-
-[Honeybadger(opens in new tab)](https://docs.honeybadger.io/)
-
-Investigate production errors, query logs, and manage dashboards and alarms from your AI assistant
-
-[Omega Point(opens in new tab)](https://support.ompnt.com/en/articles/13978617-connecting-to-the-omega-point-mcp-server?ref=claude-directory)
-
-Turn market, index, and portfolio data into decisions: institutional risk, performance, and factor analytics in one place.
-
-URL
-
-
-
-```
-https://mcp.ompnt.com/mcp
-```
-
-[OnChainDiligence(opens in new tab)](https://onchaindiligence.com/docs)
-
-Inspect autonomous payments before execution and independently verify evidence afterward.
-
-URL
-
-
-
-```
-https://mcp.onchaindiligence.com/public/mcp
-```
-
-[Alpic(opens in new tab)](https://docs.alpic.ai/developer-tools/mcp)
-
-Manage your MCP Servers and MCP Apps hosted on Alpic
-
-URL
-
-
-
-```
-https://mcp.alpic.ai/mcp
-```
-
-[Astravue App(opens in new tab)](https://docs.astravue.com/)
-
-Manage projects, tasks, and team workload in one place
-
-URL
-
-
-
-```
-https://api.astravue.com/mcp
-```
-
-[Meridian AI(opens in new tab)](https://www.meridian-ai.com/resource/meridian-ai-mcp-documentation)
-
-Query your deals, companies, documents, and more.
-
-URL
-
-
-
-```
-https://mcp.meridian-ai.com/mcp
-```
-
-[Yardi Deal Manager(opens in new tab)](https://help.virtuoso.ai/en/articles/16202062-yardi-deal-manager-mcp-technical-documentation-guide)
-
-Surface commercial leasing pipeline insights from Yardi Deal Manager
-
-URL
-
-
-
-```
-https://dmmcp.virtuoso.ai/
-```
-
-[Relativity(opens in new tab)](https://help.relativity.com/topic.html?t=GLJ39)
-
-Organize Data. Discover the Truth. Act on It.
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://help.relativity.com/topic.html?t=GLJ39)
-
-[nCino Mortgage Admin MCP(opens in new tab)](https://developer.ncinomortgage.com/mortgage/docs/mcp-connectors)
-
-Manage nCino Mortgage users with Claude
-
-URL
-
-
-
-```
-https://ncinomortgage.com/mcp/admin
-```
-
-[Checkly(opens in new tab)](https://www.checklyhq.com/docs/ai/mcp-server/)
-
-Access and manage your monitors, tests, alerts, and status pages.
-
-URL
-
-
-
-```
-https://api.checklyhq.com/mcp
-```
-
-[PGA – Play Golf(opens in new tab)](https://mcp.pga.com/)
-
-Find a golf coach
-
-URL
-
-
-
-```
-https://mcp.pga.com/mcp
-```
-
-[Internet Computer(opens in new tab)](https://internetcomputer.org/icp-mcp/)
-
-Ask questions and perform actions across Internet Computer (ICP) apps using your Internet Identity.
-
-URL
-
-
-
-```
-https://mcp.internetcomputer.org/mcp
-```
-
-[Agility CMS(opens in new tab)](https://agilitycms.com/docs/developers/agility-cms-mcp-server)
-
-AI pipelines for developers and marketers. Model content, author pages, publish updates, and manage media across multiple Agility CMS instances through natural language.
-
-URL
-
-
-
-```
-https://mcp.agilitycms.com/api/mcp
-```
-
-[BiggerPockets(opens in new tab)](https://help.biggerpockets.com/support/solutions/articles/5000901309-using-biggerpockets-with-claude-and-other-ai-assistants)
-
-Underwrite real estate deals and search BiggerPockets' investing library.
-
-URL
-
-
-
-```
-https://www.biggerpockets.com/mcp
-```
-
-[PicPay(opens in new tab)](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/index-6f3c431d.html)
-
-PicPay. Seu próximo banco.
-
-URL
-
-
-
-```
-https://mcp.svc.picpay.com/v2/mcp
-```
-
-[Beautiful.ai MCP(opens in new tab)](https://support.beautiful.ai/hc/en-us/articles/44246954338829-Beautiful-ai-MCP-Quick-Setup-FAQ)
-
-Build and edit presentations
-
-URL
-
-
-
-```
-https://agent-mcp-696419881849.us-central1.run.app/mcp
-```
-
-[Vibe AI(opens in new tab)](https://vibe.how/en/articles/14865506)
-
-Transcripts, summaries, action items, and memos from your Vibe Bot and Vibe Dot meetings
-
-URL
-
-
-
-```
-https://mcp.vibe.us/mcp
-```
-
-[Keel(opens in new tab)](https://usekeel.io/docs/agents/setup)
-
-Build & backtest Hyperliquid strategies
-
-URL
-
-
-
-```
-https://mcp.usekeel.io/mcp
-```
-
-[Campaign Monitor(opens in new tab)](https://help.campaignmonitor.com/s/article/connecting-an-ai-assistant-to-campaign-monitor)
-
-Report, audit, and draft campaigns in plain language
-
-Requires a user-specific URL.
-
-[Checkout.com(opens in new tab)](https://www.checkout.com/docs/developer-resources/checkout-com-mcp-server)
-
-Investigate, troubleshoot, and understand payment operations.
-
-URL
-
-
-
-```
-https://mcp.checkout.com/
-```
-
-[Caffeine(opens in new tab)](https://help.caffeine.ai/hc/en-us/articles/49663075113236-Setting-Up-the-Caffeine-MCP-Server)
-
-Describe an app and Caffeine builds, deploys, and hosts it — no servers, no setup.
-
-URL
-
-
-
-```
-https://mcp.caffeine.ai/mcp
-```
-
-[Civic IQ(opens in new tab)](https://docs.civiciq.com/mcp)
-
-Sales intelligence for selling to US state and local government: open RFPs, pre-RFP meeting signals, agency contacts and vendor spend.
-
-URL
-
-
-
-```
-https://mcp.civiciq.com/mcp
-```
-
-[Maryland Community Compass(opens in new tab)](https://compass.maryland.gov/model-context-protocol/)
-
-Maryland's neighborhood development data platform.
-
-URL
-
-
-
-```
-https://compass.maryland.gov/mcp
-```
-
-[Tana(opens in new tab)](https://tana.inc/learn/guides/use-tana-with-claude)
-
-Your meetings, decisions, and docs as Claude context.
-
-URL
-
-
-
-```
-https://home.tana.inc/mcp
-```
-
-[Darwinbox(opens in new tab)](https://api.darwinbox.com/)
-
-Apply leave, track attendance, manage hiring and onboarding, file expenses and more in Darwinbox with your existing Darwinbox permissions.
-
-URL
-
-
-
-```
-https://mcp.darwinbox.com/mcp/all
-```
-
-[InfiniteWatch MCP(opens in new tab)](https://app.infinitewatch.ai/docs/en/integrations/infinitewatch-mcp)
-
-Analyze customer interactions, identify trends, and uncover operational risks with InfiniteWatch in Claude
-
-URL
-
-
-
-```
-https://mcp.infinitewatch.ai/mcp
-```
-
-[Theysaid(opens in new tab)](https://doc.clickup.com/9006006330/d/h/8cctg1u-4951/9a7f98d5584aeef)
-
-Run AI-powered usability tests on any live app, prototype, or design and get actionable insights, all from your chat
-
-URL
-
-
-
-```
-https://ai.theysaid.io/api/mcp
 ```
 
 [Nansen(opens in new tab)](https://docs.nansen.ai/mcp/claude)
@@ -9226,264 +9062,88 @@ URL
 https://mcp.nansen.ai/ra/connector-curated/mcp
 ```
 
-[august(opens in new tab)](https://www.getaugust.ai/blog/install-mcp)
+[Levels(opens in new tab)](https://app.levels.com/ai-connector)
 
-Understand your users with august Digital Twins
-
-URL
-
-
-
-```
-https://mcp.getaugust.ai/mcp
-```
-
-[Cottages(opens in new tab)](https://mcp.cottages.com/try?openInstructions=true)
-
-Discover UK holiday cottages
+Use your Levels glucose, meals and lab data in Claude, and log from the chat.
 
 URL
 
 
 
 ```
-https://mcp.cottages.com/mcp
+https://app.levels.com/mcp
 ```
 
-[LOIS(opens in new tab)](https://support.filevine.com/hc/en-us/articles/51146162307611)
+[Duvo(opens in new tab)](https://docs.duvo.ai/mcp/overview)
 
-Ask questions about your Filevine matter documents and get answers grounded in them.
+Create, monitor, and manage your Duvo automations
 
 URL
 
 
 
 ```
-https://prod-us.lois-connector.filevine.com/mcp
+https://api.duvo.ai/v2/mcp
 ```
 
-[Bitmovin(opens in new tab)](https://developer.bitmovin.com/platform/docs/ai-at-bitmovin#mcp-servers--bring-bitmovin-into-your-own-ai-tools)
+[Eedi(opens in new tab)](https://www.eedi.com/mcp)
 
-Connect Bitmovin to access player, observability, encoding, ads and more in one place
+Access Eedi's high quality math questions
 
 URL
 
 
 
 ```
-https://mcp.bitmovin.com/
+https://teacher-tools.eedi.ai/mcp
 ```
 
-[DrugBank(opens in new tab)](https://bit.ly/3WZnewh)
+[Vasara(opens in new tab)](https://vasara.ai/mcp-connector)
 
-Decision-ready biopharma intelligence for drug, target, and pipeline evaluation.
+Search case law and legislation across Lithuania and the EU, with verifiable citations.
 
 URL
 
 
 
 ```
-https://mcp.drugbank.com/mcp
+https://mcp.vasara.ai/
 ```
 
-[Meko(opens in new tab)](https://docs.mekodata.ai/)
+[Extend(opens in new tab)](https://docs.extend.ai/)
 
-Shared context for agents that work and learn together.
+Turn documents into structured data
 
 URL
 
 
 
 ```
-https://mcp.mekodata.ai/mcp
+https://mcp.extend.ai/mcp
 ```
 
-[Military and Veteran Family Assistant(opens in new tab)](https://support.claude.com/en/)
+[Yardi Deal Manager(opens in new tab)](https://help.virtuoso.ai/en/articles/16202062-yardi-deal-manager-mcp-technical-documentation-guide)
 
-An assistant to help military and veteran families find and access resources.
+Surface commercial leasing pipeline insights from Yardi Deal Manager
 
 URL
 
 
 
 ```
-https://milfam.mcp.claude.com/mcp
+https://dmmcp.virtuoso.ai/
 ```
 
-[Zoho Workdrive(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+[Spara(opens in new tab)](https://docs.spara.com/)
 
-Zoho WorkDrive MCP Server lets AI assistants manage files and folders using natural language.
-
-[Archera(opens in new tab)](https://docs.archera.ai/)
-
-Archera enables companies to understand and commit to the cloud on the best terms for their business
+Build the agents that run your GTM.
 
 URL
 
 
 
 ```
-https://mcp.archera.ai/mcp
-```
-
-[LogMeIn Resolve(opens in new tab)](https://support.logmein.com/resolve)
-
-RMM and unified endpoint management (UEM) for IT teams and MSPs — manage devices, tickets, and alerts, start remote support, and connect Resolve with your other tools, right from Claude.
-
-URL
-
-
-
-```
-https://mcp.console.gotoresolve.com/mcp
-```
-
-[Infobip Documentation(opens in new tab)](https://github.com/infobip/mcp)
-
-Search and browse Infobip docs from Claude
-
-URL
-
-
-
-```
-https://mcp.infobip.com/search
-```
-
-[Domino's India(opens in new tab)](https://github.com/jubilant-Foodworks/dominos-india-mcp)
-
-Discover, customise, and order your favourite Domino's meals—all without leaving the conversation.
-
-URL
-
-
-
-```
-https://genai-prod-ext.dominos.co.in/order-mcp/mcp
-```
-
-[Revealed(opens in new tab)](https://help.revealed.ai/)
-
-Always-on sales intelligence for healthcare
-
-URL
-
-
-
-```
-https://mcp.revealed.ai/mcp
-```
-
-[AutoRFP.ai(opens in new tab)](https://learn.autorfp.ai/en/articles/15031130-how-to-integrate-with-claude)
-
-Search your RFP content library, check live project status, and draft with approved answers in Claude.
-
-[CAISey(opens in new tab)](https://www.caisgroup.com/home-office/caisey)
-
-CAISey gives CAIS platform users access to alternative investment products data made available on the platform.
-
-URL
-
-
-
-```
-https://mcp.caisgroup.com/mcp
-```
-
-[Mojo — Pocket Capture(opens in new tab)](https://www.mojosystems.io/connector)
-
-Talk to your leads, funnel, and capture setup
-
-URL
-
-
-
-```
-https://mcp.mojosystems.io/mcp
-```
-
-[Print.com(opens in new tab)](https://developer.print.com/page/mcp)
-
-Get inspired,configure and price print products from our full catalogue and manage Print.com orders without leaving Claude.
-
-URL
-
-
-
-```
-https://mcp.print.com/
-```
-
-[Hanover Park(opens in new tab)](https://support.hanoverpark.com/articles/3602026247-how-to-use-mcp)
-
-Run your investment firm in real-time with access to portfolio, accounting, performance and LP data.
-
-URL
-
-
-
-```
-https://app.hanoverpark.com/api/mcp
-```
-
-[Fax.Plus(opens in new tab)](https://apidoc.fax.plus/get-started/fax-plus-mcp)
-
-Send and receive faxes securely from Claude
-
-URL
-
-
-
-```
-https://mcp.fax.plus/mcp
-```
-
-[Clerq MCP(opens in new tab)](https://support.clerq-ip.com/)
-
-AI-powered patent retrieval and analysis capabilities
-
-URL
-
-
-
-```
-https://mcp.us.clerq-ip.com/mcp
-```
-
-[Monk(opens in new tab)](https://docs.monk.com/)
-
-MCP Server for interacting with Monk Finance Platform
-
-URL
-
-
-
-```
-https://app.monk.com/mcp
-```
-
-[GleanMark(opens in new tab)](https://gleanmark.com/claude)
-
-Live USPTO trademark search, conflict screening, and TTAB and office-action research across 14M records.
-
-URL
-
-
-
-```
-https://gleanmark.com/mcp
-```
-
-[RSVPify(opens in new tab)](https://help.rsvpify.com/)
-
-Run your event operations in RSVPify, end-to-end
-
-URL
-
-
-
-```
-https://mcp.rsvpify.com/
+https://app.spara.co/mcp/customer/stream
 ```
 
 [Substrate Claim Status(opens in new tab)](https://docs.substrateai.com/mcp/claim-status/)
@@ -9498,52 +9158,522 @@ URL
 https://mcp.substrateai.com/claim-status
 ```
 
-[ADITUS Evo(opens in new tab)](https://mcp.aditus.com/)
+[nCino Mortgage LO MCP(opens in new tab)](https://developer.ncinomortgage.com/mortgage/docs/mcp-connectors)
 
-ADITUS Evo translates the complexity of modern events into clear insights and makes data-driven decisions easier than ever.
-
-URL
-
-
-
-```
-https://mcp.aditus.com/mcp
-```
-
-[Notra(opens in new tab)](https://docs.usenotra.com/)
-
-Track AI search visibility
+Manage nCino Mortgage pipeline with Claude
 
 URL
 
 
 
 ```
-https://mcp.usenotra.com/mcp
+https://ncinomortgage.com/mcp/lo
 ```
 
-[Levels(opens in new tab)](https://app.levels.com/ai-connector)
+[Jedify(opens in new tab)](https://docs.jedify.com/mcp/overview)
 
-Use your Levels glucose, meals and lab data in Claude, and log from the chat.
+Governed, live business context for you and your agents - so they reason and act on your organization’s trusted data, definitions, and knowledge.
 
 URL
 
 
 
 ```
-https://app.levels.com/mcp
+https://be.jedify.com/mcp
 ```
 
-[CloudBees Unify MCP Server(opens in new tab)](https://docs.cloudbees.com/docs/cloudbees-unify/latest/unify-ai/explanation/understanding-the-mcp-server)
+[Omega Point(opens in new tab)](https://support.ompnt.com/en/articles/13978617-connecting-to-the-omega-point-mcp-server?ref=claude-directory)
 
-Connect AI agents to CloudBees Unify: feature flags, CI/CD, release orchestration, and security
+Turn market, index, and portfolio data into decisions: institutional risk, performance, and factor analytics in one place.
 
 URL
 
 
 
 ```
-https://mcp.cloudbees.io/v1/mcp?toolset=all
+https://mcp.ompnt.com/mcp
+```
+
+[Darwinbox(opens in new tab)](https://api.darwinbox.com/)
+
+Apply leave, track attendance, manage hiring and onboarding, file expenses and more in Darwinbox with your existing Darwinbox permissions.
+
+URL
+
+
+
+```
+https://mcp.darwinbox.com/mcp/all
+```
+
+[PicPay(opens in new tab)](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/index-6f3c431d.html)
+
+PicPay. Seu próximo banco.
+
+URL
+
+
+
+```
+https://mcp.svc.picpay.com/v2/mcp
+```
+
+[BiggerPockets(opens in new tab)](https://help.biggerpockets.com/support/solutions/articles/5000901309-using-biggerpockets-with-claude-and-other-ai-assistants)
+
+Underwrite real estate deals and search BiggerPockets' investing library.
+
+URL
+
+
+
+```
+https://www.biggerpockets.com/mcp
+```
+
+[Carbon Arc(opens in new tab)](https://docs.carbonarc.ai/platform/mcp/carbonarc-mcp)
+
+Data infrastructure for the AI economy
+
+URL
+
+
+
+```
+https://mcp.carbonarc.ai/
+```
+
+[Internet Computer(opens in new tab)](https://internetcomputer.org/icp-mcp/)
+
+Ask questions and perform actions across Internet Computer (ICP) apps using your Internet Identity.
+
+URL
+
+
+
+```
+https://mcp.internetcomputer.org/mcp
+```
+
+[Relativity(opens in new tab)](https://help.relativity.com/topic.html?t=GLJ39)
+
+Organize Data. Discover the Truth. Act on It.
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://help.relativity.com/topic.html?t=GLJ39)
+
+[Civic IQ(opens in new tab)](https://docs.civiciq.com/mcp)
+
+Sales intelligence for selling to US state and local government: open RFPs, pre-RFP meeting signals, agency contacts and vendor spend.
+
+URL
+
+
+
+```
+https://mcp.civiciq.com/mcp
+```
+
+[Docfarm(opens in new tab)](https://doc.farm/library)
+
+Host, share, track and collaborate on anything you build with AI
+
+URL
+
+
+
+```
+https://mcp.doc.farm/
+```
+
+[Meridian AI(opens in new tab)](https://www.meridian-ai.com/resource/meridian-ai-mcp-documentation)
+
+Query your deals, companies, documents, and more.
+
+URL
+
+
+
+```
+https://mcp.meridian-ai.com/mcp
+```
+
+[Orla(opens in new tab)](https://orla.finance/mcp)
+
+Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
+
+URL
+
+
+
+```
+https://app.orla.finance/api/mcp/personal
+```
+
+[nCino Mortgage Admin MCP(opens in new tab)](https://developer.ncinomortgage.com/mortgage/docs/mcp-connectors)
+
+Manage nCino Mortgage users with Claude
+
+URL
+
+
+
+```
+https://ncinomortgage.com/mcp/admin
+```
+
+[Zoho Sign(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho Sign MCP Server lets AI assistants manage document signing workflows using natural language.
+
+[Tana(opens in new tab)](https://tana.inc/learn/guides/use-tana-with-claude)
+
+Your meetings, decisions, and docs as Claude context.
+
+URL
+
+
+
+```
+https://home.tana.inc/mcp
+```
+
+[PGA – Play Golf(opens in new tab)](https://mcp.pga.com/)
+
+Find a golf coach
+
+URL
+
+
+
+```
+https://mcp.pga.com/mcp
+```
+
+[OnChainDiligence(opens in new tab)](https://onchaindiligence.com/docs)
+
+Inspect autonomous payments before execution and independently verify evidence afterward.
+
+URL
+
+
+
+```
+https://mcp.onchaindiligence.com/public/mcp
+```
+
+[Vibe AI(opens in new tab)](https://vibe.how/en/articles/14865506)
+
+Transcripts, summaries, action items, and memos from your Vibe Bot and Vibe Dot meetings
+
+URL
+
+
+
+```
+https://mcp.vibe.us/mcp
+```
+
+[LOIS(opens in new tab)](https://support.filevine.com/hc/en-us/articles/51146162307611)
+
+Ask questions about your Filevine matter documents and get answers grounded in them.
+
+URL
+
+
+
+```
+https://prod-us.lois-connector.filevine.com/mcp
+```
+
+[Alpic(opens in new tab)](https://docs.alpic.ai/developer-tools/mcp)
+
+Manage your MCP Servers and MCP Apps hosted on Alpic
+
+URL
+
+
+
+```
+https://mcp.alpic.ai/mcp
+```
+
+[Theysaid(opens in new tab)](https://doc.clickup.com/9006006330/d/h/8cctg1u-4951/9a7f98d5584aeef)
+
+Run AI-powered usability tests on any live app, prototype, or design and get actionable insights, all from your chat
+
+URL
+
+
+
+```
+https://ai.theysaid.io/api/mcp
+```
+
+[Checkout.com(opens in new tab)](https://www.checkout.com/docs/developer-resources/checkout-com-mcp-server)
+
+Investigate, troubleshoot, and understand payment operations.
+
+URL
+
+
+
+```
+https://mcp.checkout.com/
+```
+
+[Astravue App(opens in new tab)](https://docs.astravue.com/)
+
+Manage projects, tasks, and team workload in one place
+
+URL
+
+
+
+```
+https://api.astravue.com/mcp
+```
+
+[Caffeine(opens in new tab)](https://help.caffeine.ai/hc/en-us/articles/49663075113236-Setting-Up-the-Caffeine-MCP-Server)
+
+Describe an app and Caffeine builds, deploys, and hosts it — no servers, no setup.
+
+URL
+
+
+
+```
+https://mcp.caffeine.ai/mcp
+```
+
+[Agility CMS(opens in new tab)](https://agilitycms.com/docs/developers/agility-cms-mcp-server)
+
+AI pipelines for developers and marketers. Model content, author pages, publish updates, and manage media across multiple Agility CMS instances through natural language.
+
+URL
+
+
+
+```
+https://mcp.agilitycms.com/api/mcp
+```
+
+[Keel(opens in new tab)](https://usekeel.io/docs/agents/setup)
+
+Build & backtest Hyperliquid strategies
+
+URL
+
+
+
+```
+https://mcp.usekeel.io/mcp
+```
+
+[Maryland Community Compass(opens in new tab)](https://compass.maryland.gov/model-context-protocol/)
+
+Maryland's neighborhood development data platform.
+
+URL
+
+
+
+```
+https://compass.maryland.gov/mcp
+```
+
+[Vapi MCP(opens in new tab)](https://docs.vapi.ai/sdk/mcp-server)
+
+Build, test and manage Vapi voice AI agents from Claude.
+
+URL
+
+
+
+```
+https://mcp.vapi.ai/mcp
+```
+
+[Military and Veteran Family Assistant(opens in new tab)](https://support.claude.com/en/)
+
+An assistant to help military and veteran families find and access resources.
+
+URL
+
+
+
+```
+https://milfam.mcp.claude.com/mcp
+```
+
+[Zoho Projects(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Control Zoho Projects data and task operations through MCP tools.
+
+[LogMeIn Resolve(opens in new tab)](https://support.logmein.com/resolve)
+
+RMM and unified endpoint management (UEM) for IT teams and MSPs — manage devices, tickets, and alerts, start remote support, and connect Resolve with your other tools, right from Claude.
+
+URL
+
+
+
+```
+https://mcp.console.gotoresolve.com/mcp
+```
+
+[Cottages(opens in new tab)](https://mcp.cottages.com/try?openInstructions=true)
+
+Discover UK holiday cottages
+
+URL
+
+
+
+```
+https://mcp.cottages.com/mcp
+```
+
+[Zoho Desk(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho Desk MCP Server lets AI assistants access and manage customer support data using natural language.
+
+[InfiniteWatch MCP(opens in new tab)](https://app.infinitewatch.ai/docs/en/integrations/infinitewatch-mcp)
+
+Analyze customer interactions, identify trends, and uncover operational risks with InfiniteWatch in Claude
+
+URL
+
+
+
+```
+https://mcp.infinitewatch.ai/mcp
+```
+
+[Bitmovin(opens in new tab)](https://developer.bitmovin.com/platform/docs/ai-at-bitmovin#mcp-servers--bring-bitmovin-into-your-own-ai-tools)
+
+Connect Bitmovin to access player, observability, encoding, ads and more in one place
+
+URL
+
+
+
+```
+https://mcp.bitmovin.com/
+```
+
+[Meko(opens in new tab)](https://docs.mekodata.ai/)
+
+Shared context for agents that work and learn together.
+
+URL
+
+
+
+```
+https://mcp.mekodata.ai/mcp
+```
+
+[Fax.Plus(opens in new tab)](https://apidoc.fax.plus/get-started/fax-plus-mcp)
+
+Send and receive faxes securely from Claude
+
+URL
+
+
+
+```
+https://mcp.fax.plus/mcp
+```
+
+[AutoRFP.ai(opens in new tab)](https://learn.autorfp.ai/en/articles/15031130-how-to-integrate-with-claude)
+
+Search your RFP content library, check live project status, and draft with approved answers in Claude.
+
+[august(opens in new tab)](https://www.getaugust.ai/blog/install-mcp)
+
+Understand your users with august Digital Twins
+
+URL
+
+
+
+```
+https://mcp.getaugust.ai/mcp
+```
+
+[Revealed(opens in new tab)](https://help.revealed.ai/)
+
+Always-on sales intelligence for healthcare
+
+URL
+
+
+
+```
+https://mcp.revealed.ai/mcp
+```
+
+[Archera(opens in new tab)](https://docs.archera.ai/)
+
+Archera enables companies to understand and commit to the cloud on the best terms for their business
+
+URL
+
+
+
+```
+https://mcp.archera.ai/mcp
+```
+
+[Infobip Documentation(opens in new tab)](https://github.com/infobip/mcp)
+
+Search and browse Infobip docs from Claude
+
+URL
+
+
+
+```
+https://mcp.infobip.com/search
+```
+
+[Mojo — Pocket Capture(opens in new tab)](https://www.mojosystems.io/connector)
+
+Talk to your leads, funnel, and capture setup
+
+URL
+
+
+
+```
+https://mcp.mojosystems.io/mcp
+```
+
+[Horizon3 NodeZero(opens in new tab)](https://docs.horizon3.ai/portal/features/mcp/)
+
+Run NodeZero pentests, analyze exploits & verify fixes
+
+[Print.com(opens in new tab)](https://developer.print.com/page/mcp)
+
+Get inspired,configure and price print products from our full catalogue and manage Print.com orders without leaving Claude.
+
+URL
+
+
+
+```
+https://mcp.print.com/
+```
+
+[BoldTrail BackOffice(opens in new tab)](https://support.brokermint.com/en/)
+
+Simplify real estate transactions and automate back-office tasks with BoldTrail BackOffice — built for faster, smarter workflow
+
+URL
+
+
+
+```
+https://my.brokermint.com/api/v1/mcp
 ```
 
 [Validity Engage(opens in new tab)](https://knowledge.validity.com/s/articles/Connecting-to-the-Validity-Engage-MCP-Connector)
@@ -9558,172 +9688,40 @@ URL
 https://engage-api.vfe-prod.validityhq.net/mcp
 ```
 
-[Optilogic(opens in new tab)](https://optilogic.com/resources/help-center/docs/getting-started-with-the-ada-claude-connector)
+[CAISey(opens in new tab)](https://www.caisgroup.com/home-office/caisey)
 
-AI-driven supply chain design and decision intelligence
-
-URL
-
-
-
-```
-https://mcp.optilogic.app/mcp
-```
-
-[InfoTrack(opens in new tab)](https://www.infotrack.ai/)
-
-Australian legal, property and compliance searches
+CAISey gives CAIS platform users access to alternative investment products data made available on the platform.
 
 URL
 
 
 
 ```
-https://mcp.infotrack.ai/servers/infotrack-all/mcp
+https://mcp.caisgroup.com/mcp
 ```
 
-[Elfcare(opens in new tab)](https://elf.care/mcp)
+[Domino's India(opens in new tab)](https://github.com/jubilant-Foodworks/dominos-india-mcp)
 
-Explore your Elfcare test results
+Discover, customise, and order your favourite Domino's meals—all without leaving the conversation.
 
 URL
 
 
 
 ```
-https://patient.elf.care/api/mcp
+https://genai-prod-ext.dominos.co.in/order-mcp/mcp
 ```
 
-[Promptless(opens in new tab)](https://promptless.ai/docs/for-docs/start-here/welcome/)
+[ngrok(opens in new tab)](https://ngrok.com/docs)
 
-Search, read, and edit your documentation
+Manage the network layer with ngrok endpoints, traffic, policies, and deployments.
 
 URL
 
 
 
 ```
-https://api.gopromptless.ai/mcp/with-direct-edits
-```
-
-[Flexpa(opens in new tab)](https://www.flexpa.com/docs/guides/agents)
-
-All your health records, from your doctor's office to your health insurance, in one place
-
-URL
-
-
-
-```
-https://api.flexpa.com/mcp/consent
-```
-
-[Pine Labs Payments Assistant(opens in new tab)](https://www.pinelabs.com/docs/online-payments)
-
-Query your Pine Labs payments data in plain language — orders, transactions, settlements, subscriptions and success rates, plus integration help for developers.
-
-URL
-
-
-
-```
-https://mcp.pinelabs.com/mcp
-```
-
-[Aptus.AI - NextOS(opens in new tab)](https://media.next.aptus.ai/legal-sources-connector/index.html)
-
-Aptus.AI NextOS in your assistant: what a law, regulation or court ruling provides on your point, with quotations and links to the full text on Aptus.AI.
-
-URL
-
-
-
-```
-https://legalmcp.next.aptus.ai/mcp
-```
-
-[Breezing(opens in new tab)](https://learn.breezing.io/mcp/introduction)
-
-Crypto accounting for Xero, QuickBooks and Bexio Alternative: Categorize, reconcile and book crypto in your ledger
-
-URL
-
-
-
-```
-https://mcp.breezing.io/mcp
-```
-
-[Backstory(opens in new tab)](https://help.backstory.ai/en/articles/16822003-backstory-mcp)
-
-Get answers on every deal
-
-URL
-
-
-
-```
-https://mcp.backstory.ai/mcp
-```
-
-[WisdomAI(opens in new tab)](https://docs.wisdom.ai/integrations/mcp-server)
-
-Trustworthy answers from your governed enterprise data
-
-URL
-
-
-
-```
-https://mcp.wisdom.ai/mcp
-```
-
-[Ask Analytics(opens in new tab)](https://technology.rystadenergy.com/marketplace/claude/ask-analytics/)
-
-Search Rystad Energy's analytics library and bring the latest research, insights and data commentary into Claude.
-
-URL
-
-
-
-```
-https://aiplatform.rystadenergy.com/mimir/analytics/mcp
-```
-
-[Find Your Great(opens in new tab)](https://findyourgreat.com/docs/mcp-cli)
-
-Understand your work impact — ask about what you actually did, decided, and changed.
-
-URL
-
-
-
-```
-https://findyourgreat.com/mcp/v1
-```
-
-[Remesh(opens in new tab)](https://help.remesh.ai/remesh-mcp-server)
-
-Research conversations with real people at scale. Design studies, recruit audiences, launch conversations, and explore results without leaving your workflow.
-
-URL
-
-
-
-```
-https://live.remesh.chat/mcp
-```
-
-[Trussi AI(opens in new tab)](https://trussi.ai/integrations/ai-connector)
-
-Bring your Trussi roofing CRM into Claude - find projects and customers, track pipeline and schedules, pull dashboards and reports, and log updates without leaving the chat.
-
-URL
-
-
-
-```
-https://my.trussi.ai/api/mcp/mcp
+https://mcp.ngrok.com/mcp
 ```
 
 [Clutch.co(opens in new tab)](https://clutch.co/about-mcp)
@@ -9738,58 +9736,88 @@ URL
 https://bot.clutch.co/mcp
 ```
 
-[Informatica Catalog Discovery(opens in new tab)](https://docs.informatica.com/informatica-headless/getting-started-with-informatica-mcp-servers/current-version/getting-started-with-informatica-mcp-servers/preface.html)
+[Ploy(opens in new tab)](https://docs.ploy.ai/)
 
-The Catalog Discovery MCP server allows your AI agents to discover and explore enterprise data assets in Cloud Data Governance and Catalog
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.informatica.com/informatica-headless/getting-started-with-informatica-mcp-servers/current-version/getting-started-with-informatica-mcp-servers/preface.html)
-
-[Tseha.io(opens in new tab)](https://tseha.io/docs)
-
-Your coding standards, live in Claude
+Make your website self-optimizing. Grow revenue.
 
 URL
 
 
 
 ```
-https://tseha.io/mcp
+https://ploy.ai/api/mcp
 ```
 
-[agri-mcp.tcit.cl(opens in new tab)](https://ayuda.agri.so/)
+[Sisense MCP(opens in new tab)](https://docs.sisense.com/main/SisenseLinux/mcp-server.htm)
 
-Manage farm operations in AGRI: labor tasks, harvest, irrigation, inventory, purchasing and cost reports.
+Ask your Sisense natural language questions, get visuals and insights
 
 URL
 
 
 
 ```
-https://agri-mcp.tcit.cl/mcp
+https://mcp.sisense.com/mcp
 ```
 
-[QuickStart(opens in new tab)](https://docs.oracle.com/en/cloud/saas/netsuite-quickstart/help/preface_1023014349.html)
+[Hanover Park(opens in new tab)](https://support.hanoverpark.com/articles/3602026247-how-to-use-mcp)
 
-AI-powered accounting
+Run your investment firm in real-time with access to portfolio, accounting, performance and LP data.
 
 URL
 
 
 
 ```
-https://my.quickstartapi.netsuite.com/mcp
+https://app.hanoverpark.com/api/mcp
 ```
 
-[spArxx.io \| Zero-Knowledge Blockchain Timestamping(opens in new tab)](https://api-docs.sparxx.io/)
+[Clerq MCP(opens in new tab)](https://support.clerq-ip.com/)
 
-Prove you made it first. Timestamp your creative work on the blockchain via Claude or any MCP-enabled AI agent.
+AI-powered patent retrieval and analysis capabilities
 
 URL
 
 
 
 ```
-https://gateway.sparxx.io/mcp
+https://mcp.us.clerq-ip.com/mcp
+```
+
+[Summ(opens in new tab)](https://summ.com/au/security)
+
+Connect your Summ account to your AI assistant to review crypto transactions, resolve reconciliation issues, and check tax reports in plain language.
+
+URL
+
+
+
+```
+https://mcp.summ.com/mcp
+```
+
+[Opus Growth(opens in new tab)](https://platform.opus-growth.com/docs)
+
+Manage Google Ads, Meta Ads, Microsoft Advertising, TikTok Ads, LinkedIn Ads, ChatGPT Ads, Apple Ads, Snapchat Ads and Reddit Ads by chatting with AI
+
+URL
+
+
+
+```
+https://mcp.opus-growth.com/mcp/claude
+```
+
+[Monk(opens in new tab)](https://docs.monk.com/)
+
+MCP Server for interacting with Monk Finance Platform
+
+URL
+
+
+
+```
+https://app.monk.com/mcp
 ```
 
 [Migma(opens in new tab)](https://docs.migma.ai/agents/mcp-claude)
@@ -9804,180 +9832,76 @@ URL
 https://migma.ai/mcp
 ```
 
-[Zoho Analytics Cloud(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+[Promptless(opens in new tab)](https://promptless.ai/docs/for-docs/start-here/welcome/)
 
-Zoho Analytics MCP Server lets AI assistants query and analyze business data using natural language.
-
-[Sisense MCP(opens in new tab)](https://docs.sisense.com/main/SisenseLinux/mcp-server.htm)
-
-Ask your Sisense natural language questions, get visuals and insights
+Search, read, and edit your documentation
 
 URL
 
 
 
 ```
-https://mcp.sisense.com/mcp
+https://api.gopromptless.ai/mcp/with-direct-edits
 ```
 
-[PubMatic(opens in new tab)](https://github.com/PubMatic/pubmatic-mcp-server/blob/main/Anthropic_Claude_Connector/pubmatic-claude-connector.md)
+[InfoTrack(opens in new tab)](https://www.infotrack.ai/)
 
-Manage campaigns, deals, reporting, and inventory in PubMatic directly from Claude using natural language.
+Australian legal, property and compliance searches
 
 URL
 
 
 
 ```
-https://mcp.pubmatic.com/mcp
+https://mcp.infotrack.ai/servers/infotrack-all/mcp
 ```
 
-[Copy Any Design by WeInc(opens in new tab)](https://my.we.inc/developers)
+[RSVPify(opens in new tab)](https://help.rsvpify.com/)
 
-Share a link or a screenshot of a site you like and get your own live website in that design, with your name and words. A preview link in under a minute; going live is free.
+Run your event operations in RSVPify, end-to-end
 
 URL
 
 
 
 ```
-https://my.we.inc/api/design/mcp
+https://mcp.rsvpify.com/
 ```
 
-[Flipsnack(opens in new tab)](https://help.flipsnack.com/en/how-to-connect-and-use-the-flipsnack-app-in-claude)
+[Notra(opens in new tab)](https://docs.usenotra.com/)
 
-Find, create, update, share, embed, and get analytics for the flipbooks in your Flipsnack account.
+Track AI search visibility
 
 URL
 
 
 
 ```
-https://mcp.flipsnack.com/mcp
+https://mcp.usenotra.com/mcp
 ```
 
-[Ploy(opens in new tab)](https://docs.ploy.ai/)
+[Ask Analytics(opens in new tab)](https://technology.rystadenergy.com/marketplace/claude/ask-analytics/)
 
-Make your website self-optimizing. Grow revenue.
+Search Rystad Energy's analytics library and bring the latest research, insights and data commentary into Claude.
 
 URL
 
 
 
 ```
-https://ploy.ai/api/mcp
+https://aiplatform.rystadenergy.com/mimir/analytics/mcp
 ```
 
-[Zoho Invoice(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+[Optilogic(opens in new tab)](https://optilogic.com/resources/help-center/docs/getting-started-with-the-ada-claude-connector)
 
-Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billing data using natural language.
-
-[Toffu(opens in new tab)](https://toffu.ai/docs)
-
-Your AI marketing teammate — pulls analytics and runs ad campaigns across Google, Meta, LinkedIn, and more.
+AI-driven supply chain design and decision intelligence
 
 URL
 
 
 
 ```
-https://mcp.toffu.ai/mcp
-```
-
-[athenahealth (beta)(opens in new tab)](https://docs.athenahealth.com/api/guides/athenapatient-mcp)
-
-Your athenahealth records, securely connected to Claude
-
-URL
-
-
-
-```
-https://api.platform.athenahealth.com/mcp/patients
-```
-
-[Rystad Energy - Ask Data(opens in new tab)](https://technology.rystadenergy.com/marketplace/claude/ask-data/)
-
-Connect to Rystad Energy databases and extract data intelligence across all energy markets.
-
-URL
-
-
-
-```
-https://aiplatform.rystadenergy.com/cubes/mcp
-```
-
-[Lightbringer(opens in new tab)](https://lightbringer.com/product-updates/using-the-lightbringer-mcp-connector-in-claude)
-
-Patent and invention management for your AI assistant — search your portfolio, draft, validate and submit inventions, and collaborate on patent reviews without leaving the chat.
-
-URL
-
-
-
-```
-https://mcp.lightbringer.com/mcp
-```
-
-[MAIA(opens in new tab)](https://maia-analytics.com/docs/mcp/connect)
-
-The geospatial research engine: get answers from the physical world, built as map and table datasets.
-
-URL
-
-
-
-```
-https://api.maia-analytics.com/mcp
-```
-
-[J.P. Morgan Asset Management (55ip)(opens in new tab)](https://55-ip.com/)
-
-Develop and analyze personalized, tax-aware portfolio transition scenarios
-
-URL
-
-
-
-```
-https://mcp.55-ip.com/proposal-generation-mcp/mcp
-```
-
-[Prophecy DataGPT(opens in new tab)](https://docs.prophecy.ai/data-analysis/getting-started/datagpt/connect-datagpt)
-
-Governed data work for business teams, right in Claude
-
-URL
-
-
-
-```
-https://app.prophecy.ai/datagpt/mcp
-```
-
-[EasyPost(opens in new tab)](https://docs.easypost.com/)
-
-Make smarter shipping decisions, instantly
-
-URL
-
-
-
-```
-https://app-api.easypost.com/mcp
-```
-
-[Signeasy(opens in new tab)](https://docs.signeasy.com/docs/signeasy-mcp)
-
-Track contract status, activity, and signers
-
-URL
-
-
-
-```
-https://mcp.signeasy.com/mcp/sse
+https://mcp.optilogic.app/mcp
 ```
 
 [Fundraise Up for Organizations(opens in new tab)](https://fundraiseup.com/docs/mcp/)
@@ -9992,28 +9916,16 @@ URL
 https://mcp.fundraiseup.com/org
 ```
 
-[LawY(opens in new tab)](https://help.lawy.ai/en/collections/16790980-integrations)
+[CloudBees Unify MCP Server(opens in new tab)](https://docs.cloudbees.com/docs/cloudbees-unify/latest/unify-ai/explanation/understanding-the-mcp-server)
 
-Efficiently work with your legal matters and documents from within Claude.
-
-URL
-
-
-
-```
-https://mcp.connected-agents.lawy.ai/mcp
-```
-
-[Bajaj Finance(opens in new tab)](https://www.bajajfinserv.in/docs/mcp-server-overview)
-
-View your Bajaj Finance loan status, upcoming EMIs, and EMI Card limit
+Connect AI agents to CloudBees Unify: feature flags, CI/CD, release orchestration, and security
 
 URL
 
 
 
 ```
-https://context.bajajfinserv.in/mcp/sa
+https://mcp.cloudbees.io/v1/mcp?toolset=all
 ```
 
 [IP Author(opens in new tab)](https://mcp.ipauthor.com/docs)
@@ -10028,6 +9940,380 @@ URL
 https://mcp.ipauthor.com/mcp
 ```
 
+[J.P. Morgan Asset Management (55ip)(opens in new tab)](https://55-ip.com/)
+
+Develop and analyze personalized, tax-aware portfolio transition scenarios
+
+URL
+
+
+
+```
+https://mcp.55-ip.com/proposal-generation-mcp/mcp
+```
+
+[ADITUS Evo(opens in new tab)](https://mcp.aditus.com/)
+
+ADITUS Evo translates the complexity of modern events into clear insights and makes data-driven decisions easier than ever.
+
+URL
+
+
+
+```
+https://mcp.aditus.com/mcp
+```
+
+[PubMatic(opens in new tab)](https://github.com/PubMatic/pubmatic-mcp-server/blob/main/Anthropic_Claude_Connector/pubmatic-claude-connector.md)
+
+Manage campaigns, deals, reporting, and inventory in PubMatic directly from Claude using natural language.
+
+URL
+
+
+
+```
+https://mcp.pubmatic.com/mcp
+```
+
+[Lightbringer(opens in new tab)](https://lightbringer.com/product-updates/using-the-lightbringer-mcp-connector-in-claude)
+
+Patent and invention management for your AI assistant — search your portfolio, draft, validate and submit inventions, and collaborate on patent reviews without leaving the chat.
+
+URL
+
+
+
+```
+https://mcp.lightbringer.com/mcp
+```
+
+[Flipsnack(opens in new tab)](https://help.flipsnack.com/en/how-to-connect-and-use-the-flipsnack-app-in-claude)
+
+Find, create, update, share, embed, and get analytics for the flipbooks in your Flipsnack account.
+
+URL
+
+
+
+```
+https://mcp.flipsnack.com/mcp
+```
+
+[Bajaj Finance(opens in new tab)](https://www.bajajfinserv.in/docs/mcp-server-overview)
+
+View your Bajaj Finance loan status, upcoming EMIs, and EMI Card limit
+
+URL
+
+
+
+```
+https://context.bajajfinserv.in/mcp/sa
+```
+
+[Prophecy DataGPT(opens in new tab)](https://docs.prophecy.ai/data-analysis/getting-started/datagpt/connect-datagpt)
+
+Governed data work for business teams, right in Claude
+
+URL
+
+
+
+```
+https://app.prophecy.ai/datagpt/mcp
+```
+
+[Toffu(opens in new tab)](https://toffu.ai/docs)
+
+Your AI marketing teammate — pulls analytics and runs ad campaigns across Google, Meta, LinkedIn, and more.
+
+URL
+
+
+
+```
+https://mcp.toffu.ai/mcp
+```
+
+[Find Your Great(opens in new tab)](https://findyourgreat.com/docs/mcp-cli)
+
+Understand your work impact — ask about what you actually did, decided, and changed.
+
+URL
+
+
+
+```
+https://findyourgreat.com/mcp/v1
+```
+
+[Rystad Energy - Ask Data(opens in new tab)](https://technology.rystadenergy.com/marketplace/claude/ask-data/)
+
+Connect to Rystad Energy databases and extract data intelligence across all energy markets.
+
+URL
+
+
+
+```
+https://aiplatform.rystadenergy.com/cubes/mcp
+```
+
+[Backstory(opens in new tab)](https://help.backstory.ai/en/articles/16822003-backstory-mcp)
+
+Get answers on every deal
+
+URL
+
+
+
+```
+https://mcp.backstory.ai/mcp
+```
+
+[CiteLLM(opens in new tab)](https://citellm.com/claude)
+
+The verification layer for answers from your PDFs
+
+URL
+
+
+
+```
+https://mcp.citellm.com/mcp
+```
+
+[WisdomAI(opens in new tab)](https://docs.wisdom.ai/integrations/mcp-server)
+
+Trustworthy answers from your governed enterprise data
+
+URL
+
+
+
+```
+https://mcp.wisdom.ai/mcp
+```
+
+[EasyPost(opens in new tab)](https://docs.easypost.com/)
+
+Make smarter shipping decisions, instantly
+
+URL
+
+
+
+```
+https://app-api.easypost.com/mcp
+```
+
+[QuickStart(opens in new tab)](https://docs.oracle.com/en/cloud/saas/netsuite-quickstart/help/preface_1023014349.html)
+
+AI-powered accounting
+
+URL
+
+
+
+```
+https://my.quickstartapi.netsuite.com/mcp
+```
+
+[Pine Labs Payments Assistant(opens in new tab)](https://www.pinelabs.com/docs/online-payments)
+
+Query your Pine Labs payments data in plain language — orders, transactions, settlements, subscriptions and success rates, plus integration help for developers.
+
+URL
+
+
+
+```
+https://mcp.pinelabs.com/mcp
+```
+
+[Informatica Catalog Discovery(opens in new tab)](https://docs.informatica.com/informatica-headless/getting-started-with-informatica-mcp-servers/current-version/getting-started-with-informatica-mcp-servers/preface.html)
+
+The Catalog Discovery MCP server allows your AI agents to discover and explore enterprise data assets in Cloud Data Governance and Catalog
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.informatica.com/informatica-headless/getting-started-with-informatica-mcp-servers/current-version/getting-started-with-informatica-mcp-servers/preface.html)
+
+[Elfcare(opens in new tab)](https://elf.care/mcp)
+
+Explore your Elfcare test results
+
+URL
+
+
+
+```
+https://patient.elf.care/api/mcp
+```
+
+[Breezing(opens in new tab)](https://learn.breezing.io/mcp/introduction)
+
+Crypto accounting for Xero, QuickBooks and Bexio Alternative: Categorize, reconcile and book crypto in your ledger
+
+URL
+
+
+
+```
+https://mcp.breezing.io/mcp
+```
+
+[Zoho Sprints(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho Sprints MCP Server lets AI assistants manage agile projects, sprints, and work items using natural language.
+
+[Instant Website by WeInc(opens in new tab)](https://my.we.inc/developers)
+
+Say "make me a website" and see a real one in about a second. Say yes and it is live on its own link within seconds, with a contact form that reaches you.
+
+URL
+
+
+
+```
+https://my.we.inc/api/instant/mcp
+```
+
+[Trussi AI(opens in new tab)](https://trussi.ai/integrations/ai-connector)
+
+Bring your Trussi roofing CRM into Claude - find projects and customers, track pipeline and schedules, pull dashboards and reports, and log updates without leaving the chat.
+
+URL
+
+
+
+```
+https://my.trussi.ai/api/mcp/mcp
+```
+
+[Bitpanda(opens in new tab)](https://docs.bitpanda.com/)
+
+Build with Bitpanda
+
+URL
+
+
+
+```
+https://mcp.public.bitpanda.com/read
+```
+
+[Aptus.AI - NextOS(opens in new tab)](https://media.next.aptus.ai/legal-sources-connector/index.html)
+
+Aptus.AI NextOS in your assistant: what a law, regulation or court ruling provides on your point, with quotations and links to the full text on Aptus.AI.
+
+URL
+
+
+
+```
+https://legalmcp.next.aptus.ai/mcp
+```
+
+[Tseha.io(opens in new tab)](https://tseha.io/docs)
+
+Your coding standards, live in Claude
+
+URL
+
+
+
+```
+https://tseha.io/mcp
+```
+
+[spArxx.io \| Zero-Knowledge Blockchain Timestamping(opens in new tab)](https://api-docs.sparxx.io/)
+
+Prove you made it first. Timestamp your creative work on the blockchain via Claude or any MCP-enabled AI agent.
+
+URL
+
+
+
+```
+https://gateway.sparxx.io/mcp
+```
+
+[Coefficient SuperAgent(opens in new tab)](https://superagent.app.coefficient.io/connect/claude)
+
+The data agent built for everyone. Ask about your company's data and get answers the way your data team would give them, with the lineage to prove it.
+
+URL
+
+
+
+```
+https://superagent.app.coefficient.io/mcp
+```
+
+[pagesjaunes(opens in new tab)](https://www.pagesjaunes.fr/claude-connector/)
+
+Find the right local professional in France
+
+URL
+
+
+
+```
+https://mcp.pagesjaunes.fr/mcp
+```
+
+[LawY(opens in new tab)](https://help.lawy.ai/en/collections/16790980-integrations)
+
+Efficiently work with your legal matters and documents from within Claude.
+
+URL
+
+
+
+```
+https://mcp.connected-agents.lawy.ai/mcp
+```
+
+[Linkly(opens in new tab)](https://linklyhq.com/support/mcp-server)
+
+Create and manage short links, track click analytics, and automate URL management.
+
+URL
+
+
+
+```
+https://mcp.linklyhq.com/
+```
+
+[Signeasy(opens in new tab)](https://docs.signeasy.com/docs/signeasy-mcp)
+
+Track contract status, activity, and signers
+
+URL
+
+
+
+```
+https://mcp.signeasy.com/mcp/sse
+```
+
+[Plus AI MCP(opens in new tab)](https://guide.plusai.com/)
+
+Highest-rated MCP for professional presentation makers
+
+URL
+
+
+
+```
+https://mcp.plusai.com/
+```
+
+[Zoho People(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
+
 [Flourish Financial(opens in new tab)](https://info.flourish.com/flourish-mcp)
 
 Securely access and analyze Flourish client data from Claude
@@ -10038,6 +10324,78 @@ URL
 
 ```
 https://www.flourish.com/api/mcp/v2.0
+```
+
+[MAIA(opens in new tab)](https://maia-analytics.com/docs/mcp/connect)
+
+The geospatial research engine: get answers from the physical world, built as map and table datasets.
+
+URL
+
+
+
+```
+https://api.maia-analytics.com/mcp
+```
+
+[OnePay(opens in new tab)](https://www.onepay.com/help-center/articles/connecting-onepay-to-ai-tools)
+
+Get answers about your OnePay accounts from Claude
+
+URL
+
+
+
+```
+https://mcp.onepay.com/anthropic
+```
+
+[Saily(opens in new tab)](https://mcp.saily.com/mcp/docs)
+
+Browse and buy eSIM data plans for 190+ countries
+
+URL
+
+
+
+```
+https://mcp.saily.com/mcp
+```
+
+[agri-mcp.tcit.cl(opens in new tab)](https://ayuda.agri.so/)
+
+Manage farm operations in AGRI: labor tasks, harvest, irrigation, inventory, purchasing and cost reports.
+
+URL
+
+
+
+```
+https://agri-mcp.tcit.cl/mcp
+```
+
+[athenahealth (beta)(opens in new tab)](https://docs.athenahealth.com/api/guides/athenapatient-mcp)
+
+Your athenahealth records, securely connected to Claude
+
+URL
+
+
+
+```
+https://api.platform.athenahealth.com/mcp/patients
+```
+
+[nCino MCP(opens in new tab)](https://developer.ncino.com/ncino-mcp/docs/ncino-mcp)
+
+Manage and troubleshoot your nCino configuration with Claude.
+
+URL
+
+
+
+```
+https://mcp.ncino.com/mcp
 ```
 
 [Ontora(opens in new tab)](https://docs.ontora.com/mcp/connect)
@@ -10056,16 +10414,56 @@ URL
 https://mcp.neimo.ai/api/mcp
 ```
 
-[OnePay(opens in new tab)](https://www.onepay.com/help-center/articles/connecting-onepay-to-ai-tools)
+[Adaption(opens in new tab)](https://docs.adaptionlabs.ai/)
 
-Get answers about your OnePay accounts from Claude
+Manage datasets and fine-tuning on Adaption: import, adapt, augment, translate and generate data, then launch and monitor training runs.
 
 URL
 
 
 
 ```
-https://mcp.onepay.com/anthropic
+https://api.prod.adaptionlabs.ai/api/v1/mcp
+```
+
+[Bronto(opens in new tab)](https://docs.bronto.io/)
+
+Query your Observability data in plain language, then turn what you find into monitors, saved searches, and Investigation Reports.
+
+[Jedox(opens in new tab)](https://knowledgebase.jedox.com/)
+
+Adaptable AI-driven FP&A and performance management software
+
+URL
+
+
+
+```
+https://mcp.jedox.cloud/mcp
+```
+
+[Polly(opens in new tab)](https://www.polly.ai/help/polly-mcp-server-for-claude)
+
+Create polls, surveys, standups, Q&A, and more without leaving Claude
+
+URL
+
+
+
+```
+https://mcp.polly.ai/
+```
+
+[Revnu(opens in new tab)](https://revnu.com/docs/mcp)
+
+Your AI growth agent for GTM: marketing, sales, SEO, AI search, content, ads and launches
+
+URL
+
+
+
+```
+https://mcp.revnu.com/lite
 ```
 
 [Revvity Signals AI(opens in new tab)](https://snb-endpoint.signals-ai-connector.revvitycloud.com/signals-ai-connector/)
@@ -10073,46 +10471,6 @@ https://mcp.onepay.com/anthropic
 Natural language access to Signals electronic notebook
 
 Requires a user-specific URL. [Get your URL(opens in new tab)](https://snb-endpoint.signals-ai-connector.revvitycloud.com/signals-ai-connector/)
-
-[Coefficient SuperAgent(opens in new tab)](https://superagent.app.coefficient.io/connect/claude)
-
-The data agent built for everyone. Ask about your company's data and get answers the way your data team would give them, with the lineage to prove it.
-
-URL
-
-
-
-```
-https://superagent.app.coefficient.io/mcp
-```
-
-[Kepler(opens in new tab)](https://docs.kepler.ai/)
-
-Connect your Kepler account for sourced financial analysis and model building
-
-URL
-
-
-
-```
-https://mcp.kepler.ai/api/mcp/v1
-```
-
-[CiteLLM(opens in new tab)](https://citellm.com/claude)
-
-The verification layer for answers from your PDFs
-
-URL
-
-
-
-```
-https://mcp.citellm.com/mcp
-```
-
-[Horizon3 NodeZero(opens in new tab)](https://docs.horizon3.ai/portal/features/mcp/)
-
-Run NodeZero pentests, analyze exploits & verify fixes
 
 [Plotly Cloud(opens in new tab)](https://dash.plotly.com/plotly-cloud)
 
@@ -10126,66 +10484,28 @@ URL
 https://cloud.plotly.com/_mcp
 ```
 
-[Saily(opens in new tab)](https://mcp.saily.com/mcp/docs)
+[Twinkle Hub(opens in new tab)](https://hub.twinkleai.tw/docs)
 
-Browse and buy eSIM data plans for 190+ countries
-
-URL
-
-
-
-```
-https://mcp.saily.com/mcp
-```
-
-[pagesjaunes(opens in new tab)](https://www.pagesjaunes.fr/claude-connector/)
-
-Find the right local professional in France
+Government and parliamentary open data from seven jurisdictions — legislation, court rulings, parliamentary records, procurement — in one queryable interface, with source and licence on every result.
 
 URL
 
 
 
 ```
-https://mcp.pagesjaunes.fr/mcp
+https://api.twinkleai.tw/mcp
 ```
 
-[Zoho Sign(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+[Shop by Razorpay(opens in new tab)](https://merchants.agent.razorpay.com/)
 
-Zoho Sign MCP Server lets AI assistants manage document signing workflows using natural language.
-
-[Bronto(opens in new tab)](https://docs.bronto.io/)
-
-Query your Observability data in plain language, then turn what you find into monitors, saved searches, and Investigation Reports.
-
-[Geekbot(opens in new tab)](https://help.geekbot.com/en/articles/15692639-geekbot-mcp-server)
-
-Run standups and polls
+Enable Agentic Commerce across Diverse Set of Merchants in India from Product Discovery to Payments
 
 URL
 
 
 
 ```
-https://mcp.geekbot.com/mcp
-```
-
-[Dremio Cloud(opens in new tab)](https://docs.dremio.com/cloud/sonar/mcp-server/)
-
-Analyze and get insights from your lakehouse data
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.dremio.com/cloud/sonar/mcp-server/)
-
-[stub(opens in new tab)](https://stub.africa/guide)
-
-Super simple AI native accounting
-
-URL
-
-
-
-```
-https://api.stub.africa/mcp
+https://merchants.agent.razorpay.com/mcp
 ```
 
 [Chaser(opens in new tab)](https://www.trychaser.com/mcp)
@@ -10212,40 +10532,58 @@ URL
 https://mcp.cora.ai/mcp
 ```
 
-[nCino MCP(opens in new tab)](https://developer.ncino.com/ncino-mcp/docs/ncino-mcp)
+[Kepler(opens in new tab)](https://docs.kepler.ai/)
 
-Manage and troubleshoot your nCino configuration with Claude.
-
-URL
-
-
-
-```
-https://mcp.ncino.com/mcp
-```
-
-[Adaption(opens in new tab)](https://docs.adaptionlabs.ai/)
-
-Manage datasets and fine-tuning on Adaption: import, adapt, augment, translate and generate data, then launch and monitor training runs.
+Connect your Kepler account for sourced financial analysis and model building
 
 URL
 
 
 
 ```
-https://api.prod.adaptionlabs.ai/api/v1/mcp
+https://mcp.kepler.ai/api/mcp/v1
 ```
 
-[D&B Digital Audiences(opens in new tab)](https://view.highspot.com/viewer/a80b5c84643b1939839e4c52a1560112)
+[Dremio Cloud(opens in new tab)](https://docs.dremio.com/cloud/sonar/mcp-server/)
 
-Discover the Right Audiences Faster
+Analyze and get insights from your lakehouse data
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.dremio.com/cloud/sonar/mcp-server/)
+
+[Domain for Anything by WeInc(opens in new tab)](https://my.we.inc/developers)
+
+Point a domain you own at anything: your Notion page, Linktree, Shopify store, booking page, Google Doc or a page made in Claude. Secure https, one DNS change, right from chat.
 
 URL
 
 
 
 ```
-https://mcp.atportal.dnb.com/v1/mcp
+https://my.we.inc/api/domain/mcp
+```
+
+[Geekbot(opens in new tab)](https://help.geekbot.com/en/articles/15692639-geekbot-mcp-server)
+
+Run standups and polls
+
+URL
+
+
+
+```
+https://mcp.geekbot.com/mcp
+```
+
+[Subtotal: For Shoppers(opens in new tab)](https://docs.subtotal.com/docs/connector/shoppers/introduction)
+
+Link your retail accounts, ask about your own purchases at Walmart, Target, Amazon and more, and choose which brands receive them.
+
+URL
+
+
+
+```
+https://consumer-api.subtotal.com/mcp
 ```
 
 [PointOne(opens in new tab)](https://support.pointone.com/articles/9737943649-pointone-mcp-server?lang=en)
@@ -10260,124 +10598,16 @@ URL
 https://mcp.pointone.com/mcp
 ```
 
-[Jedox(opens in new tab)](https://knowledgebase.jedox.com/)
+[stub(opens in new tab)](https://stub.africa/guide)
 
-Adaptable AI-driven FP&A and performance management software
-
-URL
-
-
-
-```
-https://mcp.jedox.cloud/mcp
-```
-
-[Orla(opens in new tab)](https://orla.finance/mcp)
-
-Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
+Super simple AI native accounting
 
 URL
 
 
 
 ```
-https://app.orla.finance/api/mcp/personal
-```
-
-[BillingMart(opens in new tab)](https://support.billingmart.com/)
-
-BillingMart.com MCP Server- Invoice drafts, estimates, client lookup, expenses, and billing reports
-
-URL
-
-
-
-```
-https://api.billingmart.com/mcp
-```
-
-[Franklin Templeton Funds and Insights(opens in new tab)](https://www.franklintempleton.com/help/franklin-templeton-funds-and-insights-mcp)
-
-Explore public Franklin Templeton fund information, document links and published investment insights.
-
-URL
-
-
-
-```
-https://api.frk.com/mcp/v1/ft-funds-insights/mcp
-```
-
-[MuuMuu Domain byGMO Pepabo(opens in new tab)](https://muumuu-domain.com/muumuu-domain-mcp)
-
-ムームードメインと接続し、ドメインの空き検索・価格確認から購入手続きまでを会話で進められます。決済はムームードメインのサイト上でご自身が完了させる方式です。保有ドメインの一覧・詳細確認、ネームサーバーの確認・変更、DNSレコードの一覧・作成・更新・削除、更新日や自動更新設定の確認・変更にも対応します。
-
-URL
-
-
-
-```
-https://mcp.muumuu-domain.com/mcp
-```
-
-[Twinkle Hub(opens in new tab)](https://hub.twinkleai.tw/docs)
-
-Government and parliamentary open data from seven jurisdictions — legislation, court rulings, parliamentary records, procurement — in one queryable interface, with source and licence on every result.
-
-URL
-
-
-
-```
-https://api.twinkleai.tw/mcp
-```
-
-[Polly(opens in new tab)](https://www.polly.ai/help/polly-mcp-server-for-claude)
-
-Create polls, surveys, standups, Q&A, and more without leaving Claude
-
-URL
-
-
-
-```
-https://mcp.polly.ai/
-```
-
-[Faraday(opens in new tab)](https://faraday.ai/docs/features/mcp)
-
-Get the context you need to engage your customers effectively
-
-URL
-
-
-
-```
-https://mcp.faraday.ai/mcp
-```
-
-[Ratehub Mortgage(opens in new tab)](https://api.ratehub.ca/claude-app/mortgages/api-docs/)
-
-Find and compare Canada’s best mortgage rates
-
-URL
-
-
-
-```
-https://api.ratehub.ca/claude-app/mortgages/mcp
-```
-
-[Invesco for Advisors(opens in new tab)](https://www.invesco.com/us/en/financial-professional.html)
-
-Tools to help solve your investing and business challenges
-
-URL
-
-
-
-```
-https://financial-professional-mcp.invesco.com/mcp
+https://api.stub.africa/mcp
 ```
 
 [Allium(opens in new tab)](https://docs.allium.so/)
@@ -10392,448 +10622,52 @@ URL
 https://mcp.allium.so/
 ```
 
-[Merchkit(opens in new tab)](https://docs.merchkit.com/developers/mcp)
+[Faraday(opens in new tab)](https://faraday.ai/docs/features/mcp)
 
-AI-Native Product Catalog (PIM / PXM / Product Feed / Agentic Commerce Optimization)
-
-URL
-
-
-
-```
-https://www.merchkit.com/api/mcp
-```
-
-[GrowSurf(opens in new tab)](https://docs.growsurf.com/build-with-ai)
-
-Build and manage GrowSurf referral and affiliate programs with Claude.
+Get the context you need to engage your customers effectively
 
 URL
 
 
 
 ```
-https://mcp.growsurf.com/
+https://mcp.faraday.ai/mcp
 ```
 
-[Mitratech Legal(opens in new tab)](https://docs.aries.ai/claude)
+[Invesco for Advisors(opens in new tab)](https://www.invesco.com/us/en/financial-professional.html)
 
-Work with your Mitratech TeamConnect matters, invoices, approvals and records in Claude, powered by ARIES™.
-
-Requires a user-specific URL.
-
-[Plus AI MCP(opens in new tab)](https://guide.plusai.com/)
-
-Highest-rated MCP for professional presentation makers
+Tools to help solve your investing and business challenges
 
 URL
 
 
 
 ```
-https://mcp.plusai.com/
+https://financial-professional-mcp.invesco.com/mcp
 ```
 
-[Tracy AI Interviewer(opens in new tab)](https://tracyinterview.ai/help/claude)
+[Raindrop(opens in new tab)](https://www.raindrop.ai/docs/mcp/overview/)
 
-Set up one-to-one video interviews run by Tracy, AI interviewer, as a two-way natural conversation: suggest questions, invite participants after a preview, and read each participant's result.
+Monitor your Agent
 
 URL
 
 
 
 ```
-https://tracyinterview.ai/mcp
+https://mcp.raindrop.ai/mcp
 ```
 
-[Community Funding NZ(opens in new tab)](https://www.alltoohuman.nz/grants/connect)
+[D&B Digital Audiences(opens in new tab)](https://view.highspot.com/viewer/a80b5c84643b1939839e4c52a1560112)
 
-Search 380+ New Zealand community grant funders, with deadlines, priorities and application questions, so your AI can find funders and draft applications.
+Discover the Right Audiences Faster
 
 URL
 
 
 
 ```
-https://funding.alltoohuman.nz/mcp
-```
-
-[Zoho Projects(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
-
-Control Zoho Projects data and task operations through MCP tools.
-
-[Sandstone(opens in new tab)](https://docs.sandstone.com/documentation/ai/mcp)
-
-Find and manage legal requests
-
-URL
-
-
-
-```
-https://api.sandstone.com/mcp
-```
-
-[Trustfull(opens in new tab)](https://docs.trustfull.com/docs/trustfull-mcp)
-
-Bring Trustfull fraud intelligence and risk assessments into Claude.
-
-URL
-
-
-
-```
-https://mcp.trustfull.com/connector
-```
-
-[Smarter Drafter(opens in new tab)](https://developers.smarterdrafter.com/reference/mcp-server)
-
-Draft client-ready legal documents from your firm's approved templates, inside Claude.
-
-[Zoho Desk(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
-
-Zoho Desk MCP Server lets AI assistants access and manage customer support data using natural language.
-
-[Dragonboat(opens in new tab)](https://dragonboat.zendesk.com/hc/en-us/articles/39829651031959-Dragonboat-MCP-Server)
-
-Give Claude headless access to Dragonboat's live operating context to create, update, and analyze all aspects of the operating model: strategy, insights, investment, product, roadmap, execution.
-
-Requires a user-specific URL.
-
-[Guardz(opens in new tab)](https://support.guardz.com/en/articles/16770590-guardz-mcp-connect-claude-directly-to-your-guardz-data)
-
-Prioritize client security risks, investigate incidents and prepare client updates with live Guardz data
-
-[Nevis(opens in new tab)](https://www.neviswealth.com/mcp-connector/)
-
-The AI platform for wealth management
-
-URL
-
-
-
-```
-https://app.neviswealth.com/mcp
-```
-
-[Mantic(opens in new tab)](https://docs.api.mantic.com/mcp/)
-
-Explore judgemental forecasts
-
-URL
-
-
-
-```
-https://api.mantic.com/mcp
-```
-
-[Clear Street Studio(opens in new tab)](https://docs.clearstreet.io/studio/docs/mcp-server)
-
-Query your Clear Street Studio portfolio in Claude: holdings, positions, orders, trades, and P&L and more.
-
-URL
-
-
-
-```
-https://mcp.clearstreet.io/v1/studio/toolsets/public-api-read
-```
-
-[Steadybit(opens in new tab)](https://docs.steadybit.com/integrate-with-steadybit/remote-mcp-server)
-
-Find reliability risks in your systems: design, run, and analyze chaos experiments.
-
-Requires a user-specific URL.
-
-[Pushwoosh ManyMoney(opens in new tab)](https://docs.pushwoosh.com/product/pushwoosh-ai/manymoney-mcp-server)
-
-Drive your Pushwoosh project in natural language — build segments, presets, and customer journeys, diagnose delivery, and analyze campaign performance, right from your AI client.
-
-[Bluefish(opens in new tab)](https://docs.bluefishai.com/mcp/overview/)
-
-Agentic Marketing for the Fortune 500
-
-URL
-
-
-
-```
-https://platform.bluefishai.com/mcp
-```
-
-[Zoho Sprints(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
-
-Zoho Sprints MCP Server lets AI assistants manage agile projects, sprints, and work items using natural language.
-
-[Mary(opens in new tab)](https://guide.marytechnology.com/articles/8144908700-mary-mcp)
-
-Organise, extract, draft, and verify the facts of your matter
-
-[Melio(opens in new tab)](https://help.melio.com/hc/en-us/articles/31666387063324-Using-Melio-in-Claude)
-
-Access your financial data, review what’s due, and set up bills for secure payment in Melio.
-
-URL
-
-
-
-```
-https://mcp.melio.com/mcp
-```
-
-[Conquest MCP Server(opens in new tab)](https://conquestplanning.com/solutions/mcp)
-
-Conquest’s verifiable AI financial advice engine in Claude — create plans, review client goals, and apply SAM strategies right where you work.
-
-[Paybooc(opens in new tab)](https://open.paybooc.co.kr/pybc/api/mcp/shopping/index.html)
-
-Paybooc Shopping Rewards links and reward rates for partner online stores
-
-URL
-
-
-
-```
-https://open.paybooc.co.kr/pybc/api/mcp/shopping/claude
-```
-
-[FINNY(opens in new tab)](https://finnyai.notion.site/Connecting-FINNY-to-Claude-3fb199582de480fab4bbe681cd442c37)
-
-Your FINNY campaigns, website visitor tracking, and prospect uploads in Claude.
-
-URL
-
-
-
-```
-https://mcp.finny.com/mcp
-```
-
-[Bitpanda(opens in new tab)](https://docs.bitpanda.com/)
-
-Build with Bitpanda
-
-URL
-
-
-
-```
-https://mcp.public.bitpanda.com/read
-```
-
-[Versine(opens in new tab)](https://versine.com/docs/mcp)
-
-Send, request and split money with friends from within Claude - every payment is approved by you in the Versine app.
-
-URL
-
-
-
-```
-https://mcp.versine.com/
-```
-
-[Vylo(opens in new tab)](https://vylo.one/mcp-integration)
-
-Your meeting memory
-
-URL
-
-
-
-```
-https://mcp.vylo.one/mcp
-```
-
-[Draup for Sales(opens in new tab)](https://draup.com/talent/data/model-context-protocol)
-
-Account intelligence for B2B sellers: priorities, buyers, signals, tech stack, deals and hiring for any company, from Draup's proprietary data.
-
-URL
-
-
-
-```
-https://mcp.draup.com/mcp/sales
-```
-
-[ARAG Spain Insurance Products(opens in new tab)](https://arag.mcp-platform.infinitewatch.ai/docs)
-
-Explore ARAG insurance products in Spain. Initially, learn about ARAG Home Rental and request an indicative annual price.
-
-URL
-
-
-
-```
-https://arag.mcp-platform.infinitewatch.ai/mcp
-```
-
-[SandboxAQ(opens in new tab)](https://docs.aisim.sandboxaq.com/)
-
-Large Quantitative Models for scientific discovery
-
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.aisim.sandboxaq.com/)
-
-[Revnu(opens in new tab)](https://revnu.com/docs/mcp)
-
-Your AI growth agent for GTM: marketing, sales, SEO, AI search, content, ads and launches
-
-URL
-
-
-
-```
-https://mcp.revnu.com/lite
-```
-
-[Qualia Connect(opens in new tab)](https://knowledge.qualia.com/hc/en-us/articles/54765891404308)
-
-Your closings, in conversation
-
-URL
-
-
-
-```
-https://connect.qualia.com/mcp
-```
-
-[Countersignatory(opens in new tab)](https://countersignatory.com/llms.txt)
-
-Let an agent buy a verified human's approval, verification or judgment at a published spot price, paid by x402 (USDC on Base) or card, answered by hand or refunded.
-
-URL
-
-
-
-```
-https://countersignatory.com/mcp
-```
-
-[Daffy MCP(opens in new tab)](https://docs.daffy.org/agents/mcp)
-
-Check your Daffy fund, donations and charities
-
-URL
-
-
-
-```
-https://public.daffy.org/mcp
-```
-
-[Type(opens in new tab)](https://docs.type.com/reference/type-mcp/)
-
-Bring your team's context, tools, and work to Claude
-
-URL
-
-
-
-```
-https://api.type.com/mcp
-```
-
-[Robutler(opens in new tab)](https://robutler.ai/develop/mcp-developer)
-
-Build, remix, and run apps with agents, together
-
-URL
-
-
-
-```
-https://robutler.ai/mcp
-```
-
-[MGT Quoting(opens in new tab)](https://github.com/MGT-Insurance/claude-plugins/tree/main/plugins/mgt-quoting)
-
-For insurance agents: quote MGT small-business commercial insurance from Claude. Check appetite, classify the business, and create, edit, and validate quotes
-
-URL
-
-
-
-```
-https://mcp.mgtinsurance.ai/api/external/mcp
-```
-
-[UKG Bryte(opens in new tab)](https://eng2e.seismic.com/ls/ed73fe3e-5dac-4215-9541-98eb0fa1cfe6/Dm9gI1IbzvdQi15D)
-
-Bring your UKG HR and workforce data into Claude: find people and org charts, check time-off balances, and request and track time off.
-
-Requires a user-specific URL.
-
-[Revax(opens in new tab)](https://trust.revax.ai/)
-
-MCP for Revax's tax research platform with cited answers across 30+ juristictions.
-
-URL
-
-
-
-```
-https://tallia-mcp-6fbccdmdna-ew.a.run.app/mcp
-```
-
-[Instant Website by WeInc(opens in new tab)](https://my.we.inc/developers)
-
-Say "make me a website" and see a real one in about a second. Say yes and it is live on its own link within seconds, with a contact form that reaches you.
-
-URL
-
-
-
-```
-https://my.we.inc/api/instant/mcp
-```
-
-[OpenLens(opens in new tab)](https://docs.openlens.com/introduction)
-
-Track your brand's visibility across every major AI platform.
-
-URL
-
-
-
-```
-https://openlens.com/mcp
-```
-
-[RainFocus(opens in new tab)](https://help.rainfocus.com/s/article/rainfocus-connector-for-anthropic--4842127388--1)
-
-Manage attendees, sessions, exhibitors, and meetings for your RainFocus-powered events — all from Claude.
-
-Requires a user-specific URL.
-
-[Zoho Billing(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
-
-Zoho Billing MCP Server lets AI assistants access and manage billing and subscription data using natural language.
-
-[CREparser Lease Abstraction(opens in new tab)](https://github.com/superdocsio/creparser-leases-claude-plugin#readme)
-
-Lease abstracts with every term linked to its highlighted clause
-
-URL
-
-
-
-```
-https://mcp.creparser.com/leases/mcp
-```
-
-[Domain for Anything by WeInc(opens in new tab)](https://my.we.inc/developers)
-
-Point a domain you own at anything: your Notion page, Linktree, Shopify store, booking page, Google Doc or a page made in Claude. Secure https, one DNS change, right from chat.
-
-URL
-
-
-
-```
-https://my.we.inc/api/domain/mcp
+https://mcp.atportal.dnb.com/v1/mcp
 ```
 
 [Zocdoc(opens in new tab)](https://api-docs.zocdoc.com/guides)
@@ -10848,11 +10682,483 @@ URL
 https://api-developer.zocdoc.com/mcp/v2
 ```
 
-[Informatica Data Exploration(opens in new tab)](https://docs.informatica.com/informatica-headless/getting-started-with-informatica-mcp-servers/current-version/getting-started-with-informatica-mcp-servers/preface.html)
+[Franklin Templeton Funds and Insights(opens in new tab)](https://www.franklintempleton.com/help/franklin-templeton-funds-and-insights-mcp)
 
-Domain-agent MCP for data exploration and MDM entity discovery in IDMC. Exposes the Claire discovery agent's skills for exploring dataset content and mastered entities
+Explore public Franklin Templeton fund information, document links and published investment insights.
 
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.informatica.com/informatica-headless/getting-started-with-informatica-mcp-servers/current-version/getting-started-with-informatica-mcp-servers/preface.html)
+URL
+
+
+
+```
+https://api.frk.com/mcp/v1/ft-funds-insights/mcp
+```
+
+[Zoho Billing(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho Billing MCP Server lets AI assistants access and manage billing and subscription data using natural language.
+
+[MuuMuu Domain byGMO Pepabo(opens in new tab)](https://muumuu-domain.com/muumuu-domain-mcp)
+
+ムームードメインと接続し、ドメインの空き検索・価格確認から購入手続きまでを会話で進められます。決済はムームードメインのサイト上でご自身が完了させる方式です。保有ドメインの一覧・詳細確認、ネームサーバーの確認・変更、DNSレコードの一覧・作成・更新・削除、更新日や自動更新設定の確認・変更にも対応します。
+
+URL
+
+
+
+```
+https://mcp.muumuu-domain.com/mcp
+```
+
+[Melio(opens in new tab)](https://help.melio.com/hc/en-us/articles/31666387063324-Using-Melio-in-Claude)
+
+Access your financial data, review what’s due, and set up bills for secure payment in Melio.
+
+URL
+
+
+
+```
+https://mcp.melio.com/mcp
+```
+
+[Mitratech Legal(opens in new tab)](https://docs.aries.ai/claude)
+
+Work with your Mitratech TeamConnect matters, invoices, approvals and records in Claude, powered by ARIES™.
+
+Requires a user-specific URL.
+
+[Tracy AI Interviewer(opens in new tab)](https://tracyinterview.ai/help/claude)
+
+Set up one-to-one video interviews run by Tracy, AI interviewer, as a two-way natural conversation: suggest questions, invite participants after a preview, and read each participant's result.
+
+URL
+
+
+
+```
+https://tracyinterview.ai/mcp
+```
+
+[GrowSurf(opens in new tab)](https://docs.growsurf.com/build-with-ai)
+
+Build and manage GrowSurf referral and affiliate programs with Claude.
+
+URL
+
+
+
+```
+https://mcp.growsurf.com/
+```
+
+[Motley AI(opens in new tab)](https://docs.motley.ai/motley/)
+
+Query your business data through a semantic layer of shared metric definitions, and build dashboards, reports, and automations from live data.
+
+URL
+
+
+
+```
+https://app.motley.ai/api/v1/mcp-directory
+```
+
+[Ratehub Mortgage(opens in new tab)](https://api.ratehub.ca/claude-app/mortgages/api-docs/)
+
+Find and compare Canada’s best mortgage rates
+
+URL
+
+
+
+```
+https://api.ratehub.ca/claude-app/mortgages/mcp
+```
+
+[Merchkit(opens in new tab)](https://docs.merchkit.com/developers/mcp)
+
+AI-Native Product Catalog (PIM / PXM / Product Feed / Agentic Commerce Optimization)
+
+URL
+
+
+
+```
+https://www.merchkit.com/api/mcp
+```
+
+[BillingMart(opens in new tab)](https://support.billingmart.com/)
+
+BillingMart.com MCP Server- Invoice drafts, estimates, client lookup, expenses, and billing reports
+
+URL
+
+
+
+```
+https://api.billingmart.com/mcp
+```
+
+[Community Funding NZ(opens in new tab)](https://www.alltoohuman.nz/grants/connect)
+
+Search 380+ New Zealand community grant funders, with deadlines, priorities and application questions, so your AI can find funders and draft applications.
+
+URL
+
+
+
+```
+https://funding.alltoohuman.nz/mcp
+```
+
+[Clear Street Studio(opens in new tab)](https://docs.clearstreet.io/studio/docs/mcp-server)
+
+Query your Clear Street Studio portfolio in Claude: holdings, positions, orders, trades, and P&L and more.
+
+URL
+
+
+
+```
+https://mcp.clearstreet.io/v1/studio/toolsets/public-api-read
+```
+
+[Pushwoosh ManyMoney(opens in new tab)](https://docs.pushwoosh.com/product/pushwoosh-ai/manymoney-mcp-server)
+
+Drive your Pushwoosh project in natural language — build segments, presets, and customer journeys, diagnose delivery, and analyze campaign performance, right from your AI client.
+
+[Guardz(opens in new tab)](https://support.guardz.com/en/articles/16770590-guardz-mcp-connect-claude-directly-to-your-guardz-data)
+
+Prioritize client security risks, investigate incidents and prepare client updates with live Guardz data
+
+[Smarter Drafter(opens in new tab)](https://developers.smarterdrafter.com/reference/mcp-server)
+
+Draft client-ready legal documents from your firm's approved templates, inside Claude.
+
+[ARAG Spain Insurance Products(opens in new tab)](https://arag.mcp-platform.infinitewatch.ai/docs)
+
+Explore ARAG insurance products in Spain. Initially, learn about ARAG Home Rental and request an indicative annual price.
+
+URL
+
+
+
+```
+https://arag.mcp-platform.infinitewatch.ai/mcp
+```
+
+[Mantic(opens in new tab)](https://docs.api.mantic.com/mcp/)
+
+Explore judgemental forecasts
+
+URL
+
+
+
+```
+https://api.mantic.com/mcp
+```
+
+[Dragonboat(opens in new tab)](https://dragonboat.zendesk.com/hc/en-us/articles/39829651031959-Dragonboat-MCP-Server)
+
+Give Claude headless access to Dragonboat's live operating context to create, update, and analyze all aspects of the operating model: strategy, insights, investment, product, roadmap, execution.
+
+Requires a user-specific URL.
+
+[Zoho PageSense(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+
+Zoho PageSense MCP Server lets AI assistants analyze and optimize website experiences using natural language.
+
+[Nevis(opens in new tab)](https://www.neviswealth.com/mcp-connector/)
+
+The AI platform for wealth management
+
+URL
+
+
+
+```
+https://app.neviswealth.com/mcp
+```
+
+[Draup for Sales(opens in new tab)](https://draup.com/talent/data/model-context-protocol)
+
+Account intelligence for B2B sellers: priorities, buyers, signals, tech stack, deals and hiring for any company, from Draup's proprietary data.
+
+URL
+
+
+
+```
+https://mcp.draup.com/mcp/sales
+```
+
+[Conquest MCP Server(opens in new tab)](https://conquestplanning.com/solutions/mcp)
+
+Conquest’s verifiable AI financial advice engine in Claude — create plans, review client goals, and apply SAM strategies right where you work.
+
+[Bluefish(opens in new tab)](https://docs.bluefishai.com/mcp/overview/)
+
+Agentic Marketing for the Fortune 500
+
+URL
+
+
+
+```
+https://platform.bluefishai.com/mcp
+```
+
+[GetSearchablePDF(opens in new tab)](https://getsearchablepdf.com/assistants)
+
+Turn scanned PDFs into searchable PDFs, within the chat.
+
+URL
+
+
+
+```
+https://mcp.getsearchablepdf.com/mcp
+```
+
+[CARTO(opens in new tab)](https://docs.carto.com/)
+
+The Agentic GIS Platform
+
+Requires a user-specific URL.
+
+[Trustfull(opens in new tab)](https://docs.trustfull.com/docs/trustfull-mcp)
+
+Bring Trustfull fraud intelligence and risk assessments into Claude.
+
+URL
+
+
+
+```
+https://mcp.trustfull.com/connector
+```
+
+[Sandstone(opens in new tab)](https://docs.sandstone.com/documentation/ai/mcp)
+
+Find and manage legal requests
+
+URL
+
+
+
+```
+https://api.sandstone.com/mcp
+```
+
+[Versine(opens in new tab)](https://versine.com/docs/mcp)
+
+Send, request and split money with friends from within Claude - every payment is approved by you in the Versine app.
+
+URL
+
+
+
+```
+https://mcp.versine.com/
+```
+
+[General Translation(opens in new tab)](https://generaltranslation.com/en-US/docs/overview/for-coding-agents#mcp)
+
+Translate and localize your app, docs and files with General Translation: upload content, run translations, manage glossaries and publish to the CDN.
+
+URL
+
+
+
+```
+https://api.gtx.dev/mcp/claude-connector
+```
+
+[OpenLens(opens in new tab)](https://docs.openlens.com/introduction)
+
+Track your brand's visibility across every major AI platform.
+
+URL
+
+
+
+```
+https://openlens.com/mcp
+```
+
+[Qualia Connect(opens in new tab)](https://knowledge.qualia.com/hc/en-us/articles/54765891404308)
+
+Your closings, in conversation
+
+URL
+
+
+
+```
+https://connect.qualia.com/mcp
+```
+
+[Mary(opens in new tab)](https://guide.marytechnology.com/articles/8144908700-mary-mcp)
+
+Organise, extract, draft, and verify the facts of your matter
+
+[SandboxAQ(opens in new tab)](https://docs.aisim.sandboxaq.com/)
+
+Large Quantitative Models for scientific discovery
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.aisim.sandboxaq.com/)
+
+[FINNY(opens in new tab)](https://finnyai.notion.site/Connecting-FINNY-to-Claude-3fb199582de480fab4bbe681cd442c37)
+
+Your FINNY campaigns, website visitor tracking, and prospect uploads in Claude.
+
+URL
+
+
+
+```
+https://mcp.finny.com/mcp
+```
+
+[Meeting.ai(opens in new tab)](https://meeting.ai/docs/developers/connect-meeting-ai)
+
+Record, read, and share your meeting notes with Claude.
+
+URL
+
+
+
+```
+https://mcp.meeting.ai/mcp
+```
+
+[Robutler(opens in new tab)](https://robutler.ai/develop/mcp-developer)
+
+Build, remix, and run apps with agents, together
+
+URL
+
+
+
+```
+https://robutler.ai/mcp
+```
+
+[Steadybit(opens in new tab)](https://docs.steadybit.com/integrate-with-steadybit/remote-mcp-server)
+
+Find reliability risks in your systems: design, run, and analyze chaos experiments.
+
+Requires a user-specific URL.
+
+[Taskaid(opens in new tab)](https://taskaid.ai/docs)
+
+Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
+
+URL
+
+
+
+```
+https://taskaid.ai/mcp
+```
+
+[Mend AppSec MCP(opens in new tab)](https://docs.mend.io/integrations/latest/mend-agentic-integration-claude-plugin)
+
+Secure code as it’s created, resolve risk faster, and make better AppSec decisions with the Mend AppSec MCP
+
+URL
+
+
+
+```
+https://mcp.mend.io/mcp
+```
+
+[Type(opens in new tab)](https://docs.type.com/reference/type-mcp/)
+
+Bring your team's context, tools, and work to Claude
+
+URL
+
+
+
+```
+https://api.type.com/mcp
+```
+
+[Paybooc(opens in new tab)](https://open.paybooc.co.kr/pybc/api/mcp/shopping/index.html)
+
+Paybooc Shopping Rewards links and reward rates for partner online stores
+
+URL
+
+
+
+```
+https://open.paybooc.co.kr/pybc/api/mcp/shopping/claude
+```
+
+[Vylo(opens in new tab)](https://vylo.one/mcp-integration)
+
+Your meeting memory
+
+URL
+
+
+
+```
+https://mcp.vylo.one/mcp
+```
+
+[RailCore(opens in new tab)](https://railcore.tech/ai)
+
+Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved trips and alerts.
+
+URL
+
+
+
+```
+https://mcp.railcore.tech/mcp
+```
+
+[NOS(opens in new tab)](https://mcp-app.nos.nl/docs)
+
+View the latest news - Bekijk het laatste nieuws
+
+URL
+
+
+
+```
+https://mcp-app.nos.nl/mcp
+```
+
+[MGT Quoting(opens in new tab)](https://github.com/MGT-Insurance/claude-plugins/tree/main/plugins/mgt-quoting)
+
+For insurance agents: quote MGT small-business commercial insurance from Claude. Check appetite, classify the business, and create, edit, and validate quotes
+
+URL
+
+
+
+```
+https://mcp.mgtinsurance.ai/api/external/mcp
+```
+
+[CREparser Lease Abstraction(opens in new tab)](https://github.com/superdocsio/creparser-leases-claude-plugin#readme)
+
+Lease abstracts with every term linked to its highlighted clause
+
+URL
+
+
+
+```
+https://mcp.creparser.com/leases/mcp
+```
 
 [Popcorn(opens in new tab)](https://help.popcorn.space/)
 
@@ -10864,6 +11170,78 @@ URL
 
 ```
 https://api.popcorn.space/mcp
+```
+
+[UKG Bryte(opens in new tab)](https://eng2e.seismic.com/ls/ed73fe3e-5dac-4215-9541-98eb0fa1cfe6/Dm9gI1IbzvdQi15D)
+
+Bring your UKG HR and workforce data into Claude: find people and org charts, check time-off balances, and request and track time off.
+
+Requires a user-specific URL.
+
+[Subtotal: For Brands(opens in new tab)](https://docs.subtotal.com/docs/connector/introduction)
+
+Ask questions about the verified retail purchases your customers share with your brand, and manage which retailers appear in Subtotal Link.
+
+URL
+
+
+
+```
+https://mcp.subtotal.com/mcp
+```
+
+[Countersignatory(opens in new tab)](https://countersignatory.com/llms.txt)
+
+Let an agent buy a verified human's approval, verification or judgment at a published spot price, paid by x402 (USDC on Base) or card, answered by hand or refunded.
+
+URL
+
+
+
+```
+https://countersignatory.com/mcp
+```
+
+[Revax(opens in new tab)](https://trust.revax.ai/)
+
+MCP for Revax's tax research platform with cited answers across 30+ juristictions.
+
+URL
+
+
+
+```
+https://tallia-mcp-6fbccdmdna-ew.a.run.app/mcp
+```
+
+[Daffy MCP(opens in new tab)](https://docs.daffy.org/agents/mcp)
+
+Check your Daffy fund, donations and charities
+
+URL
+
+
+
+```
+https://public.daffy.org/mcp
+```
+
+[RainFocus(opens in new tab)](https://help.rainfocus.com/s/article/rainfocus-connector-for-anthropic--4842127388--1)
+
+Manage attendees, sessions, exhibitors, and meetings for your RainFocus-powered events — all from Claude.
+
+Requires a user-specific URL.
+
+[Concentriq LS(opens in new tab)](https://static.concentriq.proscia.com/guides/LS/Concentriq_MCP_Setup_Guide.pdf)
+
+Search, annotate, and get insights on your pathology images.
+
+URL
+
+
+
+```
+https://ls-mcp.us.services.proscia.com/mcp
 ```
 
 [NumbersGame MCP Square(opens in new tab)](https://app.numbersgame.xyz/guide/square)
@@ -10902,32 +11280,58 @@ URL
 https://mcp.millentic.com/
 ```
 
-[Zoho PageSense(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
+[Informatica Data Exploration(opens in new tab)](https://docs.informatica.com/informatica-headless/getting-started-with-informatica-mcp-servers/current-version/getting-started-with-informatica-mcp-servers/preface.html)
 
-Zoho PageSense MCP Server lets AI assistants analyze and optimize website experiences using natural language.
+Domain-agent MCP for data exploration and MDM entity discovery in IDMC. Exposes the Claire discovery agent's skills for exploring dataset content and mastered entities
 
-[NOS(opens in new tab)](https://mcp-app.nos.nl/docs)
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://docs.informatica.com/informatica-headless/getting-started-with-informatica-mcp-servers/current-version/getting-started-with-informatica-mcp-servers/preface.html)
 
-View the latest news - Bekijk het laatste nieuws
+[Polywhaler(opens in new tab)](https://polywhaler.com/docs/mcp)
 
-URL
-
-
-
-```
-https://mcp-app.nos.nl/mcp
-```
-
-[Voltn(opens in new tab)](https://www.voltn.eu/en/blog/netexplorer-mcp-connector-for-ai)
-
-Search, read, organize and share your Voltn files from Claude, with each user's own permissions and a full audit trail.
+Whale trades, trade scores and Smart Money rankings for Polymarket and Kalshi, so Claude can research prediction market flow for you.
 
 URL
 
 
 
 ```
-https://mcp.voltn.io/mcp
+https://polywhaler.com/api/mcp
+```
+
+[Shopping by Supraise(opens in new tab)](https://supraise.com/developers)
+
+Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
+
+URL
+
+
+
+```
+https://supraise.com/api/mcp
+```
+
+[CREparser Deal Review(opens in new tab)](https://github.com/superdocsio/creparser-deals-claude-plugin)
+
+Cited reviews of rent rolls, T12s, OMs, loans and leases
+
+URL
+
+
+
+```
+https://mcp.creparser.com/deals/mcp
+```
+
+[Nimbus Land(opens in new tab)](https://github.com/Nimbus-Land/claude-plugin#readme)
+
+Deploy what you build in Claude to the web, then run it: hosting in Canada with logs, errors and builds.
+
+URL
+
+
+
+```
+https://nimbusland.ca/mcp
 ```
 
 [Revalidata Contracts(opens in new tab)](https://revalidata.com/agents)
@@ -10942,28 +11346,40 @@ URL
 https://revalidata.com/api/prism-mcp
 ```
 
-[General Translation(opens in new tab)](https://generaltranslation.com/en-US/docs/overview/for-coding-agents#mcp)
+[Voltn(opens in new tab)](https://www.voltn.eu/en/blog/netexplorer-mcp-connector-for-ai)
 
-Translate and localize your app, docs and files with General Translation: upload content, run translations, manage glossaries and publish to the CDN.
-
-URL
-
-
-
-```
-https://api.gtx.dev/mcp/claude-connector
-```
-
-[Cafeteria(opens in new tab)](https://www.teamcafeteria.com/client-faqs/)
-
-Ask what young consumers think: brand mentions, demographics and real responses from Cafeteria's Gen Next research, scoped to your organization's data.
+Search, read, organize and share your Voltn files from Claude, with each user's own permissions and a full audit trail.
 
 URL
 
 
 
 ```
-https://mcp.cafeteria.page/mcp
+https://mcp.voltn.io/mcp
+```
+
+[Convex(opens in new tab)](https://docs.convex.dev/)
+
+Get Convex setup instructions, integration guidance, and scaling advice directly in Claude.
+
+URL
+
+
+
+```
+https://mcp.convex.dev/mcp
+```
+
+[Merch Maker(opens in new tab)](https://merchmaker.ai/connect)
+
+Turn an idea into merch
+
+URL
+
+
+
+```
+https://merchmaker.ai/mcp
 ```
 
 [Oneteam(opens in new tab)](https://help.oneteam.io/)
@@ -10978,46 +11394,28 @@ URL
 https://api.oneteam.io/mcp
 ```
 
-[Fundraise Up for Donors(opens in new tab)](https://fundraiseup.com/docs/agentic-giving)
+[Qlane(opens in new tab)](https://docs.qlane.ai/)
 
-Give to a nonprofit without leaving the conversation
-
-URL
-
-
-
-```
-https://mcp.fundraiseup.com/mcp/claude
-```
-
-[Eulerian Marketing Platform(opens in new tab)](https://doc.eulerian.com/p/NhupKnGmQtUv_E/MCP-Server)
-
-Ask Claude about your Eulerian data — analytics, multi-touch attribution, audience segments, and campaign activation — in plain English.
-
-Requires a user-specific URL.
-
-[CREparser Deal Review(opens in new tab)](https://github.com/superdocsio/creparser-deals-claude-plugin)
-
-Cited reviews of rent rolls, T12s, OMs, loans and leases
+AI writes your code. Qlane runs the app and tests it.
 
 URL
 
 
 
 ```
-https://mcp.creparser.com/deals/mcp
+https://mcp.qlane.ai/mcp
 ```
 
-[Ex Parte(opens in new tab)](https://docs.exparte.com/mcp/)
+[Cafeteria(opens in new tab)](https://www.teamcafeteria.com/client-faqs/)
 
-For Ex Parte Enterprise users: research U.S. patent litigation, explore legal profiles, and read existing reports and available source documents in Claude.
+Ask what young consumers think: brand mentions, demographics and real responses from Cafeteria's Gen Next research, scoped to your organization's data.
 
 URL
 
 
 
 ```
-https://mcp.exparte.com/mcp
+https://mcp.cafeteria.page/mcp
 ```
 
 [Kolena(opens in new tab)](https://docs.agents.kolena.com/)
@@ -11032,17 +11430,165 @@ URL
 https://agents-api.kolena.com/mcp
 ```
 
+[Fundraise Up for Donors(opens in new tab)](https://fundraiseup.com/docs/agentic-giving)
+
+Give to a nonprofit without leaving the conversation
+
+URL
+
+
+
+```
+https://mcp.fundraiseup.com/mcp/claude
+```
+
+[Epiq AI(opens in new tab)](https://developers.epiqai.com/)
+
+Accelerate fact research in legal and compliance matters in Epiq AI
+
+URL
+
+
+
+```
+https://mcp.epiqai.com/
+```
+
+[Subbly(opens in new tab)](https://www.subbly.dev/)
+
+The all-in-one ecommerce platform
+
+URL
+
+
+
+```
+https://mcp.subbly.dev/mcp
+```
+
+[Rampify(opens in new tab)](https://www.rampify.dev/docs/mcp)
+
+SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
+
+URL
+
+
+
+```
+https://www.rampify.dev/api/mcp
+```
+
+[Invezgo(opens in new tab)](https://docs.invezgo.com/api-usage/mcp/)
+
+Indonesian stock market data (IDX/BEI): prices, broker summary, foreign flow, shareholders, financials, and screener, plus your Invezgo portfolio and watchlist.
+
+URL
+
+
+
+```
+https://mcp.invezgo.com/mcp
+```
+
+[Eulerian Marketing Platform(opens in new tab)](https://doc.eulerian.com/p/NhupKnGmQtUv_E/MCP-Server)
+
+Ask Claude about your Eulerian data — analytics, multi-touch attribution, audience segments, and campaign activation — in plain English.
+
+Requires a user-specific URL.
+
+[Epiq Discover(opens in new tab)](https://docs.eghlpshield.com/help/discover-mcp/Content/Discover/About-Epiq-Discover-MCP.htm)
+
+Tools for the Epiq Discover eDiscovery platform.
+
+URL
+
+
+
+```
+https://orchestrate-mcp-eqd.epiqglobal.com/mcp
+```
+
+[MCPJam(opens in new tab)](https://docs.mcpjam.com/hosted/claude-connector)
+
+Test MCP servers, manage evaluation suites, and investigate test results from Claude.
+
+URL
+
+
+
+```
+https://mcp.mcpjam.com/mcp
+```
+
+[Ex Parte(opens in new tab)](https://docs.exparte.com/mcp/)
+
+For Ex Parte Enterprise users: research U.S. patent litigation, explore legal profiles, and read existing reports and available source documents in Claude.
+
+URL
+
+
+
+```
+https://mcp.exparte.com/mcp
+```
+
+[Lifesight(opens in new tab)](https://docs.lifesight.io/docs/lifesight-connector-claude)
+
+Lifesight is an agentic marketing measurement platform that combines MMM and Causal Attribution to measure incremental ROI, forecast outcomes and optimize budgets.
+
+URL
+
+
+
+```
+https://ask.lifesight.io/mcp
+```
+
+[Rula(opens in new tab)](https://patientsupport.rula.com/hc/en-us/articles/58516198263323-How-do-I-connect-Rula-to-Claude)
+
+Find a mental health provider who gets you, and takes your insurance.
+
+URL
+
+
+
+```
+https://mcp.rula.com/mcp
+```
+
 [Infor(opens in new tab)](https://github.com/infor-cloud/infor-industry-ai-for-claude/blob/main/docs/setup.md)
 
 Unlock Claude for your Infor apps with Velocity Suite. Get live answers and take action on orders, inventory, production, and finance, all within your own Infor permissions.”
 
 Requires a user-specific URL.
 
-[AWS Web Search(opens in new tab)](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html#gateway-target-connector-web-search-tool-claude)
+[Zoho Solo(opens in new tab)](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation)
 
-Current, cited web results for Claude from an Amazon-operated web index, served through your own AWS account.
+Zoho Solo MCP Server lets AI assistants manage day-to-day business operations using natural language.
 
-Requires a user-specific URL.
+[Bota(opens in new tab)](https://getbota.com/claude/)
+
+Search, read and play back your Bota recordings and transcripts in Claude
+
+URL
+
+
+
+```
+https://mcp.getbota.com/mcp
+```
+
+[AdvisorWorld Reference Data(opens in new tab)](https://advisorworld.com/)
+
+Compare sourced U.S. state tax reference data
+
+URL
+
+
+
+```
+https://api.advisorworld.com/mcp
+```
 
 [Pinelabs one(opens in new tab)](https://cdn.pinelabs.com/india/pineone/pine-labs-one-mcp-documentation.pdf)
 
@@ -11056,11 +11602,71 @@ URL
 https://onemcp.pinelabs.com/sse
 ```
 
-[Natoma(opens in new tab)](https://docs.natoma.ai/)
+[MyBiils AI(opens in new tab)](https://backend.recip.to/mybills-ai)
 
-Access all your internal tools, enterprise apps & data.
+Check your electricity, water, gas, mobile postpaid and broadband bills in chat. See the amount and due date, then Go on recip.to.
 
-Requires a user-specific URL. [Get your URL(opens in new tab)](https://natoma.app/?utm=claude)
+URL
+
+
+
+```
+https://backend.recip.to/api/mcp/bills
+```
+
+[Areta(opens in new tab)](https://docs.areta.ai/guide/mcp)
+
+Bring your real-life context to Claude
+
+URL
+
+
+
+```
+https://mcp.areta.ai/mcp
+```
+
+[RIA Sign(opens in new tab)](https://sign.riasistemas.com.br/docs)
+
+Electronic document signing via WhatsApp
+
+URL
+
+
+
+```
+https://sign.riasistemas.com.br/mcp
+```
+
+[Ceviche(opens in new tab)](https://www.ceviche.ai/docs/mcp)
+
+Ask questions about your fund's bills, approvals and allocations in Ceviche. Read-only.
+
+URL
+
+
+
+```
+https://app.ceviche.ai/api/mcp
+```
+
+[TestChimp MCP(opens in new tab)](https://docs.testchimp.io/)
+
+QA platform for coding agents: plan, write, run and maintain tests from Claude.
+
+URL
+
+
+
+```
+https://mcp.testchimp.io/mcp
+```
+
+[AWS Web Search(opens in new tab)](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html#gateway-target-connector-web-search-tool-claude)
+
+Current, cited web results for Claude from an Amazon-operated web index, served through your own AWS account.
+
+Requires a user-specific URL.
 
 [Fulfil(opens in new tab)](https://docs.fulfil.io/)
 
@@ -11068,15 +11674,69 @@ Ask questions and get work done in Fulfil, the ERP for growing e-commerce brands
 
 Requires a user-specific URL.
 
+[Natoma(opens in new tab)](https://docs.natoma.ai/)
+
+Access all your internal tools, enterprise apps & data.
+
+Requires a user-specific URL. [Get your URL(opens in new tab)](https://natoma.app/?utm=claude)
+
+[dealpuffin(opens in new tab)](https://dealpuffin.com/docs/)
+
+Saas coupon marketplace for early adopters
+
+URL
+
+
+
+```
+https://mcp.dealpuffin.com/mcp
+```
+
+[Legistry(opens in new tab)](https://legistry.de/ki-assistenten)
+
+Gründung, Buchführung und Jahresabschluss für GmbH und UG: Buchungen und Belege nachschlagen, Rechnungen schreiben und Meldungen an Finanzamt und Gewerbeamt vorbereiten.
+
+URL
+
+
+
+```
+https://legistry.de/mcp
+```
+
+[Taokeh(opens in new tab)](https://taokeh.my/mcp-server)
+
+Accounting and payroll for Malaysian small businesses. Claude reads your live books and files drafts you approve in Taokeh. Nothing posts by itself.
+
+URL
+
+
+
+```
+https://taokeh.my/mcp
+```
+
+[OpenText SDP(opens in new tab)](https://admhelp.microfocus.com/valueedge/en/latest/Online/Content/AdminGuide/mcp-server-overview.htm)
+
+Connect AI assistants to OpenText delivery products to securely search, create, and update work items and delivery data.
+
 [solstone(opens in new tab)](https://support.solstone.app/kb/connect-solstone-to-claude)
 
 let Claude work from your solstone journal: the people, projects and conversations, kept on your own computer.
 
 Requires a user-specific URL.
 
-[Apify(opens in new tab)](https://docs.apify.com/platform/integrations/mcp)
+[Goony(opens in new tab)](https://goonyai.com/faq)
 
-Extract data from any website with thousands of tools.
+Plans your whole week (classes, deadlines, gym, shifts, plans with friends) right from your chat with Claude.
+
+URL
+
+
+
+```
+https://goonyai.com/mcp
+```
 
 [Motherboard(opens in new tab)](https://www.motherboardlabs.com/docs/claude-connector)
 

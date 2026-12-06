@@ -2,7 +2,7 @@
 title: "Analytics APIs - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/analytics-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:19Z"
+fetched_at: "2026-12-06T06:32:07Z"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -20,7 +20,7 @@ Understand which analytics API and API key your organization needs, then provisi
 
 Anthropic provides two product analytics APIs, and which one you use depends on which Claude product your organization manages:
 
-- The **Claude Code Analytics API** reports daily Claude Code productivity metrics for organizations that use the Claude Platform. It is part of the [Admin API](manage-claude-admin-api.md) and uses an Admin API key.
+- The **Claude Code Analytics API** reports daily Claude Code productivity metrics for organizations that use the Claude Platform. It is part of the [Admin API](manage-claude-admin-api.md) and uses a Console Admin API key.
 - The **Claude Enterprise Analytics API** reports organization-wide engagement, adoption, and cost data across Claude products (chat, projects, Claude Code, and more) for Claude Enterprise organizations. It uses an Analytics API key created in claude.ai.
 
 The two APIs use different key types, created in different places by different roles. This page describes which API fits your organization and how to create the right key.
@@ -29,21 +29,19 @@ The two APIs use different key types, created in different places by different r
 
 | API | Key type | Created in | Who can create it | What it covers |
 |----|----|----|----|----|
-| **Claude Code Analytics API** | Admin API key | [Admin keys](platform-claude-com-playground.md) page in the Claude Console | Organization admin | Daily Claude Code metrics for each user: sessions, lines of code, commits, pull requests, tool acceptance, and estimated cost by model |
-| **Claude Enterprise Analytics API** | Analytics API key | [claude.ai \> Organization settings \> API](https://claude.ai/admin-settings/api-access) | Primary owner | Organization-wide engagement and adoption (user activity, active-user summaries, project, skill, and connector usage), plus cost and usage reports |
+| **Claude Code Analytics API** | Console Admin API key | [Admin keys](spending-rate-limits.md) page in the Claude Console | Organization admin | Daily Claude Code metrics for each user: sessions, lines of code, commits, pull requests, tool acceptance, and estimated cost by model |
+| **Claude Enterprise Analytics API** | Analytics API key | [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** \> **API**) | Primary owner | Organization-wide engagement and adoption (user activity, active-user summaries, project, skill, and connector usage), plus cost and usage reports |
 
 The two key types differ in what they can call:
 
-- An **Admin API key** (`sk-ant-admin01-...`) cannot call the Claude Enterprise Analytics API.
-- An **Analytics API key** is a key created in claude.ai with the `read:analytics` scope. Besides the Claude Enterprise Analytics API, it works with the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md). To call Admin API endpoints such as members and invites, a key created in claude.ai needs other scopes (see [Choose scopes for a Claude Enterprise key](manage-claude-admin-api-keys.md#choose-scopes-for-a-claude-enterprise-key)).
+- A **Console Admin API key** (`sk-ant-admin01-...`) cannot call the Claude Enterprise Analytics API.
+- An **Analytics API key** is an Enterprise Admin API key, created in claude.ai, with the `read:analytics` scope. Besides the Claude Enterprise Analytics API, it works with the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md). To call Admin API endpoints, such as those for members and invites, an Enterprise Admin API key needs other scopes. See the [Enterprise Admin API key scopes](manage-claude-enterprise-admin-api-key-scopes.md) page.
 
 The Claude Code Analytics API and the Claude Enterprise Analytics API both appear under the [Admin API reference](../Admin/http-beta-organization.md), but they are separate APIs. If your organization uses both the Claude Platform and Claude Enterprise, you can provision both keys and use each API for its own data.
 
 
 
 Looking for token usage and cost data rather than product analytics? See the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which serves both Claude Console and Claude Enterprise organizations.
-
-
 
 If you want to view engagement and adoption data in the product rather than programmatically, use the [Analytics dashboard](https://claude.ai/analytics/activity) in claude.ai. For governance and auditing use cases (individual user actions, raw activity events, conversation content), see the [Compliance API](manage-claude-compliance-api.md).
 
@@ -53,9 +51,9 @@ The Claude Code Analytics API is free for Claude Console organizations on the Cl
 
 1.  1
 
-    ### Create an Admin API key
+    ### Create a Console Admin API key
 
-    Follow the steps in [Create an Admin API key](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-console-organization).
+    Follow the steps in [Create a key for a Claude Console organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-console-organization) on the Admin API keys and tokens page.
 
 2.  2
 
@@ -81,25 +79,25 @@ The Claude Enterprise Analytics API is available to Claude Enterprise organizati
 
     ### Sign in as the primary owner
 
-    Only the primary owner of the organization can enable API access and create Analytics API keys.
+    Only the primary owner of the organization can turn on the Analytics API and create Analytics API keys.
 
 2.  2
 
-    ### Enable API access and create a key
+    ### Turn on the Analytics API and create a key
 
-    Go to [claude.ai \> Organization settings \> API](https://claude.ai/admin-settings/api-access) and enable public API access, then create an Analytics API key. Keys carry the `read:analytics` scope. Copy the displayed secret and store it in your secrets manager.
+    Go to the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** \> **API**) and turn on the **Analytics API** toggle. Then, in the **Keys** section, click **Create key**, name the key, select the `read:analytics` scope, and click **Create**. Copy the displayed secret and store it in your secrets manager.
 
 3.  3
 
     ### Call the API
 
-    Pass the key in the `x-api-key` header and include the [`anthropic-version`](../Endpoints/versioning.md) header on every request. Endpoints live under `https://api.anthropic.com/v1/organizations/analytics/`. For request examples, parameters, and response schemas, see the [Claude Enterprise Analytics API reference](../Admin/http-beta-organization-analytics.md).
+    In a cURL request, pass the key in the `x-api-key` header and include the `anthropic-version` header ([API versions](../Endpoints/versioning.md)). Endpoints live under `https://api.anthropic.com/v1/organizations/analytics/`. For request examples, parameters, and response schemas, see the [Claude Enterprise Analytics API reference](../Admin/http-beta-organization-analytics.md).
 
 The Claude Enterprise Analytics API provides:
 
 - **User activity:** per-user daily metrics across chat (conversations, messages, projects, files, artifacts), Claude Code (sessions, commits, pull requests, lines of code, tool actions), Chat and Cowork unified (chat activity and Cowork sessions), and other Claude products
 - **Activity summaries:** organization-level daily, weekly, and monthly active users, seat counts, and pending invites
-- **Project, skill, and connector usage:** adoption breakdowns for chat projects, skills, and connectors
+- **Project, skill, and connector usage:** adoption breakdowns for classic projects, the new projects experience, skills, and connectors
 - **Cost and usage reports:** per-user and organization-level token usage and cost over time (usage-based Enterprise plans)
 
 
@@ -114,11 +112,11 @@ Claude Enterprise Analytics API data is available for dates on or after January 
 
 **Engagement and adoption endpoints** (user activity, summaries, projects, skills, connectors) return a per-day snapshot for the date you specify. Data for a given day is typically available by about 13:00–13:30 UTC the following day (a 1-day lag). Until then, the most recent available day is usually 2 days before the current UTC date. Data arrives later on days when an upstream data pipeline runs late, and exact freshness varies by query. Rather than assuming a fixed time, check the error response: requesting a date that is not yet available returns a 400 error naming the most recent available day. If data is not available well past the typical lag, it usually indicates a data pipeline failure on Anthropic’s side; contact support if the gap persists.
 
-**Cost and usage endpoints** follow a different freshness model. Data is typically available within 4 hours of the underlying usage but might take up to 24 hours. Values can be revised as late events arrive and reconciliation runs, until about 7 days after the end of the calendar month. For example, values for October 1 can change until about November 7. For invoicing-grade totals, query only months that ended at least 7 days ago.
+**Cost and usage endpoints** follow a different freshness model. Data is typically available within 4 hours of the underlying usage but might take up to 24 hours. Values can change later, and there’s no fixed date after which a month’s values are final. See [Data freshness](manage-claude-usage-cost-analytics-api.md#data-freshness).
 
 
 
-Cost and usage responses include a `data_refreshed_at` timestamp. If you omit `ending_at`, it defaults to 31 days after `starting_at` or the current time, whichever is earlier. That range can run past `data_refreshed_at`, and data after that time is incomplete. For stable results across repeated calls, set `ending_at` to a value at or before a previously returned `data_refreshed_at`.
+Cost and usage responses include a `data_refreshed_at` timestamp. If you omit `ending_at`, it defaults to the earlier of the current time and 31 days after `starting_at`. That range can run past `data_refreshed_at`, and data after that time is incomplete. Earlier data might be too.
 
 ## How metrics are defined
 
@@ -138,7 +136,15 @@ Some activity from users of Chat and Cowork unified, such as voice mode, can sti
 
 A user can appear in both the chat or Cowork counts and the Chat and Cowork unified counts. This can occur on a day when they use Chat and Cowork unified and some of their activity is still reported under chat or Cowork. Weekly and monthly counts can include them in both when the window has activity of both kinds, even on different days. For example, the window might cover days before and after they started using Chat and Cowork unified.
 
-When you filter user activity by project, each day’s project activity is counted in one place only. If a user sent a chat message in Chat and Cowork unified that day, all their project activity is counted in `chat_cowork_unified_metrics.chat`. Otherwise, it is counted in `chat_metrics`.
+When you filter user activity by project, each day’s project activity is counted in one place only. The filter takes the IDs of classic projects only. An ID that starts with `chan_` returns a 400 error. If a user sent a chat message in Chat and Cowork unified that day, all their project activity is counted in `chat_cowork_unified_metrics.chat`. Otherwise, it is counted in `chat_metrics`.
+
+**The new projects experience.** In the new projects experience, a project is one ongoing conversation in which Claude coordinates related work and starts a thread for each task. See [Let Claude coordinate ongoing work with Projects](../../02-Claude-Code-CLI/claude-projects.md). These projects have their own endpoint, `/v1/organizations/analytics/projects`. The classic project usage endpoint, `/v1/organizations/analytics/apps/chat/projects`, reports classic projects only. A classic project bundles chats.
+
+No project ID appears on both endpoints. To cover all of your organization’s project usage, call both. Usage in the new projects experience is not counted in your classic project figures, so those figures can drop as users start using it.
+
+Upgrading a classic project archives it and creates a project in the new projects experience that has its own `chan_` ID. The upgraded project can then appear on both endpoints under two IDs, and no field links them. Its chats stay in the classic project.
+
+On `/v1/organizations/analytics/projects`, `project_id` starts with `chan_` instead of `claude_proj_`, and `distinct_session_count` replaces `distinct_conversation_count`. Each row also has `project_status` (`active` or `archived`), which is `null` for a deleted project. `project_name` is `null` for a private project, a deleted project, or a project with no name. The endpoint takes the same query parameters as the classic project usage endpoint, and its `project_id` filter takes `chan_` IDs only.
 
 **Per-product metric blocks.** Per-product metric objects (for example, Office Agent or Cowork metrics on a user-activity record) are always present on every record. Organizations without usage of that product see zero counts rather than a `null` object. The exception is Chat and Cowork unified: on deployments that do not offer it, its fields are left out of the response. Individual fields inside these objects can be `null`, which means the value is not available. For example, when you filter user activity by project, `distinct_skills_used_count` in `chat_metrics` is `null`. The [Claude Enterprise Analytics API reference](../Admin/http-beta-organization-analytics.md) shows which fields can be `null`.
 
@@ -173,11 +179,22 @@ If your organization uses [customer-managed encryption keys](manage-claude-cmek.
 
 For other analytics changes with customer-managed encryption keys, see [What CMEK covers on Claude Enterprise](manage-claude-cmek-coverage-claude-enterprise.md#turned-off-or-changed).
 
+### Cowork connector calls in cloud sessions
+
+Some Cowork sessions run in the cloud in Anthropic-managed environments instead of on the user’s machine. `connectors_used_count` in [user activity](../Admin/http-beta-organization-analytics-users-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. counts the successful connector calls made in those cloud sessions. For dates before November 9, 2026, it leaves out most of them. This applies to `connectors_used_count` in both `cowork_metrics` and `chat_cowork_unified_metrics.sessions`.
+
+Earlier dates are not restated. If your organization runs Cowork sessions in the cloud, these counts rise on November 9, 2026, with no change in use. As a result, do not compare totals from before and after that date. The count for the most recent available day can also be low until the next day’s data arrives.
+
+The following numbers leave out most connector use in cloud sessions for all dates:
+
+- **Distinct connectors:** In user activity, this applies to `distinct_connectors_used_count` in the same two objects. A user can have connector calls and zero distinct connectors on the same day.
+- **Connector usage:** In [connector usage](../Admin/http-beta-organization-analytics-connectors-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., this applies to the Cowork numbers for each connector, such as `cowork_metrics.distinct_session_connector_used_count`. They can be lower than the call counts in user activity suggest.
+
 ## Next steps
 
 [Claude Code Analytics API](manage-claude-claude-code-analytics-api.md)
 
-Track Claude Code sessions, code changes, and tool usage with an Admin API key.
+Track Claude Code sessions, code changes, and tool usage with a Console Admin API key.
 
 [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)
 

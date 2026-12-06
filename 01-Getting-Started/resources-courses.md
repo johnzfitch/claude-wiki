@@ -2,7 +2,7 @@
 title: "Courses · Claude Academy"
 source_url: "https://www.claude.com/resources/courses"
 category: "01-Getting-Started"
-fetched_at: "2026-12-05T06:19:19Z"
+fetched_at: "2026-12-06T06:30:50Z"
 tags: ["api", "getting-started"]
 ---
 

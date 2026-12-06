@@ -2,8 +2,8 @@
 title: "Test iOS apps in the simulator - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-ios-simulator"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-03T06:29:52Z"
-last_modified: "Thu, 03 Dec 2026 06:23:19 GMT"
+fetched_at: "2026-12-06T06:30:19Z"
+last_modified: "Sun, 06 Dec 2026 00:53:38 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -137,7 +137,7 @@ Claude asks for your consent before it controls a device, while building or laun
 
 ### [](#allow-a-device-the-first-time)Allow a device the first time
 
-The first time Claude uses a simulator, the desktop app asks you to allow it. The consent covers controlling that device and taking screenshots of it, and you give it once per device rather than once per session. Claude’s screenshots of the device are sent to Anthropic and kept under your normal conversation retention settings, so don’t sign in to real accounts on a device Claude uses. After you allow a device, Claude’s actions on it, such as tapping, typing, and taking screenshots, run without prompts, but you approve launching the app as your [permission mode](#actions-that-follow-your-permission-mode) requires. They carry the same trust as you clicking in the pane, and they only touch the simulated device, so the pane doesn’t need the macOS Accessibility and Screen Recording permissions that computer use requires. If you decline Claude’s request, the device doesn’t attach and Desktop doesn’t boot it. To use the device yourself:
+The first time Claude uses a simulator, the desktop app asks you to allow it. The consent covers controlling that device and taking screenshots of it, and you give it once per device rather than once per session. Claude’s screenshots of the device are sent to Anthropic and kept under your normal conversation retention settings, so don’t sign in to real accounts on a device Claude uses. After you allow a device, Claude’s actions on it, such as tapping, typing, and taking screenshots, run without prompts, but you approve launching the app as your [permission mode](#actions-that-follow-your-permission-mode) requires. If you decline Claude’s request, the device doesn’t attach and Desktop doesn’t boot it. To use the device yourself:
 
 1.  Click **Attach simulator** in the pane.
 2.  Click **Continue** on the permission screen.

@@ -2,13 +2,11 @@
 title: "Manage custom roles on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13930452"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-05T06:19:57Z"
+fetched_at: "2026-12-06T06:33:19Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Manage custom roles on Enterprise plans
-
-Updated today
 
 
 Custom roles are available for Enterprise plan organizations. Owners, Primary Owners, and custom roles with the **Identity & Access** permission set to "Can manage" can go to **[Organization settings \> Roles](https://claude.ai/admin-settings/roles)** to manage custom roles.

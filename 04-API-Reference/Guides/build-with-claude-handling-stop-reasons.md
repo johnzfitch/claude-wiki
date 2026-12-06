@@ -2,7 +2,7 @@
 title: "Stop reasons and fallback - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:00Z"
+fetched_at: "2026-12-06T06:32:30Z"
 tags: ["api"]
 ---
 

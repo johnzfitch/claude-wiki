@@ -2,7 +2,7 @@
 title: "Self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:53Z"
+fetched_at: "2026-12-06T06:31:39Z"
 tags: ["agents", "api", "security"]
 ---
 
@@ -39,7 +39,9 @@ Self-hosted sandboxes move the first part to you. Self-hosted Managed Agents ext
 
 On these pages, the hosted service is the service as Anthropic runs it, and your server is the service as you run it, with its own database. Both have the same API, so the SDK and the `ant` CLI work with your server, and the rest of the Managed Agents documentation applies. [Differences from the hosted service](managed-agents-self-hosted-differences.md) lists the exceptions.
 
-New to Claude Managed Agents?
+
+
+New to Claude Managed Agents?
 
 Claude Managed Agents runs Claude as an autonomous agent: you define an agent, start a session, and exchange events with the agent while it works. [Core concepts](managed-agents-overview.md#core-concepts) explains agents, environments, sessions, and events. You don’t need to use the hosted service first.
 

@@ -1,8 +1,8 @@
 ---
 title: "Define tools - Claude Platform Docs"
-source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use"
+source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:35:09Z"
+fetched_at: "2026-12-06T06:29:38Z"
 tags: ["api", "cli"]
 ---
 
@@ -410,8 +410,9 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+- Managed Agents
 
 Models  
 - All models

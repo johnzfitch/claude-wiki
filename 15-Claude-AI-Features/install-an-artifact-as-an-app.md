@@ -2,13 +2,11 @@
 title: "Install an artifact as an app | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:55Z"
+fetched_at: "2026-12-06T06:33:01Z"
 tags: ["claude-ai"]
 ---
 
 # Install an artifact as an app
-
-Updated today
 
 
 You can install an artifact that Claude makes for you as an app on your Mac, Windows, or Linux computer. It gets its own window and icon, opens like any other app, and can even interact with the operating system the way any other app might. It enables users to build and share custom apps. This article explains how to build, install, open, and uninstall apps, and how their permissions work.

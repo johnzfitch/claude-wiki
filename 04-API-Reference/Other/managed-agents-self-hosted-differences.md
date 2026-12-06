@@ -2,7 +2,7 @@
 title: "Differences from the hosted service - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/differences"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:47Z"
+fetched_at: "2026-12-06T06:30:46Z"
 tags: ["api"]
 ---
 
@@ -154,13 +154,17 @@ Your provider’s documentation says which models and regions support each featu
 
 ### Models that accept fast mode
 
-By default, the server’s model catalog lists four models as ones that accept fast mode: Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, and Claude Opus 4.6. On Claude Opus 4.6, the Claude API accepts the request but [runs it at standard speed](../Guides/build-with-claude-fast-mode.md#checking-which-speed-was-used). These values of `inference.provider` are exceptions:
+By default, the server’s model catalog lists three models as ones that accept fast mode: Claude Opus 5.5, Claude Opus 5, and Claude Opus 4.6. On Claude Opus 4.6, the Claude API accepts the request but [runs it at standard speed](../Guides/build-with-claude-fast-mode.md#checking-which-speed-was-used). These values of `inference.provider` are exceptions:
 
 - **`foundry`:** The catalog lists Claude Opus 5.5 alone.
 - **`gateway` with `format: vertex-raw-predict`:** The catalog lists no model.
 - **`vertex`:** The catalog lists no model, and no setting changes that.
 
 To change what the catalog lists, see [Model entries](managed-agents-self-hosted-configuration-reference.md#model-entries).
+
+### Fast mode on Claude Opus 4.8
+
+The Claude API doesn’t accept [fast mode](../Guides/build-with-claude-fast-mode.md) on Claude Opus 4.8. On release 0.16.0 or earlier, every turn of an agent or session saved with fast mode on this model ends with an error. A session [working toward an outcome](managed-agents-define-outcomes.md) ends, and you can’t resume it. To fix this, [upgrade the server](managed-agents-self-hosted-upgrade.md) to the latest version.
 
 ## If you already run self-hosted sandboxes
 

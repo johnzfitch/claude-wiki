@@ -879,7 +879,7 @@ Claude Platform
 
 ## Claude for Microsoft 365 | Claude by Anthropic
 
-Source: https://www.claude.com/claude-for-powerpoint
+Source: https://www.claude.com/claude-for-excel
 Path: 14-Connectors/claude-for-excel.md
 
 # Claude for Microsoft 365
@@ -1910,6 +1910,8 @@ If you're hoping to edit a custom connector, you'll need to remove it first, the
 
 To learn about building connectors to use with Claude, see **[Building custom connectors](https://claude.com/docs/connectors/building)** in Claude Docs.
 
+To keep people signed in, your authorization server needs to issue refresh tokens. Claude requests `offline_access` when your authorization server’s metadata lists it in `scopes_supported`.
+
 ------------------------------------------------------------------------
 
 ## Security and privacy considerations
@@ -1928,7 +1930,7 @@ Remote MCP servers act as intermediaries between Claude and external application
 
 - **Only connect to trusted servers:** Only connect Claude to servers built and hosted by organizations and applications you trust.
 
-- **Review requested permissions carefully:** During auth, review what permissions the MCP server is requesting to the application. Limit these scopes when possible and deny access if requested permissions seem unnecessary.
+- **Review requested permissions carefully:** During auth, review what permissions the MCP server is requesting to the application. Limit these scopes when possible and deny access if requested permissions seem unnecessary. Claude requests the permissions the server advertises, so the list can be broader than the tools you plan to use. A server can narrow it.
 
 - **Be aware of prompt injections:** Malicious MCP servers may include hidden instructions that try to make Claude perform unintended actions. Claude has built-in protections that attempt to block these attacks, but it's important to pay attention to tool inputs & outputs and connect only to trusted servers.
 
@@ -3995,6 +3997,8 @@ Path: 14-Connectors/use-connectors-to-extend-claude-s-capabilities.md
 
 # Use connectors to extend Claude's capabilities
 
+Updated today
+
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
 
@@ -4100,6 +4104,8 @@ Requests appear on the **Requests** tab in **[Organization settings \> Notificat
 
 - Decline it and block the connector, so no one else can request it until an owner adds it
 
+A member usually can’t request a connector your organization has already added. They see a message saying it’s been added and that they can connect it themselves. If such a request does reach you, decline it: approving fails with “That connector is already installed.”
+
 ### Restrict actions within connected services
 
 Owners on Team and Enterprise plans can limit which actions a connected service can take across your organization. For example, you can allow a connector to read data from a service while preventing it from writing any changes back. This applies org-wide to everyone using the connector—individual users can't override it.
@@ -4174,7 +4180,7 @@ To manage your connected services:
 
 2.  View all your connected services in the **Connectors** section.
 
-3.  For each service, you can disconnect it, modify connection settings, or review permissions and access levels.
+3.  Select a service to review its permissions or disconnect it. “Disconnect” is on the connector’s page or in its three-dot menu.
 
 To have Claude ask before each use of a specific connector tool in chat and Cowork, see **[Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a)**.
 
@@ -4238,9 +4244,11 @@ If you're having trouble connecting to a service, try these steps:
 
 3.  Review any permissions or account type requirements for the service.
 
-4.  If authentication fails, try disconnecting and reconnecting from **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+4.  If a connector is connected but one of its tools fails, there’s no reference ID. Send Support the connector, the tool name, and the time it failed.
 
-5.  For connector-specific requirements and known issues (Slack, GitHub, Google Drive, Gmail, Google Calendar, Microsoft 365), see the connector's page in **[Claude Docs: Connectors](https://claude.com/docs/connectors/overview)**.
+5.  If authentication fails, disconnect the connector and connect it again, in a private window with other Claude tabs closed. If it still fails, remove Claude’s access in the service’s own settings and connect again. The service’s admin may also need to turn on access. If you contact Support, include the newest `ofid_` reference from the error, the connector name, and the time and timezone.
+
+6.  For connector-specific requirements and known issues (Slack, GitHub, Google Drive, Gmail, Google Calendar, Microsoft 365), see the connector's page in **[Claude Docs: Connectors](https://claude.com/docs/connectors/overview)**.
 
 ### See a message that says, "This corporate identity belongs to an Enterprise that manages access through their own Claude account"?
 

@@ -2,7 +2,7 @@
 title: "Set up JIT or SCIM provisioning | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:19:53Z"
+fetched_at: "2026-12-06T06:33:14Z"
 tags: ["enterprise"]
 ---
 
@@ -206,7 +206,7 @@ To fix this, do one of the following:
 
 1.  Contact another Admin or Owner of your organization.
 
-2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/platform-claude-com-playground.md)** (for Console).
+2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/playground.md)** (for Console).
 
 3.  Have them change your role back to Admin or Owner.
 

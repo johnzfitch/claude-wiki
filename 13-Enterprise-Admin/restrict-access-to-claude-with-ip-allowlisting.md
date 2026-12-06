@@ -2,11 +2,13 @@
 title: "Restrict access to Claude with IP allowlisting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13200993-restrict-access-to-claude-with-ip-allowlisting"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:20:24Z"
+fetched_at: "2026-12-06T06:31:07Z"
 tags: ["enterprise"]
 ---
 
 # Restrict access to Claude with IP allowlisting
+
+November 5, 2026
 
 
 IP allowlisting is available in public beta for Enterprise plans and Claude Platform organizations.

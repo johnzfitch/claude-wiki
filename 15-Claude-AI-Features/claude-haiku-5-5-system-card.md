@@ -2,7 +2,7 @@
 title: "Claude Haiku 5 5 System Card 64F682D56D"
 source_url: "https://www.anthropic.com/claude-haiku-5-5-system-card"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:34Z"
+fetched_at: "2026-12-06T06:33:42Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude for Government | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/government"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:19:56Z"
+fetched_at: "2026-12-06T06:30:01Z"
 tags: ["authorization", "case-studies", "security"]
 ---
 

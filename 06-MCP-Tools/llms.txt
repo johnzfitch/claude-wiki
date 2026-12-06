@@ -46121,6 +46121,8 @@ The `gzip-file-as-resource` tool fetches the URL it is given, so these environme
 | `GZIP_ALLOWED_DOMAINS` | empty (any name) | Comma-separated host names; a host must be one of them or a subdomain of one. Checked on the caller's URL and on every redirect hop |
 | `GZIP_ALLOW_PRIVATE_IPS` | off | Set to `1` or `true` to allow loopback, private (RFC 1918), CGNAT, link-local (cloud metadata) and other non-public addresses |
 
+`GZIP_MAX_FETCH_SIZE` takes a whole number of bytes, and `GZIP_MAX_FETCH_TIME_MILLIS` a whole number of milliseconds up to 2147483647, with no unit suffix. A value that is neither (an empty string, `10MB`, a negative or a fraction) is not used: the server writes a one-line warning to stderr and applies the default instead.
+
 By default the tool refuses a URL whose host resolves to a non-public address, and follows at most five redirects, checking each hop the same way. An IPv6 address that wraps an IPv4 one (IPv4-mapped, IPv4-translated, or in the NAT64 prefix `64:ff9b::/96`) is judged by that IPv4, and any other IPv6 address outside global unicast (`2000::/3`) is refused. `GZIP_ALLOWED_DOMAINS` filters names, not addresses: a listed name that resolves to a private address is still refused unless `GZIP_ALLOW_PRIVATE_IPS` is set. The address is checked before the request and resolved again when it is made, so a DNS answer that changes in between (DNS rebinding) is not caught. `data:` URLs are not fetched, so neither check applies to them.
 
 ## Requirements
@@ -46291,7 +46293,13 @@ The endpoint is `http://localhost:3001/mcp`. The image sets `HOST=0.0.0.0`, so t
 
 ## License
 
-This MCP server is licensed under the MIT License. This means you are free to use, modify, and distribute the software, subject to the terms and conditions of the MIT License. For more details, please see the LICENSE file in the project repository.
+This server is distributed under the terms of the [`LICENSE`](https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/everything/LICENSE) file, a copy of the repository's root `LICENSE` that ships in the npm package. The Model Context Protocol project is moving from the MIT License to the Apache License, Version 2.0 (Apache-2.0), so those terms depend on the contribution:
+
+- New code and specification contributions are licensed under Apache-2.0, as are contributions whose authors have consented to relicensing.
+- Contributions from authors who originally licensed their work under the MIT License and have not granted permission to relicense remain licensed under the MIT License.
+- Documentation contributions (excluding specifications) are licensed under CC-BY-4.0.
+
+The [`LICENSE`](https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/everything/LICENSE) file holds the full text of the Apache-2.0 and MIT licenses and the terms above; it, not this summary, is authoritative.
 
 ---
 
@@ -46495,7 +46503,9 @@ of these is disallowed, so
 `//private`, `/x/../private`, `/x%5C..%5Cprivate` or `/x/..;/private` cannot get past `Disallow: /private`.
 Matching stays case-sensitive, as RFC 9309 specifies. If the robots.txt request fails to connect, or is answered
 with 401, 403 or a server error (5xx), the tool refuses the fetch rather than reading the response as rules (RFC 9309
-treats a 5xx robots.txt as complete disallow); any other 4xx is treated as no rules. This can be disabled by adding the
+treats a 5xx robots.txt as complete disallow); any other 4xx is treated as no rules. A byte order mark at the start of
+a robots.txt is skipped. A robots.txt whose groups would make the parser store more than 500,000 user agent and rule
+pairs is not parsed, and the fetch is refused as for an unreachable one. This can be disabled by adding the
 argument `--ignore-robots-txt` to the `args` list in the configuration.
 
 ### Customization - Private addresses
@@ -46592,7 +46602,8 @@ The timeout can be set at three levels, the most specific winning:
 The server-wide value also applies to the `fetch` prompt, and is the default the tool advertises for `timeout_ms`.
 Every level takes a whole number of milliseconds from 100 to 600000 (10 minutes); the server refuses to start with a
 value outside that range, and the tool refuses such a `timeout_ms`. This is the HTTP request timeout only: the
-robots.txt check before an autonomous fetch keeps its own 5-second timeout, and HTML extraction is not covered.
+robots.txt check before an autonomous fetch keeps its own 5-second timeout, and HTML extraction has limits of its own
+(see [Customization - HTML extraction](#customization---html-extraction)).
 
 ### Customization - Proxy
 
@@ -46612,6 +46623,19 @@ targets. The subprocess runs off the server's event loop, so other requests are 
 30 second timeout: a Node.js that hangs is killed, together with anything it started, and that page is extracted with
 the pure-Python extractor instead. If Readability.js fails in any other way, the same fallback is used. Every reason
 for a fallback is written to stderr (the server's log), never to stdout, which carries the protocol.
+
+The rest of the work (the pure-Python extractor, the conversion to Markdown and the page title) runs in a separate
+Python process under a 30 second time limit. If it takes longer, that process is stopped and the tool returns
+`<error>Page failed to be simplified from HTML</error>` for the page; it returns the same when the process fails. On
+Linux that process is also limited to 2 GiB of address space. The Markdown is capped at 10 MiB (twice the HTML the
+server reads); longer Markdown is cut there and ends with a note saying so. Table cells' `colspan` values are limited
+before conversion, so that a table's Markdown stays proportional to its HTML: across a page, cells may span at most as
+many extra columns as the page has cells, or 1000 if that is more. Readability.js's result is read up to 20 MiB; a
+larger one counts as a failure, and that page is extracted with the pure-Python extractor.
+
+The page is passed to that process over a pipe, so the pure-Python extractor writes no files and works on a read-only
+filesystem. Readability.js reads and writes its input and output in a temporary directory; when none can be created,
+the page is extracted with the pure-Python extractor.
 
 **Readability.js's dependencies are installed with npm on first use, which reaches the npm registry.** readabilipy
 ships only the `package.json` for its JavaScript (`@mozilla/readability`, `jsdom`, `minimist`). The first time the
@@ -46801,6 +46825,8 @@ Options may come before, between or after the directories: `--read-only`, `--rea
 
 This is the only method that works on every protocol version, so it is the one to use.
 
+Each directory, including one given with `--read-only-dir`, must have a path that is valid UTF-8 text: as given, once made absolute (a relative path against the working directory, `~` against the home directory), and once symlinks in it are resolved. The server refuses to start when one does not (its path holds bytes that are not valid UTF-8, or the replacement character U+FFFD), naming the argument, because it could not tell which directory was meant. Rename the directory, and any directory above it, so that its whole path is valid UTF-8; a symlink to it with a valid name is refused too, since its target is resolved.
+
 ### Read-only Mode
 
 Add `--read-only` to serve only the tools that cannot change the filesystem:
@@ -46825,7 +46851,8 @@ mcp-server-filesystem --read-only-dir /path/to/reference /path/to/workspace
 
 - A read-only directory is an allowed directory too, so it need not also be listed on its own.
 - Every write tool (`write_file`, `append_file`, `edit_file`, `create_directory`, `move_file` and `copy_file`) stays listed, since the other directories are writable, but refuses a target inside a read-only directory with an error such as `Access denied - read-only directory: /path/to/reference/notes.md is in /path/to/reference, which the server was started with --read-only-dir`. `move_file` is refused when either its source or its destination is inside one or contains one, so a protected directory cannot be carried away by moving its parent; `copy_file` may copy out of one, never into it. `edit_file` is refused there even with `dryRun`.
-- The check runs on a path's resolved location, so a symlink in a writable directory cannot route a write into a read-only one. A read-only directory must therefore exist when the server starts: one that cannot be resolved (missing, not a directory, or a dangling symlink) stops the server from starting, rather than leaving a path it could not pin down writable.
+- The check runs on a path's resolved location, so a symlink in a writable directory cannot route a write into a read-only one, and it follows the directory itself, not only its path. A read-only directory must therefore exist when the server starts: one that cannot be resolved (missing, not a directory, or a dangling symlink) stops the server from starting, rather than leaving a path it could not pin down writable.
+- The server keeps each read-only directory open while it runs, so the volume it is on cannot be unmounted until the server stops.
 - A path inside any read-only directory is refused, so a directory nested inside a read-only one is read-only too, even if it is also given as a writable directory.
 - The marking is fixed at startup and holds on both protocol eras. A 2025-era client's Roots can replace the allowed directories (see Method 2), but Roots say nothing about writing, so they never lift it: a write into a read-only directory is refused whichever directories are in force, with or without `--confine-roots`.
 - `list_allowed_directories` lists the read-only directories after the allowed ones, and the server logs them to stderr at startup.
@@ -46854,7 +46881,7 @@ The client's Roots can then narrow the command-line directories but never replac
 
 This suits an operator who decides what may be shared (the command line) while letting a client say what it wants to work on (its Roots), and it keeps a client from discarding the command-line directories by advertising its working directory. Without command-line directories the flag has no effect, and the server warns at startup. Without the flag, Roots replace the command-line directories as described above.
 
-A Root reached through a symlink is allowed in both its advertised form and its resolved form, as a command-line directory is: a Root of `file:///tmp/project` on macOS allows `/tmp/project` and `/private/tmp/project`. Every requested path is still resolved and checked against the resolved directories, so a symlink inside a Root that points outside it is refused.
+A Root reached through a symlink is allowed in both its advertised form and its resolved form, as a command-line directory is: a Root of `file:///tmp/project` on macOS allows `/tmp/project` and `/private/tmp/project`. Every requested path is still resolved and checked against the resolved directories, so a symlink inside a Root that points outside it is refused. A path refused for leaving the allowed directories, directly or through a symlink, is answered with `Access denied - path outside allowed directories: <path> not in <directories>`, naming the path as it was requested, never where it leads.
 
 **Important**: If server starts without command-line arguments AND a 2025-era client doesn't support roots protocol, the server fails at initialization: it logs the reason to stderr, closes the connection and exits with status 1. A client that supports roots but provides none (or none that are valid) keeps the connection, with no allowed directories until it sends `roots/list_changed` with valid roots.
 
@@ -46895,8 +46922,11 @@ The server's directory access control follows this flow:
      Effective allowed directories (from the client's Roots, which replaced the command-line directories):
        /Users/username/project
      ```
+   - A path that leaves the allowed directories, directly or through a symlink, is refused with `Access denied - path outside allowed directories: <path> not in <directories>`. The message names the path as it was requested, never a symlink's target. A dangling symlink whose target is inside the allowed directories is reported as `Broken symlink: <path> points to a target that does not exist`
    - Server requires at least ONE allowed directory to operate
    - A path is checked and then used, so on macOS and Linux each write, each read of a file's content or metadata, and each directory listing (`list_directory`, `list_directory_with_sizes`, `directory_tree`, `search_files`) acts from inside the directory that was checked. If a directory on the path is replaced in between, the call is refused with "Access denied - a directory on the path changed during the operation" rather than following the replacement. A listing therefore needs to enter the directory it lists: a directory the server can read but not enter (read permission without execute) is refused with `EACCES`, as an unreadable one is
+   - A path that is not valid UTF-8 text is refused with "Access denied - path ... cannot be used: it is not valid UTF-8 text", whether it is the path requested or the real path it resolves to (through a symlink, say). The server receives and resolves names as UTF-8, and a name whose bytes are not valid UTF-8 comes back with the replacement character U+FFFD in place of them, which could name a different entry. So a file or directory whose name is not valid UTF-8, or contains U+FFFD, cannot be used, and a Root whose path is not valid UTF-8 is skipped. Rename it so that its whole path is valid UTF-8
+   - On Windows, a name holding an unpaired UTF-16 surrogate, which NTFS permits, comes back with U+FFFD in its place and is refused the same way
    - On Windows, a path naming an NTFS alternate data stream (`file.txt:stream`, `file.txt::$DATA`) is refused with "Access denied - NTFS alternate data stream paths are not supported", even inside an allowed directory: a colon is accepted only as a drive letter's (`C:\`, `\\?\C:\`). A stream holds data that no directory listing or diff of the file shows. On macOS and Linux a colon is an ordinary file-name character and is not refused
    - On Windows, a path any of whose components is a reserved device name (`CON`, `PRN`, `AUX`, `NUL`, `COM1`-`COM9`, `LPT1`-`LPT9`, in any case and with or without an extension, such as `NUL.txt`) is refused with "Access denied - Windows reserved device names ... are not supported", and one any of whose components ends in a dot or a space (`file.txt.`, `dir \file.txt`) with "Access denied - Windows path components ending in a dot or a space are not supported". Windows opens the device rather than a file in the directory, and strips trailing dots and spaces so the name refers to a different file. `.` and `..` are not affected. On macOS and Linux these are ordinary file names and are not refused
    - **Limit on Windows: a parent directory swapped during an operation.** A path is checked and then used, and a directory on it could be replaced in between. On Linux and macOS the server anchors every write, every read of a file's content or metadata, and every directory listing, to the directory it validated, so a directory replaced with a symlink after the check cannot redirect the operation. **On Windows it cannot do that, and the operation is not protected**: a second local process that can already write inside an allowed directory can replace a parent directory with a junction (or a directory symlink) between the server's check and its open, and so redirect a read, a write or a directory listing outside the allowed directories. The server still checks the final component there (a write refuses a symlink or junction at the file's own name, and the file opened must be the one the directory holds at that name afterwards), which narrows the window without closing it. A directory listing (`list_directory`, `list_directory_with_sizes`, `directory_tree`, `search_files`) is checked on both sides of the read instead: before and after it, the listed path must have no junction or symlink on it and must name the same directory, or the call is refused with "Access denied - a directory on the path changed during the operation". That refuses a replacement still in place when the read starts or when it ends. One made and undone in between is not detected, and returns the entry names of the directory it pointed to, so this too narrows the window without closing it
@@ -46992,7 +47022,7 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
   - Inputs:
     - `path` (string): File to edit
     - `edits` (array): List of edit operations
-      - `oldText` (string): Text to search for (can be substring)
+      - `oldText` (string): Text to search for: an exact substring of the file (line endings aside) or, when there is none, a run of whole lines that differ only in leading and trailing whitespace (see Matching below)
       - `newText` (string): Text to replace with
     - `dryRun` (boolean): Preview changes without applying (default: false)
   - Returns detailed diff and match information for dry runs, otherwise applies changes
@@ -47374,7 +47404,13 @@ docker build -t mcp/filesystem -f src/filesystem/Dockerfile .
 
 ## License
 
-This MCP server is licensed under the MIT License. This means you are free to use, modify, and distribute the software, subject to the terms and conditions of the MIT License. For more details, please see the LICENSE file in the project repository.
+This server is distributed under the terms of the [`LICENSE`](https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/LICENSE) file, a copy of the repository's root `LICENSE` that ships in the npm package. The Model Context Protocol project is moving from the MIT License to the Apache License, Version 2.0 (Apache-2.0), so those terms depend on the contribution:
+
+- New code and specification contributions are licensed under Apache-2.0, as are contributions whose authors have consented to relicensing.
+- Contributions from authors who originally licensed their work under the MIT License and have not granted permission to relicense remain licensed under the MIT License.
+- Documentation contributions (excluding specifications) are licensed under CC-BY-4.0.
+
+The [`LICENSE`](https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/LICENSE) file holds the full text of the Apache-2.0 and MIT licenses and the terms above; it, not this summary, is authoritative.
 
 ---
 
@@ -47456,6 +47492,7 @@ Example:
       - `name` (string): Entity identifier
       - `entityType` (string): Type classification
       - `observations` (string[]): Associated observations
+  - A string repeated within one entity's `observations` is stored once, as `add_observations` does
   - Ignores entities with existing names (and repeats of a name earlier in the same call); their observations are not added
   - Returns the created entities. When any were skipped, the structured result also lists their names in `skipped`, and a second text item says which were skipped (use `add_observations` to extend an existing entity)
 
@@ -47466,7 +47503,8 @@ Example:
       - `from` (string): Source entity name
       - `to` (string): Target entity name
       - `relationType` (string): Relationship type in active voice
-  - Skips duplicate relations
+  - Skips relations that already exist (and repeats of a relation earlier in the same call)
+  - Returns the created relations. When any were skipped, the structured result also lists them in `skipped`, and a second text item says which were skipped
   - Fails if either the source or target entity doesn't exist
 
 - **add_observations**
@@ -47491,7 +47529,7 @@ Example:
     - Each object contains:
       - `entityName` (string): Target entity
       - `observations` (string[]): Observations to remove
-  - No error if an observation doesn't exist; the response reports how many were deleted
+  - No error if an observation doesn't exist; the response reports how many of the requested observations were deleted, counting an observation listed more than once for the same entity as one
 
 - **delete_relations**
   - Remove specific relations from the graph, keeping the entities they connect (to remove an entity itself, use `delete_entities`)
@@ -47501,7 +47539,7 @@ Example:
       - `to` (string): Target entity name
       - `relationType` (string): Relationship type
   - A relation is deleted only when `from`, `to` and `relationType` all match a stored one exactly; read the stored `relationType` with `open_nodes` (or `search_nodes`) first if unsure
-  - No error if a relation doesn't exist; the response reports how many were deleted
+  - No error if a relation doesn't exist; the response reports how many of the requested relations were deleted, counting a relation listed more than once as one
 
 - **read_graph**
   - Read the entire knowledge graph
@@ -47676,7 +47714,7 @@ When `MEMORY_FILE_PATH` is not set and the server directory still holds a legacy
 **Set `MEMORY_FILE_PATH` to an absolute path you own**, such as `~/memory.jsonl`, as in the configuration above. The default `memory.jsonl` sits in the server's own directory, next to its code. Under `npx` or an npm install, that directory is inside a `node_modules` tree, which npm manages as its own: reinstalling or updating the server, or clearing the npx cache, can delete the file and the knowledge graph in it. A relative `MEMORY_FILE_PATH` resolves against that same directory, so it has the same problem.
 
 - When the memory file it resolves is inside a `node_modules` directory, the server prints a warning on stderr at startup naming the file; most clients show a server's stderr in its log. Move the file to the new path when you set the variable, or the server starts on an empty graph.
-- The directory must already exist: the server creates the memory file, not the directories above it.
+- The directory must already exist: the server creates the memory file, not the directories above it. While it is missing, every tool, read or write, and the `memory://knowledge-graph` resource fail with an error naming the memory file and its directory, rather than reads reporting an empty graph that no write could save to. Create the directory (no restart is needed) or point `MEMORY_FILE_PATH` at one that exists. A missing memory file in an existing directory is an empty graph, and the first write creates it.
 - The default stays where it is so that existing graphs keep loading. The [Docker](#docker) setup above keeps it in a named volume mounted over `/app/dist`, so the graph there survives restarts and draws no warning.
 
 Saves are atomic. Every write tool writes the whole graph to a temporary file in the same directory and renames it over the memory file, so a server stopped or killed mid-save leaves the previous graph intact rather than a half-written file. The file's permission bits are kept across the rename. The temporary file is always newly created by the save. Writes from several processes are serialized by a lock, described next.
@@ -47687,7 +47725,7 @@ Each MCP client starts its own server process, so two clients using the same `ME
 
 - A server stopped mid-write by `SIGINT` or `SIGTERM` (Ctrl-C, `docker stop`, a client shutting it down), or exiting normally, removes the lock it holds before it exits, so the next writer does not wait on it.
 - A lock left behind by a server that crashed mid-write is removed automatically: at once if its process is known to have exited on the same machine, otherwise once it has gone 30 seconds without being refreshed (a server holding the lock refreshes it every 15 seconds while it works). Only one waiting server breaks a stale lock at a time, guarded by a momentary `<memory file>.lock.break` file. It never deletes the lock where it stands: it renames it aside to a momentary `<memory file>.lock.<random>.stale` file, checks that what it took is the very file it judged stale, and only then deletes it. A live lock that replaced the stale one in between is put straight back, untouched, and the breaker goes on waiting.
-- The same momentary `<memory file>.lock.break` file orders every hand-off of the lock, not only the breaking of a stale one. A server takes it to release its lock, and a server that has just created the lock waits until no `.lock.break` file is there, then checks the lock is still its own, before it writes. So a lock cannot be broken and taken over halfway through its holder's release, and a writer cannot start in the moment a live lock spends moved aside. A `.lock.break` file left by a crash is cleared once it is 30 seconds old, so it delays the next write by at most that long. This holds as long as no server stalls for 30 seconds in the middle of a hand-off.
+- The same momentary `<memory file>.lock.break` file orders every hand-off of the lock, not only the breaking of a stale one. A server takes it to release its lock, and a server that has just created the lock waits until no `.lock.break` file is there, then checks the lock is still its own, before it writes. So a lock cannot be broken and taken over halfway through its holder's release, and a writer cannot start in the moment a live lock spends moved aside. A `.lock.break` file left by a crash is cleared once it is 30 seconds old, so it delays the next write by at most that long. It is cleared the way a stale lock is broken: renamed aside to a momentary `<memory file>.lock.break.<random>.stale` file and checked to be the very file judged stale, so a live `.lock.break` file another server took in its place is put back rather than deleted. This holds as long as no server stalls for 30 seconds in the middle of a hand-off.
 - Servers of different versions can share a memory file: the lock file, what it holds and the `.lock.break` file are the same in every version. A server at 2.2.1 or earlier takes the `.lock.break` file only to break a stale lock, so its own releases and acquisitions are not ordered this way, and the gaps described above stay open for that server (each needs a lock to go stale first). Upgrade every server sharing a file to close them.
 - A write that cannot get the lock within 60 seconds fails with a tool error rather than overwriting the file.
 - The lock relies on exclusive file creation, which local filesystems provide; a network filesystem that does not honour it cannot be shared safely this way.
@@ -47702,6 +47740,17 @@ By default nothing caps the graph. Set `MEMORY_MAX_ENTITIES`, `MEMORY_MAX_RELATI
 - A call that adds nothing new (every entity or relation already exists, say) is still answered, even when the graph is at or over a limit.
 - The delete tools are never refused, so a graph over a limit (one that grew before the limit was set, or lowered) can always be shrunk. While it is over, calls that would grow it further on that dimension are refused.
 - `MEMORY_MAX_FILE_BYTES` counts the bytes of the file as it would be saved, unreadable lines included, so it bounds the cost of each write directly. The counts are easier to reason about but do not bound how long each entity's observations grow.
+
+#### Lines the server cannot read
+
+Each line of the memory file is expected to be one JSON object with `"type": "entity"` or `"type": "relation"` and the fields described under [Core Concepts](#core-concepts). The server reads the whole file on every tool call, and leaves any other non-blank line out of the graph it loads: a line that is not JSON, a JSON value that is not an object (a number, a string, `null`), a JSON array, an object whose `type` is missing or is neither `entity` nor `relation`, and an entity or relation that fails its schema (an entity with no `entityType`, an observation that is not a string, a relation with no `relationType`, say).
+
+- **Most skipped lines are logged to stderr, not all.** A line that is not JSON logs `Skipping malformed line in memory file`, a non-object value logs `Skipping non-object line in memory file`, and an entity or relation that fails its schema logs `Skipping invalid entity in memory file:` or `Skipping invalid relation in memory file:` followed by the fields at fault. A JSON array, and an object whose `type` is missing or unknown, are skipped without a message. The messages repeat each time the file is read, so on every tool call.
+- **Skipped lines are kept.** Every save writes them back unchanged, after the graph's own lines, so a write never drops data the server could not read. Blank lines are not kept: a save removes them.
+- **Skipped lines count toward `MEMORY_MAX_FILE_BYTES`**, since they are part of the file each save writes.
+- **No tool can reach a skipped line.** `read_graph`, `search_nodes` and `open_nodes` do not show it. While no readable entity has its name, `delete_entities` and `delete_observations` report the name as not found, and `add_observations` and `create_relations` refuse it as an entity that does not exist. `create_entities` under the same name stores a second, readable record beside the skipped line rather than replacing it; from then on every tool acts on that new record, and deleting it removes only the new record, never the skipped line. A skipped relation matches no `delete_relations` call, and stays in the file after the entities it names are deleted.
+
+**The only fix is to edit the file by hand.** Stop every server process using the memory file and wait for each to exit, so that none can save over your edit: quitting a client stops the stdio server it started, but a [Streamable HTTP](#streamable-http) server runs on its own and must be stopped itself. Then correct or delete the line in a text editor and start the servers and clients again. A stderr line from the list above, or a `not found` for an entity you can see in the file, is the sign to look.
 
 # VS Code Installation Instructions
 
@@ -47857,7 +47906,13 @@ If the old volume holds only a legacy `memory.json`, copy `/old/memory.json` to 
 
 ## License
 
-This MCP server is licensed under the MIT License. This means you are free to use, modify, and distribute the software, subject to the terms and conditions of the MIT License. For more details, please see the LICENSE file in the project repository.
+This server is distributed under the terms of the [`LICENSE`](https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/memory/LICENSE) file, a copy of the repository's root `LICENSE` that ships in the npm package. The Model Context Protocol project is moving from the MIT License to the Apache License, Version 2.0 (Apache-2.0), so those terms depend on the contribution:
+
+- New code and specification contributions are licensed under Apache-2.0, as are contributions whose authors have consented to relicensing.
+- Contributions from authors who originally licensed their work under the MIT License and have not granted permission to relicense remain licensed under the MIT License.
+- Documentation contributions (excluding specifications) are licensed under CC-BY-4.0.
+
+The [`LICENSE`](https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/memory/LICENSE) file holds the full text of the Apache-2.0 and MIT licenses and the terms above; it, not this summary, is authoritative.
 
 ---
 

@@ -2,7 +2,7 @@
 title: "Create Agent - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/agents/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:34:17Z"
+fetched_at: "2026-12-06T06:31:22Z"
 tags: ["agents", "api"]
 ---
 
@@ -246,6 +246,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -354,7 +358,7 @@ One of the following:
 
 
 
-BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 15 more or string
+BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 13 more or string
 
 
 
@@ -703,7 +707,11 @@ curl https://api.anthropic.com/v1/agents \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "model": "claude-opus-5-5",
+          "model": {
+            "id": "claude-opus-5-5",
+            "effort": "high",
+            "speed": "standard"
+          },
           "name": "My First Agent",
           "description": "A general-purpose starter agent.",
           "metadata": {

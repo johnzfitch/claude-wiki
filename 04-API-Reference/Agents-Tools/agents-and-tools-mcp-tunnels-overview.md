@@ -2,7 +2,7 @@
 title: "MCP tunnels - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:35:07Z"
+fetched_at: "2026-12-06T06:29:36Z"
 tags: ["api", "mcp", "security"]
 ---
 
@@ -39,7 +39,9 @@ Research preview
 [Data handling](#feature-data-handling)  
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
-MCP tunnels are in research preview
+
+
+MCP tunnels are in research preview
 
 MCP tunnels are in research preview. They are provided “as-is” without any uptime, support, or continuity commitment, and they depend on a third-party network provider (Cloudflare) that makes no availability commitment for the underlying transport. Anthropic may modify or discontinue MCP tunnels at any time.
 
@@ -158,7 +160,7 @@ In both cases, the tunnel carries encrypted traffic to your MCP server but does 
 
 ### Managed Agents (Console)
 
-1.  On the [Sessions](../Other/platform-claude-com-playground.md) page (`platform.claude.com/sessions`) in the Claude Console, create a session and select **Create new agent** so you can edit the MCP server list.
+1.  On the [Sessions](../Other/playground.md) page (`platform.claude.com/sessions`) in the Claude Console, create a session and select **Create new agent** so you can edit the MCP server list.
 2.  Under **MCP servers**, click **MCP server** and open the dropdown menu. Tunnels in the session’s workspace that have at least one active certificate appear at the top of the list, above the public connector catalog.
 3.  Select the tunnel and supply the **Subdomain** that your proxy routes to a specific MCP server, and the **Path** the upstream MCP server expects. The **Resolves to** line shows the exact URL.
 
@@ -166,7 +168,16 @@ For the full procedure, see [Use the tunnel in an agent](agents-and-tools-mcp-tu
 
 ### Messages API
 
-Pass the upstream MCP server’s URL in the `mcp_servers` array, the same way as any other remote MCP server. The request body and `anthropic-beta` header follow the standard [MCP connector](agents-and-tools-mcp-connector.md) format; only the `url` is tunnel-specific. The following example uses the MCP connector’s `mcp-client` beta header, which is separate from the `mcp-tunnels` beta used by the [Tunnels API](agents-and-tools-mcp-tunnels-reference.md). Make the request in the workspace the tunnel was created in by using an API key for that workspace or, if your key isn’t scoped to a workspace, by setting the [`anthropic-workspace-id` header](../Other/manage-claude-authentication.md#select-a-workspace) to that workspace.
+Pass the upstream MCP server’s URL in the `mcp_servers` array, the same way as any other remote MCP server. The request body and `anthropic-beta` header follow the standard [MCP connector](agents-and-tools-mcp-connector.md) format; only the `url` is tunnel-specific. The following example uses the MCP connector’s `mcp-client-2025-11-20` beta. The [Tunnels API](agents-and-tools-mcp-tunnels-reference.md#tunnels-api) uses a separate beta, `mcp-tunnels-2026-06-22`.
+
+Make the request in the workspace where you created the tunnel. The request accepts any of these credentials:
+
+- A CLI sign-in token for that workspace (see [Sign in with the CLI](../Other/manage-claude-authentication.md#sign-in-with-the-cli) on the Authentication page)
+- A Workload Identity Federation token for that workspace with the `workspace:inference` or `workspace:developer` scope
+- A Developer API key scoped to that workspace
+- A Developer API key scoped to the organization with the [`anthropic-workspace-id` header](../Other/manage-claude-api-keys.md#select-a-workspace) set to that workspace
+
+The `workspace:manage_tunnels` scope doesn’t grant access to the Messages API.
 
 The URL’s host is `<subdomain>.<your-tunnel-domain>`. The path depends on your upstream MCP server, not the tunnel: FastMCP’s `streamable-http` transport serves at `/mcp`, and other servers might use `/` or a custom path (check the server’s documentation). The proxy forwards the path untouched.
 

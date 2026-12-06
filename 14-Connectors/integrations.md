@@ -2,7 +2,7 @@
 title: "Claude can now connect to your world | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/integrations"
 category: "14-Connectors"
-fetched_at: "2026-12-05T06:19:40Z"
+fetched_at: "2026-12-06T06:30:15Z"
 tags: ["connectors"]
 ---
 

@@ -2,7 +2,8 @@
 title: "Gamma Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/gamma"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:21:09Z"
+fetched_at: "2026-12-06T06:33:59Z"
+last_modified: "Sun, 06 Dec 2026 06:15:34 GMT"
 tags: ["api", "case-studies"]
 ---
 

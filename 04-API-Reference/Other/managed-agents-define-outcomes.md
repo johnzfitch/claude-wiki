@@ -2,7 +2,7 @@
 title: "Define outcomes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/define-outcomes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:49Z"
+fetched_at: "2026-12-06T06:31:35Z"
 tags: ["api"]
 ---
 
@@ -441,7 +441,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

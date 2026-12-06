@@ -2,7 +2,7 @@
 title: "Claude Sonnet 4.6 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-4-6/overview"
 category: "20-Models"
-fetched_at: "2026-11-28T06:36:58Z"
+fetched_at: "2026-12-06T06:30:50Z"
 tags: ["models"]
 ---
 

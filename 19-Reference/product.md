@@ -2,7 +2,7 @@
 title: "Product \\ Anthropic"
 source_url: "https://www.anthropic.com/news/product"
 category: "19-Reference"
-fetched_at: "2026-12-05T06:20:56Z"
+fetched_at: "2026-12-06T06:33:46Z"
 tags: ["news-research"]
 ---
 

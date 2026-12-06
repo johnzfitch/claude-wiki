@@ -2,7 +2,7 @@
 title: "Define your agent - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/agent-setup"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:48Z"
+fetched_at: "2026-12-06T06:30:43Z"
 tags: ["agents", "api"]
 ---
 
@@ -31,6 +31,7 @@ Beta
 
 [Cloud platforms](#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -44,6 +45,8 @@ Beta
 An agent is a reusable, versioned configuration that defines persona and capabilities. It bundles the model, system prompt, tools, MCP servers, and skills that shape how Claude behaves during a session.
 
 Create the agent once as a reusable resource and reference it by ID each time you [start a session](managed-agents-sessions.md). Agents are versioned and easier to manage across many sessions.
+
+On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents for Amazon Bedrock](managed-agents-amazon-bedrock.md).
 
 ## Agent configuration fields
 
@@ -84,6 +87,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -151,7 +156,7 @@ The `default_config` on the toolset shows its default [permission policy](manage
 
 
 
-To use [fast mode](../Guides/build-with-claude-fast-mode.md), pass `model` as an object, for example: `{"id": "claude-opus-5-5", "speed": "fast"}`. Fast mode on Claude Opus 4.8 is deprecated. See the fast mode page’s [supported models](../Guides/build-with-claude-fast-mode.md#supported-models) for the models that support it on Claude Managed Agents.
+To use [fast mode](../Guides/build-with-claude-fast-mode.md), pass `model` as an object, such as `{"id": "claude-opus-5-5", "speed": "fast"}`. See [Availability of fast mode](../Guides/build-with-claude-fast-mode.md#feature-availability) for the models that support it on Claude Managed Agents.
 
 
 
@@ -159,7 +164,7 @@ To set the model’s effort level, pass `model` as an object, for example: `{"id
 
 ### Pin the inference geo
 
-Like `speed` and `effort`, `inference_geo` is set through the object form of `model`: pass `model` as an object and set `inference_geo` alongside `id`. The field accepts `"us"` or `"global"`. When it’s unset, each model request follows the workspace’s default inference geo at the time it’s served. See [Data residency](manage-claude-data-residency.md) for the workspace-level geo controls and pricing.
+Like `speed` and `effort`, `inference_geo` is set through the object form of `model`: pass `model` as an object and set `inference_geo` alongside `id`. The field accepts `"us"` or `"global"`. When it’s unset, each model request follows the workspace’s default inference geo at the time it’s served. See [Data residency](../Guides/build-with-claude-data-residency.md) for the workspace-level geo controls and pricing.
 
 The following example pins an agent to US inference. The response carries the `inference_geo` value in the agent’s `model` object:
 
@@ -180,6 +185,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -208,11 +215,11 @@ You are a helpful assistant.
 
 To change or clear the pin later, update the agent’s `model` object. Supplying `model` without `inference_geo` clears the pin, as described under [Update semantics](#update-semantics).
 
-Setting `inference_geo` on a model that doesn’t support it returns a 400 error. See [Model availability](manage-claude-data-residency.md#model-availability) for the models that do.
+Setting `inference_geo` on a model that doesn’t support it returns a 400 error. See [Model availability](../Guides/build-with-claude-data-residency.md#model-availability) for the models that do.
 
 In a `multiagent` configuration, `subagents` and `workflows` each have a `predefined_agents` list. The agent and every agent in those lists must all pin the same geo, or all have no pin. See [Multiagent orchestration](managed-agents-multiagent-orchestration.md).
 
-The API checks an `inference_geo` pin against the workspace’s [`allowed_inference_geos`](manage-claude-data-residency.md#workspace-level-restrictions) list. The check runs when you set the pin, when you create a session from the agent, and on every turn of that session. If the list changes and no longer allows the pin, you can’t create new sessions from the agent. Running sessions also refuse further turns. This applies even to a pin that was allowed when you set it, because workspaces rely on these checks for compliance and data residency.
+The API checks an `inference_geo` pin against the workspace’s [`allowed_inference_geos`](../Guides/build-with-claude-data-residency.md#workspace-level-restrictions) list. The check runs when you set the pin, when you create a session from the agent, and on every turn of that session. If the list changes and no longer allows the pin, you can’t create new sessions from the agent. Running sessions also refuse further turns. This applies even to a pin that was allowed when you set it, because workspaces rely on these checks for compliance and data residency.
 
 ## Update an agent
 
@@ -237,6 +244,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -496,6 +505,22 @@ managed-agents-2026-04-01
 Models  
 - All models
 
+Amazon Bedrock
+
+Status  
+Beta
+
+API  
+- Managed Agents
+
+Beta header  
+Requires
+
+managed-agents-2026-04-01
+
+Models  
+- All models
+
 Claude Platform on AWS
 
 Status  
@@ -540,7 +565,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

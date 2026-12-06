@@ -2,7 +2,7 @@
 title: "Claude Haiku 4.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-4-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-28T06:35:51Z"
+fetched_at: "2026-12-06T06:30:49Z"
 tags: ["models"]
 ---
 

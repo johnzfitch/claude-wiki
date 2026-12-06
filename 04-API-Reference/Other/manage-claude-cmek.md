@@ -2,7 +2,7 @@
 title: "Customer-managed encryption keys - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:36Z"
+fetched_at: "2026-12-06T06:32:40Z"
 tags: ["api"]
 ---
 
@@ -18,15 +18,13 @@ Use a key you hold in your own cloud to encrypt data that Claude stores.
 
 
 
-Claude Code
+Ask Claude about this feature
 
-Ask Claude Code about this feature
+Read this page⁠ and explain customer-managed encryption keys
 
-Run in
+claude.aiWeb
 
-`❯``/claude-api`` tell me about customer-managed encryption keys`
-
-
+
 
 With customer-managed encryption keys (CMEK), you create a key in your own AWS KMS, Google Cloud KMS, or Azure Key Vault. Anthropic uses it to encrypt certain data at rest. The key stays under your control, so you can rotate it, audit its use, and remove Anthropic’s access.
 
@@ -78,7 +76,7 @@ Look up a feature, and see what your users will notice.
 - Your key protects only data written [after it takes effect](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect).
 - If your key is deleted, Anthropic can’t recover the data it protects. Within about an hour of disabling your key, Anthropic can no longer decrypt that data. See [What each action does](manage-claude-cmek-key-lifecycle.md#what-each-action-does).
 - On Claude Platform, a workspace with a key [must retain data](manage-claude-cmek-data-retention.md#data-retention).
-- When Anthropic approves your whole organization for CMEK, it also enables [Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys) for that organization. On Claude Platform, if you got access through [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) or Enterprise Data Controls, attaching your first key turns on Access Transparency instead, unless it’s already on. Organizations with Access Transparency can’t call the Claude API directly from a browser.
+- When Anthropic approves your whole organization for CMEK, it also enables [Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys) for that organization. On Claude Platform or Claude Models on Google Cloud (Anthropic managed), if you got access through [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) or Enterprise Data Controls, attaching your first key turns on Access Transparency instead, unless it’s already on. Organizations with Access Transparency can’t call the Claude API directly from a browser.
 
 ## Who can use CMEK
 

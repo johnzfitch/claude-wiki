@@ -401,7 +401,7 @@ Claude asks for your consent before it controls a device, while building or laun
 
 ### [](#allow-a-device-the-first-time)Allow a device the first time
 
-The first time Claude uses a simulator, the desktop app asks you to allow it. The consent covers controlling that device and taking screenshots of it, and you give it once per device rather than once per session. Claude’s screenshots of the device are sent to Anthropic and kept under your normal conversation retention settings, so don’t sign in to real accounts on a device Claude uses. After you allow a device, Claude’s actions on it, such as tapping, typing, and taking screenshots, run without prompts, but you approve launching the app as your [permission mode](#actions-that-follow-your-permission-mode) requires. They carry the same trust as you clicking in the pane, and they only touch the simulated device, so the pane doesn’t need the macOS Accessibility and Screen Recording permissions that computer use requires. If you decline Claude’s request, the device doesn’t attach and Desktop doesn’t boot it. To use the device yourself:
+The first time Claude uses a simulator, the desktop app asks you to allow it. The consent covers controlling that device and taking screenshots of it, and you give it once per device rather than once per session. Claude’s screenshots of the device are sent to Anthropic and kept under your normal conversation retention settings, so don’t sign in to real accounts on a device Claude uses. After you allow a device, Claude’s actions on it, such as tapping, typing, and taking screenshots, run without prompts, but you approve launching the app as your [permission mode](#actions-that-follow-your-permission-mode) requires. If you decline Claude’s request, the device doesn’t attach and Desktop doesn’t boot it. To use the device yourself:
 
 1.  Click **Attach simulator** in the pane.
 2.  Click **Continue** on the permission screen.
@@ -4028,7 +4028,7 @@ Path: 16-Mobile-Desktop/getting-started-with-local-mcp-servers-on-claude-desktop
 
 # Getting Started with Local MCP Servers on Claude Desktop
 
-October 23, 2026
+Updated today
 
 
 The Model Context Protocol (MCP) is an open protocol that enables seamless integration between LLM applications and external data sources and tools. With the introduction of desktop extensions, installing and managing local MCP servers has become significantly easier.
@@ -4127,6 +4127,8 @@ For controlling desktop extensions through system policies, please refer to our 
 ### How do I check if my MCP servers are properly connected in Claude Desktop?
 
 Click the "+" button on bottom the chat box within Claude Desktop, then select "Connectors." This will show you connected MCP servers and their tools. Alternatively, go to the **Local MCP servers** section of the Extensions page (**Settings \> Desktop app**, then "Manage" next to **Extensions**), or to **Settings \> Developer**, under **This computer**, in the older Settings layout, to see connection status and look at the logs for any MCP servers.
+
+Log files are in `~/Library/Logs/Claude` on macOS and `%LOCALAPPDATA%\Claude\logs` on Windows. `mcp.log` covers connections, and `mcp-server-NAME.log` holds each server’s errors.
 
 ### How do I convert my existing MCP server to a desktop extension?
 

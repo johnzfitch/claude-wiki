@@ -2,7 +2,7 @@
 title: "Cloud sandbox reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:43Z"
+fetched_at: "2026-12-06T06:30:43Z"
 tags: ["api"]
 ---
 

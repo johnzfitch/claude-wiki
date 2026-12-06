@@ -33,8 +33,6 @@ Path: 21-Account-Support/account-management-faqs.md
 
 # Account management FAQs
 
-Updated today
-
 
 ## How do I change my team name?
 
@@ -1038,7 +1036,7 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 1.  **Security Contact.** Customer must provide Anthropic with a named security contact who may receive security and misuse alerts and is able to act on them.
 
-2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3241575147405b464b72535c465a405d425b511c515d5f) or your Account team contact.
+2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bccfd9dfc9ced5c8c5fcddd2c8d4ced3ccd5df92dfd3d1) or your Account team contact.
 
 3.  **Cooperation.** Customer must investigate any abuse that Anthropic identifies within 48 hours, work with Anthropic to remediate it, and respond to misuse inquiries within seven (7) days.
 
@@ -1405,7 +1403,7 @@ We may review, narrow, or withdraw program access at any time in our sole discre
 
 To turn on access to CVP in Claude Console:
 
-1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization admin. You'll have the option to either create a new **[workspace](../04-API-Reference/Other/platform-claude-com-playground.md)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
+1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization admin. You'll have the option to either create a new **[workspace](../04-API-Reference/Other/playground.md)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
 
 2.  Add only users that should get access to the advanced cyber capabilities to the workspace. For Red Team Access and Specialized Access, the Console shows how many seats you're using. Every organization admin counts as a seat. If you go over your tier’s limit, every workspace loses CVP access until you’re back within it.
 
@@ -1600,8 +1598,6 @@ Path: 21-Account-Support/how-can-i-delete-my-claude-account.md
 
 # Delete your Claude account
 
-Updated today
-
 
 This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.
 
@@ -1779,8 +1775,6 @@ Path: 21-Account-Support/how-do-i-sign-up-for-claude-pro-on-claude-for-android.m
 
 # How do I sign up for Claude Pro on Claude for Android?
 
-Updated in the last 15 minutes
-
 
 To sign up for Claude Pro on Claude for Android:
 
@@ -1802,8 +1796,6 @@ Source: https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-clau
 Path: 21-Account-Support/how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios.md
 
 # How do I sign up for Claude Pro on the Claude app for iOS?
-
-Updated in the last 15 minutes
 
 
 To sign up for Claude Pro on Claude for iOS:
@@ -2336,7 +2328,7 @@ Path: 21-Account-Support/logging-in-to-your-console-account.md
 
 # Log in to your Console account
 
-August 18, 2026
+Updated today
 
 
 When you navigate to the **[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)**, you will see two different options for logging in to your Console account.
@@ -2397,6 +2389,8 @@ If you're a member of multiple Console organizations tied to the same email addr
 2.  Select the desired account.
 
 3.  Look for the check mark indicating the active account.
+
+This menu lists Console organizations. If you’re looking for a Team or Enterprise organization, go to claude.ai.
 
 ### I don't want to use "Continue with Google" to log in anymore; how can I revoke access to my Google account?
 
@@ -3184,8 +3178,6 @@ Source: https://support.claude.com/en/articles/13132885-setting-up-single-sign-o
 Path: 21-Account-Support/setting-up-single-sign-on-sso.md
 
 # Set up single sign-on (SSO)
-
-Updated in the last 15 minutes
 
 
 Single sign-on is available for Team plans, Enterprise plans, and Console organizations.

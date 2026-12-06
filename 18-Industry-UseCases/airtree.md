@@ -2,7 +2,7 @@
 title: "Airtree Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/airtree"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:21:38Z"
+fetched_at: "2026-12-06T06:31:32Z"
 tags: ["case-studies"]
 ---
 

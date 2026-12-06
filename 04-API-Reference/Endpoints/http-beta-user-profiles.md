@@ -2,7 +2,7 @@
 title: "User Profiles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:57Z"
+fetched_at: "2026-12-06T06:30:58Z"
 tags: ["api"]
 ---
 
@@ -170,3 +170,21 @@ One of the following:
 POST/v1/user_profiles/{user_profile_id}/action_urls
 
 Create a link that sends the profile's end customer to the Verification Portal.
+
+#### User ProfilesProvidersGoogle[Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls)
+
+##### [Get Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/retrieve)
+
+GET/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+##### [Update Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/update)
+
+POST/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.

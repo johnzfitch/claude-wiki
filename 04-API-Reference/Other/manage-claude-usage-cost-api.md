@@ -2,7 +2,7 @@
 title: "Usage and Cost API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:22Z"
+fetched_at: "2026-12-06T06:31:32Z"
 tags: ["api"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["api"]
 
 
 
-The legacy Admin API usage and cost report endpoints. For new integrations, use the Usage and Cost Analytics API.
+The legacy Admin API usage and cost report endpoints for Claude Console organizations. For new integrations, use the Usage and Cost Analytics API.
 
 Copy page
 
@@ -20,41 +20,33 @@ The legacy Admin API usage and cost report endpoints. For new integrations, use 
 
 
 
-**The Admin API isn’t available to organizations on the claude.ai Team plan or to individual Claude Console accounts.** If your company also has a Claude Console organization, you can use the API with that organization; see [Create an Admin API key](manage-claude-admin-api-keys.md). An individual Console account must first set up an organization on the [Organization](platform-claude-com-playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+The Admin API isn’t available to organizations on the claude.ai Team plan, and an individual Claude Console account can’t create an Admin API key.
+
+If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
 
 
-The Usage and Cost API (`/v1/organizations/usage_report/messages` and `/v1/organizations/cost_report`) is a legacy API and remains supported. For new integrations, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which reports usage and cost with more grouping and filtering dimensions. To move an existing integration, see [Migrate from the Usage and Cost API](manage-claude-usage-cost-analytics-api.md#migrate-from-usage-cost-api).
+The Usage and Cost API (`/v1/organizations/usage_report/messages` and `/v1/organizations/cost_report`) is a legacy API and is supported for Claude Console organizations. For new integrations, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which reports usage and cost with more grouping and filtering dimensions. To move an existing integration, see [Migrate from the Usage and Cost API](manage-claude-usage-cost-analytics-api.md#migrate-from-usage-cost-api).
 
-The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. For Claude Console organizations, this data is similar to what the Claude Console shows on the [Usage](platform-claude-com-playground.md) page (`platform.claude.com/usage`) and the [Cost](spending-rate-limits.md) page (`platform.claude.com/cost`).
+The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to what the Claude Console shows on the [Usage](spending-rate-limits.md) page (`platform.claude.com/spending/api-usage`) and the [Cost](spending-rate-limits.md) page (`platform.claude.com/spending/cost`).
 
 This API allows you to better monitor, analyze, and optimize your Claude implementations:
 
 - **Accurate usage tracking:** Get precise token counts and usage patterns instead of relying solely on response token counting
 - **Cost reconciliation:** Match internal records with Anthropic billing for finance and accounting teams
 - **Product performance and improvement:** Monitor product performance while measuring if changes to the system have improved it, or set up alerting
-- **[Rate limit](../Endpoints/rate-limits.md) optimization:** Optimize features such as [prompt caching](../Guides/build-with-claude-prompt-caching.md) or specific prompts to use your allocated capacity efficiently.
+- **[Rate limit](../Endpoints/rate-limits.md) optimization:** Optimize features such as [prompt caching](../Guides/build-with-claude-prompt-caching.md) or specific prompts to use your allocated capacity efficiently
 - **Advanced analysis:** Perform deeper data analysis than what’s available in Console
 
 
 
-**Authentication**
+**Admin API credentials required.** These endpoints are part of the Admin API.
 
-These endpoints are part of the Admin API. Claude Console organizations can access them using any of these credentials:
+Authenticate with an [Admin API key](manage-claude-admin-api-keys.md) or an OAuth token with the `org:admin` scope. You can also use a personal or service account key scoped to the organization. A personal or service account key has the permissions of its user or service account. Keys scoped to a single workspace, including workspace keys, don’t work. See the Admin API page’s [Authentication](manage-claude-admin-api.md#authentication) section.
 
-- An [Admin API key](manage-claude-admin-api-keys.md)
-- An OAuth token with the `org:admin` scope
-- A personal or service account key that isn’t scoped to a workspace
+These endpoints are not available to Claude Enterprise organizations, which use an Analytics API key with the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md).
 
-Workspace API keys don’t work. See [Authentication](manage-claude-admin-api.md#authentication) for details.
-
-Claude Enterprise organizations use an Analytics API key, and the usage endpoint leaves out some of their usage; see [Claude Enterprise organizations](#claude-enterprise-organizations).
-
-
-
-**Claude Platform on AWS:** The Usage and Cost API endpoints are not available. Use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md).
-
-
+**Claude Platform on AWS:** Use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) instead of the Usage and Cost API.
 
 **Claude Models on Google Cloud (Anthropic managed):** Of the Usage and Cost API endpoints, only the [usage endpoint](#usage-api) is available. Call it through the [organization-level base URL](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests) with Google Cloud credentials instead of an Admin API key. The only predefined [IAM role](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#iam-roles) that allows this call is `roles/claude.admin`. For cost data, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) or the **Cost** page in the [Claude Console](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#using-the-claude-console).
 
@@ -65,22 +57,10 @@ The APIs you can call, and the key each one takes, depend on which Claude produc
 | API | Claude Console (Claude Platform) | Claude Enterprise (claude.ai) |
 |----|----|----|
 | [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) (recommended) | Admin API key (`sk-ant-admin01-...`) or another [Admin API credential](manage-claude-admin-api.md#authentication) | Analytics API key |
-| Usage and Cost API (legacy), which this page documents | Admin API key or another Admin API credential | Analytics API key |
+| Usage and Cost API (legacy), which this page documents | Admin API key or another Admin API credential | Not available |
 | [Claude Enterprise Analytics API](../Admin/http-beta-organization-analytics.md) cost and usage endpoints (legacy) | Not available | Analytics API key |
 
-Claude Enterprise parent organizations do not appear in Claude Console and carry no Admin API keys, so for them the Analytics API key is the only path to this data. See [Analytics APIs](manage-claude-analytics-api.md) for how to create each key type and which plans the Claude Enterprise cost data applies to.
-
-### Claude Enterprise organizations
-
-A Claude Enterprise organization uses one [Analytics API key](manage-claude-analytics-api.md#get-access-to-the-claude-enterprise-analytics-api) for all three APIs in the table. For these APIs, the key reads only the organization it was created in. Send it in the `x-api-key` header, as the examples on this page do with an Admin API key.
-
-For these organizations, the two endpoints don’t cover the same usage, so you can’t reconcile one against the other:
-
-- **[Usage endpoint](#usage-api):** It leaves out usage from some Claude products, so its totals can be lower than the organization’s usage. For example, it doesn’t count the following:
-  - Cowork
-  - Claude Code in the terminal, IDEs, and the desktop app
-  - Text chats in Claude on the web, desktop, and mobile
-- **[Cost endpoint](#cost-api):** With a `starting_at` on or after October 1, 2025, it covers usage-based charges across Claude products, including the three in the previous list. It doesn’t include seat fees or usage that a seat covers.
+Claude Enterprise parent organizations do not appear in Claude Console and carry no Admin API keys, so for them the Analytics API key is the only path to this data. With Centralized Management, which is in beta, an API key with the `read:analytics` scope created at the parent organization level can also read usage and cost across the parent’s child organizations in one report, through the Usage and Cost Analytics API; see [Report across a parent organization](manage-claude-usage-cost-analytics-api.md#report-across-a-parent-organization). See [Analytics APIs](manage-claude-analytics-api.md) for how to create each key type and which plans the Claude Enterprise cost data applies to.
 
 ## Partner solutions
 
@@ -163,7 +143,7 @@ Track token consumption across your organization with detailed breakdowns by mod
 
 - **Time buckets:** Aggregate usage data in fixed intervals (`1m`, `1h`, or `1d`).
 - **Token tracking:** Measure uncached input, cached input, cache creation, and output tokens.
-- **Filtering & grouping:** Filter by API key, workspace, model, service tier, context window, [data residency](manage-claude-data-residency.md), or speed, and group results by these dimensions.
+- **Filtering & grouping:** Filter by API key, workspace, model, service tier, context window, [data residency](../Guides/build-with-claude-data-residency.md), or speed, and group results by these dimensions.
 - **Server tool usage:** Track usage of server-side tools such as web search.
 
 For complete parameter details and response schemas, see the [Usage API reference](../Admin/beta-organization-usage-report-retrieve-messages.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return..
@@ -231,7 +211,7 @@ To retrieve your organization’s workspace IDs, use the [List Workspaces](../En
 
 #### Data residency
 
-Track your [data residency controls](manage-claude-data-residency.md) by grouping and filtering usage with the `inference_geo` dimension. This is useful for verifying geographic routing across your organization.
+Track your [data residency controls](../Guides/build-with-claude-data-residency.md) by grouping and filtering usage with the `inference_geo` dimension. This is useful for verifying geographic routing across your organization.
 
 cURL
 
@@ -309,7 +289,7 @@ bucket_width=1d" \
 
 | Granularity | Default limit | Maximum limit | Use case               |
 |-------------|---------------|---------------|------------------------|
-| `1m`        | 60 buckets    | 1,440 buckets | Real-time monitoring   |
+| `1m`        | 60 buckets    | 1,440 buckets | Minute-level analysis  |
 | `1h`        | 24 buckets    | 168 buckets   | Daily patterns         |
 | `1d`        | 7 buckets     | 31 buckets    | Weekly/monthly reports |
 
@@ -393,7 +373,9 @@ Explore detailed implementations in the [Claude Cookbook](https://platform.claud
 
 ### How fresh is the data?
 
-Usage and cost data typically appears within 5 minutes of API request completion, though delays might occasionally be longer.
+Usage data typically appears within about 30 minutes after an API request completes, though delays can be longer. The API returns a time bucket only after it ends, so results leave out the current UTC minute, hour, or day. A bucket that ended in the last 30 minutes or so can be incomplete or empty until its usage arrives.
+
+Cost data is daily, so each UTC day appears only after it ends, and the most recent day can be incomplete.
 
 ### What’s the recommended polling frequency?
 
@@ -421,7 +403,7 @@ Usage and costs attributed to the default workspace have a `null` value for `wor
 
 ### How do I get per-user cost breakdowns for Claude Code?
 
-Call the cost endpoint of the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md#how-do-i-get-per-user-cost-for-claude-code) with `products[]=claude_code&group_by[]=actor`. For cost by API key, group by `api_key_id` instead. The [Claude Code Analytics API](manage-claude-claude-code-analytics-api.md) also provides per-user estimated costs and productivity metrics.
+Call the cost endpoint of the Usage and Cost Analytics API with `products[]=claude_code&group_by[]=actor`. For cost by API key, group by `api_key_id` instead. For details, see [How do I get per-user cost for Claude Code?](manage-claude-usage-cost-analytics-api.md#how-do-i-get-per-user-cost-for-claude-code) on the Usage and Cost Analytics API page. The [Claude Code Analytics API](manage-claude-claude-code-analytics-api.md) also provides per-user estimated costs and productivity metrics.
 
 ## See also
 
@@ -435,4 +417,4 @@ Use the Usage and Cost APIs to deliver a better experience for your users, manag
 - [Batch processing](../Guides/build-with-claude-batch-processing.md) - 50 percent discount on batch requests
 - [Rate limits](../Endpoints/rate-limits.md) - Understand usage tiers
 - [Rate Limits API](manage-claude-rate-limits-api.md) - Read your configured rate limits and set workspace rate limits
-- [Data residency](manage-claude-data-residency.md) - Control inference geography
+- [Data residency](../Guides/build-with-claude-data-residency.md) - Control inference geography

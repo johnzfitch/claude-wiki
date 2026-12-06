@@ -2,7 +2,7 @@
 title: "Per-message effort - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/effort-per-message"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:29Z"
+fetched_at: "2026-12-06T06:30:27Z"
 tags: ["api"]
 ---
 
@@ -162,8 +162,10 @@ Amazon Bedrock
 Status  
 Beta
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Beta header  
 Requires

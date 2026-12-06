@@ -2,13 +2,13 @@
 title: "Log in to your Console account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-05T06:20:21Z"
+fetched_at: "2026-12-06T06:32:01Z"
 tags: ["account"]
 ---
 
 # Log in to your Console account
 
-August 18, 2026
+Updated today
 
 
 When you navigate to the **[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)**, you will see two different options for logging in to your Console account.
@@ -69,6 +69,8 @@ If you're a member of multiple Console organizations tied to the same email addr
 2.  Select the desired account.
 
 3.  Look for the check mark indicating the active account.
+
+This menu lists Console organizations. If you’re looking for a Team or Enterprise organization, go to claude.ai.
 
 ### I don't want to use "Continue with Google" to log in anymore; how can I revoke access to my Google account?
 

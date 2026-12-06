@@ -2,7 +2,7 @@
 title: "Claude on Amazon Bedrock (bedrock-runtime) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:27Z"
+fetched_at: "2026-12-06T06:30:25Z"
 tags: ["api", "bedrock", "cli", "sdk"]
 ---
 
@@ -80,39 +80,54 @@ pip install -U "anthropic[bedrock]<2"
 
 Go to the [AWS Console \> Bedrock \> Model Access](https://console.aws.amazon.com/bedrock/home?region=us-west-2#/modelaccess) and request access to Anthropic models. Note that Anthropic model availability varies by region. See the [AWS documentation on model availability by region](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) for the latest information.
 
-#### API model IDs
+### API model IDs
 
-
+To call a model, pass its inference profile ID: a prefix, a period, and the base model ID. For example, `global.anthropic.claude-opus-5-5`⁠ calls Claude Opus 5.5. The prefix sets where AWS routes the request through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). To learn how the prefixes affect routing and pricing, see [Global versus regional endpoints](#global-vs-regional-endpoints).
 
-Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5, Claude Opus 4.8, and Claude Opus 4.7 are reachable through `InvokeModel` on `bedrock-runtime`. These requests are served by the same infrastructure as the [Claude in Amazon Bedrock](build-with-claude-claude-in-amazon-bedrock.md) endpoint. For the native Messages API request shape and full feature parity, use that page. These models are omitted from the model table on this page. The table does list Claude Fable 5.2 and Claude Mythos 5.2, because `bedrock-runtime` is the only Amazon Bedrock endpoint that serves them.
+The following table gives each model’s base ID and the prefixes it takes:
 
-Lifecycle terms (Deprecated, Retired) are defined in [Model deprecations](../../20-Models/about-claude-model-deprecations.md). Lifecycle dates on partner-operated platforms are set by the partner and can differ from the Claude API schedule. For the current retirement date of any model on Amazon Bedrock, see [Amazon Bedrock’s model lifecycle page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html).
+| Model | Base Bedrock model ID | `global` | `us` | `eu` | `jp` | `au` |
+|----|----|:---|:---|:---|:---|:---|
+| Claude Fable 5.2 | `anthropic.claude-fable-5-2` | Yes | Yes | No | No | No |
+| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-2` | Yes | Yes | No | No | No |
+| Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Yes | Yes | No | No | No |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
+| Claude Fable 5 | `anthropic.claude-fable-5` | Yes | Yes | No | No | No |
+| Claude Opus 5.5 | `anthropic.claude-opus-5-5` | Yes | Yes | Yes | Yes | Yes |
+| Claude Opus 5 | `anthropic.claude-opus-5` | Yes | Yes | Yes | No | Yes |
+| Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Yes | Yes | Yes | Yes | Yes |
+| Claude Opus 4.7 | `anthropic.claude-opus-4-7` | Yes | Yes | Yes | Yes | Yes |
+| Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | No | Yes |
+| Claude Opus 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-opus-4-5-20251101-v1:0` | Yes | Yes | Yes | No | No |
+| Claude Opus 4.1 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-opus-4-1-20250805-v1:0` | No | Yes | No | No | No |
+| Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | No | Yes |
+| Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Yes | Yes | Yes | No | Yes |
+| Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | Yes |
+| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-sonnet-4-5-20250929-v1:0` | Yes | Yes | Yes | Yes | Yes |
+| Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | Yes | Yes | Yes | Yes | Yes |
+| Claude Haiku 4.5 | `anthropic.claude-haiku-4-5-20251001-v1:0` | Yes | Yes | Yes | Yes | Yes |
 
-AWS offers newer Claude models through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) rather than on-demand throughput. For these models, a request that passes the base model ID fails with an HTTP 400 error like the following:
+The Claude Mythos models in the table are available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
+
+In most AWS regions, a request that passes the base model ID with no prefix fails with an HTTP 400 error such as this one:
 
 ```python
-Invocation of model ID anthropic.claude-sonnet-4-5-20250929-v1:0 with on-demand throughput isn't supported. Retry your request with the ID or ARN of an inference profile that contains this model.
+Invocation of model ID anthropic.claude-opus-5 with on-demand throughput isn’t supported. Retry your request with the ID or ARN of an inference profile that contains this model.
 ```
 
 
 
-To call these models, pass an inference profile instead of the base model ID. The inference profile ID is the base model ID with a prefix from a column marked “Yes” in the following table, for example `us.anthropic.claude-sonnet-4-5-20250929-v1:0`⁠. You can also pass the full inference profile ARN, in the form `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`. For AWS’s authoritative list of available inference profiles, see [Supported Regions and models for inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html). To learn how the prefixes affect routing and pricing, see the [Global versus regional endpoints](#global-vs-regional-endpoints) section.
+In place of the inference profile ID, you can pass its full ARN: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
 
-| Model | Base Bedrock model ID | `global` | `us` | `eu` | `jp` | `apac` |
-|----|----|:---|:---|:---|:---|:---|
-| Claude Fable 5.2 | `anthropic.claude-fable-5-2` | Yes | Yes | No | No | No |
-| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-2` | Yes | Yes | No | No | No |
-| Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | Yes | Yes |
-| Claude Opus 4.5 | `anthropic.claude-opus-4-5-20251101-v1:0` | Yes | Yes | Yes | No | No |
-| Claude Opus 4.1 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-opus-4-1-20250805-v1:0` | No | Yes | No | No | No |
-| Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | No |
-| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-sonnet-4-5-20250929-v1:0` | Yes | Yes | Yes | Yes | No |
-| Claude Sonnet 4 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-sonnet-4-20250514-v1:0` | Yes | Yes | Yes | No | Yes |
-| Claude Haiku 4.5 | `anthropic.claude-haiku-4-5-20251001-v1:0` | Yes | Yes | Yes | No | No |
+AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) list inference profile IDs and the regions where each one works. A card can also show regions where the base model ID works on its own. AWS adds prefixes over a model’s life, so a card and the table can differ.
+
+[Model deprecations](../../20-Models/about-claude-model-deprecations.md) defines the lifecycle terms (Deprecated, Retired). On partner-operated platforms, the partner sets lifecycle dates, which can differ from the Claude API schedule. For the current retirement date of any model on Amazon Bedrock, see [Amazon Bedrock’s model lifecycle page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html).
 
 ### List available models
 
-The following examples show how to print a list of all the Claude models available through Bedrock:
+To print the inference profile IDs that you can call from a region, run `aws bedrock list-inference-profiles --region us-west-2`. Replace `us-west-2` with your region.
+
+The following examples print the base model IDs of all the Claude models available through Bedrock:
 
 AWS CLI
 
@@ -236,7 +251,7 @@ client = AnthropicBedrock(
 )
 
 message = client.messages.create(
-    model="us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    model="us.anthropic.claude-opus-4-6-v1",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -263,6 +278,7 @@ For the full feature list with Amazon Bedrock availability, see [Features overvi
 
 - [Messages API](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.
 - [Prompt caching](build-with-claude-prompt-caching.md)
+- [Token counting](build-with-claude-token-counting.md) on [select models](build-with-claude-token-counting.md#feature-availability), through Amazon Bedrock’s [`CountTokens` API](https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html) with an AWS SDK
 - [Thinking](build-with-claude-thinking.md)
 - [Tool use](../Agents-Tools/agents-and-tools-tool-use-overview.md), including the [Bash tool](../Agents-Tools/agents-and-tools-tool-use-bash-tool.md), [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md), [Memory tool](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md), and [Text editor tool](../Agents-Tools/agents-and-tools-tool-use-text-editor-tool.md)
 - [Citations](build-with-claude-citations.md)
@@ -281,18 +297,7 @@ For the full feature list with Amazon Bedrock availability, see [Features overvi
 
 ### Computer use and browser use toolsets on Bedrock
 
-The [computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) and [browser use](../Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md) toolsets are available through the InvokeModel API for these models:
-
-- Claude Fable 5.2
-- Claude Mythos 5.2
-- Claude Fable 5.1
-- Claude Fable 5
-- Claude Opus 5.5
-- Claude Opus 5
-- Claude Opus 4.8
-- Claude Sonnet 5.5
-- Claude Sonnet 5
-- Claude Haiku 5.5
+The [computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) and [browser use](../Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md) toolsets are available through the InvokeModel API on select models. Both toolsets work on the same models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of the browser use tool](../Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md#feature-availability).
 
 To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset_20260801` to the `tools` array. No beta header is required for either toolset.
 
@@ -302,7 +307,7 @@ To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset
 
 ### Mid-conversation system messages on Bedrock
 
-[Mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md) are available through the InvokeModel API for Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, and Claude Haiku 5.5. This feature is not available on Claude Sonnet 5. Use the top-level `system` field instead. It is not available for the other models in the model table on this page.
+[Mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md) are available through the InvokeModel API on select models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md#feature-availability). This feature is not available on Claude Sonnet 5. Use the top-level `system` field instead.
 
 A `role: "system"` message can also set `output_config.effort` to [change effort mid-conversation](build-with-claude-effort-per-message.md) on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Opus 5.5. This is in beta: add `mid-conversation-output-config-2026-07-01` to the `anthropic_beta` array in the request body. Without that beta, or on Claude Fable 5, Claude Opus 5, or Claude Opus 4.8, the request returns a 400 error: `messages.N.output_config: Extra inputs are not permitted`. In the error, `N` is the index of the `system` message in `messages`.
 
@@ -310,22 +315,18 @@ A `role: "system"` message can also set `output_config.effort` to [change effort
 
 ### Context window
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, and Claude Haiku 5.5 have a [1M-token context window](build-with-claude-context-windows.md) on Amazon Bedrock. Other Claude models, including Sonnet 4.5 (deprecated) and Sonnet 4 (deprecated), have a 200k-token context window.
+On `bedrock-runtime`, Claude 4.6 and later models have a [1M-token context window](build-with-claude-context-windows.md). Claude Opus 4.5, Claude Opus 4.1, Claude Sonnet 4.5, and Claude Haiku 4.5 have a 200k-token context window.
 
 Bedrock limits request payloads to 20 MB. When sending large documents or many images, you might reach this limit before the token limit.
 
 ## Global versus regional endpoints
 
-Starting with **Claude Sonnet 4.5 and all future models**, Bedrock offers two endpoint types:
+Bedrock offers two endpoint types:
 
 - **Global endpoints:** Dynamic routing for maximum availability
 - **Regional endpoints:** Guaranteed data routing through specific geographic regions
 
-Regional endpoints include a 10 percent pricing premium over global endpoints.
-
-
-
-This applies to Claude Sonnet 4.5 (deprecated) and future models only. Older models (Claude Sonnet 4 (deprecated) and earlier) maintain their existing pricing structures.
+The table in [API model IDs](#api-model-ids) shows which endpoint types each model offers. The `global` prefix is the global endpoint. The other prefixes are regional endpoints, each named for its geography, such as `au` for Australia and `jp` for Japan.
 
 ### When to use each option
 
@@ -340,14 +341,13 @@ This applies to Claude Sonnet 4.5 (deprecated) and future models only. Older mod
 
 - Route traffic through specific geographic regions
 - Are required for data residency and compliance requirements
-- Are available for US, EU, Japan, and Asia-Pacific
-- Carry a 10 percent pricing premium that reflects infrastructure costs for dedicated regional capacity
+- Carry a 10 percent [pricing premium](../../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing) over global endpoints on Claude 4.5 and later models outside AWS GovCloud
 
 ### Implementation
 
-**Using global endpoints (default for Opus 4.6, Sonnet 4.6, and Sonnet 4.5 (deprecated)):**
+**Using global endpoints:**
 
-The model IDs for Claude Opus 4.6, Sonnet 4.6, and Sonnet 4.5 (deprecated) already include the `global.` prefix:
+To use global endpoints, add the `global.` prefix to the base model ID:
 
 cURL
 
@@ -385,7 +385,7 @@ message = client.messages.create(
 
 **Using regional endpoints (CRIS):**
 
-To use regional endpoints, replace the `global.` prefix with a regional prefix such as `us.`:
+To use regional endpoints, replace the `global.` prefix with a regional prefix such as `us.`. Send the request to an AWS region that the prefix covers, such as `us-west-2` for `us.` or `ap-southeast-2` for `au.`:
 
 cURL
 

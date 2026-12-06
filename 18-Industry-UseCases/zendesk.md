@@ -2,7 +2,8 @@
 title: "Zendesk Claude and AWS case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zendesk"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:21:28Z"
+fetched_at: "2026-12-06T06:34:19Z"
+last_modified: "Sun, 06 Dec 2026 06:14:38 GMT"
 tags: ["agents", "case-studies"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Get started with Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:22Z"
+fetched_at: "2026-12-06T06:32:18Z"
 tags: ["agents", "api", "sdk"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -39,15 +40,13 @@ Beta
 
 This guide walks you through creating an agent, setting up an environment, starting a session, and streaming agent responses.
 
-Claude Code
-
 Let Claude Code set up your agent for you
 
-Run in
+/claude-api managed-agents-onboard
 
-`❯``/claude-api`` managed-agents-onboard`
+claude.ai/codeWeb
 
-
+
 
 ## Core concepts
 
@@ -77,6 +76,8 @@ The examples use the Claude API. If you use one of the following cloud platforms
 
     Signing in with the CLI is recommended for local development.
 
+    For code that runs in CI or on a server with an identity provider, set up [Workload Identity Federation](manage-claude-workload-identity-federation.md) instead. For other ways to authenticate, see [Authentication](manage-claude-authentication.md).
+
     CLIAPI key
 
 1.  3
@@ -100,7 +101,7 @@ The examples use the Claude API. If you use one of the following cloud platforms
     For Linux environments, download the release binary directly.
 
     ``` shiki
-    VERSION=2.14.0
+    VERSION=2.16.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -132,35 +133,43 @@ The examples use the Claude API. If you use one of the following cloud platforms
 
     
 
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+
 2.  4
 
     ### Sign in
+
+    CLI
+
+    
 
     ``` shiki
     ant auth login
     ```
 
-    
+    Your browser opens. The first time you sign in, select an organization if you belong to more than one, and then a workspace.
 
-    Once login is completed, the SDKs and CLI will pick up your credentials automatically.
+    After you sign in, the SDK and the CLI use your credentials automatically unless `ANTHROPIC_API_KEY` is set (see [Which credential is used](manage-claude-authentication.md#which-credential-is-used)).
 
 1.  3
 
     ### Create an API key
 
-    Create an [API key](platform-claude-com-playground.md) in the Claude Console.
+    Create an API key by following the steps in [Get your Claude API key](get-api-key.md#create-an-api-key).
 
 2.  4
 
     ### Set the environment variable
 
-    The SDKs and CLI read your key from `ANTHROPIC_API_KEY`:
+    Set the key as an environment variable for your current shell session:
 
     ``` shiki
-    export ANTHROPIC_API_KEY="your-api-key-here"
+    export ANTHROPIC_API_KEY="sk-ant-..."
     ```
 
     
+
+    The SDK and the CLI read `ANTHROPIC_API_KEY` automatically. To set it for every new shell or on Windows, see [API key](cli-sdks-libraries-cli-authentication.md#api-key) on the CLI authentication options page.
 
 To run the CLI examples, install the CLI:
 
@@ -183,7 +192,7 @@ curl (Linux/WSL)
 For Linux environments, download the release binary directly.
 
 ```python
-VERSION=2.14.0
+VERSION=2.16.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -214,6 +223,8 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
 
+
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 ## Install the SDK
 
@@ -256,6 +267,7 @@ pip install anthropic
     Java
     PHP
     Ruby
+    Terraform
 
     CLI
 
@@ -304,6 +316,7 @@ pip install anthropic
     Java
     PHP
     Ruby
+    Terraform
 
     CLI
 

@@ -4653,7 +4653,7 @@ Campfire envisions a fundamental transformation of the accounting profession. Au
 
 ## Canva Claude Enterprise case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/canva
+Source: https://www.anthropic.com/customers/canva
 Path: 18-Industry-UseCases/canva.md
 
 # Canva empowers employees across teams with Claude
@@ -8630,7 +8630,7 @@ Customer stories
 
 ## GitLab Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.anthropic.com/customers/gitlab
+Source: https://www.claude.com/customers/gitlab
 Path: 18-Industry-UseCases/customers-gitlab.md
 
 # GitLab powers stable, secure software development with Claude
@@ -8715,7 +8715,7 @@ By choosing Claude, GitLab has found foundation models that provide powerful AI 
 
 ## Sourcegraph Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/sourcegraph
+Source: https://www.anthropic.com/customers/sourcegraph
 Path: 18-Industry-UseCases/customers-sourcegraph.md
 
 # Sourcegraph enhances the intelligence and speed of their AI-powered coding assistant with Claude
@@ -10121,7 +10121,7 @@ Schäfer is also candid about what comes next. As agentic engineering accelerate
 
 ## Descript Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.anthropic.com/customers/descript
+Source: https://www.claude.com/customers/descript
 Path: 18-Industry-UseCases/descript.md
 
 # Descript brings creative taste to agentic video editing with Claude
@@ -10172,7 +10172,7 @@ Claude Platform
 
 Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
 
-[Read more](https://www.anthropic.com/platform/api)
+[Read more](https://www.claude.com/platform/api)
 
 ## The solution
 
@@ -11922,7 +11922,7 @@ If you're a developer building user-facing experiences or new products with Clau
 
 ### Where do I get an API key for Claude Platform and how does billing work?
 
-Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
+Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
 
 ## Enterprise resources
 
@@ -12957,7 +12957,7 @@ The shift goes deeper than tools—it’s changing how teams approach product de
 
 ## Financial services | Claude by Anthropic
 
-Source: https://www.claude.com/solutions/financial-services
+Source: https://www.claude.com/solutions/finance
 Path: 18-Industry-UseCases/finance.md
 
 # Claude for financial services
@@ -17187,7 +17187,7 @@ As financial services evolve in a digital world, Inscribe and Claude stand at th
 
 ## Intercom Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/intercom
+Source: https://www.anthropic.com/customers/intercom
 Path: 18-Industry-UseCases/intercom.md
 
 # Intercom provides customer service tech that delivers up to 86% resolution rates with Claude
@@ -24829,7 +24829,7 @@ The question becomes: how can humans become the reviewers of agentic work rather
 
 ## Notion Claude Managed Agents case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/notion
+Source: https://www.anthropic.com/customers/notion
 Path: 18-Industry-UseCases/notion.md
 
 # Notion builds agent orchestration where teams and Claude collaborate on real work

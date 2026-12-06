@@ -2,7 +2,7 @@
 title: "Models - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/models"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:36:16Z"
+fetched_at: "2026-12-06T06:31:07Z"
 tags: ["api"]
 ---
 

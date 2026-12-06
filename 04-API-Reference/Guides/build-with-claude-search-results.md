@@ -2,7 +2,7 @@
 title: "Search results - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/search-results"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:35:28Z"
+fetched_at: "2026-12-06T06:32:33Z"
 tags: ["api", "search"]
 ---
 
@@ -297,7 +297,7 @@ response = client.messages.create(
                     content=[
                         TextBlockParam(
                             type="text",
-                            text="To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.",
+                            text="To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.",
                         )
                     ],
                     citations={"enabled": True},
@@ -343,11 +343,11 @@ Regardless of how search results are provided, Claude automatically includes cit
     },
     {
       "type": "text",
-      "text": "sign up for an account, generate an API key from the dashboard, install the SDK using `pip install company-sdk`, and initialize the client with your API key.",
+      "text": "sign up for an account, generate an API key from the dashboard, install the SDK, and initialize the client with your API key.",
       "citations": [
         {
           "type": "search_result_location",
-          "cited_text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.",
+          "cited_text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.",
           "source": "https://docs.company.com/quickstart",
           "title": "Getting Started Guide",
           "search_result_index": 1,

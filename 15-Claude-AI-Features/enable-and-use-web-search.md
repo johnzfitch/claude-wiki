@@ -2,13 +2,11 @@
 title: "Enable and use web search | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:19:43Z"
+fetched_at: "2026-12-06T06:33:04Z"
 tags: ["claude-ai", "search"]
 ---
 
 # Enable and use web search
-
-Updated today
 
 
 You can have Claude search the internet to provide you with up-to-date information and insights when using the following models:

@@ -2,7 +2,7 @@
 title: "Streaming messages - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/streaming"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:37:10Z"
+fetched_at: "2026-12-06T06:30:32Z"
 tags: ["api", "sdk"]
 ---
 

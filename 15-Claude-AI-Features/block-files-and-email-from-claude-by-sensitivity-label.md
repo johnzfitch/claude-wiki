@@ -2,13 +2,11 @@
 title: "Block files and email from Claude by sensitivity label | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:43Z"
+fetched_at: "2026-12-06T06:31:21Z"
 tags: ["claude-ai"]
 ---
 
 # Block files and email from Claude by sensitivity label
-
-Updated in the last 15 minutes
 
 
 Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block in Claude. Claude then doesn't work with content that has those labels in the Microsoft 365 connector and in Claude for Excel, PowerPoint, Word, and Outlook.

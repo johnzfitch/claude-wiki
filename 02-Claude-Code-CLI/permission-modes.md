@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-05T06:20:09Z"
-last_modified: "Sat, 05 Dec 2026 04:49:02 GMT"
+fetched_at: "2026-12-06T06:30:29Z"
+last_modified: "Sun, 06 Dec 2026 00:53:34 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -509,7 +509,7 @@ The classifier treats boundaries you state in the conversation as a block signal
 If you tell Claude that a blocked action is allowed, the classifier reads that as your approval and can clear the block. How you worded it decides whether the action runs, and how far the approval reaches:
 
 - **Name the action and its specifics**: include the specific thing that makes it dangerous, such as the branch of a force push. If you name only the verb, as in “you can force-push”, the block can stay in place.
-- **Expect it to cover one action**: an approval covers the destructive action you named, so a later action is blocked again unless you granted the approval as standing. To stop approving a routine pattern one action at a time, add it to [`autoMode.allow`](auto-mode-config.md#override-the-block-and-allow-rules).
+- **An approval covers one destructive action**: if Claude tries the same action again later, the classifier can block it again unless you granted the approval as standing. To stop approving a routine pattern one action at a time, add it to [`autoMode.allow`](auto-mode-config.md#override-the-block-and-allow-rules).
 - **Some blocks stay in place**: [the classifier’s precedence order](auto-mode-config.md#override-the-block-and-allow-rules) sets out which blocks your approval can reach. To run a step it won’t clear, [leave auto mode](#switch-permission-modes) and answer the permission prompt.
 
 ### [](#when-auto-mode-falls-back)When auto mode falls back

@@ -2,7 +2,7 @@
 title: "Tools - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/tools"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:32Z"
+fetched_at: "2026-12-06T06:32:54Z"
 tags: ["api"]
 ---
 
@@ -30,6 +30,7 @@ Feature of
 
 [Cloud platforms](#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 
 [Beta header](#feature-availability)  
@@ -86,6 +87,8 @@ PHP
 
 Ruby
 
+Terraform
+
 CLI
 
 
@@ -128,6 +131,23 @@ To disable a tool, set `enabled: false` in its `configs` entry:
 
 
 
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```python
+tools = [
+  {
+    agent_toolset_20260401 = {
+      configs = [
+        { web_fetch = { enabled = false } },
+        { web_search = { enabled = false } },
+      ]
+    }
+  },
+]
+```
+
+
+
 ### Enabling only specific tools
 
 The `default_config` object sets the baseline for every tool in the set, and per-tool `configs` entries override it. To start with everything off and enable only what you need, set `default_config.enabled` to `false`:
@@ -142,6 +162,25 @@ The `default_config` object sets the baseline for every tool in the set, and per
     { "name": "write", "enabled": true }
   ]
 }
+```
+
+
+
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```python
+tools = [
+  {
+    agent_toolset_20260401 = {
+      default_config = { enabled = false }
+      configs = [
+        { bash = { enabled = true } },
+        { read = { enabled = true } },
+        { write = { enabled = true } },
+      ]
+    }
+  },
+]
 ```
 
 
@@ -183,6 +222,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -268,8 +309,6 @@ Cloud platform
 
 Cloud platform: Claude API
 
-Availability requirements for Agent toolset are the same across all supported platforms.
-
 Claude API
 
 Status  
@@ -285,6 +324,25 @@ managed-agents-2026-04-01
 
 Models  
 - All models
+
+Amazon Bedrock
+
+Status  
+Beta
+
+API  
+- Managed Agents
+
+Beta header  
+Requires
+
+managed-agents-2026-04-01
+
+Models  
+- All models
+
+Note  
+On Amazon Bedrock, the web fetch and web search tools are not available.
 
 Claude Platform on AWS
 
@@ -314,7 +372,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

@@ -2,7 +2,7 @@
 title: "Service tiers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/service-tiers"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:54Z"
+fetched_at: "2026-12-06T06:31:54Z"
 tags: ["api"]
 ---
 
@@ -36,7 +36,9 @@ Legacy
 [Cloud platforms](#feature-availability)  
 - Claude API
 
-Service tiers are legacy
+
+
+Service tiers are legacy
 
 
 
@@ -72,12 +74,12 @@ Anthropic counts usage against Priority Tier capacity as follows:
 - Cache reads as 0.1 tokens per token read from the cache
 - Cache writes as 1.25 tokens per token written to the cache with a 5-minute TTL
 - Cache writes as 2.00 tokens per token written to the cache with a 1-hour TTL
-- For [US-only inference](../Other/manage-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, input tokens are 1.1 tokens per token
+- For [US-only inference](../Guides/build-with-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, input tokens are 1.1 tokens per token
 - All other input tokens are 1 token per token
 
 **Output tokens**
 
-- For [US-only inference](../Other/manage-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, output tokens are 1.1 tokens per token
+- For [US-only inference](../Guides/build-with-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, output tokens are 1.1 tokens per token
 - All other output tokens are 1 token per token
 
 Otherwise, requests proceed at standard tier.
@@ -204,5 +206,5 @@ APIs
 Models  
 - Claude Fable 5
 - Claude Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
-- Claude Sonnet 4.6, Sonnet 4.5
+- Claude Sonnet 4.6
 - Claude Haiku 4.5

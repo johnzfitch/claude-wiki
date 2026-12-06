@@ -2,13 +2,11 @@
 title: "Request a refund for a paid Claude plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12386328-requesting-a-refund-for-a-paid-claude-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-05T06:20:15Z"
+fetched_at: "2026-12-06T06:31:57Z"
 tags: ["billing"]
 ---
 
 # Request a refund for a paid Claude plan
-
-Updated today
 
 
 **Important:** Except as expressly provided in our **[Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms)**, where required by law, or in cases of fraud, all payments are non-refundable.

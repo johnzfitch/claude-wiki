@@ -1,14 +1,12 @@
 ---
 title: "Change the model, effort, and thinking settings | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/8664678-how-can-i-change-the-model-version-that-i-m-chatting-with"
+source_url: "https://support.claude.com/en/articles/10574485-using-extended-thinking"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:39Z"
+fetched_at: "2026-12-06T06:33:04Z"
 tags: ["claude-ai"]
 ---
 
 # Change the model, effort, and thinking settings
-
-Updated today
 
 
 The model menu next to the send button controls three settings: which Claude model you're chatting with, how much effort it puts into each response, and whether it uses thinking. This article explains how to change each one and when to use them.

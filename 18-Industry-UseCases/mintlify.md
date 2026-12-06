@@ -2,7 +2,7 @@
 title: "Mintlify Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mintlify"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:20:53Z"
+fetched_at: "2026-12-06T06:33:28Z"
 tags: ["api", "case-studies"]
 ---
 

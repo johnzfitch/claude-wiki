@@ -2,7 +2,7 @@
 title: "Assign tasks from anywhere in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork"
 category: "21-Account-Support"
-fetched_at: "2026-12-05T06:19:58Z"
+fetched_at: "2026-12-06T06:33:19Z"
 tags: ["account"]
 ---
 

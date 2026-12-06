@@ -2,13 +2,11 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-05T06:20:09Z"
+fetched_at: "2026-12-06T06:33:32Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # Set up computer use for Team and Enterprise plans
-
-Updated today
 
 
 Computer use lets Claude see a user's screen and work in the desktop apps they allow. Claude clicks and types like you would on Claude Desktop. This article explains how admins can turn computer use on for your organization, limit it to certain users, restrict it to specific apps, and manage it with device management (MDM).

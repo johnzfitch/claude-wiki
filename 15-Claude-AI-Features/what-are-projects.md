@@ -2,7 +2,7 @@
 title: "What are projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9517075-what-are-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:15Z"
+fetched_at: "2026-12-06T06:33:38Z"
 tags: ["claude-ai", "enterprise", "rag"]
 ---
 

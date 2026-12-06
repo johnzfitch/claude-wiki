@@ -2,7 +2,7 @@
 title: "Advisor tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:35:37Z"
+fetched_at: "2026-12-06T06:30:17Z"
 tags: ["agents", "api", "billing", "prompting"]
 ---
 

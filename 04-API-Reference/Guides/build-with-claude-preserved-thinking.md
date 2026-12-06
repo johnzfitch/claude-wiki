@@ -2,7 +2,7 @@
 title: "Preserved thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:37:06Z"
+fetched_at: "2026-12-06T06:31:20Z"
 tags: ["agents", "api"]
 ---
 
@@ -80,15 +80,13 @@ Send [a file your user wouldn’t expect Claude to trust](build-with-claude-pres
 
 In Claude Code, run `claude update`, then this prompt in the repository that builds your requests:
 
-Claude Code
-
 Let Claude Code check your code for you
 
-Run in
+/claude-api preserved-thinking-migration
 
-`❯``/claude-api`` preserved-thinking-migration`
+claude.ai/codeWeb
 
-
+
 
 With another agent, give it [Change tools or instructions without failing the prefix check](build-with-claude-preserved-thinking-change-tools-or-instructions.md), and ask it to fix every place where your code changes `system`, `tools`, or an earlier message between requests.
 
@@ -186,8 +184,11 @@ API
 - Messages API
 
 Models  
-- Claude Fable 5.2
-- Claude Mythos 5.2
+- Claude Fable 5.2, Fable 5.1
+- Claude Mythos 5.2, Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
 Claude Platform on AWS
 

@@ -2,7 +2,7 @@
 title: "Use WIF with GitHub Actions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:24Z"
+fetched_at: "2026-12-06T06:31:34Z"
 tags: ["api", "git", "github"]
 ---
 
@@ -27,7 +27,7 @@ The token’s `sub` claim encodes the repository and trigger context. For a push
 - Familiarity with [WIF concepts](manage-claude-workload-identity-federation.md#concepts): service accounts, federation issuers, and federation rules.
 - A GitHub repository where you can edit workflow files and grant the `id-token: write` permission.
 - Permission to create service accounts, federation issuers, and federation rules in the Claude Console for your Anthropic organization.
-- Your Anthropic organization ID. You can find it on the [Organization](platform-claude-com-playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+- Your Anthropic organization ID. You can find it on the [Organization](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
 ## Configure your workflow
 
@@ -89,7 +89,7 @@ See [GitHub’s OIDC subject claim reference](https://docs.github.com/en/actions
 
 ## Configure Anthropic
 
-In the Claude Console, go to the [Workload identity](https://platform.claude.com/settings/workload-identity-federation) page (`platform.claude.com/settings/workload-identity-federation`), click **Connect workload**, and select the **GitHub Actions** tile. The wizard walks you through registering the issuer, creating a service account, and creating a federation rule.
+In the Claude Console, go to the [Workload identity](https://platform.claude.com/keys/workload-identity) page (`platform.claude.com/keys/workload-identity`), click **Connect workload**, and select the **GitHub Actions** tile. The wizard walks you through registering the issuer, creating a service account, and creating a federation rule.
 
 The wizard creates these resources for you. Use the following values whether you enter them in the wizard or send them to the [Admin API](manage-claude-wif-admin-api.md):
 
@@ -212,7 +212,7 @@ Each GitHub-issued identity token expires roughly 5 minutes after issuance. The 
 
 ## Verify the setup
 
-A successful exchange returns an `access_token` starting with `sk-ant-oat01-` and an `expires_in` value in seconds. A denied exchange returns an opaque `401` `authentication_error` with the fixed message `Authentication failed`, whichever check failed. In most cases, the attempt’s entry on the [authentication history page](https://platform.claude.com/settings/workload-identity-federation?tab=history) in the Claude Console shows the deny reason. [Troubleshoot a failed exchange](manage-claude-wif-reference.md#troubleshoot-a-failed-exchange) walks through the checks in order. The most common GitHub Actions-side cause is a `sub` claim format that doesn’t match, because its trailing segment varies among `ref:...`, `environment:...`, and `pull_request` events. The history entry then shows the reason `match_subject_prefix`.
+A successful exchange returns an `access_token` starting with `sk-ant-oat01-` and an `expires_in` value in seconds. A denied exchange returns an opaque `401` `authentication_error` with the fixed message `Authentication failed`, whichever check failed. In most cases, the attempt’s entry on the [authentication history page](https://platform.claude.com/keys/workload-identity?tab=history) in the Claude Console shows the deny reason. [Troubleshoot a failed exchange](manage-claude-wif-reference.md#troubleshoot-a-failed-exchange) walks through the checks in order. The most common GitHub Actions-side cause is a `sub` claim format that doesn’t match, because its trailing segment varies among `ref:...`, `environment:...`, and `pull_request` events. The history entry then shows the reason `match_subject_prefix`.
 
 ## Restrict which workflows can authenticate
 

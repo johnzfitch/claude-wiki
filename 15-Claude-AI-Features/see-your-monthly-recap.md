@@ -2,13 +2,11 @@
 title: "See your monthly recap | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15672559-see-your-monthly-recap"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:03Z"
+fetched_at: "2026-12-06T06:33:25Z"
 tags: ["claude-ai"]
 ---
 
 # See your monthly recap
-
-Updated today
 
 
 Your monthly recap shows you how you’ve been using Claude—the topics you spent time on, when you tend to reach for it, and where you might try something new. It’s designed to reflect your patterns back without judgment so you can decide what, if anything, you’d like to change.

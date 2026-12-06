@@ -237,7 +237,7 @@ cURL
 
 
 
-Looking for your API keys? You can view and create them in [Settings → API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Looking for your API keys? You can view and create them in [Settings → API keys](../Other/playground.md) in the Claude Console.
 
 1.  [API reference](../Endpoints/http.md)
 2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
@@ -908,7 +908,7 @@ Claude Code
 
 
 
-Looking for your API keys? You can view and create them in [Settings → API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Looking for your API keys? You can view and create them in [Settings → API keys](../Other/playground.md) in the Claude Console.
 
 1.  [API reference](../Endpoints/http.md)
 2.  [Admin](http-admin.md)
@@ -918,7 +918,7 @@ Looking for your API keys? You can view and create them in [Settings → API key
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
 
 ##### Path parameters
 
@@ -1271,7 +1271,7 @@ Claude Code
 
 
 
-Looking for your API keys? You can view and create them in [Settings → API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Looking for your API keys? You can view and create them in [Settings → API keys](../Other/playground.md) in the Claude Console.
 
 1.  [API reference](../Endpoints/http.md)
 2.  [Admin](http-admin.md)
@@ -1672,7 +1672,7 @@ Claude Code
 
 
 
-Looking for your API keys? You can view and create them in [Settings → API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Looking for your API keys? You can view and create them in [Settings → API keys](../Other/playground.md) in the Claude Console.
 
 1.  [API reference](../Endpoints/http.md)
 2.  [Admin](http-admin.md)
@@ -45955,7 +45955,7 @@ One of the following:
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
@@ -52595,7 +52595,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for your API keys? You can view and create them on the [API keys](../Other/playground.md) page in the Claude Console.
 
 1.  [API reference](../Endpoints/http.md)
 2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
@@ -53025,7 +53025,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for your API keys? You can view and create them on the [API keys](../Other/playground.md) page in the Claude Console.
 
 1.  [API reference](../Endpoints/http.md)
 2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
@@ -53044,7 +53044,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
 
 ##### Path parameters
 
@@ -53158,7 +53158,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for your API keys? You can view and create them on the [API keys](../Other/playground.md) page in the Claude Console.
 
 1.  [API reference](../Endpoints/http.md)
 2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
@@ -53347,7 +53347,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-Looking for your API keys? You can view and create them on the [API keys](../Other/platform-claude-com-playground.md) page in the Claude Console.
+Looking for your API keys? You can view and create them on the [API keys](../Other/playground.md) page in the Claude Console.
 
 1.  [API reference](../Endpoints/http.md)
 2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
@@ -53371,7 +53371,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
@@ -53748,6 +53748,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -54162,6 +54166,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -54304,23 +54312,43 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [request_body_timeout](../Endpoints/platform-claude-com-http-beta.md#beta_request_body_timeout)HTTP status 400
+
+
+HTTP status 400error_code: "request_body_timeout"
+
+
 
 The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection.
 
-error code [settings_document_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_document_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_document_limit_exceeded"
+
+
 
 The organization has reached its limit of settings documents, counting unused ones. An owner can remove unused documents in claude.ai. Deleting a group's settings or clearing the default settings also frees a document, if nothing else uses it. None of these works once the organization has also reached its settings history limit.
 
-error code [settings_history_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_history_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_history_limit_exceeded"
+
+
 
 The organization has reached its settings history limit, a cap on stored versions of its settings documents. Nothing in the API or claude.ai lowers the count, so contact support. Creating or deleting group settings, creating or clearing the default settings, and reordering are refused. Changing the mode still works, unless it would copy the organization settings into a new default.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -54800,6 +54828,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -54906,7 +54938,7 @@ settings: map\[unknown\] or null
 
 
 
-The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
 
 
@@ -54924,11 +54956,19 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_feature_unsupported](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_cmek_feature_unsupported)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_feature_unsupported"
+
+
 
 This stored settings document currently cannot be read or replaced. Contact support, or, if you no longer need these settings, delete the group's settings or clear the default.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
@@ -55237,6 +55277,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -55327,7 +55371,7 @@ settings: map\[unknown\] or null
 
 
 
-The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB as the server stores it, which can be larger than the request body.
+The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes.
 
 ##### Returns
 
@@ -55351,7 +55395,7 @@ settings: map\[unknown\] or null
 
 
 
-The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
 
 
@@ -55369,27 +55413,51 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_feature_unsupported](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_cmek_feature_unsupported)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_feature_unsupported"
+
+
 
 This stored settings document currently cannot be read or replaced. Contact support, or, if you no longer need these settings, delete the group's settings or clear the default.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [request_body_timeout](../Endpoints/platform-claude-com-http-beta.md#beta_request_body_timeout)HTTP status 400
+
+
+HTTP status 400error_code: "request_body_timeout"
+
+
 
 The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection.
 
-error code [settings_document_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_document_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_document_limit_exceeded"
+
+
 
 The organization has reached its limit of settings documents, counting unused ones. An owner can remove unused documents in claude.ai. Deleting a group's settings or clearing the default settings also frees a document, if nothing else uses it. None of these works once the organization has also reached its settings history limit.
 
-error code [settings_history_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_history_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_history_limit_exceeded"
+
+
 
 The organization has reached its settings history limit, a cap on stored versions of its settings documents. Nothing in the API or claude.ai lowers the count, so contact support. Creating or deleting group settings, creating or clearing the default settings, and reordering are refused. Changing the mode still works, unless it would copy the organization settings into a new default.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -55511,7 +55579,7 @@ settings: map\[unknown\] or null
 
 
 
-The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
 
 
@@ -55787,6 +55855,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -55901,19 +55973,35 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [settings_history_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_history_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_history_limit_exceeded"
+
+
 
 The organization has reached its settings history limit, a cap on stored versions of its settings documents. Nothing in the API or claude.ai lowers the count, so contact support. Creating or deleting group settings, creating or clearing the default settings, and reordering are refused. Changing the mode still works, unless it would copy the organization settings into a new default.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [rbac_group_managed_settings_not_found](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_rbac_group_managed_settings_not_found)HTTP status 404
+
+
+HTTP status 404error_code: "rbac_group_managed_settings_not_found"
+
+
 
 This RBAC Group has no Claude Code managed settings.
 
@@ -56232,6 +56320,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -56751,6 +56843,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -56849,15 +56945,27 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_feature_unsupported](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_cmek_feature_unsupported)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_feature_unsupported"
+
+
 
 This stored settings document currently cannot be read or replaced. Contact support, or, if you no longer need these settings, delete the group's settings or clear the default.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [rbac_group_managed_settings_not_found](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_rbac_group_managed_settings_not_found)HTTP status 404
+
+
+HTTP status 404error_code: "rbac_group_managed_settings_not_found"
+
+
 
 This RBAC Group has no Claude Code managed settings.
 
@@ -57188,6 +57296,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -57278,7 +57390,7 @@ settings: map\[unknown\]
 
 
 
-The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB as the server stores it, which can be larger than the request body.
+The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes.
 
 ##### Returns
 
@@ -57294,35 +57406,67 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_feature_unsupported](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_cmek_feature_unsupported)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_feature_unsupported"
+
+
 
 This stored settings document currently cannot be read or replaced. Contact support, or, if you no longer need these settings, delete the group's settings or clear the default.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [rbac_group_order_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_rbac_group_order_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "rbac_group_order_limit_exceeded"
+
+
 
 The RBAC Group order already has the most groups allowed. Delete another group's settings first.
 
-error code [request_body_timeout](../Endpoints/platform-claude-com-http-beta.md#beta_request_body_timeout)HTTP status 400
+
+
+HTTP status 400error_code: "request_body_timeout"
+
+
 
 The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection.
 
-error code [settings_document_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_document_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_document_limit_exceeded"
+
+
 
 The organization has reached its limit of settings documents, counting unused ones. An owner can remove unused documents in claude.ai. Deleting a group's settings or clearing the default settings also frees a document, if nothing else uses it. None of these works once the organization has also reached its settings history limit.
 
-error code [settings_history_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_history_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_history_limit_exceeded"
+
+
 
 The organization has reached its settings history limit, a cap on stored versions of its settings documents. Nothing in the API or claude.ai lowers the count, so contact support. Creating or deleting group settings, creating or clearing the default settings, and reordering are refused. Changing the mode still works, unless it would copy the organization settings into a new default.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [rbac_group_not_found](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups#beta_rbac_group_not_found)HTTP status 404
+
+
+HTTP status 404error_code: "rbac_group_not_found"
+
+
 
 The RBAC Group is not one of the organization's groups.
 
@@ -57668,7 +57812,7 @@ error_code: "settings_history_limit_exceeded"
 
 
 
-"cmek_feature_unsupported"⁠HTTP status 400
+HTTP status 400error_code: "cmek_feature_unsupported"
 
 
 
@@ -57686,7 +57830,7 @@ error_code: "cmek_feature_unsupported"
 
 
 
-"rbac_group_order_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "rbac_group_order_limit_exceeded"
 
 
 
@@ -57704,7 +57848,7 @@ error_code: "rbac_group_order_limit_exceeded"
 
 
 
-"settings_document_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "settings_document_limit_exceeded"
 
 
 
@@ -57722,7 +57866,7 @@ error_code: "settings_document_limit_exceeded"
 
 
 
-"settings_history_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "settings_history_limit_exceeded"
 
 
 
@@ -57740,7 +57884,7 @@ error_code: "settings_history_limit_exceeded"
 
 
 
-"rbac_group_managed_settings_not_found"⁠HTTP status 404
+HTTP status 404error_code: "rbac_group_managed_settings_not_found"
 
 
 
@@ -67332,6 +67476,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -67723,6 +67871,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -67853,7 +68005,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -68403,6 +68559,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -68495,6 +68655,28 @@ BetaCostReport object{ data, has_more, next_page }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+
+
+HTTP status 400error_code: "report_page_too_large"
+
+
+
+The requested page of the report has more usage than one page can hold. Send a lower `limit` and page through the rest.
+
+
+
+HTTP status 400error_code: "too_many_report_groups"
+
+
+
+A day in the report has usage in more groups than the report can return. The error message names the endpoint to use instead.
+
 Get Cost Report
 
 cURL
@@ -68532,7 +68714,7 @@ Response 200
           "service_tier": "standard",
           "speed": "standard",
           "token_type": "cache_creation.ephemeral_1h_input_tokens",
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"
@@ -68570,7 +68752,7 @@ Response 200
           "service_tier": "standard",
           "speed": "standard",
           "token_type": "cache_creation.ephemeral_1h_input_tokens",
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"
@@ -82912,6 +83094,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -83064,7 +83250,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -83096,7 +83286,7 @@ Response 200
   "display_name": "Production",
   "domain": "a1b2c3d4.tunnel.anthropic.com",
   "type": "tunnel",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```
 
@@ -83116,7 +83306,7 @@ Response 200
   "display_name": "Production",
   "domain": "a1b2c3d4.tunnel.anthropic.com",
   "type": "tunnel",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 
 ---
 
@@ -83410,6 +83600,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -83593,7 +83787,7 @@ Response 200
       "display_name": "Production",
       "domain": "a1b2c3d4.tunnel.anthropic.com",
       "type": "tunnel",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
@@ -83620,7 +83814,7 @@ Response 200
       "display_name": "Production",
       "domain": "a1b2c3d4.tunnel.anthropic.com",
       "type": "tunnel",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
@@ -84342,6 +84536,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -84462,7 +84660,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -84769,6 +84971,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -84901,7 +85107,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -85215,6 +85425,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -85371,7 +85585,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -85687,6 +85905,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -85855,7 +86077,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -86203,6 +86429,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -86689,6 +86919,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -100302,7 +100536,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -100392,7 +100630,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -100448,15 +100686,27 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [rbac_group_grants_owner_access](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access)HTTP status 400
+
+
+HTTP status 400error_code: "rbac_group_grants_owner_access"
+
+
 
 A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
 
-error code [rbac_group_owner_access_unconfirmed](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed)HTTP status 400
+
+
+HTTP status 400error_code: "rbac_group_owner_access_unconfirmed"
+
+
 
 The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -101794,7 +102044,7 @@ Response 200
   "data": [
     {
       "created_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
       "type": "rbac_group_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -101820,7 +102070,7 @@ Response 200
   "data": [
     {
       "created_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
       "type": "rbac_group_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -102009,13 +102259,13 @@ List members of an RBAC Group.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}/members
 
-Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Remove RBAC Group Member](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/members/remove)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### Models
 
@@ -102301,7 +102551,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -102421,7 +102671,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -102530,13 +102784,13 @@ Retrieve an RBAC Group by ID.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Delete RBAC Group](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/delete)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 ##### Models
 
@@ -102652,7 +102906,7 @@ error_code: "rbac_group_not_found"
 
 
 
-"rbac_group_not_found"⁠HTTP status 404
+HTTP status 404error_code: "rbac_group_not_found"
 
 
 
@@ -102680,13 +102934,13 @@ List members of an RBAC Group.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}/members
 
-Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Remove RBAC Group Member](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/members/remove)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ---
 
@@ -102866,11 +103120,19 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+
+HTTP status 400error_code: "organization_type_not_supported"
+
+
 
 The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
 
-error code [parent_organization_required](https://platform.claude.com/docs/en/api/http/$shared#parent_organization_required)HTTP status 400
+
+
+HTTP status 400error_code: "parent_organization_required"
+
+
 
 The endpoint serves only organizations that belong to a parent organization, and this organization belongs to none.
 
@@ -103199,15 +103461,27 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+
+HTTP status 400error_code: "organization_type_not_supported"
+
+
 
 The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
 
-error code [parent_organization_required](https://platform.claude.com/docs/en/api/http/$shared#parent_organization_required)HTTP status 400
+
+
+HTTP status 400error_code: "parent_organization_required"
+
+
 
 The endpoint serves only organizations that belong to a parent organization, and this organization belongs to none.
 
-error code [rbac_role_not_found](https://platform.claude.com/docs/en/api/http/organization#rbac_role_not_found)HTTP status 404
+
+
+HTTP status 404error_code: "rbac_role_not_found"
+
+
 
 No RBAC Role with this ID was found.
 
@@ -103497,15 +103771,27 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+
+HTTP status 400error_code: "organization_type_not_supported"
+
+
 
 The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
 
-error code [parent_organization_required](https://platform.claude.com/docs/en/api/http/$shared#parent_organization_required)HTTP status 400
+
+
+HTTP status 400error_code: "parent_organization_required"
+
+
 
 The endpoint serves only organizations that belong to a parent organization, and this organization belongs to none.
 
-error code [rbac_role_not_found](https://platform.claude.com/docs/en/api/http/organization#rbac_role_not_found)HTTP status 404
+
+
+HTTP status 404error_code: "rbac_role_not_found"
+
+
 
 No RBAC Role with this ID was found.
 
@@ -108220,11 +108506,19 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [spend_limits_admin_api_writes_not_enabled](https://platform.claude.com/docs/en/api/http/beta/organization/spend_limits#beta_spend_limits_admin_api_writes_not_enabled)HTTP status 403
+
+
+HTTP status 403error_code: "spend_limits_admin_api_writes_not_enabled"
+
+
 
 The organization cannot retrieve, set or delete spend limits with an Admin API credential.
 
@@ -109073,7 +109367,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -109303,7 +109601,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -111584,7 +111886,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [spend_limits_admin_api_writes_not_enabled](https://platform.claude.com/docs/en/api/http/beta/organization/spend_limits#beta_spend_limits_admin_api_writes_not_enabled)HTTP status 403
+
+
+HTTP status 403error_code: "spend_limits_admin_api_writes_not_enabled"
+
+
 
 The organization cannot retrieve, set or delete spend limits with an Admin API credential.
 
@@ -112500,7 +112806,7 @@ id: string
 
 
 
-"spend_limits_admin_api_writes_not_enabled"⁠HTTP status 403
+HTTP status 403error_code: "spend_limits_admin_api_writes_not_enabled"
 
 
 
@@ -118061,7 +118367,7 @@ Response 200
   "data": [
     {
       "actor": {
-        "email_address": "user@emaildomain.com",
+        "email_address": "user@example.com",
         "type": "user_actor"
       },
       "core_metrics": {
@@ -118147,7 +118453,7 @@ Response 200
   "data": [
     {
       "actor": {
-        "email_address": "user@emaildomain.com",
+        "email_address": "user@example.com",
         "type": "user_actor"
       },
       "core_metrics": {
@@ -118694,6 +119000,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -118814,7 +119124,7 @@ Response 200
       "results": [
         {
           "account_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-          "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+          "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
           "cache_creation": {
             "ephemeral_1h_input_tokens": 0,
             "ephemeral_5m_input_tokens": 0
@@ -118831,7 +119141,7 @@ Response 200
           "service_tier": "standard",
           "speed": "standard",
           "uncached_input_tokens": 1500,
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"
@@ -118860,7 +119170,7 @@ Response 200
       "results": [
         {
           "account_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-          "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+          "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
           "cache_creation": {
             "ephemeral_1h_input_tokens": 0,
             "ephemeral_5m_input_tokens": 0
@@ -118877,7 +119187,7 @@ Response 200
           "service_tier": "standard",
           "speed": "standard",
           "uncached_input_tokens": 1500,
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"
@@ -175495,7 +175805,7 @@ Read more about versioning and our version history [here](../Endpoints/versionin
 
 
 
-data: array of [BetaAnalyticsSkillActivity](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_skill_activity) { attributed_list_price, chat_metrics, claude_code_metrics, 15 more }
+data: array of [BetaAnalyticsSkillActivity](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_skill_activity) { attributed_list_price, chat_metrics, claude_code_metrics, 16 more }
 
 
 
@@ -175584,6 +175894,12 @@ office_metrics: [BetaAnalyticsSkillOfficeMetrics](platform-claude-com-http-beta-
 
 
 Office Agent activity metrics for a single skill on a given day, broken out by Office product.
+
+plugin_id: string or null
+
+
+
+ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
 
 
 
@@ -175738,6 +176054,7 @@ Response 200
           "distinct_session_skill_used_count": 0
         }
       },
+      "plugin_id": "plugin_id",
       "share_status": "organization",
       "skill_display_name": "skill_display_name",
       "skill_name": "skill_name",
@@ -175802,6 +176119,7 @@ Response 200
           "distinct_session_skill_used_count": 0
         }
       },
+      "plugin_id": "plugin_id",
       "share_status": "organization",
       "skill_display_name": "skill_display_name",
       "skill_name": "skill_name",
@@ -183754,6 +184072,36 @@ Per-project activity data for a given day.
 
 
 
+BetaAnalyticsProjectCreatorActor object{ type: "user_actor", email_address, user_id }
+
+
+
+The user who created the project, identified by user ID and email address.
+
+
+
+type: "user_actor"
+
+
+
+Actor type. Always `user_actor`.
+
+defaultuser_actor
+
+email_address: string
+
+
+
+Email address of the user
+
+user_id: string
+
+
+
+Tagged user identifier (e.g. `user_...`)
+
+
+
 BetaAnalyticsProjectGroupBy = "rbac_group_id" or "user_id"
 
 
@@ -183906,6 +184254,48 @@ One of the following:
 
 
 
+BetaAnalyticsSessionProjectActivity object{ attributed_list_price, created_at, created_by, 12 more }
+
+
+
+Per-project activity data for a given day, for projects in the new projects experience.
+
+
+
+BetaAnalyticsSessionProjectGroupBy = "rbac_group_id" or "user_id"
+
+
+
+A dimension to group project activity by.
+
+One of the following:
+
+"rbac_group_id"
+
+
+
+"user_id"
+
+
+
+
+
+BetaAnalyticsSessionProjectStatus = "active" or "archived"
+
+
+
+One of the following:
+
+"active"
+
+
+
+"archived"
+
+
+
+
+
 BetaAnalyticsSingleDayActivitySummary object{ assigned_seat_count, cowork_daily_active_user_count, cowork_monthly_active_user_count, 32 more }
 
 
@@ -183914,7 +184304,7 @@ Per-day entry in the /summaries response.
 
 
 
-BetaAnalyticsSkillActivity object{ attributed_list_price, chat_metrics, claude_code_metrics, 15 more }
+BetaAnalyticsSkillActivity object{ attributed_list_price, chat_metrics, claude_code_metrics, 16 more }
 
 
 
@@ -184371,6 +184761,14 @@ Get per-user activity for a given day, with cursor-based pagination.
 ##### [Get Chat Project Usage](http-beta-organization-analytics-apps-chat-projects-list.md)
 
 GET/v1/organizations/analytics/apps/chat/projects
+
+Get per-project activity for a given day, with cursor-based pagination.
+
+#### Analytics[Projects](https://platform.claude.com/docs/en/api/http/beta/organization/analytics/projects)
+
+##### [Get Project Usage](https://platform.claude.com/docs/en/api/http/beta/organization/analytics/projects/list)
+
+GET/v1/organizations/analytics/projects
 
 Get per-project activity for a given day, with cursor-based pagination.
 
@@ -185010,7 +185408,7 @@ error_code: "authorization_check_unavailable"
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
@@ -193812,7 +194210,7 @@ One of the following:
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 

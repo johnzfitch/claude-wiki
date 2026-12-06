@@ -2,7 +2,7 @@
 title: "Analytics - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:36:49Z"
+fetched_at: "2026-12-06T06:32:16Z"
 tags: ["api"]
 ---
 
@@ -623,7 +623,7 @@ Per-day entry in the /summaries response.
 
 
 
-AnalyticsSkillActivity object{ attributed_list_price, chat_metrics, claude_code_metrics, 15 more }
+AnalyticsSkillActivity object{ attributed_list_price, chat_metrics, claude_code_metrics, 16 more }
 
 
 

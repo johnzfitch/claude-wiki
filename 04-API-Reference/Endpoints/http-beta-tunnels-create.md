@@ -2,7 +2,7 @@
 title: "Create Tunnel - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/tunnels/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:34:55Z"
+fetched_at: "2026-12-06T06:30:11Z"
 tags: ["api"]
 ---
 
@@ -248,6 +248,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -420,7 +424,9 @@ curl https://api.anthropic.com/v1/tunnels \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-06-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
-    -d '{}'
+    -d '{
+          "display_name": "Internal MCP servers"
+        }'
 ```
 
 Response 200

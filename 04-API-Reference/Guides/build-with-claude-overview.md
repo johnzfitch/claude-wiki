@@ -2,7 +2,7 @@
 title: "Features overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/overview"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:35:25Z"
+fetched_at: "2026-12-06T06:31:58Z"
 tags: ["agents", "api"]
 ---
 
@@ -46,7 +46,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Part of Classifier refusals: [Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback) | The API retries a refused request on a fallback model within the same call and returns one response. |
 | [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) | Gives Claude screenshot, mouse, and keyboard control of a desktop environment. |
 | [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md) | Tools you define with a name, description and input schema. Claude asks to call them; your code runs them and returns the result. |
-| [Data residency](../Other/manage-claude-data-residency.md) | Controls for where model inference runs (inference geo) and where data is stored at rest (workspace geo). |
+| [Data residency](build-with-claude-data-residency.md) | Controls for where model inference runs (inference geo) and where data is stored at rest (workspace geo). |
 | [Effort](build-with-claude-effort.md) | A setting that controls how many tokens Claude spends on a response, trading thoroughness for token efficiency. |
 | Part of Effort: [Per-message effort](build-with-claude-effort-per-message.md) | Changing the effort level for later turns of a conversation with a per-message `output_config`, which keeps the prompt cache. |
 | [Fast mode](build-with-claude-fast-mode.md) | Up to 2.5 times more output tokens per second from supported models, at premium pricing. |
@@ -88,7 +88,9 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | [Vision (images)](build-with-claude-vision.md) | Claude can read and analyze images that you send to it. |
 | [Web domain restrictions](../Other/managed-agents-tools-web-restrictions.md) | Lists of allowed or blocked domains that control which sites the web search and web fetch tools can reach. |
 | [Web fetch tool](../Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md) | A server tool that lets Claude get the full content of web pages and PDF documents at given URLs. |
+| Part of Web fetch tool: [Dynamic filtering](../Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#dynamic-filtering) | Claude writes and runs code that filters fetched content before it reaches the context window. |
 | [Web search tool](../Agents-Tools/agents-and-tools-tool-use-web-search-tool.md) | A server tool that lets Claude search the web for current information. |
+| Part of Web search tool: [Dynamic filtering](../Agents-Tools/agents-and-tools-tool-use-web-search-tool.md#dynamic-filtering) | Claude writes and runs code that filters search results before they reach the context window. |
 
 ## Messages API features
 

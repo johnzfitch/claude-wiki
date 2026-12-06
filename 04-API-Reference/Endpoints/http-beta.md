@@ -2,7 +2,7 @@
 title: "Beta - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:34:16Z"
+fetched_at: "2026-12-06T06:31:21Z"
 tags: ["api"]
 ---
 
@@ -24,7 +24,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 56 more
+AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 57 more
 
 
 
@@ -112,6 +112,16 @@ A human-readable explanation of the error. Its wording can change, so don't matc
 
 defaultBilling error
 
+
+
+BetaCMEKNotApprovedErrorDetails object{ error_code }
+
+
+
+error_code: "cmek_not_approved"
+
+
+
 BetaCurrency = "USD"
 
 
@@ -152,6 +162,26 @@ request_id: string or null
 
 
 
+BetaExternalKeyNotFoundErrorDetails object{ error_code }
+
+
+
+error_code: "external_key_not_found"
+
+
+
+
+
+BetaExternalKeyProviderMismatchErrorDetails object{ error_code }
+
+
+
+error_code: "external_key_provider_mismatch"
+
+
+
+
+
 BetaGatewayTimeoutErrorObject object{ type: "timeout_error", message }
 
 
@@ -175,6 +205,26 @@ message: string
 A human-readable explanation of the error. Its wording can change, so don't match on it.
 
 defaultRequest timeout
+
+
+
+BetaGCPProjectControlledByAnotherOrganizationErrorDetails object{ error_code }
+
+
+
+error_code: "gcp_project_controlled_by_another_organization"
+
+
+
+
+
+BetaGCPProjectNotVerifiedErrorDetails object{ error_code }
+
+
+
+error_code: "gcp_project_not_verified"
+
+
 
 
 
@@ -217,6 +267,8 @@ amount: string
 
 
 Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is \$25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
+
+maxLength19
 
 pattern^(0\|\[1-9\]\d\*)\$
 
@@ -342,11 +394,41 @@ defaultRate limited
 
 
 
+BetaRegionNotSupportedErrorDetails object{ error_code }
+
+
+
+error_code: "region_not_supported"
+
+
+
+
+
 BetaRequestBodyTimeoutErrorDetails object{ error_code }
 
 
 
 error_code: "request_body_timeout"
+
+
+
+
+
+BetaStorageInUseErrorDetails object{ error_code }
+
+
+
+error_code: "storage_in_use"
+
+
+
+
+
+BetaStorageNotApprovedErrorDetails object{ error_code }
+
+
+
+error_code: "storage_not_approved"
 
 
 
@@ -364,7 +446,79 @@ error_code: "unsupported_charset"
 
 
 
-"organization_not_enrolled_in_beta"⁠HTTP status 400
+HTTP status 400error_code: "cmek_not_approved"
+
+
+
+Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+
+
+details: [BetaCMEKNotApprovedErrorDetails](platform-claude-com-http-beta.md#beta_cmek_not_approved_error_details) { error_code }
+
+
+
+error_code: "cmek_not_approved"
+
+
+
+
+
+HTTP status 400error_code: "external_key_not_found"
+
+
+
+The organization has no active External Key with this ID. The message names the field.
+
+
+
+details: [BetaExternalKeyNotFoundErrorDetails](platform-claude-com-http-beta.md#beta_external_key_not_found_error_details) { error_code }
+
+
+
+error_code: "external_key_not_found"
+
+
+
+
+
+HTTP status 400error_code: "external_key_provider_mismatch"
+
+
+
+The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
+
+
+
+details: [BetaExternalKeyProviderMismatchErrorDetails](platform-claude-com-http-beta.md#beta_external_key_provider_mismatch_error_details) { error_code }
+
+
+
+error_code: "external_key_provider_mismatch"
+
+
+
+
+
+HTTP status 400error_code: "gcp_project_not_verified"
+
+
+
+The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+
+
+details: [BetaGCPProjectNotVerifiedErrorDetails](platform-claude-com-http-beta.md#beta_gcp_project_not_verified_error_details) { error_code }
+
+
+
+error_code: "gcp_project_not_verified"
+
+
+
+
+
+HTTP status 400error_code: "organization_not_enrolled_in_beta"
 
 
 
@@ -382,7 +536,25 @@ error_code: "organization_not_enrolled_in_beta"
 
 
 
-"request_body_timeout"⁠HTTP status 400
+HTTP status 400error_code: "region_not_supported"
+
+
+
+The request names a region code that the control does not take from this organization. The message names the field.
+
+
+
+details: [BetaRegionNotSupportedErrorDetails](platform-claude-com-http-beta.md#beta_region_not_supported_error_details) { error_code }
+
+
+
+error_code: "region_not_supported"
+
+
+
+
+
+HTTP status 400error_code: "request_body_timeout"
 
 
 
@@ -400,7 +572,25 @@ error_code: "request_body_timeout"
 
 
 
-"unsupported_charset"⁠HTTP status 400
+HTTP status 400error_code: "storage_not_approved"
+
+
+
+Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+
+
+details: [BetaStorageNotApprovedErrorDetails](platform-claude-com-http-beta.md#beta_storage_not_approved_error_details) { error_code }
+
+
+
+error_code: "storage_not_approved"
+
+
+
+
+
+HTTP status 400error_code: "unsupported_charset"
 
 
 
@@ -413,6 +603,42 @@ details: [BetaUnsupportedCharsetErrorDetails](platform-claude-com-http-beta.md#b
 
 
 error_code: "unsupported_charset"
+
+
+
+
+
+HTTP status 409error_code: "gcp_project_controlled_by_another_organization"
+
+
+
+Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
+
+
+
+details: [BetaGCPProjectControlledByAnotherOrganizationErrorDetails](platform-claude-com-http-beta.md#beta_gcp_project_controlled_by_another_organization_error_details) { error_code }
+
+
+
+error_code: "gcp_project_controlled_by_another_organization"
+
+
+
+
+
+HTTP status 409error_code: "storage_in_use"
+
+
+
+The bucket is already in use, or was in use recently. Name a different bucket.
+
+
+
+details: [BetaStorageInUseErrorDetails](platform-claude-com-http-beta.md#beta_storage_in_use_error_details) { error_code }
+
+
+
+error_code: "storage_in_use"
 
 
 
@@ -1080,6 +1306,24 @@ Create a link that sends the profile's end customer to the Verification Portal f
 
 Create a link that sends the profile's end customer to the Verification Portal.
 
+#### BetaUser ProfilesProvidersGoogle[Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls)
+
+##### [Get Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/retrieve)
+
+GET/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+##### [Update Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/update)
+
+POST/v1/user_profiles/{user_profile_id}/providers/google/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
 #### Beta[Dreams](https://platform.claude.com/docs/en/api/http/beta/dreams)
 
 ##### [Create a Dream](https://platform.claude.com/docs/en/api/http/beta/dreams/create)
@@ -1206,6 +1450,42 @@ The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tun
 
 The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration window.
 
+#### BetaComplianceReview[Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases)
+
+##### [List Review Cases](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/list)
+
+GET/v1/compliance/review/cases
+
+List the review cases of every organization that the API key can reach, newest first by default. Both open and closed cases are returned unless `status` is set.
+
+##### [Get Review Case](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/retrieve)
+
+GET/v1/compliance/review/cases/{case_id}
+
+Read one review case.
+
+##### [Respond to Review Case](https://platform.claude.com/docs/en/api/http/beta/compliance/review/cases/respond)
+
+POST/v1/compliance/review/cases/{case_id}/respond
+
+Send your conclusion on a review case. A response closes the case, and a closed case can't be reopened.
+
+#### BetaComplianceReview[Notices](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices)
+
+##### [List Review Notices](https://platform.claude.com/docs/en/api/http/beta/compliance/review/notices/list)
+
+GET/v1/compliance/review/notices
+
+List Anthropic's notices to the organizations that the API key can reach, newest first by default. A notice is returned only if the API key can read every case in its `case_ids`.
+
+#### BetaComplianceReview[Items](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items)
+
+##### [Get Review Item](https://platform.claude.com/docs/en/api/http/beta/compliance/review/items/retrieve)
+
+GET/v1/compliance/review/items/{item_id}
+
+Read one message that Anthropic flagged for your organization to review, with its request and response.
+
 #### Beta[Organization](../Admin/platform-claude-com-http-beta-organization.md)
 
 ##### [Get Current Organization](../Admin/http-beta-organization-retrieve.md)
@@ -1224,7 +1504,7 @@ Retrieve information about the organization associated with the authenticated AP
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
@@ -1479,6 +1759,24 @@ Delete External Storage. Storage that is pending configuration, available, or ac
 Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](beta-headers.md).
 
 Verify pending External Storage and make it available. Storage that is already available, active or draining comes back unchanged, without any check.
+
+#### BetaOrganizationProvidersGoogleProjects[Data Controls](https://platform.claude.com/docs/en/api/http/beta/organization/providers/google/projects/data_controls)
+
+##### [Get Google-Managed Project Data Controls](https://platform.claude.com/docs/en/api/http/beta/organization/providers/google/projects/data_controls/retrieve)
+
+GET/v1/organizations/providers/google/projects/{project_number}/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Get a Google Cloud project's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+##### [Update Google-Managed Project Data Controls](https://platform.claude.com/docs/en/api/http/beta/organization/providers/google/projects/data_controls/update)
+
+POST/v1/organizations/providers/google/projects/{project_number}/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](beta-headers.md).
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
 
 #### BetaOrganization[Users](https://platform.claude.com/docs/en/api/http/beta/organization/users)
 
@@ -1766,6 +2064,14 @@ Get per-user activity for a given day, with cursor-based pagination.
 
 Get per-project activity for a given day, with cursor-based pagination.
 
+#### BetaOrganizationAnalytics[Projects](https://platform.claude.com/docs/en/api/http/beta/organization/analytics/projects)
+
+##### [Get Project Usage](https://platform.claude.com/docs/en/api/http/beta/organization/analytics/projects/list)
+
+GET/v1/organizations/analytics/projects
+
+Get per-project activity for a given day, with cursor-based pagination.
+
 #### BetaOrganizationAnalytics[Connectors](../Admin/http-beta-organization-analytics-connectors.md)
 
 ##### [Get Connector Usage](../Admin/platform-claude-com-http-beta-organization-analytics-connectors-list.md)
@@ -1936,13 +2242,13 @@ Retrieve an RBAC Group by ID.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Delete RBAC Group](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/delete)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 #### BetaOrganizationRBAC Groups[Members](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/members)
 
@@ -1956,13 +2262,13 @@ List members of an RBAC Group.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}/members
 
-Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Remove RBAC Group Member](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/members/remove)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 #### BetaOrganization[RBAC Roles](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_roles)
 

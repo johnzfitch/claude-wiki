@@ -2,7 +2,7 @@
 title: "Agents - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/agents"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:45Z"
+fetched_at: "2026-12-06T06:29:41Z"
 tags: ["agents", "api"]
 ---
 
@@ -885,7 +885,7 @@ Configuration for tools from an MCP server defined in `mcp_servers`.
 
 
 
-BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 15 more or string
+BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 13 more or string
 
 
 

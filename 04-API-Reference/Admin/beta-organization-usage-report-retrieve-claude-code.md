@@ -2,7 +2,7 @@
 title: "Get Claude Code Usage Report - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/usage_report/retrieve_claude_code"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:36:19Z"
+fetched_at: "2026-12-06T06:31:55Z"
 tags: ["api", "claude-code"]
 ---
 
@@ -106,7 +106,7 @@ Response 200
   "data": [
     {
       "actor": {
-        "email_address": "user@emaildomain.com",
+        "email_address": "user@example.com",
         "type": "user_actor"
       },
       "core_metrics": {
@@ -192,7 +192,7 @@ Response 200
   "data": [
     {
       "actor": {
-        "email_address": "user@emaildomain.com",
+        "email_address": "user@example.com",
         "type": "user_actor"
       },
       "core_metrics": {

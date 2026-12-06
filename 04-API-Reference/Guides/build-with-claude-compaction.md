@@ -2,7 +2,7 @@
 title: "Compaction overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:35:57Z"
+fetched_at: "2026-12-06T06:32:27Z"
 tags: ["api"]
 ---
 
@@ -54,6 +54,7 @@ Find these topics on other pages:
 - When no summary comes back: see [Handle a missing summary or an error](build-with-claude-compaction-on-demand.md#when-no-summary-comes-back) on Compaction on demand.
 - How it fits with the rest of the API: see [Limits and interactions with other features](build-with-claude-compaction-on-demand.md#how-it-fits-with-the-rest-of-the-api) on Compaction on demand.
 - Understanding usage: see [Count compaction usage](build-with-claude-compaction-on-demand.md#understanding-usage) for on-demand compaction, or [Understanding usage](build-with-claude-compaction-threshold.md#understanding-usage) for threshold compaction.
+- Message threads: see [Message threads](build-with-claude-compaction-threshold.md#message-threads) on Compaction at a token threshold. Compaction on demand is not available with threads.
 - Compatibility: each kind has its own beta header, so each page has its own section: [API support for on-demand compaction](build-with-claude-compaction-on-demand.md#availability-feature-support) and [API support for threshold compaction](build-with-claude-compaction-threshold.md#availability-feature-support).
 
 Threshold compaction has its own page: [Compaction at a token threshold](build-with-claude-compaction-threshold.md).

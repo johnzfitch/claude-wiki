@@ -2,7 +2,7 @@
 title: "Get Messages Usage Report - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/usage_report/retrieve_messages"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:17Z"
+fetched_at: "2026-12-06T06:31:27Z"
 tags: ["api"]
 ---
 
@@ -477,6 +477,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -597,7 +601,7 @@ Response 200
       "results": [
         {
           "account_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-          "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+          "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
           "cache_creation": {
             "ephemeral_1h_input_tokens": 0,
             "ephemeral_5m_input_tokens": 0
@@ -614,7 +618,7 @@ Response 200
           "service_tier": "standard",
           "speed": "standard",
           "uncached_input_tokens": 1500,
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"
@@ -643,7 +647,7 @@ Response 200
       "results": [
         {
           "account_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-          "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+          "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
           "cache_creation": {
             "ephemeral_1h_input_tokens": 0,
             "ephemeral_5m_input_tokens": 0
@@ -660,7 +664,7 @@ Response 200
           "service_tier": "standard",
           "speed": "standard",
           "uncached_input_tokens": 1500,
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"

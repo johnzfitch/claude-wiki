@@ -47,7 +47,7 @@ Claude Code provides analytics dashboards to help organizations understand devel
 | Plan | Dashboard URL | Includes | Read more |
 |----|----|----|----|
 | Claude for Teams / Enterprise | [claude.ai/analytics/claude-code](https://claude.ai/analytics/claude-code) | Usage metrics, contribution metrics with GitHub integration, leaderboard, data export | [Details](#access-analytics-for-team-and-enterprise) |
-| API (Claude Console) | [platform.claude.com/claude-code](../04-API-Reference/Other/platform-claude-com-playground.md) | Usage metrics, spend tracking, team insights | [Details](#access-analytics-for-api-customers) |
+| API (Claude Console) | [platform.claude.com/claude-code](../04-API-Reference/Other/playground.md) | Usage metrics, spend tracking, team insights | [Details](#access-analytics-for-api-customers) |
 
 Code Review has its own dashboard. For review activity and spend, see [View usage](../02-Claude-Code-CLI/code-review-costs.md#view-usage).
 
@@ -199,7 +199,7 @@ On the Enterprise plan, the [Claude Enterprise Analytics API](../04-API-Referenc
 
 ## [](#access-analytics-for-api-customers)Access analytics for API customers
 
-API customers using the Claude Console can access analytics at [platform.claude.com/claude-code](../04-API-Reference/Other/platform-claude-com-playground.md). You need the UsageView permission to access the dashboard. The Developer, Billing, Admin, Owner, and Primary Owner roles have this permission. To pull daily per-user metrics programmatically, use the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) with an Admin API key.
+API customers using the Claude Console can access analytics at [platform.claude.com/claude-code](../04-API-Reference/Other/playground.md). You need the UsageView permission to access the dashboard. The Developer, Billing, Admin, Owner, and Primary Owner roles have this permission. To pull daily per-user metrics programmatically, use the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) with an Admin API key.
 
 Contribution metrics with GitHub integration are not currently available for API customers. The Console dashboard shows usage and spend metrics only.
 

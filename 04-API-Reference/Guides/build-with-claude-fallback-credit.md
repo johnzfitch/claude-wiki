@@ -2,7 +2,7 @@
 title: "Fallback credit - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/fallback-credit"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:35:25Z"
+fetched_at: "2026-12-06T06:31:57Z"
 tags: ["api"]
 ---
 
@@ -345,8 +345,10 @@ Amazon Bedrock
 Status  
 Beta
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Beta headers  
 Requires either

@@ -2,7 +2,7 @@
 title: "Update Session - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:52Z"
+fetched_at: "2026-12-06T06:30:53Z"
 tags: ["api"]
 ---
 
@@ -252,6 +252,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -383,6 +387,8 @@ amount: string
 
 
 Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is \$25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
+
+maxLength19
 
 pattern^(0\|\[1-9\]\d\*)\$
 

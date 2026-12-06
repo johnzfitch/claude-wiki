@@ -409,7 +409,7 @@ Choose how your services authenticate to the Claude API.
 
 Track token usage and costs for your organization.
 
-[Data residency](manage-claude-data-residency.md)
+[Data residency](../Guides/build-with-claude-data-residency.md)
 
 Manage where model inference runs and where data is stored.
 

@@ -2,7 +2,7 @@
 title: "Delete RBAC Group - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/delete"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:36:13Z"
+fetched_at: "2026-12-06T06:31:49Z"
 tags: ["api"]
 ---
 
@@ -25,7 +25,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -81,15 +81,27 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [rbac_group_grants_owner_access](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access)HTTP status 400
+
+
+HTTP status 400error_code: "rbac_group_grants_owner_access"
+
+
 
 A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
 
-error code [rbac_group_owner_access_unconfirmed](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed)HTTP status 400
+
+
+HTTP status 400error_code: "rbac_group_owner_access_unconfirmed"
+
+
 
 The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 

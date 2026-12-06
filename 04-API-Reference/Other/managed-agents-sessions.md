@@ -2,7 +2,7 @@
 title: "Start a session - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/sessions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:49Z"
+fetched_at: "2026-12-06T06:30:48Z"
 tags: ["api", "authentication", "mcp"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -228,7 +229,7 @@ print(f"System: {override_session.agent.system}")
 
 #### Pin the inference geo for a session
 
-Because a `model` override replaces the agent’s `model` object in full, it also sets or clears the model’s [inference geo](manage-claude-data-residency.md) pin for the session. An override that includes `inference_geo` pins the geography that serves the session’s model requests. An override that omits it clears the agent’s pin, so the session follows the workspace’s `default_inference_geo`. The overridden value is validated against the workspace’s `allowed_inference_geos` when the session is created.
+Because a `model` override replaces the agent’s `model` object in full, it also sets or clears the model’s [inference geo](../Guides/build-with-claude-data-residency.md) pin for the session. An override that includes `inference_geo` pins the geography that serves the session’s model requests. An override that omits it clears the agent’s pin, so the session follows the workspace’s `default_inference_geo`. The overridden value is validated against the workspace’s `allowed_inference_geos` when the session is created.
 
 The following example starts a session from an agent whose model has no geo pin, and pins the session’s model requests to US inference by including `inference_geo` in the `model` override. The response echoes the value in `agent.model`:
 

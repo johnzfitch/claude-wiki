@@ -2,7 +2,7 @@
 title: "Claude legal solutions | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/legal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:19:44Z"
+fetched_at: "2026-12-06T06:30:18Z"
 tags: ["case-studies"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Use the Claude widget on Android | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10534883-using-the-claude-widget-on-android"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-05T06:20:08Z"
+fetched_at: "2026-12-06T06:31:50Z"
 tags: ["desktop"]
 ---
 

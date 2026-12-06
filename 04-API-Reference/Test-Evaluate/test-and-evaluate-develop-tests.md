@@ -2,7 +2,7 @@
 title: "Define success criteria and build evaluations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-11-28T06:35:57Z"
+fetched_at: "2026-12-06T06:32:29Z"
 tags: ["api", "evaluation"]
 ---
 
@@ -268,7 +268,8 @@ def evaluate_cosine_similarity(outputs):
 
     norms = np.linalg.norm(embeddings, axis=1)
     cosine_similarities = np.dot(embeddings, embeddings.T) / np.outer(norms, norms)
-    return np.mean(cosine_similarities)
+    distinct_pairs = np.triu_indices(len(outputs), k=1)
+    return np.mean(cosine_similarities[distinct_pairs])
 
 
 for faq in faq_variations:

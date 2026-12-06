@@ -2,7 +2,7 @@
 title: "List Tunnels - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/tunnels/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:56Z"
+fetched_at: "2026-12-06T06:30:57Z"
 tags: ["api"]
 ---
 
@@ -269,6 +269,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 

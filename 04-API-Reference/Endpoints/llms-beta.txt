@@ -257,6 +257,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -757,6 +761,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -865,7 +873,7 @@ One of the following:
 
 
 
-BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 15 more or string
+BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 13 more or string
 
 
 
@@ -1214,7 +1222,11 @@ curl https://api.anthropic.com/v1/agents \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "model": "claude-opus-5-5",
+          "model": {
+            "id": "claude-opus-5-5",
+            "effort": "high",
+            "speed": "standard"
+          },
           "name": "My First Agent",
           "description": "A general-purpose starter agent.",
           "metadata": {
@@ -1667,6 +1679,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -2466,6 +2482,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -2973,6 +2993,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -3177,7 +3201,7 @@ One of the following:
 
 
 
-BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 15 more or string
+BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 13 more or string
 
 
 
@@ -3850,6 +3874,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -5297,7 +5325,7 @@ Configuration for tools from an MCP server defined in `mcp_servers`.
 
 
 
-BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 15 more or string
+BetaManagedAgentsModel = "claude-fable-5-2" or "claude-haiku-5-5" or "claude-sonnet-5-5" or 13 more or string
 
 
 
@@ -10674,6 +10702,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -11513,6 +11545,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -12379,6 +12415,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -12858,6 +12898,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -13113,6 +13157,8 @@ amount: string
 
 
 Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is \$25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
+
+maxLength19
 
 pattern^(0\|\[1-9\]\d\*)\$
 
@@ -14663,6 +14709,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -15147,6 +15197,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -15636,6 +15690,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -16065,6 +16123,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -16555,6 +16617,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -16726,6 +16792,8 @@ amount: string
 
 
 Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is \$25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
+
+maxLength19
 
 pattern^(0\|\[1-9\]\d\*)\$
 
@@ -18057,6 +18125,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -18536,6 +18608,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -19004,6 +19080,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -19774,6 +19854,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -20631,6 +20715,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -21660,6 +21748,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -21770,11 +21862,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -22126,6 +22226,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -22326,15 +22430,27 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
-error code [environment_create_disabled](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_create_disabled)HTTP status 403
+
+
+HTTP status 403error_code: "environment_create_disabled"
+
+
 
 Anthropic has turned off creating environments for this organization. Existing environments still work.
 
@@ -22712,6 +22828,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -22838,11 +22958,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -23162,6 +23290,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -23388,11 +23520,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -23760,6 +23900,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -23870,11 +24014,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -24231,6 +24383,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -24431,23 +24587,43 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [environment_archived](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_archived)HTTP status 400
+
+
+HTTP status 400error_code: "environment_archived"
+
+
 
 The environment is archived, so it cannot be updated.
 
-error code [invalid_config_type_change](https://platform.claude.com/docs/en/api/http/beta/environments#beta_invalid_config_type_change)HTTP status 400
+
+
+HTTP status 400error_code: "invalid_config_type_change"
+
+
 
 `config.type` differs from the environment's stored type, which cannot change after creation.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
-error code [environment_update_disabled](https://platform.claude.com/docs/en/api/http/beta/environments#beta_environment_update_disabled)HTTP status 403
+
+
+HTTP status 403error_code: "environment_update_disabled"
+
+
 
 Anthropic has turned off updating environments for this organization. Existing environments still work as they are.
 
@@ -24812,6 +24988,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -25257,6 +25437,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -25415,7 +25599,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [heartbeat_precondition_failed](https://platform.claude.com/docs/en/api/http/beta/environments/work#beta_heartbeat_precondition_failed)HTTP status 412
+
+
+HTTP status 412error_code: "heartbeat_precondition_failed"
+
+
 
 `expected_last_heartbeat` does not match the stored heartbeat, so another worker may hold the lease.
 
@@ -25734,6 +25922,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -26187,6 +26379,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -26620,6 +26816,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -26732,11 +26932,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -27065,6 +27273,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -27213,11 +27425,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -27519,6 +27739,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -27643,11 +27867,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -27984,6 +28216,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -28104,15 +28340,27 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [invalid_metadata](https://platform.claude.com/docs/en/api/http/beta/environments#beta_invalid_metadata)HTTP status 400
+
+
+HTTP status 400error_code: "invalid_metadata"
+
+
 
 `metadata` has too many keys, a key or value that is too long, or a reserved key. The message names each problem.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -28578,7 +28826,7 @@ TTL of the lease
 
 
 
-"heartbeat_precondition_failed"⁠HTTP status 412
+HTTP status 412error_code: "heartbeat_precondition_failed"
 
 
 
@@ -28996,7 +29244,7 @@ Network policy type
 
 
 
-"environment_archived"⁠HTTP status 400
+HTTP status 400error_code: "environment_archived"
 
 
 
@@ -29014,7 +29262,7 @@ error_code: "environment_archived"
 
 
 
-"invalid_config_type_change"⁠HTTP status 400
+HTTP status 400error_code: "invalid_config_type_change"
 
 
 
@@ -29032,7 +29280,7 @@ error_code: "invalid_config_type_change"
 
 
 
-"invalid_metadata"⁠HTTP status 400
+HTTP status 400error_code: "invalid_metadata"
 
 
 
@@ -29050,7 +29298,7 @@ error_code: "invalid_metadata"
 
 
 
-"environment_create_disabled"⁠HTTP status 403
+HTTP status 403error_code: "environment_create_disabled"
 
 
 
@@ -29068,7 +29316,7 @@ error_code: "environment_create_disabled"
 
 
 
-"environment_update_disabled"⁠HTTP status 403
+HTTP status 403error_code: "environment_update_disabled"
 
 
 
@@ -29086,7 +29334,7 @@ error_code: "environment_update_disabled"
 
 
 
-"environment_not_found"⁠HTTP status 404
+HTTP status 404error_code: "environment_not_found"
 
 
 
@@ -29582,6 +29830,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -29990,6 +30242,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -30457,6 +30713,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -30899,6 +31159,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -31427,6 +31691,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -31893,6 +32161,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -32366,6 +32638,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -32870,6 +33146,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -33317,6 +33597,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -34205,6 +34489,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -34794,6 +35082,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -35263,6 +35555,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -35887,6 +36183,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -36306,6 +36606,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -36906,6 +37210,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -37014,11 +37322,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -37342,6 +37658,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -37490,7 +37810,7 @@ max_tokens: number
 
 The maximum number of tokens to generate before stopping.
 
-Note that our models may stop *before* reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.
+Note that our models may stop *before* reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.
 
 Set to `0` to populate the [prompt cache](../Guides/build-with-claude-prompt-caching.md#pre-warming-the-cache) without generating a response.
 
@@ -37618,6 +37938,138 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
+
+"claude-fable-5-2"
+
+
+
+Built for the most ambitious work in coding, enterprise workflows, and the sciences
+
+"claude-mythos-5-2"
+
+
+
+Built for the most demanding cybersecurity and life sciences research, available through verification programs
+
+"claude-haiku-5-5"
+
+
+
+Fastest model for high-volume, real-time tasks
+
+"claude-sonnet-5-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5-1"
+
+
+
+Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
+
+"claude-opus-5-5"
+
+
+
+Powerful intelligence for coding, knowledge work, and long-running agents
+
+"claude-mythos-5-1"
+
+
+
+Our most capable model for cybersecurity and biology research, available through trusted access programs
+
+"claude-sonnet-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5"
+
+
+
+Next generation of intelligence for the hardest knowledge work and coding problems
+
+"claude-mythos-5"
+
+
+
+Most capable model for cybersecurity and biology research
+
+"claude-opus-5"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-8"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-7"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-6"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-sonnet-4-6"
+
+
+
+Best combination of speed and intelligence
+
+"claude-haiku-4-5"
+
+
+
+"claude-haiku-4-5-20251001"
+
+
+
+
+
+"claude-mythos-preview"⁠Deprecated
+
+
+
+New class of intelligence, strongest in coding and cybersecurity
+
+Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5-20251101"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+string
+
+
 
 
 
@@ -38014,7 +38466,7 @@ speed: optional "standard" or "fast" or null
 
 The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../Guides/build-with-claude-fast-mode.md) for which models.
+Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../Guides/build-with-claude-fast-mode.md) for which models.
 
 One of the following:
 
@@ -38761,23 +39213,43 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
-error code [workspace_human_review_disabled](https://platform.claude.com/docs/en/api/http/$shared#workspace_human_review_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "workspace_human_review_disabled"
+
+
 
 The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
 
-error code [enforced_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#enforced_spend_limit_reached)HTTP status 429
+
+
+HTTP status 429error_code: "enforced_spend_limit_reached"
+
+
 
 The organization has crossed the monthly API usage threshold of its API tier.
 
@@ -39126,6 +39598,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -39252,11 +39728,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -39577,6 +40061,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -39877,11 +40365,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -40221,6 +40717,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -40353,15 +40853,27 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -40632,6 +41144,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -40740,11 +41256,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -44328,6 +44852,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -44959,6 +45487,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -45150,6 +45682,8 @@ amount: string
 
 
 Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is \$25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
+
+maxLength19
 
 pattern^(0\|\[1-9\]\d\*)\$
 
@@ -45870,6 +46404,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -46520,6 +47058,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -47924,6 +48466,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -48524,6 +49070,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -50321,7 +50871,7 @@ BetaManagedAgentsToolUseLimitReachedErrorObject object{ type: "tool_use_limit_re
 
 
 
-The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
 
 
 
@@ -51258,6 +51808,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -51415,6 +51969,8 @@ amount: string
 
 
 Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is \$25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
+
+maxLength19
 
 pattern^(0\|\[1-9\]\d\*)\$
 
@@ -52210,6 +52766,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -53116,6 +53676,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -53627,6 +54191,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -54089,6 +54657,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -54720,6 +55292,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -55364,6 +55940,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -55894,6 +56474,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -57323,6 +57907,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -57819,6 +58407,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -58543,6 +59135,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -59208,6 +59804,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -59339,6 +59939,8 @@ amount: string
 
 
 Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is \$25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
+
+maxLength19
 
 pattern^(0\|\[1-9\]\d\*)\$
 
@@ -59872,6 +60474,8 @@ amount: string
 
 
 Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is \$25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
+
+maxLength19
 
 pattern^(0\|\[1-9\]\d\*)\$
 
@@ -60917,6 +61521,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -61091,23 +61699,43 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [cmek_key_network_blocked](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_network_blocked)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_network_blocked"
+
+
 
 The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
-error code [cmek_context_unavailable](https://platform.claude.com/docs/en/api/http/$shared#cmek_context_unavailable)HTTP status 503
+
+
+HTTP status 503error_code: "cmek_context_unavailable"
+
+
 
 The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
 
@@ -61426,6 +62054,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -61552,11 +62184,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -61864,6 +62504,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -62254,6 +62898,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -62428,11 +63076,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -62760,6 +63416,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -62922,11 +63582,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -63367,6 +64035,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -63828,6 +64500,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -64331,6 +65007,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -64811,6 +65491,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -68036,6 +68720,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -68494,6 +69182,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -68999,6 +69691,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -69424,6 +70120,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -70004,6 +70704,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -70435,6 +71139,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -71017,6 +71725,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -71432,6 +72144,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -71865,6 +72581,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -73296,6 +74016,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -73717,6 +74441,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 
@@ -74204,6 +74932,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -74669,6 +75401,10 @@ string
 
 
 "efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
 
 
 

@@ -2,7 +2,7 @@
 title: "Managed Settings - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:08Z"
+fetched_at: "2026-12-06T06:30:40Z"
 tags: ["api"]
 ---
 
@@ -79,7 +79,7 @@ error_code: "settings_history_limit_exceeded"
 
 
 
-"cmek_feature_unsupported"⁠HTTP status 400
+HTTP status 400error_code: "cmek_feature_unsupported"
 
 
 
@@ -97,7 +97,7 @@ error_code: "cmek_feature_unsupported"
 
 
 
-"rbac_group_order_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "rbac_group_order_limit_exceeded"
 
 
 
@@ -115,7 +115,7 @@ error_code: "rbac_group_order_limit_exceeded"
 
 
 
-"settings_document_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "settings_document_limit_exceeded"
 
 
 
@@ -133,7 +133,7 @@ error_code: "settings_document_limit_exceeded"
 
 
 
-"settings_history_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "settings_history_limit_exceeded"
 
 
 
@@ -151,7 +151,7 @@ error_code: "settings_history_limit_exceeded"
 
 
 
-"rbac_group_managed_settings_not_found"⁠HTTP status 404
+HTTP status 404error_code: "rbac_group_managed_settings_not_found"
 
 
 

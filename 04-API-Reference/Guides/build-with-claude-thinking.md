@@ -2,7 +2,7 @@
 title: "Thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:37:11Z"
+fetched_at: "2026-12-06T06:30:33Z"
 tags: ["api", "prompting"]
 ---
 
@@ -799,7 +799,6 @@ Each model accepts `max_tokens` up to the ceiling listed here. On the [Message B
 | Claude Sonnet 5.5     | 128K              | 300K                 |
 | Claude Sonnet 5       | 128K              | 300K                 |
 | Claude Sonnet 4.6     | 128K              | 300K                 |
-| Claude Sonnet 4.5     | 64K               | Not available        |
 | Claude Haiku 5.5      | 128K              | 300K                 |
 | Claude Haiku 4.5      | 64K               | Not available        |
 

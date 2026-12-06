@@ -2,7 +2,7 @@
 title: "What is the Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-05T06:20:52Z"
+fetched_at: "2026-12-06T06:31:27Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 

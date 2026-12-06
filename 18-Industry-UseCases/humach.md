@@ -2,7 +2,7 @@
 title: "Humach Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/humach"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:21:10Z"
+fetched_at: "2026-12-06T06:34:01Z"
 tags: ["api", "case-studies", "git"]
 ---
 

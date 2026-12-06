@@ -2,7 +2,7 @@
 title: "Delete RBAC Group Claude Code Managed Settings - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/delete"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:10Z"
+fetched_at: "2026-12-06T06:30:42Z"
 tags: ["api", "claude-code"]
 ---
 
@@ -265,6 +265,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -379,19 +383,35 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [settings_history_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_history_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_history_limit_exceeded"
+
+
 
 The organization has reached its settings history limit, a cap on stored versions of its settings documents. Nothing in the API or claude.ai lowers the count, so contact support. Creating or deleting group settings, creating or clearing the default settings, and reordering are refused. Changing the mode still works, unless it would copy the organization settings into a new default.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [rbac_group_managed_settings_not_found](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_rbac_group_managed_settings_not_found)HTTP status 404
+
+
+HTTP status 404error_code: "rbac_group_managed_settings_not_found"
+
+
 
 This RBAC Group has no Claude Code managed settings.
 

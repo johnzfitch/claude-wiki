@@ -2,7 +2,7 @@
 title: "Deploy MCP tunnels with Docker Compose - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/deploy-compose"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:34:26Z"
+fetched_at: "2026-12-06T06:31:06Z"
 tags: ["api", "docker", "mcp"]
 ---
 
@@ -30,7 +30,7 @@ You need:
 
 - **A tunnel.** With programmatic access, the [setup component](agents-and-tools-mcp-tunnels-concepts.md#components) creates one for you when you don’t supply a tunnel ID; to attach to an existing tunnel instead, [create it in the Claude Console](agents-and-tools-mcp-tunnels-console.md#create-a-tunnel) and record the tunnel ID (`tnl_...`). Manual provisioning always starts from a Console-created tunnel.
 - **A way for the host to authenticate to the Tunnels API.**
-  - **Programmatic access (recommended).** Turn on **Set up programmatic access** when creating the tunnel so the setup component can authenticate through Workload Identity Federation. If you’re letting the setup component create the tunnel, create the federation rule directly on the [Workload identity](https://platform.claude.com/settings/workload-identity-federation) page (`platform.claude.com/settings/workload-identity-federation`) in the Claude Console instead. Record the federation rule ID (`fdrl_...`) and your organization ID.
+  - **Programmatic access (recommended).** Turn on **Set up programmatic access** when creating the tunnel so the setup component can authenticate through Workload Identity Federation. If you’re letting the setup component create the tunnel, create the federation rule directly on the [Workload identity](https://platform.claude.com/keys/workload-identity) page (`platform.claude.com/keys/workload-identity`) in the Claude Console instead. Record the federation rule ID (`fdrl_...`) and your organization ID.
   - **Manual.** Skip programmatic access. You’ll [get the tunnel token from the Console](agents-and-tools-mcp-tunnels-console.md#get-the-connection-details), generate a CA and server certificate yourself, and [register the CA in the Console](agents-and-tools-mcp-tunnels-console.md#add-a-ca-certificate).
 - **A host with Docker and Docker Compose** installed. The manual flow also requires `openssl` (1.1.1 or later).
 - **Outbound network connectivity** from the host to `api.anthropic.com` (443 TCP) and the [tunnel edge](agents-and-tools-mcp-tunnels-concepts.md#components) (7844 TCP and UDP). See the full [network requirements](agents-and-tools-mcp-tunnels-overview.md#network-requirements).
@@ -43,9 +43,9 @@ If you don’t have an MCP server available for testing, use this minimal one:
 ```python
 mkdir -p mcp-tunnel
 cat > mcp-tunnel/hello_server.py <<'EOF'
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 
-mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+mcp = MCPServer("hello-server")
 
 
 @mcp.tool()
@@ -55,7 +55,7 @@ def hello(name: str = "world") -> str:
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
 EOF
 ```
 

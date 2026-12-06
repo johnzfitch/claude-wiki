@@ -2,7 +2,7 @@
 title: "Plugins - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics/plugins"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:48Z"
+fetched_at: "2026-12-06T06:31:49Z"
 tags: ["api", "plugins"]
 ---
 

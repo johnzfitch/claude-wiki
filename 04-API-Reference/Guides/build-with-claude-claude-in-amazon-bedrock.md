@@ -2,7 +2,7 @@
 title: "Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:35:23Z"
+fetched_at: "2026-12-06T06:31:56Z"
 tags: ["api", "authentication", "bedrock", "sdk"]
 ---
 
@@ -23,6 +23,8 @@ This guide walks you through setting up and making API calls to Claude in Amazon
 
 
 This page covers Claude in Amazon Bedrock, which serves Claude through the Messages API at `/anthropic/v1/messages` on the `bedrock-mantle` endpoint. That endpoint runs on AWS-managed infrastructure. The `InvokeModel` and `Converse` APIs, on the `bedrock-runtime` endpoint, are documented at [Claude on Amazon Bedrock (`bedrock-runtime`)](build-with-claude-claude-on-amazon-bedrock-legacy.md). For an Anthropic-operated alternative on AWS with AWS Marketplace billing, see [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md).
+
+To run agents on Amazon Bedrock, see [Claude Managed Agents for Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md).
 
 ## Access
 
@@ -69,7 +71,7 @@ For identity-federated access with a 12-hour maximum session:
 
     ### Developer: authenticate and assume
 
-    Authenticate through your corporate identity provider, then assume the IAM role. AWS STS issues temporary credentials that the SDK or CLI uses to sign requests.
+    Authenticate through your corporate identity provider, then assume the IAM role. AWS STS issues temporary credentials that you use to sign requests.
 
 ### Bearer tokens
 
@@ -215,15 +217,13 @@ Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For
 
 Use the latest version of Claude Code with Claude in Amazon Bedrock; run `claude update` to upgrade.
 
-Claude Code
-
 Let Claude Code migrate your code to a newer model
 
-Run in
+/claude-api migrate this project to the latest Claude Opus model
 
-`❯``/claude-api`` migrate this project to the latest Claude Opus model`
+claude.ai/codeWeb
 
-
+
 
 ## Feature support
 
@@ -238,13 +238,18 @@ For the full feature list with Amazon Bedrock availability, see [Features overvi
 - [Citations](build-with-claude-citations.md)
 - [Structured outputs](build-with-claude-structured-outputs.md)
 
+### Claude Managed Agents
+
+Claude Managed Agents is available on Amazon Bedrock, with its own client and setup. For those and for its permission policy defaults, see [Claude Managed Agents for Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md).
+
+The table under [Regions](#regions) covers the Messages API. The same section lists the AWS regions where Claude Managed Agents is available.
+
 ### Features not supported
 
 - Input sources (URL sources for images and documents, Files API)
 - Server-side tools (code execution, web search, web fetch, advisor)
 - Agent infrastructure (Agent Skills, MCP connector, programmatic tool calling)
 - API endpoints (Message Batches, Models, Admin, Compliance, Usage and Cost)
-- Claude Managed Agents
 - Server-side fallback (the [`fallbacks` parameter](build-with-claude-refusals-and-fallback.md#server-side-fallback); use the [client-side fallback pattern](build-with-claude-refusals-and-fallback.md#client-side-fallback) instead)
 
 ## Regions
@@ -285,6 +290,23 @@ The global endpoint is available for Claude Fable 5.1, Claude Fable 5, Claude Op
 | `us-east-2`      | US East (Ohio)            | Global, US, In-region only |
 | `us-west-1`      | US West (N. California)   | Global, US                 |
 | `us-west-2`      | US West (Oregon)          | Global, US, In-region only |
+
+Claude Managed Agents is available in these AWS regions:
+
+- `ap-northeast-1`
+- `ap-northeast-2`
+- `ap-south-1`
+- `ap-southeast-1`
+- `ap-southeast-2`
+- `ca-central-1`
+- `eu-central-1`
+- `eu-north-1`
+- `eu-west-1`
+- `eu-west-2`
+- `sa-east-1`
+- `us-east-1`
+- `us-east-2`
+- `us-west-2`
 
 ## Quotas
 

@@ -2,7 +2,7 @@
 title: "Design your compliance integration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-integration-patterns"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:13Z"
+fetched_at: "2026-12-06T06:31:32Z"
 tags: ["api"]
 ---
 
@@ -176,7 +176,7 @@ The content endpoints (chats, files, projects, project attachments, and local an
 
 - Prompt text or model responses from Claude Console, or from Claude API workloads authenticated with an API key. The exception is a [flagged message](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#read-a-message) that the Safety Cases API returns.
 - On-device activity in local sessions that is never sent to Anthropic, such as local files that Claude did not read.
-- Claude Code usage authenticated with a Claude Console API key, run through any [cloud platform](../Endpoints/overview.md#claude-api-vs-cloud-platforms), or run in a [Claude Code cloud session](../../02-Claude-Code-CLI/claude-code-on-the-web.md). A Claude Code cloud session runs on cloud infrastructure instead of the user’s machine.
+- Claude Code usage authenticated with a Claude Console Developer API key, run through any [cloud platform](../Endpoints/overview.md#claude-api-vs-cloud-platforms), or run in a [Claude Code cloud session](../../02-Claude-Code-CLI/claude-code-on-the-web.md). A Claude Code cloud session runs on cloud infrastructure instead of the user’s machine. The remote session endpoints return a Claude Code cloud session only when it belongs to a project in the [new projects experience](manage-claude-compliance-content-data.md#the-new-projects-experience).
 - Local sessions from products other than Cowork and Claude Code in organizations with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) enabled, and local sessions for which [zero data retention](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) is in effect.
 - Thinking blocks, and images or other binary content, inside session transcripts (transcripts carry user prompts, assistant responses, and tool activity only; local session transcripts show a placeholder `text` block where binary content was omitted).
 - The original file for a chat attachment that claude.ai stored as extracted text, such as some Word, PowerPoint, and PDF uploads (the file content endpoint returns the extracted text; see [Retrieve files and artifacts](manage-claude-compliance-content-data.md#retrieve-files-and-artifacts)).

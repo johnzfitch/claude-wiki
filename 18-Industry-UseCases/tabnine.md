@@ -2,7 +2,7 @@
 title: "Tabnine Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tabnine"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:22:05Z"
+fetched_at: "2026-12-06T06:31:52Z"
 tags: ["api", "case-studies", "security"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Mythos 5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/mythos-5/overview"
 category: "20-Models"
-fetched_at: "2026-11-28T06:37:33Z"
+fetched_at: "2026-12-06T06:32:55Z"
 tags: ["models"]
 ---
 

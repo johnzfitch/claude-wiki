@@ -2,7 +2,7 @@
 title: "Configuration reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:55Z"
+fetched_at: "2026-12-06T06:31:40Z"
 tags: ["agents", "api", "git", "mcp", "skills"]
 ---
 

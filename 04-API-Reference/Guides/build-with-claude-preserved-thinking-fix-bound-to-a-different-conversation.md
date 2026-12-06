@@ -2,7 +2,7 @@
 title: "Fix a thinking block bound to a different conversation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:35:26Z"
+fetched_at: "2026-12-06T06:31:59Z"
 tags: ["api"]
 ---
 

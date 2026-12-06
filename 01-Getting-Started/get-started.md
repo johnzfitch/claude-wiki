@@ -2,7 +2,7 @@
 title: "Get started with Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/get-started"
 category: "01-Getting-Started"
-fetched_at: "2026-11-28T06:36:11Z"
+fetched_at: "2026-12-06T06:30:36Z"
 tags: ["api", "getting-started"]
 ---
 
@@ -12,11 +12,13 @@ tags: ["api", "getting-started"]
 
 
 
-Make your first API call to Claude and build a simple web search assistant.
+Make your first call to the Claude API from your terminal or your own code.
 
 Copy page
 
 
+
+By the end of this quickstart, you’ll have sent Claude a question and gotten its answer. You create a Claude Console account and sign in with the `ant` CLI or create an API key. Then, you make one request with cURL, the `ant` CLI, or a short program in Python, TypeScript, C#, Go, Java, PHP, or Ruby.
 
 ## Before you begin
 
@@ -31,6 +33,8 @@ Make your first API call to Claude and build a simple web search assistant.
     ### Choose how to authenticate
 
     Signing in with the CLI is recommended for local development.
+
+    For code that runs in CI or on a server with an identity provider, set up [Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) instead. For other ways to authenticate, see [Authentication](../04-API-Reference/Other/manage-claude-authentication.md).
 
     CLIAPI key
 
@@ -55,7 +59,7 @@ Make your first API call to Claude and build a simple web search assistant.
     For Linux environments, download the release binary directly.
 
     ``` shiki
-    VERSION=2.14.0
+    VERSION=2.16.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -87,35 +91,43 @@ Make your first API call to Claude and build a simple web search assistant.
 
     
 
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+
 2.  4
 
     ### Sign in
+
+    CLI
+
+    
 
     ``` shiki
     ant auth login
     ```
 
-    
+    Your browser opens. The first time you sign in, select an organization if you belong to more than one, and then a workspace.
 
-    Once login is completed, the SDKs and CLI will pick up your credentials automatically.
+    After you sign in, the SDK and the CLI use your credentials automatically unless `ANTHROPIC_API_KEY` is set (see [Which credential is used](../04-API-Reference/Other/manage-claude-authentication.md#which-credential-is-used)).
 
 1.  3
 
     ### Create an API key
 
-    Create an [API key](../04-API-Reference/Other/platform-claude-com-playground.md) in the Claude Console.
+    Create an API key by following the steps in [Get your Claude API key](../04-API-Reference/Other/get-api-key.md#create-an-api-key).
 
 2.  4
 
     ### Set the environment variable
 
-    The SDKs and CLI read your key from `ANTHROPIC_API_KEY`:
+    Set the key as an environment variable for your current shell session:
 
     ``` shiki
-    export ANTHROPIC_API_KEY="your-api-key-here"
+    export ANTHROPIC_API_KEY="sk-ant-..."
     ```
 
     
+
+    The SDK and the CLI read `ANTHROPIC_API_KEY` automatically. To set it for every new shell or on Windows, see [API key](../04-API-Reference/Other/cli-sdks-libraries-cli-authentication.md#api-key) on the CLI authentication options page.
 
 ## Call the API
 
@@ -210,7 +222,7 @@ You made your first API call. Next, learn the Messages API patterns you’ll use
 
 
 
-[Working with the Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md)
+[Using the Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md)
 
 Learn multi-turn conversations, system prompts, stop reasons, and other core patterns.
 
@@ -238,4 +250,4 @@ Reference documentation for Python, TypeScript, C#, and other client libraries.
 
 [Authentication](../04-API-Reference/Other/manage-claude-authentication.md)
 
-Compare API keys and Workload Identity Federation, and set key expiration.
+Compare CLI sign-in, Workload Identity Federation, App Attest, and API keys.

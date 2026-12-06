@@ -54809,7 +54809,7 @@ For detailed API documentation and SDK examples, see our:
 
 - [*D*ocumentation](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md) and [cookbook](../11-RAG-Search/claude-cookbooks-tool-use-tool-search-with-embeddings.md) for Tool Search Tool
 - [Documentation](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md) and [cookbook](../04-API-Reference/Other/claude-cookbooks-tool-use-programmatic-tool-calling-ptc.md) for Programmatic Tool Calling
-- [Documentation](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#providing-tool-use-examples) for Tool Use Examples
+- [Documentation](../04-API-Reference/Agents-Tools/platform-claude-com-agents-and-tools-tool-use-implement-tool-use.md#providing-tool-use-examples) for Tool Use Examples
 
 These features move tool use from simple function calling toward intelligent orchestration. As agents tackle more complex workflows spanning dozens of tools and large datasets, dynamic discovery, efficient execution, and reliable invocation become foundational.
 
@@ -63531,7 +63531,7 @@ Path: 19-Reference/announcements.md
 
 # Announcements
 
-81
+82
 
 ARTICLES
 
@@ -63549,6 +63549,18 @@ Title
 Description
 
 
+  ### Joint statement from Anthropic and OpenAI on recent advances in cryptography
+
+  We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.
+
+  Dec 5, 2026
+
+  Dec 5, 2026
+
+  ### Joint statement from Anthropic and OpenAI on recent advances in cryptography
+
+  We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.
+
   ### Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement
 
   Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of \$83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price.
@@ -63824,18 +63836,6 @@ Description
   ### A research agenda for the Economic Futures Research Fund
 
   We’re sharing the research agenda for the Anthropic Economic Futures Research Fund.
-
-  ### Apply for Anthropic’s AI for Science rare disease research grants
-
-  Anthropic is sharing a focused call for AI for Science applications centered specifically on rare genetic diseases. Accepted applicants will receive up to \$50,000 in Claude credits over six months, with the goal of building a community of researchers looking into how AI can reshape our understanding of rare disease.
-
-  Jul 20, 2026
-
-  Jul 20, 2026
-
-  ### Apply for Anthropic’s AI for Science rare disease research grants
-
-  Anthropic is sharing a focused call for AI for Science applications centered specifically on rare genetic diseases. Accepted applicants will receive up to \$50,000 in Claude credits over six months, with the goal of building a community of researchers looking into how AI can reshape our understanding of rare disease.
 
 See more
 
@@ -164968,7 +164968,7 @@ Opus 4.1 advances our state-of-the-art coding performance to 74.5% on [SWE-bench
 
 ### Getting started
 
-We recommend upgrading from Opus 4 to Opus 4.1 for all uses. If you’re a developer, simply use `claude-opus-4-1-20250805` via the API. You can also explore our [system card](updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md), [model page](../15-Claude-AI-Features/claude-opus.md), [pricing page](https://www.anthropic.com/pricing#api), and [docs](../20-Models/about-claude-models-overview.md) to learn more.
+We recommend upgrading from Opus 4 to Opus 4.1 for all uses. If you’re a developer, simply use `claude-opus-4-1-20250805` via the API. You can also explore our [system card](updated-section-6-3-to-acknowledge-partners-that-we-worked-with-to-develop.md), [model page](../15-Claude-AI-Features/claude-opus.md), [pricing page](https://www.anthropic.com/pricing#api), and [docs](../20-Models/platform-claude-com-about-claude-models-overview.md) to learn more.
 
 As always, your [feedback](mailto:%20feedback@anthropic.com) helps us improve, especially as we continue to release new and more capable models.
 
@@ -165527,7 +165527,7 @@ On the API, we’re giving developers better control over model effort and more 
 - **Context compaction (beta).** Long-running conversations and agentic tasks often hit the context window. [Context compaction](../04-API-Reference/Guides/build-with-claude-compaction.md) automatically summarizes and replaces older context when the conversation approaches a configurable threshold, letting Claude perform longer tasks without hitting limits.
 - **1M token context (beta).** Opus 4.6 is our first Opus-class model with 1M token context. Premium pricing applies for prompts exceeding 200k tokens (\$10/\$37.50 per million input/output tokens), available only on the Claude Platform.
 - **128k output tokens.** Opus 4.6 supports outputs of up to 128k tokens, which lets Claude complete larger-output tasks without breaking them into multiple requests.
-- **US-only inference.** For workloads that need to run in the United States, [US-only inference](../04-API-Reference/Other/manage-claude-data-residency.md) is available at 1.1× token pricing.
+- **US-only inference.** For workloads that need to run in the United States, [US-only inference](../04-API-Reference/Guides/build-with-claude-data-residency.md) is available at 1.1× token pricing.
 
 **Product updates**
 
@@ -187405,7 +187405,7 @@ Head of Applied Research, Harvey
 
 On the Claude Platform, Sonnet 4.6 supports both [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking-steering-and-cost.md) and extended thinking, as well as [context compaction](../04-API-Reference/Guides/build-with-claude-compaction.md) in beta, which automatically summarizes older context as conversations approach limits, increasing effective context length.
 
-On our API, Claude’s [web search](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-search-tool.md) and [fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md) tools now automatically write and execute code to [filter and process search results](https://www.claude.com/blog/improved-web-search-with-dynamic-filtering), keeping only relevant content in context—improving both response quality and token efficiency. Additionally, [code execution](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md), [memory](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-memory-tool.md), [programmatic tool calling](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md), [tool search](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md), and [tool use examples](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#providing-tool-use-examples) are now generally available.
+On our API, Claude’s [web search](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-search-tool.md) and [fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md) tools now automatically write and execute code to [filter and process search results](https://www.claude.com/blog/improved-web-search-with-dynamic-filtering), keeping only relevant content in context—improving both response quality and token efficiency. Additionally, [code execution](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md), [memory](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-memory-tool.md), [programmatic tool calling](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md), [tool search](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md), and [tool use examples](../04-API-Reference/Agents-Tools/platform-claude-com-agents-and-tools-tool-use-implement-tool-use.md#providing-tool-use-examples) are now generally available.
 
 Sonnet 4.6 offers strong performance at any thinking effort, even with extended thinking off. As part of your migration from Sonnet 4.5, we recommend exploring across the spectrum to find the ideal balance of speed and reliable performance, depending on what you’re building.
 
@@ -230413,7 +230413,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#31525d50445554535e4571505f4559435e4158521f525e5c)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3f5c535e4a5b5a5d504b7f5e514b574d504f565c115c5052)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -294877,6 +294877,49 @@ Neil Buddy Shah, Chair of Anthropic's Long-Term Benefit Trust and CEO of the Cli
 
 ---
 
+## Joint statement from Anthropic and OpenAI on recent advances in cryptography \ Anthropic
+
+Source: https://www.anthropic.com/news/joint-statement-cryptography
+Path: 19-Reference/joint-statement-cryptography.md
+
+# Joint statement from Anthropic and OpenAI on recent advances in cryptography
+
+Published  
+Dec 5, 2026
+
+[Announcements](announcements.md)
+
+Topics  
+- [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [National security](https://www.anthropic.com/search?topic=national-security)
+- [Safety evaluations](https://www.anthropic.com/search?topic=safety-evaluations)
+- [Safeguards](https://www.anthropic.com/search?topic=safeguards)
+
+See more...
+
+Related articles
+
+- Models
+
+  Jun 30, 2026
+
+  [Redeploying Fable 5](redeploying-fable-5.md)
+
+[View more](https://www.anthropic.com/search?topic=cybersecurity)
+
+In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public.
+
+We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on what to disclose and when, while emphasizing the need to move responsibly and quickly. The government referred to these discoveries in [its December 2 announcement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/).
+
+We strongly support the [government’s call](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to [Anthropic’s recent papers on lattice cryptography](https://github.com/anthropics/formal-math/tree/main/lattices).
+
+AI is advancing quickly, and American labs are not the only research labs. We and everyone else can address these challenges by taking the steps the NSA has laid out. Anthropic and OpenAI are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027, with critical systems finishing migration earlier.
+
+We test our models’ cryptographic capabilities to learn what they can do before we release them, and because finding weaknesses early gives defenders time to act. This is best practice in cryptography: systems earn trust by surviving repeated attempts to break them. As the Turing Award-winning cryptographer Shafi Goldwasser [wrote this week](https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/?googsrc=ai-uk), slowing legitimate research will not prevent adversaries from making similar discoveries. We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines. Both companies are also increasing safeguards around our commercial and internal models to prevent them from helping to develop new attacks on widely used cryptography.
+
+---
+
 ## Joint statement on transition to post-quantum cryptography \ Anthropic
 
 Source: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
@@ -301548,9 +301591,9 @@ Loss is an excellent research tool—for example, it can be used to forecast the
 2.  **It is easy to game or Goodhart.** It is possible for a lab to make its loss look worse without making a resulting model any weaker. Measures like the ECI can be gamed too, but at greater cost. I expand on the difference below.
 3.  **Limiting pretraining loss would incentivize labs to do more RL.** If only pretraining is limited, labs will scale up RL instead. That may be a more dangerous path.
 
-Note that loss is still a far better metric for model capabilities than total training compute. This is because algorithmic progress has been swift, and has dominated the growth in model capabilities over the last few years. As [Sam McCandlish noted](https://x.com/Sam_McCandlish/status/2128885908955160845) earlier, training compute for our models has typically been over-estimated in public discussions. To provide one datapoint, most of the Claude models Anthropic released this year, including ones that have pushed the frontier of capabilities, were trained with less compute than 1e26 FLOPs (the number of calculations in a training run). In many cases they used considerably less. Increases in AI R&D productivity mean it might even be possible for a model developer with no limitations on their rate of internal progress to remain on the frontier without training models with more than 1e26 FLOPs. (To be clear, compute remains perhaps the most important resource for AI research and development.)
+Note that loss is still a far better metric for model capabilities than total training compute. This is because algorithmic progress has been swift, and has dominated the growth in model capabilities over the last few years. As [Sam McCandlish noted](https://x.com/Sam_McCandlish/status/2128885908955160845) earlier, training compute for our models has typically been overestimated in public discussions. To provide one data point, most of the Claude models Anthropic released this year, including ones that have pushed the frontier of capabilities, were trained with less compute than 1e26 FLOPs (the number of calculations in a training run). In many cases they used considerably less. Increases in AI R&D productivity mean it might even be possible for a model developer with no limitations on their rate of internal progress to remain on the frontier without training models with more than 1e26 FLOPs. (To be clear, compute remains perhaps the most important resource for AI research and development.)
 
-Below I share Anthropic’s loss curve and discuss the advantages of using loss as part of a pacing regime. Then, I discuss the three drawbacks listed above in more detail. I end with our overall recommendations for pacing AI progress.
+Below I share Anthropic’s loss curve and discuss the advantages of using loss as part of a pacing regime. Then I discuss the three drawbacks listed above in more detail. I end with our overall recommendations for pacing AI progress.
 
 ## Loss and ECI trends over time
 
@@ -301560,17 +301603,17 @@ Figure 1. Pretraining loss over time. The datasets and units differ, so heights 
 
 Compare this to a measure of total model capability, like the Epoch Capability Index (ECI) or Anthropic’s internal version of the same (AECI), which combines many different capability benchmarks into one scale. The AECI captures progress from pretraining, RL, and whatever else may be invented next. This kind of measure has issues too—in particular, many of the key benchmarks it includes are becoming saturated (that is, they’re too easy for today’s models). But with more effort, it may be feasible to create an appropriate aggregate capability metric.
 
-The two labs’ pretraining loss curves have rather different shapes, but as can be seen below, the labs’ best released models have stayed within about ten points of each other on the AECI. That is an early sign that loss alone does not determine capability. Claude 3.5, 3.6, and 3.7 Sonnet follow the same pattern: they have near-identical pretraining losses, but their AECI scores differ (130, 133, and 140, respectively).
+The two labs’ pretraining loss curves have rather different shapes, but, as can be seen below, the labs’ best released models have stayed within about 10 points of each other on the AECI. That is an early sign that loss alone does not determine capability. Claude 3.5, 3.6, and 3.7 Sonnet follow the same pattern: they have near-identical pretraining losses, but their AECI scores differ (130, 133, and 140, respectively).
 
 ## Advantages of loss as a pacing measure
 
-Jakub’s case for using loss as a pacing measure is based on the following three points. First, a wide range of capabilities can be broadly described by this one number. Second, loss has stayed informative for years, whereas benchmarks saturate over time and have to be replaced. Loss may remain meaningful even as models become superhuman on benchmarks, and thus become harder to test. And third, because new capabilities have emerged as loss has fallen, loss might warn of capabilities that nobody is explicitly testing for yet.
+Jakub’s case for using loss as a pacing measure is based on the following three points. First, a wide range of capabilities can be broadly described by this one number. Second, loss has stayed informative for years, whereas benchmarks saturate over time and have to be replaced. Loss may remain meaningful even as models become superhuman on benchmarks, and thus become harder to test. Third, because new capabilities have emerged as loss has fallen, loss might warn of capabilities that nobody is explicitly testing for yet.
 
 Another argument in favor of loss concerns timing. We might like to know how strong a model is before RL begins, in case it is strong enough that RL itself is risky. Loss can be measured at that point, and I think this is a great way for labs to forecast the likely capabilities of future models. However, safe direct measurement of capabilities, which can be done early via a small amount of RL or supervised finetuning, should (in addition to pretraining loss) also help set speed limits for pacing.
 
 ## Disadvantages of loss as a pacing measure
 
-Jakub acknowledges several difficulties in his article. For one, loss is less objective than it looks. It depends on the choice of dataset (much as ECI depends on the choice of benchmarks); a model trained on more code will score better on a codebase. And for another, because nobody knows the lowest achievable loss, it is hard to say how much a given improvement matters.
+Jakub acknowledges several difficulties in his article. For one, loss is less objective than it looks. It depends on the choice of dataset (much as ECI depends on the choice of benchmarks); a model trained on more code will score better on a codebase. For another, because nobody knows the lowest achievable loss, it is hard to say how much a given improvement matters.
 
 I’ll now expand on the three disadvantages of loss that I outlined above. Mitigating these drawbacks will be an important part of arriving at shared measures for pacing the frontier.
 
@@ -301578,7 +301621,7 @@ I’ll now expand on the three disadvantages of loss that I outlined above. Miti
 
 Loss does not account for advances outside pretraining. The most important of these is RL, now a crucial part of model training that can greatly increase what a model can do without changing its pretraining loss.
 
-On OpenAI’s loss plot (reproduced in Figure 1, above), GPT-4o and o1 were presented as a single point, with a loss of about 0.904. o3’s loss was just slightly lower, at 0.902. Yet the score on the AECI for these models rose from 127 for GPT-4o, to 142.5 for o1, and 149 for o3. Or consider the numbers for GPT-4.5: its loss (about 0.876) was lower than o3’s (0.902), but its AECI score was only 137 (again, compared to 149 for o3).
+On OpenAI’s loss plot (reproduced in Figure 1, above), GPT-4o and o1 were presented as a single point, with a loss of about 0.904. o3’s loss was just slightly lower, at 0.902. Yet the score on the AECI for these models rose from 127 for GPT-4o, to 142.5 for o1, and to 149 for o3. Or consider the numbers for GPT-4.5: its loss (about 0.876) was lower than o3’s (0.902), but its AECI score was only 137 (again, compared to 149 for o3).
 
 So the arrival of large-scale RL, arguably the most important change in AI research in the last few years, is invisible if one just looks at loss. A policy limit based on loss would have blocked GPT-4.5 before it blocked o3, despite the latter being more capable according to the AECI. Similar patterns can be seen in our data (as with the three Sonnet models mentioned above; in Figure 3, these cases appear as vertical lines between the dots).
 
@@ -301592,7 +301635,7 @@ As [Goodhart’s Law](https://en.wikipedia.org/wiki/Goodhart%27s_law) states, wh
 
 If a model achieves a low loss on data it has never seen, then it is at least that good a next-token predictor. If it gets high loss, it *might* be a weak model—but it’s also possible that the data distribution or the cross-entropy objective was neglected in model training. In other words, loss tends to correlate with a lower bound on model capabilities, but doesn’t provide an upper bound.
 
-Although I’ve just talked about “gaming” the metric, deliberate cheating isn’t my main concern. I’m more concerned about model developers responding rationally to the limit with alternative training choices. Today we put real effort into keeping loss representative, because we use it to steer our own research (I assume other labs do too). But many perfectly reasonable training choices could raise the measured loss without making the final model any weaker. If we implemented a limit based on loss, labs would have an incentive to favor these methods. For example:
+Although I’ve just talked about gaming the metric, deliberate cheating isn’t my main concern. I’m more concerned about model developers responding rationally to the limit with alternative training choices. Today we put real effort into keeping loss representative, because we use it to steer our own research (I assume other labs do too). But many perfectly reasonable training choices could raise the measured loss without making the final model any weaker. If we implemented a limit based on loss, labs would have an incentive to favor these methods. For example:
 
 - **Training schedules.** The final loss depends on how the learning rate is brought down at the end of training. Choices made at this point could make loss look worse, but they need not make the final *model* any worse after RL.
 - **Objectives.** Training on auxiliary losses, or on something other than cross-entropy, can make cross-entropy look bad without harming the final model (for example, text diffusion models may not be directly comparable to autoregressive models). Conversely, adding a pretraining-like loss term to RL might effectively move some learning from pretraining into RL.
@@ -301602,7 +301645,7 @@ There are ways to mitigate this. For example, external evaluators who are embedd
 
 ECI (and AECI) has serious weaknesses of its own. It is noisier than loss, it depends on which benchmarks are included, and it needs increasingly difficult evaluations as older ones saturate. It can be gamed in both directions: benchmarks can be trained on or contaminated, making a model look stronger; a lab that wished to avoid an ECI-based limit could deliberately use less effort on the evaluations it reports. In principle, a misaligned model could also “sandbag”—that is, underperform on purpose.
 
-However, it is likely more costly to game ECI. Making loss look worse is effectively “free”, because *loss is not what customers or lab employees benefit from*. Making a broad capability measure like ECI look worse, on the other hand, is harder to do without either making a weaker product (which is obviously commercially harmful) or deliberate misreporting (which can be audited and prohibited). Misreporting is perhaps easier for internal models that are only used inside a lab, where no outsider can rerun the benchmarks; because those are the models that matter most for accelerating AI research, evaluators need to be able to access and test them.
+However, it is likely more costly to game ECI. Making loss look worse is effectively “free,” because *loss is not what customers or lab employees benefit from*. Making a broad capability measure like ECI look worse, on the other hand, is harder to do without either making a weaker product (which is obviously commercially harmful) or deliberate misreporting (which can be audited and prohibited). Misreporting is perhaps easier for internal models that are only used inside a lab, where no outsider can rerun the benchmarks; because those are the models that matter most for accelerating AI research, evaluators need to be able to access and test them.
 
 In practice, any limit may need a few metrics together, as well as independent evaluators who can run their own tests on a model.
 
@@ -301643,7 +301686,7 @@ The closer a capability measurement is to how models are actually used, the hard
 
 I agree with Jakub that recursive self-improvement—AI accelerating the development of AI—could lead to a dangerous step change in capabilities progress, and measures of loss would register this. But AI can accelerate other areas of research too, and loss would be a poor gate on other risks, such as misalignment. If we bottleneck progress on pretraining loss alone (until our ability to understand and monitor AI behavior improves), then AI developers may shift their effort to RL or other directions instead, with potentially risky results.
 
-A pacing regime will ultimately need to combine several measures and methods, to mitigate all these risks at the same time (and having [embedded evaluators](an-update-on-independent-evaluators.md) with employee-like access to audit developers’ measures and commitments is one of the most critical things we can do). The proposal in [Dario’s recent essay](https://darioamodei.com/post/we-must-pace-the-frontier-part-2), where AI companies would not use frontier-advancing internal models for research & development on AI capabilities for a set number of days after training, is a promising way of slowing the loop towards potentially dangerous outcomes. But this doesn’t obviate the need for good metrics: in fact, the two strategies could work together, with the delay providing companies more time to use safety and capabilities metrics to study their models.
+A pacing regime will ultimately need to combine several measures and methods, to mitigate all these risks at the same time (and having [embedded evaluators](an-update-on-independent-evaluators.md) with employee-like access to audit developers’ measures and commitments is one of the most critical things we can do). The proposal in [Dario’s recent essay](https://darioamodei.com/post/we-must-pace-the-frontier-part-2), where AI companies would not use frontier-advancing internal models for research and development on AI capabilities for a set number of days after training, is a promising way of slowing the loop toward potentially dangerous outcomes. But this doesn’t obviate the need for good metrics: in fact, the two strategies could work together, with the delay providing companies more time to use safety and capabilities metrics to study their models.
 
 I’m grateful to Jakub and to OpenAI for advancing the conversation on pacing the frontier. I’m glad to add our data and arguments, and I look forward to continuing the discussion.
 
@@ -545342,7 +545385,7 @@ from Table 1.
 
 ## Model Card and Evaluations for Claude Models
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf
+Source: https://www-cdn.anthropic.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226/Model-Card-Claude-2.pdf
 Path: 19-Reference/www-cdn-anthropic-com-model-card-and-evaluations-for-claude-models.md
 
 Model Card and Evaluations for Claude Models

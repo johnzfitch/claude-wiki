@@ -2,7 +2,7 @@
 title: "Subscribe to webhooks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/webhooks"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:57Z"
+fetched_at: "2026-12-06T06:31:42Z"
 tags: ["api", "hooks"]
 ---
 
@@ -142,7 +142,7 @@ Individual [memories](managed-agents-memory.md) and memory versions emit no webh
 
 ## Register an endpoint
 
-In the Claude Console, go to the [Webhooks](https://platform.claude.com/settings/workspaces/default/webhooks) page (`platform.claude.com/settings/workspaces/default/webhooks`). Each endpoint belongs to one workspace. Select the workspace you want in the workspace picker.
+In the Claude Console, go to the [Webhooks](https://platform.claude.com/settings/webhooks?workspace=default) page (`platform.claude.com/settings/webhooks?workspace=default`). Each endpoint belongs to one workspace. Select the workspace you want in the workspace picker.
 
 A webhook endpoint consists of:
 
@@ -324,7 +324,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

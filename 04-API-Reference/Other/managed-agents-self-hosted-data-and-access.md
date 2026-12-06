@@ -2,7 +2,7 @@
 title: "Data and access in self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:29Z"
+fetched_at: "2026-12-06T06:32:51Z"
 tags: ["agents", "api"]
 ---
 

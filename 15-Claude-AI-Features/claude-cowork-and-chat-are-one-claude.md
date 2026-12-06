@@ -2,11 +2,13 @@
 title: "Claude Cowork and chat are one Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:30Z"
+fetched_at: "2026-12-06T06:32:10Z"
 tags: ["claude-ai"]
 ---
 
 # Claude Cowork and chat are one Claude
+
+Updated today
 
 
 We’re introducing a new way to use both Claude Cowork and chat that removes the distinction between the two products: in the new experience, these are merged into a single conversation, so you don’t need to decide which option better suits your task before getting started. Ask Claude for what you need, and it can decide which tool to use. Claude can answer a quick question, and it can also take on more complex work, like research, reports, spreadsheets, and presentations, and hand it back as finished files you can edit.
@@ -59,7 +61,7 @@ Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Sla
 
 - **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](let-claude-use-your-computer-in-cowork-claude-help-center.md)**.
 
-Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open. By default, Claude asks before permanently deleting files, but that protection doesn't cover computer use.
+Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open. By default, Claude asks before permanently deleting files in folders you've connected. That protection doesn't cover computer use or the files a task keeps for itself, in the cloud or on your computer.
 
 *Try: "Organize my Downloads folder by file type and date."*
 

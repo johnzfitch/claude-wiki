@@ -2,7 +2,7 @@
 title: "MCP tunnels security - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/security"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:34:08Z"
+fetched_at: "2026-12-06T06:30:42Z"
 tags: ["api", "mcp", "security"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Files API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/files"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:37:04Z"
+fetched_at: "2026-12-06T06:31:19Z"
 tags: ["api", "billing", "rag"]
 ---
 
@@ -61,7 +61,9 @@ The Files API provides a create-once, use-many-times approach for working with f
 - **Reference files** in [Messages](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. requests using the `file_id` instead of re-uploading content
 - **Manage your files** with list, retrieve, and delete operations
 
-Uploaded files are accessible to your entire workspace
+
+
+Uploaded files are accessible to your entire workspace
 
 Files are not scoped to an end user, conversation, or session. Any API key with access to a workspace can access any files uploaded to that workspace. Every service account, and every user whose organization role allows API access, can use the Default Workspace in addition to any workspace you add them to, so keep files that must stay separate in their own workspace and access them only with [keys scoped to that workspace](../Other/manage-claude-workspaces.md#api-keys-and-resource-scoping). Never accept `file_id` values from end users or other untrusted sources: a user-supplied file ID would let one user of your application read content that another user uploaded. Treat file IDs as server-side references, and keep the mapping between your users and their files in your application.
 
@@ -553,7 +555,7 @@ Expiration is a lifecycle feature, not a guaranteed-deletion control. After `exp
 
 Where you audit Files API requests depends on how you make them.
 
-When the [Compliance API](../Other/manage-claude-compliance-api.md) is on for your organization, its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) records these operations made with a Claude API key or from the Claude Console:
+When your organization’s [Compliance API](../Other/manage-claude-compliance-api.md) is on, its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) records these operations from the Claude Console, a [CLI sign-in](../Other/manage-claude-authentication.md#sign-in-with-the-cli), or a [Developer API key](../Other/manage-claude-api-keys.md):
 
 | Operation | Request | Activity type |
 |:---|:---|:---|

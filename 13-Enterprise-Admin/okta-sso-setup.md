@@ -2,7 +2,7 @@
 title: "Okta SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917894-okta-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:20:40Z"
+fetched_at: "2026-12-06T06:32:48Z"
 tags: ["enterprise"]
 ---
 

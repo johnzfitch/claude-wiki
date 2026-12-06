@@ -2,11 +2,13 @@
 title: "Export your Claude data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-05T06:20:15Z"
+fetched_at: "2026-12-06T06:33:38Z"
 tags: ["enterprise", "safety"]
 ---
 
 # Export your Claude data
+
+Updated today
 
 
 Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](../15-Claude-AI-Features/see-your-monthly-recap.md)**. Exports list artifacts as links.
@@ -46,8 +48,6 @@ If you’re on a Team or Enterprise plan, you can export your own chats by follo
 ------------------------------------------------------------------------
 
 ## Artifacts in your export
-
-**Note:** This change is rolling out. Until it reaches you, your export may still include artifacts’ contents.
 
 Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
 

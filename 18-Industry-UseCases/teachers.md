@@ -2,7 +2,8 @@
 title: "Claude for K-12 Teachers | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/teachers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:21:34Z"
+fetched_at: "2026-12-06T06:34:25Z"
+last_modified: "Sun, 06 Dec 2026 06:16:24 GMT"
 tags: ["case-studies"]
 ---
 

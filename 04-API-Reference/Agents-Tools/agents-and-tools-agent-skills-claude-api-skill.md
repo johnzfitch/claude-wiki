@@ -2,7 +2,7 @@
 title: "Claude API skill - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:35:05Z"
+fetched_at: "2026-12-06T06:29:35Z"
 tags: ["agents", "api"]
 ---
 
@@ -92,15 +92,13 @@ The skill ships with [Claude Code](../../02-Claude-Code-CLI/code-home.md) and re
 
 You can also invoke it directly:
 
-Claude Code
-
 Use this skill in Claude Code
 
-Run in
+/claude-api
 
-`❯``/claude-api`
+claude.ai/codeWeb
 
-
+
 
 For more about how bundled skills work in Claude Code, see the [Claude Code skills documentation](../../08-Plugins-Skills/skills.md#bundled-skills).
 
@@ -116,15 +114,13 @@ npx skills add https://github.com/anthropics/skills --skill claude-api
 
 Or ask Claude Code to install it as a [Claude Code plugin](../../08-Plugins-Skills/plugins.md):
 
-Claude Code
-
 Let Claude Code install this for you
 
-Run in
+Install the claude-api plugin from the anthropics/skills plugin marketplace
 
-`❯``Install the claude-api plugin from the anthropics/skills plugin marketplace`
+claude.ai/codeWeb
 
-
+
 
 ### Manual install commands
 
@@ -139,37 +135,31 @@ Run in
 
 The Claude API skill can perform Claude model migrations across a code base. Invoke it directly with the `migrate` subcommand:
 
-Claude Code
-
 Let Claude Code migrate your code for you
 
-Run in
+/claude-api migrate this project to the latest Claude Opus model
 
-`❯``/claude-api`` migrate this project to the latest Claude Opus model`
+claude.ai/codeWeb
 
-
+
 
 You can also pass a specific scope up front to skip the scope-confirmation question:
 
-Claude Code
+Let Claude Code migrate your code for you
+
+/claude-api migrate everything under src/ to the latest Claude Opus model
+
+claude.ai/codeWeb
+
+
 
 Let Claude Code migrate your code for you
 
-Run in
+/claude-api migrate apps/api.py and apps/worker.py to the latest Claude Opus model
 
-`❯``/claude-api`` migrate everything under src/ to the latest Claude Opus model`
+claude.ai/codeWeb
 
-
-
-Claude Code
-
-Let Claude Code migrate your code for you
-
-Run in
-
-`❯``/claude-api`` migrate apps/api.py and apps/worker.py to the latest Claude Opus model`
-
-
+
 
 When the scope is ambiguous (for example, a bare `/claude-api migrate to claude-opus-5-5`), the skill asks you to choose among the entire working directory, a specific subdirectory, or an explicit file list before editing any files. This applies to both Messages API and Managed Agents callers.
 
@@ -199,15 +189,13 @@ For the full list of model-specific changes the skill applies, see [Migrating to
 
 [Preserved thinking](../Guides/build-with-claude-preserved-thinking.md) keeps a `thinking` block valid only while the `system` prompt, `tools`, and messages before it stay unchanged. To find and fix the places where your code edits that history, open the repository that builds your requests and invoke the `preserved-thinking-migration` subcommand:
 
-Claude Code
-
 Let Claude Code check your code for you
 
-Run in
+/claude-api preserved-thinking-migration
 
-`❯``/claude-api`` preserved-thinking-migration`
+claude.ai/codeWeb
 
-
+
 
 The skill works through five steps:
 
@@ -225,15 +213,13 @@ The test requests and replays are real Messages API requests, billed at the mode
 
 To scaffold a new Managed Agent, invoke the `managed-agents-onboard` subcommand:
 
-Claude Code
-
 Let Claude Code set up your agent for you
 
-Run in
+/claude-api managed-agents-onboard
 
-`❯``/claude-api`` managed-agents-onboard`
+claude.ai/codeWeb
 
-
+
 
 The skill runs an interview that walks you through the Managed Agents mental model (Agent configs versus Sessions), templates an agent config, configures environments and tools, sets up the session loop, and emits runnable code for your language. The skill also covers the mandatory **Agent (once) → Session (every run)** flow: `model`, `system`, and `tools` live on the agent, never on the session, and you create each agent once and reference it by ID.
 
@@ -243,15 +229,13 @@ Managed Agents requires the `managed-agents-2026-04-01` beta header, which the S
 
 To compare an agent’s settings with the guide [Secure your Managed Agents deployment](../Other/managed-agents-secure-deployment.md), invoke the `managed-agents-secure` subcommand of the skill bundled with Claude Code:
 
-Claude Code
-
 Let Claude Code check your agent against the security guide
 
-Run in
+/claude-api managed-agents-secure
 
-`❯``/claude-api`` managed-agents-secure`
+claude.ai/codeWeb
 
-
+
 
 Add the agent’s ID after the subcommand, or the skill asks for it. The skill fetches the guide, then reads the agent, its recent sessions and [scheduled deployments](../Other/managed-agents-scheduled-deployments.md), and the environments and vaults they use. Unless you ask it not to, it also searches the current folder’s files for text that looks like a secret key. It lists only the names of matching files. It changes nothing. The report lists each setting to change with its recommended value, the questions only you can answer, and what it did not read.
 
@@ -263,39 +247,33 @@ Here are examples of tasks the skill helps Claude handle:
 
 **Building a chat application:**
 
-Claude Code
-
 Let Claude Code build this for you
 
-Run in
+Build a streaming chat UI with the Claude API in TypeScript
 
-`❯``Build a streaming chat UI with the Claude API in TypeScript`
+claude.ai/codeWeb
 
-
+
 
 **Migrating an existing project:**
 
-Claude Code
-
 Let Claude Code migrate your code for you
 
-Run in
+/claude-api migrate this code base to the latest Claude Opus model and re-tune effort
 
-`❯``/claude-api`` migrate this code base to the latest Claude Opus model and re-tune effort`
+claude.ai/codeWeb
 
-
+
 
 **Onboarding a new Managed Agent:**
 
-Claude Code
-
 Let Claude Code set up your agent for you
 
-Run in
+/claude-api managed-agents-onboard
 
-`❯``/claude-api`` managed-agents-onboard`
+claude.ai/codeWeb
 
-
+
 
 In each case, the skill loads the relevant language-specific documentation and guides Claude through the implementation using current API patterns and best practices.
 

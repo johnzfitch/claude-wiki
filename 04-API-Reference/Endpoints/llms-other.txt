@@ -1416,7 +1416,7 @@ This is an experimental API. Request and response shapes, rate limits, and token
 
 This endpoint is the HTTP entry point. POSTing to it starts a new run of an existing routine and returns the resulting session ID and URL. Typical callers are alerting systems, CI pipelines, and internal tools that need to start a Claude Code session programmatically.
 
-Calling this endpoint requires a claude.ai account on a Pro, Max, Ultra, Team, or Enterprise plan with [Claude Code on the web](../../02-Claude-Code-CLI/claude-code-on-the-web.md) enabled. Authenticate with a per-routine bearer token created in the Claude Code web UI rather than a Claude API key.
+Calling this endpoint requires a claude.ai account on a Pro, Max, Ultra, Team, or Enterprise plan with [Claude Code on the web](../../02-Claude-Code-CLI/claude-code-on-the-web.md) enabled. Authenticate with a per-routine bearer token created in the Claude Code web UI rather than Claude Platform credentials.
 
 ## Differences from the Claude Platform
 
@@ -1424,8 +1424,8 @@ The routine fire endpoint belongs to the Claude Code product surface, which diff
 
 | Aspect | This endpoint | Claude Platform APIs |
 |:---|:---|:---|
-| Authentication | `Authorization: Bearer` with a per-routine token (`sk-ant-oat01-...`) created at [claude.ai/code/routines](https://claude.ai/code/routines) | A Claude API key from Claude Console, sent as `Authorization: Bearer` |
-| Token scope | One routine only; no read access | Workspace-level |
+| Authentication | `Authorization: Bearer` with a per-routine token (`sk-ant-oat01-...`) created at [claude.ai/code/routines](https://claude.ai/code/routines) | [Access token or Developer API key](../Other/manage-claude-authentication.md), sent as `Authorization: Bearer` |
+| Token scope | One routine only; no read access | Workspace or organization |
 | SDK support | None | Available in all [client SDKs](../Other/cli-sdks-libraries-overview.md) |
 | Billing | Claude Code subscription usage on claude.ai | Claude Platform usage |
 | Path namespace | `/v1/claude_code/...` | `/v1/...` |
@@ -1568,7 +1568,7 @@ To learn how routine usage interacts with subscription limits and extra usage bi
 
 ## SDK support
 
-This endpoint is not in the Anthropic SDKs. Its token model differs from API key authentication, and typical callers such as CI jobs and alerting webhooks send the request directly.
+This endpoint is not in the SDK. Its token model differs from Claude Platform authentication, and typical callers such as CI jobs and alerting webhooks send the request directly.
 
 ## See also
 
@@ -2706,11 +2706,11 @@ The API follows a predictable HTTP error code format:
 
 - 400 - `invalid_request_error`: There’s an issue with the format or content of your request. The API might also use this error type for other 4XX status codes not listed in this section. The API also returns a 400 when usage reaches an organization or workspace [spend limit you set](rate-limits.md#setting-your-own-spend-limit). Limits on the [Claude Code workspace](../Other/manage-claude-workspaces.md#claude-code-workspace) are the exception: they can return a 429 instead. If the message names a problem with your request, look for it in [Common validation errors](#common-validation-errors).
 
-- 401 - `authentication_error`: There’s an issue with your [API key](../Other/get-api-key.md) (for example, it’s malformed, revoked, or expired; see [Key expiration](../Other/manage-claude-authentication.md#key-expiration)). On Claude Platform on AWS, this can also indicate a problem with your AWS credentials or SigV4 signature.
+- 401 - `authentication_error`: There’s an issue with your credential (for example, an API key that’s malformed, revoked, or expired; see [Key expiration](../Other/manage-claude-api-keys.md#key-expiration)). On Claude Platform on AWS, this can also indicate a problem with your AWS credentials or SigV4 signature. For the credentials you can send, see [Authentication](../Other/manage-claude-authentication.md). To create a key, see [Get your Claude API key](../Other/get-api-key.md).
 
   On Claude Models on Google Cloud (Anthropic managed), a 401 can mean a problem with your [Google Cloud credentials](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#authentication).
 
-  A 401 whose message begins `CORS requests are not allowed for this Organization` is not a problem with your API key. The request included an `Origin` header, which browsers add, and your organization cannot call the Claude API directly from a browser. The message continues `because of custom retention settings` or `because of its settings`. The first appears only for data retention arrangements such as zero data retention (ZDR); the second is the general case. No change to the browser request fixes it, so send the request from your own back end; see [Browser-based applications](../Other/manage-claude-authentication.md#browser-based-applications).
+  A 401 whose message begins `CORS requests are not allowed for this Organization` is not a problem with your credential. The request includes an `Origin` header, which browsers add, and a setting on your organization or workspace blocks requests sent directly from a browser. The message continues `because of custom retention settings` or `because of its settings`. The first ending appears only for data retention arrangements, such as zero data retention (ZDR). The second appears for every other setting that blocks browser requests. No change to the browser request fixes it, so send the request from your own back end; see [Browser-based applications](../Other/manage-claude-authentication.md#browser-based-applications).
 
 - 402 - `billing_error`: There’s an issue with your billing or payment information. Check your payment details in the [Claude Console](../Other/platform-claude-com-playground.md), or in AWS Marketplace if you’re using Claude Platform on AWS.
 
@@ -2732,7 +2732,7 @@ The API follows a predictable HTTP error code format:
 
   To tell the spend cap from a rate limit in code, check the [error code](#error-codes).
 
-- 500 - `api_error`: An unexpected error has occurred internal to Anthropic’s systems. Retry only if the response’s `x-should-retry` header isn’t `false` (see [Retries](#retries)). If the error persists, contact support with the [request ID](#request-id). If the error type is `timeout_error` instead, see the 504 entry.
+- 500 - `api_error`: An unexpected error has occurred internal to Anthropic’s systems. Don’t retry if the response’s `x-should-retry` header is `false` (see [Retries](#retries)). If the error persists, contact support with the [request ID](#request-id). If the error type is `timeout_error` instead, see the 504 entry.
 
 - 504 - `timeout_error`: The request timed out while processing. The API also returns `timeout_error` with other status codes, such as a 500 when a request reaches the server’s time limit before the response starts. For long-running Messages API requests, use the [streaming Messages API](../Guides/build-with-claude-streaming.md). See [Long requests](#long-requests) for more options.
 
@@ -4732,11 +4732,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -4921,7 +4929,7 @@ max_tokens: number
 
 The maximum number of tokens to generate before stopping.
 
-Note that our models may stop *before* reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.
+Note that our models may stop *before* reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.
 
 Set to `0` to populate the [prompt cache](../Guides/build-with-claude-prompt-caching.md#pre-warming-the-cache) without generating a response.
 
@@ -5049,6 +5057,138 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
+
+"claude-fable-5-2"
+
+
+
+Built for the most ambitious work in coding, enterprise workflows, and the sciences
+
+"claude-mythos-5-2"
+
+
+
+Built for the most demanding cybersecurity and life sciences research, available through verification programs
+
+"claude-haiku-5-5"
+
+
+
+Fastest model for high-volume, real-time tasks
+
+"claude-sonnet-5-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5-1"
+
+
+
+Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
+
+"claude-opus-5-5"
+
+
+
+Powerful intelligence for coding, knowledge work, and long-running agents
+
+"claude-mythos-5-1"
+
+
+
+Our most capable model for cybersecurity and biology research, available through trusted access programs
+
+"claude-sonnet-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5"
+
+
+
+Next generation of intelligence for the hardest knowledge work and coding problems
+
+"claude-mythos-5"
+
+
+
+Most capable model for cybersecurity and biology research
+
+"claude-opus-5"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-8"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-7"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-6"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-sonnet-4-6"
+
+
+
+Best combination of speed and intelligence
+
+"claude-haiku-4-5"
+
+
+
+"claude-haiku-4-5-20251001"
+
+
+
+
+
+"claude-mythos-preview"⁠Deprecated
+
+
+
+New class of intelligence, strongest in coding and cybersecurity
+
+Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5-20251101"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+string
+
+
 
 
 
@@ -5297,7 +5437,7 @@ speed: optional "standard" or "fast" or null
 
 The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../Guides/build-with-claude-fast-mode.md) for which models.
+Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../Guides/build-with-claude-fast-mode.md) for which models.
 
 One of the following:
 
@@ -5906,23 +6046,43 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
-error code [workspace_human_review_disabled](https://platform.claude.com/docs/en/api/http/$shared#workspace_human_review_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "workspace_human_review_disabled"
+
+
 
 The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
 
-error code [enforced_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#enforced_spend_limit_reached)HTTP status 429
+
+
+HTTP status 429error_code: "enforced_spend_limit_reached"
+
+
 
 The organization has crossed the monthly API usage threshold of its API tier.
 
@@ -6110,11 +6270,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -6448,11 +6616,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -6637,15 +6813,27 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -6737,11 +6925,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -8465,7 +8661,7 @@ max_tokens: number
 
 The maximum number of tokens to generate before stopping.
 
-Note that our models may stop *before* reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.
+Note that our models may stop *before* reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.
 
 Set to `0` to populate the [prompt cache](../Guides/build-with-claude-prompt-caching.md#pre-warming-the-cache) without generating a response.
 
@@ -8593,6 +8789,138 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
+
+"claude-fable-5-2"
+
+
+
+Built for the most ambitious work in coding, enterprise workflows, and the sciences
+
+"claude-mythos-5-2"
+
+
+
+Built for the most demanding cybersecurity and life sciences research, available through verification programs
+
+"claude-haiku-5-5"
+
+
+
+Fastest model for high-volume, real-time tasks
+
+"claude-sonnet-5-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5-1"
+
+
+
+Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
+
+"claude-opus-5-5"
+
+
+
+Powerful intelligence for coding, knowledge work, and long-running agents
+
+"claude-mythos-5-1"
+
+
+
+Our most capable model for cybersecurity and biology research, available through trusted access programs
+
+"claude-sonnet-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5"
+
+
+
+Next generation of intelligence for the hardest knowledge work and coding problems
+
+"claude-mythos-5"
+
+
+
+Most capable model for cybersecurity and biology research
+
+"claude-opus-5"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-8"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-7"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-6"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-sonnet-4-6"
+
+
+
+Best combination of speed and intelligence
+
+"claude-haiku-4-5"
+
+
+
+"claude-haiku-4-5-20251001"
+
+
+
+
+
+"claude-mythos-preview"⁠Deprecated
+
+
+
+New class of intelligence, strongest in coding and cybersecurity
+
+Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5-20251101"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+string
+
+
 
 
 
@@ -8841,7 +9169,7 @@ speed: optional "standard" or "fast" or null
 
 The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../Guides/build-with-claude-fast-mode.md) for which models.
+Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../Guides/build-with-claude-fast-mode.md) for which models.
 
 One of the following:
 
@@ -9769,6 +10097,138 @@ See [models](https://docs.anthropic.com/en/docs/models-overview) for additional 
 
 One of the following:
 
+"claude-fable-5-2"
+
+
+
+Built for the most ambitious work in coding, enterprise workflows, and the sciences
+
+"claude-mythos-5-2"
+
+
+
+Built for the most demanding cybersecurity and life sciences research, available through verification programs
+
+"claude-haiku-5-5"
+
+
+
+Fastest model for high-volume, real-time tasks
+
+"claude-sonnet-5-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5-1"
+
+
+
+Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
+
+"claude-opus-5-5"
+
+
+
+Powerful intelligence for coding, knowledge work, and long-running agents
+
+"claude-mythos-5-1"
+
+
+
+Our most capable model for cybersecurity and biology research, available through trusted access programs
+
+"claude-sonnet-5"
+
+
+
+Efficient model for coding and agents
+
+"claude-fable-5"
+
+
+
+Next generation of intelligence for the hardest knowledge work and coding problems
+
+"claude-mythos-5"
+
+
+
+Most capable model for cybersecurity and biology research
+
+"claude-opus-5"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-8"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-7"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-6"
+
+
+
+Powerful intelligence for long-running agents and coding
+
+"claude-sonnet-4-6"
+
+
+
+Best combination of speed and intelligence
+
+"claude-haiku-4-5"
+
+
+
+"claude-haiku-4-5-20251001"
+
+
+
+
+
+"claude-mythos-preview"⁠Deprecated
+
+
+
+New class of intelligence, strongest in coding and cybersecurity
+
+Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5-20251101"⁠Deprecated
+
+
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+string
+
+
+
 
 
 role: "assistant"
@@ -9943,147 +10403,307 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. Once the stream has started, the response status is already 200, so a later error comes through the stream, with no status of its own. To identify it, use `error.details.error_code` if the error has one, and `error.type` if not.
 
-error code [available_tools_limit_exceeded](https://platform.claude.com/docs/en/api/http/messages#available_tools_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "available_tools_limit_exceeded"
+
+
 
 The tools available after a message exceed a limit on their number or their size.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [claude_code_version_too_old](https://platform.claude.com/docs/en/api/http/$shared#claude_code_version_too_old)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_version_too_old"
+
+
 
 The request comes from a Claude Code version older than the minimum that the requested model or the organization requires. Update Claude Code, then retry.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [cmek_key_network_blocked](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_network_blocked)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_network_blocked"
+
+
 
 The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
-error code [compaction_block_ambiguous](https://platform.claude.com/docs/en/api/http/messages#compaction_block_ambiguous)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_block_ambiguous"
+
+
 
 `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
 
-error code [compaction_block_misplaced](https://platform.claude.com/docs/en/api/http/messages#compaction_block_misplaced)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_block_misplaced"
+
+
 
 The `compaction` block is not the first block of the conversation, or is in a `system` message.
 
-error code [compaction_content_mismatch](https://platform.claude.com/docs/en/api/http/messages#compaction_content_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_content_mismatch"
+
+
 
 The `compaction` block's `content` differs from the text its `signature` recorded.
 
-error code [compaction_incomplete_turn](https://platform.claude.com/docs/en/api/http/messages#compaction_incomplete_turn)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_incomplete_turn"
+
+
 
 The compaction request ends on an `assistant` turn that is not finished.
 
-error code [compaction_nothing_to_summarize](https://platform.claude.com/docs/en/api/http/messages#compaction_nothing_to_summarize)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_nothing_to_summarize"
+
+
 
 `messages` holds no `user` or `assistant` content to summarize or adopt.
 
-error code [compaction_signature_invalid](https://platform.claude.com/docs/en/api/http/messages#compaction_signature_invalid)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_signature_invalid"
+
+
 
 The `compaction` block's `signature` does not verify.
 
-error code [compaction_too_many_tool_references](https://platform.claude.com/docs/en/api/http/messages#compaction_too_many_tool_references)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_too_many_tool_references"
+
+
 
 The conversation references more distinct tools than a `compaction` block can record.
 
-error code [compaction_tool_changes_mismatch](https://platform.claude.com/docs/en/api/http/messages#compaction_tool_changes_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_tool_changes_mismatch"
+
+
 
 The `compaction` block's `tool_changes` differs from what was returned with the block.
 
-error code [image_dimensions_too_large](https://platform.claude.com/docs/en/api/http/messages#image_dimensions_too_large)HTTP status 400
+
+
+HTTP status 400error_code: "image_dimensions_too_large"
+
+
 
 The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
-error code [request_body_encoding_invalid](https://platform.claude.com/docs/en/api/http/$shared#request_body_encoding_invalid)HTTP status 400
+
+
+HTTP status 400error_code: "organization_url_fetch_disabled"
+
+
+
+Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
+
+
+HTTP status 400error_code: "request_body_encoding_invalid"
+
+
 
 The request body is not valid for its `Content-Encoding`.
 
-error code [request_body_encoding_unsupported](https://platform.claude.com/docs/en/api/http/$shared#request_body_encoding_unsupported)HTTP status 400
+
+
+HTTP status 400error_code: "request_body_encoding_unsupported"
+
+
 
 The request's `Content-Encoding` is not supported.
 
-error code [thread_already_continued](https://platform.claude.com/docs/en/api/http/messages#thread_already_continued)HTTP status 400
+
+
+HTTP status 400error_code: "thread_already_continued"
+
+
 
 The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
 
-error code [thread_continue_in_flight](https://platform.claude.com/docs/en/api/http/messages#thread_continue_in_flight)HTTP status 400
+
+
+HTTP status 400error_code: "thread_continue_in_flight"
+
+
 
 Another request is still continuing from the same `previous_message_id`. Wait for it to complete and continue from its response `id`, or replay the full conversation with `thread: {"type": "create"}`.
 
-error code [thread_fingerprint_mismatch](https://platform.claude.com/docs/en/api/http/messages#thread_fingerprint_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "thread_fingerprint_mismatch"
+
+
 
 A field that must stay the same across a Thread's turns differs from the value stored with the Thread; the message names each such field. Send the stored values, or replay the full conversation with `thread: {"type": "create"}` to change them.
 
-error code [thread_unsupported_request](https://platform.claude.com/docs/en/api/http/messages#thread_unsupported_request)HTTP status 400
+
+
+HTTP status 400error_code: "thread_unsupported_request"
+
+
 
 The request combines `thread` with a request field or an organization setting that Threads do not support; `unsupported`, when present, names it. Send the full conversation without `thread`, or change that field.
 
-error code [tool_name_conflict](https://platform.claude.com/docs/en/api/http/messages#tool_name_conflict)HTTP status 400
+
+
+HTTP status 400error_code: "tool_name_conflict"
+
+
 
 A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
 
-error code [tool_reference_unresolved](https://platform.claude.com/docs/en/api/http/messages#tool_reference_unresolved)HTTP status 400
+
+
+HTTP status 400error_code: "tool_reference_unresolved"
+
+
 
 A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
 
-error code [user_profile_required](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_required)HTTP status 400
+
+
+HTTP status 400error_code: "user_profile_required"
+
+
 
 The request sets `billing_policy.bill_to` to `"user_profile"` but names no user profile. Name the profile to bill in the `anthropic-user-profile-id` header.
 
-error code [linked_organization_billing_unavailable](https://platform.claude.com/docs/en/api/http/$shared#linked_organization_billing_unavailable)HTTP status 402
+
+
+HTTP status 402error_code: "linked_organization_billing_unavailable"
+
+
 
 Anthropic cannot currently bill the organization linked to the request's user profile, for a reason that lies with that organization's own account. The response does not say what the reason is.
 
-error code [linked_organization_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#linked_organization_spend_limit_reached)HTTP status 402
+
+
+HTTP status 402error_code: "linked_organization_spend_limit_reached"
+
+
 
 The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
 
-error code [user_profile_billing_not_authorized](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_billing_not_authorized)HTTP status 403
+
+
+HTTP status 403error_code: "user_profile_billing_not_authorized"
+
+
 
 The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
 
-error code [user_profile_not_billable](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_billable)HTTP status 403
+
+
+HTTP status 403error_code: "user_profile_not_billable"
+
+
 
 The request's user profile cannot be billed. The response gives no more specific error code and does not say what the reason is.
 
-error code [thread_not_found](https://platform.claude.com/docs/en/api/http/messages#thread_not_found)HTTP status 404
+
+
+HTTP status 404error_code: "thread_not_found"
+
+
 
 No usable Thread state was found for `previous_message_id`. Replay the full conversation with `thread: {"type": "create"}` to start a new Thread.
 
-error code [skill_read_blocked_undecryptable](https://platform.claude.com/docs/en/api/http/skills#skill_read_blocked_undecryptable)HTTP status 409
+
+
+HTTP status 409error_code: "skill_read_blocked_undecryptable"
+
+
 
 A custom skill the request names is stored under an encryption key state the workspace cannot currently decrypt.
 
-error code [request_body_too_large_after_decoding](https://platform.claude.com/docs/en/api/http/$shared#request_body_too_large_after_decoding)HTTP status 413
+
+
+HTTP status 413error_code: "request_body_too_large_after_decoding"
+
+
 
 The compressed request body exceeds the request size limit once decoded.
 
-error code [contract_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#contract_spend_limit_reached)HTTP status 429
+
+
+HTTP status 429error_code: "contract_spend_limit_reached"
+
+
 
 The organization has reached the spend limit of its contract.
 
-error code [enforced_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#enforced_spend_limit_reached)HTTP status 429
+
+
+HTTP status 429error_code: "enforced_spend_limit_reached"
+
+
 
 The organization has crossed the monthly API usage threshold of its API tier.
 
-error code [ramp_limit_exceeded](https://platform.claude.com/docs/en/api/http/$shared#ramp_limit_exceeded)HTTP status 429
+
+
+HTTP status 429error_code: "ramp_limit_exceeded"
+
+
 
 The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
-error code [cmek_key_unreachable](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_unreachable)HTTP status 503
+
+
+HTTP status 503error_code: "cmek_key_unreachable"
+
+
 
 The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
 
-error code [compaction_unavailable](https://platform.claude.com/docs/en/api/http/messages#compaction_unavailable)HTTP status 529
+
+
+HTTP status 503error_code: "storage_not_ready"
+
+
+
+This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+
+
+
+HTTP status 529error_code: "compaction_unavailable"
+
+
 
 The compaction could not be completed for a transient server reason. Retry the request.
 
@@ -18984,11 +19604,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -19286,11 +19914,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
@@ -19768,7 +20404,7 @@ To use the OpenAI SDK compatibility feature, you'll need to:
 1. Use an official OpenAI SDK
 2. Change the following
    * Update your base URL to point to the Claude API
-   * Replace your API key with a [Claude API key](../Other/platform-claude-com-playground.md)
+   * Replace your API key with a [Claude API key](../Other/playground.md)
    * Update your model name to use a [Claude model](../../20-Models/about-claude-models-overview.md)
 3. Review the documentation below for what features are supported
 
@@ -20398,20 +21034,20 @@ Understand the Claude API’s available endpoints, authentication headers, clien
 
 
 
-The Claude API is a RESTful API at `https://api.anthropic.com` that provides programmatic access to Claude models and Claude Managed Agents.
+The Claude API is a RESTful API at `https://api.anthropic.com` that lets your own code use Claude models and Claude Managed Agents. For example, your code can send messages to Claude or run agent sessions in managed cloud sandboxes.
 
 
 
-**New to Claude?** For direct model access, start with [Get started](../../01-Getting-Started/get-started.md) and [Working with Messages](../Guides/build-with-claude-working-with-messages.md). For managed agent infrastructure, see the [Claude Managed Agents quickstart](../Other/managed-agents-quickstart.md).
+**New to Claude?** For direct model access, start with [Get started with Claude](../../01-Getting-Started/get-started.md) and [Using the Messages API](../Guides/build-with-claude-working-with-messages.md). For managed agent infrastructure, see [Get started with Claude Managed Agents](../Other/managed-agents-quickstart.md).
 
 ## Prerequisites
 
 To use the Claude API, you need:
 
 - A [Claude Console account](../Other/platform-claude-com-playground.md)
-- An [API key](../Other/platform-claude-com-playground.md) from the Console, or a configured [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md) rule
+- A way to authenticate (see [Authentication](../Other/manage-claude-authentication.md))
 
-For step-by-step setup instructions, see [Get started](../../01-Getting-Started/get-started.md).
+For step-by-step setup instructions, see [Get started with Claude](../../01-Getting-Started/get-started.md). To try the API in your browser first, use [playground in the Claude Console](../Other/playground.md) (`platform.claude.com/playground`).
 
 ## Available APIs
 
@@ -20434,23 +21070,29 @@ For the complete API reference with all endpoints, parameters, and response sche
 
 ## Authentication
 
-For details on each authentication method and when to use it, see [Authentication](../Other/manage-claude-authentication.md). Requests to the Claude API include these headers:
+Choose how to authenticate by where your code runs:
+
+- **On your own computer:** [Sign in with the CLI](../Other/manage-claude-authentication.md#sign-in-with-the-cli) by running `ant auth login`. For a direct HTTP request, that section of the Authentication page shows how to get an access token and send it.
+- **In CI or on a server with an identity provider:** Use [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md). For a direct HTTP request, that page’s [Construct the SDK client](../Other/manage-claude-workload-identity-federation.md#construct-the-sdk-client) section shows how to get an access token and send it.
+- **Anywhere else:** For other methods, such as App Attest for an iOS or macOS app or a Developer API key, see [Authentication](../Other/manage-claude-authentication.md). To create a key, see [Get your Claude API key](../Other/get-api-key.md).
+
+To manage an organization through the Admin API or the Compliance API, see [Admin API keys and tokens](../Other/manage-claude-admin-api-keys.md).
+
+For direct HTTP requests that call Claude, send these headers:
 
 | Header | Value | Required |
 |----|----|----|
-| `Authorization` | `Bearer <token>`, where `<token>` is your API key or a short-lived access token obtained from `POST /v1/oauth/token` through [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md) | Yes, unless `x-api-key` is set |
-| `x-api-key` | Your API key from Console. Legacy fallback for `Authorization`, still supported | No |
-| `anthropic-workspace-id` | ID of the [workspace](../Other/manage-claude-workspaces.md) the request runs in (for example, `wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ`). See [Select a workspace](../Other/manage-claude-authentication.md#select-a-workspace). | Required with an API key that isn’t scoped to a workspace. Optional for other API keys. A key created for a single workspace runs in that workspace when you omit the header. Not used with Workload Identity Federation tokens, which select a workspace at token exchange. |
+| `Authorization` | `Bearer <token>`, where `<token>` is an access token or a Developer API key | Yes, unless `x-api-key` is set |
+| `x-api-key` | A Developer API key. Legacy fallback for `Authorization`. Access tokens don’t go in this header. | No |
+| `anthropic-workspace-id` | ID of the workspace the request runs in (for example, `wrkspc_01AbCdEfGhJkLmNpQrStUvWx`). See [Select a workspace](../Other/manage-claude-api-keys.md#select-a-workspace) on the Developer API keys page. | With a Developer API key scoped to the organization |
 | `anthropic-version` | API version (for example, `2026-10-21`) | Yes |
 | `content-type` | `application/json` | Yes |
 
-If you are using the [Client SDKs](#client-sdks), the SDK sends the authentication, version, and content-type headers automatically; you pass `anthropic-workspace-id` yourself when your key needs it. For API versioning details, see [API versions](versioning.md).
+If you use the [client SDK](#client-sdks), it sends the authentication, version, and content-type headers for you. With a Developer API key scoped to the organization, pass `anthropic-workspace-id` yourself.
 
-When accessing Claude through a [cloud platform](#claude-api-vs-cloud-platforms), authentication is integrated with the cloud provider’s IAM system. See the platform-specific documentation for supported credential types, required headers, and authentication options.
+For API versioning details, see [API versions](versioning.md).
 
-### Getting API keys
-
-The API is made available through the web [Console](../Other/platform-claude-com-playground.md). In the Console, you can use [playground](../Other/platform-claude-com-playground.md) (`platform.claude.com/playground`) to try out the API in the browser and then generate API keys on the [API keys](../Other/platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`). To learn how, see [Get your Claude API key](../Other/get-api-key.md). You choose each key’s type (see [Key types](../Other/manage-claude-authentication.md#key-types)) and its [expiration](../Other/manage-claude-authentication.md#key-expiration) when you create it. Use [workspaces](../Other/platform-claude-com-playground.md) in the Console to separate environments and [control spend](rate-limits.md) by use case.
+On a [cloud platform](#claude-api-vs-cloud-platforms), use that platform’s own credentials.
 
 ## Client SDKs
 
@@ -20494,7 +21136,7 @@ Access Claude through AWS, Google Cloud, or Microsoft Azure:
 
 
 
-Claude Managed Agents is available through the first-party Claude API, [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), and [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). For feature availability across platforms, see the [Features overview](../Guides/build-with-claude-overview.md).
+Claude Managed Agents is available through the first-party Claude API, [Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md), [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), and [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). For feature availability across platforms, see the [Features overview](../Guides/build-with-claude-overview.md).
 
 ## Request and response format
 
@@ -20522,10 +21164,12 @@ The Claude API includes the following headers in its responses:
 | Header | Description |
 |----|----|
 | `request-id` | A globally unique identifier for the request, such as `req_018EeWyXxfu5pfWkrYcMdjWG`. Include it when you contact support about a specific request. See [Request ID](errors.md#request-id). |
-| `anthropic-organization-id` | The ID of the organization that the API key or access token used in the request belongs to. |
-| `anthropic-workspace-id` | The `wrkspc_`-prefixed ID of the [workspace](../Other/manage-claude-workspaces.md) that the API key or access token resolved to, such as `wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ`, including when that is your organization’s Default Workspace. Absent when the credential doesn’t resolve to a workspace (for example, on Admin API requests) or the request fails before authentication completes. See [Identify the workspace behind an API response](../Other/manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response). |
+| `anthropic-organization-id` | The ID of the organization that the request’s credential belongs to. |
+| `anthropic-workspace-id` | The ID of the workspace that the request’s credential resolved to, such as `wrkspc_01AbCdEfGhJkLmNpQrStUvWx`. |
 
-For the rate limit headers, see [Response headers](rate-limits.md#response-headers) in Rate limits. For examples that read a response header by name with each SDK, see [Identify the workspace behind an API response](../Other/manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response).
+The `anthropic-workspace-id` header is present even when the workspace is your organization’s default workspace.
+
+For the rate limit headers, see [Response headers](rate-limits.md#response-headers) in Rate limits. For examples that read a response header by name with each SDK, see [Identify the workspace behind an API response](../Other/manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response) on the Workspaces page.
 
 
 
@@ -20533,17 +21177,17 @@ Claude Platform on AWS adds an AWS request ID (`x-amzn-requestid`) alongside the
 
 ## Pagination
 
-List endpoints return results in pages. Most newer list endpoints use the `page` and `next_page` cursor scheme described in this section. Some use a different scheme; see the note at the end of this section. Use the `limit` query parameter to control the page size and the `page` query parameter to fetch an adjacent page. Each response includes a `data` array alongside cursor fields for navigating between pages.
+List endpoints return results in pages. Each response holds one page of results in a `data` array. Many list endpoints use the `page` and `next_page` cursors described in the following table.
 
 | Name | Location | Description |
 |----|----|----|
 | `limit` | Query parameter | Maximum number of items to return per page. |
 | `page` | Query parameter | Opaque cursor from a previous response. Pass a `next_page` or `prev_page` value here to fetch the adjacent page. |
 | `order` | Query parameter | Sort direction for the results (`asc` or `desc`), on list endpoints that support sorting. A `page` cursor is only valid with the `order` it was created with. |
-| `next_page` | Response field | Cursor for the next page, or `null` if there are no more results. |
-| `prev_page` | Response field | Cursor for the previous page on endpoints that support backward pagination (currently `GET /v1/sessions`), or `null` if you are on the first page. Other list endpoints omit the field. |
+| `next_page` | Response field | Cursor for the next page or `null` if there are no more results. |
+| `prev_page` | Response field | Cursor for the previous page or `null` on the first page. Only `GET /v1/sessions` returns this field. |
 
-To go back a page, pass `prev_page` as the `page` parameter. `prev_page` is `null` when you’re on the first page. Not all list endpoints support `prev_page`. Only `GET /v1/sessions` returns `prev_page`; on list endpoints that do not support backward pagination, the field is absent from the response rather than `null`. For a request walkthrough, see [Listing sessions](../Other/managed-agents-session-operations.md#listing-sessions).
+For an example that pages forward and back through `GET /v1/sessions`, see [Listing sessions](../Other/managed-agents-session-operations.md#listing-sessions).
 
 The SDK provides an auto-paginating iterator that follows `next_page` for you. For example, `for session in client.beta.sessions.list()` walks through every session. SDK auto-pagination is forward-only; to go back a page, read `prev_page` from the response and pass it back as the `page` parameter yourself. See [SDKs, CLI, and libraries](../Other/cli-sdks-libraries-overview.md) for details.
 
@@ -20562,8 +21206,8 @@ The API enforces rate limits and spend limits to prevent misuse and manage capac
 
 To check or raise your limits:
 
-- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md).
-- **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits).
+- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/spending-rate-limits.md).
+- **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits).
 - **Request higher limits:** See [Requesting higher limits](rate-limits.md#requesting-higher-limits).
 
 For detailed information about limits, tiers, and the token bucket algorithm used for rate limiting, see [Rate limits](rate-limits.md).
@@ -20633,7 +21277,7 @@ The API enforces service-configured limits at the organization level, but you ca
 - Limits are designed to prevent API abuse, while minimizing impact on common customer usage patterns.
 - Limits are defined by **usage tier**. Organizations are placed on a tier automatically based on usage history and account standing and can move to a higher tier over time as they use the API.
 - New organizations and organizations with limited usage history may start in the Evaluation tier, with limits below the standard limits shown on this page while account history is established. These starting limits are part of how Anthropic prevents fraud and abuse, and they increase automatically as your organization builds usage history.
-- Limits are set at the organization level. You can see your organization’s tier and current limits on the [Rate limits](../Other/platform-claude-com-playground.md) page (`platform.claude.com/usage/limits`) in the [Claude Console](../Other/platform-claude-com-playground.md). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, that page shows **Custom tier** for every organization, whatever its usage tier.
+- Limits are set at the organization level. You can see your organization’s tier and current limits on the [Rate limits](../Other/spending-rate-limits.md) page (`platform.claude.com/spending/rate-limits`) in the [Claude Console](../Other/platform-claude-com-playground.md). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, that page shows **Custom tier** for every organization, whatever its usage tier.
 - You might hit rate limits over shorter time intervals. For instance, a rate of 60 requests per minute (RPM) might be enforced as 1 request per second. Short bursts of requests can exceed the limit and trigger rate limit errors.
 - The following limits are the standard limits for each tier. If you need higher limits, see [Requesting higher limits](#requesting-higher-limits).
 - The API uses the [token bucket algorithm](https://en.wikipedia.org/wiki/Token_bucket) to do rate limiting. This means that your capacity is continuously replenished up to your maximum limit, rather than being reset at fixed intervals.
@@ -20645,7 +21289,7 @@ The API enforces service-configured limits at the organization level, but you ca
 
 **[Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md):** The same monthly spend caps apply, and requests stop at the cap in the same way. Billing and tier increases work differently; see [Spend limits on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#spend-limits).
 
-Each of the Start, Build, and Scale tiers carries a monthly spend cap. The cap is the maximum your organization can spend on the API each calendar month. You can view your organization’s monthly spend cap and set your own limit under [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`).
+Each of the Start, Build, and Scale tiers carries a monthly spend cap. The cap is the maximum your organization can spend on the API each calendar month. You can view your organization’s monthly spend cap and set your own limit under [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`).
 
 | Usage tier | Monthly spend cap |
 |------------|-------------------|
@@ -20685,7 +21329,7 @@ You can also set your own spend limit below your tier’s cap to control costs:
 
     ### Navigate to your spend limits
 
-    Go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`).
+    Go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`).
 
 2.  2
 
@@ -20739,11 +21383,11 @@ For rate limit purposes, only `input_tokens` + `cache_creation_input_tokens` cou
 
 **Example:** With a 2,000,000 ITPM limit and an 80 percent cache hit rate, you could effectively process 10,000,000 total input tokens per minute (2M uncached + 8M cached), because cached tokens don’t count toward your rate limit. Those cached tokens are billed at the [cache read rate](../Guides/build-with-claude-prompt-caching.md#pricing), a fraction of the base input price.
 
-To get the highest throughput within your rate limits, cache repeated content such as system instructions and prompts, large context documents, tool definitions, and conversation history; see [Prompt caching](../Guides/build-with-claude-prompt-caching.md) for guidance. With effective caching, you can substantially increase your actual throughput without raising your rate limits. Monitor your cache hit rate on the [Usage](../Other/platform-claude-com-playground.md) page in the Claude Console to tune your caching strategy.
+To get the highest throughput within your rate limits, cache repeated content such as system instructions and prompts, large context documents, tool definitions, and conversation history; see [Prompt caching](../Guides/build-with-claude-prompt-caching.md) for guidance. With effective caching, you can substantially increase your actual throughput without raising your rate limits. Monitor your cache hit rate on the [Usage](../Other/spending-rate-limits.md) page in the Claude Console to tune your caching strategy.
 
 OTPM rate limits are evaluated in real time as output tokens are produced, counting only the actual tokens generated. The `max_tokens` parameter does not factor into OTPM rate limit calculations, so there is no rate limit downside to setting a higher `max_tokens` value.
 
-Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some rows cover several models that share one limit; see the notes that follow the tables. You can check your current rate limits and behavior on the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console, or read the configured limits and set workspace limits programmatically with the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
+Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some rows cover several models that share one limit; see the notes that follow the tables. You can check your current rate limits and behavior on the [Rate limits](../Other/spending-rate-limits.md) page in the Claude Console, or read the configured limits and set workspace limits programmatically with the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
 
 
@@ -20768,7 +21412,7 @@ Start tier
 | Claude Opus 4.x² | 1,000 | 2,000,000 | 400,000 |
 | Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
 | Claude Sonnet 5 | 1,000 | 2,000,000 | 400,000 |
-| Claude Sonnet 4.x³ | 1,000 | 2,000,000 | 400,000 |
+| Claude Sonnet 4.6 | 1,000 | 2,000,000 | 400,000 |
 | Claude Haiku 5.5 | 4,000 | 2,000,000 | 400,000 |
 | Claude Haiku 4.5 | 1,000 | 2,000,000 | 400,000 |
 
@@ -20783,7 +21427,7 @@ Build tier
 | Claude Opus 4.x² | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
 | Claude Sonnet 5 | 5,000 | 5,000,000 | 1,000,000 |
-| Claude Sonnet 4.x³ | 5,000 | 5,000,000 | 1,000,000 |
+| Claude Sonnet 4.6 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Haiku 5.5 | 10,000 | 5,000,000 | 1,000,000 |
 | Claude Haiku 4.5 | 5,000 | 5,000,000 | 1,000,000 |
 
@@ -20798,19 +21442,17 @@ Scale tier
 | Claude Opus 4.x² | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
 | Claude Sonnet 5 | 10,000 | 10,000,000 | 2,000,000 |
-| Claude Sonnet 4.x³ | 10,000 | 10,000,000 | 2,000,000 |
+| Claude Sonnet 4.6 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Haiku 5.5 | 13,000 | 10,000,000 | 2,000,000 |
 | Claude Haiku 4.5 | 10,000 | 10,000,000 | 2,000,000 |
 
 Custom tier
 
-If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
+If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/spending-rate-limits.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
 
 *^(1 Fable rate limit is a total limit that applies to combined traffic across Claude Fable 5.1 and Claude Fable 5. Claude Fable 5.2 has a separate rate limit and is not part of this combined bucket. Claude Mythos 5.2, Claude Mythos 5.1, and Claude Mythos 5 share a separate combined limit.)*
 
 *^(2 Opus rate limit is a total limit that applies to combined traffic across Claude Opus 4.8, Opus 4.7, Opus 4.6, and Opus 4.5. Claude Opus 4.5 is deprecated on the Claude API. For other platforms, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md). Claude Opus 5.5 and Claude Opus 5 each have a separate rate limit and are not part of this combined bucket.)*
-
-*^(3 Sonnet 4.x rate limit is a total limit that applies to combined traffic across Sonnet 4.6 and Sonnet 4.5. Claude Sonnet 4.5 is deprecated on the Claude API. For other platforms, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md). Claude Sonnet 5.5 and Claude Sonnet 5 each have a separate rate limit and are not part of this combined bucket.)*
 
 ### Ramp limits
 
@@ -20820,7 +21462,7 @@ Your ramp limit is your organization’s highest per-minute usage of the model i
 
 - Ramp limits can apply to any model.
 - Input tokens and output tokens are counted separately.
-- [Fast mode](#fast-mode-rate-limits) usage has its own ramp limits, separate from standard usage of the same model.
+- [Fast mode](../Guides/build-with-claude-fast-mode.md) usage has its own ramp limits, separate from the ramp limits for standard-speed usage of the same model.
 - As with [cache-aware ITPM](#cache-aware-itpm), tokens read from the cache don’t count toward a ramp limit. Uncached input tokens and tokens written to the cache do.
 - The step and the starting amount vary by model and can change. The error message usually states your current ramp limit, the step, and your rate limit.
 - The error type is `rate_limit_error`, the same as for a rate limit. On the Messages API, `error.details.error_code` is `ramp_limit_exceeded`. Use it to tell this response apart from a rate limit.
@@ -20864,7 +21506,7 @@ Scale tier
 
 Custom tier
 
-If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
+If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/spending-rate-limits.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
 
 ### Managed Agents
 
@@ -20881,17 +21523,17 @@ If you need limits higher than the Scale tier, contact sales through the [Rate l
 
 ### Fast mode rate limits
 
-When you use [fast mode](../Guides/build-with-claude-fast-mode.md) with `speed: "fast"`, dedicated rate limits apply, separate from standard rate limits. They apply on Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Opus 5, and Claude Opus 4.8. Fast mode is in research preview for Claude Opus 5 and deprecated for Claude Opus 4.8.
+When you use [fast mode](../Guides/build-with-claude-fast-mode.md) with `speed: "fast"`, dedicated rate limits apply. These limits are separate from standard rate limits. They apply to Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. Fast mode is in research preview for Claude Opus 5.
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale tiers. You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. When you exceed your fast mode rate limits, the API returns a `429` error with a `retry-after` header.
+To see your fast mode rate limits, go to the [Rate limits](../Other/spending-rate-limits.md) page in the Claude Console. When you exceed your fast mode rate limits, the API returns a `429` error with a `retry-after` header.
 
 The response includes `anthropic-fast-*` headers that indicate your fast mode rate limit status. See [Fast mode rate limits](../Guides/build-with-claude-fast-mode.md#rate-limits) for details on these headers.
 
 ### Monitoring your rate limits in the Console
 
-You can monitor your rate limit usage on the [Usage](../Other/platform-claude-com-playground.md) page of the [Claude Console](../Other/platform-claude-com-playground.md).
+You can monitor your rate limit usage on the [Usage](../Other/spending-rate-limits.md) page of the [Claude Console](../Other/platform-claude-com-playground.md).
 
 In addition to providing token and request charts, the **Usage** page provides two separate rate limit charts. Use these charts to see what headroom you have to grow, identify when you might be hitting peak use, understand what rate limits to request, and learn how to improve your caching rates. The charts visualize a number of metrics for a given rate limit (for example, for each model):
 
@@ -20905,7 +21547,7 @@ In addition to providing token and request charts, the **Usage** page provides t
 
 ## Requesting higher limits
 
-To request higher rate limits or a higher monthly spend cap, use **Request tier increase** on the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. Anthropic support can also raise limits; for urgent needs, contact [Anthropic support](https://support.claude.com).
+To request higher rate limits or a higher monthly spend cap, use **Request tier increase** on the [Rate limits](../Other/spending-rate-limits.md) page in the Claude Console. Anthropic support can also raise limits; for urgent needs, contact [Anthropic support](https://support.claude.com).
 
 
 
@@ -21062,7 +21704,7 @@ Open a new terminal for the change to take effect.
 </Tab>
 </Tabs>
 
-Get a key from the [Claude Console](../Other/platform-claude-com-playground.md). To point at a different API host, set `ANTHROPIC_BASE_URL` or pass `--base-url` on any command.
+Get a key from the [Claude Console](../Other/playground.md). To point at a different API host, set `ANTHROPIC_BASE_URL` or pass `--base-url` on any command.
 
 ## Send your first request
 
@@ -26624,7 +27266,9 @@ Legacy
 [Cloud platforms](#feature-availability)  
 - Claude API
 
-Service tiers are legacy
+
+
+Service tiers are legacy
 
 
 
@@ -26660,12 +27304,12 @@ Anthropic counts usage against Priority Tier capacity as follows:
 - Cache reads as 0.1 tokens per token read from the cache
 - Cache writes as 1.25 tokens per token written to the cache with a 5-minute TTL
 - Cache writes as 2.00 tokens per token written to the cache with a 1-hour TTL
-- For [US-only inference](../Other/manage-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, input tokens are 1.1 tokens per token
+- For [US-only inference](../Guides/build-with-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, input tokens are 1.1 tokens per token
 - All other input tokens are 1 token per token
 
 **Output tokens**
 
-- For [US-only inference](../Other/manage-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, output tokens are 1.1 tokens per token
+- For [US-only inference](../Guides/build-with-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, output tokens are 1.1 tokens per token
 - All other output tokens are 1 token per token
 
 Otherwise, requests proceed at standard tier.
@@ -26792,7 +27436,7 @@ APIs
 Models  
 - Claude Fable 5
 - Claude Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
-- Claude Sonnet 4.6, Sonnet 4.5
+- Claude Sonnet 4.6
 - Claude Haiku 4.5
 
 ---
@@ -31675,7 +32319,7 @@ Anthropic recommends using the latest API version whenever possible.
     - [RBAC group members](../Admin/beta-organization-rbac-groups-members-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., and the response to removing one, no longer return `group_id`. Use `rbac_group_id` instead.
     - [RBAC roles](../Admin/beta-organization-rbac-roles-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. no longer return `name`. Use `display_name` instead.
     - [Organization](organization-rate-limits-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [workspace](organization-workspaces-rate-limits-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. rate-limit entries, and the response to [setting a workspace’s rate limits](organization-workspaces-rate-limits-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., no longer return `group_type`. Use `group.type` instead.
-    - [API keys](organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. no longer return `workspace_id`. Use `scope.workspace_id` instead. It holds the ID of the key’s workspace, the Default Workspace included. An all-workspaces key has no `scope.workspace_id`.
+    - [API keys](organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. no longer return `workspace_id`. Use `scope.workspace_id` instead. It holds the ID of the key’s workspace, the default workspace included. A key scoped to the organization has no `scope.workspace_id`.
   - Claude Enterprise Analytics API:
     - The per-user [usage](../Admin/beta-organization-analytics-user-usage-report-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [cost](../Admin/beta-organization-analytics-user-cost-report-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. reports no longer have `actor.email`. Use `actor.email_address` instead.
     - The [activity summaries](../Admin/beta-organization-analytics-summaries-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. response no longer has `summaries`. Use `data` instead.

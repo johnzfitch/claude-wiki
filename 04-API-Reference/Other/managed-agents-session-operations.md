@@ -2,7 +2,7 @@
 title: "Session operations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/session-operations"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:31Z"
+fetched_at: "2026-12-06T06:32:53Z"
 tags: ["agents", "api"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -54,7 +55,7 @@ Sessions progress through these statuses. See [Start a session](managed-agents-s
 
 You can update a session’s `agent.tools` and `agent.mcp_servers`, including permission policies and per-tool web settings such as [domain filters](managed-agents-tools-web-restrictions.md#change-the-lists-mid-session), mid-session without creating a new agent version. Updates are session-local and do not apply to the underlying agent. Updated `allowed_domains` and `blocked_domains` apply to the rest of the session.
 
-Only the agent’s `tools` and `mcp_servers` can change after a session is created. To run a session with `model`, `system`, or `skills` values other than the agent’s, use [agent configuration overrides](managed-agents-sessions.md#override-agent-configuration-for-a-session) when you create the session. The agent’s model configuration, including its [`inference_geo`](manage-claude-data-residency.md) pin, also can’t change mid-session: set the pin when you save the agent, or set or clear it for a single session with a `model` override when you create it. The agent’s configured `system` field is fixed for the session’s lifetime. On models that support it, you can still append system-level guidance mid-session by sending a [`system.message` event](managed-agents-events-and-streaming.md#send-system-messages).
+Only the agent’s `tools` and `mcp_servers` can change after a session is created. To run a session with `model`, `system`, or `skills` values other than the agent’s, use [agent configuration overrides](managed-agents-sessions.md#override-agent-configuration-for-a-session) when you create the session. The agent’s model configuration, including its [`inference_geo`](../Guides/build-with-claude-data-residency.md) pin, also can’t change mid-session: set the pin when you save the agent, or set or clear it for a single session with a `model` override when you create it. The agent’s configured `system` field is fixed for the session’s lifetime. On models that support it, you can still append system-level guidance mid-session by sending a [`system.message` event](managed-agents-events-and-streaming.md#send-system-messages).
 
 The semantics of a `tools` or `mcp_servers` update are full replacement: the provided array is the new value. To preserve existing entries, `GET` the session, modify the array, and `POST` it back.
 

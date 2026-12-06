@@ -2,7 +2,7 @@
 title: "Claude in Microsoft Foundry - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:26Z"
+fetched_at: "2026-12-06T06:30:24Z"
 tags: ["api", "authentication", "billing", "sdk"]
 ---
 
@@ -252,7 +252,6 @@ Claude in Microsoft Foundry supports most Claude features. [Features overview](b
 On Microsoft Foundry, all [available models](#api-model-ids-and-deployments) have a [1M-token context window](build-with-claude-context-windows.md) except the models in the following list. These models have a 200k-token context window:
 
 - Claude Opus 4.5 (deprecated)
-- Claude Sonnet 4.5 (deprecated)
 - Claude Haiku 4.5
 
 ### Claude features not supported for Claude in Microsoft Foundry
@@ -307,7 +306,6 @@ The following Claude models are available through Foundry:
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | ✓ | ✓ |
 | Claude Sonnet 5 | `claude-sonnet-5` | ✓ | ✓ |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |  | ✓ |
-| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4-5` |  | ✓ |
 | Claude Haiku 5.5 | `claude-haiku-5-5` | ✓ | ✓ |
 | Claude Haiku 4.5 | `claude-haiku-4-5` | ✓ | ✓ |
 
@@ -317,15 +315,13 @@ By default, deployment names match the model IDs shown in the preceding table. H
 
 [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md) is a research preview available to invited customers on Microsoft Foundry.
 
-Claude Code
-
 Let Claude Code migrate your code to a newer model
 
-Run in
+/claude-api migrate this project to the latest Claude Opus model
 
-`❯``/claude-api`` migrate this project to the latest Claude Opus model`
+claude.ai/codeWeb
 
-
+
 
 ## Billing
 

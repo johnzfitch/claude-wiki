@@ -2,7 +2,7 @@
 title: "MCP tunnels quickstart - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/quickstart"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:35:36Z"
+fetched_at: "2026-12-06T06:30:16Z"
 tags: ["api", "mcp"]
 ---
 
@@ -38,7 +38,7 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ### Create a tunnel
 
-    In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) page (`platform.claude.com/settings/workspaces/default/mcp-tunnels`). Each tunnel belongs to one workspace. Select the workspace you want in the workspace picker in the sidebar. Click **New tunnel** and give it a name. Leave **Set up programmatic access** off; this quickstart uses manual credential provisioning.
+    In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) page (`platform.claude.com/workspaces/default/resources/mcp-tunnels`). Each tunnel belongs to one workspace. Select the workspace you want in the workspace picker in the sidebar. Click **New tunnel** and give it a name. Leave **Set up programmatic access** off; this quickstart uses manual credential provisioning.
 
     After it’s created, open the tunnel. Copy two values from the **Connection** section:
 
@@ -150,9 +150,9 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ``` shiki
     cat > hello_server.py <<'EOF'
-    from mcp.server.fastmcp import FastMCP
+    from mcp.server import MCPServer
 
-    mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+    mcp = MCPServer("hello-server")
 
 
     @mcp.tool()
@@ -162,7 +162,7 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
 
     if __name__ == "__main__":
-        mcp.run(transport="streamable-http")
+        mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
     EOF
     ```
 
@@ -172,9 +172,9 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ``` shiki
     @'
-    from mcp.server.fastmcp import FastMCP
+    from mcp.server import MCPServer
 
-    mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+    mcp = MCPServer("hello-server")
 
 
     @mcp.tool()
@@ -184,7 +184,7 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
 
     if __name__ == "__main__":
-        mcp.run(transport="streamable-http")
+        mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
     '@ | Set-Content -NoNewline -Encoding ascii -Path hello_server.py
     ```
 
@@ -314,7 +314,7 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ### Call it from Claude
 
-    In the Console, go to the [Sessions](../Other/platform-claude-com-playground.md) page (`platform.claude.com/sessions`) and click **Create session**. From the **Agent** dropdown menu, select **Create new agent**, give the agent a name, and keep the prefilled model. Under **MCP servers**, click **MCP server**, select your tunnel, and set **Subdomain** to `echo` and **Path** to `mcp`. The sample server requires no authentication, so ignore **Connect** or **Needs vault** on the card. Select an environment. If a warning says that the environment blocks MCP servers, see [Use the tunnel in an agent](agents-and-tools-mcp-tunnels-console.md#use-the-tunnel-in-an-agent). Click **Create session**, then ask:
+    In the Console, go to the [Sessions](../Other/playground.md) page (`platform.claude.com/sessions`) and click **Create session**. From the **Agent** dropdown menu, select **Create new agent**, give the agent a name, and keep the prefilled model. Under **MCP servers**, click **MCP server**, select your tunnel, and set **Subdomain** to `echo` and **Path** to `mcp`. The sample server requires no authentication, so ignore **Connect** or **Needs vault** on the card. Select an environment. If a warning says that the environment blocks MCP servers, see [Use the tunnel in an agent](agents-and-tools-mcp-tunnels-console.md#use-the-tunnel-in-an-agent). Click **Create session**, then ask:
 
     > Use the hello tool to greet tunnel.
 

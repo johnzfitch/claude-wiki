@@ -2,7 +2,7 @@
 title: "OpenAI SDK compatibility - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:15Z"
+fetched_at: "2026-12-06T06:32:05Z"
 tags: ["api", "sdk"]
 ---
 
@@ -48,8 +48,8 @@ To use the OpenAI SDK compatibility feature, you need to:
 1.  Use an official OpenAI SDK.
 2.  Change the following:
     - Update your base URL to point to the Claude API.
-    - Replace your API key with a [Claude API key](platform-claude-com-playground.md) from the Claude Console.
-    - If your key is a [personal or service account key](manage-claude-authentication.md#key-types) that isn’t scoped to a workspace, also send the `anthropic-workspace-id` header on every request (for example, `default_headers` in the Python SDK or `defaultHeaders` in TypeScript); see [Select a workspace](manage-claude-authentication.md#select-a-workspace).
+    - Replace your OpenAI key with a [Developer API key](spending-rate-limits.md) from the Claude Console.
+    - If your key is a [personal or service account key](manage-claude-api-keys.md#key-types) scoped to the organization, also send the `anthropic-workspace-id` header on every request. For example, set it as a default header on the client. See [Select a workspace](manage-claude-api-keys.md#select-a-workspace) on the Developer API keys page.
     - Update your model name to use a [Claude model](../../20-Models/about-claude-models-overview.md).
 3.  Review the following sections for what features are supported.
 
@@ -79,7 +79,7 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ.get("ANTHROPIC_API_KEY"),  # Your Claude API key
+    api_key=os.environ.get("ANTHROPIC_API_KEY"),  # Your Developer API key
     base_url="https://api.anthropic.com/v1/",  # the Claude API endpoint
 )
 

@@ -2,7 +2,7 @@
 title: "Export your organization's data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13346720-export-your-organization-s-data"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:19:55Z"
+fetched_at: "2026-12-06T06:33:16Z"
 tags: ["enterprise"]
 ---
 
@@ -48,8 +48,6 @@ If you're an Enterprise Primary Owner looking to export audit logs, see **[How t
 ------------------------------------------------------------------------
 
 ## Artifacts in your export
-
-**Note:** This change is rolling out. Until it reaches you, your export may still include artifacts’ contents.
 
 Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
 

@@ -2,8 +2,7 @@
 title: "Claude Cowork | Claude by Anthropic"
 source_url: "https://www.claude.com/product/cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:21:11Z"
-last_modified: "Sat, 05 Dec 2026 06:11:01 GMT"
+fetched_at: "2026-12-06T06:33:44Z"
 tags: ["claude-ai", "plugins"]
 ---
 

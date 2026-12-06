@@ -2,7 +2,7 @@
 title: "Permission policies - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/permission-policies"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:28Z"
+fetched_at: "2026-12-06T06:32:50Z"
 tags: ["api"]
 ---
 
@@ -31,6 +31,7 @@ Beta
 
 [Cloud platforms](#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -42,6 +43,8 @@ Beta
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Permission policies apply to server-executed tools: the prebuilt agent toolset and MCP toolsets. A policy determines whether a tool’s calls run automatically, wait for your approval, or go to the server, which evaluates each call. Custom tools run in your application, under your control, so permission policies don’t apply to custom tools.
+
+On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents for Amazon Bedrock](managed-agents-amazon-bedrock.md).
 
 ## Permission policy types
 
@@ -81,6 +84,8 @@ PHP
 
 Ruby
 
+Terraform
+
 CLI
 
 
@@ -111,7 +116,7 @@ tools:
 
 ### MCP toolset permissions
 
-MCP toolsets default to `always_ask`. This ensures that new tools added to an MCP server do not run in your application without approval. To auto-approve tools from a trusted MCP server, set `default_config.permission_policy` on the `mcp_toolset` entry.
+MCP toolsets default to `always_ask`. If a person must approve the calls of tools an MCP server adds later, set the toolset’s `default_config.permission_policy` to `always_ask`. To auto-approve tools from a trusted MCP server, set `default_config.permission_policy` on the `mcp_toolset` entry.
 
 The `mcp_server_name` must match the `name` of a server in the `mcp_servers` array.
 
@@ -134,6 +139,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -188,6 +195,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -250,6 +259,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -450,8 +461,6 @@ Cloud platform
 
 Cloud platform: Claude API
 
-Availability requirements for Permission policies are the same across all supported platforms.
-
 Claude API
 
 Status  
@@ -467,6 +476,25 @@ managed-agents-2026-04-01
 
 Models  
 - All models
+
+Amazon Bedrock
+
+Status  
+Beta
+
+API  
+- Managed Agents
+
+Beta header  
+Requires
+
+managed-agents-2026-04-01
+
+Models  
+- All models
+
+Note  
+On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn’t available. See [Permission policy defaults](../Guides/build-with-claude-claude-in-amazon-bedrock.md#permission-policy-defaults).
 
 Claude Platform on AWS
 
@@ -512,7 +540,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

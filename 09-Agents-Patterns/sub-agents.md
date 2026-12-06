@@ -2,8 +2,8 @@
 title: "Create custom subagents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sub-agents"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-03T06:30:11Z"
-last_modified: "Thu, 03 Dec 2026 06:23:46 GMT"
+fetched_at: "2026-12-06T06:30:35Z"
+last_modified: "Sun, 06 Dec 2026 00:53:46 GMT"
 tags: ["agents", "claude-code", "subagents"]
 ---
 
@@ -1043,7 +1043,7 @@ Each subagent starts with a fresh, isolated context window. It doesn’t see you
 - **Preloaded skills**: full content of any skill named in the agent’s [`skills` field](#preload-skills-into-subagents). Built-in agents don’t preload skills.
 - **Sibling roster**: a [system reminder](../02-Claude-Code-CLI/glossary.md#system-reminder) listing `main` and every other named agent in the session, each a valid `to` value for [`SendMessage`](#resume-subagents). The roster appears only when the subagent’s tools include `SendMessage` and at least one other agent has a name, whether Claude named it when spawning it or it runs as an [agent team](agent-teams.md) teammate. It is a snapshot taken when the subagent starts, so agents named later don’t appear.
 
-To launch one of your own subagents without the user, project, and local CLAUDE.md files, set [`omitClaudeMd: true`](#supported-frontmatter-fields) in its frontmatter or `--agents` JSON. For Explore, Plan, and subagents with `omitClaudeMd`, a subdirectory’s `CLAUDE.md` and matching [path-scoped rules](../02-Claude-Code-CLI/memory.md#path-specific-rules) still [load](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) when the subagent works with files there. The main conversation still has your full CLAUDE.md when it reads these subagents’ results, so most rules don’t need to reach the subagent itself. If a rule must, such as “ignore the `vendor/` directory,” restate it in the prompt you give Claude when delegating. You can’t change which subagents receive git status. Some main-conversation state never reaches a non-fork subagent:
+To launch one of your own subagents without the user, project, and local CLAUDE.md files, set [`omitClaudeMd: true`](#supported-frontmatter-fields) in its frontmatter or `--agents` JSON. For Explore, Plan, and subagents with `omitClaudeMd`, a subdirectory’s `CLAUDE.md` and matching [path-scoped rules](../02-Claude-Code-CLI/memory.md#path-specific-rules) still [load](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) when the subagent works with files there. The main conversation still has your CLAUDE.md when it reads these subagents’ results, so most rules don’t need to reach the subagent itself. If a rule must, such as “ignore the `vendor/` directory,” restate it in the prompt you give Claude when delegating. You can’t change which subagents receive git status. Some main-conversation state never reaches a non-fork subagent:
 
 - **Output style**: a subagent runs its own system prompt, so your [output style](../02-Claude-Code-CLI/output-styles.md) doesn’t shape its responses, except in a [fork](#fork-the-current-conversation).
 - **Auto memory**: the main conversation’s [auto memory](../02-Claude-Code-CLI/memory.md#auto-memory) isn’t loaded. To give a subagent persistent memory of its own, use the [`memory` field](#enable-persistent-memory).

@@ -2,7 +2,7 @@
 title: "Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-05T06:20:10Z"
+fetched_at: "2026-12-06T06:31:52Z"
 tags: ["billing", "claude-code"]
 ---
 
@@ -163,7 +163,7 @@ This ensures Claude Code will only use your plan allocation and you won't be pro
 
 Auto-reload functionality is managed within your Claude Console account, not through Claude Code:
 
-- Review your **[Console Billing settings](../04-API-Reference/Other/platform-claude-com-playground.md)** to check auto-reload status.
+- Review your **[Console Billing settings](../04-API-Reference/Other/playground.md)** to check auto-reload status.
 
 - Adjust these settings in the Console if you prefer to avoid automatic credit purchases.
 

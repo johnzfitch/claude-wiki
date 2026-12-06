@@ -2,7 +2,7 @@
 title: "Choosing the right model - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
 category: "20-Models"
-fetched_at: "2026-11-28T06:34:02Z"
+fetched_at: "2026-12-06T06:30:36Z"
 tags: ["models"]
 ---
 

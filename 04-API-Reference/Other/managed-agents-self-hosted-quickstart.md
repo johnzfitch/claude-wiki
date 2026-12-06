@@ -2,7 +2,7 @@
 title: "Get started with self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:25Z"
+fetched_at: "2026-12-06T06:32:21Z"
 tags: ["agents", "api"]
 ---
 
@@ -30,20 +30,18 @@ The Compose stack is for development, not for production. It serves plain HTTP, 
 
 For production, Anthropic recommends the release’s two Helm charts. See [Deploy on Kubernetes](managed-agents-self-hosted-kubernetes.md).
 
-Claude Code
-
 Let Claude Code run this quickstart for you
 
-Run in
+Set up self-hosted Claude Managed Agents on this machine by following this page⁠. I've already downloaded the release archive.
 
-`❯``Set up self-hosted Claude Managed Agents on this machine by following https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart.md. I've already downloaded the release archive.`
+claude.ai/codeWeb
 
-
+
 
 ## Prerequisites
 
 - **The release archive:** To request access to the download, contact your Anthropic account team. If your organization already has access, follow the note at the top of this page.
-- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](platform-claude-com-playground.md).
+- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](spending-rate-limits.md).
 - **Docker:** The [latest version of Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin (`docker compose`, not the older `docker-compose`).
 - **A host with at least two CPUs:** x86-64 or Arm. On a smaller host, set `CMA_SANDBOX_CPUS` to its CPU count when you create `.env`.
 - **Network access on first start:** The first build pulls from Docker Hub, the Alpine package repositories, and GitHub releases.

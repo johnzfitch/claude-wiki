@@ -2,7 +2,7 @@
 title: "Rate Limits API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/rate-limits-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:14Z"
+fetched_at: "2026-12-06T06:32:43Z"
 tags: ["api"]
 ---
 
@@ -20,9 +20,11 @@ Programmatically read your organization’s API rate limits and set workspace ra
 
 
 
-**The Admin API isn’t available to organizations on the claude.ai Team plan or to individual Claude Console accounts.** If your company also has a Claude Console organization, you can use the API with that organization; see [Create an Admin API key](manage-claude-admin-api-keys.md). An individual Console account must first set up an organization on the [Organization](platform-claude-com-playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+The Admin API isn’t available to organizations on the claude.ai Team plan, and an individual Claude Console account can’t create an Admin API key.
 
-The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Rate limits page in the Claude Console](platform-claude-com-playground.md). You can also use it to set and clear a workspace’s rate limits.
+If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+
+The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Rate limits page in the Claude Console](spending-rate-limits.md). You can also use it to set and clear a workspace’s rate limits.
 
 Use this API to:
 
@@ -33,7 +35,9 @@ Use this API to:
 
 
 
-**Admin API credentials required.** These endpoints are part of the Admin API. You can access them using an [Admin API key](manage-claude-admin-api-keys.md), an OAuth token with the `org:admin` scope, or a personal or service account key that isn’t scoped to a workspace; workspace API keys don’t work. See [Authentication](manage-claude-admin-api.md#authentication) for details.
+**Admin API credentials required.** These endpoints are part of the Admin API.
+
+Authenticate with an [Admin API key](manage-claude-admin-api-keys.md) or an OAuth token with the `org:admin` scope. You can also use a personal or service account key scoped to the organization. A personal or service account key has the permissions of its user or service account. Keys scoped to a single workspace, including workspace keys, don’t work. See the Admin API page’s [Authentication](manage-claude-admin-api.md#authentication) section.
 
 The SDK’s default client and the CLI read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. The SDK exposes these endpoints as `client.organization.rate_limits` and `client.organization.workspaces.rate_limits`. The comments in each list example say whether it fetches more pages or reads only the first.
 
@@ -239,7 +243,7 @@ For complete parameter details and response schemas, see the [Workspace Rate Lim
 
 
 
-To retrieve your organization’s workspace IDs, use the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint, or find them under [Workspaces in the Claude Console](platform-claude-com-playground.md). List Workspaces includes the default workspace only when you pass `include_default=true`.
+To retrieve your organization’s workspace IDs, use the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint, or find them under [Workspaces in the Claude Console](playground.md). List Workspaces includes the default workspace only when you pass `include_default=true`.
 
 cURL
 
@@ -638,7 +642,7 @@ By default, the workspace response lists only overrides, so a missing group has 
 
 ### Can you update rate limits with this API?
 
-**For a workspace:** Yes. The [Set Workspace Rate Limits](../Endpoints/organization-workspaces-rate-limits-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint sets or clears a workspace’s overrides for one rate limit group. Pass the top-level `id` of the matching entry in the [organization endpoint’s response](#list-all-organization-rate-limits) as `rate_limit_id`, not the `rlg_` `id` inside its `group`. The lower of the workspace override and the organization-level limit applies, and a change takes effect within about an hour. For the request body and an example, see [Set workspace rate limits](#set-workspace-rate-limits). You can also set workspace rate limits on the [Rate limits page in the Claude Console](platform-claude-com-playground.md): select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
+**For a workspace:** Yes. The [Set Workspace Rate Limits](../Endpoints/organization-workspaces-rate-limits-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint sets or clears a workspace’s overrides for one rate limit group. Pass the top-level `id` of the matching entry in the [organization endpoint’s response](#list-all-organization-rate-limits) as `rate_limit_id`, not the `rlg_` `id` inside its `group`. The lower of the workspace override and the organization-level limit applies, and a change takes effect within about an hour. For the request body and an example, see [Set workspace rate limits](#set-workspace-rate-limits). You can also set workspace rate limits on the [Rate limits page in the Claude Console](spending-rate-limits.md): select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
 
 **For an organization:** No. To request higher limits, see [Requesting higher limits](../Endpoints/rate-limits.md#requesting-higher-limits).
 

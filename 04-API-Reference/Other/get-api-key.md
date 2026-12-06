@@ -2,7 +2,7 @@
 title: "Get your Claude API key - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/get-api-key"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:17Z"
+fetched_at: "2026-12-06T06:32:07Z"
 tags: ["api"]
 ---
 
@@ -12,68 +12,79 @@ tags: ["api"]
 
 
 
-Find, create, and manage your API keys for the Claude API in the Claude Console.
+Create a Developer API key for the Claude API in the Claude Console, store it safely, and set it in your environment.
 
 Copy page
 
 
 
-API keys for the Claude API (also called Anthropic API keys) live in the Claude Console. To view your existing keys or create a new one, go to the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`) in the Console.
+A Developer API key is a secret that lets your code call Claude. These steps create one in the Claude Console and set it in the `ANTHROPIC_API_KEY` environment variable, which the SDK and the CLI read.
 
-## Choose a key type
+**Is this the key you need?** A Developer API key calls Claude, and an [Admin API key](manage-claude-admin-api-keys.md) manages an organization. To compare them, see the [two kinds of API key](manage-claude-authentication.md#api-keys).
 
-When you create a key, you choose its type, which determines what the key can do, where it works, and when it stops working. A **personal key** acts as you, and stops working if you leave an organization. A **service account key** represents a [service account](manage-claude-workload-identity-federation.md#service-accounts), which can be used by workloads such as CI pipelines, production services, or agents. Use a personal key for your own development, and a service account key for anything shared.
+**You might not need a key.** To choose a method that doesn’t use one, see [Choose your path](manage-claude-authentication.md#choose-your-path) on the Authentication page.
 
-You can also create a **workspace key**, a legacy key without an owner: it belongs to the workspace you create it in and keeps working after its creator leaves. It is preferable to use a personal or service account key, as these stop working automatically when their associated account is removed from the organization.
+## Before you begin
 
-## Create an API key
+Your role must allow you to create a key. To check which roles can, see [Who can create which key](manage-claude-api-keys.md#who-can-create-which-key) on the Developer API keys page.
+
+## Create a Developer API key
 
 1.  1
 
     ### Sign in to the Claude Console
 
-    Go to the Claude Console at [platform.claude.com](platform-claude-com-playground.md) and sign in, or create an account if you don’t have one yet.
+    Go to the [Claude Console](platform-claude-com-playground.md) and sign in or create an account if you don’t have one.
 
 2.  2
 
     ### Open the API keys page
 
-    In the Claude Console, go to the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`).
+    In the Claude Console, open the [API keys](spending-rate-limits.md) page (`platform.claude.com/keys/api-keys`).
 
 3.  3
 
     ### Create a key
 
-    Click **Create key**, name the key, select an [expiration](manage-claude-authentication.md#key-expiration), and set **Linked account** to yourself or a service account. You can also select a [workspace](platform-claude-com-playground.md) in the Console to scope the key to.
+    Click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, name the key and choose its settings:
+
+    - **Expires:** how long the key lasts. You can’t change it later (see [Key expiration](manage-claude-api-keys.md#key-expiration) on the Developer API keys page).
+    - **Linked account:** who the key acts as (see [Key types](manage-claude-api-keys.md#key-types) on the Developer API keys page):
+      - Your name, marked **(you)**, for a personal key.
+      - A service account, for a service account key. Only organization admins can pick one.
+      - **Not linked**, for a legacy workspace key. Don’t use it for new integrations.
+    - **Scope:** the workspace the key works in. If the key needs several workspaces, choose **Organization**. With that choice, each Claude API request must name a workspace in the `anthropic-workspace-id` header (see [Select a workspace](manage-claude-api-keys.md#select-a-workspace) on the Developer API keys page).
 
 4.  4
 
     ### Copy and store the key
 
-    The Console shows the full key, which starts with `sk-ant-`, only once, at creation. Copy it and store it somewhere safe, such as a secrets manager. If you lose a key, you can’t view it again in the Console. Create a new key instead.
+    The Console shows the full key only once. Copy it and store it somewhere safe, such as a secrets manager. If you lose it, create a new key.
 
-If the **Create key** button on the API keys page is disabled, your role might not allow you to create keys there. Ask an organization admin to change your role, or to create a service account key for your workload.
+If the **Create key** button is missing or disabled, your role might not allow it, or an organization admin might have turned off key creation. To find out why and what to do, see [Who can create which key](manage-claude-api-keys.md#who-can-create-which-key) on the Developer API keys page.
 
 These steps are for the Claude API. If you use Claude through a [cloud platform](../Endpoints/overview.md#claude-api-vs-cloud-platforms), follow that platform’s authentication steps instead.
 
-## Use your API key
+## Use your Developer API key
 
-Set the key as an environment variable:
+Set the key as an environment variable for your current shell session:
 
 ```python
-export ANTHROPIC_API_KEY="sk-ant-api03-..."
+export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
 
 
-The [client SDK](cli-sdks-libraries-overview.md) reads `ANTHROPIC_API_KEY` automatically. Direct HTTP requests send the key as `Authorization: Bearer <key>`. If your API key isn’t scoped to a workspace, you must also send the `anthropic-workspace-id` header on each Claude API request, as shown in [Select a workspace](manage-claude-authentication.md#select-a-workspace). For the Admin API, see [API keys and the Admin API](#api-keys-and-the-admin-api).
+The SDK and the CLI read `ANTHROPIC_API_KEY` automatically. To set it for every new shell or on Windows, see [API key](cli-sdks-libraries-cli-authentication.md#api-key) on the CLI authentication options page.
 
-To make your first request, follow the [Quickstart](../../01-Getting-Started/get-started.md), and see [Authentication](manage-claude-authentication.md) for complete details, including short-lived credentials with Workload Identity Federation.
+To run the docs’ cURL samples with your key, see [Run the docs’ samples with a key](manage-claude-api-keys.md#run-the-docs-samples-with-a-key) on the Developer API keys page.
 
-## API keys and the Admin API
+For key types, expiration, and key management with the Admin API, see [Developer API keys](manage-claude-api-keys.md).
 
-The [Admin API](../Endpoints/organization.md) includes endpoints for managing your organization’s API keys programmatically, such as [Retrieve API Key](../Endpoints/organization-api-keys-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [List API Keys](../Endpoints/organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. These endpoints are for organization admins automating key management. They accept an [Admin API key](manage-claude-admin-api-keys.md), an OAuth token with the `org:admin` scope, or a personal or service account key that isn’t scoped to a specific workspace; workspace keys don’t work there. They never return a key’s secret value, only a partially redacted hint.
+## Next steps
 
-
+
 
-The Admin API can’t recover a lost key or give you a key to call the Claude API with. To get a usable API key, create one on the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`) in the Claude Console.
+[Get started with Claude](../../01-Getting-Started/get-started.md)
+
+Make your first request to Claude.

@@ -2,7 +2,7 @@
 title: "Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-05T06:19:41Z"
+fetched_at: "2026-12-06T06:33:02Z"
 tags: ["desktop"]
 ---
 

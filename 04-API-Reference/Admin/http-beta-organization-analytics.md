@@ -2,7 +2,7 @@
 title: "Analytics - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:33Z"
+fetched_at: "2026-12-06T06:30:39Z"
 tags: ["api"]
 ---
 
@@ -878,6 +878,36 @@ Per-project activity data for a given day.
 
 
 
+BetaAnalyticsProjectCreatorActor object{ type: "user_actor", email_address, user_id }
+
+
+
+The user who created the project, identified by user ID and email address.
+
+
+
+type: "user_actor"
+
+
+
+Actor type. Always `user_actor`.
+
+defaultuser_actor
+
+email_address: string
+
+
+
+Email address of the user
+
+user_id: string
+
+
+
+Tagged user identifier (e.g. `user_...`)
+
+
+
 BetaAnalyticsProjectGroupBy = "rbac_group_id" or "user_id"
 
 
@@ -1030,6 +1060,48 @@ One of the following:
 
 
 
+BetaAnalyticsSessionProjectActivity object{ attributed_list_price, created_at, created_by, 12 more }
+
+
+
+Per-project activity data for a given day, for projects in the new projects experience.
+
+
+
+BetaAnalyticsSessionProjectGroupBy = "rbac_group_id" or "user_id"
+
+
+
+A dimension to group project activity by.
+
+One of the following:
+
+"rbac_group_id"
+
+
+
+"user_id"
+
+
+
+
+
+BetaAnalyticsSessionProjectStatus = "active" or "archived"
+
+
+
+One of the following:
+
+"active"
+
+
+
+"archived"
+
+
+
+
+
 BetaAnalyticsSingleDayActivitySummary object{ assigned_seat_count, cowork_daily_active_user_count, cowork_monthly_active_user_count, 32 more }
 
 
@@ -1038,7 +1110,7 @@ Per-day entry in the /summaries response.
 
 
 
-BetaAnalyticsSkillActivity object{ attributed_list_price, chat_metrics, claude_code_metrics, 15 more }
+BetaAnalyticsSkillActivity object{ attributed_list_price, chat_metrics, claude_code_metrics, 16 more }
 
 
 
@@ -1495,6 +1567,14 @@ Get per-user activity for a given day, with cursor-based pagination.
 ##### [Get Chat Project Usage](http-beta-organization-analytics-apps-chat-projects-list.md)
 
 GET/v1/organizations/analytics/apps/chat/projects
+
+Get per-project activity for a given day, with cursor-based pagination.
+
+#### Analytics[Projects](https://platform.claude.com/docs/en/api/http/beta/organization/analytics/projects)
+
+##### [Get Project Usage](https://platform.claude.com/docs/en/api/http/beta/organization/analytics/projects/list)
+
+GET/v1/organizations/analytics/projects
 
 Get per-project activity for a given day, with cursor-based pagination.
 

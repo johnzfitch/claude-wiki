@@ -2,13 +2,13 @@
 title: "Getting Started with Local MCP Servers on Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-05T06:19:43Z"
+fetched_at: "2026-12-06T06:33:04Z"
 tags: ["desktop", "enterprise", "mcp"]
 ---
 
 # Getting Started with Local MCP Servers on Claude Desktop
 
-October 23, 2026
+Updated today
 
 
 The Model Context Protocol (MCP) is an open protocol that enables seamless integration between LLM applications and external data sources and tools. With the introduction of desktop extensions, installing and managing local MCP servers has become significantly easier.
@@ -107,6 +107,8 @@ For controlling desktop extensions through system policies, please refer to our 
 ### How do I check if my MCP servers are properly connected in Claude Desktop?
 
 Click the "+" button on bottom the chat box within Claude Desktop, then select "Connectors." This will show you connected MCP servers and their tools. Alternatively, go to the **Local MCP servers** section of the Extensions page (**Settings \> Desktop app**, then "Manage" next to **Extensions**), or to **Settings \> Developer**, under **This computer**, in the older Settings layout, to see connection status and look at the logs for any MCP servers.
+
+Log files are in `~/Library/Logs/Claude` on macOS and `%LOCALAPPDATA%\Claude\logs` on Windows. `mcp.log` covers connections, and `mcp-server-NAME.log` holds each server’s errors.
 
 ### How do I convert my existing MCP server to a desktop extension?
 

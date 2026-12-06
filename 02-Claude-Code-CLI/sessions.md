@@ -2,8 +2,8 @@
 title: "Manage sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sessions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-05T06:20:03Z"
-last_modified: "Sat, 05 Dec 2026 04:59:23 GMT"
+fetched_at: "2026-12-06T06:29:33Z"
+last_modified: "Sun, 06 Dec 2026 00:53:44 GMT"
 tags: ["claude-code"]
 ---
 
@@ -75,7 +75,7 @@ When the conversation you resume with `claude --resume` or `/resume` belongs to 
 
 When Claude Code loads a conversation from its transcript, the resumed session restores the conversation along with the state saved in it:
 
-- Conversation history: the messages, tool calls, and results. If the session was [compacted](context-window.md#what-survives-compaction), the conversation opens at a `Conversation compacted` row. Claude continues with the last compaction’s summary, the messages that compaction left unsummarized, and every message since. The messages that the last compaction summarized aren’t loaded again.
+- Conversation history: the messages, tool calls, and results. If the session was [compacted](context-window.md#what-survives-compaction), Claude continues with the last compaction’s summary, the messages that compaction left unsummarized, and every message since.
 - Model: with `claude --resume` or `--continue`, the session continues on the model it was using, except in the cases in [Which model a resumed session uses](model-config.md#which-model-a-resumed-session-uses).
 - Permission mode: if you resume from a terminal with `claude --continue`, `claude --resume <session-id>`, or `claude --resume <name>` when the name matches one session, without `-p`, Claude Code restores the permission mode the session was in, except in the cases in [permission mode on resume](#permission-mode-on-resume), which also covers the session picker, `/resume`, and resuming with `claude -p`. Pass `--permission-mode` or `--dangerously-skip-permissions` to override the restored mode.
 - Active goal: a [goal](goal.md#resume-with-an-active-goal) that was still active when the session ended carries over.

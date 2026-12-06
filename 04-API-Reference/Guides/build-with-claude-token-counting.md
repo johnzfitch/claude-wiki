@@ -2,7 +2,7 @@
 title: "Token counting - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/token-counting"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:37:13Z"
+fetched_at: "2026-12-06T06:30:34Z"
 tags: ["api"]
 ---
 
@@ -181,6 +181,96 @@ See [models](https://docs.anthropic.com/en/docs/models-overview) for additional 
 
 One of the following:
 
+"claude-fable-5-2"
+
+Built for the most ambitious work in coding, enterprise workflows, and the sciences
+
+"claude-mythos-5-2"
+
+Built for the most demanding cybersecurity and life sciences research, available through verification programs
+
+"claude-haiku-5-5"
+
+Fastest model for high-volume, real-time tasks
+
+"claude-sonnet-5-5"
+
+Efficient model for coding and agents
+
+"claude-fable-5-1"
+
+Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
+
+"claude-opus-5-5"
+
+Powerful intelligence for coding, knowledge work, and long-running agents
+
+"claude-mythos-5-1"
+
+Our most capable model for cybersecurity and biology research, available through trusted access programs
+
+"claude-sonnet-5"
+
+Efficient model for coding and agents
+
+"claude-fable-5"
+
+Next generation of intelligence for the hardest knowledge work and coding problems
+
+"claude-mythos-5"
+
+Most capable model for cybersecurity and biology research
+
+"claude-opus-5"
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-8"
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-7"
+
+Powerful intelligence for long-running agents and coding
+
+"claude-opus-4-6"
+
+Powerful intelligence for long-running agents and coding
+
+"claude-sonnet-4-6"
+
+Best combination of speed and intelligence
+
+"claude-haiku-4-5"
+
+"claude-haiku-4-5-20251001"
+
+
+
+"claude-mythos-preview"⁠Deprecated
+
+New class of intelligence, strongest in coding and cybersecurity
+
+Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5"⁠Deprecated
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+
+
+"claude-opus-4-5-20251101"⁠Deprecated
+
+Powerful intelligence for long-running agents and coding
+
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+string
+
 
 
 cache_control: optional [CacheControlEphemeral](https://platform.claude.com/docs/en/api/http/messages#cache_control_ephemeral) { type: "ephemeral", ttl } or null
@@ -252,7 +342,7 @@ speed: optional "standard" or "fast" or null
 
 The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](build-with-claude-fast-mode.md) for which models.
+Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](build-with-claude-fast-mode.md) for which models.
 
 One of the following:
 
@@ -707,7 +797,7 @@ Token counts might include tokens added automatically by Anthropic for system op
 
 ### Supported models
 
-All [active models](../../20-Models/about-claude-models-overview.md) support token counting.
+All [active models](../../20-Models/about-claude-models-overview.md) support token counting on the Claude API. For cloud platforms, see [Availability of token counting](#feature-availability).
 
 
 
@@ -987,7 +1077,7 @@ Python
 
 ```python
 import base64
-import anthropic
+# ...
 
 client = anthropic.Anthropic()
 
@@ -1109,8 +1199,10 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Models  
 - All models
@@ -1121,7 +1213,12 @@ API
 - Messages API
 
 Models  
-- All models
+- Claude Opus 4.6, Opus 4.5
+- Claude Sonnet 4.6
+- Claude Haiku 4.5
+
+Note  
+Through Amazon Bedrock’s `CountTokens` API.
 
 Claude Platform on AWS
 

@@ -2,7 +2,7 @@
 title: "List RBAC Roles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/rbac_roles/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:20Z"
+fetched_at: "2026-12-06T06:30:21Z"
 tags: ["api"]
 ---
 
@@ -180,11 +180,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [organization_type_not_supported](https://platform.claude.com/docs/en/api/http/$shared#organization_type_not_supported)HTTP status 400
+
+
+HTTP status 400error_code: "organization_type_not_supported"
+
+
 
 The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
 
-error code [parent_organization_required](https://platform.claude.com/docs/en/api/http/$shared#parent_organization_required)HTTP status 400
+
+
+HTTP status 400error_code: "parent_organization_required"
+
+
 
 The endpoint serves only organizations that belong to a parent organization, and this organization belongs to none.
 

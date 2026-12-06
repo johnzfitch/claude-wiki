@@ -2,7 +2,7 @@
 title: "Dreams - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/dreams"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:26Z"
+fetched_at: "2026-12-06T06:32:48Z"
 tags: ["api", "billing"]
 ---
 
@@ -44,7 +44,9 @@ Research preview
 [Data handling](#feature-data-handling)  
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
-Dreams are in research preview
+
+
+Dreams are in research preview
 
 [Request access(opens in new tab)](https://claude.com/form/claude-managed-agents)
 
@@ -404,7 +406,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

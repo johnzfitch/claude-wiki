@@ -2,7 +2,7 @@
 title: "Use dictation on Claude Mobile | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-05T06:19:41Z"
+fetched_at: "2026-12-06T06:33:02Z"
 tags: ["desktop", "mobile"]
 ---
 

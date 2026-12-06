@@ -2,7 +2,7 @@
 title: "Prompt caching - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:37:07Z"
+fetched_at: "2026-12-06T06:31:22Z"
 tags: ["api", "prompting"]
 ---
 
@@ -328,7 +328,7 @@ Adding more `cache_control` breakpoints doesn’t increase your costs; you still
 On the Claude API, [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](build-with-claude-claude-in-microsoft-foundry.md), the minimum cacheable prompt length is:
 
 - 512 tokens for Claude Fable 5.2, [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md), Claude Fable 5.1, [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md), Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Fable 5, [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md), and Claude Haiku 5.5
-- 1,024 tokens for Claude Opus 4.8, Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5 ([deprecated on Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview)), Claude Opus 4.1, Claude Opus 4, and Claude Sonnet 4
+- 1,024 tokens for Claude Opus 4.8, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.1, Claude Opus 4, and Claude Sonnet 4
 - 2,048 tokens for [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md) and Claude Opus 4.7
 - 4,096 tokens for Claude Opus 4.6, Claude Opus 4.5 ([deprecated on Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview)), and Claude Haiku 4.5
 

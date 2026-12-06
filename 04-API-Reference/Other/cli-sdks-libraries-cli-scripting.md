@@ -2,7 +2,7 @@
 title: "CLI scripting and automation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:14Z"
+fetched_at: "2026-12-06T06:32:04Z"
 tags: ["api", "claude-code", "cli"]
 ---
 
@@ -129,23 +129,23 @@ Output
 
 
 ```
-GET "https://api.anthropic.com/v1/agents/bogus?beta=true": 404 Not Found
+GET "https://api.anthropic.com/v1/agents/bogus": 404 Not Found
 Agent not found.
 ```
 
 ## Use the CLI from Claude Code
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md) can use the `ant` CLI out of the box. With the CLI installed and authenticated, you can ask Claude Code to operate on your API resources directly. For example:
+[Claude Code](../../02-Claude-Code-CLI/code-home.md) can run the `ant` CLI for you. With the CLI [installed and authenticated](cli-sdks-libraries-cli-quickstart.md), you can ask Claude Code to operate on your API resources directly. For example:
 
 - “List my recent agent sessions and summarize which ones errored.”
 - “Upload every PDF in `./reports` to the Files API and print the resulting IDs.”
 - “Pull the events for session `session_01...` and tell me where the agent got stuck.”
 
-Claude Code runs `ant` commands, parses the structured output, and reasons over the results (no custom integration code required).
+Claude Code runs `ant` commands, parses the structured output, and uses the results to complete your request (no custom integration code required).
 
 ## Authenticate curl requests with CLI credentials
 
-Scripts that call the API with `curl` or another HTTP client can use the credentials stored by [`ant auth login`](cli-sdks-libraries-cli-quickstart.md#authentication) instead of a static API key. The OAuth access token goes in the `Authorization` header as a bearer token; the `x-api-key` header is only for static API keys.
+To call the API with `curl` or another HTTP client, use your [`ant auth login`](cli-sdks-libraries-cli-quickstart.md#authentication) credentials instead of a [Developer API key](manage-claude-api-keys.md). The OAuth access token goes in the `Authorization` header as a bearer token, and `x-api-key` is only for API keys. In CI, use [Workload Identity Federation](manage-claude-workload-identity-federation.md).
 
 `ant auth print-credentials --access-token` prints the active profile’s access token, refreshing it first if it is expired or near expiry:
 

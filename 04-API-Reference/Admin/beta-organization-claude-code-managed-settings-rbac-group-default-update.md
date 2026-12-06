@@ -2,7 +2,7 @@
 title: "Update RBAC Group Default Claude Code Managed Settings - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_group_default/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:38Z"
+fetched_at: "2026-12-06T06:31:18Z"
 tags: ["api", "claude-code"]
 ---
 
@@ -255,6 +255,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -345,7 +349,7 @@ settings: map\[unknown\] or null
 
 
 
-The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB as the server stores it, which can be larger than the request body.
+The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes.
 
 ##### Returns
 
@@ -369,7 +373,7 @@ settings: map\[unknown\] or null
 
 
 
-The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
 
 
@@ -387,27 +391,51 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_feature_unsupported](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_cmek_feature_unsupported)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_feature_unsupported"
+
+
 
 This stored settings document currently cannot be read or replaced. Contact support, or, if you no longer need these settings, delete the group's settings or clear the default.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [request_body_timeout](../Endpoints/platform-claude-com-http-beta.md#beta_request_body_timeout)HTTP status 400
+
+
+HTTP status 400error_code: "request_body_timeout"
+
+
 
 The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection.
 
-error code [settings_document_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_document_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_document_limit_exceeded"
+
+
 
 The organization has reached its limit of settings documents, counting unused ones. An owner can remove unused documents in claude.ai. Deleting a group's settings or clearing the default settings also frees a document, if nothing else uses it. None of these works once the organization has also reached its settings history limit.
 
-error code [settings_history_limit_exceeded](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_settings_history_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "settings_history_limit_exceeded"
+
+
 
 The organization has reached its settings history limit, a cap on stored versions of its settings documents. Nothing in the API or claude.ai lowers the count, so contact support. Creating or deleting group settings, creating or clearing the default settings, and reordering are refused. Changing the mode still works, unless it would copy the organization settings into a new default.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 

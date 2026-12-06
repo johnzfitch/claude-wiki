@@ -2,13 +2,11 @@
 title: "Use Claude’s chat search and memory to build on previous context | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:12Z"
+fetched_at: "2026-12-06T06:31:54Z"
 tags: ["claude-ai", "enterprise", "search"]
 ---
 
 # Use Claude’s chat search and memory to build on previous context
-
-Updated today
 
 
 You can prompt Claude to search through your previous conversations to find and reference relevant information in new chats. Claude can also remember context from your chats and carry it into new conversations and Cowork tasks. This article explains how chat search and memory work, what Claude does and doesn't remember, how to review and edit what's saved, and how to turn these features on or off.

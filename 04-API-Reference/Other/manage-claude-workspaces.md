@@ -2,7 +2,7 @@
 title: "Workspaces - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/workspaces"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:43Z"
+fetched_at: "2026-12-06T06:32:15Z"
 tags: ["api"]
 ---
 
@@ -22,18 +22,18 @@ Workspaces provide a way to organize your API usage within an organization. Use 
 
 ## How workspaces work
 
-Every organization has a **Default Workspace** that cannot be renamed, archived, or deleted. When you create additional workspaces, you can assign members, service accounts, API keys, and resource limits to each one.
+Every organization has a **default workspace** that cannot be renamed, archived, or deleted. It has no member list of its own, because access to it follows each member’s organization role. When you create additional workspaces, you can assign members, service accounts, Developer API keys, and resource limits to each one.
 
 Key characteristics:
 
 - **Workspace identifiers** use the `wrkspc_` prefix (for example, `wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ`).
-- **Maximum 1,000 workspaces** for each organization by default (archived workspaces and the Default Workspace don’t count). Creating a workspace at the limit returns a `400` error with the message `Workspace limit reached`. Contact your account team if you need more.
-- **Default Workspace** has a `wrkspc_` ID like any other workspace:
-  - API responses carry that ID in the [`anthropic-workspace-id` response header](#identify-the-workspace-behind-an-api-response), and [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. accepts it.
-  - [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. includes the Default Workspace only when you pass `include_default=true`.
+- **Maximum 1,000 workspaces** for each organization by default (archived workspaces and the default workspace don’t count). Creating a workspace at the limit returns a `400` error with the message `Workspace limit reached`. Contact your account team if you need more.
+- **The default workspace** has a `wrkspc_` ID like any other workspace:
+  - API responses carry that ID in the [`anthropic-workspace-id` response header](#identify-the-workspace-behind-an-api-response). [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [Update Workspace](../Endpoints/organization-workspaces-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. accept it, but Update Workspace rejects a new name for the default workspace.
+  - [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. includes the default workspace only when you pass `include_default=true`.
   - The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) reports its usage and cost under that ID. The legacy [Usage and Cost API](manage-claude-usage-cost-api.md) reports show `null` for its `workspace_id`.
-  - For an API key bound to the Default Workspace, the key’s `scope` field carries that ID.
-- **API keys** can be scoped to a single workspace. In this case, they can only access resources within that workspace. Other API keys aren’t scoped to a workspace. With one of these keys, send a [workspace ID header](manage-claude-authentication.md#select-a-workspace) on each request to choose the workspace. The key’s user or service account must have access to that workspace. For the key types, see [API keys and resource scoping](#api-keys-and-resource-scoping).
+  - For a Developer API key scoped to the default workspace, the key’s `scope` field carries that ID.
+- **Developer API keys** are scoped to one workspace or to the organization. A key scoped to a workspace can only access resources within that workspace. With a key scoped to the organization, send a [workspace ID header](manage-claude-api-keys.md#select-a-workspace) on each Claude API request to choose the workspace. For the key types, see [Key types](manage-claude-api-keys.md#key-types) on the Developer API keys page.
 
 ### Claude Code workspace
 
@@ -43,7 +43,7 @@ The Claude Code workspace keeps Claude Code traffic separate from your other API
 
 - Claude Code mints a per-user API key in this workspace at sign-in. You cannot create keys in it manually from the Console.
 - A Claude Code key stops working if its owner is removed from the workspace or organization, unlike a workspace key.
-- Claude Code usage is rate-limited separately, and admins can cap its share of the organization’s limits under [Rate limits in the Claude Console](platform-claude-com-playground.md).
+- Claude Code usage is rate-limited separately, and admins can cap its share of the organization’s limits under [Rate limits in the Claude Console](spending-rate-limits.md).
 - It is the only workspace that supports per-user monthly spend limits.
 
 
@@ -59,24 +59,30 @@ Members can have different roles in each workspace, allowing fine-grained access
 | Workspace User | Use playground only |
 | Workspace Limited Developer | Create and manage API keys, use the API (with some limits in the Claude Console, listed after this table) |
 | Workspace Developer | Create and manage API keys, use the API |
-| Workspace Admin | Full control over workspace settings and members |
+| Workspace Admin | Manage workspace settings and members (adding service accounts also requires the organization developer or admin role) |
 | Workspace Billing | View workspace billing information (inherited from organization billing role) |
 
 The following limits apply only to the Claude Console’s interface, not to the API. In the Console, a Workspace Limited Developer cannot:
 
 - Open or start sessions, open memory stores, or manage deployments for [Claude Managed Agents](managed-agents-overview.md)
-- Download or delete files on the [Files](platform-claude-com-playground.md) page
+- Download or delete files on the [Files](playground.md) page
+
+These limits help keep members from seeing session content by accident. They aren’t a security control. With an API key or [`ant auth login`](cli-sdks-libraries-cli-authentication.md#interactive-login), a Workspace Limited Developer has the same access as a Workspace Developer. In the Admin API, the Workspace Limited Developer role is `workspace_restricted_developer`.
 
 ### Role inheritance
 
 - **Organization admins** automatically receive Workspace Admin access to all workspaces.
 - **Organization billing members** automatically receive Workspace Billing access to all workspaces.
 - **Organization users and developers** must be explicitly added to each workspace.
-- **Service accounts** are added to workspaces on the [Service accounts](https://platform.claude.com/settings/service-accounts) page (`platform.claude.com/settings/service-accounts`) in the Claude Console: select **Add to workspace** in the account’s menu or on its own page. To see the accounts in one workspace, filter the list by workspace.
+- **Service accounts** are added to workspaces on the [Service accounts](https://platform.claude.com/keys/service-accounts) page (`platform.claude.com/keys/service-accounts`) in the Claude Console: select **Add to workspace** in the account’s menu or on its own page. To see the accounts in one workspace, filter the list by workspace. To add one, you must be an organization admin, or an organization developer who is a Workspace Admin in that workspace.
 
 
 
 The Workspace Billing role cannot be manually assigned. It’s inherited from having the organization billing role.
+
+### Key creation by role
+
+Workspace Limited Developers, Workspace Developers, and Workspace Admins can create two [key types](manage-claude-api-keys.md#key-types) in their workspace: personal keys and legacy workspace keys. The [Claude Code workspace](#claude-code-workspace) is an exception. A member’s [organization role](manage-claude-admin-api.md#organization-roles-and-permissions) determines whether they can create service account keys, keys for the default workspace, or keys scoped to the organization. See [Who can create which key](manage-claude-api-keys.md#who-can-create-which-key) on the Developer API keys page.
 
 ### Access on cloud platforms
 
@@ -98,7 +104,7 @@ Only organization admins can create workspaces. Organization users and developer
 
 ### Using the Console
 
-Create and manage workspaces on the [Workspaces](platform-claude-com-playground.md) page in the Claude Console.
+Create and manage workspaces on the [Workspaces](playground.md) page in the Claude Console.
 
 #### Create a workspace
 
@@ -106,7 +112,7 @@ Create and manage workspaces on the [Workspaces](platform-claude-com-playground.
 
     ### Open workspace settings
 
-    In the Claude Console, go to the [Workspaces](platform-claude-com-playground.md) page (`platform.claude.com/settings/workspaces`).
+    In the Claude Console, go to the [Workspaces](playground.md) page (`platform.claude.com/settings/workspaces`).
 
 2.  2
 
@@ -128,7 +134,7 @@ Create and manage workspaces on the [Workspaces](platform-claude-com-playground.
 
 
 
-To switch between workspaces in the Console, open a page that belongs to a workspace, such as [Files](platform-claude-com-playground.md) (`platform.claude.com/files`), and use the workspace picker in the sidebar.
+To switch between workspaces in the Console, open a page that belongs to a workspace, such as [Files](playground.md) (`platform.claude.com/files`), and use the workspace picker in the sidebar.
 
 #### Edit workspace details
 
@@ -140,18 +146,18 @@ To modify a workspace’s name or color:
 
 
 
-The Default Workspace cannot be renamed or deleted.
+The default workspace cannot be renamed, archived, or deleted.
 
 #### Add members to a workspace
 
-1.  In the Claude Console, go to the [Members](platform-claude-com-playground.md) page (`platform.claude.com/settings/members`).
+1.  In the Claude Console, go to the [Members](playground.md) page (`platform.claude.com/settings/members`).
 2.  Click **Add to workspace**.
 3.  Select the workspace, the organization member to add, and their [workspace role](#workspace-roles-and-permissions).
 4.  Click **Add to workspace** to confirm.
 
 #### Remove members from a workspace
 
-1.  On the [Members](platform-claude-com-playground.md) page in the Claude Console, select the workspace from the **Workspace** dropdown menu. If it shows **All**, **Remove member** removes the member from your organization instead.
+1.  On the [Members](playground.md) page in the Claude Console, select the workspace from the **Workspace** dropdown menu. If it shows **All**, **Remove member** removes the member from your organization instead.
 2.  At the end of the member’s row, open the **More actions** menu (three dots) and select **Remove member**.
 3.  Click **Remove** to confirm.
 
@@ -165,23 +171,25 @@ You set a workspace’s spend limits and rate limits on different Console pages.
 
 #### Archive a workspace
 
-To archive a workspace, open its **More actions** menu (three dots) and select **Archive workspace**. Archiving:
-
-- Preserves historical data for reporting
-- Deactivates the workspace and archives every API key created for it
-- Cannot be undone
-
 
 
-Archiving a workspace archives every API key created for that workspace within seconds (they remain listed in the Admin API as archived), and keys that aren’t scoped to a workspace can no longer act in it. This action cannot be undone. If you archive the [Claude Code workspace](#claude-code-workspace), members of your organization can no longer sign in to Claude Code through Console billing.
+Archiving a workspace can’t be undone. Within seconds, it archives every Developer API key created for that workspace. Keys scoped to the organization can no longer act in the workspace.
+
+If you archive the Claude Code workspace, members of your organization can no longer sign in to Claude Code through Console billing. See this page’s [Claude Code workspace](#claude-code-workspace) section.
+
+To archive a workspace, open its **More actions** menu (three dots) and select **Archive workspace**. Archiving deactivates the workspace and keeps its historical data for reporting.
+
+The Admin API still lists the workspace’s keys, marked as archived.
 
 ### Using the Admin API
 
 Programmatically manage workspaces using the [Admin API](manage-claude-admin-api.md).
 
-
+
 
-Admin API endpoints accept an [Admin API key](manage-claude-admin-api-keys.md), an `org:admin` OAuth token, or a personal or service account key that isn’t scoped to a specific workspace. Keys scoped to a single workspace, including [workspace keys](#api-keys-and-resource-scoping), don’t work there. See [Admin API authentication](manage-claude-admin-api.md#authentication).
+**Admin API credentials required.** These endpoints are part of the Admin API.
+
+Authenticate with an [Admin API key](manage-claude-admin-api-keys.md) or an OAuth token with the `org:admin` scope. You can also use a personal or service account key scoped to the organization. A personal or service account key has the permissions of its user or service account. Keys scoped to a single workspace, including workspace keys, don’t work. See the Admin API page’s [Authentication](manage-claude-admin-api.md#authentication) section.
 
 On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use the platform’s base URL and credentials instead. See the Admin API page’s [Cloud platforms](manage-claude-admin-api.md#cloud-platforms) section.
 
@@ -404,10 +412,7 @@ For complete parameter details, see the [Workspace Members API reference](../End
 
 ## API keys and resource scoping
 
-Apart from organization-level requests, such as Admin API requests, every request runs in exactly one workspace. It can only access resources within that workspace. Which workspace depends on the [key type](manage-claude-authentication.md#key-types):
-
-- A **workspace key** (a legacy key without an owner) belongs to the workspace it was created in and always runs there.
-- A **personal key** or **service account key** acts as its user or service account. A single-workspace key always runs in the workspace chosen when it was created. A key that isn’t scoped to a workspace runs in the workspace named by each request’s `anthropic-workspace-id` header. Accounts must have access to the workspace to use it.
+Apart from organization-level requests, such as Admin API requests, every request runs in exactly one workspace. It can only access resources within that workspace. Which workspace a key’s requests run in depends on the key’s type and scope: see [Key types](manage-claude-api-keys.md#key-types) on the Developer API keys page.
 
 On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, these key types don’t apply. The request names the workspace, as [Access on cloud platforms](#access-on-cloud-platforms) describes.
 
@@ -425,13 +430,16 @@ Some resources are managed differently:
   - Tunnels are created in a workspace. The Console **MCP tunnels** list and the MCP server picker for Claude Managed Agents show tunnels in the current workspace only.
   - The cap of 10 active tunnels applies organization-wide.
   - In the Claude Console, managing tunnels requires the admin organization role. Organization developers can view tunnels there but not change them.
-- **Workspaces** themselves and **organization members** are managed at the organization level through the [Admin API](manage-claude-admin-api.md), using an Admin API key, an `org:admin` OAuth token, or a personal or service account key that isn’t scoped to a specific workspace.
+- **Workspaces** themselves and **organization members** are managed at the organization level through the [Admin API](manage-claude-admin-api.md). For the credentials it accepts, see [Using the Admin API](#using-the-admin-api).
 
-To look up your organization’s workspace IDs, call the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint (pass `include_default=true` to include the Default Workspace) or find them on the [Workspaces](platform-claude-com-playground.md) page in the Claude Console.
+To find a workspace’s ID, use either of these:
+
+- The **ID** column on the [Workspaces](playground.md) page in the Claude Console. The page lists the default workspace too.
+- [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the Admin API. It includes the default workspace only when you pass `include_default=true`.
 
 ## Identify the workspace behind an API response
 
-Claude API responses include an `anthropic-workspace-id` header alongside the `request-id` and `anthropic-organization-id` [response headers](../Endpoints/overview.md#response-headers). Its value is the `wrkspc_`-prefixed ID of the workspace that the request’s API key or access token resolved to, including when that workspace is the Default Workspace. For example, a successful response includes headers like these:
+Claude API responses include an `anthropic-workspace-id` header alongside the `request-id` and `anthropic-organization-id` [response headers](../Endpoints/overview.md#response-headers). Its value is the `wrkspc_`-prefixed ID of the workspace that the request’s API key or access token resolved to, including when that workspace is the default workspace. For example, a successful response includes headers like these:
 
 ```python
 HTTP/1.1 200 OK
@@ -444,7 +452,7 @@ anthropic-workspace-id: wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ
 
 The header is absent when the credential doesn’t resolve to a workspace (for example, on Admin API requests) or when the request fails before authentication completes, such as a 401 error.
 
-The following examples send a Messages API request and read the workspace ID from the response headers. Set `ANTHROPIC_API_KEY` to a key scoped to a single workspace (see [API keys and resource scoping](#api-keys-and-resource-scoping)), not to an Admin API key:
+The following examples send a Messages API request and read the workspace ID from the response headers. Set `ANTHROPIC_API_KEY` to a key scoped to a single workspace (see [Developer API key scope](manage-claude-api-keys.md#scope)), not to an Admin API key:
 
 cURL
 
@@ -493,10 +501,10 @@ The same accessors read the header from other Claude API endpoints too, includin
 With the workspace ID from a response, you can:
 
 - Confirm which workspace’s usage, cost, and [rate limits](../Endpoints/rate-limits.md) the request counted toward
-- Match it against the `workspace_id` field in [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) rows, which carry this same ID for the Default Workspace
-- Match it against the `scope` field of API keys in the [Admin API](manage-claude-admin-api.md), which carries the real ID of the workspace that a key is bound to, including the Default Workspace
-- Check whether it’s your Default Workspace’s ID by passing it to [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with an [Admin API key](manage-claude-admin-api-keys.md): the Default Workspace comes back with `"name": "Default"`, even though [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. omits it unless you pass `include_default=true`
-- Find the request’s resources, such as sessions, files, message batches, and skills: look up the workspace’s name on the [Workspaces](platform-claude-com-playground.md) page in the Claude Console, then select it in the workspace picker on a page such as [Files](platform-claude-com-playground.md)
+- Match it against the `workspace_id` field in [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) rows, which carry this same ID for the default workspace
+- Match it against the `scope` field of Developer API keys in the [Admin API](manage-claude-admin-api.md), which carries the ID of the workspace that a key is scoped to, including the default workspace
+- Pass it to [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with an [Admin API key](manage-claude-admin-api-keys.md) to check whether it’s your default workspace, which comes back with `"name": "Default"`
+- Find the request’s resources, such as sessions, files, message batches, and skills: look up the workspace’s name on the [Workspaces](playground.md) page in the Claude Console, then select it in the workspace picker on a page such as [Files](playground.md)
 
 ## Workspace limits
 
@@ -506,8 +514,8 @@ You can set custom spend and rate limits for each workspace to protect against o
 
 Workspace limits can keep a workspace below your organization’s limits, but they can’t raise those limits:
 
-- **Spend limits:** Cap monthly spending for a workspace. To set these, go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`). Under **Workspace limits**, select the workspace from the dropdown menu. Then click **Set limit** or **Adjust limit** next to **Monthly spend limit**. If Anthropic bills your organization directly, you can also set up email alerts for when spending reaches an amount you choose: click **Add notification** or **Edit** next to **Email notifications**.
-- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. To set these, go to [Rate limits in the Claude Console](platform-claude-com-playground.md), select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
+- **Spend limits:** Cap monthly spending for a workspace. To set these, go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`). Under **Workspace limits**, select the workspace from the dropdown menu. Then click **Set limit** or **Adjust limit** next to **Monthly spend limit**. If Anthropic bills your organization directly, you can also set up email alerts for when spending reaches an amount you choose: click **Add notification** or **Edit** next to **Email notifications**.
+- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. To set these, go to [Rate limits in the Claude Console](spending-rate-limits.md), select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
 
 
 
@@ -515,7 +523,7 @@ Workspace limits can keep a workspace below your organization’s limits, but th
 - If not set, workspace limits match the organization’s limits.
 - Organization-wide limits always apply, even if workspace limits add up to more.
 
-A spend limit on the Default Workspace might not count or stop some usage in that workspace. This includes usage from the Claude Console (such as playground) and from Claude Managed Agents sessions. It also includes Claude Code or Claude Desktop usage when a member signs in with a Claude Console account and uses the Default Workspace. Your organization’s [spend limit](../Endpoints/rate-limits.md#setting-your-own-spend-limit) applies to all of this usage.
+A spend limit on the default workspace might not count or stop some usage in that workspace. This includes usage from the Claude Console (such as playground) and from Claude Managed Agents sessions. It also includes Claude Code or Claude Desktop usage when a member signs in with a Claude Console account and uses the default workspace. Your organization’s [spend limit](../Endpoints/rate-limits.md#setting-your-own-spend-limit) applies to all of this usage.
 
 For detailed information on rate limits and how they work, see [Rate limits](../Endpoints/rate-limits.md). You can also read your current organization and workspace rate limits and set workspace rate limits programmatically with the [Rate Limits API](manage-claude-rate-limits-api.md), which stores a value above the organization’s limit but still enforces the lower of the two.
 
@@ -560,7 +568,7 @@ for row in rows:
     print(f"{row.starting_at} {row.group.workspace_id}: {row.usage.total_tokens}")
 ```
 
-Usage and costs in the Default Workspace are reported under the Default Workspace’s own ID.
+Usage and costs in the default workspace are reported under the default workspace’s own ID.
 
 ## Common use cases
 
@@ -622,9 +630,9 @@ Create workspaces for specific projects or products to track usage and costs sep
 
 ## FAQ
 
-### What’s the Default Workspace?
+### What’s the default workspace?
 
-Every organization has a “Default Workspace” that cannot be renamed, archived, or deleted. Like every workspace, it has a `wrkspc_` ID. The API returns that ID in the [`anthropic-workspace-id` response header](#identify-the-workspace-behind-an-api-response), and you can pass it to [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [Update Workspace](../Endpoints/organization-workspaces-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. Update Workspace rejects a new name for it. The Default Workspace has no member list of its own, because access to it follows each member’s organization role. It appears in [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. results only when you pass `include_default=true`. The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) reports its usage and cost under its real ID. The legacy [Usage and Cost API](manage-claude-usage-cost-api.md) reports show `null` for `workspace_id`. For an API key that belongs to it, the key’s `scope` field carries the workspace’s real ID.
+Every organization has a default workspace that cannot be renamed, archived, or deleted. For how it differs from other workspaces, see [How workspaces work](#how-workspaces-work).
 
 ### What’s the Claude Code workspace?
 
@@ -632,7 +640,7 @@ Anthropic creates the Claude Code workspace automatically the first time a membe
 
 ### Are there limits on workspaces?
 
-Yes. Each organization can have up to 1,000 workspaces by default, and archived workspaces and the Default Workspace don’t count toward this limit. If you need more, contact your account team.
+Yes. Each organization can have up to 1,000 workspaces by default, and archived workspaces and the default workspace don’t count toward this limit. If you need more, contact your account team.
 
 ### How do organization roles affect workspace access?
 
@@ -652,7 +660,7 @@ If an organization admin or billing member is demoted to user or developer, they
 
 ### What happens to API keys when a user is removed from a workspace?
 
-Behavior depends on the [key type](manage-claude-authentication.md#key-types).
+Behavior depends on the [key type](manage-claude-api-keys.md#key-types).
 
 A personal or service account key stops working in a workspace shortly after its user or service account is removed from it. A service account key keeps working even if the user who created it is removed. Workspace keys (legacy keys without an owner) continue to work. In the [Claude Code workspace](#claude-code-workspace), each key is bound to the member who created it and stops working when that member is removed.
 

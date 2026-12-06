@@ -2,7 +2,7 @@
 title: "Get Skill Usage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/skills/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:35Z"
+fetched_at: "2026-12-06T06:31:16Z"
 tags: ["api"]
 ---
 
@@ -154,7 +154,7 @@ Read more about versioning and our version history [here](../Endpoints/versionin
 
 
 
-data: array of [BetaAnalyticsSkillActivity](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_skill_activity) { attributed_list_price, chat_metrics, claude_code_metrics, 15 more }
+data: array of [BetaAnalyticsSkillActivity](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_skill_activity) { attributed_list_price, chat_metrics, claude_code_metrics, 16 more }
 
 
 
@@ -243,6 +243,12 @@ office_metrics: [BetaAnalyticsSkillOfficeMetrics](platform-claude-com-http-beta-
 
 
 Office Agent activity metrics for a single skill on a given day, broken out by Office product.
+
+plugin_id: string or null
+
+
+
+ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
 
 
 
@@ -397,6 +403,7 @@ Response 200
           "distinct_session_skill_used_count": 0
         }
       },
+      "plugin_id": "plugin_id",
       "share_status": "organization",
       "skill_display_name": "skill_display_name",
       "skill_name": "skill_name",
@@ -461,6 +468,7 @@ Response 200
           "distinct_session_skill_used_count": 0
         }
       },
+      "plugin_id": "plugin_id",
       "share_status": "organization",
       "skill_display_name": "skill_display_name",
       "skill_name": "skill_name",

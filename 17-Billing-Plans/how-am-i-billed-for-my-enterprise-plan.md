@@ -2,7 +2,7 @@
 title: "How am I billed for my Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-05T06:20:11Z"
+fetched_at: "2026-12-06T06:31:53Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -69,7 +69,7 @@ For details on ACH, including activation timing and auto-reload, see **[What is 
 
 **Usage billing**
 
-Usage is **billed monthly in arrears** based on your organization's actual consumption during each billing period. You'll receive a monthly invoice reflecting usage for that period. Speak with your account manager for questions about your usage invoices.
+Usage is **billed monthly in arrears** based on your organization's actual consumption during each billing period. You'll receive a monthly invoice reflecting usage for that period. If a usage invoice in **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)** has "View detail" next to it, click it to see usage by product and model. You can also download it as a PDF or CSV. Speak with your account manager for questions about your usage invoices.
 
 **Payment methods**
 
@@ -78,6 +78,12 @@ On sales-assisted Enterprise plans, invoices aren’t charged automatically to a
 You can pay by bank transfer (ACH or wire) or by credit card. Invoices of \$50,000 or more can only be paid by bank transfer. The credit card option won’t appear on the payment page for invoices at or above this amount.
 
 To have future invoices charged automatically to a card, contact your Anthropic account manager, who will arrange it with our billing team. With automatic payment, your card is charged on the invoice date instead of at the end of your payment term. You can’t set this up in **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)** because those payment method settings only apply to self-serve Enterprise plans.
+
+**PO number and invoice recipients**
+
+You can change the purchase order (PO) number and invoice recipients in **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. You need to be an Owner or Primary Owner, or have a custom role with the **Billing** permission set to "Can manage". Changes apply to invoices issued afterward.
+
+If these details are read-only for you, ask an owner or your Anthropic account manager to change them. Plans billed through AWS Marketplace don't have these settings.
 
 ------------------------------------------------------------------------
 
@@ -145,7 +151,7 @@ You can adjust limits from the same page, including raising a seat type's defaul
 
 ### Monthly invoices
 
-See detailed usage per user for the billing period (sales-assisted plans).
+See your organization's usage for the billing period (sales-assisted plans).
 
 ### Spend limit notifications
 

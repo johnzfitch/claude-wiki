@@ -2,7 +2,7 @@
 title: "API versions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/versioning"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:55Z"
+fetched_at: "2026-12-06T06:31:55Z"
 tags: ["api"]
 ---
 
@@ -48,7 +48,7 @@ Anthropic recommends using the latest API version whenever possible.
     - [RBAC group members](../Admin/beta-organization-rbac-groups-members-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., and the response to removing one, no longer return `group_id`. Use `rbac_group_id` instead.
     - [RBAC roles](../Admin/beta-organization-rbac-roles-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. no longer return `name`. Use `display_name` instead.
     - [Organization](organization-rate-limits-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [workspace](organization-workspaces-rate-limits-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. rate-limit entries, and the response to [setting a workspace’s rate limits](organization-workspaces-rate-limits-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., no longer return `group_type`. Use `group.type` instead.
-    - [API keys](organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. no longer return `workspace_id`. Use `scope.workspace_id` instead. It holds the ID of the key’s workspace, the Default Workspace included. An all-workspaces key has no `scope.workspace_id`.
+    - [API keys](organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. no longer return `workspace_id`. Use `scope.workspace_id` instead. It holds the ID of the key’s workspace, the default workspace included. A key scoped to the organization has no `scope.workspace_id`.
   - Claude Enterprise Analytics API:
     - The per-user [usage](../Admin/beta-organization-analytics-user-usage-report-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [cost](../Admin/beta-organization-analytics-user-cost-report-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. reports no longer have `actor.email`. Use `actor.email_address` instead.
     - The [activity summaries](../Admin/beta-organization-analytics-summaries-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. response no longer has `summaries`. Use `data` instead.

@@ -2,13 +2,11 @@
 title: "Manage model access for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:20:35Z"
+fetched_at: "2026-12-06T06:31:15Z"
 tags: ["claude-code", "enterprise"]
 ---
 
 # Manage model access for your organization
-
-Updated today
 
 
 This guide explains how to control which Claude models members of your organization can use, and how to cap the effort level members can select on each model. Model access and effort limits can be set for your whole organization or for specific custom roles.

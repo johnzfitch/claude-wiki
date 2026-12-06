@@ -2,7 +2,7 @@
 title: "I think a user is infringing my copyright or other intellectual property. How do I report it? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-05T06:20:06Z"
+fetched_at: "2026-12-06T06:31:49Z"
 tags: ["safety"]
 ---
 
@@ -37,4 +37,4 @@ Written claims concerning copyright infringement must contain the following info
 
 - A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.
 
-For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1d79707e7c5d7c7369756f726d747e337e7270) or call (415) 326-6303.
+For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#62060f010322030c160a100d120b014c010d0f) or call (415) 326-6303.

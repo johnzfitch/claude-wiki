@@ -2,7 +2,7 @@
 title: "Effort - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/effort"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:35:24Z"
+fetched_at: "2026-12-06T06:31:56Z"
 tags: ["api"]
 ---
 
@@ -400,10 +400,11 @@ API
 - Messages API
 
 Models  
-- Claude Fable 5.2
-- Claude Mythos 5.2
-- Claude Opus 4.6, Opus 4.5
-- Claude Sonnet 4.6
+- Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Mythos 5.2, Mythos 5.1
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Haiku 5.5
 
 Claude Platform on AWS
 

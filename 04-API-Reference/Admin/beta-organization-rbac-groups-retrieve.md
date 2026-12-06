@@ -2,7 +2,7 @@
 title: "Get RBAC Group - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:34:42Z"
+fetched_at: "2026-12-06T06:30:01Z"
 tags: ["api"]
 ---
 

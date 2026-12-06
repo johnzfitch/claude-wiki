@@ -2,7 +2,7 @@
 title: "Cache diagnostics - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:37:00Z"
+fetched_at: "2026-12-06T06:31:16Z"
 tags: ["api"]
 ---
 

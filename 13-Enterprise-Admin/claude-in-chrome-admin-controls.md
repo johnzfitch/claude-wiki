@@ -2,7 +2,7 @@
 title: "Claude in Chrome admin controls | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:20:19Z"
+fetched_at: "2026-12-06T06:31:59Z"
 tags: ["desktop", "enterprise"]
 ---
 

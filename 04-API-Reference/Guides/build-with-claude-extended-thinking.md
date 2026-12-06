@@ -2,7 +2,7 @@
 title: "Extended thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:35:58Z"
+fetched_at: "2026-12-06T06:32:29Z"
 tags: ["api", "prompting"]
 ---
 
@@ -36,7 +36,9 @@ Legacy
 [Cloud platforms](#feature-availability)  
 - All platforms
 
-Extended thinking is a legacy feature
+
+
+Extended thinking is a legacy feature
 
 Extended thinking (`thinking.type: "enabled"` with `budget_tokens`) is deprecated. Claude 4.7 and later models do not support it and reject requests that use it, returning a 400 error.
 
@@ -199,7 +201,7 @@ You need to migrate off `type: "enabled"` if:
 
 Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4 support only extended thinking. On these models, `type: "adaptive"` [returns a 400 error](build-with-claude-thinking-troubleshooting.md#error-thinking-type-adaptive). Keep `budget_tokens` until you move to a model that supports adaptive thinking.
 
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is deprecated on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
 
 To migrate, remove `budget_tokens`, set `thinking: {type: "adaptive"}`, and control reasoning depth with `output_config: {effort: ...}` instead of a token budget.
 
@@ -286,7 +288,6 @@ Models
 - Claude Opus 4.6 Deprecated
 - Claude Opus 4.5
 - Claude Sonnet 4.6 Deprecated
-- Claude Sonnet 4.5
 - Claude Haiku 4.5
 
 Amazon Bedrock
@@ -294,8 +295,10 @@ Amazon Bedrock
 Status  
 Legacy
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Model  
 - Claude Haiku 4.5
@@ -312,7 +315,6 @@ Models
 - Claude Opus 4.6 Deprecated
 - Claude Opus 4.5
 - Claude Sonnet 4.6 Deprecated
-- Claude Sonnet 4.5
 - Claude Haiku 4.5
 
 Claude Platform on AWS
@@ -329,7 +331,6 @@ Models
 - Claude Opus 4.6 Deprecated
 - Claude Opus 4.5
 - Claude Sonnet 4.6 Deprecated
-- Claude Sonnet 4.5
 - Claude Haiku 4.5
 
 Claude Models on Google Cloud (Anthropic managed)
@@ -346,7 +347,6 @@ Models
 - Claude Opus 4.6 Deprecated
 - Claude Opus 4.5
 - Claude Sonnet 4.6 Deprecated
-- Claude Sonnet 4.5
 - Claude Haiku 4.5
 
 Claude Models on Google Cloud (Google managed)
@@ -361,7 +361,6 @@ Models
 - Claude Opus 4.6 Deprecated
 - Claude Opus 4.5
 - Claude Sonnet 4.6 Deprecated
-- Claude Sonnet 4.5
 - Claude Haiku 4.5
 
 Microsoft Foundry (hosted on Azure)
@@ -387,5 +386,4 @@ Models
 - Claude Opus 4.6 Deprecated
 - Claude Opus 4.5
 - Claude Sonnet 4.6 Deprecated
-- Claude Sonnet 4.5
 - Claude Haiku 4.5

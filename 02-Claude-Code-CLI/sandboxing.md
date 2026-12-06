@@ -2,8 +2,8 @@
 title: "Configure the sandboxed Bash tool - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandboxing"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:57Z"
-last_modified: "Thu, 03 Dec 2026 06:22:56 GMT"
+fetched_at: "2026-12-06T06:29:33Z"
+last_modified: "Sun, 06 Dec 2026 01:12:33 GMT"
 tags: ["claude-code"]
 ---
 
@@ -278,7 +278,7 @@ All Bash commands go through the regular permission flow, even when sandboxed. T
 The unsandboxed retry is an escape hatch for commands that fail inside the sandbox, such as tools that are incompatible with it. When the sandbox blocks a network connection, Claude Code names the denied host in the command’s result, so Claude sees what was blocked. Claude analyzes the failure and may retry the command with the `dangerouslyDisableSandbox` parameter. The retried command runs unsandboxed. In an interactive terminal session, who approves it depends on your permission mode:
 
 - **`bypassPermissions` mode**: the retry runs without a prompt
-- **Manual mode and `acceptEdits` mode**: you get a prompt titled “Bash command (unsandboxed)”
+- **Manual mode and `acceptEdits` mode**: you see a permission prompt with “unsandboxed” in its title
 - **[Auto mode](permission-modes.md#eliminate-prompts-with-auto-mode)**: a separate classifier model evaluates the underlying command
 - **`dontAsk` mode**: Claude Code denies the retry
 - **Plan mode**: see [how Claude Code gates commands while you plan](permission-modes.md#analyze-before-you-edit-with-plan-mode)
@@ -371,7 +371,7 @@ An excluded command goes through the regular permission flow:
 - In auto mode, the classifier reviews other excluded commands
 - In `bypassPermissions` mode, an excluded command runs without a prompt unless an ask rule matches it
 
-To confirm an entry matches, switch to Manual mode and ask Claude to run a matching command that changes something, such as `docker compose up -d`. The permission prompt is titled “Bash command (unsandboxed)”.
+To confirm an entry matches, switch to Manual mode and ask Claude to run a matching command that changes something, such as `docker compose up -d`. If the entry matches, you see “unsandboxed” in the permission prompt’s title.
 
 An excluded command runs with your full access. A broad entry such as `docker *` covers everything that tool can do. If you write a pattern that covers an interpreter, a script inside your working directory, or a tool that acts on a file there, as `docker compose` does with its compose file, Claude can write that file and then run it outside the sandbox. A narrower pattern leaves less that Claude can run outside the sandbox.
 

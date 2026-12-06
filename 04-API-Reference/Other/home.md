@@ -1,38 +1,164 @@
 ---
-title: "Documentation - Claude Platform Docs"
+title: "Start building with Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/home"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:34Z"
-tags: ["api"]
+fetched_at: "2026-12-06T06:31:30Z"
+tags: ["api", "sdk"]
 ---
 
 # Start building with Claude
 
-Everything you need to integrate Claude into your applications. From first API call to production.
+Claude Platform gives you programmatic access to the same Claude models used in claude.ai and Claude Code.
 
 Search⌘KCtrlK
 
-[Quickstart](../../01-Getting-Started/get-started.md)[Get API key in Claude Console](platform-claude-com-playground.md)[API reference](../Endpoints/overview.md)
+[Quickstart](../../01-Getting-Started/get-started.md)[API reference](../Endpoints/overview.md)
 
-Python
+/claude-api build an agent that triages our support queue nightly. Start a new project for it.
 
-TypeScript
+Start fresh
 
-Go
+claude.ai/codeWeb
 
-Java
+
 
-Ruby
+Automate workAutomate
 
-PHP
+Build chat toolsChat
 
-C#
+Extract dataExtract
 
-cURL
+Generate contentGenerate
 
-CLI
+## Explore Claude models
 
-Python
+If you’re unsure which model to use, start with [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) for most workloads. Use [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.
+
+### [Fable 5.2](../../20-Models/models-fable-5-2-overview.md)
+
+Most capable
+
+`claude-fable-5-2`
+
+
+
+For demanding reasoning and long-horizon agentic work
+
+Input / MTok  
+\$8
+
+Output / MTok  
+\$40
+
+### [Opus 5.5](../../20-Models/models-opus-5-5-overview.md)
+
+Complex projects
+
+`claude-opus-5-5`
+
+
+
+For long-running agentic coding and knowledge work
+
+Input / MTok  
+\$4
+
+Output / MTok  
+\$20
+
+### [Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md)
+
+Everyday tasks
+
+`claude-sonnet-5-5`
+
+
+
+The best combination of speed and intelligence
+
+Input / MTok  
+\$2
+
+Output / MTok  
+\$10
+
+### [Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md)
+
+Fastest
+
+`claude-haiku-5-5`
+
+
+
+For high-volume, latency-sensitive tasks
+
+Input / MTok  
+From \$0.10
+
+Output / MTok  
+From \$0.50
+
+[Compare models](../../20-Models/about-claude-models-overview.md)
+
+## Choose how you build
+
+Run your own agent loop on the [Messages API](../Guides/build-with-claude-working-with-messages.md), or let [Claude Managed Agents](managed-agents-overview.md) run the loop, tools, and sandbox for you.
+
+### Messages API
+
+What it is  
+Direct access to Claude models
+
+Best for  
+Single-turn responses and low-level control
+
+Agent loop  
+You write the tool loop
+
+State  
+You manage the conversation history
+
+Sandbox  
+Bring your own
+
+[Messages API quickstart](../../01-Getting-Started/get-started.md)
+
+### Claude Managed Agents
+
+What it is  
+A prebuilt agent harness that runs on managed infrastructure
+
+Best for  
+Complex, long-running agents
+
+Agent loop  
+Anthropic runs the tool loop and multiagent orchestration
+
+State  
+Sessions keep history and files for you
+
+Sandbox  
+Linux container [hosted by Anthropic](managed-agents-environments.md), or a [self-hosted sandbox](managed-agents-self-hosted-sandboxes.md)
+
+[Managed Agents quickstart](managed-agents-quickstart.md)
+
+## Install an SDK
+
+Anthropic offers [client SDKs](cli-sdks-libraries-overview.md) in many popular languages, with built-in streaming, retries, and error handling.
+
+LanguagePython
+
+[Python SDK docs](cli-sdks-libraries-sdks-python.md)[PyPI](https://pypi.org/project/anthropic/)
+
+\$
+
+```python
+pip install anthropic
+```
+
+
+
+hello.py
 
 
 
@@ -40,190 +166,187 @@ Python
 import anthropic
 
 client = anthropic.Anthropic()
-
 message = client.messages.create(
     model="claude-opus-5-5",
     max_tokens=1024,
-    messages=[
-        {
-            "role": "user",
-            "content": "Hello, Claude",
-        }
-    ],
+    messages=[{"role": "user", "content": "Hello, Claude"}],
 )
-for block in message.content:
-    if block.type == "text":
-        print(block.text)
+print(message.content)
 ```
 
-Platform
+## Explore features
 
-## Choose how you build
+Connect Claude to your tools and data, and control how it responds. See the [features overview](../Guides/build-with-claude-overview.md) for the full list.
 
-Pick the developer surface that matches your approach, and the infrastructure that fits your stack.
+`search_tickets`
 
-### Messages
+`set_priority`
 
-Direct model access. You construct every turn, manage conversation state, and write your own tool loop.
+`assign_owner`
 
-[Quickstart](../../01-Getting-Started/get-started.md)[API reference](../Endpoints/messages-create.md)[Client SDKs](cli-sdks-libraries-overview.md)
+### [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md)
 
-### Managed Agents
+Claude asks to call them; your code runs them and returns the result.
 
-Fully managed agent infrastructure. Deploy and manage autonomous agents in stateful sessions with persistent event history.
+```python
+{  "vendor": "Northwind Paper",  "total": 1284.50,  "due_date": "2026-12-15"}
+```
 
-[Quickstart](managed-agents-quickstart.md)[API reference](../Endpoints/beta-sessions.md)[Define your agent](managed-agents-agent-setup.md)
+### [Structured outputs](../Guides/build-with-claude-structured-outputs.md)
 
-Claude is also available on these cloud platforms:
+Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable.
 
-[Amazon Bedrock](../Guides/build-with-claude-claude-in-amazon-bedrock.md)
+lowmediumhighxhighmax
 
-[Google Cloud](../Guides/build-with-claude-claude-models-on-google-cloud-overview.md)
+Thinking
 
-[Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md)
+The test only fails after midnight UTC, so the date is compared in two time zones…
 
-Developer journey
+### [Effort](../Guides/build-with-claude-effort.md)
 
-## From idea to production
+Controls how many tokens Claude spends on a response, trading thoroughness for token efficiency.
 
-Follow the lifecycle or jump to what you need.
+JanFebMarApr
 
-Messages
+signups.png
 
-Managed Agents
+Signups doubled in April.
 
-1.  1
+### [Vision](../Guides/build-with-claude-vision.md)
 
-    ### Get started
+Claude can read and analyze images that you send to it.
 
-    [Quickstart](../../01-Getting-Started/get-started.md)
+`crm`12 tools
 
-    [Get API key in Claude Console](platform-claude-com-playground.md)
+`issues`8 tools
 
-    [Choose a model](../../20-Models/about-claude-models-overview.md)
+`calendar`5 tools
 
-    [Install an SDK](cli-sdks-libraries-overview.md)
+### [MCP connector](../Agents-Tools/agents-and-tools-mcp-connector.md)
 
-    [Try the API in Console playground](platform-claude-com-playground.md)
+Connect Claude to remote MCP servers so it can call their tools, without running your own MCP client.
 
-2.  2
+Your order shipped and will
 
-    ### Build
+### [Streaming](../Guides/build-with-claude-streaming.md)
 
-    [Messages API](../Endpoints/messages-create.md)
+Submit
 
-    [Thinking](../Guides/build-with-claude-thinking.md)
+### [Computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)
 
-    [Vision](../Guides/build-with-claude-vision.md)
+Up to 2.5×
 
-    [Tool use](../Agents-Tools/agents-and-tools-tool-use-overview.md)
+### [Fast mode](../Guides/build-with-claude-fast-mode.md)
 
-    [Web search](../Agents-Tools/agents-and-tools-tool-use-web-search-tool.md)
+### [Prompt caching](../Guides/build-with-claude-prompt-caching.md)
 
-    [Code execution](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md)
+## Use Claude on your cloud
 
-    [Structured outputs](../Guides/build-with-claude-structured-outputs.md)
+Use Claude through the cloud account and billing you already have.
 
-    [Prompt caching](../Guides/build-with-claude-prompt-caching.md)
+### [Amazon Bedrock](../Guides/build-with-claude-claude-in-amazon-bedrock.md)
 
-    [Streaming](../Guides/build-with-claude-streaming.md)
+Operated by AWS, inside the AWS security boundary.
 
-3.  3
+### [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md)
 
-    ### Evaluate and ship
+Operated by Anthropic and billed through AWS Marketplace.
 
-    [Prompting best practices](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md)
+### [Claude Models on Google Cloud](../Guides/build-with-claude-claude-models-on-google-cloud-overview.md)
 
-    [Run evals](../Test-Evaluate/test-and-evaluate-develop-tests.md)
+Operated by Anthropic or Google and billed through Google Cloud.
 
-    [Batch testing](../Guides/build-with-claude-batch-processing.md)
+### [Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md)
 
-    [Safety and guardrails](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-increase-consistency.md)
+Azure-native endpoints, billed through the Azure Marketplace.
 
-    [Rate limits and errors](../Endpoints/rate-limits.md)
+## Get started
 
-    [Cost optimization](../../17-Billing-Plans/about-claude-pricing.md)
+1.  
 
-4.  4
+    ### Make your first API call
 
-    ### Operate
+    Set up your environment, install an SDK, and send your first message to Claude.
 
-    [Workspaces and admin](manage-claude-workspaces.md)
+    [Go to the quickstart](../../01-Getting-Started/get-started.md)
 
-    [API keys in Claude Console](platform-claude-com-playground.md)
+2.  
 
-    [Usage monitoring](manage-claude-usage-cost-analytics-api.md)
+    ### Choose how to authenticate
 
-    [Model migration](../../20-Models/about-claude-models-migration-guide.md)
+    Pick a credential by where your code runs. On your own machine, sign in with the CLI. In CI or on a server with an identity provider, use Workload Identity Federation. Use a Developer API key where neither works, such as with a tool that needs a key.
 
-Models
+    [Read the authentication guide](manage-claude-authentication.md)
 
-## The Claude model family
+3.  
 
-Choose the right model for your use case.
+    ### Understand the Messages API
 
-### [Fable 5.2](../../20-Models/models-fable-5-2-overview.md)
+    Learn the core request and response structure, including multi-turn conversations, system prompts, and stop reasons.
 
-New
+    [Read the Messages API guide](../Guides/build-with-claude-working-with-messages.md)
 
-Most capableResearchMulti-day tasks
+4.  
 
-For demanding reasoning and long-horizon agentic work
+    ### Choose the right model
 
-### [Opus 5.5](../../20-Models/models-opus-5-5-overview.md)
+    Compare Claude models by capability and cost to pick the best fit for your use case.
 
-New
+    [See the models overview](../../20-Models/about-claude-models-overview.md)
 
-Complex projectsAgentsCoding
+5.  
 
-For long-running agentic coding and knowledge work
+    ### Explore features and tools
 
-### [Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md)
+    Discover what Claude can do: thinking, web search, file handling, structured outputs, and more.
 
-New
+    [Browse the features overview](../Guides/build-with-claude-overview.md)
 
-Everyday tasksWritingCost-efficient
+## What’s new
 
-The best combination of speed and intelligence
+- Dec 4
+  [File checks for Inference hooks](../../20-Models/release-notes-overview.md#inference-hooks-file-checks)
+  File checks for Inference hooks are in beta for Claude Enterprise organizations.
 
-### [Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md)
+- Dec 3
+  [Terraform provider](../../20-Models/release-notes-overview.md#terraform-provider)
+  We’ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.
 
-New
+- Dec 1
+  [Claude Managed Agents for Amazon Bedrock](../../20-Models/release-notes-overview.md#claude-managed-agents-for-amazon-bedrock)
+  We’ve launched Claude Managed Agents in beta on Amazon Bedrock.
 
-FastestLowest costHigh volume
+- Nov 30
+  [The new projects experience in the Claude Enterprise Analytics API](../../20-Models/release-notes-overview.md#analytics-api-new-projects-experience)
+  The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at GET /v1/organizations/analytics/projects.
 
-For high-volume, latency-sensitive tasks such as classification, extraction, and routing
+- Nov 30
+  [Claude Sonnet 4.5 retirement](../../20-Models/release-notes-overview.md#claude-sonnet-4-5-retirement)
+  We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.
 
-Resources
+- [Release notes](../../20-Models/release-notes-overview.md)
 
-## Keep learning
+## Additional resources
 
-
+- [Claude Cookbook(opens in new tab)](https://platform.claude.com/cookbook)Code samples and patterns
+- [Starter apps(opens in new tab)](https://github.com/anthropics/claude-quickstarts)Deployable projects to build on
+- [Courses(opens in new tab)](https://academy.claude.com/courses)Interactive courses to master Claude
+- [Claude Code(opens in new tab)](../../02-Claude-Code-CLI/code-home.md)An agentic coding assistant
 
-[Courses](https://academy.claude.com/courses)
+## Next steps
 
-Interactive courses to master Claude.
+### [Quickstart](../../01-Getting-Started/get-started.md)
 
-
+Make your first API call to Claude.
 
-[Claude Cookbook](https://platform.claude.com/cookbook)
+### [Features overview](../Guides/build-with-claude-overview.md)
 
-Code samples and patterns.
+Explore Claude’s advanced features and capabilities.
 
-
+### [API reference](../Endpoints/overview.md)
 
-[Quickstarts](https://github.com/anthropics/claude-quickstarts)
+Look up endpoints, headers, and rate limits.
 
-Deployable starter apps.
+### [Pricing](../../17-Billing-Plans/about-claude-pricing.md)
 
-
-
-[What’s new](../../20-Models/release-notes-overview.md)
-
-Latest features and updates.
-
-
-
-[Claude Code](../../02-Claude-Code-CLI/code-home.md)
-
-An agentic coding assistant in your terminal.
+See prices for models and features.

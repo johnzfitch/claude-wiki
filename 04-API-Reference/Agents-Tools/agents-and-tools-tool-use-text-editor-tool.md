@@ -2,7 +2,7 @@
 title: "Text editor tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:35:11Z"
+fetched_at: "2026-12-06T06:30:46Z"
 tags: ["api"]
 ---
 
@@ -381,6 +381,8 @@ Python
 
 
 ```python
+client = anthropic.Anthropic()
+
 response = client.messages.create(
     model="claude-opus-5-5",
     max_tokens=1024,
@@ -484,6 +486,8 @@ Python
 
 
 ```python
+client = anthropic.Anthropic()
+
 response = client.messages.create(
     model="claude-opus-5-5",
     max_tokens=1024,
@@ -776,12 +780,13 @@ Python
 
 
 ```python
-def backup_file(file_path):
+def backup_file(file_path, backup_dir):
     """Create a backup of a file before editing."""
-    backup_path = f"{file_path}.backup"
+    # Keep backup_dir outside the directories that Claude can edit
+    backup_name = f"{uuid.uuid4()}-{os.path.basename(file_path)}"
     if os.path.exists(file_path):
-        with open(file_path, "r") as src, open(backup_path, "w") as dst:
-            dst.write(src.read())
+        return shutil.copy(file_path, os.path.join(backup_dir, backup_name))
+    return None
 ```
 
 ### Handle unique text replacement carefully
@@ -852,13 +857,12 @@ def verify_changes(file_path):
     try:
         # For Python files, check for syntax errors
         if file_path.endswith(".py"):
-            import ast
-
-            with open(file_path, "r") as f:
-                ast.parse(f.read())
+            with open(file_path, "rb") as f:
+                ast.parse(f.read(), file_path)
             return "Syntax check passed"
-    except Exception as e:
-        return f"Verification failed: {str(e)}"
+        return "No checks defined for this file type"
+    except (OSError, SyntaxError, ValueError) as e:
+        return f"Verification failed: {e}"
 ```
 
 ------------------------------------------------------------------------

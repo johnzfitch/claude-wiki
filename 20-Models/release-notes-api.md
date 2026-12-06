@@ -143,7 +143,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### August 18, 2026
 
-- Workbench is now [**playground**](../04-API-Reference/Other/platform-claude-com-playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/platform-claude-com-playground.md).
+- Workbench is now [**playground**](../04-API-Reference/Other/playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/playground.md).
 
 ### August 11, 2026
 
@@ -158,7 +158,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 - You can now set a budget on a Claude Managed Agents session: a hard cap on the session's spend, priced at public list rates. A session that reaches its budget pauses with the `budget_reached` stop reason instead of starting new model requests; changing or removing the budget resumes it. Deployments accept the same budget and apply it to each session they start. See [Session budgets](../04-API-Reference/Other/managed-agents-budgets.md).
 - You can now give a Claude Managed Agents session an advisor: a model at least as capable as the agent's own that the session's primary thread can consult mid-turn for strategic guidance. Configure it as a `{"type": "advisor"}` entry in the agent's multiagent roster, naming the `model` to consult. See [Give the session an advisor](../04-API-Reference/Other/managed-agents-multiagent-orchestration.md#give-the-session-an-advisor).
-- You can now control where model inference runs for a Claude Managed Agents agent. Set `inference_geo` inside the `model` object when you [create the agent](../04-API-Reference/Other/managed-agents-agent-setup.md#pin-the-inference-geo), or [override it for a single session](../04-API-Reference/Other/managed-agents-sessions.md#pin-the-inference-geo-for-a-session). See [Data residency](../04-API-Reference/Other/manage-claude-data-residency.md) for the available geos and pricing.
+- You can now control where model inference runs for a Claude Managed Agents agent. Set `inference_geo` inside the `model` object when you [create the agent](../04-API-Reference/Other/managed-agents-agent-setup.md#pin-the-inference-geo), or [override it for a single session](../04-API-Reference/Other/managed-agents-sessions.md#pin-the-inference-geo-for-a-session). See [Data residency](../04-API-Reference/Guides/build-with-claude-data-residency.md) for the available geos and pricing.
 - Claude Managed Agents sessions can now [load skills from a GitHub repository](../04-API-Reference/Other/managed-agents-skills.md#load-skills-from-a-github-repository). When a session [mounts a repository](../04-API-Reference/Other/managed-agents-github.md), any skills in its root `.claude/skills` directory are discovered automatically at session start and available to the agent for that session.
 
 ### August 5, 2026
@@ -193,7 +193,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 17, 2026
 
-- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/platform-claude-com-playground.md). You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://platform.claude.com/docs/99-Other/how-do-i-use-the-workbench-414024ecf8.md) in the Claude Help Center.
+- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/playground.md). You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://platform.claude.com/docs/99-Other/how-do-i-use-the-workbench-414024ecf8.md) in the Claude Help Center.
 - The experimental prompt tools APIs for generating, improving, and templatizing prompts (`/v1/experimental/generate_prompt`, `/v1/experimental/improve_prompt`, and `/v1/experimental/templatize_prompt`) are being retired along with the Workbench on August 17, 2026. After removal, requests to these endpoints will return an error.
 
 ### July 15, 2026
@@ -211,7 +211,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 8, 2026
 
-- You can now set an expiration when you create an API key or an Admin API key in the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md). Choose a preset, a custom duration, or **Never**. For keys with a lifetime of at least 7 days, Anthropic emails the creator before expiration. Existing keys are unaffected. The Admin API reports each key's expiration in the [`expires_at`](../04-API-Reference/Admin/admin-api-keys-list.md) field. See [Authentication](../04-API-Reference/Other/manage-claude-authentication.md#key-expiration).
+- You can now set an expiration when you create an API key or an Admin API key in the [Claude Console](../04-API-Reference/Other/playground.md). Choose a preset, a custom duration, or **Never**. For keys with a lifetime of at least 7 days, Anthropic emails the creator before expiration. Existing keys are unaffected. The Admin API reports each key's expiration in the [`expires_at`](../04-API-Reference/Admin/admin-api-keys-list.md) field. See [Authentication](../04-API-Reference/Other/manage-claude-authentication.md#key-expiration).
 
 ### July 2, 2026
 
@@ -440,7 +440,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 - We've launched [Claude Opus 4.6](../19-Reference/claude-opus-4-6.md), our most intelligent model for complex agentic tasks and long-horizon work. Opus 4.6 recommends [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) (`thinking: {type: "adaptive"}`); manual thinking (`type: "enabled"` with `budget_tokens`) is deprecated. Opus 4.6 does not support prefilling assistant messages. Learn more in [What's new in Claude 4.6](about-claude-models-whats-new-claude-4-6.md).
 - The [effort parameter](../04-API-Reference/Guides/build-with-claude-effort.md) no longer requires a beta header and now supports Claude Opus 4.6. Effort replaces `budget_tokens` for controlling thinking depth on new models.
 - We've launched the [compaction API](../04-API-Reference/Guides/build-with-claude-compaction-threshold.md) in beta, providing server-side context summarization for effectively infinite conversations. Available on Opus 4.6.
-- We've introduced [data residency controls](../04-API-Reference/Other/manage-claude-data-residency.md), allowing you to specify where model inference runs with the `inference_geo` parameter. US-only inference is available at 1.1x pricing for models released after February 1, 2026.
+- We've introduced [data residency controls](../04-API-Reference/Guides/build-with-claude-data-residency.md), allowing you to specify where model inference runs with the `inference_geo` parameter. US-only inference is available at 1.1x pricing for models released after February 1, 2026.
 - The [1M token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md) is now available in beta for Claude Opus 4.6, in addition to Sonnet 4.5 and Sonnet 4. [Long context pricing](../17-Billing-Plans/about-claude-pricing.md#long-context-pricing) applies to requests exceeding 200k input tokens.
 - [Fine-grained tool streaming](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md) no longer requires a beta header on any model or platform.
 

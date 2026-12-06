@@ -2,7 +2,7 @@
 title: "Control project sharing for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9927533-how-can-i-disable-public-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:17Z"
+fetched_at: "2026-12-06T06:33:40Z"
 tags: ["claude-ai"]
 ---
 

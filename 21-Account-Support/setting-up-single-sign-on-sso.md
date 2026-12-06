@@ -2,13 +2,11 @@
 title: "Set up single sign-on (SSO) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso"
 category: "21-Account-Support"
-fetched_at: "2026-12-05T06:20:23Z"
+fetched_at: "2026-12-06T06:31:06Z"
 tags: ["account", "cli"]
 ---
 
 # Set up single sign-on (SSO)
-
-Updated in the last 15 minutes
 
 
 Single sign-on is available for Team plans, Enterprise plans, and Console organizations.

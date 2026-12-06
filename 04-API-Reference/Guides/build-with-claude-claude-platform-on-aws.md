@@ -2,7 +2,7 @@
 title: "Claude Platform on AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:37:01Z"
+fetched_at: "2026-12-06T06:31:17Z"
 tags: ["api", "authentication", "bedrock", "billing", "sdk"]
 ---
 
@@ -54,7 +54,7 @@ If you need AWS-operated Claude, see [Claude in Amazon Bedrock](build-with-claud
 
 [AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html) is supported for connecting your VPC to the Claude Platform on AWS endpoint (see [Connect through AWS PrivateLink](#connect-through-aws-privatelink)).
 
-**When to choose Bedrock:** Organizations in regulated industries that require FedRAMP High or HIPAA readiness, or that need AWS to be the sole data processor, should use [Claude in Amazon Bedrock](build-with-claude-claude-in-amazon-bedrock.md). Bedrock runs entirely on AWS-controlled infrastructure with AWS as the operating party.
+**When to choose Bedrock:** Some organizations in regulated industries require FedRAMP High or need AWS to be the sole data processor. These organizations should use [Claude in Amazon Bedrock](build-with-claude-claude-in-amazon-bedrock.md). Bedrock runs entirely on AWS-controlled infrastructure with AWS as the operating party.
 
 **Which offering are you using?** Claude is available through several distinct products:
 
@@ -197,8 +197,9 @@ CLI
 
 
 ```python
+# Replace these values with your workspace ID and its AWS region
 export ANTHROPIC_AWS_WORKSPACE_ID='wrkspc_01AbCdEf23GhIj'
-export AWS_REGION='us-west-2'  # Your workspace's AWS region
+export AWS_REGION='us-west-2'
 ```
 
 Pass `aws_region` when you create the client, or set `AWS_REGION`. All AWS commercial regions are supported. For how the client finds a region, see [Region resolution](#region-resolution).
@@ -337,7 +338,6 @@ The following models are available on Claude Platform on AWS:
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-sonnet-4-5` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | Claude Haiku 4.5 | `claude-haiku-4-5` |
 
@@ -345,15 +345,15 @@ Model IDs are identical to the first-party Claude API. There are no Bedrock-styl
 
 New models typically launch on Claude Platform on AWS the same day as the first-party Claude API.
 
-Claude Code
+Claude Platform on AWS follows the first-party Claude API’s lifecycle schedule. For deprecation and retirement dates, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md).
 
 Let Claude Code migrate your code to a newer model
 
-Run in
+/claude-api migrate this project to the latest Claude Opus model
 
-`❯``/claude-api`` migrate this project to the latest Claude Opus model`
+claude.ai/codeWeb
 
-
+
 
 ## Making requests
 
@@ -445,7 +445,7 @@ Claude Platform on AWS uses Claude API endpoints directly, which means you get f
 - **Prompt caching:** Cache tools, system prompts, and message history to reduce latency and cost. All prompt caching capabilities (5-minute TTL, 1-hour TTL, and automatic caching) are available.
 - **Files API:** Upload and reference files across requests.
 - **Customer-managed encryption keys (CMEK):** [CMEK](../Other/manage-claude-cmek.md) is available with [AWS KMS](../Other/manage-claude-cmek-aws-kms.md) keys only. Google Cloud KMS and Azure Key Vault keys cannot be registered. The key must be a single-region KMS key in the same AWS account and region as the workspace it is attached to, and its key policy must grant access to the `aws-external-anthropic.amazonaws.com` service principal; see [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). Register and attach keys in the [Claude Console](#using-the-claude-console); the external key endpoints are also available, authorized through [IAM actions](../Endpoints/claude-platform-on-aws-iam-actions.md#encryption-keys). There is no separate validation step: the key is implicitly validated when you attach it to a workspace (the attach call performs an encrypt/decrypt round), so a key policy problem surfaces at attach time rather than at registration.
-- **Compliance API:** The [Compliance API](../Other/manage-claude-compliance-api.md) is available. Access is authorized through the AWS IAM [`ListComplianceActivities` action](../Endpoints/claude-platform-on-aws-iam-actions.md#compliance).
+- **Compliance API:** With the Admin role and the `UpdateComplianceSettings` IAM action, you can turn on the [Compliance API](../Other/manage-claude-compliance-api.md) in the [Claude Console](#using-the-claude-console). After it’s on, you can read its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) with AWS credentials. See [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md#set-up-the-compliance-api).
 
 See the [comparison table](#claude-platform-on-aws-vs-amazon-bedrock) for feature-availability differences from Amazon Bedrock.
 
@@ -459,12 +459,34 @@ Sessions and self-hosted workers on Claude Platform on AWS differ from first-par
 - **[Memory stores in self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes-memory.md):** A session that runs on a self-hosted environment cannot attach memory stores; a session that includes one is rejected at creation. Sessions on cloud environments attach memory stores as usual. On first-party Claude Managed Agents, sessions on both cloud and self-hosted environments can attach memory stores.
 - **[Worker authentication on self-hosted environments](../Other/managed-agents-self-hosted-sandboxes.md#prerequisites):** A worker authenticates with AWS IAM (SigV4) or an [API key generated in the AWS Console](#api-key-authentication), not an environment key. Environment keys generated in the Claude Console don’t work with the Claude Platform on AWS endpoint.
 
+### HIPAA readiness
+
+HIPAA readiness is available on Claude Platform on AWS. To enable it in the Claude Console, you need the following:
+
+- **A private offer:** Your organization needs an active [private offer](../../17-Billing-Plans/about-claude-pricing.md#private-offers) for Claude Platform on AWS. After you accept the offer, the **HIPAA compliance** card in the Claude Console can take a day or more to appear.
+- **An organization without ZDR:** If your organization has a Zero Data Retention (ZDR) arrangement, set up a separate organization in another AWS account. The separate organization also needs an active private offer.
+- **The Admin role:** [Sign in to the Claude Console](#signing-in) with this role.
+
+If your organization doesn’t meet these requirements or the **HIPAA compliance** card still doesn’t appear, contact your Anthropic account representative or the [Anthropic sales team](https://claude.com/contact-sales).
+
+HIPAA readiness applies to your whole organization, and it doesn’t carry over from another Anthropic organization. Before you enable it, check the [feature eligibility table](../Other/manage-claude-api-and-data-retention.md#feature-eligibility) and [What HIPAA readiness does not cover](../Other/manage-claude-api-and-data-retention.md#what-hipaa-readiness-does-not-cover). For requirements, covered features, and what to confirm with your Anthropic account representative, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+
+
+
+After you enable HIPAA readiness for your organization, the configuration is permanent. An administrator can’t disable it.
+
+To accept Anthropic’s Business Associate Agreement (BAA), follow the steps in [Enable in the Console (standard BAA)](../Other/manage-claude-api-and-data-retention.md#enable-in-the-console-standard-baa).
+
+When you accept, Anthropic emails a record of your acceptance to the email address entered during [account setup](#set-up-your-account). Keep the following in mind:
+
+- **A copy for a second address:** Before you accept, you can enter one more address in the same domain as the account setup address. If the account setup address uses a public email provider, you can’t add a second address.
+- **Customer-managed encryption keys:** If any workspace has a [customer-managed encryption key](../Other/manage-claude-cmek.md), Anthropic might not email the record. After you accept, download the BAA from the card instead.
+
 ### Features not supported
 
 The following capabilities are not currently available on Claude Platform on AWS:
 
-- **HIPAA readiness:** Anthropic’s HIPAA-ready program is not available. See [API and data retention](../Other/manage-claude-api-and-data-retention.md).
-- **Admin API:** Workspace endpoints (create, get, list, update, and archive on `/v1/organizations/workspaces`), external key endpoints (register, get, list, update, and delete on `/v1/organizations/external_keys`, for [CMEK](../Other/manage-claude-cmek.md); keys are validated when attached to a workspace rather than through a validate endpoint), the [telemetry destination endpoints](../Endpoints/claude-platform-on-aws-iam-actions.md#telemetry-destinations), and the [Usage and Cost Analytics API](../Other/manage-claude-usage-cost-analytics-api.md) endpoints are available. Other Admin API endpoints (organization members, workspace members, invites, API keys, the legacy [Usage and Cost API](../Other/manage-claude-usage-cost-api.md), and rate limit reports) are not available. AWS IAM manages organization membership.
+- **Parts of the Admin API:** For details, see the Claude Platform on AWS part of [Cloud platforms](../Other/manage-claude-admin-api.md#cloud-platforms) on the Admin API page. To manage organization membership, use AWS IAM instead of the Admin API.
 - **Workspace member management:** Adding or removing users from individual workspaces is not available. AWS IAM policies on workspace ARNs control access.
 - **Claude Code workspace and Claude Code Analytics API:** The Claude Code workspace with automatic rate limits is not available. Claude Code usage appears in the general usage view rather than a dedicated screen.
 - **OAuth authentication:** Not supported. Use SigV4 or API key authentication.
@@ -523,9 +545,9 @@ print(message)
 
 If you omit `inference_geo`, the request uses the workspace’s `default_inference_geo` if one is configured, otherwise `global`.
 
-The `inference_geo` parameter is supported on Claude 4.6 and later models. Requests with `inference_geo` on earlier models return a 400 error. See [Data residency](../Other/manage-claude-data-residency.md#model-availability) for model availability details.
+The `inference_geo` parameter is supported on Claude 4.6 and later models. Requests with `inference_geo` on earlier models return a 400 error. See [Data residency](build-with-claude-data-residency.md#model-availability) for model availability details.
 
-Workspace-level inference geography controls (`allowed_inference_geos` and `default_inference_geo`) are also available on Claude Platform on AWS. See [Workspace-level restrictions](../Other/manage-claude-data-residency.md#workspace-level-restrictions).
+Workspace-level inference geography controls (`allowed_inference_geos` and `default_inference_geo`) are also available on Claude Platform on AWS. See [Workspace-level restrictions](build-with-claude-data-residency.md#workspace-level-restrictions).
 
 ## Workspaces
 
@@ -582,7 +604,8 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Rate limits** | Yes | No (except the **Request higher limits** button) | View rate limits. With the Admin role, you can also request higher limits; see [Rate limits and quotas](#rate-limits-and-quotas). |
 | **Logs** | Yes (Admin role) | No | View per-request metadata such as time, model, workspace, token counts, and status. Log entries do not include prompts or responses. |
 | **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces. |
-| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/platform-claude-com-playground.md#encryption-keys) page (`platform.claude.com/settings/privacy`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
+| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/spending-rate-limits.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
+| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/spending-rate-limits.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
 | **Files** | Yes | Yes | View and manage uploaded files. |
 | **Skills** | Yes | Yes | View and manage Agent Skills. |
 | **Batches** | Yes | Yes | View and manage batch processing jobs. |
@@ -593,6 +616,7 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Credential vaults** | Yes | Yes | View and manage credential vaults for session authentication. |
 | **Memory stores** | Yes | Yes | View and manage persistent agent memory. |
 | **Webhooks** | Yes | Yes | View and manage webhook endpoints. |
+| **Compliance** | Yes (Admin role) | No (except the **Compliance API** toggle) | Turn on the Compliance API. For the IAM action that the toggle needs, see [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md#set-up-the-compliance-api). |
 | **API keys** | No | N/A | Manage API keys in the AWS Console (**Claude Platform on AWS → API keys**). See [API key authentication](#api-key-authentication). |
 | **Members** | No | N/A | Not applicable. AWS IAM manages access. |
 | **Spend limits** | Yes | No | View spend limits. With the Admin role, you can also set monthly limits for your organization and its workspaces; see [Spend limits](#spend-limits). AWS Marketplace manages invoicing. View cost breakdowns on the **Cost** page. |
@@ -608,13 +632,15 @@ New organizations on Claude Platform on AWS are placed on the Start tier. Anthro
 
 Usage tiers are fixed steps: each tier pairs rate limits with a [monthly spend cap](#spend-limits), and moving to a higher tier raises both. For tier details and per-model limits, see [Rate limits](../Endpoints/rate-limits.md).
 
+Claude Platform on AWS is also subject to [ramp limits](../Endpoints/rate-limits.md#ramp-limits), which cap how fast your organization’s token usage on a model can grow.
+
 Organizations on Claude Platform on AWS can move to a higher usage tier automatically as they build a history of paid AWS Marketplace invoices. The badge on the **Rate limits** page shows **Custom tier** for every organization on Claude Platform on AWS, whatever its usage tier.
 
 To request higher limits or a higher tier, use the form in the Claude Console:
 
 1.  [Sign in to the Claude Console](#signing-in) with the Admin role.
 
-2.  Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/usage/limits`) and click **Request higher limits**.
+2.  Go to [Rate limits in the Claude Console](../Other/spending-rate-limits.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
 
 3.  Fill in every field. Rough estimates are fine for the numbers:
 
@@ -635,7 +661,7 @@ Anthropic support reviews your request and replies to the contact email address.
 
 The `AnthropicFullAccess` managed policy grants both actions. For a different policy, including the other AWS managed policies, read the policy document: each action needs a statement with `"Resource": "*"` that allows it. A statement for workspace ARNs doesn’t grant them, even with a `List*` or `Create*` wildcard.
 
-If your organization has a Zero Data Retention (ZDR) arrangement or has [customer-managed encryption keys (CMEK) turned on](../Other/manage-claude-cmek.md#availability), it can’t use the form. Even with both IAM actions, the page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [Anthropic support](https://support.claude.com) with the same details instead.
+Your organization can’t use the form if it has HIPAA readiness enabled, a Zero Data Retention (ZDR) arrangement, or [customer-managed encryption keys (CMEK) turned on](../Other/manage-claude-cmek.md#availability). Even with both IAM actions, the page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [Anthropic support](https://support.claude.com) with the same details instead.
 
 Any other organization can also contact its account representative or Anthropic support.
 
@@ -649,7 +675,7 @@ For the CCU price, conversion mechanics, discount application, and per-model tok
 
 The Start, Build, and Scale usage tiers each carry a monthly spend cap; see the [per-tier spend caps](../Endpoints/rate-limits.md#spend-limits) for current values. When your organization’s usage for the calendar month reaches its tier’s cap, API requests fail with HTTP 429 (see the [spend-cap error](../Endpoints/rate-limits.md#reaching-your-spend-cap)). Retrying doesn’t succeed until 00:00 UTC on the first day of the next month, or until your organization moves to a higher tier. To raise the cap, or to restore access sooner, request a higher tier (see [Rate limits and quotas](#rate-limits-and-quotas)).
 
-With the Admin role, you can also set your own monthly spend limits below the cap, in US dollars at list prices. First, [open the Claude Console](#using-the-claude-console) and go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`). A limit needs at least one email recipient. Add one to **Email recipients** under **Organization limit**, which covers both kinds of limit. For a workspace limit, a recipient under **Workspace limits** is enough. Then set the limit:
+With the Admin role, you can also set your own monthly spend limits below the cap, in US dollars at list prices. First, [open the Claude Console](#using-the-claude-console) and go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`). A limit needs at least one email recipient. Add one to **Email recipients** under **Organization limit**, which covers both kinds of limit. For a workspace limit, a recipient under **Workspace limits** is enough. Then set the limit:
 
 - **Organization spend limit:** Under **Organization limit**, click **Set limit** or **Adjust limit** next to **Monthly spend limit**.
 - **Workspace spend limits:** Under **Workspace limits**, select a workspace from the dropdown menu. Then click **Set limit** or **Adjust limit** next to **Monthly spend limit**.

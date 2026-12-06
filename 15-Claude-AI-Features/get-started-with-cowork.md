@@ -2,11 +2,13 @@
 title: "Get started with Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13345190-get-started-with-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:19:54Z"
+fetched_at: "2026-12-06T06:33:16Z"
 tags: ["claude-ai", "plugins", "security"]
 ---
 
 # Get started with Claude Cowork
+
+Updated today
 
 
 This article explains how to use **[Claude Cowork](product-cowork.md)**, which brings Claude Code's agentic capabilities to knowledge work beyond coding.
@@ -137,7 +139,7 @@ When Claude is working on a task in Cowork:
 
 - **Parallel work:** For complex tasks, Claude may coordinate multiple sub-agents working simultaneously.
 
-- **Deletion protection:** When using Cowork, Claude requires your explicit permission before permanently deleting any files. You will see a permission prompt and will need to select "Allow" before Claude is allowed to perform deletion tasks.
+- **Deletion protection:** By default, Claude asks for your permission before permanently deleting files in folders you've connected from your computer. You'll see a permission prompt and must select "Allow." Claude doesn't ask before deleting the files a task keeps for itself, in the cloud or on your computer.
 
 Tasks can run for extended periods depending on complexity. You can monitor progress or step away and return when Claude finishes.
 

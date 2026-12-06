@@ -2,13 +2,11 @@
 title: "Delete your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-05T06:20:39Z"
+fetched_at: "2026-12-06T06:32:19Z"
 tags: ["account"]
 ---
 
 # Delete your Claude account
-
-Updated today
 
 
 This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.

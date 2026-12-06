@@ -588,7 +588,7 @@ For detailed API documentation and SDK examples, see our:
 
 - [*D*ocumentation](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md) and [cookbook](../11-RAG-Search/claude-cookbooks-tool-use-tool-search-with-embeddings.md) for Tool Search Tool
 - [Documentation](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md) and [cookbook](../04-API-Reference/Other/claude-cookbooks-tool-use-programmatic-tool-calling-ptc.md) for Programmatic Tool Calling
-- [Documentation](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#providing-tool-use-examples) for Tool Use Examples
+- [Documentation](../04-API-Reference/Agents-Tools/platform-claude-com-agents-and-tools-tool-use-implement-tool-use.md#providing-tool-use-examples) for Tool Use Examples
 
 These features move tool use from simple function calling toward intelligent orchestration. As agents tackle more complex workflows spanning dozens of tools and large datasets, dynamic discovery, efficient execution, and reliable invocation become foundational.
 

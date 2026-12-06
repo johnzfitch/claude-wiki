@@ -2,7 +2,7 @@
 title: "Claude Code Analytics API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/claude-code-analytics-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:19Z"
+fetched_at: "2026-12-06T06:30:39Z"
 tags: ["api", "claude-code"]
 ---
 
@@ -20,9 +20,11 @@ Programmatically access your organization’s Claude Code usage analytics and pr
 
 
 
-**The Admin API isn’t available to organizations on the claude.ai Team plan or to individual Claude Console accounts.** If your company also has a Claude Console organization, you can use the API with that organization; see [Create an Admin API key](manage-claude-admin-api-keys.md). An individual Console account must first set up an organization on the [Organization](platform-claude-com-playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+The Admin API isn’t available to organizations on the claude.ai Team plan, and an individual Claude Console account can’t create an Admin API key.
 
-The Claude Code Analytics Admin API provides programmatic access to daily aggregated usage metrics for Claude Code users, allowing organizations to analyze developer productivity and build custom dashboards. This API provides more detail than the basic [Analytics dashboard](platform-claude-com-playground.md) in the Claude Console, without the complexity of the OpenTelemetry integration.
+If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+
+The Claude Code Analytics Admin API provides programmatic access to daily aggregated usage metrics for Claude Code users, allowing organizations to analyze developer productivity and build custom dashboards. This API provides more detail than the basic [Analytics dashboard](spending-rate-limits.md) in the Claude Console, without the complexity of the OpenTelemetry integration.
 
 This API allows you to better monitor, analyze, and optimize your Claude Code adoption:
 
@@ -34,7 +36,9 @@ This API allows you to better monitor, analyze, and optimize your Claude Code ad
 
 
 
-**Admin API credentials required.** These endpoints are part of the Admin API. You can access them using an [Admin API key](manage-claude-admin-api-keys.md), an OAuth token with the `org:admin` scope, or a personal or service account key that isn’t scoped to a workspace; workspace API keys don’t work. See [Authentication](manage-claude-admin-api.md#authentication) for details.
+**Admin API credentials required.** These endpoints are part of the Admin API.
+
+Authenticate with an [Admin API key](manage-claude-admin-api-keys.md) or an OAuth token with the `org:admin` scope. You can also use a personal or service account key scoped to the organization. A personal or service account key has the permissions of its user or service account. Keys scoped to a single workspace, including workspace keys, don’t work. See the Admin API page’s [Authentication](manage-claude-admin-api.md#authentication) section.
 
 
 
@@ -316,7 +320,7 @@ The Claude Code Analytics API helps you understand and optimize your team’s de
 
 - [Admin API](manage-claude-admin-api.md)
 - [Admin API reference](../Admin/http-beta-organization.md)
-- [Claude Code Analytics dashboard](platform-claude-com-playground.md) in the Claude Console
+- [Claude Code Analytics dashboard](spending-rate-limits.md) in the Claude Console
 - [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) - Track token usage and cost across your organization
 - [Compliance API](manage-claude-compliance-api.md) - Retrieve audit and activity data
 - [Identity and access management](../../13-Enterprise-Admin/iam.md)

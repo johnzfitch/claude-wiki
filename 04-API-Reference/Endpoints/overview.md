@@ -2,7 +2,7 @@
 title: "API overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/overview"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:36:24Z"
+fetched_at: "2026-12-06T06:31:15Z"
 tags: ["api", "authentication", "cli", "sdk"]
 ---
 
@@ -18,20 +18,20 @@ Understand the Claude API’s available endpoints, authentication headers, clien
 
 
 
-The Claude API is a RESTful API at `https://api.anthropic.com` that provides programmatic access to Claude models and Claude Managed Agents.
+The Claude API is a RESTful API at `https://api.anthropic.com` that lets your own code use Claude models and Claude Managed Agents. For example, your code can send messages to Claude or run agent sessions in managed cloud sandboxes.
 
 
 
-**New to Claude?** For direct model access, start with [Get started](../../01-Getting-Started/get-started.md) and [Working with Messages](../Guides/build-with-claude-working-with-messages.md). For managed agent infrastructure, see the [Claude Managed Agents quickstart](../Other/managed-agents-quickstart.md).
+**New to Claude?** For direct model access, start with [Get started with Claude](../../01-Getting-Started/get-started.md) and [Using the Messages API](../Guides/build-with-claude-working-with-messages.md). For managed agent infrastructure, see [Get started with Claude Managed Agents](../Other/managed-agents-quickstart.md).
 
 ## Prerequisites
 
 To use the Claude API, you need:
 
 - A [Claude Console account](../Other/platform-claude-com-playground.md)
-- An [API key](../Other/platform-claude-com-playground.md) from the Console, or a configured [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md) rule
+- A way to authenticate (see [Authentication](../Other/manage-claude-authentication.md))
 
-For step-by-step setup instructions, see [Get started](../../01-Getting-Started/get-started.md).
+For step-by-step setup instructions, see [Get started with Claude](../../01-Getting-Started/get-started.md). To try the API in your browser first, use [playground in the Claude Console](../Other/playground.md) (`platform.claude.com/playground`).
 
 ## Available APIs
 
@@ -54,23 +54,29 @@ For the complete API reference with all endpoints, parameters, and response sche
 
 ## Authentication
 
-For details on each authentication method and when to use it, see [Authentication](../Other/manage-claude-authentication.md). Requests to the Claude API include these headers:
+Choose how to authenticate by where your code runs:
+
+- **On your own computer:** [Sign in with the CLI](../Other/manage-claude-authentication.md#sign-in-with-the-cli) by running `ant auth login`. For a direct HTTP request, that section of the Authentication page shows how to get an access token and send it.
+- **In CI or on a server with an identity provider:** Use [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md). For a direct HTTP request, that page’s [Construct the SDK client](../Other/manage-claude-workload-identity-federation.md#construct-the-sdk-client) section shows how to get an access token and send it.
+- **Anywhere else:** For other methods, such as App Attest for an iOS or macOS app or a Developer API key, see [Authentication](../Other/manage-claude-authentication.md). To create a key, see [Get your Claude API key](../Other/get-api-key.md).
+
+To manage an organization through the Admin API or the Compliance API, see [Admin API keys and tokens](../Other/manage-claude-admin-api-keys.md).
+
+For direct HTTP requests that call Claude, send these headers:
 
 | Header | Value | Required |
 |----|----|----|
-| `Authorization` | `Bearer <token>`, where `<token>` is your API key or a short-lived access token obtained from `POST /v1/oauth/token` through [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md) | Yes, unless `x-api-key` is set |
-| `x-api-key` | Your API key from Console. Legacy fallback for `Authorization`, still supported | No |
-| `anthropic-workspace-id` | ID of the [workspace](../Other/manage-claude-workspaces.md) the request runs in (for example, `wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ`). See [Select a workspace](../Other/manage-claude-authentication.md#select-a-workspace). | Required with an API key that isn’t scoped to a workspace. Optional for other API keys. A key created for a single workspace runs in that workspace when you omit the header. Not used with Workload Identity Federation tokens, which select a workspace at token exchange. |
+| `Authorization` | `Bearer <token>`, where `<token>` is an access token or a Developer API key | Yes, unless `x-api-key` is set |
+| `x-api-key` | A Developer API key. Legacy fallback for `Authorization`. Access tokens don’t go in this header. | No |
+| `anthropic-workspace-id` | ID of the workspace the request runs in (for example, `wrkspc_01AbCdEfGhJkLmNpQrStUvWx`). See [Select a workspace](../Other/manage-claude-api-keys.md#select-a-workspace) on the Developer API keys page. | With a Developer API key scoped to the organization |
 | `anthropic-version` | API version (for example, `2026-10-21`) | Yes |
 | `content-type` | `application/json` | Yes |
 
-If you are using the [Client SDKs](#client-sdks), the SDK sends the authentication, version, and content-type headers automatically; you pass `anthropic-workspace-id` yourself when your key needs it. For API versioning details, see [API versions](versioning.md).
+If you use the [client SDK](#client-sdks), it sends the authentication, version, and content-type headers for you. With a Developer API key scoped to the organization, pass `anthropic-workspace-id` yourself.
 
-When accessing Claude through a [cloud platform](#claude-api-vs-cloud-platforms), authentication is integrated with the cloud provider’s IAM system. See the platform-specific documentation for supported credential types, required headers, and authentication options.
+For API versioning details, see [API versions](versioning.md).
 
-### Getting API keys
-
-The API is made available through the web [Console](../Other/platform-claude-com-playground.md). In the Console, you can use [playground](../Other/platform-claude-com-playground.md) (`platform.claude.com/playground`) to try out the API in the browser and then generate API keys on the [API keys](../Other/platform-claude-com-playground.md) page (`platform.claude.com/settings/keys`). To learn how, see [Get your Claude API key](../Other/get-api-key.md). You choose each key’s type (see [Key types](../Other/manage-claude-authentication.md#key-types)) and its [expiration](../Other/manage-claude-authentication.md#key-expiration) when you create it. Use [workspaces](../Other/platform-claude-com-playground.md) in the Console to separate environments and [control spend](rate-limits.md) by use case.
+On a [cloud platform](#claude-api-vs-cloud-platforms), use that platform’s own credentials.
 
 ## Client SDKs
 
@@ -114,7 +120,7 @@ Access Claude through AWS, Google Cloud, or Microsoft Azure:
 
 
 
-Claude Managed Agents is available through the first-party Claude API, [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), and [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). For feature availability across platforms, see the [Features overview](../Guides/build-with-claude-overview.md).
+Claude Managed Agents is available through the first-party Claude API, [Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md), [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), and [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). For feature availability across platforms, see the [Features overview](../Guides/build-with-claude-overview.md).
 
 ## Request and response format
 
@@ -142,10 +148,12 @@ The Claude API includes the following headers in its responses:
 | Header | Description |
 |----|----|
 | `request-id` | A globally unique identifier for the request, such as `req_018EeWyXxfu5pfWkrYcMdjWG`. Include it when you contact support about a specific request. See [Request ID](errors.md#request-id). |
-| `anthropic-organization-id` | The ID of the organization that the API key or access token used in the request belongs to. |
-| `anthropic-workspace-id` | The `wrkspc_`-prefixed ID of the [workspace](../Other/manage-claude-workspaces.md) that the API key or access token resolved to, such as `wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ`, including when that is your organization’s Default Workspace. Absent when the credential doesn’t resolve to a workspace (for example, on Admin API requests) or the request fails before authentication completes. See [Identify the workspace behind an API response](../Other/manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response). |
+| `anthropic-organization-id` | The ID of the organization that the request’s credential belongs to. |
+| `anthropic-workspace-id` | The ID of the workspace that the request’s credential resolved to, such as `wrkspc_01AbCdEfGhJkLmNpQrStUvWx`. |
 
-For the rate limit headers, see [Response headers](rate-limits.md#response-headers) in Rate limits. For examples that read a response header by name with each SDK, see [Identify the workspace behind an API response](../Other/manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response).
+The `anthropic-workspace-id` header is present even when the workspace is your organization’s default workspace.
+
+For the rate limit headers, see [Response headers](rate-limits.md#response-headers) in Rate limits. For examples that read a response header by name with each SDK, see [Identify the workspace behind an API response](../Other/manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response) on the Workspaces page.
 
 
 
@@ -153,17 +161,17 @@ Claude Platform on AWS adds an AWS request ID (`x-amzn-requestid`) alongside the
 
 ## Pagination
 
-List endpoints return results in pages. Most newer list endpoints use the `page` and `next_page` cursor scheme described in this section. Some use a different scheme; see the note at the end of this section. Use the `limit` query parameter to control the page size and the `page` query parameter to fetch an adjacent page. Each response includes a `data` array alongside cursor fields for navigating between pages.
+List endpoints return results in pages. Each response holds one page of results in a `data` array. Many list endpoints use the `page` and `next_page` cursors described in the following table.
 
 | Name | Location | Description |
 |----|----|----|
 | `limit` | Query parameter | Maximum number of items to return per page. |
 | `page` | Query parameter | Opaque cursor from a previous response. Pass a `next_page` or `prev_page` value here to fetch the adjacent page. |
 | `order` | Query parameter | Sort direction for the results (`asc` or `desc`), on list endpoints that support sorting. A `page` cursor is only valid with the `order` it was created with. |
-| `next_page` | Response field | Cursor for the next page, or `null` if there are no more results. |
-| `prev_page` | Response field | Cursor for the previous page on endpoints that support backward pagination (currently `GET /v1/sessions`), or `null` if you are on the first page. Other list endpoints omit the field. |
+| `next_page` | Response field | Cursor for the next page or `null` if there are no more results. |
+| `prev_page` | Response field | Cursor for the previous page or `null` on the first page. Only `GET /v1/sessions` returns this field. |
 
-To go back a page, pass `prev_page` as the `page` parameter. `prev_page` is `null` when you’re on the first page. Not all list endpoints support `prev_page`. Only `GET /v1/sessions` returns `prev_page`; on list endpoints that do not support backward pagination, the field is absent from the response rather than `null`. For a request walkthrough, see [Listing sessions](../Other/managed-agents-session-operations.md#listing-sessions).
+For an example that pages forward and back through `GET /v1/sessions`, see [Listing sessions](../Other/managed-agents-session-operations.md#listing-sessions).
 
 The SDK provides an auto-paginating iterator that follows `next_page` for you. For example, `for session in client.beta.sessions.list()` walks through every session. SDK auto-pagination is forward-only; to go back a page, read `prev_page` from the response and pass it back as the `page` parameter yourself. See [SDKs, CLI, and libraries](../Other/cli-sdks-libraries-overview.md) for details.
 
@@ -182,8 +190,8 @@ The API enforces rate limits and spend limits to prevent misuse and manage capac
 
 To check or raise your limits:
 
-- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md).
-- **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits).
+- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/spending-rate-limits.md).
+- **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits).
 - **Request higher limits:** See [Requesting higher limits](rate-limits.md#requesting-higher-limits).
 
 For detailed information about limits, tiers, and the token bucket algorithm used for rate limiting, see [Rate limits](rate-limits.md).

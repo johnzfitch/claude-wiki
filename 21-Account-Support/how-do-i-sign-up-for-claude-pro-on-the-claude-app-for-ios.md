@@ -2,13 +2,11 @@
 title: "How do I sign up for Claude Pro on the Claude app for iOS? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios"
 category: "21-Account-Support"
-fetched_at: "2026-12-05T06:20:40Z"
+fetched_at: "2026-12-06T06:32:20Z"
 tags: ["account"]
 ---
 
 # How do I sign up for Claude Pro on the Claude app for iOS?
-
-Updated in the last 15 minutes
 
 
 To sign up for Claude Pro on Claude for iOS:

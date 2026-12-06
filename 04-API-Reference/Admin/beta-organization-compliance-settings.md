@@ -2,7 +2,7 @@
 title: "Compliance Settings - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/compliance_settings"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:10Z"
+fetched_at: "2026-12-06T06:30:42Z"
 tags: ["api"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Scheduled deployments - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/scheduled-deployments"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:53Z"
+fetched_at: "2026-12-06T06:31:38Z"
 tags: ["api"]
 ---
 
@@ -81,6 +81,8 @@ PHP
 
 Ruby
 
+Terraform
+
 CLI
 
 
@@ -142,7 +144,7 @@ See the [Create Deployment](../Endpoints/beta-deployments-create.md)Preview with
 
 ### Cron and timezone semantics
 
-- **Expression:** Standard POSIX cron (`minute hour day-of-month month day-of-week`). You can generate and validate these cron expressions in the [Claude Console](https://platform.claude.com/workspaces/default/deployments).
+- **Expression:** Standard POSIX cron (`minute hour day-of-month month day-of-week`). You can generate and validate these cron expressions in the [Claude Console](https://platform.claude.com/workspaces/default/agents/deployments).
 - **Timezone:** IANA timezone identifier (for example, `"America/Los_Angeles"`).
 - **DST:** Cron schedules use literal wall-clock matching, so `"0 20 * * *"` in `America/New_York` fires at 8:00 PM local time regardless of whether EST or EDT is in effect.
 
@@ -506,7 +508,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

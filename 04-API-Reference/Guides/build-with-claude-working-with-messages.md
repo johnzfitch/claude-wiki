@@ -2,7 +2,7 @@
 title: "Using the Messages API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:37Z"
+fetched_at: "2026-12-06T06:32:03Z"
 tags: ["api"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["api"]
 
 
 
-Practical patterns and examples for using the Messages API effectively
+Request patterns for the Messages API: a basic request, multi-turn conversations, mid-conversation system messages, prefill and its alternatives, and images.
 
 Copy page
 
@@ -29,6 +29,8 @@ Practical patterns and examples for using the Messages API effectively
 [Data handling](#feature-data-handling)  
 ZDRZDR eligibleHIPAAHIPAA eligible
 
+This page covers a [basic request](#basic-request-and-response), [multi-turn conversations](#multiple-conversational-turns), [mid-conversation system messages](#system-role-in-messages), [prefilling a response](#putting-words-in-claudes-mouth), [alternatives to a prefill](#alternatives-to-a-prefill), and [images in requests](#vision).
+
 Anthropic offers two ways to build with Claude, each suited to different use cases:
 
 |  | Messages API | Claude Managed Agents |
@@ -36,7 +38,7 @@ Anthropic offers two ways to build with Claude, each suited to different use cas
 | **What it is** | Direct model prompting access | Pre-built, configurable agent harness that runs in managed infrastructure |
 | **Best for** | Custom agent loops and fine-grained control | Long-running tasks and asynchronous work |
 
-This guide covers common patterns for working with the Messages API, including basic requests, multi-turn conversations, prefill techniques, and vision capabilities. For complete API specifications, see the [Messages API reference](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. For the managed agent harness instead, see the [Claude Managed Agents overview](../Other/managed-agents-overview.md).
+For complete API specifications, see the [Messages API reference](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. For the managed agent harness instead, see the [Claude Managed Agents overview](../Other/managed-agents-overview.md).
 
 ## Basic request and response
 
@@ -104,9 +106,9 @@ Refusal responses (`stop_reason: "refusal"`) also include a `stop_details` objec
 
 ## Multiple conversational turns
 
-The Messages API is stateless, which means that you always send the full conversational history to the API. You can use this pattern to build up a conversation over time. Earlier conversational turns don’t necessarily need to actually originate from Claude. You can use synthetic `assistant` messages.
+By default, the Messages API is stateless, so you send the full conversation history with each request. To continue a conversation, add the response’s `content` to `messages` as an `assistant` message. Keep it unchanged. It can hold `thinking` and `tool_use` blocks, and during tool use, those blocks must go back as they came. Then, add the next `user` message.
 
-With [message threads](build-with-claude-message-threads.md), in beta, the API can keep the conversation, so that each later request sends only the new messages. A thread expires 5 minutes after its last request and is deleted no more than 1 hour after its last use.
+Earlier `assistant` messages don’t have to come from Claude. You can write them yourself, as the following example does. In a request, `content` can be a string or an array of blocks. A response has an array of blocks. The last message is a special case. See [Prefilling Claude’s response](#putting-words-in-claudes-mouth).
 
 cURL
 
@@ -168,6 +170,8 @@ Output
 }
 ```
 
+With [message threads](build-with-claude-message-threads.md), in beta, the API can keep the conversation so that each later request sends only the new messages. A thread is best-effort and short-lived, so your application still keeps the whole conversation. Plan for a thread to expire 5 minutes after the last response that the API stored. The API deletes every thread no more than 1 hour after its last use (see [How long a thread lasts](build-with-claude-message-threads.md#lifetime)).
+
 ### System role in messages
 
 To add a new system instruction partway through a conversation, include a message with `"role": "system"` right after a user turn. That message can’t be the first entry in `messages`. This works on Claude Fable 5.2, [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md), Claude Fable 5.1, [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md), Claude Fable 5, [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md), Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, and Claude Haiku 5.5. See the full [placement rules](build-with-claude-mid-conversation-system-messages.md#limitations).
@@ -187,7 +191,7 @@ Whether the API accepts a prefill depends on the model, not on the API version:
 - **Claude 4.5 and earlier models:** The API accepts a prefill unless the model is retired on the platform that you use. All requests to a retired model fail. To check a model’s status, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md).
 - **All other models:** The API returns a 400 error (see the [Prefill not supported](../Endpoints/errors.md#prefill-not-supported) section of the Claude API errors page). Use one of the [alternatives to a prefill](#alternatives-to-a-prefill) instead.
 
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is deprecated on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
 
 The recommended replacements for Claude Opus 4.5 and Claude Sonnet 4.5 don’t accept a prefill.
 
@@ -274,24 +278,108 @@ The `message` in each 400 error says what caused it.
 
 In place of a prefill, end `messages` with a `user` message. Then, choose an approach by what you want from the response:
 
-- **JSON that follows a schema:** Use [structured outputs](build-with-claude-structured-outputs.md), which constrain the response to follow the schema.
+- **JSON that follows a schema:** Use [structured outputs](build-with-claude-structured-outputs.md), which constrain the response to follow the schema. With an `enum` in the schema, they also constrain a value to fixed options, apart from its capitalization (see the [Invalid outputs](build-with-claude-structured-outputs.md#invalid-outputs) section of that page).
 - **Another output format:** Describe the format in the system prompt, which is the request’s [`system` field](../Endpoints/messages-create.md#create.system)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return..
 - **No preamble:** Ask in the system prompt for a direct answer.
+- **A continuation, fewer refusals, or a consistent role:** See the [Migrating away from prefilled responses](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#migrating-away-from-prefilled-responses) section of the Prompting best practices page.
 
 Unlike a prefill, a system prompt instruction doesn’t guarantee how the response starts, so check the response’s text in your code.
 
-For what to use in place of other common prefills, see the [Migrating away from prefilled responses](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#migrating-away-from-prefilled-responses) section of the Prompting best practices page.
+The following example sets an output format in the system prompt for the multiple-choice question from the prefill example. It has no `assistant` message, and its system prompt asks for only the answer’s letter.
 
-To move the multiple-choice example to a model that doesn’t accept a prefill, follow these steps:
+Thinking is on for the example’s model even though the request has no `thinking` field. Because thinking tokens count toward `max_tokens`, the example sets `max_tokens` to `1024`, not `1`.
 
-1.  Change the model and remove the `assistant` message.
-2.  Ask in the system prompt for only the answer’s letter.
-3.  Set `max_tokens` high enough for the whole response. On [models with thinking on by default](build-with-claude-thinking.md#configuring-thinking), thinking tokens also count toward `max_tokens`.
-4.  Read the letter from the response’s `text` block. This block can follow a `thinking` block. Don’t join the letter to the prefill.
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Python
+
+
+
+```python
+message = anthropic.Anthropic().messages.create(
+    model="claude-opus-5-5",
+    max_tokens=1024,
+    system="Answer with only the letter of the correct option.",
+    messages=[
+        {
+            "role": "user",
+            "content": "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae",
+        }
+    ],
+)
+answer = next(
+    (block.text.strip() for block in message.content if block.type == "text"), None
+)
+if answer not in ("A", "B", "C"):
+    raise ValueError(f"Unexpected answer: {answer}")
+print(answer)
+```
+
+The API returns the following response. With the SDK, the example prints only the answer, `C`.
+
+Output
+
+
+
+```python
+{
+  "id": "msg_01HCDu5LRGeP2o7s2xGmxyx8",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "EosnCkYICxIMMb3LzNrMu..."
+    },
+    {
+      "type": "text",
+      "text": "C"
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 60,
+    "output_tokens": 32
+  }
+}
+```
+
+In this response, a `thinking` block comes before the `text` block, which can occur [when thinking is on](build-with-claude-thinking.md#configuring-thinking). Its `thinking` field is empty unless the request asks for a summary (see the [Controlling thinking display](build-with-claude-thinking.md#controlling-thinking-display) section of the Thinking page).
+
+Thinking tokens are billed as output tokens, so `output_tokens` is `32` for a one-letter answer. To use fewer, set a lower [effort level](build-with-claude-effort.md).
+
+To read the answer, find the `text` block by its `type`, not by its position. Then, trim the text’s whitespace and check that it’s `A`, `B`, or `C`. With the SDK, the example does both.
+
+What to do when the check fails depends on the response’s `stop_reason`:
+
+- **`max_tokens`:** The response might have no `text` block. Raise `max_tokens` and send the request again.
+- **`refusal`:** Claude declined to respond. To retry on another model, see [Refusals and fallback](build-with-claude-refusals-and-fallback.md).
+- **Any other value:** Send the request again or report the failure.
 
 ## Vision
 
 Claude can read both text and images in requests. You can supply images using the `base64`, `url`, or `file` source types. The `file` source type references an image uploaded through the [Files API](build-with-claude-files.md). Supported media types are `image/jpeg`, `image/png`, `image/gif`, and `image/webp`. See the [Vision](build-with-claude-vision.md) guide for more details.
+
+The following example makes two separate requests with the same image, the first as `base64` and the second as a `url`. In your own code, send only one.
 
 cURL
 

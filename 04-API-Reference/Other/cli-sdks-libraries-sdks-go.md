@@ -2,7 +2,7 @@
 title: "Go SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:16Z"
+fetched_at: "2026-12-06T06:32:05Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -83,7 +83,7 @@ func main() {
 
 
 
-For authentication options including Workload Identity Federation, see [Authentication](manage-claude-authentication.md). If your API key is a [personal or service account key](manage-claude-authentication.md#key-types) that isn’t scoped to a workspace, set the workspace ID in the `anthropic-workspace-id` request header; [Select a workspace](manage-claude-authentication.md#select-a-workspace) shows the per-request option for this SDK.
+For authentication options, including Workload Identity Federation, see [Authentication](manage-claude-authentication.md). If your API key is a [personal or service account key](manage-claude-api-keys.md#key-types) scoped to the organization, set the workspace ID in the `anthropic-workspace-id` request header. For this SDK’s per-request option, see [Select a workspace](manage-claude-api-keys.md#select-a-workspace) on the Developer API keys page.
 
 ### Conversations
 

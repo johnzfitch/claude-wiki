@@ -2,7 +2,7 @@
 title: "Claude Managed Agents overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:52Z"
+fetched_at: "2026-12-06T06:31:38Z"
 tags: ["agents", "api"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -48,7 +49,7 @@ Claude Managed Agents provides the harness and infrastructure for running Claude
 
 
 
-Claude Managed Agents is also available on Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, with some differences in feature availability and session behavior. See the [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#claude-managed-agents) guide or [Claude Managed Agents](../Guides/build-with-claude-claude-platform-on-aws.md#claude-managed-agents) in the Claude Platform on AWS guide.
+Claude Managed Agents is also available on [Amazon Bedrock](managed-agents-amazon-bedrock.md), [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#claude-managed-agents), and [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#claude-managed-agents). On these platforms, some features and session behavior differ from the Claude API. For the differences, follow those links.
 
 
 
@@ -142,7 +143,7 @@ Claude Managed Agents is in beta. All Managed Agents endpoints require the `mana
 
 To get started, you need:
 
-1.  A [Claude API key](platform-claude-com-playground.md) from the Claude Console.
+1.  A [Claude API key](spending-rate-limits.md) from the Claude Console.
 2.  The `managed-agents-2026-04-01` beta header on all requests.
 3.  Access to Claude Managed Agents (enabled by default for all API accounts).
 
@@ -163,6 +164,19 @@ Cloud platform: Claude API
 Availability requirements for Managed Agents are the same across all supported platforms.
 
 Claude API
+
+Status  
+Beta
+
+Beta header  
+Requires
+
+managed-agents-2026-04-01
+
+Models  
+- All models
+
+Amazon Bedrock
 
 Status  
 Beta
@@ -213,7 +227,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

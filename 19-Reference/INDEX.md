@@ -1,6 +1,6 @@
 # News, Research & Reference
 
-818 pages. The full text of every page is in [llms.txt](llms.txt).
+819 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [$100 million for the Claude Partner Network \ Anthropic](claude-partner-network.md) — We’re launching the Claude Partner Network, a program for partner organizations helping enterprises adopt Claude. We’re committing an initial \$100 million to…
 - [1 Introduction and executive summary​](1-introduction-and-executive-summary-da96a150.md) — 1 Introduction and executive summary​                                                      5
@@ -76,7 +76,7 @@
 - [and ensuring that AI makes safe contributions to society,](and-ensuring-that-ai-makes-safe-contributions-to-society-dd8f5398.md) — About this                                                                 At Anthropic, we believe that empowering people with AI,
 - [and ensuring that AI makes safe contributions to society,](and-ensuring-that-ai-makes-safe-contributions-to-society.md) — About this                                                                 At Anthropic, we believe that empowering people with AI,
 - [and ensuring that AI makes safe contributions to society,](www-cdn-anthropic-com-and-ensuring-that-ai-makes-safe-contributions-to-society.md) — About this                                                                 At Anthropic, we believe that empowering people with AI,
-- [Announcements \ Anthropic](announcements.md) — Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public…
+- [Announcements \ Anthropic](announcements.md) — We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing…
 - [Announcing the Anthropic Economic Index Survey \ Anthropic](economic-index-survey-announcement.md) — The Economic Research team is launching the Anthropic Economic Index Survey, a monthly survey conducted through Anthropic Interviewer.
 - [Anthropic (“we,” “us,” “our”) is an AI safety and research company working to…](anthropic-we-us-our-is-an-ai-safety-and-research-company-working-to.md) — Anthropic (“we,” “us,” “our”) is an AI safety and research company working to build reliable,
 - [Anthropic achieves ISO 42001 certification \ Anthropic](anthropic-achieves-iso-42001-certification-for-responsible-ai.md) — We are excited to announce that Anthropic has achieved accredited certification under the new ISO/IEC 42001:2023 standard for our AI management system. ISO…
@@ -493,6 +493,7 @@
 - [January 21, 2026](www-cdn-anthropic-com-january-21-2026.md) — Published                                             Authors
 - [Januka S. Athukoralage1, Peter H. Yoon1, Amir Shanehsazzadeh1, Eric…](januka-s-athukoralage1-peter-h-yoon1-amir-shanehsazzadeh1-eric.md) — Januka S. Athukoralage1, Peter H. Yoon1, Amir Shanehsazzadeh1, Eric Kauderer-Abrams1,
 - [Jay Kreps appointed to Anthropic's board \ Anthropic](jay-kreps-appointed-to-board-of-directors.md) — Today, we're announcing that Jay Kreps, co-founder and CEO of Confluent, has joined Anthropic's Board of Directors. Jay's extensive experience in building and…
+- [Joint statement from Anthropic and OpenAI on recent advances in cryptography \ Anthropic](joint-statement-cryptography.md) — In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects…
 - [Joint statement on transition to post-quantum cryptography \ Anthropic](joint-statement-post-quantum-cryptography.md) — A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle:
 - [KiYoung Choi named Representative Director of Korea \ Anthropic](kiyoung-choi-representative-director-anthropic-korea.md) — Korea is one of the most active markets in the world for Claude.ai. According to our latest Economic Index, Koreans use Claude at more than 3.5 times the rate…
 - [KPMG integrates Claude across its workforce \ Anthropic](anthropic-kpmg.md) — KPMG—one of the world's largest professional services firms for audit, tax, legal, and advisory services across 138 countries and territories—has announced a…

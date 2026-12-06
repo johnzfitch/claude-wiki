@@ -2,8 +2,8 @@
 title: "Enterprise network configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/network-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:25:09Z"
-last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
+fetched_at: "2026-12-06T06:29:32Z"
+last_modified: "Sun, 06 Dec 2026 00:53:49 GMT"
 tags: ["agents", "authentication", "claude-code", "enterprise"]
 ---
 
@@ -229,6 +229,7 @@ Claude Code requires access to the following URLs. Allowlist these in your proxy
 | `bridge.claudeusercontent.com` | [Claude in Chrome](../03-IDE-Integrations/chrome.md) extension WebSocket bridge |
 | `*.frame.claudeusercontent.com` | [Artifact](../02-Claude-Code-CLI/artifacts.md) content reads. The CLI fetches an artifact’s files from this host when Claude opens one. You need it only when the Artifact tool is [available](../02-Claude-Code-CLI/artifacts.md#availability) for your account. To turn the tool off and drop this requirement, set [`"enableArtifact": false`](../02-Claude-Code-CLI/settings-reference.md#enableartifact) or [`CLAUDE_CODE_DISABLE_ARTIFACT=1`](../02-Claude-Code-CLI/env-vars.md) |
 | `github.com` | Cloning GitHub-hosted [plugin marketplaces](../08-Plugins-Skills/plugins.md) and plugins, including the official Anthropic marketplace, over HTTPS or SSH. To clone GitHub `owner/repo` sources over HTTPS only, set [`CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`](../02-Claude-Code-CLI/env-vars.md) |
+| `api.github.com` | [PR review status](../02-Claude-Code-CLI/interactive-mode.md#pr-review-status) and auto mode’s [repository visibility](../02-Claude-Code-CLI/auto-mode-config.md#define-trusted-infrastructure) check for `github.com` repositories. Optional: if you block this host, Claude Code runs without these checks |
 | `raw.githubusercontent.com` | Changelog feed for [`/release-notes`](../02-Claude-Code-CLI/commands.md). In interactive sessions, Claude Code also fetches it in the background at startup when its cached changelog doesn’t yet cover the running version, such as the first start after an update; non-interactive and cloud sessions never fetch it |
 | `*-review.googlesource.com` | Gerrit change lookup on `googlesource.com` checkouts. When a Claude Desktop Code tab session starts or resumes on a [trusted](../02-Claude-Code-CLI/permissions.md#project-allow-rules-and-workspace-trust) checkout whose `origin` is a `googlesource.com` host, Claude Code asks that host’s `-review` server anonymously for the open change matching HEAD’s `Change-Id`, once per start or resume. Other session types skip the lookup, and no other Gerrit host is contacted. Optional: disable with [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](../02-Claude-Code-CLI/env-vars.md) |
 | `http-intake.logs.us5.datadoghq.com` | Operational telemetry events, sent only when the CLI uses the Anthropic API directly, never for Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. Optional: disable with [`DISABLE_TELEMETRY`](data-usage.md#telemetry-services) or `DO_NOT_TRACK` |

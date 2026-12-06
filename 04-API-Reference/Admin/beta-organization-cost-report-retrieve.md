@@ -2,7 +2,7 @@
 title: "Get Cost Report - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/cost_report/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:11Z"
+fetched_at: "2026-12-06T06:30:43Z"
 tags: ["api"]
 ---
 
@@ -317,6 +317,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -409,6 +413,28 @@ BetaCostReport object{ data, has_more, next_page }
 
 
 
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+
+
+HTTP status 400error_code: "report_page_too_large"
+
+
+
+The requested page of the report has more usage than one page can hold. Send a lower `limit` and page through the rest.
+
+
+
+HTTP status 400error_code: "too_many_report_groups"
+
+
+
+A day in the report has usage in more groups than the report can return. The error message names the endpoint to use instead.
+
 Get Cost Report
 
 cURL
@@ -446,7 +472,7 @@ Response 200
           "service_tier": "standard",
           "speed": "standard",
           "token_type": "cache_creation.ephemeral_1h_input_tokens",
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"
@@ -484,7 +510,7 @@ Response 200
           "service_tier": "standard",
           "speed": "standard",
           "token_type": "cache_creation.ephemeral_1h_input_tokens",
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"

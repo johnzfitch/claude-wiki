@@ -2,7 +2,7 @@
 title: "Enterprise configuration for Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:20:17Z"
+fetched_at: "2026-12-06T06:31:58Z"
 tags: ["desktop", "enterprise"]
 ---
 

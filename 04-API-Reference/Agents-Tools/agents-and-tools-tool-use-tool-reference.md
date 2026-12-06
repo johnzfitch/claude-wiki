@@ -2,7 +2,7 @@
 title: "Tool reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:34:40Z"
+fetched_at: "2026-12-06T06:30:21Z"
 tags: ["api"]
 ---
 

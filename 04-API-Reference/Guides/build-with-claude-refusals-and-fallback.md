@@ -2,7 +2,7 @@
 title: "Refusals and fallback - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:04Z"
+fetched_at: "2026-12-06T06:31:24Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -686,8 +686,11 @@ API
 - Messages API
 
 Models  
-- Claude Fable 5.2
-- Claude Mythos 5.2
+- Claude Fable 5.2, Fable 5.1, Fable 5
+- Claude Mythos 5.2, Mythos 5.1
+- Claude Opus 5.5, Opus 5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
 Claude Platform on AWS
 

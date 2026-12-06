@@ -2,7 +2,7 @@
 title: "Environments - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/environments"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:34:21Z"
+fetched_at: "2026-12-06T06:29:45Z"
 tags: ["api"]
 ---
 
@@ -347,7 +347,7 @@ Network policy type
 
 
 
-"environment_archived"⁠HTTP status 400
+HTTP status 400error_code: "environment_archived"
 
 
 
@@ -365,7 +365,7 @@ error_code: "environment_archived"
 
 
 
-"invalid_config_type_change"⁠HTTP status 400
+HTTP status 400error_code: "invalid_config_type_change"
 
 
 
@@ -383,7 +383,7 @@ error_code: "invalid_config_type_change"
 
 
 
-"invalid_metadata"⁠HTTP status 400
+HTTP status 400error_code: "invalid_metadata"
 
 
 
@@ -401,7 +401,7 @@ error_code: "invalid_metadata"
 
 
 
-"environment_create_disabled"⁠HTTP status 403
+HTTP status 403error_code: "environment_create_disabled"
 
 
 
@@ -419,7 +419,7 @@ error_code: "environment_create_disabled"
 
 
 
-"environment_update_disabled"⁠HTTP status 403
+HTTP status 403error_code: "environment_update_disabled"
 
 
 
@@ -437,7 +437,7 @@ error_code: "environment_update_disabled"
 
 
 
-"environment_not_found"⁠HTTP status 404
+HTTP status 404error_code: "environment_not_found"
 
 
 

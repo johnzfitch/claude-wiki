@@ -2,13 +2,11 @@
 title: "How to get support | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9015913-how-to-get-support"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:39Z"
+fetched_at: "2026-12-06T06:32:19Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # How to get support
-
-Updated today
 
 
 This guide explains how to get support for your Claude or Console account. Different support options are available depending on your plan. Support is provided in writing through the support messenger and email. We don't offer phone support.

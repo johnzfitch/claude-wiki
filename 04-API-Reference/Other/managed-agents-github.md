@@ -2,7 +2,7 @@
 title: "Accessing GitHub - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/github"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:20Z"
+fetched_at: "2026-12-06T06:32:17Z"
 tags: ["api", "git", "github", "mcp"]
 ---
 
@@ -63,6 +63,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -381,7 +383,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

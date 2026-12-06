@@ -2,11 +2,13 @@
 title: "Review your organization's security posture with the security center | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18246629-review-your-organization-s-security-posture-with-the-security-center"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-05T06:20:08Z"
+fetched_at: "2026-12-06T06:33:30Z"
 tags: ["safety", "security"]
 ---
 
 # Review your organization's security posture with the security center
+
+November 5, 2026
 
 
 The security center (beta) is a page in Organization settings for Claude Enterprise. It shows how your organization's Claude settings compare with Anthropic's recommended configuration across chats, Claude Cowork, and Claude Code, so your security and IT teams can review them in one place. It also shows which settings are new or recently changed.

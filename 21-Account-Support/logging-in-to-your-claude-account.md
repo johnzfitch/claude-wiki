@@ -2,7 +2,7 @@
 title: "Log in to your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-05T06:19:54Z"
+fetched_at: "2026-12-06T06:33:15Z"
 tags: ["account"]
 ---
 

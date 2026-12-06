@@ -2,7 +2,7 @@
 title: "CLI quickstart - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:38Z"
+fetched_at: "2026-12-06T06:32:36Z"
 tags: ["api", "authentication", "cli"]
 ---
 
@@ -47,7 +47,7 @@ curl (Linux/WSL)
 For Linux environments, download the release binary directly.
 
 ```python
-VERSION=2.14.0
+VERSION=2.16.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -78,6 +78,8 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
 
+
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 Check the installation:
 

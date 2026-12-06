@@ -2,7 +2,7 @@
 title: "Single sign-on - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/configure"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:30Z"
+fetched_at: "2026-12-06T06:32:52Z"
 tags: ["api"]
 ---
 

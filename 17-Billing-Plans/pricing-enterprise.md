@@ -2,8 +2,7 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing/enterprise"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-05T06:21:10Z"
-last_modified: "Sat, 05 Dec 2026 06:18:56 GMT"
+fetched_at: "2026-12-06T06:33:43Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -13,7 +12,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
+[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
 ## Trusted by the world’s leading organizations
 
@@ -51,12 +50,12 @@ Claude Code
 Location:  
 Europe
 
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
 
-1,200× fastercredit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+90%week-over-week growth company-wide deployment, with rapid global adoption
 
 Industry:  
-Financial services
+Insurance
 
 Company size:  
 Large
@@ -65,7 +64,7 @@ Product:
 Claude Platform
 
 Location:  
-North America
+EMEA
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
@@ -83,22 +82,6 @@ Claude Platform
 Location:  
 North America
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90%week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
 > “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
 
 87%reduction in customer support time
@@ -107,6 +90,22 @@ EMEA
 
 Industry:  
 Transportation
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+
+1,200× fastercredit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+
+Industry:  
+Financial services
 
 Company size:  
 Large
@@ -151,12 +150,12 @@ Claude Code
 Location:  
 Europe
 
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
 
-1,200× fastercredit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+90%week-over-week growth company-wide deployment, with rapid global adoption
 
 Industry:  
-Financial services
+Insurance
 
 Company size:  
 Large
@@ -165,7 +164,7 @@ Product:
 Claude Platform
 
 Location:  
-North America
+EMEA
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
@@ -629,7 +628,7 @@ If you're a developer building user-facing experiences or new products with Clau
 
 ### Where do I get an API key for Claude Platform and how does billing work?
 
-Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
+Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
 
 ## Enterprise resources
 

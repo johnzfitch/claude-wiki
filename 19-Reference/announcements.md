@@ -2,13 +2,13 @@
 title: "Announcements \\ Anthropic"
 source_url: "https://www.anthropic.com/news/announcements"
 category: "19-Reference"
-fetched_at: "2026-12-05T06:21:15Z"
+fetched_at: "2026-12-06T06:31:29Z"
 tags: ["news-research"]
 ---
 
 # Announcements
 
-81
+82
 
 ARTICLES
 
@@ -26,6 +26,18 @@ Title
 Description
 
 
+  ### Joint statement from Anthropic and OpenAI on recent advances in cryptography
+
+  We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.
+
+  Dec 5, 2026
+
+  Dec 5, 2026
+
+  ### Joint statement from Anthropic and OpenAI on recent advances in cryptography
+
+  We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.
+
   ### Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement
 
   Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of \$83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price.
@@ -301,18 +313,6 @@ Description
   ### A research agenda for the Economic Futures Research Fund
 
   We’re sharing the research agenda for the Anthropic Economic Futures Research Fund.
-
-  ### Apply for Anthropic’s AI for Science rare disease research grants
-
-  Anthropic is sharing a focused call for AI for Science applications centered specifically on rare genetic diseases. Accepted applicants will receive up to \$50,000 in Claude credits over six months, with the goal of building a community of researchers looking into how AI can reshape our understanding of rare disease.
-
-  Jul 20, 2026
-
-  Jul 20, 2026
-
-  ### Apply for Anthropic’s AI for Science rare disease research grants
-
-  Anthropic is sharing a focused call for AI for Science applications centered specifically on rare genetic diseases. Accepted applicants will receive up to \$50,000 in Claude credits over six months, with the goal of building a community of researchers looking into how AI can reshape our understanding of rare disease.
 
 See more
 

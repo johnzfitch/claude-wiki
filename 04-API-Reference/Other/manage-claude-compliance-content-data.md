@@ -2,7 +2,7 @@
 title: "Retrieve and delete chats, files, and projects - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-content-data"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:38Z"
+fetched_at: "2026-12-06T06:32:41Z"
 tags: ["api"]
 ---
 
@@ -225,8 +225,8 @@ Pick the endpoint that matches your ID’s prefix and the data you need. The sam
 
 | You have | You want | Use this endpoint |
 |----|----|----|
-| `claude_file_*` ID | The file’s content | [Download file content](../Admin/compliance-apps-chats-files-download.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
-| `claude_file_*` ID | The file’s metadata only | [Get file metadata](../Admin/compliance-apps-chats-files-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
+| `claude_file_*` or `claude_proj_file_*` ID | The file’s content | [Download file content](../Admin/compliance-apps-chats-files-download.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
+| `claude_file_*` or `claude_proj_file_*` ID | The file’s metadata only | [Get file metadata](../Admin/compliance-apps-chats-files-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
 | `claude_gen_file_*` ID | A tool-generated file’s binary content | [Download a Claude-generated file](../Admin/compliance-apps-chats-generated-files-download.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
 | `claude_gen_file_*` ID | A tool-generated file’s metadata only | [Get generated-file metadata](../Admin/compliance-apps-chats-generated-files-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
 | `claude_artifact_version_*` ID | One artifact version’s text | [Download artifact content](../Admin/compliance-apps-artifacts-download.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
@@ -274,13 +274,18 @@ Projects bundle related chats together with custom instructions, knowledge base 
 - [List project attachments](../Admin/compliance-apps-projects-attachments-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.
 - [Get project document content](../Admin/compliance-apps-projects-documents-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.
 
-Project results are sorted by creation date ascending. Attachment results are sorted by `created_at` ascending, with ties broken by `id`. Project list and attachment list responses paginate with an opaque `next_page` page token instead of the `first_id`/`last_id` cursors used by chats and the Activity Feed. Pass the token back as the `page` query parameter on the next request.
+The same endpoints also return projects in the new projects experience, in which Claude runs the work in [remote sessions](manage-claude-compliance-sessions.md#retrieve-remote-sessions). See [The new projects experience](#the-new-projects-experience) for how they differ.
+
+Project results are sorted by creation date ascending. Attachment results are sorted by `created_at` ascending, with ties broken by `id`. Project list and attachment list responses paginate with an opaque `next_page` page token instead of the `first_id`/`last_id` cursors used by chats and the Activity Feed. Pass the token back as the `page` query parameter on the next request. A page of either list can hold fewer entries than `limit`, or none, even when `has_more` is `true`. Keep paginating until `has_more` is `false`. For a project in the new projects experience, attachment results are sorted by file path instead of `created_at`.
 
 ### Project files versus project documents
 
-A project attachment is one of two distinct shapes, identified by the `type` discriminator on each entry:
+A project attachment has one of two shapes. The `type` field on each entry says which one.
 
-Entries with `type` of `project_file` are file uploads (PDFs, images, spreadsheets) whose IDs start with `claude_file_`; download them with [Download file content](../Admin/compliance-apps-chats-files-download.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. Entries with `type` of `project_doc` are plain-text documents (always `text/plain`) whose IDs start with `claude_proj_doc_`, including documents such as Word files that claude.ai converts to text when they are added to a project; fetch them with [Get project document content](../Admin/compliance-apps-projects-documents-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return..
+| `type` | What it holds | ID prefix | Content endpoint |
+|----|----|----|----|
+| `project_file` | A file upload, such as a PDF, image, or spreadsheet | `claude_file_`, or `claude_proj_file_` in the new projects experience | [Download file content](../Admin/compliance-apps-chats-files-download.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
+| `project_doc` | A plain-text document (always `text/plain`). This includes a document, such as a Word file, that claude.ai converts to text when it is added to a project. | `claude_proj_doc_` | [Get project document content](../Admin/compliance-apps-projects-documents-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. |
 
 A consumer that walks the attachment list must branch on `type` and call the matching content endpoint for each entry. The following request lists one page of attachments; paginate by passing `next_page` back as the `page` parameter until `has_more` is `false`.
 
@@ -324,13 +329,27 @@ Response
 }
 ```
 
+### The new projects experience
+
+In the new projects experience, a project is one ongoing conversation in which Claude coordinates related work and starts a thread for each task. See [Let Claude coordinate ongoing work with Projects](../../02-Claude-Code-CLI/claude-projects.md). A classic project bundles chats.
+
+The project endpoints return both kinds in one list and with the same fields. `is_coordinated` says which kind a project is: `true` for a project in the new projects experience, `false` for a classic project.
+
+A project in the new projects experience differs from a classic project as follows:
+
+- **IDs:** Its ID starts with `chan_` instead of `claude_proj_`. Treat project IDs as opaque strings, and read `is_coordinated`, not the prefix, to tell the kinds apart. Every endpoint on this page that reads a project by ID accepts both forms.
+- **Conversations:** It holds remote sessions instead of chats. Its `chats_count` counts those sessions, up to 5,000. To retrieve them, see [List a project’s sessions](manage-claude-compliance-sessions.md#list-a-projects-sessions).
+- **Files:** Each save of a file gives it a new ID, and the previous ID then returns 404. That 404 does not mean the file is gone. To get the current ID, call [List project attachments](../Admin/compliance-apps-projects-attachments-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. again.
+- **Deleted projects:** When a user deletes a project in the new projects experience, the API stops returning the project and its files, and its sessions are deleted with it. See [Retention and deletion](manage-claude-compliance-sessions.md#retention-and-deletion). A classic project that a user deletes stays listed, with `deleted_at` set.
+- **Delete requests:** [Delete project](../Admin/compliance-apps-projects-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [Delete file](../Admin/compliance-apps-chats-files-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. cannot delete a project in the new projects experience or its files. See [Delete not run](manage-claude-compliance-errors.md#delete-not-run).
+
 ## Delete content
 
 
 
 Every successful delete is permanent and immediate. There is no recovery window. A delete does not always remove all related content. See [Content that remains after a delete](#content-that-remains-after-a-delete).
 
-The Compliance API exposes hard-delete endpoints for chats, files, project documents, and entire projects. A hard-deleted chat cannot be restored, and it stops appearing in list responses afterward.
+The Compliance API exposes hard-delete endpoints for chats, files, project documents, and entire projects. A hard-deleted chat cannot be restored, and it stops appearing in list responses afterward. These endpoints cannot delete a project in the [new projects experience](#the-new-projects-experience) or its files.
 
 - [Delete chat](../Admin/compliance-apps-chats-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.: also deletes the chat’s messages and any files attached to those messages.
 - [Delete file](../Admin/compliance-apps-chats-files-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.: handles both chat files and project files.

@@ -2,7 +2,7 @@
 title: "Programmatic tool calling - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:35:41Z"
+fetched_at: "2026-12-06T06:29:39Z"
 tags: ["api"]
 ---
 
@@ -851,7 +851,7 @@ Models
 - Claude Fable 5.2, Fable 5.1, Fable 5
 - Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6, Sonnet 4.5
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 - Claude Haiku 5.5
 
 Claude Platform on AWS
@@ -864,7 +864,7 @@ APIs
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6, Sonnet 4.5
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 - Claude Haiku 5.5
 
 Claude Models on Google Cloud (Anthropic managed)
@@ -878,7 +878,7 @@ Models
 - Claude Fable 5.2, Fable 5.1, Fable 5
 - Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6, Sonnet 4.5
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 - Claude Haiku 5.5
 
 Microsoft Foundry (hosted on Anthropic)
@@ -890,7 +890,7 @@ Models
 - Claude Fable 5.2, Fable 5.1, Fable 5
 - Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6, Sonnet 4.5
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 - Claude Haiku 5.5
 
 ### Data handling

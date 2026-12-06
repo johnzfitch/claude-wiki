@@ -2,7 +2,7 @@
 title: "Share artifacts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9547008-share-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:16Z"
+fetched_at: "2026-12-06T06:33:39Z"
 tags: ["claude-ai"]
 ---
 
@@ -175,7 +175,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fc9293d18e998c9085d19f909d899899bc919d9590d29d9288948e938c959fd29f9391)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7d1312500f180d1104501e111c0819183d101c1411531c1309150f120d141e531e1210)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser with the address the invitation was sent to.
 

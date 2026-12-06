@@ -2,7 +2,7 @@
 title: "System prompts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/overview"
 category: "20-Models"
-fetched_at: "2026-11-28T06:37:39Z"
+fetched_at: "2026-12-06T06:31:47Z"
 tags: ["models", "prompting"]
 ---
 

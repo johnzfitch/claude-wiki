@@ -2,13 +2,13 @@
 title: "Create and manage Workspaces in the Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:20:16Z"
+fetched_at: "2026-12-06T06:33:39Z"
 tags: ["api", "enterprise"]
 ---
 
 # Create and manage Workspaces in the Claude Console
 
-October 21, 2026
+Updated today
 
 
 This guide will walk you through the process of creating, editing, and managing Workspaces in your Claude Console organization.
@@ -103,7 +103,7 @@ Your new Workspace will now appear in the list of Workspaces.
 
     - Confirm the action
 
-**Note:** API keys are tied to the Workspace they're created in and cannot be moved between Workspaces.
+**Note:** Workspace keys are legacy and work only in the Workspace where they were created. Personal and service account keys are scoped either to one Workspace or to the organization, and an organization-scoped key works in several Workspaces.
 
 ## Set Workspace rate limits
 
@@ -170,7 +170,7 @@ The person who will own the new organization should complete these steps. Whoeve
 
 1.  Go to **[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)**.
 
-2.  Sign up with a work email address using Google or Microsoft single sign-on (SSO), or an email and password.
+2.  Sign up with a work email address, using “Continue with Google” or “Continue with email.” If your domain uses single sign-on, you’ll also see “Continue with SSO.”
 
 3.  Verify the email address using the link sent to that inbox.
 

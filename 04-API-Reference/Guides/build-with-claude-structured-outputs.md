@@ -2,7 +2,7 @@
 title: "Structured outputs - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:05Z"
+fetched_at: "2026-12-06T06:31:25Z"
 tags: ["api", "sdk"]
 ---
 
@@ -490,6 +490,7 @@ response = client.messages.create(
     tools=[
         {
             "name": "search_flights",
+            "description": "Search for available flights to a destination on a specific date",
             "strict": True,
             "input_schema": {
                 "type": "object",
@@ -768,8 +769,10 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Models  
 - All models

@@ -2,7 +2,7 @@
 title: "Multiagent orchestration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:21Z"
+fetched_at: "2026-12-06T06:32:18Z"
 tags: ["agents", "api", "subagents"]
 ---
 
@@ -31,6 +31,7 @@ Beta
 
 [Cloud platforms](#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -162,6 +163,8 @@ PHP
 
 Ruby
 
+Terraform
+
 CLI
 
 
@@ -236,7 +239,7 @@ The following rules apply to the agents you list in the `predefined_agents` list
 - **Pinning:** The agent’s configuration, including the `predefined_agents` list of `subagents`, is snapshotted when the agent is created or updated. Referenced agents stay pinned to the versions resolved then and don’t pick up later updates to their definitions. An update that doesn’t send the list keeps the versions that are already pinned. To delegate to a newer version of a referenced agent, [update the agent](managed-agents-agent-setup.md#update-an-agent) so the `predefined_agents` list of `subagents` references that version.
 - **One level:** The agent can delegate to only one level of agents. Referencing another agent that has `multiagent` set fails the create or update request with a 400 validation error.
 - **Up to 20 agents:** The `predefined_agents` list of `subagents` can list up to 20 unique agents. The limit is for each list: the `predefined_agents` list of `workflows` can also list up to 20. The agent can call multiple copies of each subagent, within the session’s [thread limit](managed-agents-session-threads.md).
-- **Inference geography:** The agent and every agent that you list, in the `predefined_agents` list of `subagents` or of `workflows`, must pin the same [inference geography](manage-claude-data-residency.md) (`inference_geo` in the `model` of the [agent definition](managed-agents-agent-setup.md)), or none of them can pin one. A mismatch in either list is rejected with a 400 validation error. That check runs both when the agent is saved and when a [session-create override](managed-agents-sessions.md#override-agent-configuration-for-a-session) changes any of the pins.
+- **Inference geography:** The agent and every agent that you list, in the `predefined_agents` list of `subagents` or of `workflows`, must pin the same [inference geography](../Guides/build-with-claude-data-residency.md) (`inference_geo` in the `model` of the [agent definition](managed-agents-agent-setup.md)), or none of them can pin one. A mismatch in either list is rejected with a 400 validation error. That check runs both when the agent is saved and when a [session-create override](managed-agents-sessions.md#override-agent-configuration-for-a-session) changes any of the pins.
 
 ### Create the session
 
@@ -301,6 +304,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -402,6 +407,11 @@ With dynamic workflows, an agent can take on work with many pieces, such as revi
 - **Which agents it uses:** [Inline agents](#predefined-and-inline-agents) that the workflow defines, predefined agents that you list in the `predefined_agents` list of `workflows`, or both. If you list none, the workflow defines them all. An inline agent uses the model of the agent that the session runs. To let a run use another model for some of its agents, create them as agents and list them in the `predefined_agents` list of `workflows`.
 - **How you follow it:** Run events arrive on the session’s event stream, and each agent in the run works in a [session thread](managed-agents-session-threads.md) that you can list, read, and stream. See [Workflow runs](managed-agents-workflow-runs.md) for the events, interrupts, [limits](managed-agents-workflow-runs.md#limits), and [what a run’s threads show](managed-agents-workflow-runs.md#a-runs-threads).
 
+These complete examples use dynamic workflows:
+
+- In the [Knowledge wiki with a dynamic workflow](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki) quickstart on GitHub, a workflow run builds a wiki in a [memory store](managed-agents-memory.md) from source documents.
+- In the [Dreaming with a dynamic workflow](https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow) recipe in the Claude Cookbook, a workflow run distills past session transcripts into a memory store.
+
 ### Turn on dynamic workflows
 
 When [defining your agent](managed-agents-agent-setup.md), set `multiagent.type` to `"multiagent_20261001"` and enable `workflows`. Dynamic workflows and delegating (`subagents`) are both on by default with this type. For dynamic workflows only, also set `subagents` to `{"type": "disabled"}`.
@@ -427,6 +437,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -555,6 +567,8 @@ PHP
 
 Ruby
 
+Terraform
+
 CLI
 
 
@@ -671,8 +685,6 @@ Cloud platform
 
 Cloud platform: Claude API
 
-Availability requirements for Multiagent orchestration are the same across all supported platforms.
-
 Claude API
 
 Status  
@@ -688,6 +700,25 @@ managed-agents-2026-04-01
 
 Models  
 - All models
+
+Amazon Bedrock
+
+Status  
+Beta
+
+API  
+- Managed Agents
+
+Beta header  
+Requires
+
+managed-agents-2026-04-01
+
+Models  
+- All models
+
+Note  
+On Amazon Bedrock, the agent’s `multiagent` block takes only the `coordinator` type. The `multiagent_20261001` type and advisor models are not available.
 
 Claude Platform on AWS
 
@@ -733,7 +764,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

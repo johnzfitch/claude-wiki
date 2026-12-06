@@ -2,7 +2,7 @@
 title: "Compliance API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:37:21Z"
+fetched_at: "2026-12-06T06:30:40Z"
 tags: ["api"]
 ---
 
@@ -18,7 +18,7 @@ Programmatic access to your organization’s Claude activity, chats, files, proj
 
 
 
-The Compliance API gives Claude Enterprise and Claude Console customers programmatic access to their organization’s Activity Feed. For Claude Enterprise organizations, it also covers the directory of users, roles, and groups across every linked organization; the effective settings in force for each organization; the underlying chats, files, and projects in claude.ai organizations; and sessions in Cowork, Claude Code, Claude Science, Claude for Microsoft 365, the Claude add-ins for Google Docs, Google Sheets, and Google Slides, Claude in Chrome, and Claude Tag. Security, legal, and compliance teams use it to audit activity, retrieve or delete content, and feed events into downstream tooling.
+The Compliance API gives Claude Enterprise and Claude Console customers programmatic access to their organization’s Activity Feed. For Claude Enterprise organizations, it also covers the directory of users, roles, and groups across every linked organization; the effective settings in force for each organization; the underlying chats, files, and projects in claude.ai organizations; and sessions in Cowork, Claude Code, Claude Science, Claude for Microsoft 365, the Claude add-ins for Google Docs, Google Sheets, and Google Slides, Claude in Chrome, Claude Tag, and the new projects experience. Security, legal, and compliance teams use it to audit activity, retrieve or delete content, and feed events into downstream tooling.
 
 
 
@@ -87,7 +87,7 @@ A Claude Enterprise tenant has one parent organization (the top-level container 
 |:---|:---|
 | Chat, file, and project endpoints | claude.ai chats, files, and projects. |
 | Local session endpoints | Transcripts of sessions on users’ machines (local sessions), captured while users are signed in with their Claude Enterprise account: sessions in Cowork, Claude Code, Claude Science, Claude for Microsoft 365, the Claude add-ins for Google Docs, Google Sheets, and Google Slides, and Claude in Chrome. |
-| Remote session endpoints | Transcripts of remote sessions: Cowork sessions started on claude.ai web or mobile, and Claude Tag sessions started in Slack. Remote sessions run in the cloud in Anthropic-managed environments. Claude Tag sessions can also run on a self-hosted runner pool. |
+| Remote session endpoints | Transcripts of remote sessions: Cowork sessions started on claude.ai web or mobile, and Claude Tag sessions started in Slack. Remote sessions run in the cloud in Anthropic-managed environments. Claude Tag sessions can also run on a self-hosted runner pool. Sessions in the [new projects experience](manage-claude-compliance-content-data.md#the-new-projects-experience) are remote sessions too, wherever they run. |
 
 A standalone Claude Console organization (one with no parent organization) is not part of a Claude Enterprise tenant; it uses Admin API keys.
 
@@ -97,7 +97,9 @@ All `/v1/compliance/*` endpoints share a rate limit of 600 requests per minute f
 
 ## Versioning
 
-Send the `anthropic-version` header on every request; see [API versions](../Endpoints/versioning.md) for the available versions.
+You must send the `anthropic-version` header on every request. Set it to an available version, for example, `2026-10-21`; see [API versions](../Endpoints/versioning.md) for the list.
+
+If the `anthropic-version` value is empty or is not an available version, every endpoint returns a [400 `invalid_request_error`](manage-claude-compliance-errors.md#missing-or-invalid-version-header). If a request omits the header, some endpoints return a 400 `invalid_request_error`, and the others process it as version `2023-06-01`. Always send the header, so that the same code works on every endpoint.
 
 ------------------------------------------------------------------------
 

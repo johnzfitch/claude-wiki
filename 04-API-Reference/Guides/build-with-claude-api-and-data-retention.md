@@ -46,7 +46,7 @@ Monitoring
 
 Data & compliance
 
-[Data residency](../Other/manage-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)
+[Data residency](build-with-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)
 
 [Access Transparency](../Other/manage-claude-access-transparency.md)
 
@@ -171,7 +171,7 @@ There are two ways to set up HIPAA-ready API access. Most organizations can enab
 
     ### Open your organization's data retention settings
 
-    In [Claude Console \> Settings \> Data retention](../Other/platform-claude-com-playground.md), organization admins with the HIPAA management permission see a **HIPAA compliance** card. If your organization is eligible but you don't see the option to enable, ask an organization admin to complete these steps.
+    In [Claude Console \> Settings \> Data retention](../Other/playground.md), organization admins with the HIPAA management permission see a **HIPAA compliance** card. If your organization is eligible but you don't see the option to enable, ask an organization admin to complete these steps.
 
 2.  2
 
@@ -223,7 +223,7 @@ Organizations with a ZDR arrangement can make these models available in a specif
 
     ### Open the workspace's privacy controls
 
-    In [Claude Console \> Settings \> Workspaces](../Other/platform-claude-com-playground.md), select the workspace and open its **Privacy controls** tab.
+    In [Claude Console \> Settings \> Workspaces](../Other/playground.md), select the workspace and open its **Privacy controls** tab.
 
 2.  2
 
@@ -263,7 +263,7 @@ Each eligibility column uses three values:
 | [Computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)                            | `/v1/messages` (with `computer` toolset or tool) | Yes             | Yes            | Client-side tool where screenshots and files are captured and stored in your environment, not by Anthropic. See [Computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#data-retention).                                                                                                                                                                                                                                                                               |
 | [Context editing](build-with-claude-context-editing.md)                                   | `/v1/messages` (with `context_management`)       | Yes             | No             | Context edits (tool use clearing and thinking clearing) are applied in real time.                                                                                                                                                                                                                                                                                                                                                                                                  |
 | [Context management (compaction)](build-with-claude-compaction-threshold.md)              | `/v1/messages` (with `context_management`)       | Yes             | No             | Server-side compaction results are returned and round-tripped statelessly through the API response.                                                                                                                                                                                                                                                                                                                                                                                |
-| [Data residency](../Other/manage-claude-data-residency.md)                                         | `/v1/messages` (with `inference_geo`)            | Yes             | Yes            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| [Data residency](build-with-claude-data-residency.md)                                         | `/v1/messages` (with `inference_geo`)            | Yes             | Yes            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | [Effort](build-with-claude-effort.md)                                                     | `/v1/messages` (with `effort`)                   | Yes             | Yes            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | [Fast mode](build-with-claude-fast-mode.md)                                               | `/v1/messages` (with `speed: "fast"`)            | Yes             | Yes            | Same Messages API endpoint with faster inference. ZDR applies regardless of speed setting.                                                                                                                                                                                                                                                                                                                                                                                         |
 | [Files API](build-with-claude-files.md)                                                   | `/v1/files`                                      | No              | No             | Files retained until explicitly deleted or they reach their configured expiration. See [Files API](build-with-claude-files.md#data-retention).                                                                                                                                                                                                                                                                                                                               |
@@ -325,7 +325,7 @@ No. HIPAA readiness is enforced at the organization level and automatically bloc
 
 ### How do I request HIPAA-ready API access?
 
-Eligible organizations can enable HIPAA readiness directly in [Claude Console \> Settings \> Data retention](../Other/platform-claude-com-playground.md) by reviewing and executing Anthropic's standard BAA; see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, or self-serve enablement isn't available for your organization, contact the [Anthropic sales team](https://claude.com/contact-sales).
+Eligible organizations can enable HIPAA readiness directly in [Claude Console \> Settings \> Data retention](../Other/playground.md) by reviewing and executing Anthropic's standard BAA; see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, or self-serve enablement isn't available for your organization, contact the [Anthropic sales team](https://claude.com/contact-sales).
 
 ### Does this apply to Amazon Bedrock or Google Cloud?
 

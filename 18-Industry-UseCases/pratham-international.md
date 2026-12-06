@@ -2,7 +2,7 @@
 title: "Pratham International Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pratham-international"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:21:18Z"
+fetched_at: "2026-12-06T06:34:09Z"
 tags: ["api", "case-studies"]
 ---
 

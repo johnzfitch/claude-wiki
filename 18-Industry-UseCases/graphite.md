@@ -2,7 +2,7 @@
 title: "Graphite Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/graphite"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:21:32Z"
+fetched_at: "2026-12-06T06:32:38Z"
 tags: ["api", "case-studies"]
 ---
 

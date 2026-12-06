@@ -2,7 +2,7 @@
 title: "Query the Activity Feed - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:44Z"
+fetched_at: "2026-12-06T06:32:09Z"
 tags: ["api"]
 ---
 
@@ -82,7 +82,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-clau
 
 Filter by organization, actor, activity type, or a `created_at` time window using the dotted sub-parameters `created_at.gte`, `.gt`, `.lte`, and `.lt`. See the [API reference](../Admin/compliance-activities-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. for each parameter’s type and accepted values.
 
-Repeatable parameters use array-bracket query syntax: pass `activity_types[]=...`, `actor_ids[]=...`, or `organization_ids[]=...` once for each value.
+Repeatable parameters use array-bracket query syntax: pass `activity_types[]=...`, `actor_ids[]=...`, or `organization_ids[]=...` once for each value. A request that filters by `organization_ids[]` does not return [activities that belong to an account](#activities-that-belong-to-an-account).
 
 cURL
 
@@ -181,7 +181,7 @@ Every entry in `data` is an Activity with this top-level shape:
 |:---|:---|:---|
 | `id` | string | Unique identifier for the activity. |
 | `created_at` | RFC 3339 string | When the activity occurred. |
-| `organization_id` | string or null | Organization where the activity occurred, or `null` for events not tied to an organization. |
+| `organization_id` | string or null | Organization where the activity occurred, or `null` for events not tied to an organization, such as [activities that belong to an account](#activities-that-belong-to-an-account). |
 | `organization_uuid` | string or null | Same scoping as `organization_id`, expressed as a UUID. |
 | `actor` | Actor union | Who or what performed the activity. See the following actor table. |
 | `type` | string | The activity type, for example `claude_chat_created`. |
@@ -205,7 +205,7 @@ A `claude_*_viewed` activity means a Claude app loaded content, not that a perso
 
 A missing `*_deleted` activity does not mean the content still exists. When your organization’s retention policy deletes a chat, project, or published artifact, the Activity Feed records no `claude_chat_deleted`, `claude_project_deleted`, or `claude_published_artifact_deleted` activity. An admin’s change to the policy is recorded as a `data_retention_periods` update in `claude_organization_settings_updated`.
 
-A `ccr_session_deleted` activity records the deletion of a session in the cloud. It can take hours or days to arrive after the Compliance API or your retention policy deletes the session’s chat. Its `created_at` is the time of the deletion, so to collect it, query older time windows again and deduplicate on `id`.
+A `ccr_session_deleted` activity records the deletion of a session in the cloud. It can take hours or days to arrive after the Compliance API or your retention policy deletes the session’s chat. Its `created_at` is the time of the deletion, so to collect it, query older time windows again and deduplicate on `id`. Sessions that are deleted because a user deleted a scheduled task get no such activity; see [Limits for scheduled tasks](manage-claude-compliance-sessions.md#limits-for-scheduled-tasks).
 
 Activities such as `claude_organization_settings_updated` record a change that someone saves to a setting. When Anthropic changes a setting’s default, the Activity Feed records no activity. For a setting’s current value, call [Get effective organization settings](manage-claude-compliance-org-data.md#get-effective-organization-settings).
 
@@ -214,6 +214,32 @@ Activities about a file, project document, or artifact do not include its name o
 
 
 **Build forward-compatible handlers.** Pass through unrecognized `type` and `actor.type` values, and ignore fields your handler does not expect, so your integration keeps working when new activity types ship.
+
+## Activities that belong to an account
+
+Some activities belong to a member’s account rather than to one organization, so their `organization_id` is `null`. The Activity Feed records them only for members whose email address is on a domain that your [parent organization](manage-claude-compliance-api.md#how-the-compliance-api-works) has verified. These activities are:
+
+- Sign-ins by email link or social login: `magic_link_login_succeeded`, `social_login_succeeded`
+- Sign-outs: `user_logged_out`
+- Account deletion: `account_deleted`
+- Trusted devices: `trusted_device_enrolled`, `trusted_device_credential_rotated`, `trusted_device_revoked`
+- Step-up verification: `step_up_authentication_succeeded`, `step_up_authentication_failed`, `step_up_credential_enrolled`
+- Consents: `user_consent_recorded`, `user_consent_revoked`
+- Changes to personal settings: `claude_user_settings_updated`
+
+Some `user_consent_recorded` and `claude_user_settings_updated` activities have an `organization_id`. Those belong to that organization, and this section does not apply to them. SSO sign-in activities (`sso_login_*`) are not on this list.
+
+Until about 17:00 UTC on November 13, 2026, the feed could also record these activities for members on other domains. Those activities stay in the feed.
+
+Only a [key for the parent organization](manage-claude-compliance-api-access.md#set-up-the-compliance-api) returns these activities. An organization with no parent organization does not receive them.
+
+To record these activities for members on other domains, verify those domains.
+
+
+
+If your parent organization requires SSO, a newly verified domain requires it too, for the same products. Everyone with an email address on that domain, member or not, must then sign in with SSO. In that case, anyone who is not set up in your identity provider cannot sign in.
+
+To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
 
 ## Next steps
 

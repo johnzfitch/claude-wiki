@@ -2,7 +2,7 @@
 title: "Get started with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114491-get-started-with-claude"
 category: "01-Getting-Started"
-fetched_at: "2026-12-05T06:20:11Z"
+fetched_at: "2026-12-06T06:33:33Z"
 tags: ["getting-started"]
 ---
 

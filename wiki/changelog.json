@@ -1,6 +1,2079 @@
 {
  "entries": [
   {
+   "date": "2026-12-06",
+   "added": [
+    {
+     "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+     "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography \\ Anthropic",
+     "path": "19-Reference/joint-statement-cryptography.md"
+    }
+   ],
+   "changed": [
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/access-transparency",
+     "title": "Access Transparency - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-access-transparency.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/github",
+     "title": "Accessing GitHub - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-github.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13325567-account-management-faqs",
+     "title": "Account management FAQs | Claude Help Center",
+     "path": "21-Account-Support/account-management-faqs.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/work/ack",
+     "title": "Acknowledge Work - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-work-ack.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_groups/members/add",
+     "title": "Add RBAC Group Member - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-groups-members-add.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources/add",
+     "title": "Add Session Resource - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-resources-add.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/files",
+     "title": "Adding files - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-files.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+     "title": "Admin API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-admin-api.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/admin-api-keys",
+     "title": "Admin API keys and tokens - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-admin-api-keys.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/python",
+     "title": "Agent SDK reference - Python - Claude Code Docs",
+     "path": "05-Agent-SDK/agent-sdk-python.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+     "title": "Agent SDK reference - TypeScript - Claude Code Docs",
+     "path": "05-Agent-SDK/agent-sdk-typescript.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/agents",
+     "title": "Agents - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-agents.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/settings-reference",
+     "title": "All settings - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/settings-reference.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/analytics",
+     "title": "Analytics - Claude API Reference",
+     "path": "04-API-Reference/Admin/http-beta-organization-analytics.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/analytics",
+     "title": "Analytics - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-analytics.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/analytics-api",
+     "title": "Analytics APIs - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-analytics-api.md"
+    },
+    {
+     "url": "https://www.anthropic.com/news/announcements",
+     "title": "Announcements \\ Anthropic",
+     "path": "19-Reference/announcements.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+     "title": "API and data retention - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-api-and-data-retention.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/overview",
+     "title": "API overview - Claude Platform Docs",
+     "path": "04-API-Reference/Endpoints/overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/versioning",
+     "title": "API versions - Claude Platform Docs",
+     "path": "04-API-Reference/Endpoints/versioning.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models",
+     "title": "Apple Foundation Models - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-libraries-apple-foundation-models.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/approve",
+     "title": "Approve Spend Limit Increase Request - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-spend-limits-increase-requests-approve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/spend_limits/increase_requests/approve",
+     "title": "Approve Spend Limit Increase Request - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-spend-limits-increase-requests-approve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/archive",
+     "title": "Archive a Credential - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-credentials-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/dreams/archive",
+     "title": "Archive a Dream - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-dreams-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/archive",
+     "title": "Archive a Memory Store - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/archive",
+     "title": "Archive a Vault - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/agents/archive",
+     "title": "Archive Agent - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-agents-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/deployments/archive",
+     "title": "Archive Deployment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-deployments-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/archive",
+     "title": "Archive Environment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/archive",
+     "title": "Archive Session - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/threads/archive",
+     "title": "Archive Session Thread - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-threads-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/archive",
+     "title": "Archive Tunnel - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-mcp-tunnels-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/archive",
+     "title": "Archive Tunnel - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-tunnels-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/archive",
+     "title": "Archive Tunnel Certificate - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-mcp-tunnels-tunnel-certificates-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/certificates/archive",
+     "title": "Archive Tunnel Certificate - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-tunnels-certificates-archive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/vaults",
+     "title": "Authenticate with vaults - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-vaults.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/authentication",
+     "title": "Authentication - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-authentication.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta",
+     "title": "Beta - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label",
+     "title": "Block files and email from Claude by sensitivity label | Claude Help Center",
+     "path": "15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example",
+     "title": "Build an orchestration mode - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-mid-conversation-effort-example.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/onboarding",
+     "title": "Build in Console - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-onboarding.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers",
+     "title": "Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center",
+     "path": "13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/csharp",
+     "title": "C# SDK - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-sdks-csharp.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/dreams/cancel",
+     "title": "Cancel a Dream - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-dreams-cancel.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/cancel",
+     "title": "Cancel a Message Batch - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-messages-batches-cancel.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/messages/batches/cancel",
+     "title": "Cancel a Message Batch - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/messages-batches-cancel.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10574485-using-extended-thinking",
+     "title": "Change the model, effort, and thinking settings | Claude Help Center",
+     "path": "15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10574485-using-extended-thinking",
+     "title": "Change the model, effort, and thinking settings | Claude Help Center",
+     "path": "15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/permission-modes",
+     "title": "Choose a permission mode - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/permission-modes.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+     "title": "Citations - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-citations.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/errors",
+     "title": "Claude API errors - Claude Platform Docs",
+     "path": "04-API-Reference/Endpoints/errors.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill",
+     "title": "Claude API skill - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/approvals-policy",
+     "title": "Claude Approvals policy file reference - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/approvals-policy.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/claude-code-analytics-api",
+     "title": "Claude Code Analytics API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-claude-code-analytics-api.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/github-enterprise-server",
+     "title": "Claude Code with GitHub Enterprise Server - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/github-enterprise-server.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude",
+     "title": "Claude Cowork and chat are one Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md"
+    },
+    {
+     "url": "https://www.claude.com/enterprise",
+     "title": "Claude Enterprise plan | Claude by Anthropic",
+     "path": "13-Enterprise-Admin/enterprise.md"
+    },
+    {
+     "url": "https://www.claude.com/pricing/enterprise",
+     "title": "Claude Enterprise plan | Claude by Anthropic",
+     "path": "17-Billing-Plans/pricing-enterprise.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/fable-5/overview",
+     "title": "Claude Fable 5 - Claude Platform Docs",
+     "path": "20-Models/models-fable-5-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+     "title": "Claude Fable 5.1 - Claude Platform Docs",
+     "path": "20-Models/models-fable-5-1-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock",
+     "title": "Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry",
+     "title": "Claude in Microsoft Foundry - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+     "title": "Claude Managed Agents overview - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/mythos-5-1/overview",
+     "title": "Claude Mythos 5.1 - Claude Platform Docs",
+     "path": "20-Models/models-mythos-5-1-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy",
+     "title": "Claude on Amazon Bedrock (bedrock-runtime) - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/opus-4-7/overview",
+     "title": "Claude Opus 4.7 - Claude Platform Docs",
+     "path": "20-Models/models-opus-4-7-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/opus-4-8/overview",
+     "title": "Claude Opus 4.8 - Claude Platform Docs",
+     "path": "20-Models/models-opus-4-8-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/opus-5/overview",
+     "title": "Claude Opus 5 - Claude Platform Docs",
+     "path": "20-Models/models-opus-5-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/",
+     "title": "Claude Platform",
+     "path": "04-API-Reference/Other/platform-claude-com-playground.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+     "title": "Claude Platform on AWS - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/release-notes/overview",
+     "title": "Claude Platform release notes - Claude Platform Docs",
+     "path": "20-Models/release-notes-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+     "title": "Claude Sonnet 5 - Claude Platform Docs",
+     "path": "20-Models/models-sonnet-5-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication",
+     "title": "CLI authentication options - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-cli-authentication.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart",
+     "title": "CLI quickstart - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-cli-quickstart.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting",
+     "title": "CLI scripting and automation - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-cli-scripting.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/environments",
+     "title": "Cloud environment setup - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-environments.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+     "title": "Compaction overview - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-compaction.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api",
+     "title": "Compliance API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-compliance-api.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/compliance-faq",
+     "title": "Compliance API FAQ - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-compliance-faq.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+     "title": "Computer use tool - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/auto-mode-config",
+     "title": "Configure auto mode - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/auto-mode-config.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/sandboxing",
+     "title": "Configure the sandboxed Bash tool - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/sandboxing.md"
+    },
+    {
+     "url": "https://www.claude.com/partners/mcp",
+     "title": "Connectors and plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "04-API-Reference/Other/partners-mcp.md"
+    },
+    {
+     "url": "https://www.claude.com/partners/mcp",
+     "title": "Connectors and plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "04-API-Reference/Other/partners-mcp.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "title": "Context windows - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-context-windows.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/messages/count_tokens",
+     "title": "Count tokens in a Message - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-messages-count-tokens.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/messages/count_tokens",
+     "title": "Count tokens in a Message - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/platform-claude-com-messages-count-tokens.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/create",
+     "title": "Create a Credential - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-credentials-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/dreams/create",
+     "title": "Create a Dream - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-dreams-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/memories/create",
+     "title": "Create a Memory - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-memories-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/create",
+     "title": "Create a Memory Store - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/messages/create",
+     "title": "Create a Message - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/messages-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/create",
+     "title": "Create a Message Batch - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-messages-batches-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/messages/batches/create",
+     "title": "Create a Message Batch - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/messages-batches-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/create",
+     "title": "Create a Vault - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/agents/create",
+     "title": "Create Agent - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-agents-create.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console",
+     "title": "Create and manage Workspaces in the Claude Console | Claude Help Center",
+     "path": "13-Enterprise-Admin/create-and-manage-workspaces-in-the-claude-console.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/sub-agents",
+     "title": "Create custom subagents - Claude Code Docs",
+     "path": "09-Agents-Patterns/sub-agents.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/deployments/create",
+     "title": "Create Deployment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-deployments-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/create_enrollment_url",
+     "title": "Create Enrollment URL - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-user-profiles-create-enrollment-url.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/create",
+     "title": "Create Environment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/create",
+     "title": "Create RBAC Group - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-rbac-groups-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_groups/create",
+     "title": "Create RBAC Group - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-groups-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/create",
+     "title": "Create Session - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/skills/create",
+     "title": "Create Skill - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-skills-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/skills/versions/create",
+     "title": "Create Skill Version - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-skills-versions-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/create",
+     "title": "Create Tunnel - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-tunnels-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/create",
+     "title": "Create Tunnel Certificate - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-mcp-tunnels-tunnel-certificates-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/certificates/create",
+     "title": "Create Tunnel Certificate - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-tunnels-certificates-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/create",
+     "title": "Create User Profile - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-user-profiles-create.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/cmek",
+     "title": "Customer-managed encryption keys - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-cmek.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/self-hosted-environments-configuration",
+     "title": "Customize sessions in self-hosted environments - Claude Code Docs",
+     "path": "13-Enterprise-Admin/self-hosted-environments-configuration.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/data-residency",
+     "title": "Data residency - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-data-residency.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/data-residency",
+     "title": "Data residency - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-data-residency.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/define-outcomes",
+     "title": "Define outcomes - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-define-outcomes.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+     "title": "Define success criteria and build evaluations - Claude Platform Docs",
+     "path": "04-API-Reference/Test-Evaluate/test-and-evaluate-develop-tests.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+     "title": "Define tools - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+     "title": "Define your agent - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-agent-setup.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/delete",
+     "title": "Delete a Credential - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-credentials-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete",
+     "title": "Delete a Memory - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-memories-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/delete",
+     "title": "Delete a Memory Store - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/delete",
+     "title": "Delete a Message Batch - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-messages-batches-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/messages/batches/delete",
+     "title": "Delete a Message Batch - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/messages-batches-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/delete",
+     "title": "Delete a Vault - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/delete",
+     "title": "Delete Environment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/files/delete",
+     "title": "Delete File - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-files-delete.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation",
+     "title": "Delete or rename a conversation | Claude Help Center",
+     "path": "15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/delete",
+     "title": "Delete RBAC Group - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-rbac-groups-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_groups/delete",
+     "title": "Delete RBAC Group - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-groups-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/delete",
+     "title": "Delete RBAC Group Claude Code Managed Settings - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-groups-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/delete",
+     "title": "Delete Session - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/skills/delete",
+     "title": "Delete Skill - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-skills-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/skills/versions/delete",
+     "title": "Delete Skill Version - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-skills-versions-delete.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/spend_limits/delete",
+     "title": "Delete Spend Limit - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-spend-limits-delete.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account",
+     "title": "Delete your Claude account | Claude Help Center",
+     "path": "21-Account-Support/how-can-i-delete-my-claude-account.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/deny",
+     "title": "Deny Spend Limit Increase Request - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-spend-limits-increase-requests-deny.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/spend_limits/increase_requests/deny",
+     "title": "Deny Spend Limit Increase Request - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-spend-limits-increase-requests-deny.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/deploy-compose",
+     "title": "Deploy MCP tunnels with Docker Compose - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-deploy-compose.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/deploy-helm",
+     "title": "Deploy MCP tunnels with Helm - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-deploy-helm.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/compliance-integration-patterns",
+     "title": "Design your compliance integration - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-compliance-integration-patterns.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/differences",
+     "title": "Differences from the hosted service - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-self-hosted-differences.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/files/download",
+     "title": "Download File - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-files-download.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/skills/versions/download",
+     "title": "Download Skill Version Content - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-skills-versions-download.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/dreams",
+     "title": "Dreams - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-dreams.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+     "title": "Effort - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-effort.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+     "title": "Enable and use web search | Claude Help Center",
+     "path": "15-Claude-AI-Features/enable-and-use-web-search.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions",
+     "title": "Enforce network-level access control with Tenant Restrictions | Claude Help Center",
+     "path": "13-Enterprise-Admin/enforce-network-level-access-control-with-tenant-restrictions.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/network-config",
+     "title": "Enterprise network configuration - Claude Code Docs",
+     "path": "13-Enterprise-Admin/network-config.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/env-vars",
+     "title": "Environment variables - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/env-vars.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments",
+     "title": "Environments - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/errors",
+     "title": "Error reference - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/errors.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/events",
+     "title": "Events - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-events.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data",
+     "title": "Export your Claude data | Claude Help Center",
+     "path": "22-Safety-Policy/how-can-i-export-my-claude-data.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13346720-export-your-organization-s-data",
+     "title": "Export your organization's data | Claude Help Center",
+     "path": "13-Enterprise-Admin/export-your-organization-s-data.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
+     "title": "Extended thinking - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-extended-thinking.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit",
+     "title": "Fallback credit - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-fallback-credit.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+     "title": "Fast mode - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-fast-mode.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/overview",
+     "title": "Features overview - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+     "title": "Files API - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-files.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/dreams/retrieve",
+     "title": "Get a Dream - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-dreams-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/models/retrieve",
+     "title": "Get a Model - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-models-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/models/retrieve",
+     "title": "Get a Model - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/models-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/agents/retrieve",
+     "title": "Get Agent - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-agents-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/configuration/retrieve",
+     "title": "Get Claude Code Managed Settings Configuration - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings-configuration-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/usage_report/retrieve_claude_code",
+     "title": "Get Claude Code Usage Report - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-usage-report-retrieve-claude-code.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/retrieve",
+     "title": "Get Compliance Settings - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-compliance-settings-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/cost_report/retrieve",
+     "title": "Get Cost Report - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-cost-report-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/deployments/retrieve",
+     "title": "Get Deployment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-deployments-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/deployment_runs/retrieve",
+     "title": "Get Deployment Run - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-deployment-runs-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/retrieve",
+     "title": "Get Environment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/files/retrieve_metadata",
+     "title": "Get File Metadata - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-files-retrieve-metadata.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/usage_report/retrieve_messages",
+     "title": "Get Messages Usage Report - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-usage-report-retrieve-messages.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/work/stats",
+     "title": "Get Queue Statistics - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-work-stats.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/retrieve",
+     "title": "Get RBAC Group Claude Code Managed Settings - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-groups-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_group_default/retrieve",
+     "title": "Get RBAC Group Default Claude Code Managed Settings - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-group-default-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/retrieve",
+     "title": "Get RBAC Role - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-rbac-roles-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_roles/retrieve",
+     "title": "Get RBAC Role - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-roles-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/retrieve",
+     "title": "Get Session - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources/retrieve",
+     "title": "Get Session Resource - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-resources-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/threads/retrieve",
+     "title": "Get Session Thread - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-threads-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/skills/retrieve",
+     "title": "Get Skill - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-skills-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/analytics/skills/list",
+     "title": "Get Skill Usage - Claude API Reference",
+     "path": "04-API-Reference/Admin/http-beta-organization-analytics-skills-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/analytics/skills/list",
+     "title": "Get Skill Usage - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-analytics-skills-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/skills/versions/retrieve",
+     "title": "Get Skill Version - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-skills-versions-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/spend_limits/retrieve",
+     "title": "Get Spend Limit - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-spend-limits-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart",
+     "title": "Get started with Agent Skills in the API - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-quickstart.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18232924-get-started-with-centralized-management",
+     "title": "Get started with centralized management | Claude Help Center",
+     "path": "22-Safety-Policy/get-started-with-centralized-management.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/get-started",
+     "title": "Get started with Claude - Claude Platform Docs",
+     "path": "01-Getting-Started/get-started.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13345190-get-started-with-cowork",
+     "title": "Get started with Claude Cowork | Claude Help Center",
+     "path": "15-Claude-AI-Features/get-started-with-cowork.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/quickstart",
+     "title": "Get started with Claude Managed Agents - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-quickstart.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+     "title": "Get started with custom connectors using remote MCP | Claude Help Center",
+     "path": "14-Connectors/get-started-with-custom-connectors-using-remote-mcp.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart",
+     "title": "Get started with self-hosted Claude Managed Agents - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-self-hosted-quickstart.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/retrieve",
+     "title": "Get Tunnel - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-tunnels-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/retrieve",
+     "title": "Get Tunnel Certificate - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-mcp-tunnels-tunnel-certificates-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/certificates/retrieve",
+     "title": "Get Tunnel Certificate - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-tunnels-certificates-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/retrieve",
+     "title": "Get User Profile - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-user-profiles-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/work/retrieve",
+     "title": "Get Work Item - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-work-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/get-api-key",
+     "title": "Get your Claude API key - Claude Platform Docs",
+     "path": "04-API-Reference/Other/get-api-key.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop",
+     "title": "Getting Started with Local MCP Servers on Claude Desktop | Claude Help Center",
+     "path": "16-Mobile-Desktop/getting-started-with-local-mcp-servers-on-claude-desktop.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go",
+     "title": "Go SDK - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-sdks-go.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/compliance-errors",
+     "title": "Handle Compliance API errors - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-compliance-errors.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan",
+     "title": "How am I billed for my Enterprise plan? | Claude Help Center",
+     "path": "17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android",
+     "title": "How do I sign up for Claude Pro on Claude for Android? | Claude Help Center",
+     "path": "21-Account-Support/how-do-i-sign-up-for-claude-pro-on-claude-for-android.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios",
+     "title": "How do I sign up for Claude Pro on the Claude app for iOS? | Claude Help Center",
+     "path": "21-Account-Support/how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9015913-how-to-get-support",
+     "title": "How to get support | Claude Help Center",
+     "path": "15-Claude-AI-Features/how-to-get-support.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app",
+     "title": "Install an artifact as an app | Claude Help Center",
+     "path": "15-Claude-AI-Features/install-an-artifact-as-an-app.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java",
+     "title": "Java SDK - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-sdks-java.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14128542",
+     "title": "Let Claude use your computer in Cowork | Claude Help Center",
+     "path": "15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/agents/versions/list",
+     "title": "List Agent Versions - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-agents-versions-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/agents/list",
+     "title": "List Agents - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-agents-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/list",
+     "title": "List Credentials - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-credentials-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/deployment_runs/list",
+     "title": "List Deployment Runs - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-deployment-runs-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/dreams/list",
+     "title": "List Dreams - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-dreams-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/spend_limits/effective/list",
+     "title": "List Effective Spend Limits - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-spend-limits-effective-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/list",
+     "title": "List Environments - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/events/list",
+     "title": "List Events - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-events-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/files/list",
+     "title": "List Files - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-files-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list",
+     "title": "List Memories - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-memories-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/list",
+     "title": "List Memory Stores - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list",
+     "title": "List Memory Versions - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-memory-versions-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/list",
+     "title": "List Message Batches - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-messages-batches-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/messages/batches/list",
+     "title": "List Message Batches - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/messages-batches-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/models/list",
+     "title": "List Models - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-models-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/models/list",
+     "title": "List Models - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/models-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/compliance-org-data",
+     "title": "List organizations, users, roles, groups, and settings - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-compliance-org-data.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/list",
+     "title": "List RBAC Group Claude Code Managed Settings - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-groups-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/list",
+     "title": "List RBAC Group Members - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-rbac-groups-members-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_groups/members/list",
+     "title": "List RBAC Group Members - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-groups-members-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/permissions/list",
+     "title": "List RBAC Role Permissions - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-rbac-roles-permissions-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_roles/permissions/list",
+     "title": "List RBAC Role Permissions - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-roles-permissions-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/list",
+     "title": "List RBAC Roles - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-rbac-roles-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_roles/list",
+     "title": "List RBAC Roles - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-roles-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources/list",
+     "title": "List Session Resources - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-resources-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/threads/events/list",
+     "title": "List Session Thread Events - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-threads-events-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/threads/list",
+     "title": "List Session Threads - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-threads-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/list",
+     "title": "List Sessions - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/skills/versions/list",
+     "title": "List Skill Versions - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-skills-versions-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/skills/list",
+     "title": "List Skills - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-skills-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/list",
+     "title": "List Tunnel Certificates - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-mcp-tunnels-tunnel-certificates-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/certificates/list",
+     "title": "List Tunnel Certificates - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-tunnels-certificates-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/list",
+     "title": "List Tunnels - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-mcp-tunnels-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/list",
+     "title": "List Tunnels - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-tunnels-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/list",
+     "title": "List User Profiles - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-user-profiles-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/list",
+     "title": "List Vaults - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-list.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/work/list",
+     "title": "List Work Items - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-work-list.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account",
+     "title": "Log in to your Console account | Claude Help Center",
+     "path": "21-Account-Support/logging-in-to-your-console-account.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13930452",
+     "title": "Manage custom roles on Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization",
+     "title": "Manage model access for your organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/manage-model-access-for-your-organization.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/agent-view",
+     "title": "Manage multiple agents with agent view - Claude Code Docs",
+     "path": "09-Agents-Patterns/agent-view.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization",
+     "title": "Manage plugins for your organization | Claude Help Center",
+     "path": "22-Safety-Policy/manage-plugins-for-your-organization.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/sessions",
+     "title": "Manage sessions - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/sessions.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/wif-admin-api",
+     "title": "Manage WIF with the Admin API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-wif-admin-api.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings",
+     "title": "Managed Settings - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/mcp-connector",
+     "title": "MCP connector - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-mcp-connector.md"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/everything/README.md",
+     "title": "MCP Everything Server (Test)",
+     "path": "06-MCP-Tools/General/servers-src-everything-readme.md"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/fetch/README.md",
+     "title": "MCP Fetch Server",
+     "path": "06-MCP-Tools/General/servers-src-fetch-readme.md"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/README.md",
+     "title": "MCP Filesystem Server",
+     "path": "06-MCP-Tools/General/servers-src-filesystem-readme.md"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/memory/README.md",
+     "title": "MCP Memory Server",
+     "path": "06-MCP-Tools/General/servers-src-memory-readme.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview",
+     "title": "MCP tunnels - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/quickstart",
+     "title": "MCP tunnels quickstart - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-quickstart.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+     "title": "Measuring model capabilities for pacing the frontier \\ Anthropic",
+     "path": "19-Reference/measuring-capabilities-pacing-frontier.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members",
+     "title": "Members - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-rbac-groups-members.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_groups/members",
+     "title": "Members - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-groups-members.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/messages",
+     "title": "Messages - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-messages.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
+     "title": "Mid-conversation system messages and tool changes - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-mid-conversation-system-messages.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/migration",
+     "title": "Migration - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-migration.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+     "title": "Model deprecations - Claude Platform Docs",
+     "path": "20-Models/about-claude-model-deprecations.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+     "title": "Model IDs and versioning - Claude Platform Docs",
+     "path": "20-Models/about-claude-models-model-ids-and-versions.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/overview",
+     "title": "Models overview - Claude Platform Docs",
+     "path": "20-Models/about-claude-models-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/models/overview",
+     "title": "Models overview - Claude Platform Docs",
+     "path": "20-Models/about-claude-models-overview.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude",
+     "title": "Move from standalone Claude Design to Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+     "title": "Multiagent orchestration - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-multiagent-orchestration.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk",
+     "title": "OpenAI SDK compatibility - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-libraries-openai-sdk.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/deployments/pause",
+     "title": "Pause Deployment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-deployments-pause.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+     "title": "PDF support - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-pdf-support.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/effort-per-message",
+     "title": "Per-message effort - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-effort-per-message.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/permission-policies",
+     "title": "Permission policies - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-permission-policies.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php",
+     "title": "PHP SDK - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-sdks-php.md"
+    },
+    {
+     "url": "https://www.claude.com/plugins",
+     "title": "Plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "08-Plugins-Skills/claude-com-plugins.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/work/poll",
+     "title": "Poll for Work - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-work-poll.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks",
+     "title": "Prefix checks on thinking blocks - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking",
+     "title": "Preserved thinking - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-preserved-thinking.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "title": "Pricing - Claude Platform Docs",
+     "path": "17-Billing-Plans/about-claude-pricing.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+     "title": "Programmatic tool calling - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "title": "Prompt caching - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-prompt-caching.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices - Claude Platform Docs",
+     "path": "10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python",
+     "title": "Python SDK - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-sdks-python.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed",
+     "title": "Query the Activity Feed - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-compliance-activity-feed.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/rate-limits",
+     "title": "Rate limits - Claude Platform Docs",
+     "path": "04-API-Reference/Endpoints/rate-limits.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/rate-limits-api",
+     "title": "Rate Limits API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-rate-limits-api.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_group_default",
+     "title": "RBAC Group Default - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-group-default.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups",
+     "title": "RBAC Groups - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-rbac-groups.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_groups",
+     "title": "RBAC Groups - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-groups.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/work/heartbeat",
+     "title": "Record Heartbeat - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-work-heartbeat.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/redact",
+     "title": "Redact a Memory Version - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-memory-versions-redact.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/reference",
+     "title": "Reference - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-reference.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+     "title": "Refusals and fallback - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers",
+     "title": "Remote MCP servers - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-remote-mcp-servers.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_groups/members/remove",
+     "title": "Remove RBAC Group Member - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-groups-members-remove.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12386328-requesting-a-refund-for-a-paid-claude-plan",
+     "title": "Request a refund for a paid Claude plan | Claude Help Center",
+     "path": "17-Billing-Plans/requesting-a-refund-for-a-paid-claude-plan.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13200993-restrict-access-to-claude-with-ip-allowlisting",
+     "title": "Restrict access to Claude with IP allowlisting | Claude Help Center",
+     "path": "13-Enterprise-Admin/restrict-access-to-claude-with-ip-allowlisting.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/retrieve",
+     "title": "Retrieve a Credential - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-credentials-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/memories/retrieve",
+     "title": "Retrieve a Memory - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-memories-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/retrieve",
+     "title": "Retrieve a Memory Store - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/retrieve",
+     "title": "Retrieve a Memory Version - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-memory-versions-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/retrieve",
+     "title": "Retrieve a Message Batch - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-messages-batches-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/messages/batches/retrieve",
+     "title": "Retrieve a Message Batch - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/messages-batches-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/retrieve",
+     "title": "Retrieve a Vault - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-retrieve.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/compliance-content-data",
+     "title": "Retrieve and delete chats, files, and projects - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-compliance-content-data.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/results",
+     "title": "Retrieve Message Batch results - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-messages-batches-results.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/messages/batches/results",
+     "title": "Retrieve Message Batch results - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/messages-batches-results.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/reveal_token",
+     "title": "Reveal Tunnel Token - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-mcp-tunnels-reveal-token.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/reveal_token",
+     "title": "Reveal Tunnel Token - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-tunnels-reveal-token.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18246629-review-your-organization-s-security-posture-with-the-security-center",
+     "title": "Review your organization's security posture with the security center | Claude Help Center",
+     "path": "22-Safety-Policy/review-your-organization-s-security-posture-with-the-security-center.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/rotate_token",
+     "title": "Rotate Tunnel Token - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-mcp-tunnels-rotate-token.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/tunnels/rotate_token",
+     "title": "Rotate Tunnel Token - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-tunnels-rotate-token.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/ruby",
+     "title": "Ruby SDK - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-sdks-ruby.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/deployments/run",
+     "title": "Run Deployment Now - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-deployments-run.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork",
+     "title": "Schedule recurring tasks in Claude Cowork | Claude Help Center",
+     "path": "15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/scheduled-deployments",
+     "title": "Scheduled deployments - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-scheduled-deployments.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/overview",
+     "title": "SDKs, CLI, and libraries - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-overview.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/search-results",
+     "title": "Search results - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-search-results.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15672559-see-your-monthly-recap",
+     "title": "See your monthly recap | Claude Help Center",
+     "path": "15-Claude-AI-Features/see-your-monthly-recap.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted",
+     "title": "Self-hosted Claude Managed Agents - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-self-hosted.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/self-hosted-environments-reference",
+     "title": "Self-hosted environments reference - Claude Code Docs",
+     "path": "13-Enterprise-Admin/self-hosted-environments-reference.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes",
+     "title": "Self-hosted sandboxes - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-self-hosted-sandboxes.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/events/send",
+     "title": "Send Events - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-events-send.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/service-tiers",
+     "title": "Service tiers - Claude Platform Docs",
+     "path": "04-API-Reference/Endpoints/service-tiers.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/events-and-streaming",
+     "title": "Session event stream - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-events-and-streaming.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/session-operations",
+     "title": "Session operations - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-session-operations.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions",
+     "title": "Sessions - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/set",
+     "title": "Set RBAC Group Claude Code Managed Settings - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-groups-set.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17444462",
+     "title": "Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18342806",
+     "title": "Set up and manage the new unified Claude experience for your Team organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization-claude.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms",
+     "title": "Set up CMEK with AWS KMS - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-cmek-aws-kms.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault",
+     "title": "Set up CMEK with Azure Key Vault - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-cmek-azure-key-vault.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/cmek-google-cloud-kms",
+     "title": "Set up CMEK with Google Cloud KMS - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-cmek-google-cloud-kms.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans",
+     "title": "Set up computer use for Team and Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/set-up-computer-use-for-team-and-enterprise-plans.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18246779-set-up-multiple-identity-providers-and-split-domains",
+     "title": "Set up multiple identity providers and split domains | Claude Help Center",
+     "path": "15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso",
+     "title": "Set up single sign-on (SSO) | Claude Help Center",
+     "path": "21-Account-Support/setting-up-single-sign-on-sso.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api-access",
+     "title": "Set up the Compliance API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-compliance-api-access.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/skills",
+     "title": "Skills - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-skills.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/spend_limits",
+     "title": "Spend Limits - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-spend-limits.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/spend-limits-api",
+     "title": "Spend Limits API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-spend-limits-api.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/sessions",
+     "title": "Start a session - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-sessions.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/home",
+     "title": "Start building with Claude - Claude Platform Docs",
+     "path": "04-API-Reference/Other/home.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/home",
+     "title": "Start building with Claude - Claude Platform Docs",
+     "path": "04-API-Reference/Other/home.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/work/stop",
+     "title": "Stop Work - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-work-stop.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/events/stream",
+     "title": "Stream Events - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-events-stream.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/threads/events/stream",
+     "title": "Stream Session Thread Events - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-threads-events-stream.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+     "title": "Structured outputs - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-structured-outputs.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/webhooks",
+     "title": "Subscribe to webhooks - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-webhooks.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
+     "title": "Test iOS apps in the simulator - Claude Code Docs",
+     "path": "16-Mobile-Desktop/desktop-ios-simulator.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool",
+     "title": "Text editor tool - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-tool-use-text-editor-tool.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+     "title": "Thinking - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "title": "Token counting - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-token-counting.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+     "title": "Tool search tool - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/tools",
+     "title": "Tools - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-tools.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/claude-code/routines-fire",
+     "title": "Trigger a routine through the API - Claude Platform Docs",
+     "path": "04-API-Reference/Endpoints/claude-code-routines-fire.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+     "title": "TypeScript SDK - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-sdks-typescript.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation",
+     "title": "Understanding your billing address and tax calculation | Claude Help Center",
+     "path": "17-Billing-Plans/understanding-your-billing-address-and-tax-calculation.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17318731",
+     "title": "Unified Claude Coverage for HIPAA customers | Claude Help Center",
+     "path": "22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/deployments/unpause",
+     "title": "Unpause Deployment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-deployments-unpause.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/update",
+     "title": "Update a Credential - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-credentials-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/memories/update",
+     "title": "Update a Memory - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-memories-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/memory_stores/update",
+     "title": "Update a Memory Store - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-memory-stores-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/update",
+     "title": "Update a Vault - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/agents/update",
+     "title": "Update Agent - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-agents-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/configuration/update",
+     "title": "Update Claude Code Managed Settings Configuration - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings-configuration-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/update",
+     "title": "Update Compliance Settings - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-compliance-settings-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/deployments/update",
+     "title": "Update Deployment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-deployments-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/update",
+     "title": "Update Environment - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/update",
+     "title": "Update RBAC Group - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-rbac-groups-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/organization/rbac_groups/update",
+     "title": "Update RBAC Group - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/organization-rbac-groups-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_group_default/update",
+     "title": "Update RBAC Group Default Claude Code Managed Settings - Claude API Reference",
+     "path": "04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-group-default-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/update",
+     "title": "Update Session - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources/update",
+     "title": "Update Session Resource - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-sessions-resources-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/update",
+     "title": "Update User Profile - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-user-profiles-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/work/update",
+     "title": "Update Work Item - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-work-update.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/files/upload",
+     "title": "Upload File - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-files-upload.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+     "title": "Upload files to Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/upload-files-to-claude.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api",
+     "title": "Usage and Cost API - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-usage-cost-api.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan",
+     "title": "Use Claude Code with your Team or Enterprise plan | Claude Help Center",
+     "path": "17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13364135-use-cowork-safely",
+     "title": "Use Claude Cowork safely | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-cowork-safely.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14661296-use-claude-security",
+     "title": "Use Claude Security | Claude Help Center",
+     "path": "22-Safety-Policy/use-claude-security.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context",
+     "title": "Use Claude’s chat search and memory to build on previous context | Claude Help Center",
+     "path": "15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+     "title": "Use connectors to extend Claude's capabilities | Claude Help Center",
+     "path": "14-Connectors/use-connectors-to-extend-claude-s-capabilities.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10166901-using-the-google-drive-integration",
+     "title": "Use Google Workspace connectors | Claude Help Center",
+     "path": "13-Enterprise-Admin/using-the-google-drive-integration.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude",
+     "title": "Use Personal Finance in Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-personal-finance-with-claude.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
+     "title": "Use voice mode | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-voice-mode.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/wif-providers/aws",
+     "title": "Use WIF with AWS - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-wif-providers-aws.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions",
+     "title": "Use WIF with GitHub Actions - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-wif-providers-github-actions.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/wif-providers/gcp",
+     "title": "Use WIF with Google Cloud - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-wif-providers-gcp.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/wif-providers/kubernetes",
+     "title": "Use WIF with Kubernetes - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-wif-providers-kubernetes.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/wif-providers/azure",
+     "title": "Use WIF with Microsoft Entra ID - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-wif-providers-azure.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/wif-providers/okta",
+     "title": "Use WIF with Okta - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-wif-providers-okta.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/wif-providers/spiffe",
+     "title": "Use WIF with SPIFFE - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-wif-providers-spiffe.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/user-management",
+     "title": "User management - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-user-management.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles",
+     "title": "User Profiles - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/http-beta-user-profiles.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/memory",
+     "title": "Using agent memory - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-memory.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/skills-guide",
+     "title": "Using Agent Skills with the API - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-skills-guide.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using",
+     "title": "Using the CLI - Claude Platform Docs",
+     "path": "04-API-Reference/Other/cli-sdks-libraries-cli-using.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+     "title": "Using the Messages API - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-working-with-messages.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/mcp_oauth_validate",
+     "title": "Validate an MCP OAuth Credential - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-vaults-credentials-mcp-oauth-validate.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+     "title": "Vision - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-vision.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+     "title": "Web fetch tool - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+     "title": "Web search tool - Claude Platform Docs",
+     "path": "04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-search-tool.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/wif-reference",
+     "title": "WIF reference - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-wif-reference.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/api/beta/environments/work",
+     "title": "Work - Claude API Reference",
+     "path": "04-API-Reference/Endpoints/beta-environments-work.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+     "title": "Workload Identity Federation - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-workload-identity-federation.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+     "title": "Workspaces - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-workspaces.md"
+    }
+   ],
+   "removed": []
+  },
+  {
    "date": "2026-12-05",
    "added": [
     {

@@ -2,7 +2,7 @@
 title: "Using agent memory - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/memory"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:51Z"
+fetched_at: "2026-12-06T06:31:37Z"
 tags: ["agents", "api"]
 ---
 
@@ -30,12 +30,12 @@ Feature of
 
 [Cloud platforms](#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
 [Beta header](#feature-availability)  
-- 
-  Copy`agent-memory-2026-07-22`
+- Varies; see details
 
 [Data handling](#feature-data-handling)  
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
@@ -44,7 +44,7 @@ Each Managed Agents session starts with a fresh context by default. When a sessi
 
 
 
-Don’t combine `agent-memory-2026-07-22` with `managed-agents-2026-04-01` on a memory store request: sending both returns a `400` error. If your code sets beta headers explicitly, replace `managed-agents-2026-04-01` with `agent-memory-2026-07-22` on memory store calls rather than adding a second beta. Session endpoints, including attaching a memory store to a session, still use `managed-agents-2026-04-01`.
+Don’t combine `agent-memory-2026-07-22` with `managed-agents-2026-04-01` on a memory store request: sending both returns a `400` error. If your code sets beta headers explicitly, replace `managed-agents-2026-04-01` with `agent-memory-2026-07-22` on memory store calls rather than adding a second beta. Session endpoints, including attaching a memory store to a session, use `managed-agents-2026-04-01`. On Amazon Bedrock, memory store requests use `managed-agents-2026-04-01` too. Don’t send `agent-memory-2026-07-22` there.
 
 `GET /v1/memory_stores/{memory_store_id}/memories` behaves the same under either header: results come back in a stable, server-defined order, and `path_prefix` and `depth` apply the same way.
 
@@ -77,6 +77,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -121,6 +123,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 Python
 
@@ -657,6 +661,25 @@ Models
 Note  
 Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
 
+Amazon Bedrock
+
+Status  
+Beta
+
+API  
+- Managed Agents
+
+Beta header  
+Requires
+
+managed-agents-2026-04-01
+
+Models  
+- All models
+
+Note  
+On Amazon Bedrock, memory store requests use the `managed-agents-2026-04-01` beta header, not `agent-memory-2026-07-22`. The agent reaches a store through memory tools that the service runs, not through a directory mounted in the sandbox. To set this up, follow AWS’s documentation.
+
 Claude Platform on AWS
 
 Status  
@@ -707,7 +730,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

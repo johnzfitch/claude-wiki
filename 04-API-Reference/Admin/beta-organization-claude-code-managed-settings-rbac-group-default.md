@@ -2,7 +2,7 @@
 title: "RBAC Group Default - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_group_default"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:09Z"
+fetched_at: "2026-12-06T06:30:41Z"
 tags: ["api"]
 ---
 
@@ -62,7 +62,7 @@ settings: map\[unknown\] or null
 
 
 
-The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
 
 

@@ -2,7 +2,7 @@
 title: "Steering thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:06Z"
+fetched_at: "2026-12-06T06:31:26Z"
 tags: ["api"]
 ---
 

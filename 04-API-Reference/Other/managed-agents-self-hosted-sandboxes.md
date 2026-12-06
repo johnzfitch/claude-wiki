@@ -2,7 +2,7 @@
 title: "Self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:22Z"
+fetched_at: "2026-12-06T06:32:19Z"
 tags: ["api", "authentication", "mcp"]
 ---
 
@@ -95,6 +95,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
     Java
     PHP
     Ruby
+    Terraform
 
     CLI
 
@@ -153,7 +154,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
     For Linux environments, download the release binary directly.
 
     ``` shiki
-    VERSION=2.14.0
+    VERSION=2.16.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -184,6 +185,8 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
     ```
 
     
+
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
     Check the installation:
 
@@ -502,7 +505,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

@@ -2,7 +2,7 @@
 title: "Prompting Claude Opus 4.8 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8"
 category: "10-Prompting-Guides"
-fetched_at: "2026-11-28T06:37:09Z"
+fetched_at: "2026-12-06T06:30:31Z"
 tags: ["agents", "prompting", "subagents"]
 ---
 

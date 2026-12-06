@@ -2,7 +2,7 @@
 title: "Get RBAC Group Claude Code Managed Settings - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:35:39Z"
+fetched_at: "2026-12-06T06:31:19Z"
 tags: ["api", "claude-code"]
 ---
 
@@ -261,6 +261,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -359,15 +363,27 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_feature_unsupported](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_cmek_feature_unsupported)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_feature_unsupported"
+
+
 
 This stored settings document currently cannot be read or replaced. Contact support, or, if you no longer need these settings, delete the group's settings or clear the default.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [rbac_group_managed_settings_not_found](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings#beta_rbac_group_managed_settings_not_found)HTTP status 404
+
+
+HTTP status 404error_code: "rbac_group_managed_settings_not_found"
+
+
 
 This RBAC Group has no Claude Code managed settings.
 

@@ -2,7 +2,7 @@
 title: "Vision - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/vision"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:07Z"
+fetched_at: "2026-12-06T06:31:27Z"
 tags: ["api"]
 ---
 
@@ -39,7 +39,7 @@ This guide describes how to send images to Claude, the limits and costs that app
 Use Claude’s vision capabilities through:
 
 - [claude.ai](https://claude.ai/). Upload an image like you would a file, or drag and drop an image directly into the chat window.
-- [Playground](../Other/platform-claude-com-playground.md) in the Claude Console. Add images directly to any **User** message block.
+- [Playground](../Other/playground.md) in the Claude Console. Add images directly to any **User** message block.
 - API request. See the following examples.
 
 On the API, provide images to Claude as `image` content blocks using one of three source types:
@@ -458,14 +458,17 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+
+Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
+
+- Managed Agents
+
+Base64 sources only.
 
 Models  
 - All models
-
-Note  
-Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
 
 Amazon Bedrock (bedrock-runtime)
 

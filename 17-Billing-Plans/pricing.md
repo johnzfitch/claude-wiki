@@ -2,8 +2,8 @@
 title: "Plans & pricing | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-05T06:21:30Z"
-last_modified: "Sat, 05 Dec 2026 06:12:13 GMT"
+fetched_at: "2026-12-06T06:34:22Z"
+last_modified: "Sun, 06 Dec 2026 06:19:55 GMT"
 tags: ["billing"]
 ---
 
@@ -373,7 +373,7 @@ Prompts \> 100K tokens
 
 \$2.50 / MTok
 
-For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Other/manage-claude-data-residency.md).
+For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Guides/build-with-claude-data-residency.md).
 
 Get up to 2.5x faster speeds with fast mode for Opus 5.5 and Fable 5.2 at 2x standard pricing. [Learn more](about-claude-pricing.md#fast-mode-pricing).
 

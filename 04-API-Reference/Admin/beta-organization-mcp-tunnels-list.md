@@ -2,7 +2,7 @@
 title: "List Tunnels - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:36:11Z"
+fetched_at: "2026-12-06T06:29:58Z"
 tags: ["api"]
 ---
 
@@ -291,6 +291,10 @@ string
 
 
 
+"google-managed-data-controls-2026-09-01"
+
+
+
 "user-profiles-billing-2026-10-01"
 
 
@@ -474,7 +478,7 @@ Response 200
       "display_name": "Production",
       "domain": "a1b2c3d4.tunnel.anthropic.com",
       "type": "tunnel",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
@@ -501,7 +505,7 @@ Response 200
       "display_name": "Production",
       "domain": "a1b2c3d4.tunnel.anthropic.com",
       "type": "tunnel",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="

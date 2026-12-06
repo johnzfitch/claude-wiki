@@ -2,7 +2,7 @@
 title: "Tool search tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:35:12Z"
+fetched_at: "2026-12-06T06:30:47Z"
 tags: ["api", "mcp", "prompting", "search"]
 ---
 
@@ -82,7 +82,7 @@ Both tool search variants are available on the following models:
 
 Claude Opus 4.1 and earlier models don’t support the tool search tool.
 
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is deprecated on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
 
 ## How tool search works
 
@@ -576,8 +576,10 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Models  
 - All models

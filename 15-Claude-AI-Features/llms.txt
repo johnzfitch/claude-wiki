@@ -459,8 +459,6 @@ Path: 15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-lab
 
 # Block files and email from Claude by sensitivity label
 
-Updated in the last 15 minutes
-
 
 Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block in Claude. Claude then doesn't work with content that has those labels in the Microsoft 365 connector and in Claude for Excel, PowerPoint, Word, and Outlook.
 
@@ -3364,6 +3362,8 @@ Path: 15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md
 
 # Claude Cowork and chat are one Claude
 
+Updated today
+
 
 We’re introducing a new way to use both Claude Cowork and chat that removes the distinction between the two products: in the new experience, these are merged into a single conversation, so you don’t need to decide which option better suits your task before getting started. Ask Claude for what you need, and it can decide which tool to use. Claude can answer a quick question, and it can also take on more complex work, like research, reports, spreadsheets, and presentations, and hand it back as finished files you can edit.
 
@@ -3415,7 +3415,7 @@ Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Sla
 
 - **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](let-claude-use-your-computer-in-cowork-claude-help-center.md)**.
 
-Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open. By default, Claude asks before permanently deleting files, but that protection doesn't cover computer use.
+Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open. By default, Claude asks before permanently deleting files in folders you've connected. That protection doesn't cover computer use or the files a task keeps for itself, in the cloud or on your computer.
 
 *Try: "Organize my Downloads folder by file type and date."*
 
@@ -22810,7 +22810,7 @@ For developers interested in building AI solutions that demand frontier intellig
 
 Claude Fable 5.1 is priced at \$10 per million input tokens and \$50 per million output tokens. Cache reads now cost \$0.25 per million tokens, 75% less than Fable 5, which reduces the cost of typical workloads by an estimated 25% and highly agentic workloads by up to approximately 45%. To learn more, check out our pricing page. To get started, use claude-fable-5-1 via the Claude API.
 
-For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Other/manage-claude-data-residency.md).
+For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Guides/build-with-claude-data-residency.md).
 
 ### Use cases
 
@@ -23125,7 +23125,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#97e2e4f2e5e4f6f1f2e3eed7f6f9e3ffe5f8e7fef4b9f4f8fa)** to report any safety issues or unexpected behaviors.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#493c3a2c3b3a282f2c3d300928273d213b2639202a672a2624)** to report any safety issues or unexpected behaviors.
 
 - **[Contact Support](how-to-get-support.md)** for technical issues or account problems.
 
@@ -31094,7 +31094,7 @@ Users should not rely on Claude as a singular source of truth and should careful
 
 When working with web search results, users should review Claude's cited sources. Original websites may contain important context or details not included in Claude's synthesis. Additionally, the quality of Claude's responses depends on the underlying sources it references, so checking original content helps you identify any information that might be misinterpreted without the full context.
 
-You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#aec8cbcbcacccfcdc5eecfc0dac6dcc1dec7cd80cdc1c3) with your thoughts or suggestions.
+You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#eb8d8e8e8f898a8880ab8a859f8399849b8288c5888486) with your thoughts or suggestions.
 
 To learn more about how Anthropic’s technology works and our research on developing safer, steerable, and more reliable models, we recommend visiting: [https://www.anthropic.com/research](../19-Reference/anthropic-com-research.md)
 
@@ -44213,8 +44213,6 @@ Path: 15-Claude-AI-Features/enable-and-use-web-search.md
 
 # Enable and use web search
 
-Updated today
-
 
 You can have Claude search the internet to provide you with up-to-date information and insights when using the following models:
 
@@ -45496,6 +45494,8 @@ Path: 15-Claude-AI-Features/get-started-with-cowork.md
 
 # Get started with Claude Cowork
 
+Updated today
+
 
 This article explains how to use **[Claude Cowork](product-cowork.md)**, which brings Claude Code's agentic capabilities to knowledge work beyond coding.
 
@@ -45625,7 +45625,7 @@ When Claude is working on a task in Cowork:
 
 - **Parallel work:** For complex tasks, Claude may coordinate multiple sub-agents working simultaneously.
 
-- **Deletion protection:** When using Cowork, Claude requires your explicit permission before permanently deleting any files. You will see a permission prompt and will need to select "Allow" before Claude is allowed to perform deletion tasks.
+- **Deletion protection:** By default, Claude asks for your permission before permanently deleting files in folders you've connected from your computer. You'll see a permission prompt and must select "Allow." Claude doesn't ask before deleting the files a task keeps for itself, in the cloud or on your computer.
 
 Tasks can run for extended periods depending on complexity. You can monitor progress or step away and return when Claude finishes.
 
@@ -46779,12 +46779,10 @@ If the first answer is off, you do not need to rephrase the whole request. Simpl
 
 ## Change the model, effort, and thinking settings | Claude Help Center
 
-Source: https://support.claude.com/en/articles/8664678-how-can-i-change-the-model-version-that-i-m-chatting-with
+Source: https://support.claude.com/en/articles/10574485-using-extended-thinking
 Path: 15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md
 
 # Change the model, effort, and thinking settings
-
-Updated today
 
 
 The model menu next to the send button controls three settings: which Claude model you're chatting with, how much effort it puts into each response, and whether it uses thinking. This article explains how to change each one and when to use them.
@@ -46915,8 +46913,6 @@ Source: https://support.claude.com/en/articles/8230524-how-can-i-delete-or-renam
 Path: 15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md
 
 # Delete or rename a conversation
-
-Updated today
 
 
 *This article is about our consumer products (e.g. Claude Free, Claude Pro). For our commercial products (e.g. Claude for Work, Claude API), see **[here](https://privacy.claude.com/en/articles/11117329-how-can-i-delete-or-rename-a-conversation)**.*
@@ -47589,8 +47585,6 @@ Path: 15-Claude-AI-Features/how-to-get-support.md
 
 # How to get support
 
-Updated today
-
 
 This guide explains how to get support for your Claude or Console account. Different support options are available depending on your plan. Support is provided in writing through the support messenger and email. We don't offer phone support.
 
@@ -48227,8 +48221,6 @@ Path: 15-Claude-AI-Features/install-an-artifact-as-an-app.md
 
 # Install an artifact as an app
 
-Updated today
-
 
 You can install an artifact that Claude makes for you as an app on your Mac, Windows, or Linux computer. It gets its own window and icon, opens like any other app, and can even interact with the operating system the way any other app might. It enables users to build and share custom apps. This article explains how to build, install, open, and uninstall apps, and how their permissions work.
 
@@ -48778,8 +48770,6 @@ Source: https://support.claude.com/en/articles/14128542
 Path: 15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md
 
 # Let Claude use your computer in Cowork
-
-Updated today
 
 
 Claude can now use your computer to complete tasks in Claude Cowork and Claude Code (refer to our **[Claude Code Docs](../16-Mobile-Desktop/desktop.md#let-claude-use-your-computer)** for more information about this). When computer use is enabled and Claude doesn't have a connector or tool for what you need, it may navigate to your screen directly—clicking, typing, and opening apps just like you would. It can work in your browser, open files, and use your apps automatically, with no setup required other than enablement.
@@ -49332,8 +49322,6 @@ Path: 15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md
 
 # Move from standalone Claude Design to Claude
 
-Updated today
-
 
 Claude Design now lives in Claude. The standalone Claude Design site (claude.ai/design) will close on December 14, 2026, and you can still access it until that date. This article explains what's changing and when, how to move your design systems today, and what happens to your projects.
 
@@ -49561,19 +49549,19 @@ August 24, 2026
 
 To help you identify legitimate marketing communications from Anthropic, all our marketing emails are sent from addresses ending in anthropic.com or claude.com. Below are the official email addresses we use for marketing communications:
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a5d1c0c4c8e5c0c8c4ccc98bc4cbd1cdd7cad5ccc68bc6cac8)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#512534303c11343c30383d7f303f2539233e2138327f323e3c)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5130213811343c30383d7f303f2539233e2138327f323e3c)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#6100110821040c00080d4f000f1509130e1108024f020e0c)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9ef0f1eaf7fdfbdefbf3fff7f2b0fff0eaf6ecf1eef7fdb0fdf1f3)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#670908130e040227020a060e0b490609130f1508170e044904080a)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e4858a908c968b948d87c990818589a489858d88ca858a908c968b948d87ca878b89)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#93f2fde7fbe1fce3faf0bee7f6f2fed3fef2faffbdf2fde7fbe1fce3faf0bdf0fcfe)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#cab9aba6afb98aa7aba3a6e4aba4bea2b8a5baa3a9e4a9a5a7)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fa899b969f89ba979b9396d49b948e9288958a9399d4999597)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9cf2f3b1eef9ecf0e5dcf9f1fdf5f0b2fff0fde9f8f9b2fff3f1)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d8b6b7f5aabda8b4a198bdb5b9b1b4f6bbb4b9adbcbdf6bbb7b5)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a0cecf8dd2c5d0ccd9e0d2c5d3c5c1d2c3c88ec1ced4c8d2cfd0c9c38ec3cfcd)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#cca2a3e1bea9bca0b58cbea9bfa9adbeafa4e2ada2b8a4bea3bca5afe2afa3a1)
 
 Please note that these addresses are outbound only with unmonitored inboxes.
 
@@ -50151,7 +50139,7 @@ Case study
 
 ## Claude Code by Anthropic | AI coding agent and assistant
 
-Source: https://www.claude.com/product/claude-code
+Source: https://www.anthropic.com/product/claude-code
 Path: 15-Claude-AI-Features/product-claude-code.md
 
 # Claude Code
@@ -50397,13 +50385,13 @@ Per seat / month if billed annually. For teams of 2 to 150.
 
 ### Enterprise
 
-Everything in Team, plus Claude Security, usage and ROI analytics, role-based access, spend limits, and custom data controls. [Learn more](product-claude-code-enterprise.md)
+Everything in Team, plus Claude Security, usage and ROI analytics, role-based access, spend limits, and custom data controls. [Learn more](https://www.anthropic.com/product/claude-code/enterprise)
 
 [Get Enterprise plan (opens in new tab)](https://claude.ai/create/enterprise)
 
 ### Available on Team and Enterprise
 
-[See all features and pricing](../17-Billing-Plans/pricing.md#team-&-enterprise)
+[See all features and pricing](https://www.anthropic.com/pricing#team-&-enterprise)
 
 - Code Review
 - Claude Code on web and mobile
@@ -50443,7 +50431,7 @@ Claude Code builds the plan, asks clarifying questions, and handles work that ru
 
 Get Claude Code
 
-- [Desktop](https://www.claude.com/download?from=claude_code)
+- [Desktop](https://www.anthropic.com/download?from=claude_code)
 - [VS Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
 - [JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)
 - [On the web](https://claude.ai/code)
@@ -50560,11 +50548,11 @@ Native extensions for VS Code (+ Cursor, Devin Desktop) and JetBrains IDEs.
 
 Quick access from browser, mobile app, or Claude on desktop. Great for parallel work or on-the-go coding.
 
-[Open in browser (opens in new tab)](https://claude.ai/code)[Download app](https://www.claude.com/download?from=claude_code)
+[Open in browser (opens in new tab)](https://claude.ai/code)[Download app](https://www.anthropic.com/download?from=claude_code)
 
 ## Kick off coding tasks in Slack
 
-[Add to Slack (opens in new tab)](https://slack.com/oauth/v2/authorize?client_id=1601185624273.8899143856786&scope=app_mentions:read,assistant:write,channels:history,channels:read,chat:write,files:read,files:write,groups:history,groups:read,im:history,im:read,im:write,mpim:history,reactions:write,users:read,users:read.email,commands,search:read.public&user_scope=bookmarks:read,channels:history,channels:read,chat:write,emoji:read,files:read,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,mpim:history,mpim:read,mpim:write,mpim:write.topic,pins:read,reactions:read,reactions:write,remote_files:read,team:read,users:read,users:read.email,search:read.public,search:read.private,search:read.im,search:read.mpim,search:read.files,search:read.users,canvases:read,canvases:write)[Learn more](product-tag.md)
+[Add to Slack (opens in new tab)](https://slack.com/oauth/v2/authorize?client_id=1601185624273.8899143856786&scope=app_mentions:read,assistant:write,channels:history,channels:read,chat:write,files:read,files:write,groups:history,groups:read,im:history,im:read,im:write,mpim:history,reactions:write,users:read,users:read.email,commands,search:read.public&user_scope=bookmarks:read,channels:history,channels:read,chat:write,emoji:read,files:read,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,mpim:history,mpim:read,mpim:write,mpim:write.topic,pins:read,reactions:read,reactions:write,remote_files:read,team:read,users:read,users:read.email,search:read.public,search:read.private,search:read.im,search:read.mpim,search:read.files,search:read.users,canvases:read,canvases:write)[Learn more](https://www.anthropic.com/claude-for-slack)
 
 ## What developers are saying
 
@@ -50574,7 +50562,7 @@ Quick access from browser, mobile app, or Claude on desktop. Great for parallel 
 
   Anton Biryukov, Staff Software Engineer
 
-  [Read story](../18-Industry-UseCases/ramp.md)
+  [Read story](https://www.anthropic.com/customers/ramp)
 
 - 
 
@@ -50704,7 +50692,7 @@ Use Claude Code where you work
 
 Get Claude Code
 
-- [Desktop](https://www.claude.com/download?from=claude_code)
+- [Desktop](https://www.anthropic.com/download?from=claude_code)
 - [VS Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
 - [JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)
 - [On the web](https://claude.ai/code)
@@ -54037,7 +54025,7 @@ Yes. Sales-assisted Claude Enterprise plans include invoice billing. Self-serve 
 
 ### Where do I get an API key for Claude Platform and how does billing work?
 
-Create an API key in the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md). For production workloads, you can use [Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales](https://claude.com/contact-sales) to set this up.
+Create an API key in the [Claude Console](../04-API-Reference/Other/playground.md). For production workloads, you can use [Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales](https://claude.com/contact-sales) to set this up.
 
 [Prev](#)
 
@@ -54589,7 +54577,7 @@ Company
 
 ## Claude | The AI assistant for work
 
-Source: https://www.claude.com/product/overview
+Source: https://www.anthropic.com/claude
 Path: 15-Claude-AI-Features/product-overview.md
 
 # Give Claude more
@@ -57890,7 +57878,7 @@ Click "Request a review" on the affected organization to ask our Safeguards team
 
 As part of our safety process, we warn users if we believe their prompts are violating our **[Usage Policy](https://www.anthropic.com/legal/aup)**. For API customers, these warnings are linked to ongoing thresholds of violative behavior across their entire API account.
 
-If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#562325332425373033222f163738223e2439263f357835393b)** with the details of your situation and your account information.
+If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#add8dec8dfdecccbc8d9d4edccc3d9c5dfc2ddc4ce83cec2c0)** with the details of your situation and your account information.
 
 ---
 
@@ -57900,8 +57888,6 @@ Source: https://support.claude.com/en/articles/13854387-schedule-recurring-tasks
 Path: 15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md
 
 # Schedule recurring tasks in Claude Cowork
-
-Updated today
 
 
 Scheduled tasks allow you to delegate work to Claude Cowork by creating tasks that run automatically on a recurring basis, or on demand. Instead of starting each task from scratch, you describe it once and Claude handles it on your schedule—delivering finished outputs like reports, briefings, and summaries every time.
@@ -58030,8 +58016,6 @@ Source: https://support.claude.com/en/articles/15672559-see-your-monthly-recap
 Path: 15-Claude-AI-Features/see-your-monthly-recap.md
 
 # See your monthly recap
-
-Updated today
 
 
 Your monthly recap shows you how you’ve been using Claude—the topics you spent time on, when you tend to reach for it, and where you might try something new. It’s designed to reflect your patterns back without judgment so you can decide what, if anything, you’d like to change.
@@ -58698,6 +58682,8 @@ Path: 15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains
 
 # Set up multiple identity providers and split domains
 
+November 5, 2026
+
 
 If your parent organization is enrolled in centralized management, you can connect more than one identity provider and route one domain through several of them. This article explains when to use each option, how to set them up, and what happens when you remove an identity provider.
 
@@ -59204,7 +59190,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fc9293d18e998c9085d19f909d899899bc919d9590d29d9288948e938c959fd29f9391)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7d1312500f180d1104501e111c0819183d101c1411531c1309150f120d141e531e1210)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser with the address the invitation was sent to.
 
@@ -59937,7 +59923,7 @@ Scammers regularly attempt to carry out fraudulent investment schemes falsely cl
 
 Before investing in any opportunity claiming to offer Anthropic stock, we strongly encourage individuals to verify the legitimacy of the offering through official regulatory databases and to seek independent legal and financial advice.
 
-If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e988879d819b8699808ac48c989c809d90c488858c9b9d9aa988879d819b8699808ac78a8684)**. This inbox is only monitored for emails related to stock inquiries.
+If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f79699839f8598879e94da9286829e838eda969b92858384b79699839f8598879e94d994989a)**. This inbox is only monitored for emails related to stock inquiries.
 
 If you believe you have been targeted by a stock scam:
 
@@ -60047,8 +60033,6 @@ Source: https://support.claude.com/en/articles/8241126-upload-files-to-claude
 Path: 15-Claude-AI-Features/upload-files-to-claude.md
 
 # Upload files to Claude
-
-Updated today
 
 
 This article explains how to upload documents and images to Claude, including supported file types, size limits, and how to get started.
@@ -62093,7 +62077,7 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 Claude asks for permission before accessing financial sites.
 
-It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#c3b6b0a6b1b0a2a5a6b7ba83a2adb7abb1acb3aaa0eda0acae).
+It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#2e5b5d4b5c5d4f484b5a576e4f405a465c415e474d004d4143).
 
 ------------------------------------------------------------------------
 
@@ -62284,6 +62268,8 @@ Path: 15-Claude-AI-Features/use-cowork-safely.md
 
 # Use Claude Cowork safely
 
+Updated today
+
 
 Cowork sessions run in the cloud on Anthropic's servers, and Claude reaches your files, browser, and apps through the Claude Desktop app. These capabilities come with risks worth understanding. This article covers what we've built to keep you safe, what you should watch for, and how to protect yourself when using Cowork.
 
@@ -62355,7 +62341,7 @@ We've implemented multiple layers of protection:
 
 - **Action screening in auto mode:** In "Automatically approve" mode, Claude reviews each action for safety before it runs and blocks anything it determines to be unsafe. Connector tools you've set to "Always allow" aren't screened, unless the connector marks the tool as destructive. If an action is blocked, Claude looks for a safer approach or asks you directly. Learn more in **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_e1353133dd)**.
 
-- **Deletion protection:** Cowork requires your explicit permission before permanently deleting any files. You'll see a permission prompt and must select "Allow" before Claude can perform deletion tasks.
+- **Deletion protection:** By default, Claude asks for your permission before permanently deleting files in folders you've connected from your computer. You'll see a permission prompt and must select "Allow." Claude doesn't ask before deleting the files a task keeps for itself, in the cloud or on your computer.
 
 - **Computer use safeguards:** When Claude uses your computer, it asks for your permission before accessing each application. For full details, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
 
@@ -62391,7 +62377,7 @@ Scheduled tasks run on their own even when your computer is off. Review past run
 
 **4. Match your oversight to the stakes**
 
-Cowork can work through the steps of a task without pausing for your approval, which keeps well-defined work moving. In "Automatically approve" mode, Claude still reviews actions for safety before they run, except connector tools you've set to "Always allow"; in "Skip all approvals," nothing checks its actions. Either way, if Claude reads malicious content mid-task (a prompt injection), it could act on those instructions before you notice. By default, Claude asks before permanently deleting files, but that protection doesn't cover computer use.
+Cowork can work through the steps of a task without pausing for your approval, which keeps well-defined work moving. In "Automatically approve" mode, Claude still reviews actions for safety before they run, except connector tools you've set to "Always allow"; in "Skip all approvals," nothing checks its actions. Either way, if Claude reads malicious content mid-task (a prompt injection), it could act on those instructions before you notice. By default, Claude asks before permanently deleting files in folders you've connected, but that protection doesn't cover computer use.
 
 Switch to "Manually approve" when:
 
@@ -62449,7 +62435,7 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#512422342322303734252811303f2539233e2138327f323e3c) or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#106563756263717675646950717e6478627f6079733e737f7d) or use the in-app feedback button. Your reports help us improve our defenses.
 
 ------------------------------------------------------------------------
 
@@ -62614,8 +62600,6 @@ Source: https://support.claude.com/en/articles/18185620-use-personal-finance-wit
 Path: 15-Claude-AI-Features/use-personal-finance-with-claude.md
 
 # Use Personal Finance in Claude
-
-Updated today
 
 
 Personal Finance lets you link your bank, credit card, loan, and investment accounts to Claude, so you can see your balances and spending on one page and ask Claude questions about your own money. This article shows you how to set up Personal Finance, link and unlink banks, and see what Claude can access.
@@ -63266,8 +63250,6 @@ Source: https://support.claude.com/en/articles/11101966-use-voice-mode
 Path: 15-Claude-AI-Features/use-voice-mode.md
 
 # Use voice mode
-
-Updated today
 
 
 Voice mode allows you to have complete spoken conversations with Claude. Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.
@@ -64271,8 +64253,6 @@ Source: https://support.claude.com/en/articles/11817273-using-claude-s-chat-sear
 Path: 15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md
 
 # Use Claude’s chat search and memory to build on previous context
-
-Updated today
 
 
 You can prompt Claude to search through your previous conversations to find and reference relevant information in new chats. Claude can also remember context from your chats and carry it into new conversations and Cowork tasks. This article explains how chat search and memory work, what Claude does and doesn't remember, how to review and edit what's saved, and how to turn these features on or off.
@@ -66588,7 +66568,7 @@ Please complete the following application form with details about your team and 
 
 3.  **Please note that given the substantial number of applications we receive (sometimes thousands in a single week), we regret that we cannot provide individual responses to unapproved submissions.** In addition, we reserve the right to reject submissions for any reason and will not be able to provide explanations for each individual applicant. However, we appreciate the time and effort put into each submission and will carefully review all entries. Thank you for your understanding.
 
-If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d7a5b2a4b2b6a5b4bfb2a5b6b4b4b2a4a497b6b9a3bfa5b8a7beb4f9b4b8ba). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
+If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#413324322420332229243320222224323201202f3529332e3128226f222e2c). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
 
 ------------------------------------------------------------------------
 

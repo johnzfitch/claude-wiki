@@ -2,8 +2,8 @@
 title: "Manage multiple agents with agent view - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-view"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-05T06:19:28Z"
-last_modified: "Sat, 05 Dec 2026 04:49:05 GMT"
+fetched_at: "2026-12-06T06:31:00Z"
+last_modified: "Sun, 06 Dec 2026 00:53:40 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -296,7 +296,7 @@ To switch sessions without leaving the terminal, press `←` on an empty prompt 
 - Press `Esc` to undo the switch and return to the conversation. If you see `Still starting`, press `Esc` again in a moment.
 - Press `Ctrl+C` twice to exit to your shell.
 
-If a tool is running when you press `←`, Claude Code waits up to about ten seconds for it to finish, then moves the session, and Claude continues the response there. Press `←` again to move the session right away. Claude Code waits longer while a [foreground subagent](sub-agents.md#run-subagents-in-foreground-or-background) is running or a permission prompt needs your answer. If you press `←` right after you empty the prompt or move through prompt history, press it again to confirm. If you see `Backgrounding cancelled`, do what the message says, then press `←` again. Some work stops when the session moves:
+If a tool is running when you press `←`, Claude Code waits up to about ten seconds for it to finish, then moves the session, and Claude continues the response there. Press `←` again to move the session right away. Claude Code waits longer while a [foreground subagent](sub-agents.md#run-subagents-in-foreground-or-background) is running or a permission prompt needs your answer. If you see `Backgrounding cancelled`, do what the message says, then press `←` again. Some work stops when the session moves:
 
 - **A shell command Claude is running in the foreground**: it stops, and Claude may run it again in the background session. To keep it running, press `Ctrl+B` to [turn it into a background command](../02-Claude-Code-CLI/interactive-mode.md#background-bash-commands) while Claude Code is still waiting.
 - **Foreground subagents**: they restart from the beginning if you press `←` again while they’re running.

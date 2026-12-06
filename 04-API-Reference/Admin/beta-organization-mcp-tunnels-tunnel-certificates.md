@@ -2,7 +2,7 @@
 title: "Tunnel Certificates - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:36:12Z"
+fetched_at: "2026-12-06T06:29:58Z"
 tags: ["api"]
 ---
 

@@ -2,7 +2,7 @@
 title: "PDF support - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:32Z"
+fetched_at: "2026-12-06T06:30:29Z"
 tags: ["api"]
 ---
 
@@ -537,8 +537,9 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+- Managed Agents
 
 Models  
 - All models

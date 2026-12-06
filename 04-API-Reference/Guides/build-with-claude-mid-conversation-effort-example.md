@@ -2,7 +2,7 @@
 title: "Build an orchestration mode - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:31Z"
+fetched_at: "2026-12-06T06:30:28Z"
 tags: ["agents", "api", "subagents"]
 ---
 
@@ -280,9 +280,11 @@ else:
 def run_bash(command: str) -> tuple[str, bool]:
     """Run a shell command and return (output, is_error). No sandbox: example code only."""
     print(f"[bash] {command}", file=sys.stderr)
+    # Unset the API credentials and skip ~/.bashrc, which could export them again.
+    without_keys = ["env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN"]
     try:
         proc = subprocess.run(
-            ["bash", "-c", command],
+            [*without_keys, "bash", "--norc", "-c", command],
             cwd=WORK_DIR,
             capture_output=True,
             text=True,

@@ -2,7 +2,7 @@
 title: "Build in Console - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/onboarding"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:45Z"
+fetched_at: "2026-12-06T06:30:44Z"
 tags: ["agents", "api", "testing"]
 ---
 
@@ -40,11 +40,11 @@ Beta
 [Data handling](#feature-data-handling)  
 ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
-The [Claude Console](https://platform.claude.com/workspaces/default/agent-quickstart) provides a visual interface for creating and configuring agents. It lets you iterate on configuration interactively before writing code.
+The [Claude Console](https://platform.claude.com/workspaces/default/agents/create) provides a visual interface for creating and configuring agents. It lets you iterate on configuration interactively before writing code.
 
 ## How to build an agent
 
-The [visual interface](https://platform.claude.com/workspaces/default/agent-quickstart) in the Claude Console walks you through each field of an agent definition:
+The [visual interface](https://platform.claude.com/workspaces/default/agents/create) in the Claude Console walks you through each field of an agent definition:
 
 - **Model and system prompt:** Pick a model and write the system prompt in a full-width editor.
 - **MCP servers:** Add remote MCP servers by URL and authenticate your agent to take action on your behalf.
@@ -148,7 +148,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

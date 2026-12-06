@@ -2,7 +2,7 @@
 title: "Claude Code champion kit | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14555399-claude-code-champion-kit"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-05T06:20:43Z"
+fetched_at: "2026-12-06T06:32:50Z"
 tags: ["claude-code"]
 ---
 

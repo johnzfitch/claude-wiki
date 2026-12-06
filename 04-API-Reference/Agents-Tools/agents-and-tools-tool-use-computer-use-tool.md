@@ -2,7 +2,7 @@
 title: "Computer use tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:34:09Z"
+fetched_at: "2026-12-06T06:30:43Z"
 tags: ["api", "security"]
 ---
 
@@ -175,7 +175,7 @@ Your application runs each call in order in your own environment, returns one `t
     ### Run the calls in order and return results
 
     - Iterate over every `tool_use` block in the response, in order. For each one, dispatch on the member `name` together with `toolset_name`, and perform that action with the block’s `input` on your container or virtual machine.
-    - Continue the conversation with a new `user` message that contains one `tool_result` block for each `tool_use` block, matched by `tool_use_id` and each echoing `"toolset_name": "computer"`. Return an image for `screenshot` and `zoom`; a short text such as `OK` is enough for the other actions.
+    - Continue the conversation with a new `user` message that contains one `tool_result` block for each `tool_use` block, matched by `tool_use_id`. Echo each block’s `toolset_name` on its result. Return an image for `screenshot` and `zoom`. For the other actions, text is enough.
     - If an action fails, return `is_error: true` for that block and answer the rest of the batch as described in [Batch actions](#batch-actions).
 
 4.  4
@@ -734,7 +734,7 @@ Use the same shape for coordinates outside the display bounds and for actions th
 
 ### Size screenshots to fit image limits
 
-Screenshots and zoom images that you return to the computer use toolset must already fit within your model’s [image size limits](../Guides/build-with-claude-vision.md#evaluate-image-size): the toolset takes no display dimensions and the API doesn’t downscale for you, so an oversized `tool_result` image is rejected with a validation error. Because Claude returns coordinates in the pixel space of the image it receives, keep the scale factor you used so you can map those coordinates back to your screen.
+Screenshots and zoom images that you return to the computer use toolset must already fit within your model’s [image size limits](../Guides/build-with-claude-vision.md#evaluate-image-size). The toolset takes no display dimensions, and the API doesn’t downscale images for you: it rejects an oversized `tool_result` image with a validation error. Claude returns coordinates in the pixel space of the full-display screenshots it receives. Keep the scale factor you used so that you can map those coordinates back to your screen.
 
 
 
@@ -946,6 +946,7 @@ To upgrade, make the following changes together:
 7.  **Support `repeat` on `key`.** The `key` member accepts an optional `repeat` count from 1 to 100. A handler that ignores unrecognized fields would press the key once, so make your `key` handler honor `repeat`.
 8.  **Resize screenshots yourself.** The toolset rejects a screenshot or zoom image that exceeds the model’s image limits instead of downscaling it. Resize before returning the image and keep scaling coordinates as described in [Size screenshots to fit image limits](#handle-coordinate-scaling-for-higher-resolutions).
 9.  **Remove unsupported options.** Move any `defer_loading` from the entry into `configs`, with the same value on every enabled member. The other options not supported on toolset entries are listed under [Client toolsets](agents-and-tools-tool-use-tool-reference.md#client-toolsets).
+10. **Replace the fine-grained tool streaming header.** A request that sends the `fine-grained-tool-streaming-2025-05-14` beta header with the toolset returns a 400 error. Replace the header with `eager_input_streaming: true` on each user-defined tool that needs fine-grained streaming. Without the field, fine-grained streaming turns off with no error. See [Fine-grained tool streaming](agents-and-tools-tool-use-fine-grained-tool-streaming.md).
 
 This is the `tools` entry before the change, sent with the `anthropic-beta: computer-use-2025-11-24` header:
 
@@ -1010,7 +1011,7 @@ Two earlier versions of the computer use tool are available in beta. Each requir
 
 Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4 are retired on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview).
 
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is deprecated on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
 
 On Amazon Bedrock, Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 also accept the `computer_20251124` tool with the `computer-use-2025-11-24` beta header. With Amazon Bedrock’s InvokeModel API, send `computer-use-2025-11-24` in the `anthropic_beta` array of the request body instead of in a header. For that API, see [Claude on Amazon Bedrock (`bedrock-runtime`)](../Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md).
 
@@ -1119,11 +1120,6 @@ Models
   Beta
   requires
   computer-use-2025-11-24
-- 
-  Claude Sonnet 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
 - Claude Haiku 5.5
 - 
   Claude Haiku 4.5
@@ -1133,8 +1129,10 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Models  
 - Claude Fable 5.1, Fable 5
@@ -1160,10 +1158,10 @@ API
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2
+- Claude Mythos 5.2, Mythos 5.1
 - Claude Opus 5.5, Opus 5, Opus 4.8
 - 
-  Claude Opus 4.6, Opus 4.5
+  Claude Opus 4.7, Opus 4.6, Opus 4.5
   Beta
   requires
   computer-use-2025-11-24
@@ -1173,11 +1171,6 @@ Models
   Beta
   requires
   computer-use-2025-11-24
-- 
-  Claude Sonnet 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
 - Claude Haiku 5.5
 - 
   Claude Haiku 4.5
@@ -1206,11 +1199,6 @@ Models
   Beta
   requires
   computer-use-2025-11-24
-- 
-  Claude Sonnet 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
 - Claude Haiku 5.5
 - 
   Claude Haiku 4.5
@@ -1240,11 +1228,6 @@ Models
   Beta
   requires
   computer-use-2025-11-24
-- 
-  Claude Sonnet 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
 - Claude Haiku 5.5
 - 
   Claude Haiku 4.5
@@ -1272,11 +1255,6 @@ Models
   Beta
   requires
   computer-use-2025-11-24
-- 
-  Claude Sonnet 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
 - Claude Haiku 5.5
 - 
   Claude Haiku 4.5
@@ -1319,11 +1297,6 @@ Models
   Beta
   requires
   computer-use-2025-11-24
-- 
-  Claude Sonnet 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
 - Claude Haiku 5.5
 - 
   Claude Haiku 4.5

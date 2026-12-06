@@ -2,7 +2,7 @@
 title: "MCP connector - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/mcp-connector"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:44Z"
+fetched_at: "2026-12-06T06:30:44Z"
 tags: ["agents", "api", "authentication", "mcp"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -45,6 +46,8 @@ MCP configuration is split across two steps:
 2.  **Session creation** supplies authentication for those servers by referencing a preregistered vault (see [Authenticate with vaults](managed-agents-vaults.md)).
 
 This separation keeps secrets out of reusable agent definitions while letting each session authenticate with its own credentials.
+
+On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents for Amazon Bedrock](managed-agents-amazon-bedrock.md).
 
 ## Declare MCP servers on the agent
 
@@ -69,6 +72,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -139,6 +144,26 @@ By default, all tools that the MCP server exposes are enabled. To enable only sp
 
 
 
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```python
+tools = [
+  {
+    mcp_toolset = {
+      mcp_server_name = "github"
+      default_config  = { enabled = false }
+      configs = [
+        { name = "get_issue", enabled = true },
+        { name = "list_issues", enabled = true },
+        { name = "add_issue_comment", enabled = true },
+      ]
+    }
+  },
+]
+```
+
+
+
 This pattern is useful when a server exposes many tools but the agent only needs a few, or when you want tools added by the server operator to stay off until you review them.
 
 To disable specific tools while keeping the rest enabled, omit `default_config` and set `enabled: false` on individual entries:
@@ -149,6 +174,23 @@ To disable specific tools while keeping the rest enabled, omit `default_config` 
   "mcp_server_name": "github",
   "configs": [{ "name": "delete_repository", "enabled": false }]
 }
+```
+
+
+
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```python
+tools = [
+  {
+    mcp_toolset = {
+      mcp_server_name = "github"
+      configs = [
+        { name = "delete_repository", enabled = false },
+      ]
+    }
+  },
+]
 ```
 
 

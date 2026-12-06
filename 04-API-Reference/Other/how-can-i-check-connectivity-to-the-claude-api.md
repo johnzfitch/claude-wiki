@@ -2,7 +2,7 @@
 title: "How can I check connectivity to the Claude API? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13403291-how-can-i-check-connectivity-to-the-claude-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-05T06:20:22Z"
+fetched_at: "2026-12-06T06:32:01Z"
 tags: ["api"]
 ---
 
@@ -13,7 +13,7 @@ March 16, 2026
 
 You can programmatically verify your connection to the Claude API by following these steps:
 
-1.  **Create an API key:** You'll need a valid API key to make requests to the API. Log in to your [Claude Console account](platform-claude-com-playground.md) to [create an API key](platform-claude-com-playground.md).
+1.  **Create an API key:** You'll need a valid API key to make requests to the API. Log in to your [Claude Console account](platform-claude-com-playground.md) to [create an API key](playground.md).
 
 2.  **Make a test request:** Use your API key to make a test request to the API. You can refer to our [Getting started documentation](../Endpoints/overview.md#examples) for an example.
 

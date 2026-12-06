@@ -2,7 +2,7 @@
 title: "Agent identity and credentials - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:23Z"
+fetched_at: "2026-12-06T06:32:20Z"
 tags: ["agents", "api"]
 ---
 

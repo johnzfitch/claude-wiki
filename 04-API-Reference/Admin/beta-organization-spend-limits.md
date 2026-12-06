@@ -2,7 +2,7 @@
 title: "Spend Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/spend_limits"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:36:16Z"
+fetched_at: "2026-12-06T06:31:52Z"
 tags: ["api"]
 ---
 
@@ -318,7 +318,7 @@ id: string
 
 
 
-"spend_limits_admin_api_writes_not_enabled"⁠HTTP status 403
+HTTP status 403error_code: "spend_limits_admin_api_writes_not_enabled"
 
 
 

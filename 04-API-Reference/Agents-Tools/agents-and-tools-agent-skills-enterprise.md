@@ -2,7 +2,7 @@
 title: "Skills for enterprise - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-28T06:35:35Z"
+fetched_at: "2026-12-06T06:30:15Z"
 tags: ["api", "enterprise", "security", "skills"]
 ---
 

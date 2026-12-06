@@ -2,7 +2,7 @@
 title: "How do usage and length limits work? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-05T06:19:46Z"
+fetched_at: "2026-12-06T06:33:07Z"
 tags: ["safety"]
 ---
 

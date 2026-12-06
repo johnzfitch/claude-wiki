@@ -2,8 +2,8 @@
 title: "Overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-05T06:19:56Z"
-last_modified: "Sat, 05 Dec 2026 04:49:41 GMT"
+fetched_at: "2026-12-06T06:30:02Z"
+last_modified: "Sun, 06 Dec 2026 00:53:36 GMT"
 tags: ["claude-code"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Skills - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/skills"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:56Z"
+fetched_at: "2026-12-06T06:31:42Z"
 tags: ["agents", "api", "git", "github", "skills"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -69,6 +70,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -132,6 +135,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 

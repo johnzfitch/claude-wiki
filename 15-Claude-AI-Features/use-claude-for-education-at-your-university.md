@@ -2,7 +2,7 @@
 title: "Use Claude for Education at your university | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:10Z"
+fetched_at: "2026-12-06T06:31:52Z"
 tags: ["claude-ai"]
 ---
 

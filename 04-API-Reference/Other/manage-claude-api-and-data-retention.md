@@ -2,7 +2,7 @@
 title: "API and data retention - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:12Z"
+fetched_at: "2026-12-06T06:30:38Z"
 tags: ["api"]
 ---
 
@@ -20,7 +20,7 @@ Learn about how Anthropic’s APIs and associated features retain data, includin
 
 This page covers the Claude API (`api.anthropic.com`), Claude Platform on AWS, [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), and [Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md), where Anthropic is the data processor. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the cloud provider is the data processor; refer to those platforms’ data retention and compliance documentation for their equivalent controls.
 
-Anthropic now offers three data handling arrangements for the Claude API: [legacy zero data retention (Legacy ZDR)](#zero-data-retention-zdr-scope), [HIPAA readiness](#hipaa-readiness), and [Enterprise Frontier Safeguards (EFS ZDR)](manage-claude-enterprise-frontier-safeguards-overview.md). The [feature eligibility table](#feature-eligibility) lists which API features Legacy ZDR and HIPAA readiness cover. For Anthropic’s standard retention policies outside these arrangements, see the [commercial data retention policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) and the [consumer data retention policy](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).
+Anthropic now offers three data handling arrangements for the Claude API: [legacy zero data retention (Legacy ZDR)](#zero-data-retention-zdr-scope), [HIPAA readiness](#hipaa-readiness), and [Enterprise Frontier Safeguards (EFS ZDR)](manage-claude-enterprise-frontier-safeguards-overview.md). The [feature eligibility table](#feature-eligibility) lists which API features each arrangement covers. For Anthropic’s standard retention policies outside these arrangements, see the [commercial data retention policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) and the [consumer data retention policy](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).
 
 
 
@@ -75,6 +75,8 @@ This page covers HIPAA readiness for the Claude API. For the full HIPAA Implemen
 ### What HIPAA readiness covers
 
 - **Claude API:** HIPAA readiness applies to the Claude API (`api.anthropic.com`) for eligible features listed in the [feature eligibility table](#feature-eligibility).
+- **Claude Platform on AWS:** HIPAA readiness applies to the [eligible features](#feature-eligibility) that Claude Platform on AWS supports. For requirements and setup, see [HIPAA readiness on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#hipaa-readiness).
+- **Claude Models on Google Cloud (Anthropic managed):** HIPAA readiness applies to the [eligible features](#feature-eligibility) that Claude Models on Google Cloud (Anthropic managed) supports. For requirements and setup, see [HIPAA readiness on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#hipaa-readiness).
 - **Claude in Microsoft Foundry:** [Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md) (Hosted on Anthropic or Hosted on Azure) is an eligible service for customers with a BAA with Anthropic plus the HIPAA configuration enabled on the Azure subscription. Request the HIPAA configuration through your Anthropic account team. For requirements and covered features, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
 
 ### What HIPAA readiness does not cover
@@ -82,7 +84,6 @@ This page covers HIPAA readiness for the Claude API. For the full HIPAA Implemen
 - **Claude consumer products:** Claude Free, Pro, Max, and Ultra plans.
 - **Claude Console:** Usage through the Claude Console interface (enabling HIPAA readiness from Console settings is supported; processing PHI through the Console is not covered).
 - **Partner-operated platforms:** Claude Models on Google Cloud (Google managed) and Amazon Bedrock. Refer to those platforms’ compliance documentation.
-- **Claude Platform on AWS:** HIPAA readiness is not available on Claude Platform on AWS.
 - **Third-party integrations:** Data processed by external tools or services connected to your application.
 - **Claude Code:** Claude Code is not covered under HIPAA readiness.
 - **Beta features:** Features in beta are generally not covered under the BAA unless explicitly listed as eligible in the [feature eligibility table](#feature-eligibility).
@@ -118,23 +119,30 @@ There are two ways to set up HIPAA-ready API access. Eligible organizations can 
 
 #### Enable in the Console (standard BAA)
 
+The self-serve HIPAA configuration isn’t available to an organization with a ZDR arrangement. For how the BAA applies to an organization with ZDR, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+
+For more requirements on cloud platforms, see [HIPAA readiness on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#hipaa-readiness) or [HIPAA readiness on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#hipaa-readiness).
+
 1.  1
 
     ### Open your organization’s HIPAA settings
 
-    In the Claude Console, go to the [Data privacy](platform-claude-com-playground.md) page (`platform.claude.com/settings/data-privacy`). Organization admins with the HIPAA management permission see a **HIPAA compliance** card there. If the address opens a different page, the card is on that page. If that page has a dropdown menu at the top and you don’t see the card, select **Organization** from it. If your organization is eligible but you can’t open the page or find the option, ask an organization admin to complete these steps.
+    In the Claude Console, go to the [Data privacy](spending-rate-limits.md) page (`platform.claude.com/data-controls/privacy`). Organization admins with the HIPAA management permission see a **HIPAA compliance** card there. If the address opens a different page, the card is on that page. If that page has a dropdown menu at the top and you don’t see the card, select **Organization** from it. If your organization is eligible but you can’t open the page or find the option, ask an organization admin to complete these steps.
 
 2.  2
 
     ### Review and execute the BAA
 
+    
+    After you enable HIPAA readiness for your organization, the configuration is permanent. An administrator can’t disable it.
+
     Download the Business Associate Agreement and the HIPAA Implementation Guide, then accept the agreement as an authorized legal representative of your organization. Each step becomes available after you download the prior document, and your enablement is bound to the exact BAA version you downloaded.
 
 3.  3
 
-    ### Enablement takes effect immediately
+    ### Wait for HIPAA readiness to apply
 
-    HIPAA readiness controls are applied to your organization as soon as you accept. Once HIPAA readiness is enabled for your organization, the configuration is permanent and cannot be disabled by an administrator. The API automatically enforces feature restrictions, returning an error for requests that use non-eligible features. See [HIPAA error handling](#hipaa-error-handling) for the error and the client-side tool exception.
+    HIPAA readiness controls can take up to an hour to apply after you accept the agreement. The API automatically enforces feature restrictions, returning an error for requests that use non-eligible features. See [HIPAA error handling](#hipaa-error-handling) for the error and the client-side tool exception.
 
 #### Get help enabling in the Console
 
@@ -181,7 +189,7 @@ Organizations with a Legacy ZDR arrangement can make these models available in a
 
     ### Open the workspace’s data retention settings
 
-    In the Claude Console, go to the [Data retention](platform-claude-com-playground.md) page (`platform.claude.com/settings/privacy`) and select the workspace from the dropdown menu at the top of the page.
+    In the Claude Console, go to the [Data retention](spending-rate-limits.md) page (`platform.claude.com/data-controls/retention`) and select the workspace from the dropdown menu at the top of the page.
 
 2.  2
 
@@ -197,13 +205,17 @@ Organizations with a Legacy ZDR arrangement can make these models available in a
 
 ## Feature eligibility
 
-The following tables list which Claude API features are eligible for Legacy ZDR and HIPAA readiness arrangements. They split the features as the [Features overview](../Guides/build-with-claude-overview.md) does.
+The following tables list which Claude API features are eligible for Legacy ZDR, [Enterprise Frontier Safeguards ZDR (EFS ZDR)](manage-claude-enterprise-frontier-safeguards-overview.md), and HIPAA readiness arrangements. They split the features as the [Features overview](../Guides/build-with-claude-overview.md) does. For EFS ZDR, the tables cover `api.anthropic.com` only. Under EFS ZDR, “not stored” means not stored by Anthropic: [Sealed Safety Data](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#what-is-stored) goes to your own storage. EFS ZDR applies once your setup takes effect. See [How long changes take](manage-claude-enterprise-frontier-safeguards-faq.md#how-long-changes-take).
 
 Each eligibility column uses three values:
 
 - **Yes:** The feature is fully eligible under the arrangement. For Legacy ZDR, “Yes” also assumes you are using a model that does not require 30-day data retention; [Covered Models](#model-specific-data-retention-requirements) are not available under Legacy ZDR regardless of feature eligibility, unless expressly authorized by Anthropic or used in a workspace on [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md).
 - **Yes (qualified):** Your prompts and Claude’s outputs are not stored, but a bounded technical artifact (named in the Details column) is retained briefly for the feature to function. See [How Anthropic approaches data retention](#how-anthropic-approaches-data-retention) for the commitments that govern these features.
-- **No:** The feature is not eligible. Under HIPAA readiness, the API blocks requests that include a “No” feature and returns a `400` error, unless the feature’s Details column says otherwise. Under Legacy ZDR, the API does **not** block these features; using one is a choice to step outside your Legacy ZDR arrangement for that specific data, and the feature’s own documented retention policy applies. However, in a workspace with [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, such as any workspace on [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md), the Batch API refuses new batches. Anthropic’s Claude Managed Agents service doesn’t run sessions there either. Features marked “No” for Legacy ZDR are typically stateful (they store jobs, files, or container state), which is why they cannot be zero-retention.
+- **No:** The feature is not eligible. These rules apply unless the Details column says otherwise:
+  - Under HIPAA readiness, the API blocks requests that include the feature and returns a `400` error.
+  - Under Legacy ZDR and EFS ZDR, don’t rely on the API to block the feature. Any data that the feature handles falls outside your arrangement and follows the feature’s documented retention policy.
+
+ZDR eligibility is not the same as coverage under your BAA. For example, the web fetch tool is marked “Yes” for ZDR and “No” for HIPAA, and the [HIPAA Implementation Guide](https://trust.anthropic.com/resources) marks it as not covered. A ZDR arrangement doesn’t block such a feature, so a request that succeeds isn’t proof of coverage. Before you send PHI through a feature, check the guide, not only these tables, for what your BAA covers.
 
 ### Platform features
 
@@ -221,7 +233,7 @@ This section lists features that relate to both the [Messages API](../Guides/bui
 
 ### Other features
 
-| Feature | Endpoint | Legacy ZDR eligible | HIPAA eligible | Details |
+| Feature | Endpoint | ZDR eligible (Legacy and EFS) | HIPAA eligible | Details |
 |----|----|----|----|----|
 | [1M token context window](../Guides/build-with-claude-context-windows.md) | `/v1/messages` | Yes | Yes |  |
 | [OpenTelemetry export](manage-claude-opentelemetry.md) | `/v1/organizations/telemetry_destinations` | Yes | No | Beta. Spans have the same ZDR eligibility as the feature that produces them. HIPAA organizations can export metadata. SDK spans go directly from your environment to your exporter. After delivery, the data is held by the service that you chose, outside Anthropic, under that service’s retention and access controls. |
@@ -243,7 +255,7 @@ Yes. These features retain a minimal, documented set of technical data, not your
 
 ### What happens if I use a feature marked "No" under Legacy ZDR?
 
-Nothing blocks the request. But in a workspace with [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, such as any workspace on [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md), the Batch API refuses new batches. Anthropic’s Claude Managed Agents service doesn’t run sessions there either. Features marked “No” for Legacy ZDR are fundamentally stateful: the Batch API stores your jobs, the Files API stores your files, and code execution runs in persistent containers. Data for these features is retained according to the feature’s documented policy. Using them is a choice to step outside your Legacy ZDR arrangement for that specific data.
+Nothing blocks the request unless the [feature eligibility table](#feature-eligibility) says otherwise. Features marked “No” for Legacy ZDR are fundamentally stateful: the Batch API stores your jobs, the Files API stores your files, and code execution runs in persistent containers. Data for these features is retained according to the feature’s documented policy. Using them is a choice to step outside your Legacy ZDR arrangement for that specific data.
 
 ### Can I request deletion of data from features that are not ZDR-eligible?
 
@@ -267,15 +279,18 @@ No. HIPAA readiness is enforced at the organization level and automatically bloc
 
 ### How do I request HIPAA-ready API access?
 
-Eligible organizations can enable HIPAA readiness directly in the Claude Console: an organization admin reviews and executes Anthropic’s standard BAA on the [Data privacy](platform-claude-com-playground.md) page (`platform.claude.com/settings/data-privacy`). If you can’t open that page or find the option, ask an organization admin to enable HIPAA readiness for you. For the steps, see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, contact the [Anthropic sales team](https://claude.com/contact-sales). If an organization admin can’t enable HIPAA readiness in the Console, see [Get help enabling in the Console](#get-help-enabling-in-the-console).
+Eligible organizations can enable HIPAA readiness directly in the Claude Console: an organization admin reviews and executes Anthropic’s standard BAA on the [Data privacy](spending-rate-limits.md) page (`platform.claude.com/data-controls/privacy`). If you can’t open that page or find the option, ask an organization admin to enable HIPAA readiness for you. For the steps, see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, contact the [Anthropic sales team](https://claude.com/contact-sales). If an organization admin can’t enable HIPAA readiness in the Console, see [Get help enabling in the Console](#get-help-enabling-in-the-console).
 
 ### Does this apply to Amazon Bedrock or Google Cloud?
 
-[Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) follows the same data retention policy as the first-party Claude API, and Anthropic is the data processor. ZDR is available there on request. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the cloud provider is the data processor; refer to those platforms’ data retention and compliance policies for their equivalent controls.
+It depends on who the data processor is:
+
+- **[Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md):** Anthropic is the data processor, and the data retention policy is the same as for the first-party Claude API. ZDR is available on request. HIPAA readiness is also available. For its requirements, see [HIPAA readiness on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#hipaa-readiness).
+- **Claude Models on Google Cloud (Google managed) and Amazon Bedrock:** The cloud provider is the data processor. Refer to those platforms’ data retention and compliance policies for their equivalent controls.
 
 ### Is Claude Platform on AWS eligible for ZDR or HIPAA readiness?
 
-Claude Platform on AWS follows the same data retention policy as the first-party Claude API. ZDR is available on request; contact your Anthropic account representative to enable it. HIPAA readiness is not available on Claude Platform on AWS. See [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md) for details.
+Claude Platform on AWS follows the same data retention policy as the first-party Claude API. ZDR is available on request; contact your Anthropic account representative to enable it. HIPAA readiness is also available. For its requirements, see [HIPAA readiness on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#hipaa-readiness).
 
 ### Is Claude Code eligible for ZDR?
 

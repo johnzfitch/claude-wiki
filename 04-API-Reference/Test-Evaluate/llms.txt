@@ -652,7 +652,8 @@ def evaluate_cosine_similarity(outputs):
 
     norms = np.linalg.norm(embeddings, axis=1)
     cosine_similarities = np.dot(embeddings, embeddings.T) / np.outer(norms, norms)
-    return np.mean(cosine_similarities)
+    distinct_pairs = np.triu_indices(len(outputs), k=1)
+    return np.mean(cosine_similarities[distinct_pairs])
 
 
 for faq in faq_variations:

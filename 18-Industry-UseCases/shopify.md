@@ -2,7 +2,7 @@
 title: "Shopify Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/shopify"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-05T06:22:03Z"
+fetched_at: "2026-12-06T06:31:50Z"
 tags: ["case-studies", "claude-code", "rag"]
 ---
 

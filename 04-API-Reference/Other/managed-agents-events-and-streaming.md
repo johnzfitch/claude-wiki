@@ -2,7 +2,7 @@
 title: "Session event stream - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/events-and-streaming"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:36:50Z"
+fetched_at: "2026-12-06T06:31:36Z"
 tags: ["agents", "api"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 

@@ -2,8 +2,8 @@
 title: "Configure auto mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/auto-mode-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:47Z"
-last_modified: "Thu, 03 Dec 2026 06:23:00 GMT"
+fetched_at: "2026-12-06T06:29:31Z"
+last_modified: "Sun, 06 Dec 2026 00:54:14 GMT"
 tags: ["claude-code"]
 ---
 
@@ -232,7 +232,7 @@ In a [Code Mode](code-mode.md#permission-checks) session, the classifier applies
 
 Inside the classifier, precedence works in four tiers:
 
-- `hard_deny` rules block unconditionally. User intent and `allow` exceptions don’t apply.
+- `hard_deny` rules block first. User intent and `allow` exceptions don’t apply.
 - `soft_deny` rules block next. User intent and `allow` exceptions can override these.
 - `allow` rules then override matching `soft_deny` rules as exceptions.
 - Explicit user intent overrides the remaining soft blocks: if the user’s message directly and specifically describes the exact action Claude is about to take, the classifier allows it even when a `soft_deny` rule matches. General requests don’t count as explicit intent. Asking Claude to “clean up the repo” doesn’t authorize force-pushing, but asking Claude to “force-push this branch” does.

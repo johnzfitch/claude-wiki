@@ -2,7 +2,7 @@
 title: "What is Anthropic’s policy for handling governmental requests for user information? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519291-what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-05T06:20:51Z"
+fetched_at: "2026-12-06T06:31:26Z"
 tags: ["safety"]
 ---
 

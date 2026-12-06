@@ -2,7 +2,7 @@
 title: "SDKs, CLI, and libraries - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-28T06:35:33Z"
+fetched_at: "2026-12-06T06:31:28Z"
 tags: ["agents", "api", "claude-code", "cli", "sdk"]
 ---
 
@@ -12,27 +12,32 @@ tags: ["agents", "api", "claude-code", "cli", "sdk"]
 
 
 
-Official tools for building with the Claude API: client SDKs in seven languages, the ant CLI, and framework-specific libraries.
+Official tools for building with the Claude API: client SDKs in seven languages, the ant CLI, the Terraform provider, and framework-specific libraries.
 
 Copy page
 
 
 
-Anthropic provides three kinds of official tooling for building with the Claude API:
+Anthropic provides four kinds of official tooling for building with the Claude API:
 
 - **CLI:** The `ant` command-line tool for shell scripting and interactive use.
 - **Client SDKs:** General-purpose Messages API clients for Python, TypeScript, C#, Go, Java, PHP, and Ruby. They also cover [Claude Managed Agents](managed-agents-overview.md) and most of the [Admin API](manage-claude-admin-api.md). Each SDK provides idiomatic interfaces, type safety, and built-in support for streaming, retries, error handling, and [OpenTelemetry tracing](manage-claude-opentelemetry-sdk.md).
+- **Terraform provider:** The `anthropics/anthropic` [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) for managing Claude Platform resources, such as workspaces and agents, as code.
 - **Libraries and integrations:** Packages and compatibility layers that expose Claude inside another framework’s API surface rather than the Messages API directly.
 
 
 
 For the full API specification, see the [API reference](../Endpoints/overview.md).
 
-## CLI
+## CLI and Terraform
 
 [ant CLI](cli-sdks-libraries-cli-quickstart.md)
 
 Shell scripting, typed flags, response transforms
+
+[Terraform](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform)
+
+Declarative management of Claude Platform resources
 
 ## Client SDKs
 
@@ -70,14 +75,14 @@ Each major version of a client SDK sends one [API version](../Endpoints/versioni
 
 | Tool | Latest version | Package |
 |----|----|----|
-| ant CLI | `2.14.0` | [`github.com/anthropics/anthropic-cli`](https://github.com/anthropics/anthropic-cli/releases) |
-| Python | `2.14.0` | [`anthropic` on PyPI](https://pypi.org/project/anthropic/) |
-| TypeScript | `1.14.0` | [`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) |
-| C# | `13.14.0` | [`Anthropic`](https://www.nuget.org/packages/Anthropic) |
-| Go | `2.15.0` | [`github.com/anthropics/anthropic-sdk-go/v2`](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2) |
-| Java | `3.14.0` | [`com.anthropic:anthropic-java`](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) |
-| PHP | `1.14.0` | [`anthropic-ai/sdk`](https://packagist.org/packages/anthropic-ai/sdk) |
-| Ruby | `2.14.0` | [`anthropic` on RubyGems](https://rubygems.org/gems/anthropic) |
+| ant CLI | `2.16.0` | [`github.com/anthropics/anthropic-cli`](https://github.com/anthropics/anthropic-cli/releases) |
+| Python | `2.17.0` | [`anthropic` on PyPI](https://pypi.org/project/anthropic/) |
+| TypeScript | `1.17.0` | [`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) |
+| C# | `13.17.0` | [`Anthropic`](https://www.nuget.org/packages/Anthropic) |
+| Go | `2.18.0` | [`github.com/anthropics/anthropic-sdk-go/v2`](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2) |
+| Java | `3.17.0` | [`com.anthropic:anthropic-java`](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) |
+| PHP | `1.17.0` | [`anthropic-ai/sdk`](https://packagist.org/packages/anthropic-ai/sdk) |
+| Ruby | `2.17.0` | [`anthropic` on RubyGems](https://rubygems.org/gems/anthropic) |
 
 The same versions are available as JSON at `https://platform.claude.com/docs/sdk-versions.json`.
 

@@ -2,7 +2,7 @@
 title: "Using Agent Skills with the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-11-28T06:36:36Z"
+fetched_at: "2026-12-06T06:32:01Z"
 tags: ["agents", "api", "skills"]
 ---
 
@@ -1112,7 +1112,7 @@ For ZDR eligibility across all features, see [API and data retention](../Other/m
 
 ## Audit logging
 
-If your organization has the [Compliance API](../Other/manage-claude-compliance-api.md) enabled, its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) records the creation and deletion of Skills and Skill versions made with a Claude API key or from the Claude Console. Operations that occur while the Compliance API is off are not recorded and cannot be recovered later, so [set up the Compliance API](../Other/manage-claude-compliance-api-access.md) before you rely on this audit trail.
+When your organization’s [Compliance API](../Other/manage-claude-compliance-api.md) is on, its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) records the creation and deletion of Skills and Skill versions. This covers changes from the Claude Console, a [CLI sign-in](../Other/manage-claude-authentication.md#sign-in-with-the-cli), or a [Developer API key](../Other/manage-claude-api-keys.md). Operations that occur while the Compliance API is off aren’t recorded and can’t be recovered. [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md) before you rely on this audit trail.
 
 On the following platforms, turn on the cloud provider’s logs to audit Skills API requests:
 

@@ -2,7 +2,7 @@
 title: "Memory Stores - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/memory_stores"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-28T06:35:57Z"
+fetched_at: "2026-12-06T06:31:32Z"
 tags: ["api"]
 ---
 
