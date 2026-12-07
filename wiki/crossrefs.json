@@ -1891,6 +1891,7 @@
       "02-Claude-Code-CLI/sandboxing.md",
       "02-Claude-Code-CLI/settings-reference.md",
       "02-Claude-Code-CLI/tools-reference.md",
+      "06-MCP-Tools/General/mcp.md",
       "07-Hooks/hooks.md",
       "13-Enterprise-Admin/monitoring-usage.md",
       "16-Mobile-Desktop/desktop.md"
@@ -2887,6 +2888,7 @@
       "02-Claude-Code-CLI/remote-control.md",
       "02-Claude-Code-CLI/sandboxing.md",
       "02-Claude-Code-CLI/scheduled-tasks.md",
+      "02-Claude-Code-CLI/sessions.md",
       "02-Claude-Code-CLI/settings-reference.md",
       "02-Claude-Code-CLI/settings.md",
       "02-Claude-Code-CLI/ship-command-troubleshooting.md",
@@ -5358,6 +5360,7 @@
       "02-Claude-Code-CLI/commands.md",
       "02-Claude-Code-CLI/context-window.md",
       "02-Claude-Code-CLI/env-vars.md",
+      "02-Claude-Code-CLI/errors.md",
       "02-Claude-Code-CLI/glossary.md",
       "02-Claude-Code-CLI/goal.md",
       "02-Claude-Code-CLI/headless.md",
@@ -44643,7 +44646,7 @@
       "19-Reference/team-economic-research.md",
       "19-Reference/the-anthropic-economic-index.md"
     ],
-    "external_links": 59
+    "external_links": 57
   },
   "04-API-Reference/Other/partners-microsoft-foundry.md": {
     "outlinks": [
@@ -48681,6 +48684,7 @@
       "02-Claude-Code-CLI/claude-projects.md",
       "02-Claude-Code-CLI/cli-reference.md",
       "02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md",
+      "02-Claude-Code-CLI/code-mode.md",
       "02-Claude-Code-CLI/commands.md",
       "02-Claude-Code-CLI/computer-use.md",
       "02-Claude-Code-CLI/debug-your-config.md",
@@ -48731,6 +48735,7 @@
       "13-Enterprise-Admin/self-hosted-environments-deploy.md",
       "13-Enterprise-Admin/server-managed-settings.md",
       "15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md",
+      "15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md",
       "16-Mobile-Desktop/desktop-wsl.md",
       "16-Mobile-Desktop/desktop.md"
     ],
@@ -48830,7 +48835,7 @@
       "16-Mobile-Desktop/desktop.md",
       "17-Billing-Plans/costs.md"
     ],
-    "external_links": 31
+    "external_links": 33
   },
   "06-MCP-Tools/General/modelcontextprotocol-io-draft-getting-started-intro.md": {
     "outlinks": [],
@@ -55194,8 +55199,8 @@
       "15-Claude-AI-Features/product-overview.md",
       "17-Billing-Plans/pricing.md",
       "17-Billing-Plans/usage-limit-best-practices.md",
-      "18-Industry-UseCases/canva.md",
       "18-Industry-UseCases/code-modernization.md",
+      "18-Industry-UseCases/customers-canva.md",
       "18-Industry-UseCases/gitlab-enterprise.md"
     ],
     "backlinks": [],
@@ -58679,6 +58684,7 @@
       "15-Claude-AI-Features/claude-opus.md",
       "15-Claude-AI-Features/claude-sonnet-5-5.md",
       "15-Claude-AI-Features/claude-sonnet.md",
+      "15-Claude-AI-Features/product-claude-code.md",
       "15-Claude-AI-Features/product-claude-ship.md",
       "15-Claude-AI-Features/programs-claude-team-plan-for-research-labs.md",
       "17-Billing-Plans/pricing-enterprise.md",
@@ -58717,9 +58723,12 @@
       "02-Claude-Code-CLI/code-home.md",
       "02-Claude-Code-CLI/github-actions.md",
       "02-Claude-Code-CLI/third-party-integrations.md",
+      "15-Claude-AI-Features/product-claude-code-enterprise.md",
+      "15-Claude-AI-Features/product-tag.md",
       "17-Billing-Plans/pricing.md",
-      "18-Industry-UseCases/intercom.md",
+      "18-Industry-UseCases/customers-intercom.md",
       "18-Industry-UseCases/notion.md",
+      "18-Industry-UseCases/ramp.md",
       "22-Safety-Policy/how-do-usage-and-length-limits-work.md"
     ],
     "backlinks": [
@@ -58851,7 +58860,7 @@
       "19-Reference/trustworthy-agents.md",
       "21-Account-Support/public-sector-faqs.md"
     ],
-    "external_links": 32
+    "external_links": 28
   },
   "15-Claude-AI-Features/product-claude-cowork.md": {
     "outlinks": [
@@ -59150,8 +59159,8 @@
       "15-Claude-AI-Features/product-claude-code.md",
       "17-Billing-Plans/pricing.md",
       "17-Billing-Plans/usage-limit-best-practices.md",
-      "18-Industry-UseCases/canva.md",
       "18-Industry-UseCases/code-modernization.md",
+      "18-Industry-UseCases/customers-canva.md",
       "18-Industry-UseCases/customers.md",
       "18-Industry-UseCases/gitlab-enterprise.md",
       "19-Reference/anthropic-com-research.md",
@@ -59260,6 +59269,7 @@
       "15-Claude-AI-Features/claude-opus.md",
       "15-Claude-AI-Features/claude-sonnet-5-5.md",
       "15-Claude-AI-Features/claude-sonnet.md",
+      "15-Claude-AI-Features/product-claude-code.md",
       "15-Claude-AI-Features/product-overview.md",
       "15-Claude-AI-Features/programs-claude-team-plan-for-research-labs.md",
       "15-Claude-AI-Features/what-is-claude-tag.md",
@@ -59542,7 +59552,9 @@
   },
   "15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md": {
     "outlinks": [],
-    "backlinks": [],
+    "backlinks": [
+      "06-MCP-Tools/General/mcp.md"
+    ],
     "external_links": 7
   },
   "15-Claude-AI-Features/set-break-reminders-and-quiet-hours.md": {
@@ -61199,8 +61211,8 @@
       "15-Claude-AI-Features/product-overview.md",
       "17-Billing-Plans/pricing.md",
       "17-Billing-Plans/usage-limit-best-practices.md",
-      "18-Industry-UseCases/canva.md",
       "18-Industry-UseCases/code-modernization.md",
+      "18-Industry-UseCases/customers-canva.md",
       "18-Industry-UseCases/gitlab-enterprise.md"
     ],
     "backlinks": [
@@ -61465,9 +61477,81 @@
       "17-Billing-Plans/using-claude-code-with-your-pro-or-max-plan.md",
       "17-Billing-Plans/what-is-the-max-plan.md",
       "17-Billing-Plans/what-is-the-pro-plan.md",
+      "18-Industry-UseCases/advolve.md",
+      "18-Industry-UseCases/airtree.md",
+      "18-Industry-UseCases/anything.md",
+      "18-Industry-UseCases/artemis.md",
+      "18-Industry-UseCases/assembled.md",
+      "18-Industry-UseCases/audience-strategies.md",
+      "18-Industry-UseCases/base44.md",
+      "18-Industry-UseCases/bito.md",
+      "18-Industry-UseCases/bluenote.md",
+      "18-Industry-UseCases/braintrust.md",
+      "18-Industry-UseCases/bristol-myers-squibb.md",
+      "18-Industry-UseCases/caylent.md",
+      "18-Industry-UseCases/chatplace.md",
+      "18-Industry-UseCases/classdojo.md",
+      "18-Industry-UseCases/codewords.md",
+      "18-Industry-UseCases/copy-ai.md",
+      "18-Industry-UseCases/cox-communications-qa.md",
+      "18-Industry-UseCases/cursor-qa.md",
+      "18-Industry-UseCases/customers-canva.md",
+      "18-Industry-UseCases/customers-gitlab.md",
+      "18-Industry-UseCases/customers-intercom.md",
+      "18-Industry-UseCases/deepgram.md",
+      "18-Industry-UseCases/doctolib.md",
+      "18-Industry-UseCases/duvo.md",
       "18-Industry-UseCases/enterprise.md",
+      "18-Industry-UseCases/epic-systems.md",
+      "18-Industry-UseCases/figma.md",
+      "18-Industry-UseCases/finance.md",
+      "18-Industry-UseCases/futurehouse.md",
+      "18-Industry-UseCases/gc-ai.md",
+      "18-Industry-UseCases/grab.md",
+      "18-Industry-UseCases/graph.md",
+      "18-Industry-UseCases/harvey.md",
+      "18-Industry-UseCases/hubspot.md",
+      "18-Industry-UseCases/ifs.md",
+      "18-Industry-UseCases/jakala.md",
+      "18-Industry-UseCases/jetbrains.md",
+      "18-Industry-UseCases/kai.md",
+      "18-Industry-UseCases/lazy-ai.md",
+      "18-Industry-UseCases/lex.md",
       "18-Industry-UseCases/life-sciences.md",
+      "18-Industry-UseCases/loreal.md",
+      "18-Industry-UseCases/magicschool.md",
+      "18-Industry-UseCases/mercado-libre.md",
+      "18-Industry-UseCases/miro-qa.md",
       "18-Industry-UseCases/nonprofits.md",
+      "18-Industry-UseCases/notability.md",
+      "18-Industry-UseCases/offdeal.md",
+      "18-Industry-UseCases/panther.md",
+      "18-Industry-UseCases/pendo-qa.md",
+      "18-Industry-UseCases/pjmf.md",
+      "18-Industry-UseCases/presien.md",
+      "18-Industry-UseCases/pulpit-ai.md",
+      "18-Industry-UseCases/qualified-health.md",
+      "18-Industry-UseCases/ramp-boris-office-hours.md",
+      "18-Industry-UseCases/rising-academies.md",
+      "18-Industry-UseCases/rogo.md",
+      "18-Industry-UseCases/section.md",
+      "18-Industry-UseCases/shopify.md",
+      "18-Industry-UseCases/slack.md",
+      "18-Industry-UseCases/solvely.md",
+      "18-Industry-UseCases/spotify.md",
+      "18-Industry-UseCases/steno.md",
+      "18-Industry-UseCases/super-teacher.md",
+      "18-Industry-UseCases/tabnine.md",
+      "18-Industry-UseCases/thomson-reuters.md",
+      "18-Industry-UseCases/tldv.md",
+      "18-Industry-UseCases/tribe-ai.md",
+      "18-Industry-UseCases/ust-case-study.md",
+      "18-Industry-UseCases/vega.md",
+      "18-Industry-UseCases/wedia-group.md",
+      "18-Industry-UseCases/wordsmith.md",
+      "18-Industry-UseCases/yoodli.md",
+      "18-Industry-UseCases/zapier-cowork-qa.md",
+      "18-Industry-UseCases/zoom.md",
       "22-Safety-Policy/how-do-usage-and-length-limits-work.md",
       "22-Safety-Policy/understanding-claude-error-messages.md"
     ],
@@ -61657,9 +61741,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/advolve.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/aes.md": {
     "outlinks": [],
@@ -61721,10 +61807,11 @@
   },
   "18-Industry-UseCases/airtree.md": {
     "outlinks": [
-      "15-Claude-AI-Features/product-cowork.md"
+      "15-Claude-AI-Features/product-cowork.md",
+      "17-Billing-Plans/usage-limit-best-practices.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/alexa-plus.md": {
     "outlinks": [],
@@ -61742,9 +61829,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/anything.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/apollo.md": {
     "outlinks": [],
@@ -61762,11 +61851,13 @@
     "external_links": 1
   },
   "18-Industry-UseCases/artemis.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "18-Industry-UseCases/vega-security.md"
     ],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/asana-qa.md": {
     "outlinks": [
@@ -61788,9 +61879,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/assembled.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/athena.md": {
     "outlinks": [],
@@ -61815,9 +61908,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/audience-strategies.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/augment-code.md": {
     "outlinks": [],
@@ -61840,9 +61935,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/base44.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/benchling.md": {
     "outlinks": [],
@@ -61865,9 +61962,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/bito.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/blank-metal-qa.md": {
     "outlinks": [
@@ -61894,12 +61993,14 @@
     "external_links": 1
   },
   "18-Industry-UseCases/bluenote.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "18-Industry-UseCases/life-sciences-ai-adoption-index.md",
       "18-Industry-UseCases/life-sciences.md"
     ],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/bolt.md": {
     "outlinks": [
@@ -61922,9 +62023,11 @@
     "external_links": 4
   },
   "18-Industry-UseCases/braintrust.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/brand-ai.md": {
     "outlinks": [],
@@ -61945,9 +62048,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/bristol-myers-squibb.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 0
+    "external_links": 2
   },
   "18-Industry-UseCases/bubble.md": {
     "outlinks": [
@@ -61972,12 +62077,7 @@
     "outlinks": [
       "18-Industry-UseCases/enterprise.md"
     ],
-    "backlinks": [
-      "13-Enterprise-Admin/enterprise.md",
-      "15-Claude-AI-Features/product-enterprise.md",
-      "17-Billing-Plans/pricing-enterprise.md",
-      "18-Industry-UseCases/enterprise.md"
-    ],
+    "backlinks": [],
     "external_links": 1
   },
   "18-Industry-UseCases/capitec.md": {
@@ -62012,11 +62112,13 @@
     "external_links": 2
   },
   "18-Industry-UseCases/caylent.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "18-Industry-UseCases/local-falcon.md"
     ],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/charm-industrial.md": {
     "outlinks": [],
@@ -62035,10 +62137,11 @@
   },
   "18-Industry-UseCases/chatplace.md": {
     "outlinks": [
-      "15-Claude-AI-Features/product-claude-code.md"
+      "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/chronograph.md": {
     "outlinks": [
@@ -62063,11 +62166,13 @@
     "external_links": 4
   },
   "18-Industry-UseCases/classdojo.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "18-Industry-UseCases/university-of-sydney.md"
     ],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/classmethod.md": {
     "outlinks": [],
@@ -62129,9 +62234,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/codewords.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/coding.md": {
     "outlinks": [
@@ -62206,9 +62313,11 @@
     "external_links": 8
   },
   "18-Industry-UseCases/copy-ai.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/cove.md": {
     "outlinks": [],
@@ -62232,10 +62341,11 @@
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md",
       "15-Claude-AI-Features/product-cowork.md",
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/cred.md": {
     "outlinks": [],
@@ -62258,15 +62368,16 @@
   "18-Industry-UseCases/cursor-qa.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/agents.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/customer-support.md": {
     "outlinks": [
       "04-API-Reference/Other/platform-claude-com-playground.md",
-      "18-Industry-UseCases/intercom.md",
+      "18-Industry-UseCases/customers-intercom.md",
       "18-Industry-UseCases/lyft.md"
     ],
     "backlinks": [
@@ -62305,10 +62416,35 @@
     ],
     "external_links": 1
   },
+  "18-Industry-UseCases/customers-canva.md": {
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md",
+      "18-Industry-UseCases/enterprise.md"
+    ],
+    "backlinks": [
+      "13-Enterprise-Admin/enterprise.md",
+      "15-Claude-AI-Features/product-enterprise.md",
+      "17-Billing-Plans/pricing-enterprise.md",
+      "18-Industry-UseCases/enterprise.md"
+    ],
+    "external_links": 3
+  },
   "18-Industry-UseCases/customers-gitlab.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
+  },
+  "18-Industry-UseCases/customers-intercom.md": {
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
+    "backlinks": [
+      "15-Claude-AI-Features/product-claude-code.md",
+      "18-Industry-UseCases/customer-support.md"
+    ],
+    "external_links": 3
   },
   "18-Industry-UseCases/customers-sourcegraph.md": {
     "outlinks": [],
@@ -62452,10 +62588,11 @@
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md",
       "15-Claude-AI-Features/programs-startups.md",
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/delightai-qa.md": {
     "outlinks": [
@@ -62482,12 +62619,14 @@
     "external_links": 2
   },
   "18-Industry-UseCases/doctolib.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md",
       "19-Reference/new-offices-in-paris-and-munich-expand-european-presence.md"
     ],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/dolly.md": {
     "outlinks": [],
@@ -62511,9 +62650,11 @@
     "external_links": 3
   },
   "18-Industry-UseCases/duvo.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/dxc.md": {
     "outlinks": [],
@@ -62598,8 +62739,8 @@
       "15-Claude-AI-Features/product-overview.md",
       "17-Billing-Plans/pricing.md",
       "17-Billing-Plans/usage-limit-best-practices.md",
-      "18-Industry-UseCases/canva.md",
       "18-Industry-UseCases/code-modernization.md",
+      "18-Industry-UseCases/customers-canva.md",
       "18-Industry-UseCases/gitlab-enterprise.md"
     ],
     "backlinks": [
@@ -62622,6 +62763,7 @@
       "18-Industry-UseCases/brainlabs.md",
       "18-Industry-UseCases/canva.md",
       "18-Industry-UseCases/cox-communications-qa.md",
+      "18-Industry-UseCases/customers-canva.md",
       "18-Industry-UseCases/cyera-qa.md",
       "18-Industry-UseCases/cyera.md",
       "18-Industry-UseCases/deepgram.md",
@@ -62677,10 +62819,11 @@
   },
   "18-Industry-UseCases/epic-systems.md": {
     "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "19-Reference/healthcare-life-sciences.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/epilepsy-foundation-qa.md": {
     "outlinks": [
@@ -62739,14 +62882,16 @@
   },
   "18-Industry-UseCases/figma.md": {
     "outlinks": [
-      "15-Claude-AI-Features/product-claude-code.md"
+      "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md"
     ],
     "backlinks": [],
-    "external_links": 5
+    "external_links": 7
   },
   "18-Industry-UseCases/finance.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/brex.md",
       "18-Industry-UseCases/financial-advisors.md",
       "19-Reference/finance-agents.md"
@@ -62790,7 +62935,7 @@
       "19-Reference/team-economic-research.md",
       "19-Reference/the-anthropic-economic-index.md"
     ],
-    "external_links": 13
+    "external_links": 12
   },
   "18-Industry-UseCases/financial-advisors.md": {
     "outlinks": [
@@ -62831,12 +62976,14 @@
     "external_links": 2
   },
   "18-Industry-UseCases/futurehouse.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "18-Industry-UseCases/life-sciences-ai-adoption-index.md",
       "18-Industry-UseCases/life-sciences.md"
     ],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/gambit.md": {
     "outlinks": [
@@ -62861,9 +63008,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/gc-ai.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/genspark.md": {
     "outlinks": [
@@ -62882,6 +63031,11 @@
       "17-Billing-Plans/pricing-enterprise.md",
       "18-Industry-UseCases/enterprise.md"
     ],
+    "external_links": 1
+  },
+  "18-Industry-UseCases/gitlab.md": {
+    "outlinks": [],
+    "backlinks": [],
     "external_links": 1
   },
   "18-Industry-UseCases/government.md": {
@@ -62932,9 +63086,11 @@
     "external_links": 30
   },
   "18-Industry-UseCases/grab.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/gradial.md": {
     "outlinks": [
@@ -62956,9 +63112,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/graph.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/graphite.md": {
     "outlinks": [],
@@ -62978,9 +63136,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/harvey.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 5
+    "external_links": 7
   },
   "18-Industry-UseCases/headstart.md": {
     "outlinks": [],
@@ -63061,12 +63221,13 @@
   "18-Industry-UseCases/hubspot.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/hubspot-qa.md"
     ],
     "backlinks": [
       "18-Industry-UseCases/hubspot-qa.md"
     ],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/humach.md": {
     "outlinks": [],
@@ -63079,9 +63240,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/ifs.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/ig-group.md": {
     "outlinks": [
@@ -63107,9 +63270,7 @@
   "18-Industry-UseCases/intercom.md": {
     "outlinks": [],
     "backlinks": [
-      "15-Claude-AI-Features/claude-com-product-claude-code.md",
-      "15-Claude-AI-Features/product-claude-code.md",
-      "18-Industry-UseCases/customer-support.md"
+      "15-Claude-AI-Features/claude-com-product-claude-code.md"
     ],
     "external_links": 1
   },
@@ -63133,10 +63294,11 @@
   "18-Industry-UseCases/jakala.md": {
     "outlinks": [
       "04-API-Reference/Other/partners-google-cloud.md",
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/jamf-qa.md": {
     "outlinks": [
@@ -63164,9 +63326,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/jetbrains.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/jumpcut.md": {
     "outlinks": [],
@@ -63182,11 +63346,13 @@
     "external_links": 4
   },
   "18-Industry-UseCases/kai.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "18-Industry-UseCases/vega-security.md"
     ],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/kindora.md": {
     "outlinks": [
@@ -63211,9 +63377,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/lazy-ai.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/league-qa.md": {
     "outlinks": [
@@ -63276,9 +63444,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/lex.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/lg-cns.md": {
     "outlinks": [
@@ -63414,12 +63584,14 @@
     "external_links": 2
   },
   "18-Industry-UseCases/loreal.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md",
       "19-Reference/new-offices-in-paris-and-munich-expand-european-presence.md"
     ],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/lotte-homeshopping.md": {
     "outlinks": [],
@@ -63450,11 +63622,13 @@
     "external_links": 3
   },
   "18-Industry-UseCases/magicschool.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "18-Industry-UseCases/magicschool-qa.md"
     ],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/manufacturing.md": {
     "outlinks": [
@@ -63484,9 +63658,11 @@
     "external_links": 3
   },
   "18-Industry-UseCases/mercado-libre.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 0
+    "external_links": 2
   },
   "18-Industry-UseCases/mercy-corps-qa.md": {
     "outlinks": [
@@ -63621,11 +63797,12 @@
   "18-Industry-UseCases/miro-qa.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-cowork.md",
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/enterprise.md",
       "19-Reference/claude-opus-5.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/money-forward.md": {
     "outlinks": [
@@ -63771,11 +63948,12 @@
   },
   "18-Industry-UseCases/notability.md": {
     "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/education.md",
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/notion-qa.md": {
     "outlinks": [
@@ -63815,10 +63993,11 @@
   },
   "18-Industry-UseCases/offdeal.md": {
     "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/finance.md"
     ],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 6
   },
   "18-Industry-UseCases/opusclip.md": {
     "outlinks": [
@@ -63870,9 +64049,11 @@
     "external_links": 3
   },
   "18-Industry-UseCases/panther.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/parcha.md": {
     "outlinks": [],
@@ -63892,10 +64073,11 @@
   "18-Industry-UseCases/pendo-qa.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/agents.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/pensive.md": {
     "outlinks": [],
@@ -63917,9 +64099,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/pjmf.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/postman.md": {
     "outlinks": [],
@@ -63945,9 +64129,11 @@
     "external_links": 3
   },
   "18-Industry-UseCases/presien.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/pressmaster.md": {
     "outlinks": [],
@@ -63973,9 +64159,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/pulpit-ai.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/pwc-qa.md": {
     "outlinks": [
@@ -63997,13 +64185,14 @@
   },
   "18-Industry-UseCases/qualified-health.md": {
     "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/healthcare.md",
       "19-Reference/healthcare-life-sciences.md"
     ],
     "backlinks": [
       "18-Industry-UseCases/healthcare.md"
     ],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/quantium-qa.md": {
     "outlinks": [
@@ -64057,14 +64246,17 @@
   },
   "18-Industry-UseCases/ramp-boris-office-hours.md": {
     "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 5
+    "external_links": 7
   },
   "18-Industry-UseCases/ramp.md": {
     "outlinks": [],
-    "backlinks": [],
+    "backlinks": [
+      "15-Claude-AI-Features/product-claude-code.md"
+    ],
     "external_links": 1
   },
   "18-Industry-UseCases/replit.md": {
@@ -64085,9 +64277,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/rising-academies.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/rocket-money-qa.md": {
     "outlinks": [
@@ -64119,10 +64313,11 @@
   },
   "18-Industry-UseCases/rogo.md": {
     "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/finance.md"
     ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/sales.md": {
     "outlinks": [
@@ -64159,9 +64354,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/section.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/semgrep.md": {
     "outlinks": [],
@@ -64222,10 +64419,11 @@
   },
   "18-Industry-UseCases/shopify.md": {
     "outlinks": [
-      "15-Claude-AI-Features/product-claude-code.md"
+      "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md"
     ],
     "backlinks": [],
-    "external_links": 4
+    "external_links": 6
   },
   "18-Industry-UseCases/shortcut.md": {
     "outlinks": [],
@@ -64248,13 +64446,14 @@
   },
   "18-Industry-UseCases/slack.md": {
     "outlinks": [
-      "15-Claude-AI-Features/product-claude-code.md"
+      "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md"
     ],
     "backlinks": [
       "18-Industry-UseCases/sendbird.md",
       "18-Industry-UseCases/stackblitz.md"
     ],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/small-business.md": {
     "outlinks": [
@@ -64317,11 +64516,13 @@
     "external_links": 1
   },
   "18-Industry-UseCases/solvely.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "18-Industry-UseCases/university-of-sydney.md"
     ],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/sourcegraph-claude-for-work.md": {
     "outlinks": [
@@ -64346,13 +64547,14 @@
   },
   "18-Industry-UseCases/spotify.md": {
     "outlinks": [
-      "15-Claude-AI-Features/product-claude-code.md"
+      "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md"
     ],
     "backlinks": [
       "15-Claude-AI-Features/product-claude-code-enterprise.md",
       "19-Reference/trustworthy-agents.md"
     ],
-    "external_links": 7
+    "external_links": 9
   },
   "18-Industry-UseCases/spring-new.md": {
     "outlinks": [],
@@ -64407,9 +64609,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/steno.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/stripe.md": {
     "outlinks": [
@@ -64432,9 +64636,11 @@
     "external_links": 1
   },
   "18-Industry-UseCases/super-teacher.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/supermetrics.md": {
     "outlinks": [
@@ -64463,9 +64669,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/tabnine.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/tahoe-lead-removal-project.md": {
     "outlinks": [],
@@ -64536,13 +64744,15 @@
     "external_links": 1
   },
   "18-Industry-UseCases/thomson-reuters.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [
       "09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md",
       "18-Industry-UseCases/thomson-reuters-qa.md",
       "19-Reference/fine-tune-claude-3-haiku.md"
     ],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/tidio.md": {
     "outlinks": [],
@@ -64555,9 +64765,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/tldv.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/tome.md": {
     "outlinks": [],
@@ -64576,10 +64788,11 @@
   },
   "18-Industry-UseCases/tribe-ai.md": {
     "outlinks": [
-      "15-Claude-AI-Features/product-claude-code.md"
+      "15-Claude-AI-Features/product-claude-code.md",
+      "17-Billing-Plans/usage-limit-best-practices.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/triple-whale.md": {
     "outlinks": [],
@@ -64642,9 +64855,11 @@
     "external_links": 21
   },
   "18-Industry-UseCases/ust-case-study.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 0
+    "external_links": 2
   },
   "18-Industry-UseCases/vambe.md": {
     "outlinks": [
@@ -64716,9 +64931,11 @@
     "external_links": 30
   },
   "18-Industry-UseCases/vega.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 5
+    "external_links": 7
   },
   "18-Industry-UseCases/vercel-qa.md": {
     "outlinks": [
@@ -64741,9 +64958,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/wedia-group.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/windsurf.md": {
     "outlinks": [],
@@ -64768,9 +64987,11 @@
     "external_links": 5
   },
   "18-Industry-UseCases/wordsmith.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 2
+    "external_links": 4
   },
   "18-Industry-UseCases/workato.md": {
     "outlinks": [],
@@ -64792,9 +65013,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/yoodli.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "18-Industry-UseCases/you-dot-com.md": {
     "outlinks": [],
@@ -64809,10 +65032,11 @@
   "18-Industry-UseCases/zapier-cowork-qa.md": {
     "outlinks": [
       "15-Claude-AI-Features/product-cowork.md",
+      "17-Billing-Plans/usage-limit-best-practices.md",
       "18-Industry-UseCases/enterprise.md"
     ],
     "backlinks": [],
-    "external_links": 3
+    "external_links": 5
   },
   "18-Industry-UseCases/zapier.md": {
     "outlinks": [
@@ -64840,9 +65064,11 @@
     "external_links": 2
   },
   "18-Industry-UseCases/zoom.md": {
-    "outlinks": [],
+    "outlinks": [
+      "17-Billing-Plans/usage-limit-best-practices.md"
+    ],
     "backlinks": [],
-    "external_links": 1
+    "external_links": 3
   },
   "19-Reference/0-re-2.md": {
     "outlinks": [],

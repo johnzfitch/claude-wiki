@@ -2,7 +2,7 @@
 title: "Use artifacts with a keyboard or screen reader | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17457950-use-artifacts-with-a-keyboard-or-screen-reader"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:31:18Z"
+fetched_at: "2026-12-07T06:24:46Z"
 tags: ["claude-ai"]
 ---
 

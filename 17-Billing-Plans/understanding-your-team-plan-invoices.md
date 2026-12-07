@@ -2,11 +2,13 @@
 title: "Understanding your Team plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607668-understanding-your-team-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-06T06:32:09Z"
+fetched_at: "2026-12-07T06:24:33Z"
 tags: ["billing"]
 ---
 
 # Understanding your Team plan invoices
+
+November 6, 2026
 
 
 This article explains the invoices your organization receives for a Team plan, where to find them, and how to read the charges on them.

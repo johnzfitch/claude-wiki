@@ -2,8 +2,8 @@
 title: "Playwright | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/playwright"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-06T06:30:49Z"
-last_modified: "Sun, 06 Dec 2026 06:18:56 GMT"
+fetched_at: "2026-12-07T06:24:10Z"
+last_modified: "Mon, 07 Dec 2026 06:18:20 GMT"
 tags: ["plugins"]
 ---
 

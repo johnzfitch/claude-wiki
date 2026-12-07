@@ -2,8 +2,7 @@
 title: "Feature Dev | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/feature-dev"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-06T06:30:16Z"
-last_modified: "Sun, 06 Dec 2026 06:18:56 GMT"
+fetched_at: "2026-12-07T06:24:12Z"
 tags: ["plugins"]
 ---
 

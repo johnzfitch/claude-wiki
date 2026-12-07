@@ -2,7 +2,7 @@
 title: "Set up your design system in Claude Design | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design"
 category: "21-Account-Support"
-fetched_at: "2026-12-06T06:33:22Z"
+fetched_at: "2026-12-07T06:24:34Z"
 tags: ["account"]
 ---
 

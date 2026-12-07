@@ -2,7 +2,7 @@
 title: "What is the Pro plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-06T06:33:35Z"
+fetched_at: "2026-12-07T06:24:48Z"
 tags: ["billing"]
 ---
 

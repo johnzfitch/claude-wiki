@@ -2,7 +2,7 @@
 title: "UST Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ust-case-study"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:31:53Z"
+fetched_at: "2026-12-07T06:25:26Z"
 tags: ["case-studies"]
 ---
 
@@ -25,6 +25,21 @@ UST proved Claude inside its own engineering organization first. On UST’s hard
 UST now embeds Claude into the systems it builds and runs for clients. In healthcare, UST CarePath uses Claude to turn scattered claims and care data into clear next steps, with human approval before any member-facing recommendation. In telecom, UST IntelliOps uses Claude to predict cellular network failures and cut alert noise for operations teams. In banking, UST FinX embeds Claude-powered agents directly into bank operations: intelligent case handling, servicing automation, and decision support. In each industry, UST pairs Claude with human approval steps and audit controls.
 
 UST is training 20,000 of its engineers, architects, consultants, and industry specialists on Claude worldwide, and building specialized teams to deploy Claude for its clients. With this partnership, UST is bringing Claude to physical AI—intelligence built into the equipment and engineering processes that produce the things people use.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

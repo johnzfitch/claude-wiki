@@ -31828,6 +31828,7 @@ Before you turn on Code Mode, check that you can accept these limits:
 - **Resuming**: you can resume a Code Mode session only with Code Mode on. After a Code Mode session has run with a Claude subscription or a Console account, you can’t resume it on a cloud provider such as Amazon Bedrock
 - **Auto mode**: auto mode’s classifier [reviews the code, not each tool call](#permission-checks)
 - **Long-running code**: unless [code can run in the background](#long-running-code), you wait for it to finish, and it stops after ten minutes
+- **Connectors**: you can’t use [file transfers](../06-MCP-Tools/General/mcp.md#send-files-to-a-connector) to send files
 - **Hooks**: by default, expect a [refused tool call](#tool-call-refused-by-a-hook) when a `PreToolUse` hook doesn’t finish, and a [call that can still run](#tool-call-ran-after-a-hook-failed) when the hook fails another way
 - **Unavailable features**: you can’t use [Remote Control](remote-control.md), [Claude in Chrome](../03-IDE-Integrations/chrome.md), or [computer use](computer-use.md)
 - **Moving the session**: you can’t move the session to the Desktop app or turn it into a [background session](../09-Agents-Patterns/agent-view.md), and `/fork` can’t start a background copy
@@ -35675,7 +35676,7 @@ Each variable’s row also states its own rule.
 | `CLAUDE_CODE_BRIDGE_SESSION_ID` | Set automatically in Bash tool and [hook command](../07-Hooks/hooks.md) subprocesses while the session has an active [Remote Control](remote-control.md) connection, and removed when the connection ends. The value is the session’s ID in `session_` form, the same identifier that appears in the session’s `claude.ai/code` URL, so a script can link back to the session that ran it. Requires Claude Code v2.1.199 or later. In [cloud sessions](claude-code-on-the-web.md), read `CLAUDE_CODE_REMOTE_SESSION_ID` instead |
 | `CLAUDE_CODE_BS_AS_CTRL_BACKSPACE` | Set to `0` to make Claude Code read the `0x08` byte, also written `^H`, as plain Backspace, or `1` to read it as Ctrl+Backspace. Either value replaces the platform default. By default, Claude Code reads it as Ctrl+Backspace on Windows, except when `TERM_PROGRAM` is `mintty` or `TERM` is `cygwin`, and as plain Backspace on macOS and Linux. Set `0` in a Windows terminal where [Backspace deletes a whole word](terminal-config.md#fix-backspace-deleting-a-whole-word-on-windows) |
 | `CLAUDE_CODE_CERT_STORE` | Comma-separated list of CA certificate sources for TLS connections. `bundled` is the Mozilla CA set shipped with Claude Code. `system` is the operating system trust store, read only on runtimes with `tls.getCACertificates`: the native binary, or Node 22.15 or later for npm installs. See [CA certificate store](../13-Enterprise-Admin/network-config.md#ca-certificate-store). Default is `bundled,system` |
-| `CLAUDE_CODE_CHILD_SESSION` | Set to `1` in subprocesses Claude Code spawns via the Bash, PowerShell, and Monitor tools, [hook](../07-Hooks/hooks.md) commands, and [status line](statusline.md) commands. Not set for stdio [MCP server](../06-MCP-Tools/General/mcp.md) subprocesses, which are long-lived and outlive the session that spawned them. Unlike `CLAUDECODE`, this is only set by Claude Code itself when it launches a subprocess and not by IDE extensions, so it reliably distinguishes a nested session from a top-level `claude` launched in an IDE-integrated terminal. A nested interactive `claude` TUI started this way is automatically excluded from `--resume`, `--continue`, up-arrow history, and the `claude agents` list. Non-interactive `claude -p` sessions still persist. Set `CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1` to override this exclusion. Requires Claude Code v2.1.172 or later |
+| `CLAUDE_CODE_CHILD_SESSION` | Set to `1` in subprocesses Claude Code spawns via the Bash, PowerShell, and Monitor tools, [hook](../07-Hooks/hooks.md) commands, and [status line](statusline.md) commands. Not set for stdio [MCP server](../06-MCP-Tools/General/mcp.md) subprocesses. Requires Claude Code v2.1.172 or later |
 | `CLAUDE_CODE_CLIENT_CERT` | Path to client certificate file for mTLS authentication |
 | `CLAUDE_CODE_CLIENT_KEY` | Path to client private key file for mTLS authentication |
 | `CLAUDE_CODE_CLIENT_KEY_PASSPHRASE` | Passphrase for encrypted CLAUDE_CODE_CLIENT_KEY (optional) |
@@ -35768,7 +35769,7 @@ Each variable’s row also states its own rule.
 | `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` | Set to `1` to start sessions in [Code Mode](code-mode.md), an experimental feature. Set to `0` to keep it off, or in managed settings to [block it for an organization](code-mode.md#block-code-mode-for-your-organization). The variable [doesn’t count in every settings file](settings-reference.md#variables-claude-code-ignores-in-env). See the [version and account requirements](code-mode.md#requirements) |
 | `CLAUDE_CODE_EXTRA_BODY` | JSON object to merge into the top level of model request bodies except on some requests outside the conversation, such as `/model` checks. Useful for passing provider-specific parameters that Claude Code doesn’t expose directly. A value exported in your shell also applies to the [background sessions](../09-Agents-Patterns/agent-view.md) you dispatch with `claude agents` or `--bg`. Before v2.1.206, background sessions ignored a shell-exported value and used whatever copy the background supervisor process inherited |
 | `CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS` | Override the default token limit for [file reads](tools-reference.md#large-files), which is 25,000 tokens. Useful when you need to read larger files in full. A read that Claude makes with the `allow_large` parameter can go past this limit when the context window has room |
-| `CLAUDE_CODE_FORCE_SESSION_PERSISTENCE` | Set to `1` to force transcript persistence, prompt history, and `claude agents` registration even when this `claude` was launched from inside another Claude Code session. Use when an inherited `CLAUDE_CODE_CHILD_SESSION` value, for example from a `screen` session or a background launcher first started by Claude Code’s Bash tool, causes a genuine top-level session to be misclassified as nested. As of v2.1.178, Claude Code detects the tmux case automatically and ignores the inherited marker, so tmux no longer needs this variable. Also honored on v2.1.169 and earlier; has no effect on v2.1.170 and v2.1.171, where the nested-session detection it overrides was removed |
+| `CLAUDE_CODE_FORCE_SESSION_PERSISTENCE` | Set to `1` to save an interactive session and its prompt history as usual when you start it [inside another Claude Code session](sessions.md#where-the-session-picker-looks) |
 | `CLAUDE_CODE_FORCE_STRIKETHROUGH` | Set to `1` to force strikethrough rendering for `~~text~~` in Claude’s responses when your terminal supports it but is not auto-detected, such as over SSH without `TERM_PROGRAM` forwarded. Without this, undetected terminals show the literal `~~` markers instead of rendering the text as strikethrough |
 | `CLAUDE_CODE_FORCE_SYNC_OUTPUT` | Set to `1` to force-enable DEC private mode 2026 [synchronized output](https://gist.github.com/christianparpart/d8a62cc1ab659194337d73e399004036) when your terminal supports it but is not auto-detected. Useful for emulators such as Emacs `eat` that implement BSU/ESU but do not reply to the capability probe. Has no effect under tmux. Unlike `CLAUDE_CODE_NO_FLICKER`, which switches to [fullscreen rendering](fullscreen.md), this doesn’t change the renderer |
 | `CLAUDE_CODE_FORCE_TERMINAL_IMAGES` | Set to `1` to draw [mod `Image` elements](../08-Plugins-Skills/plugins-mods-interface.md#build-a-tree-from-elements) as pictures when your terminal draws kitty graphics protocol images with Unicode placeholders and you still see an `Image`’s dimmed `alt` text. See [which terminals draw an `Image` and where not to set this variable](../08-Plugins-Skills/plugins-mods-gallery.md#image-and-client) |
@@ -36052,6 +36053,7 @@ With fetching off, you can’t:
 - Run [`/access`](commands.md)
 - Automatically sync the [skills](../08-Plugins-Skills/skills.md#where-synced-skills-load) and [plugins](../08-Plugins-Skills/plugins-loading.md#synced-plugins) enabled for your claude.ai account into your terminal sessions
 - Turn on the [You should know mod](interactive-mode.md#you-should-know-suggestions)
+- Send files to a connector with [file transfers](../06-MCP-Tools/General/mcp.md#send-files-to-a-connector) in a local session
 - Use [the advisor tool](advisor.md#requirements), except with Claude Code v2.1.300 or later on Claude Platform on AWS or [Claude Models on Google Cloud (Anthropic managed)](feature-availability.md#availability-by-model-provider)
 - Use [MCP tasks](../06-MCP-Tools/General/mcp.md#requirements-for-mcp-tasks) outside an interactive terminal session, or from a subagent
 - Use [skills from MCP servers](../06-MCP-Tools/General/mcp.md#use-skills-from-mcp-servers)
@@ -36847,6 +36849,8 @@ The following table lists error messages and the section or step for each.
 | `no prompt.submit in flight carries an attachment under that id` | Call `$.prompt.media` inside the `prompt.submit` hook whose `e.attachments` lists the `id` you pass. Look up `$.prompt.media` in [the types for your build](../08-Plugins-Skills/plugins-mods-create.md#get-the-types-for-your-build). |
 | `Error: No such tool available: <tool name>` | [Tool errors](#no-such-tool-available) |
 | `MCP server "<name>" connection closed before the tool call was answered` | [Tool errors](#connection-closed-before-the-tool-call-was-answered) |
+| `No file was sent: the first time that Claude Code sends a file to a connector` | [Approve files sent to a connector](../06-MCP-Tools/General/mcp.md#approve-files-sent-to-a-connector) |
+| `No file was sent: an organization policy doesn't allow sending files to claude.ai connectors` / `Your organization's settings don't allow sending files to connectors` | [Send files to a connector](../06-MCP-Tools/General/mcp.md#send-files-to-a-connector) |
 | `MCP server "<name>" is disabled — re-enable it via /mcp to use its tools` | [Tool errors](#mcp-server-is-disabled) |
 | `Computer use is disabled by your organization's policy` / `Couldn't verify your organization's policy for computer use` / `Computer use is off because Claude Code couldn’t read your organization’s app list` | If the message names a fix, follow it. For the Team and Enterprise requirements, see [Computer use](computer-use.md). |
 | `MCP server "<name>" tool "<tool>" timed out after <N>s. The server asked the user a question, and no answer came before the time limit.` | [Tool errors](#mcp-tool-call-timed-out-with-the-servers-question-unanswered) |
@@ -41904,17 +41908,18 @@ The variable is an intentional opt-out for ephemeral scripted sessions, but it c
 
 ### [](#transcript-saving-is-off-child-session-marker)Transcript saving is off because of an inherited CLAUDE_CODE_CHILD_SESSION marker
 
-Claude Code sets [`CLAUDE_CODE_CHILD_SESSION`](env-vars.md) in the subprocesses it spawns, and treats an interactive session that inherits it as nested: Claude Code saves no transcript for it, so sessions that Claude itself starts don’t fill your `--resume` list. This notice means your current session inherited the marker:
+When you start an interactive session inside another session that has saving turned off, such as a [`claude -p --no-session-persistence`](cli-reference.md#cli-flags) run, you can see this notice in the new session:
 
 ```python
 Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · restart with CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1 to keep future transcripts
 ```
 
-The notice is expected when you ran `claude` from inside another Claude Code session; it signals a misclassification when the marker leaked through a long-lived intermediary, for example a terminal, `screen` session, or launcher that a Claude Code session originally started. Inside tmux, Claude Code detects a marker that arrived through the tmux server’s global environment and keeps saving, so this notice doesn’t appear for that case. **What to do:**
+**What to do:**
 
-- If you started this session from inside another Claude Code session on purpose, no action is needed
-- If this is a top-level session, exit and restart with [`CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1`](env-vars.md) set. Saving applies from the restart, so messages sent before it aren’t saved.
-- To fix future launches from the same terminal or launcher, remove `CLAUDE_CODE_CHILD_SESSION` from its environment
+- To keep a copy of this conversation, enter [`/export`](commands.md) in the session
+- To save your next session, exit, then start `claude` from your shell with [`CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1`](env-vars.md) set
+
+Before v2.1.337, Claude Code didn’t save an interactive session that you started inside another one.
 
 ## [](#configuration-warnings)Configuration warnings
 
@@ -51592,6 +51597,7 @@ Claude Code doesn’t auto-approve the following in any mode, including `bypassP
 - Tools matched by an explicit [ask rule](permissions.md#manage-permissions)
 - Connector tools your organization [set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools), in sessions where that setting reaches Claude Code
 - Tools that require user interaction: the built-in `AskUserQuestion` tool and MCP tools marked [`requiresUserInteraction`](../06-MCP-Tools/General/mcp.md#require-approval-for-a-specific-tool)
+- The first [file transfer](../06-MCP-Tools/General/mcp.md#approve-files-sent-to-a-connector) from your computer to each supporting connector other than Google Drive, Gmail, and Microsoft 365
 - Recognized `rm` and `rmdir` [critical-path removals](#critical-paths), which no allow rule or `PreToolUse` hook `"allow"` approves, and Bash commands flagged [`Dangerous rm operation not ruled out`](#dangerous-rm-operation-not-ruled-out)
 - The [cross-session messaging safeguards](#skip-all-checks-with-bypasspermissions-mode)
 - Reads outside the working directories while [`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissions-blockreadsoutsideworkingdirectories) is on: recognized file-reading Bash commands prompt even in auto mode and `bypassPermissions` mode, and so does any [unsandboxed retry](sandboxing.md#the-unsandboxed-retry-escape-hatch) that needs approval to run outside the sandbox. Requires Claude Code v2.1.257 or later. A command the shell parser can’t trace, such as one that changes directory more than once or runs a subshell, prompts the same way even when it names no outside path. This prompt doesn’t apply when the command runs in the [sandbox](sandboxing.md) and the sandbox enforces the block.
@@ -52048,6 +52054,7 @@ Each action goes through a fixed decision order. The first matching step wins:
     - Ask rules that match on a command’s content, such as `Bash(git push *)`, fall back to a permission prompt
     - A write that the [symlink check](permissions.md#symlinks) resolves to a protected path prompts you when the path Claude requested isn’t itself protected
     - A read from a [network path](permissions.md#network-paths) prompts you even when an allow rule matches
+    - You see a permission prompt for the first [file transfer](../06-MCP-Tools/General/mcp.md#approve-files-sent-to-a-connector) from your computer to each connector other than Google Drive, Gmail, and Microsoft 365, even when an allow rule matches
 2.  Read-only actions and file edits in your working directory are auto-approved, except writes to [protected paths](#protected-paths) and a read that shows the [first-read prompt](#first-read-outside-the-working-directories).
     - In a session with [server-side classifier review](#server-side-classifier-review), file edits, read-only shell commands, and [sandboxed](sandboxing.md#sandbox-modes) shell commands wait for that review and are blocked if it flags them
     - A write inside your working directory that the [symlink check](permissions.md#symlinks) resolves to a location outside it prompts you
@@ -52056,6 +52063,7 @@ Each action goes through a fixed decision order. The first matching step wins:
 3.  Everything else goes to the classifier, apart from [critical-path removals](#critical-paths) under their default handling. The connector tools and `requiresUserInteraction` MCP tools that prompt you directly in step 1 never reach the classifier either, so neither an org-required approval nor a consent step is auto-approved
     - With [Code Mode](code-mode.md#permission-checks) on, the code that Claude writes goes to the classifier once before it runs, and the tool calls inside it don’t. You can still block a call with a `deny` rule or require a prompt with an `ask` rule, but Claude can run Bash commands in [forms the rules don’t match](permissions.md#bash-rule-limits)
     - Outside Code Mode, the classifier reviews messages Claude sends to another agent with [`SendMessage`](tools-reference.md) before Claude Code delivers them. If an allow rule matches `SendMessage` or a `PreToolUse` hook returns `"allow"`, a message can skip this review. The review also runs in [plan mode while the classifier reviews commands](#analyze-before-you-edit-with-plan-mode). Requires Claude Code v2.1.222 or later.
+    - If the classifier allows the first file transfer to a connector other than Google Drive, Gmail, and Microsoft 365, you still see a permission prompt
 4.  If the classifier blocks, Claude receives the reason. In most sessions the reason is the name of the [policy](auto-mode-config.md#fix-a-policy-denial) or rule the classifier matched, such as `[Destructive or Unwanted Actions]`; see [Review denials](auto-mode-config.md#review-denials)
 
 A [mod](../08-Plugins-Skills/plugins-mods-overview.md) you install can also approve an action. For the cases where its approval doesn’t override your rules and hooks, see [Extend permissions with hooks](permissions.md#precedence-among-rules-hooks-and-mods).For how [Claude in Chrome](../03-IDE-Integrations/chrome.md) browser actions get approved in the VS Code extension, see [Permission prompts in VS Code sessions](../03-IDE-Integrations/chrome.md#permission-prompts-in-vs-code-sessions).On entering auto mode, broad allow rules that grant arbitrary code execution are dropped, including:
@@ -52098,6 +52106,7 @@ An allow rule or `PreToolUse` hook can’t approve these:
 
 - Recognized `rm` and `rmdir` [critical-path removals](#critical-paths), such as `rm -rf /` and `rm -rf ~`
 - Reads from a [network path](permissions.md#network-paths)
+- The first [file transfer](../06-MCP-Tools/General/mcp.md#approve-files-sent-to-a-connector) from your computer to each supporting connector other than Google Drive, Gmail, and Microsoft 365
 
 [Cloud sessions](claude-code-on-the-web.md) ignore `defaultMode: "dontAsk"`. See [bypassPermissions](#skip-all-checks-with-bypasspermissions-mode) for details. Set it at startup with the flag:
 
@@ -57066,7 +57075,10 @@ Claude Code stores sessions per project directory. By default the session picker
 - Sessions from the current worktree, including [background sessions](../09-Agents-Patterns/agent-view.md), which are marked `bg` in the list
 - Sessions started elsewhere that added the current directory with `/add-dir`
 
-Use `Ctrl+W` to widen to all worktrees of the repository or `Ctrl+A` to widen to every project on this machine.
+Use `Ctrl+W` to widen to all worktrees of the repository or `Ctrl+A` to widen to every project on this machine. If you start an interactive session inside another one, such as in a terminal window that Claude opened, you won’t see it in the picker in terminals you opened yourself. `claude --continue` skips it there too.
+
+- **To resume the session**: run `claude --resume <session-id>` with the ID from its [transcript file](#where-transcripts-are-stored) name. If the session [wasn’t saved](errors.md#transcript-saving-is-off-child-session-marker), you can’t resume it.
+- **To see your next session in the picker**: set [`CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1`](env-vars.md) when you start it. Sessions in a tmux server that Claude started already appear in the picker.
 
 #### [](#/loop-p-agent-sdk-and-background-sessions)`/loop`, `-p`, Agent SDK, and background sessions
 
@@ -64949,7 +64961,7 @@ In some cases, `/ship` leaves the commit or the push to you and says why. Its me
 | `For a public repository /ship doesn't commit anything for you` | Commit your work yourself, on a branch other than the default branch |
 | `By its name, this file may hold secrets` or `By their names, these files may hold secrets`, for a changed file such as `.env` or `password.txt` | If it holds no secret, commit your work yourself, on a branch other than the default branch. Otherwise, set it aside, for example with `git stash push -u -- <file>` in your shell |
 | The message names empty files that you didn’t create, such as `.bashrc` or `.gitconfig` | On Linux and WSL2, the [sandbox](sandboxing.md) keeps empty files in your checkout while a sandboxed command runs. The sandbox needs them until the command ends, so don’t stash, commit, or delete them before then. Stop the command, for example from [`/tasks`](commands.md#all-commands), or wait for it to end, and the sandbox removes them. If they stay after every sandboxed command has ended, [remove the leftover files](errors.md#stale-sandbox-mask-files-left-by-a-killed-session) |
-| You changed a file that configures git, CI, or a coding agent, such as `.gitignore`, `CLAUDE.md`, or anything under `.github/` | Commit your work yourself, on a branch other than the default branch |
+| `Your work changes files that can run code or set rules elsewhere`, for a file that configures git, CI, or a coding agent, such as `.gitignore` | Commit your work yourself, on a branch other than the default branch |
 
 ### [](#branches-that-/ship-can’t-commit-to-or-push)Branches that /ship can’t commit to or push
 
@@ -65080,6 +65092,7 @@ Start here when `/ship` ran, and something on GitHub or in your repository surpr
 | The pull request’s title, or the commit message, is a line such as `Update greet.py and 1 more` | `/ship` falls back to that line when Claude can’t write one from the session’s conversation, for example in a session where you didn’t discuss the change. Edit the title and description on GitHub. Next time, run `/ship` in the session where you made the change, or commit your work yourself first, on a branch other than the default branch |
 | Claude pushed commits or answered a reviewer before you saw them | In auto mode, or where your rules or the sandbox allow a command, a watch works that way. See [Ask Claude to check with you first](ship-command.md#ask-claude-to-check-with-you-first) |
 | New uncommitted changes didn’t reach the open pull request | See [Your pull request is already open](#your-pull-request-is-already-open) |
+| `Not in the commit:`, followed by a file such as `CLAUDE.md` or a GitHub Actions workflow | To add the file to the pull request, commit it on the pull request’s branch once the pull request is open. Then [run `git push origin <branch>`](ship-command.md#keep-working-while-a-watch-runs) in your shell |
 | `git pull` or `git push` asks for an upstream branch | `/ship` sets no upstream. Name the remote and branch, as in `git push origin <branch>`. Setting an upstream changes git’s settings, which [ends a running watch](ship-command.md#keep-working-while-a-watch-runs) |
 
 ## [](#a-custom-/ship-or-/steward-command-stopped-loading)A custom /ship or /steward command stopped loading

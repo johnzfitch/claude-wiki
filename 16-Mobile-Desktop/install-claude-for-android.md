@@ -2,7 +2,7 @@
 title: "Install Claude for Android | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9612887-install-claude-for-android"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-06T06:31:26Z"
+fetched_at: "2026-12-07T06:24:55Z"
 tags: ["desktop"]
 ---
 

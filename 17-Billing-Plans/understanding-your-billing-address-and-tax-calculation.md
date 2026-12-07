@@ -2,13 +2,11 @@
 title: "Understanding your billing address and tax calculation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-06T06:31:59Z"
+fetched_at: "2026-12-07T06:24:24Z"
 tags: ["billing"]
 ---
 
 # Understanding your billing address and tax calculation
-
-Updated today
 
 
 Your billing address determines how taxes are calculated on your Claude purchases. This address should represent the primary place of business receiving the product.

@@ -2,13 +2,11 @@
 title: "Use connectors to extend Claude's capabilities | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
 category: "14-Connectors"
-fetched_at: "2026-12-06T06:33:06Z"
+fetched_at: "2026-12-07T06:24:19Z"
 tags: ["connectors", "enterprise", "security"]
 ---
 
 # Use connectors to extend Claude's capabilities
-
-Updated today
 
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.

@@ -2,7 +2,7 @@
 title: "Bubble Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/bubble"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:32:31Z"
+fetched_at: "2026-12-07T06:24:51Z"
 tags: ["api", "case-studies", "prompting"]
 ---
 

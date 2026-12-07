@@ -2,7 +2,7 @@
 title: "AIG Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/aig-case-study"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:33:49Z"
+fetched_at: "2026-12-07T06:25:03Z"
 tags: ["case-studies"]
 ---
 

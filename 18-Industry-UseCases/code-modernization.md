@@ -2,7 +2,7 @@
 title: "Code modernization | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/code-modernization"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:33:45Z"
+fetched_at: "2026-12-07T06:25:36Z"
 tags: ["agents", "case-studies", "claude-code", "enterprise"]
 ---
 

@@ -2,11 +2,13 @@
 title: "Manage members on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-06T06:33:14Z"
+fetched_at: "2026-12-07T06:24:27Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Manage members on Team and Enterprise plans
+
+November 7, 2026
 
 
 This guide covers how to add, remove, and manage the people on your Team or Enterprise plan.

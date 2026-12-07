@@ -2,7 +2,7 @@
 title: "Claude Code communications kit | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14555877-claude-code-communications-kit"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-06T06:31:12Z"
+fetched_at: "2026-12-07T06:24:40Z"
 tags: ["claude-code"]
 ---
 

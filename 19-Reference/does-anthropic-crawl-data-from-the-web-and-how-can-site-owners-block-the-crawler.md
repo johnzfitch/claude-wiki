@@ -2,7 +2,7 @@
 title: "Does Anthropic crawl data from the web, and how can site owners block the crawler? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
 category: "19-Reference"
-fetched_at: "2026-12-06T06:33:05Z"
+fetched_at: "2026-12-07T06:24:58Z"
 tags: ["news-research"]
 ---
 
@@ -59,7 +59,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3f5c535e4a5b5a5d504b7f5e514b574d504f565c115c5052)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#aecdc2cfdbcacbccc1daeecfc0dac6dcc1dec7cd80cdc1c3)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 

@@ -2,7 +2,7 @@
 title: "Set up JIT or SCIM provisioning | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-06T06:33:14Z"
+fetched_at: "2026-12-07T06:24:27Z"
 tags: ["enterprise"]
 ---
 

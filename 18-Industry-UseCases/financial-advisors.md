@@ -2,7 +2,7 @@
 title: "Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/financial-advisors"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:33:46Z"
+fetched_at: "2026-12-07T06:25:36Z"
 tags: ["case-studies", "cli"]
 ---
 
@@ -184,7 +184,7 @@ Put Claude to work in Google Docs, Sheets, and Slides so you can bring in accoun
 
 [Learn more](https://www.claude.com/claude-for-google-workspace)
 
-### Claude Tag (beta)
+### Claude Tag
 
 Tag @Claude in any Slack thread and it picks up your team’s context. Ask it to pull details before a review, turn a thread into follow-up tasks, or flag what needs an advisor’s call in a channel. Everyone sees the answer, and admins decide which tools it can reach.
 

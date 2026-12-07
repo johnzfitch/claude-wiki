@@ -2,7 +2,7 @@
 title: "LG CNS Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lg-cns"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:32:41Z"
+fetched_at: "2026-12-07T06:25:01Z"
 tags: ["case-studies", "claude-code"]
 ---
 

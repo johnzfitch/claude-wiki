@@ -2,7 +2,7 @@
 title: "Use voice mode | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11101966-use-voice-mode"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:33:05Z"
+fetched_at: "2026-12-07T06:24:18Z"
 tags: ["claude-ai"]
 ---
 

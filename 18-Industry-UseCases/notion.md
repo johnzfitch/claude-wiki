@@ -1,8 +1,8 @@
 ---
 title: "Notion Claude Managed Agents case study | Claude by Anthropic"
-source_url: "https://www.anthropic.com/customers/notion"
+source_url: "https://www.claude.com/customers/notion"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:33:44Z"
+fetched_at: "2026-12-07T06:25:03Z"
 tags: ["agents", "case-studies"]
 ---
 

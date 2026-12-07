@@ -2,7 +2,7 @@
 title: "How do I get access to Claude in Amazon Bedrock? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/7996920-how-do-i-get-access-to-claude-in-amazon-bedrock"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:16Z"
+fetched_at: "2026-12-07T06:24:39Z"
 tags: ["api", "bedrock"]
 ---
 

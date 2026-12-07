@@ -2,7 +2,7 @@
 title: "Firecrawl Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/firecrawl"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:32:36Z"
+fetched_at: "2026-12-07T06:24:56Z"
 tags: ["case-studies"]
 ---
 

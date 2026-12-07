@@ -2,7 +2,7 @@
 title: "etoro Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/etoro"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:31:39Z"
+fetched_at: "2026-12-07T06:25:09Z"
 tags: ["case-studies"]
 ---
 

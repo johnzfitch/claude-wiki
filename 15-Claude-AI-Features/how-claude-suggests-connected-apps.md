@@ -2,7 +2,7 @@
 title: "How Claude suggests connected apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14730684-how-claude-suggests-connected-apps"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:32:51Z"
+fetched_at: "2026-12-07T06:24:46Z"
 tags: ["claude-ai"]
 ---
 

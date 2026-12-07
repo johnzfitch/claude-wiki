@@ -2,13 +2,11 @@
 title: "Getting Started with Local MCP Servers on Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-06T06:33:04Z"
+fetched_at: "2026-12-07T06:24:17Z"
 tags: ["desktop", "enterprise", "mcp"]
 ---
 
 # Getting Started with Local MCP Servers on Claude Desktop
-
-Updated today
 
 
 The Model Context Protocol (MCP) is an open protocol that enables seamless integration between LLM applications and external data sources and tools. With the introduction of desktop extensions, installing and managing local MCP servers has become significantly easier.

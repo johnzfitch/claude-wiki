@@ -2,7 +2,7 @@
 title: "Covered Models under a Business Associate Agreement (BAA) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15455031-covered-models-under-a-business-associate-agreement-baa"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:31:14Z"
+fetched_at: "2026-12-07T06:24:42Z"
 tags: ["claude-ai", "rag"]
 ---
 

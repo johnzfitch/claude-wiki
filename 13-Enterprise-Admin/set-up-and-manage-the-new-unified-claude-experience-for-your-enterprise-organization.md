@@ -2,7 +2,7 @@
 title: "Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17444462"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-06T06:33:28Z"
+fetched_at: "2026-12-07T06:24:41Z"
 tags: ["enterprise"]
 ---
 

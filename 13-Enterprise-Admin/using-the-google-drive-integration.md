@@ -2,13 +2,11 @@
 title: "Use Google Workspace connectors | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10166901-using-the-google-drive-integration"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-06T06:31:49Z"
+fetched_at: "2026-12-07T06:24:12Z"
 tags: ["connectors", "enterprise"]
 ---
 
 # Use Google Workspace connectors
-
-Updated today
 
 
 Connect your Gmail, Google Calendar, and Google Drive to Claude so you can search and send emails, manage your calendar, work with documents, and save files, all without leaving the conversation.

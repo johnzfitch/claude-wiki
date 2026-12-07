@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-06T06:30:29Z"
-last_modified: "Sun, 06 Dec 2026 00:53:34 GMT"
+fetched_at: "2026-12-07T06:24:22Z"
+last_modified: "Sun, 06 Dec 2026 16:49:08 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -96,6 +96,7 @@ Claude Code doesn’t auto-approve the following in any mode, including `bypassP
 - Tools matched by an explicit [ask rule](permissions.md#manage-permissions)
 - Connector tools your organization [set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools), in sessions where that setting reaches Claude Code
 - Tools that require user interaction: the built-in `AskUserQuestion` tool and MCP tools marked [`requiresUserInteraction`](../06-MCP-Tools/General/mcp.md#require-approval-for-a-specific-tool)
+- The first [file transfer](../06-MCP-Tools/General/mcp.md#approve-files-sent-to-a-connector) from your computer to each supporting connector other than Google Drive, Gmail, and Microsoft 365
 - Recognized `rm` and `rmdir` [critical-path removals](#critical-paths), which no allow rule or `PreToolUse` hook `"allow"` approves, and Bash commands flagged [`Dangerous rm operation not ruled out`](#dangerous-rm-operation-not-ruled-out)
 - The [cross-session messaging safeguards](#skip-all-checks-with-bypasspermissions-mode)
 - Reads outside the working directories while [`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissions-blockreadsoutsideworkingdirectories) is on: recognized file-reading Bash commands prompt even in auto mode and `bypassPermissions` mode, and so does any [unsandboxed retry](sandboxing.md#the-unsandboxed-retry-escape-hatch) that needs approval to run outside the sandbox. Requires Claude Code v2.1.257 or later. A command the shell parser can’t trace, such as one that changes directory more than once or runs a subshell, prompts the same way even when it names no outside path. This prompt doesn’t apply when the command runs in the [sandbox](sandboxing.md) and the sandbox enforces the block.
@@ -552,6 +553,7 @@ Each action goes through a fixed decision order. The first matching step wins:
     - Ask rules that match on a command’s content, such as `Bash(git push *)`, fall back to a permission prompt
     - A write that the [symlink check](permissions.md#symlinks) resolves to a protected path prompts you when the path Claude requested isn’t itself protected
     - A read from a [network path](permissions.md#network-paths) prompts you even when an allow rule matches
+    - You see a permission prompt for the first [file transfer](../06-MCP-Tools/General/mcp.md#approve-files-sent-to-a-connector) from your computer to each connector other than Google Drive, Gmail, and Microsoft 365, even when an allow rule matches
 2.  Read-only actions and file edits in your working directory are auto-approved, except writes to [protected paths](#protected-paths) and a read that shows the [first-read prompt](#first-read-outside-the-working-directories).
     - In a session with [server-side classifier review](#server-side-classifier-review), file edits, read-only shell commands, and [sandboxed](sandboxing.md#sandbox-modes) shell commands wait for that review and are blocked if it flags them
     - A write inside your working directory that the [symlink check](permissions.md#symlinks) resolves to a location outside it prompts you
@@ -560,6 +562,7 @@ Each action goes through a fixed decision order. The first matching step wins:
 3.  Everything else goes to the classifier, apart from [critical-path removals](#critical-paths) under their default handling. The connector tools and `requiresUserInteraction` MCP tools that prompt you directly in step 1 never reach the classifier either, so neither an org-required approval nor a consent step is auto-approved
     - With [Code Mode](code-mode.md#permission-checks) on, the code that Claude writes goes to the classifier once before it runs, and the tool calls inside it don’t. You can still block a call with a `deny` rule or require a prompt with an `ask` rule, but Claude can run Bash commands in [forms the rules don’t match](permissions.md#bash-rule-limits)
     - Outside Code Mode, the classifier reviews messages Claude sends to another agent with [`SendMessage`](tools-reference.md) before Claude Code delivers them. If an allow rule matches `SendMessage` or a `PreToolUse` hook returns `"allow"`, a message can skip this review. The review also runs in [plan mode while the classifier reviews commands](#analyze-before-you-edit-with-plan-mode). Requires Claude Code v2.1.222 or later.
+    - If the classifier allows the first file transfer to a connector other than Google Drive, Gmail, and Microsoft 365, you still see a permission prompt
 4.  If the classifier blocks, Claude receives the reason. In most sessions the reason is the name of the [policy](auto-mode-config.md#fix-a-policy-denial) or rule the classifier matched, such as `[Destructive or Unwanted Actions]`; see [Review denials](auto-mode-config.md#review-denials)
 
 A [mod](../08-Plugins-Skills/plugins-mods-overview.md) you install can also approve an action. For the cases where its approval doesn’t override your rules and hooks, see [Extend permissions with hooks](permissions.md#precedence-among-rules-hooks-and-mods).For how [Claude in Chrome](../03-IDE-Integrations/chrome.md) browser actions get approved in the VS Code extension, see [Permission prompts in VS Code sessions](../03-IDE-Integrations/chrome.md#permission-prompts-in-vs-code-sessions).On entering auto mode, broad allow rules that grant arbitrary code execution are dropped, including:
@@ -602,6 +605,7 @@ An allow rule or `PreToolUse` hook can’t approve these:
 
 - Recognized `rm` and `rmdir` [critical-path removals](#critical-paths), such as `rm -rf /` and `rm -rf ~`
 - Reads from a [network path](permissions.md#network-paths)
+- The first [file transfer](../06-MCP-Tools/General/mcp.md#approve-files-sent-to-a-connector) from your computer to each supporting connector other than Google Drive, Gmail, and Microsoft 365
 
 [Cloud sessions](claude-code-on-the-web.md) ignore `defaultMode: "dontAsk"`. See [bypassPermissions](#skip-all-checks-with-bypasspermissions-mode) for details. Set it at startup with the flag:
 

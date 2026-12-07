@@ -2,11 +2,13 @@
 title: "Understanding your Pro, Max, or Ultra plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-06T06:31:16Z"
+fetched_at: "2026-12-07T06:24:43Z"
 tags: ["billing"]
 ---
 
 # Understanding your Pro, Max, or Ultra plan invoices
+
+November 6, 2026
 
 
 This article explains the invoices you'll receive for a Pro, Max, or Ultra plan, where to find them, and how to read the charges on them.

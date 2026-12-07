@@ -2,7 +2,7 @@
 title: "Report, block, and remove content from Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/7996906-report-block-and-remove-content-from-claude"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-06T06:33:33Z"
+fetched_at: "2026-12-07T06:24:46Z"
 tags: ["safety"]
 ---
 
@@ -17,7 +17,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#91e4e2f4e3e2f0f7f4e5e8d1f0ffe5f9e3fee1f8f2bff2fefc) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#eb9e988e99988a8d8e9f92ab8a859f8399849b8288c5888486) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 

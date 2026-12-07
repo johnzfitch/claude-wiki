@@ -2,8 +2,8 @@
 title: "Connect Claude Code to tools via MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-05T06:20:00Z"
-last_modified: "Sat, 05 Dec 2026 04:49:05 GMT"
+fetched_at: "2026-12-07T06:24:17Z"
+last_modified: "Sun, 06 Dec 2026 16:48:44 GMT"
 tags: ["claude-code", "desktop", "mcp", "prompting", "search", "skills"]
 ---
 
@@ -95,6 +95,9 @@ Back to top
   - [Messages from claude mcp add --web](#messages-from-claude-mcp-add-web)
   - [How connectors reach Claude Code](#how-connectors-reach-claude-code)
   - [Organization controls on connector tools](#organization-controls-on-connector-tools)
+  - [Send files to a connector](#send-files-to-a-connector)
+  - [File transfer requirements](#file-transfer-requirements)
+  - [Approve files sent to a connector](#approve-files-sent-to-a-connector)
   - [Disable claude.ai connectors](#disable-claude-ai-connectors)
 - [Use Claude Code as an MCP server](#use-claude-code-as-an-mcp-server)
   - [Read a background command’s output as an MCP client](#read-a-background-command%E2%80%99s-output-as-an-mcp-client)
@@ -1543,6 +1546,32 @@ Your organization can set per-tool controls on [claude.ai connectors](https://cl
 - **Tool set to `blocked`**: Claude Code filters the tool out before Claude sees it, so it doesn’t appear in Claude’s tool list. In sessions where Claude Code fetches connectors itself, the `/mcp` tool list still shows the tool, marked `turned off by your organization`.
 
 The desktop app and claude.ai chat apply the same `blocked` setting, so Claude can’t use a blocked tool there either, and you can’t withhold a tool from the desktop app’s sessions while keeping it available in chat. The desktop app skips a connector whose tools are all blocked.
+
+### [](#send-files-to-a-connector)Send files to a connector
+
+To send a file from your computer to a connector that supports file transfers, ask Claude and name the file:
+
+```python
+Attach ./reports/q3-summary.pdf to the ticket I opened today
+```
+
+Approve the [permission prompt](#approve-files-sent-to-a-connector) if one appears.
+
+#### [](#file-transfer-requirements)File transfer requirements
+
+File transfers are in beta and have these requirements:
+
+- **Session**: an interactive local session you start in the terminal or [VS Code](../../03-IDE-Integrations/vs-code.md)
+- **Version**: Claude Code v2.1.333 or later
+- **Settings**: [feature-flag fetching](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) on, [Code Mode](../../02-Claude-Code-CLI/code-mode.md) off, and no custom `ANTHROPIC_BASE_URL` value
+- **Connector**: one added in claude.ai from the [Anthropic Directory](https://claude.ai/directory). Google Drive, Gmail, and Microsoft 365 use their own file tools instead.
+- **File size**: up to 499 MiB
+
+On Team and Enterprise plans, also ask an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can’t turn the setting on, see [which organizations can’t use file transfers](../../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md#h_b21b85d4ad). An Owner can’t block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
+
+#### [](#approve-files-sent-to-a-connector)Approve files sent to a connector
+
+You see a permission prompt before the first file transfer from your computer to each connector other than Google Drive, Gmail, and Microsoft 365, even in auto or `bypassPermissions` mode. In `dontAsk` mode, that transfer fails, so approve it in another permission mode. Any other file you send can go without a prompt, as your permission mode and [rules](../../02-Claude-Code-CLI/permissions.md#manage-permissions) allow. That includes files sent in later sessions on the same computer, and every upload to Google Drive, Gmail, and Microsoft 365.
 
 ### [](#disable-claude-ai-connectors)Disable claude.ai connectors
 

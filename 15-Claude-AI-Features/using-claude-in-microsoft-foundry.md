@@ -2,7 +2,7 @@
 title: "Use Claude in Microsoft Foundry | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12864745-using-claude-in-microsoft-foundry"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:31:58Z"
+fetched_at: "2026-12-07T06:24:23Z"
 tags: ["claude-ai"]
 ---
 

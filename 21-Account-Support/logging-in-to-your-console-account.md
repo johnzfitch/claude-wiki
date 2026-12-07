@@ -2,13 +2,11 @@
 title: "Log in to your Console account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-06T06:32:01Z"
+fetched_at: "2026-12-07T06:24:26Z"
 tags: ["account"]
 ---
 
 # Log in to your Console account
-
-Updated today
 
 
 When you navigate to the **[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)**, you will see two different options for logging in to your Console account.

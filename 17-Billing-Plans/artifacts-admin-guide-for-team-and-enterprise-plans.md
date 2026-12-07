@@ -2,7 +2,7 @@
 title: "Artifacts admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-06T06:31:17Z"
+fetched_at: "2026-12-07T06:24:45Z"
 tags: ["billing", "enterprise"]
 ---
 

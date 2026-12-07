@@ -2,7 +2,7 @@
 title: "Sentry Claude Managed Agents case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/sentry"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:34:13Z"
+fetched_at: "2026-12-07T06:25:27Z"
 tags: ["agents", "case-studies"]
 ---
 

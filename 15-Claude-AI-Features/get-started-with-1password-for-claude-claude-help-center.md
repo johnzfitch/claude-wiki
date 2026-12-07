@@ -2,7 +2,7 @@
 title: "Get started with 1Password for Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15936181"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:33:25Z"
+fetched_at: "2026-12-07T06:24:38Z"
 tags: ["agents", "claude-ai"]
 ---
 

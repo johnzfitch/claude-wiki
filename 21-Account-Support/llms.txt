@@ -1036,7 +1036,7 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 1.  **Security Contact.** Customer must provide Anthropic with a named security contact who may receive security and misuse alerts and is able to act on them.
 
-2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bccfd9dfc9ced5c8c5fcddd2c8d4ced3ccd5df92dfd3d1) or your Account team contact.
+2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5221373127203b262b12333c263a203d223b317c313d3f) or your Account team contact.
 
 3.  **Cooperation.** Customer must investigate any abuse that Anthropic identifies within 48 hours, work with Anthropic to remediate it, and respond to misuse inquiries within seven (7) days.
 
@@ -2015,6 +2015,8 @@ Path: 21-Account-Support/important-considerations-before-enabling-single-sign-on
 
 # Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning
 
+November 7, 2026
+
 
 Before setting up SSO for your Claude or Claude Console organization, review this guide to understand key concepts, plan your approach, and complete any prerequisite steps.
 
@@ -2327,8 +2329,6 @@ Source: https://support.claude.com/en/articles/13371040-logging-in-to-your-conso
 Path: 21-Account-Support/logging-in-to-your-console-account.md
 
 # Log in to your Console account
-
-Updated today
 
 
 When you navigate to the **[Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md)**, you will see two different options for logging in to your Console account.

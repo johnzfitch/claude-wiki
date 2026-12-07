@@ -2,8 +2,8 @@
 title: "Extension Support Matrix - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/extensions/client-matrix"
 category: "06-MCP-Tools/Extensions"
-fetched_at: "2026-12-04T06:21:18Z"
-last_modified: "Fri, 04 Dec 2026 05:01:52 GMT"
+fetched_at: "2026-12-07T06:24:18Z"
+last_modified: "Sun, 06 Dec 2026 19:16:45 GMT"
 tags: ["cli", "mcp", "mcp-extensions"]
 ---
 

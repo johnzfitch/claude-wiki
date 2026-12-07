@@ -2,7 +2,7 @@
 title: "Where can I learn more about Anthropic's Privacy practices? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10035659-where-can-i-learn-more-about-anthropic-s-privacy-practices"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-06T06:33:01Z"
+fetched_at: "2026-12-07T06:24:14Z"
 tags: ["safety"]
 ---
 

@@ -7247,8 +7247,6 @@ Path: 13-Enterprise-Admin/create-and-manage-workspaces-in-the-claude-console.md
 
 # Create and manage Workspaces in the Claude Console
 
-Updated today
-
 
 This guide will walk you through the process of creating, editing, and managing Workspaces in your Claude Console organization.
 
@@ -8157,7 +8155,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
+[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
 ## Trusted by the world’s leading organizations
 
@@ -8605,7 +8603,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](../18-Industry-UseCases/canva.md)
+[Read story](../18-Industry-UseCases/customers-canva.md)
 
 Customer story
 
@@ -8885,9 +8883,11 @@ If you're an Enterprise Primary Owner looking to export audit logs, see **[How t
 
 ## Artifacts in your export
 
+**Note:** We’re removing artifacts’ saved data from exports. Until this change reaches you, your export may still include it.
+
 Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
 
-The export doesn’t include artifacts’ text, files, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
+The export doesn’t include artifacts’ text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
 
 To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)**.
 
@@ -8995,6 +8995,8 @@ Source: https://support.claude.com/en/articles/13566435-find-and-join-a-team-or-
 Path: 13-Enterprise-Admin/find-and-join-a-team-or-enterprise-organization.md
 
 # Find and join a Team or Enterprise organization
+
+November 7, 2026
 
 
 Organization discovery allows you to find and join your company's existing Team or Enterprise plan organization when you start the sign-up flow with a work email address. Instead of creating a separate personal account, you can request to join—or be added automatically—depending on your organization's configuration.
@@ -19884,6 +19886,8 @@ Path: 13-Enterprise-Admin/set-a-default-model-for-your-organization.md
 
 # Set a default model for your organization
 
+November 6, 2026
+
 
 This guide explains how to choose the Claude model that new conversations start on across your organization. You can set one default for your whole organization, or set different defaults for specific custom roles. You can also make every new conversation start on your default model and effort level, even after users pick a different model.
 
@@ -20130,7 +20134,7 @@ To remove instructions entirely, clear the text area and click “Save changes.�
 
 **Domain context.** “Our team works in healthcare claims processing. When users mention ‘claims,’ they’re referring to insurance claims, not legal claims.”
 
-**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#80e8f2c0e1e3ede5aee3efed) rather than giving specific policy advice.”
+**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bdd5cffddcded0d893ded2d0) rather than giving specific policy advice.”
 
 **Data handling reminders.** “Don’t include customer names, account numbers, or other personally identifiable information in responses or generated artifacts.”
 
@@ -21259,8 +21263,6 @@ Source: https://support.claude.com/en/articles/10166901-using-the-google-drive-i
 Path: 13-Enterprise-Admin/using-the-google-drive-integration.md
 
 # Use Google Workspace connectors
-
-Updated today
 
 
 Connect your Gmail, Google Calendar, and Google Drive to Claude so you can search and send emails, manage your calendar, work with documents, and save files, all without leaving the conversation.

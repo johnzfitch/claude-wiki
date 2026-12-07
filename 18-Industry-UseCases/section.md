@@ -2,7 +2,7 @@
 title: "Section Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/section"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:31:50Z"
+fetched_at: "2026-12-07T06:25:22Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -78,6 +78,21 @@ Section envisions transforming how organizations and individuals adapt to AI. Th
 “With AI, we’ve been able to recreate the value of a personal, 1-on-1 tutor for every single student,” says Malmsheimer. While Section initially prototyped ProfAI with GPT-4, they ultimately chose Claude for its superior performance as a strategic thought partner. “We’ve found that Claude’s feedback and tone better aligns with what we need to create an engaging user experience.”
 
 With plans to upskill 100,000 employees on AI this year and one million the next, Section and Anthropic are empowering a generation of confident workers to thrive in an AI-powered future.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

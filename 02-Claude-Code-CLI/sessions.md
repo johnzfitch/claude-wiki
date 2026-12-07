@@ -2,8 +2,8 @@
 title: "Manage sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sessions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-06T06:29:33Z"
-last_modified: "Sun, 06 Dec 2026 00:53:44 GMT"
+fetched_at: "2026-12-07T06:24:18Z"
+last_modified: "Sun, 06 Dec 2026 16:47:00 GMT"
 tags: ["claude-code"]
 ---
 
@@ -150,7 +150,10 @@ Claude Code stores sessions per project directory. By default the session picker
 - Sessions from the current worktree, including [background sessions](../09-Agents-Patterns/agent-view.md), which are marked `bg` in the list
 - Sessions started elsewhere that added the current directory with `/add-dir`
 
-Use `Ctrl+W` to widen to all worktrees of the repository or `Ctrl+A` to widen to every project on this machine.
+Use `Ctrl+W` to widen to all worktrees of the repository or `Ctrl+A` to widen to every project on this machine. If you start an interactive session inside another one, such as in a terminal window that Claude opened, you won’t see it in the picker in terminals you opened yourself. `claude --continue` skips it there too.
+
+- **To resume the session**: run `claude --resume <session-id>` with the ID from its [transcript file](#where-transcripts-are-stored) name. If the session [wasn’t saved](errors.md#transcript-saving-is-off-child-session-marker), you can’t resume it.
+- **To see your next session in the picker**: set [`CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1`](env-vars.md) when you start it. Sessions in a tmux server that Claude started already appear in the picker.
 
 #### [](#/loop-p-agent-sdk-and-background-sessions)`/loop`, `-p`, Agent SDK, and background sessions
 

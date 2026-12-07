@@ -2,7 +2,7 @@
 title: "Manage custom roles on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13930452"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-06T06:33:19Z"
+fetched_at: "2026-12-07T06:24:32Z"
 tags: ["billing", "enterprise"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Configure custom data retention controls for Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10440198-custom-data-retention-controls-for-enterprise-plans"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-06T06:33:03Z"
+fetched_at: "2026-12-07T06:24:16Z"
 tags: ["enterprise"]
 ---
 

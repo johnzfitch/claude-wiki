@@ -2,7 +2,7 @@
 title: "Get started with centralized management | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18232924-get-started-with-centralized-management"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-06T06:32:59Z"
+fetched_at: "2026-12-07T06:24:53Z"
 tags: ["safety"]
 ---
 

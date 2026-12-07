@@ -230413,7 +230413,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3f5c535e4a5b5a5d504b7f5e514b574d504f565c115c5052)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#aecdc2cfdbcacbccc1daeecfc0dac6dcc1dec7cd80cdc1c3)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -285317,7 +285317,7 @@ By partnering across government, industry, and communities, we can build the fou
 
 ---
 
-## Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement \ Anthropic
+## Anthropic announces closing of initial public offering \ Anthropic
 
 Source: https://www.anthropic.com/news/ipo-close
 Path: 19-Reference/ipo-close.md

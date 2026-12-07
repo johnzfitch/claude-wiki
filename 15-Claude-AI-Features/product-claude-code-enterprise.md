@@ -2,7 +2,7 @@
 title: "Claude Code for Enterprise | The AI coding agent for businesses"
 source_url: "https://www.claude.com/product/claude-code/enterprise"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:32:56Z"
+fetched_at: "2026-12-07T06:25:13Z"
 tags: ["agents", "claude-ai", "claude-code", "enterprise"]
 ---
 
@@ -246,8 +246,6 @@ Code Review
 
 ### Hand off work from Slack
 
-Beta
-
 Tag @Claude in a thread with a bug report or a feature request. Claude reads the whole thread, works through the task in stages, and posts the pull request back in the thread. Everything stays in the channel history, where your team can see it.
 
 ### Set recurring work to run on its own
@@ -276,7 +274,7 @@ Per seat / month, billed annually
 
 - Claude Code with Code Review, scheduled tasks (beta), and contribution metrics (beta)
 - Claude Cowork, Artifacts, and more
-- Claude Tag (beta), Microsoft 365, and enterprise search
+- Claude Tag, Microsoft 365, and enterprise search
 - SSO, central billing, and admin controls
 - Mixed seat types and up to \$500 a month in pooled API credits
 

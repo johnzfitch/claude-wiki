@@ -2,7 +2,7 @@
 title: "Set up role-based permissions on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-06T06:31:10Z"
+fetched_at: "2026-12-07T06:24:38Z"
 tags: ["billing", "enterprise"]
 ---
 

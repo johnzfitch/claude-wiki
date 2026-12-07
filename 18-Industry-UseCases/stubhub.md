@@ -2,8 +2,7 @@
 title: "StubHub Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/stubhub"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:34:15Z"
-last_modified: "Sun, 06 Dec 2026 06:11:24 GMT"
+fetched_at: "2026-12-07T06:25:28Z"
 tags: ["api", "case-studies", "testing"]
 ---
 

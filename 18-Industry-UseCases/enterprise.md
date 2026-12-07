@@ -2,7 +2,7 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:34:25Z"
+fetched_at: "2026-12-07T06:25:39Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -12,7 +12,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
+[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
 ## Trusted by the world’s leading organizations
 
@@ -460,7 +460,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](canva.md)
+[Read story](customers-canva.md)
 
 Customer story
 

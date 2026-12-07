@@ -2,7 +2,8 @@
 title: "Rakuten Claude Managed Agents case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rakuten-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:34:11Z"
+fetched_at: "2026-12-07T06:25:25Z"
+last_modified: "Mon, 07 Dec 2026 06:14:11 GMT"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 

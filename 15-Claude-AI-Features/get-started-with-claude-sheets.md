@@ -2,7 +2,7 @@
 title: "Get started with Claude Sheets | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:33:30Z"
+fetched_at: "2026-12-07T06:24:43Z"
 tags: ["claude-ai"]
 ---
 

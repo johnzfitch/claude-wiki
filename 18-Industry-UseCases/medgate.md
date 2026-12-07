@@ -2,7 +2,7 @@
 title: "Medgate Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/medgate"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:33:28Z"
+fetched_at: "2026-12-07T06:25:20Z"
 tags: ["case-studies", "claude-code"]
 ---
 

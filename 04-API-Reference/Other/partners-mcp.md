@@ -2,7 +2,8 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:34:20Z"
+fetched_at: "2026-12-07T06:25:34Z"
+last_modified: "Mon, 07 Dec 2026 06:15:25 GMT"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -173,7 +174,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 620](https://www.claude.com/marketplace/plugins)
+[Show all 649](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -213,7 +214,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 10
+Show all 8
 
 ### [Subtotal: For Shoppers](https://www.claude.com/marketplace/connectors/my-subtotal)
 
@@ -224,14 +225,50 @@ Link your retail accounts, ask about your own purchases at Walmart, Target, Amaz
 
 Add Subtotal: For Shoppers in Claude (opens in new tab)
 
-### [Zoho Books](https://www.claude.com/marketplace/connectors/zohobooks)
+### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
 
 Anthropic verifiedTrending
 
-Zoho Books MCP Server lets AI assistants access and manage accounting data using natural language.
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
 
 
-Add Zoho Books in Claude (opens in new tab)
+Add Zoho People in Claude (opens in new tab)
+
+### [Zoho Sprints](https://www.claude.com/marketplace/connectors/zohosprints)
+
+Anthropic verifiedTrending
+
+Zoho Sprints MCP Server lets AI assistants manage agile projects, sprints, and work items using natural language.
+
+
+Add Zoho Sprints in Claude (opens in new tab)
+
+### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
+
+Anthropic verifiedTrending
+
+Control Zoho Projects data and task operations through MCP tools.
+
+
+Add Zoho Projects in Claude (opens in new tab)
+
+### [RailCore](https://www.claude.com/marketplace/connectors/railcore)
+
+Anthropic verifiedTrending
+
+Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved trips and alerts.
+
+
+Add RailCore in Claude (opens in new tab)
+
+### [Shopping by Supraise](https://www.claude.com/marketplace/connectors/shopping)
+
+Anthropic verifiedTrending
+
+Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
+
+
+Add Shopping by Supraise in Claude (opens in new tab)
 
 ### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
 
@@ -250,60 +287,6 @@ Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural 
 
 
 Add Zoho CRM in Claude (opens in new tab)
-
-### [Zoho Sign](https://www.claude.com/marketplace/connectors/zohosign)
-
-Anthropic verifiedTrending
-
-Zoho Sign MCP Server lets AI assistants manage document signing workflows using natural language.
-
-
-Add Zoho Sign in Claude (opens in new tab)
-
-### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
-
-Anthropic verifiedTrending
-
-Control Zoho Projects data and task operations through MCP tools.
-
-
-Add Zoho Projects in Claude (opens in new tab)
-
-### [Zoho Sprints](https://www.claude.com/marketplace/connectors/zohosprints)
-
-Anthropic verifiedTrending
-
-Zoho Sprints MCP Server lets AI assistants manage agile projects, sprints, and work items using natural language.
-
-
-Add Zoho Sprints in Claude (opens in new tab)
-
-### [Zoho Desk](https://www.claude.com/marketplace/connectors/zohodesk)
-
-Anthropic verifiedTrending
-
-Zoho Desk MCP Server lets AI assistants access and manage customer support data using natural language.
-
-
-Add Zoho Desk in Claude (opens in new tab)
-
-### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
-
-Anthropic verifiedTrending
-
-Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
-
-
-Add Zoho People in Claude (opens in new tab)
-
-### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
-
-Anthropic verifiedTrending
-
-Zoho Mail MCP Server lets AI assistants access and manage emails using natural language.
-
-
-Add Zoho Mail in Claude (opens in new tab)
 
 ## New connectors
 
@@ -385,15 +368,6 @@ Send messages, create canvases, and fetch Slack data
 
 Add Slack in Claude (opens in new tab)
 
-### [Notion](https://www.claude.com/marketplace/connectors/notion)
-
-Anthropic verified
-
-Connect your Notion workspace to search, update, and power workflows across tools
-
-
-Add Notion in Claude (opens in new tab)
-
 ### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
 
 Anthropic verified
@@ -403,6 +377,15 @@ Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
 
 Add Microsoft 365 in Claude (opens in new tab)
 
+### [Notion](https://www.claude.com/marketplace/connectors/notion)
+
+Anthropic verified
+
+Connect your Notion workspace to search, update, and power workflows across tools
+
+
+Add Notion in Claude (opens in new tab)
+
 ### [Atlassian](https://www.claude.com/marketplace/connectors/atlassian)
 
 Anthropic verified
@@ -411,33 +394,6 @@ Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian ap
 
 
 Add Atlassian in Claude (opens in new tab)
-
-### [Zoho Books](https://www.claude.com/marketplace/connectors/zohobooks)
-
-Anthropic verifiedTrending
-
-Zoho Books MCP Server lets AI assistants access and manage accounting data using natural language.
-
-
-Add Zoho Books in Claude (opens in new tab)
-
-### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
-
-Anthropic verifiedTrending
-
-Build and edit presentations
-
-
-Add Beautiful.ai MCP in Claude (opens in new tab)
-
-### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
-
-Anthropic verifiedTrending
-
-Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
-
-
-Add Zoho CRM in Claude (opens in new tab)
 
 ### [Figma](https://www.claude.com/marketplace/connectors/figma)
 
@@ -457,14 +413,23 @@ CRM context for every answer, insight, and action
 
 Add HubSpot in Claude (opens in new tab)
 
-### [Asana](https://www.claude.com/marketplace/connectors/asana)
+### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
 
-Anthropic verified
+Anthropic verifiedTrending
 
-Connect to Asana to coordinate tasks, projects, and goals
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
 
 
-Add Asana in Claude (opens in new tab)
+Add Zoho People in Claude (opens in new tab)
+
+### [Zoho Sprints](https://www.claude.com/marketplace/connectors/zohosprints)
+
+Anthropic verifiedTrending
+
+Zoho Sprints MCP Server lets AI assistants manage agile projects, sprints, and work items using natural language.
+
+
+Add Zoho Sprints in Claude (opens in new tab)
 
 ### [Linear](https://www.claude.com/marketplace/connectors/linear)
 
@@ -475,23 +440,14 @@ Manage issues, projects & team workflows in Linear
 
 Add Linear in Claude (opens in new tab)
 
-### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
+### [Asana](https://www.claude.com/marketplace/connectors/asana)
 
-Anthropic verifiedTrending
+Anthropic verified
 
-Zoho Mail MCP Server lets AI assistants access and manage emails using natural language.
-
-
-Add Zoho Mail in Claude (opens in new tab)
-
-### [Zoho Sign](https://www.claude.com/marketplace/connectors/zohosign)
-
-Anthropic verifiedTrending
-
-Zoho Sign MCP Server lets AI assistants manage document signing workflows using natural language.
+Connect to Asana to coordinate tasks, projects, and goals
 
 
-Add Zoho Sign in Claude (opens in new tab)
+Add Asana in Claude (opens in new tab)
 
 ### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
 
@@ -501,6 +457,15 @@ Control Zoho Projects data and task operations through MCP tools.
 
 
 Add Zoho Projects in Claude (opens in new tab)
+
+### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
+
+Anthropic verifiedTrending
+
+Build and edit presentations
+
+
+Add Beautiful.ai MCP in Claude (opens in new tab)
 
 ### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
 
@@ -520,14 +485,14 @@ monday.com project management & CRM for projects, tasks, portfolios, boards, wor
 
 Add monday.com in Claude (opens in new tab)
 
-### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
+### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
 
-Anthropic verified
+Anthropic verifiedTrending
 
-Build, manage, and analyze your Shopify store
+Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
 
 
-Add Shopify in Claude (opens in new tab)
+Add Zoho CRM in Claude (opens in new tab)
 
 ### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
 
@@ -538,14 +503,14 @@ Manage your ElevenAgents voice agents in your chat
 
 Add ElevenLabs in Claude (opens in new tab)
 
-### [Zoho Sprints](https://www.claude.com/marketplace/connectors/zohosprints)
+### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
-Anthropic verifiedTrending
+Anthropic verified
 
-Zoho Sprints MCP Server lets AI assistants manage agile projects, sprints, and work items using natural language.
+Build, manage, and analyze your Shopify store
 
 
-Add Zoho Sprints in Claude (opens in new tab)
+Add Shopify in Claude (opens in new tab)
 
 ### [Granola](https://www.claude.com/marketplace/connectors/granola)
 
@@ -555,5 +520,23 @@ The AI notepad for meetings, now in Claude. Ask about your notes, transcripts an
 
 
 Add Granola in Claude (opens in new tab)
+
+### [Box](https://www.claude.com/marketplace/connectors/box)
+
+Anthropic verified
+
+Search, edit and get insights on your Box content
+
+
+Add Box in Claude (opens in new tab)
+
+### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
+
+Anthropic verified
+
+Zoho Mail MCP Server lets AI assistants access and manage emails using natural language.
+
+
+Add Zoho Mail in Claude (opens in new tab)
 
 [View more](https://www.claude.com/marketplace/connectors-plugins?page=2)

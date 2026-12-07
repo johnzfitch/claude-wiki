@@ -2,7 +2,8 @@
 title: "AirOps Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/airops"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:33:13Z"
+fetched_at: "2026-12-07T06:25:06Z"
+last_modified: "Mon, 07 Dec 2026 06:22:50 GMT"
 tags: ["agents", "api", "case-studies"]
 ---
 

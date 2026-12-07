@@ -2,7 +2,7 @@
 title: "Rocket Money Q&A | Claude Platform (API) | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rocket-money-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:33:34Z"
+fetched_at: "2026-12-07T06:25:26Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

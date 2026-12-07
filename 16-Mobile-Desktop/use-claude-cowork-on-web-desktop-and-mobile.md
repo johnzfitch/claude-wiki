@@ -2,7 +2,7 @@
 title: "Use Claude Cowork on web, desktop, and mobile | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-06T06:31:14Z"
+fetched_at: "2026-12-07T06:24:42Z"
 tags: ["desktop", "mobile"]
 ---
 

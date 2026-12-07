@@ -2,8 +2,8 @@
 title: "Plugins overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-06T06:29:32Z"
-last_modified: "Sun, 06 Dec 2026 00:53:47 GMT"
+fetched_at: "2026-12-07T06:24:18Z"
+last_modified: "Sun, 06 Dec 2026 16:46:43 GMT"
 tags: ["claude-code", "plugins"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Lyft Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lyft"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-06T06:33:28Z"
+fetched_at: "2026-12-07T06:25:19Z"
 tags: ["api", "case-studies", "testing"]
 ---
 

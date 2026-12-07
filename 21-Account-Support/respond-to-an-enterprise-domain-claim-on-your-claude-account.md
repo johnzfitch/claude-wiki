@@ -2,7 +2,7 @@
 title: "Respond to an Enterprise domain claim on your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-06T06:32:06Z"
+fetched_at: "2026-12-07T06:24:30Z"
 tags: ["account", "enterprise"]
 ---
 

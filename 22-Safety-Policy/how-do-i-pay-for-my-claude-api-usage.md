@@ -2,7 +2,7 @@
 title: "How do I pay for my Claude API usage? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-06T06:31:24Z"
+fetched_at: "2026-12-07T06:24:52Z"
 tags: ["api", "safety"]
 ---
 

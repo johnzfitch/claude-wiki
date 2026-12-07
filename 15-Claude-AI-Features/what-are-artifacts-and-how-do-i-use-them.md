@@ -2,7 +2,7 @@
 title: "What are artifacts and how do I use them? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:31:26Z"
+fetched_at: "2026-12-07T06:24:54Z"
 tags: ["claude-ai", "claude-code"]
 ---
 

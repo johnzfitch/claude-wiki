@@ -2,7 +2,7 @@
 title: "Move from standalone Claude Design to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:31:18Z"
+fetched_at: "2026-12-07T06:24:46Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

@@ -1,8 +1,8 @@
 ---
-title: "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement \\ Anthropic"
+title: "Anthropic announces closing of initial public offering \\ Anthropic"
 source_url: "https://www.anthropic.com/news/ipo-close"
 category: "19-Reference"
-fetched_at: "2026-11-20T20:48:33Z"
+fetched_at: "2026-12-07T06:24:59Z"
 tags: ["news-research"]
 ---
 

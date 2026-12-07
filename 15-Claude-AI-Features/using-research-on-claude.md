@@ -2,7 +2,7 @@
 title: "Use research on Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11088861-using-research-on-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:33:05Z"
+fetched_at: "2026-12-07T06:24:18Z"
 tags: ["claude-ai", "search"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Use live artifacts in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14729249-use-live-artifacts-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:31:13Z"
+fetched_at: "2026-12-07T06:24:40Z"
 tags: ["claude-ai"]
 ---
 

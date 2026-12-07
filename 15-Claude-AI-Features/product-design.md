@@ -2,7 +2,7 @@
 title: "Claude Design | More than an AI design assistant"
 source_url: "https://www.claude.com/product/design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:31:57Z"
+fetched_at: "2026-12-07T06:25:31Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Plan identity and sign-in | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466091-plan-identity-and-sign-in"
 category: "21-Account-Support"
-fetched_at: "2026-12-06T06:33:31Z"
+fetched_at: "2026-12-07T06:24:44Z"
 tags: ["account"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Get started with smart reports | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16893491-get-started-with-smart-reports"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-06T06:31:16Z"
+fetched_at: "2026-12-07T06:24:44Z"
 tags: ["claude-ai"]
 ---
 

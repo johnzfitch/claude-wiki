@@ -2,7 +2,7 @@
 title: "Claim and migrate accounts on your domain | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14625619-claim-and-migrate-accounts-on-your-domain"
 category: "21-Account-Support"
-fetched_at: "2026-12-06T06:31:12Z"
+fetched_at: "2026-12-07T06:24:40Z"
 tags: ["account"]
 ---
 
